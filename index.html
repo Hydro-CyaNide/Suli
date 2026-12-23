@@ -19,7 +19,7 @@ const buttons=[...document.querySelectorAll('[data-lang]')],main=document.getEle
 function display(lang){
  const e=lang==='en',t=(z,a)=>e?a:z,path=lang+'/';
  document.documentElement.lang=t('zh-Hans','en');
- document.title=t('Suli · 素理语','Suli · Language and logic');
+ document.title=t('素理语 Suli · 一门逻辑语言','Suli · A loglang');
  document.getElementById('brand').textContent=t('素理语','Language');
  document.getElementById('foot').textContent=t('素理语 · 用之简，解之严','Suli · Simple in Use, Logical in Interpretation');
  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
@@ -32,9 +32,9 @@ buttons.forEach(b=>b.onclick=()=>{let l=b.dataset.lang;display(l);try{localStora
 </script>
 <template id="zh">
 <section class="primary"><div class="intro"><h1>用之简，解之严。</h1>
-<p>素理语是一门为日常交谈和精确推理设计的辅助语。从短语到整句，同一条规则就能找到中心。试着读一读这四个词。</p>
+<p>素理语是一门句法极简、语序自然的逻辑语言。短语和整句共用一条组合规则。使用语义解析器时，你可以按需开启逻辑、数学和交际模块。</p>
 <div class="cta"><a href="index.html">打开解析器 →</a><a href="index.html#lex">查词典</a></div></div>
-<a class="demo" href="GUIDE.html"><div><span><b>Wi</b>我</span><span><b>dati</b>给</span><span><b>buku</b>书</span><span><b>yu.</b>你</span></div><strong>我给你一本书。</strong><small>第二项是中心。其余三项依次是给者、物品和接收者。</small></a></section>
+<a class="demo" href="GUIDE.html"><div><span><b>Wi</b>我</span><span><b>dati</b>给</span><span><b>buku</b>书</span><span><b>yu.</b>你</span></div><strong>我给你一本书。</strong><small>第二项 dati（给）是中心。<br>谁给？给什么？给谁？</small></a></section>
 <section class="book"><a class="picture" href="textbook/index.html"><img alt="露玛和米托在雾港"></a><div class="story">
 <div class="kicker">故事教材　/　六幕 · 二十四课</div>
 <h2>雾港的第四盏灯</h2><p>三座塔，四盏灯。一封信在等谁来拆？跟着见习邮差露玛读懂第一句话，点开例句查看每一步推理。</p><div class="links"><a href="textbook/index.html">开始阅读 →</a><a href="textbook/Suli-Story.pdf">教材 PDF</a><a href="textbook/README.html">使用说明</a></div></div></section>
@@ -45,9 +45,9 @@ buttons.forEach(b=>b.onclick=()=>{let l=b.dataset.lang;display(l);try{localStora
 </div></template>
 <template id="en">
 <section class="primary"><div class="intro"><h1>Simple in Use,<br>Logical in Interpretation</h1>
-<p>Suli is an auxiliary language for everyday conversation and precise reasoning. One rule takes you from a phrase to a whole sentence. Try these four words.</p>
+<p>Suli is a loglang with minimal syntax and natural word order. The same rule builds phrases and whole sentences. Its modular semantic parser lets you switch logic, math and speech on or off independently.</p>
 <div class="cta"><a href="index.html">Open parser →</a><a href="index.html#lex">Dictionary</a></div></div>
-<a class="demo" href="GUIDE.html"><div><span><b>Wi</b>I</span><span><b>dati</b>give</span><span><b>buku</b>book</span><span><b>yu.</b>you</span></div><strong>I give you a book.</strong><small>The second item is the head. The others name the giver, the gift and the recipient.</small></a></section>
+<a class="demo" href="GUIDE.html"><div><span><b>Wi</b>I</span><span><b>dati</b>give</span><span><b>buku</b>book</span><span><b>yu.</b>you</span></div><strong>I give you a book.</strong><small>The second item, dati (give), is the head.<br>Who gives? What do they give? To whom?</small></a></section>
 <section class="book"><a class="picture" href="textbook/index.html"><img alt="Luma and Mito in Fog Harbor"></a><div class="story">
 <div class="kicker">STORY COURSE　/　6 ACTS · 24 LESSONS</div>
 <h2>The Fourth Light in Fog Harbor</h2><p>Three towers. Four lights. Who gets to open the letter? Join Luma on her first shift and open any example to see how it works.</p><div class="links"><a href="textbook/index.html">Start reading →</a><a href="textbook/Suli-Story.pdf">Book PDF</a><a href="textbook/README.html">Reader’s guide</a></div></div></section>

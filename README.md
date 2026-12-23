@@ -2,6 +2,8 @@
 
 <p align="center"><strong>用之简，解之严</strong><br>Simple in Use, Logical in Interpretation</p>
 
+<p align="center">素理语是一门句法极简、语序自然的逻辑语言，配有模块化的语义解析器。<br>Suli is a loglang with minimal syntax, natural word order and a modular semantic parser.</p>
+
 <p align="center">
   <a href="https://hydro-cyanide.github.io/Suli/?lang=zh"><img src="zh/language.svg" width="142" alt="简体中文"></a>
   &nbsp;
