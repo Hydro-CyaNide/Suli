@@ -1,0 +1,48 @@
+{
+  "format": "suli-mod/1",
+  "mod": "tamdemo",
+  "entries": [
+    {
+      "word": "tipa",
+      "type": "p>p>p",
+      "expand": "or(until($1,$2),and($1,alwaysFuture($1)))",
+      "gloss": "weak until, allowing the second to never happen"
+    },
+    {
+      "word": "tipe",
+      "type": "p>p>p",
+      "expand": "or(since($1,$2),and($1,alwaysPast($1)))",
+      "gloss": "weak since, allowing the second to have never happened"
+    },
+    {
+      "word": "tipo",
+      "type": "e>p>p",
+      "expand": "someTime(lambda(t,and(timeBefore(t,refTime),not(timeBefore(t,shiftBack(refTime,$1))))),$2)",
+      "gloss": "sometime within a preceding duration, including the start but excluding the reference time"
+    },
+    {
+      "word": "tipu",
+      "type": "p>e>p",
+      "expand": "modify($1,lambda(r,timeIn($2,spanOf(r))))",
+      "gloss": "the supplied time or interval lies in the instance span"
+    },
+    {
+      "word": "kepe",
+      "type": "e>p>p",
+      "expand": "not(mustOn($1,$2))",
+      "gloss": "unnecessary on the given basis"
+    },
+    {
+      "word": "kepi",
+      "type": "e>p>p",
+      "expand": "mustOn($1,not($2))",
+      "gloss": "prohibited on the given basis"
+    },
+    {
+      "word": "mipi",
+      "type": "p>p",
+      "expand": "almost(complete($1))",
+      "gloss": "almost finish"
+    }
+  ]
+}

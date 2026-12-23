@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suli · 素理语</title>
+<link rel="icon" href="assets/Suli-icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><a class="home" aria-label="素理语首页" href="../index.html?lang=zh"><img src="assets/Suli-logo.svg" alt="Suli"></a><span>素理语</span></div>
+  <nav aria-label="主导航"><button id="navLab" aria-controls="lab" aria-current="page">解析器</button><button id="navLex" aria-controls="lex">词典</button><button id="navGuide" aria-controls="guide">语法速查</button></nav>
+</div></header>
+<main class="wrap">
+<section id="lab">
+  <div class="headline"><h1 id="heading">句子解析</h1>
+    <div class="samples"><select id="examples" aria-label="切换例句"></select><button id="prev" aria-label="上一例" title="上一例">‹</button><button id="next" aria-label="下一例" title="下一例">›</button></div>
+  </div>
+  <div class="panel compose">
+    <label class="sr" for="source" id="prompt">输入素理语</label>
+    <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off" rows="2" placeholder="输入素理语，或从上方选择例句"></textarea>
+    <div class="toolbar">
+      <label><input type="checkbox" id="passage"> 语篇</label>
+      <button class="plain" id="settingsButton" aria-controls="settings" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>解析设置</button>
+      <button class="plain" id="toolsButton" aria-controls="tools" aria-expanded="false">书写工具</button>
+      <button class="primary" id="parse">解析 <span>↵</span></button>
+    </div>
+    <div id="settings" class="drawer" hidden>
+      <div class="actions"><span id="mode">一般语义</span><div id="mods"></div></div>
+      <div class="actions"><label><input type="checkbox" id="strict"> 严格检查</label><label><input type="checkbox" id="fragment"> 允许片段</label><label title="逐句交替 A 和 B，启用交际、逻辑和语篇"><input type="checkbox" id="alternate"> 双人轮换</label></div>
+      <div class="hint">语篇用句号、叹号、ne 或换行分句。Shift + Enter 插入换行。</div>
+      <div id="quick" aria-label="专题例句"></div>
+    </div>
+    <div id="tools" class="drawer" hidden>
+      <div class="actions"><button id="quote" title="为选中的原文加上引号">加引号</button><button id="complete">规范书写</button><span id="literal-tools" hidden><button id="written">书面引文</button><button id="oral">口语引文</button></span></div>
+    </div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div id="error" role="alert"></div>
+    <section class="panel analysis">
+      <div class="formulaBlock">
+        <div class="row"><h2>逻辑表达式 <small id="sort"></small></h2><label class="hint"><input id="compact" type="checkbox"> 简写</label><button id="copy" class="plain">复制</button></div>
+        <div id="formula"></div>
+        <div id="inferred" class="hint"></div>
+      </div>
+      <div class="split">
+        <div><h2>分词与词义</h2><div id="tokens"></div></div>
+        <div><h2>句法树 <small>中心项在前</small></h2><div id="tree"></div></div>
+      </div>
+      <details id="detail"><summary>解析细节</summary>
+        <pre id="brackets"></pre><div id="general"></div><div id="notation" class="hint"></div><div id="refs"></div>
+        <details id="derivations" hidden><summary>组合定义</summary><pre id="rules"></pre></details>
+        <details id="raw"><summary>结构化结果 · JSON</summary><pre id="json"></pre></details>
+      </details>
+    </section>
+    <section id="dialog" class="panel" hidden><h2>话语记录</h2><div id="turns"></div><p id="pending" role="status"></p></section>
+  </div>
+</section>
+<section id="lex" hidden>
+  <div class="headline"><h1>实词词典 <small id="count"></small></h1><button id="register">＋ 登记与导入</button></div>
+  <details class="add panel" id="editor"><summary>登记实词或算子</summary>
+    <div class="actions"><span>试填</span><button id="hash">X#Y=Z</button><button id="linear">(X+1)×3=Y</button><button id="square">平方</button><button id="but">且非</button><button id="third">新模组</button></div>
+    <div class="actions"><span>元语言</span><button id="viewset">① 设置视角</button><button id="viewread">② 读取视角</button><button id="jointext">拼写原文</button><button id="newact">交际词</button></div>
+    <form id="add">
+      <select id="saved" aria-label="编辑已登记词"><option value="">新建词条</option></select>
+      <div class="pair"><label>词形<input required id="word" placeholder="kupo"></label><label>类型<input id="type" placeholder="留空推断"></label></div>
+      <input id="gloss" placeholder="中文释义（可选）" aria-label="新词释义">
+      <input id="target" placeholder="目标封装词（仅 R 可填，如 hefa）" aria-label="目标封装词">
+      <label>解释方式<select id="kind"><option value="plain">普通词</option><option value="formula">中缀公式</option><option value="expand">组合展开式</option><option value="op">沿用解释码</option><option value="call">新符号 · 函数</option><option value="infix">新符号 · 中缀</option><option value="constant">新符号 · 常量</option></select></label>
+      <div id="special" hidden>
+        <label>模组<input id="mod" list="moduleNames" placeholder="logic、math、speech 或自定名称"></label><datalist id="moduleNames"></datalist>
+        <label><span id="rulelabel">展开式</span><input id="rule" spellcheck="false" placeholder="mul($1,$1)"></label>
+        <p class="hint" id="rulehint"></p>
+        <details><summary>查可复用的解释码</summary><select id="codes" aria-label="可用解释码"></select><button type="button" id="fill">填入所选解释码</button></details>
+      </div>
+      <div class="actions"><button id="preview" type="button">试解析</button><button class="primary">保存</button><button id="remove" type="button" disabled>删除</button></div>
+      <p class="hint">试解析会临时开启对应模组。保存后到解析器的“解析设置”里勾选模组，即可切换一般式和展开式。</p>
+    </form>
+    <div class="actions"><button id="import">导入 JSON 或模组</button><input type="file" id="file" hidden accept=".json,application/json"><button id="export">导出自定义词</button><button id="download">下载模组模板</button></div>
+    <details class="help"><summary>怎样写新定义</summary>
+      <p>① 填合法词形和类型。X、Y、Z 分别是第 1、2、3 项，更多项写 $4、$5。e 表示项，p 表示命题，a 表示言语行为。</p>
+      <p>② 选“中缀公式”，输入模组名和公式。比如 e&gt;e&gt;e&gt;p 配 X#Y=Z。新符号 # 默认表示一个二元函数，等号形成命题。</p>
+      <p>③ 可用括号、整数、函数调用、forall(x,…)、exists(x,…) 和 lambda(x,…)。试解析会显示规范展开式。保存后勾选该模组。</p>
+      <p>④ 自定义模组名会生成新开关。若还要把句中的数字显示成 1、2、3，请同时勾选 math。</p>
+      <p>⑤ 试用视角时，先点“① 设置视角”并保存，勾选 view。再点“② 读取视角”和“试解析”。内层视角覆盖外层，离开内层后恢复原值。</p>
+      <p>get(k) 读当前项，with(k,X,Y) 在 Y 内把 k 设为 X，outer(k,Y) 在上一层解释 Y。scope(X) 限制新回指，spell(text,X,"-",Y) 拼原文，spell(base16,X,Y) 拼十六进制数码。</p>
+    </details>
+    <p id="status" role="status"></p>
+  </details>
+  <div class="panel vocab">
+    <div class="lookup"><input id="query" type="search" placeholder="搜索词形、符号、释义、类型或助记来源" aria-label="查询词典"><select id="group" aria-label="词典分类"><option value="">全部分类</option></select><label class="hint"><input type="checkbox" id="withHint"> 仅看有助记的词</label></div>
+    <div class="hint note"><button id="backToParse" class="plain" hidden>← 返回解析</button>点击词条插入输入区。助记来源包括语言比对、词形规律和联想，未记录的标为 —。</div>
+    <div class="colhead"><span>词形</span><span>类型</span><span>符号与释义</span><span>助记来源</span></div>
+    <div id="words"></div>
+  </div>
+</section>
+<section id="guide" hidden>
+  <div class="headline"><h1>语法速查</h1></div>
+  <div class="grid">
+<details><summary>01　读音与词界</summary><p>五个元音 a e i o u，十四个辅音 p b t d k g m n s f h l w y。w 读 [w]，y 读 [j]。w、y 起首的根读一拍，其他实词根读两拍。复合词以 n 连接各根。</p><code>wi poda yu　我看见你</code></details>
+    <details><summary>02　中心项排第二</summary><p>na 开组，ni 闭组。一项独立。两项 A B 读作 B(A)，三项 A B C 读作 B(A,C)。每个组用同一条规则。ni 优先关闭最近的 na。没有待闭的组时，它收起本句此前的全部项，至少两项，后面还须有新项。句末可省连续的 ni。</p><code>wi poda yu ni febi　我曾见过你</code></details>
+    <details><summary>03　实体与关系实例</summary><p>e 包含物体和关系实例。普通谓词填满后产生实例描述。fohi 附加性质，meba 附加二元关系，gami 提取实例供计数或指称。</p><code>na bobe mela ni fohi pabi　这个昨天是苹果</code></details>
+    <details><summary>04　命题有自己的作用域</summary><p>p 为命题。goko 否定，migi 表可能，lohu 表必然。febi 和 gegu 分别表示过去或将来某时。把实例修饰放在这些运算里面。</p><code>na yu biye ni migi　你可能在睡觉</code></details>
+<details><summary>05　量化与辖域</summary><p>完整命题的实体位置可直接用性质，默认补 tomi。普通量词按参数顺序从外到内解释。hiso、kimi、puha、faga 的量化目标会自动用 hefa 包成描述。展开组合定义可看语义输入。</p><code>wi hiso habiufagi　我画了两只蝴蝶</code></details>
+    <details><summary>06　读公式</summary><p>N 是性质，R 是二元关系，Q 是广义量词。⟨φ⟩ 表示命题内容。实体词和命题词的 ° 都标示隐藏的实例，JSON 始终保留完整逻辑树。</p><code>mela°(x) ≡ ∃r mela(r,x)</code></details>
+    <details><summary>07　回指与驴句</summary><p>liyu 为先行词指定代词。语篇用句号、叹号、ne 或换行分句。条件句前件引入的对象可在后件使用，整句结束后不可再用。tehu 取每一头，mufo 取至少一头。</p><code>wi poda na gatu liyu hoti ne hoti biye.</code></details>
+    <details><summary>08　时体情态</summary><p>先形成动作，再从内到外叠加进行体 dofu、曾经 febi、据说 luma 等。持续时长用 meba seda 指向一次实例。</p><code>na na wi mamo ni dofu ni febi</code></details>
+    <details><summary>09　数字</summary><p>0 至 9 依次读 lata、tame、fagi、kayo、sahu、musa、buwe、sumi、lugo、dulu。lali 拼接数字，bepa 放小数点。开启 math 可显示数值。</p><code>kayo bepa na lata lali musa　3.05</code></details>
+    <details><summary>10　数学</summary><p>所有运算仍以第二项为中心。sado 加，tayu 减，guge 乘，sidi 除。用组明确先后。U 是 e → e，sefi 构造函数，mobe 应用函数。</p><code>na fagi sado kayo ni losa musa</code></details>
+    <details><summary>类型推断</summary><p>未登录词按本次出现的位置推断。每个普通实词都有隐含实例。下例的中心词 kupo 接三个实体，生成命题。取消简写可查看 r。</p><code>wi kupo yu bobe</code></details>
+    <details><summary>原话与名称</summary><p>「 」内的文字作为一个实体，允许换行和嵌套。lume 报告原话。famo 取得名字所指，fusa 表示具有某名称，defo 另接语言。人名、地名和语言名都可这样处理。</p><code>oLuma pifi</code></details>
+<details><summary>文本和借用</summary><p>eLuma 指文本，oLuma 取其所指，aLuma 借作普通词。其他长度或多段以 nu 起首，末尾标用途。原样外语使用成对界标。</p><code>oLuma lume 「wi biye」</code></details>
+    <details><summary>笑声与独立感叹</summary><p>Haha! 表示笑声。Wi lafi. 表示我笑。独立短式 ha（笑）、a（惊讶）、ya（恍然）、wa（赞叹）后紧接句号或叹号。句内的 ya 和 wa 仍是工具和地方。</p><code>Ha! Wi lafi. Wa!</code></details>
+    <details><summary>可能与必然</summary><p>一般情态用 migi、lohu。明说依据用 bali、paku。根据已知信息用 tafi、kafu。每对前者表可能，后者表必然。</p><code>na oLuma lofi ni bali na oToma biye</code></details>
+    <details><summary>间接引语</summary><p>sewi 引入说话者和命题。somo 还标明听者。同时开启 speech 时，wi 和 yu 仍指根话轮说者和听者，fami 和 fahu 指本层原说话者与原听者。</p><code>na 「Luma」 famo ni somo na 「Toma」 famo ni na fami poda fahu</code></details>
+    <details><summary>转述的时间、地点与层次</summary><p>fata 和 fawa 取原发话时刻、地点。给出发话实例后，hemi、hehu、heta、hewa 依次取说者、听者、时刻、地点。feso 表示原发话的次日。beho 向外取一层。引文里的代词保持原文，转述里的标记只在内部有效。</p><code>na 「Luma」 famo ni sewi na na fami meka fawa ni feso</code></details>
+    <details><summary>参照时间</summary><p>mufe 是叙述者发话时间 S。saka 读取本层参照时间。pele 在指定时间判断整句，bule 表示一个实例截至参照时间的已历时长。</p><code>fiwa pele na na wi mamo ni bule na kayo dili</code></details>
+    <details><summary>阶段与情态</summary><p>mage 已经，seko 仍然，gewo 尚未，mese 不再。PRE 前项是预设，后项是断言。bali、paku 接情态依据和命题，lofi 取得某人的知识依据。</p><code>na na 「Luma」 famo ni lofi ni bali na na 「Toma」 famo ni biye</code></details>
+    <details><summary>言语行为 · speech</summary><p>p 是命题，a 是言语行为。裸命题在顶层默认断言。biye duwo 发出指令，bumi 报告该指令，lume 引用原文。勾选“双人轮换”可逐句切换 A、B。</p><code>biye suya. muwi.</code></details>
+    <details><summary>交际人称 · speech</summary><p>wi 我，yu 你。hiyu 包含听者，hiwi 排除听者，huyu 指你们。开启双人轮换可观察两轮的指称变化。</p><code>hiwi poda huyu. hiwi poda huyu.</code></details>
+    <details><summary>提问与回应</summary><p>pepu 询问真假，pahe 询问满足性质的对象。lewe 肯定原命题，gihu 否定，fimo 只表示收到。dola 提供对象作为答案。话语记录会列出匹配目标和承诺。</p><code>na ye fupe biye ni pahe. na 「Luma」 famo ni dola.</code></details>
+    <details><summary>给新关系加词</summary><p>登记 kupo，类型选 R 或 e&gt;e&gt;p，就能挂接一个自定义关系。词形决定逻辑符号，中文释义只辅助阅读。</p><code>na wi soma bobe ni meba kupo kowa</code></details>
+    <details><summary>登记算子</summary><p>在词典页展开“登记与导入”，选“平方”试填。类型 e&gt;e 接收一个实体，mul($1,$1) 将它与自身相乘。试解析后保存，再勾选 math 看结果。</p><code>kayo kupo　→　(3 × 3)</code></details></div>
+</section>
+</main>
+<footer class="wrap"><span>Simple in Use, Logical in Interpretation</span><span>用之简，解之严</span></footer>
+<script src="syntax.js"></script><script src="operators.js"></script><script src="discourse.js"></script><script src="infix.js"></script><script src="metalanguage.js"></script><script src="registry.js"></script><script src="tam.js"></script><script src="speech.js"></script><script src="semantics.js"></script>
+<script src="symbols.js"></script><script src="mnemonics.js"></script><script src="lexicon.js"></script><script src="examples.js"></script><script src="editor.js"></script><script src="app.js"></script>
+
+</body></html>

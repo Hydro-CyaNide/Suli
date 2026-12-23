@@ -1,0 +1,169 @@
+# 从一句话读懂 Suli
+
+打开 [解析器](Suli.html)，在“解析设置”中保留逻辑和数学两个模组。下列每个灰框都可以复制到输入区。多句时选择“语篇”，对话时再到“解析设置”选“双人轮换”。
+
+## 1　谁看见谁
+
+~~~text
+wi poda yu
+~~~
+
+wi 表示我，yu 表示你，poda 表示看见。把第一项和第三项交换，得到 yu poda wi，表示你看见我。两句的中心都是 poda。解析器把中心写在树的最前面，所以第一句显示为 (poda wi yu)。
+
+把句子缩到 wi poda，剩下的是“我看见的”这一性质，等待一个对象。要明确说“我看见了某物”，可以把 silo 放到最后。严格模式下查看未填满的表达式，需选“允许片段”。
+
+## 2　把一组放到一个位置上
+
+~~~text
+wi poda na gatu tomi ni
+~~~
+
+先读组内。gatu 表示猫，tomi 表示至少有一个。整个组在原来 yu 的位置，得到“我看见至少一只猫”。这组也可以放在句首。
+
+~~~text
+na gatu tomi ni biye
+~~~
+
+biye 表示睡觉。这里整组 gatu tomi 在句首，可以省去开头的 na，写成 `gatu tomi ni biye`。也可以紧缩为 `gatuitomi biye`，或按下一节的存在量化规则直接说 `gatu biye`。
+
+### 从句首收起一组
+
+~~~text
+wi poda yu ni febi
+~~~
+
+先读 wi poda yu（我看见你）。读到 ni 时没有待闭的 na，就把前面这一整段收为一项。后面的 febi 作用于整段，得到“我曾见过你”。这种读法叫句首回括。它保留原有的第二项作中心规则。
+
+~~~text
+wi poda yu ni febi ni goko
+wi poda yu ni goko ni febi
+~~~
+
+第 1 句先说“曾见过”，再否定，意思是“我从没见过你”。第 2 句先说“没看见”，再放到过去某一时刻。比较解析器的第 14、15 例，留意否定号的位置。
+
+~~~text
+wi poda yu ni sala na yu poda wi
+~~~
+
+这句话两端各省了一个括号，意思是“我看见你，你也看见我”。中间的 na 标出后半组从哪里开始。ni 遇到未闭的 na 要先关闭它。只有回括时才要求前面至少有两项，后面还要有新项。一个已经收好的组算一项。
+
+长句也可以保留开头的 na 来提示听者。想检查分组，可展开“解析细节”对照补全形式。要把输入改写为完整的规范形式，选择“书写工具”里的“规范书写”。
+
+## 3　看懂量词的范围
+
+~~~text
+na ye tehu ni soma na buku tomi
+~~~
+
+ye 是人，tehu 表示每一个，soma 是阅读，buku 是书。每个人都读至少一本书。每个人选的书可以不同。
+
+~~~text
+na buku tomi ni na soma tife ni na ye tehu
+~~~
+
+tife 交换阅读关系的两个位置。把“有一本书”放在前面，得到“有一本书，人人都读它”。可以在解析器中对照第 1、2 例的 ∀ 与 ∃，从最外层向里读。
+
+### 短句与画面
+
+~~~text
+fuli fula
+~~~
+
+fuli 表示鸟，fula 表示飞行。两者合起来说“有鸟在飞”。若想说“每只鸟都飞”，可写成 `fuliutehu fula`。
+
+~~~text
+gatu lufu fisa                有猫吃鱼。
+gatuigefa lufu fisa           猫这一类有吃鱼的习性。
+gatuitehu lufu fisa           每只猫都吃鱼。
+~~~
+
+第一句的猫和鱼都可以补上 tomi，仍表示同一件事。第二句用 gefa 说一类事物的特征，允许有例外。第三句用 tehu，要求每只猫都符合。单独说 wi lufu 还没有给出食物，整句需要另加一项。比如 wi lufu fisa 表示我吃鱼。
+
+~~~text
+wi poda habiufagi             我看见两只蝴蝶。
+wi hiso habiufagi             我画了两只蝴蝶。
+habi fagi na wi hiso          有两只蝴蝶是我描绘的原型。
+~~~
+
+同一只真实蝴蝶可以在画上出现两次。第二句数画面中的形象。第三句数实际对象。若想说画的就是眼前这只，用 wi hiso bobe。miso 仍可单独表示绘画活动。要明说画了两条龙，可以用 wi hiso hobiufagi。
+
+寻找、需要和设计也能直接接数量目标。wi kimi habiufagi 说目标是找到两只蝴蝶。habi fagi na wi kimi 则先指出实际有两只被我寻找的蝴蝶。前者不推出现实中真有，后者不保证找到。一般目标写在动词后，给定对象直接用名字或代词。要指定数量在外层算，把量词放在整个性质前面。
+
+在解析细节中展开“组合定义”可以查看补入的 tomi 和 hefa。前者表示至少有一个，后者把数量放进描述。未登记的借词如要用作性质，要保留明确给出类型的词。
+
+## 4　在同一次动作上添加细节
+
+~~~text
+na wi koti bobe ni meba fubu belo
+~~~
+
+先说“我切这个”。meba 把后面的关系和对象加在同一次切割上，fubu 是工具关系，belo 是那个东西。整句表示我用那个东西切这个。取消“简写”，找到切割和工具关系共同使用的实例变量 r。还可以再把整句括起来，用 meba fudo kowa 说明这次切割发生在这里。
+
+## 5　让听者知道下一句指谁
+
+~~~text
+wi poda na gatu liyu hoti ne hoti biye.
+~~~
+
+ne 标明句界，效果与句号相同。口语也可以用长停顿结束一句。这里 ne 同时补齐上一组省去的 ni。
+
+liyu 引入满足条件的个体，并用 hoti 标记它。下一句的 hoti 取回同一只猫。若第一句改用 gatu tomi，存在量化仍然成立，但没有给第二句留下这个标记。严格模式会指出找不到绑定者。更多作用域边界见规范 §4。
+
+回指标签有六个。先念 ho，接上一至六的首辅音 t、f、k、s、m、b，奇数收 i，偶数收 u。标签只区分对象，随时可以直接用丁 hosu。
+
+| 甲 | 乙 | 丙 | 丁 | 戊 | 己 |
+|---|---|---|---|---|---|
+| hoti | hofu | hoki | hosu | homi | hobu |
+
+~~~text
+wi poda na gatu liyu hoti.    我看见一只猫。
+wi poda na fisa liyu hofu.    我看见一条鱼。
+hoti lufu hofu.               那只猫吃那条鱼。
+~~~
+
+说到交谈双方，单数用 wi、yu。打开交际模组后，hiwi 指我方，不含你。hiyu 把你也算进来。huyu 指你们。例如 hiwi poda huyu 表示“我们看见你们”。这些人称词随话轮取值，不需要先用 liyu 引入。
+
+## 6　区别原话和转述
+
+~~~text
+oLuma lume 「wi biye」
+~~~
+
+露玛说出了“wi biye”这段原话。引文里的人称保留在文本中。
+
+~~~text
+oLuma sewi na fami biye
+~~~
+
+露玛说她自己在睡觉。这里报告的是一个命题，fami 在报告内部取原说者。查看树和公式，可以看到第一句保留 Text，第二句则组合了一个睡觉的命题。
+
+原话中的说者、听者、时刻、地点依次用 fami、fahu、fata、fawa。要查一次已知的发话，把第一音节换成 he。例如给昨天的一次发话留下标记，再取它的说者。
+
+~~~text
+na na oLuma lume 「hi」 ni gami ni liyu hoti pabi.
+na hoti hemi ni losa oLuma.
+~~~
+
+转述的内容也可以包含推测。oLuma somo oToma na na fami poda fahu ni tafi 意为露玛告诉托玛，据已知信息，自己可能看见了对方。把 tafi 改成 kafu，就变成根据同样的信息判断自己一定看见了对方。
+
+## 7　问一句，接一句
+
+~~~text
+na ye fupe biye ni pahe. oLuma dola.
+~~~
+
+开启“双人轮换”。第一人问谁在睡觉，另一人回答露玛。fupe 要求同一个对象既是人又在睡觉。pahe 用这一性质提问，dola 提供一个对象作答。展开“话语记录”，检查第二轮回应了哪一轮，以及答话人承诺的命题。
+
+## 8　把同一规则用于数学
+
+~~~text
+na fagi sado kayo ni losa musa
+~~~
+
+左组是二加三，losa 表示相等，musa 表示五。仍旧由第二项决定如何组合，括号决定运算顺序。解析器打印等式，不计算或证明等式。关闭数学模组，再观察数词和加法怎样回到一般解释。
+
+进一步阅读可从 [规范](SULI.md) §3 的类型与实例入手，或在 [例句集](EXAMPLES.md) 中选择对应主题。
+
+## 笑声和感叹
+
+`Haha!` 表示笑声，`Wi lafi.` 表示我笑。独立感叹也可写成 `Ha!`（笑）、`A!`（惊讶）、`Ya!`（恍然）和 `Wa!`（赞叹）。短式后紧接句号或叹号。比较 `Wa!` 和 `Bobe wa.`，后一句说这是一个地方。

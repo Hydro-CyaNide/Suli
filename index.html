@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suli · 素理语</title><link rel="icon" href="zh/assets/Suli-icon.svg">
+<style>
+*{box-sizing:border-box}html{background:#f4f8fe;color:#172f56;font:16px/1.55 "Segoe UI",Arial,"Microsoft YaHei",sans-serif}body{margin:0}a{color:#204f9b;text-decoration:none}a:hover{text-decoration:underline}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid #ec9d36;outline-offset:4px}
+.wrap{width:min(1090px,91%);margin:auto}header,footer,.links,.switch,.brand,.primary,.cta{display:flex;align-items:center}header,footer{justify-content:space-between}header{padding:24px 0;border-bottom:1px solid #d2e0f1}.brand{gap:18px;color:#224071}.brand img{width:122px;display:block}.brand span{padding-left:18px;border-left:1px solid #b9cde7;letter-spacing:.09em}.switch{border-radius:40px;padding:4px;background:#e3edfc}.switch button{border:none;background:none;cursor:pointer;padding:8px 17px;border-radius:28px;color:#20427a;font-weight:600;line-height:1.4;font-family:inherit;font-size:14px}.switch [aria-pressed=true]{background:white;box-shadow:0 2px 6px #163f8215;color:#142d5d;font-weight:bold}
+.primary{justify-content:space-between;gap:5%;padding:55px 0 48px}.intro{width:51%}h1,h2,h3,p{margin:0}h1{font:500 clamp(35px,3.94vw,49px)/1.11 Georgia,"Songti SC",SimSun,serif;color:#173973;letter-spacing:-.035em}html[lang^=zh] h1{letter-spacing:.03em;line-height:1.33;font-weight:600}.intro p{font-size:17px;max-width:31em;color:#435b7a;margin:22px 0 25px}.cta,.links{gap:13px;flex-wrap:wrap}.cta a{background:#1e478f;color:white;padding:12px 22px;border-radius:8px;font-weight:600}.cta a+a{background:white;color:#1a4287;border:1px solid #c4d5eb}.demo{background:white;border:1px solid #d8e4f4;box-shadow:0 12px 34px #12356809;border-radius:18px;width:44%;padding:30px 26px;display:block;color:#233f6e}.demo:hover{text-decoration:none;border-color:#92aede}.demo div{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;align-items:center;margin-bottom:23px}.demo span{display:grid;gap:10px;padding:10px 0;color:#49617f;font-size:14px}.demo b{font:normal clamp(24px,3.2vw,39px)/1 Georgia;color:#143a77}.demo span:nth-child(2){background:#e7f0ff;border-radius:10px;color:#1d509c}.demo span:nth-child(2) b{font-style:italic}.demo strong{display:block;text-align:center;font-size:18px}.demo small{display:block;text-align:center;margin-top:7px;color:#526987;font-size:14px}
+.book{display:grid;grid-template-columns:42% 1fr;align-items:stretch;background:#16376e;color:white;border-radius:16px;overflow:hidden;margin-bottom:38px}.picture{position:relative;min-height:220px;overflow:hidden}.picture img{position:absolute;width:100%;height:auto;top:50%;transform:translateY(-29.5%);left:0}.story{padding:30px 7%}.kicker{font-size:13px;letter-spacing:.11em;color:#b8d3ff;font-weight:600}.book h2{font:500 29px/1.24 Georgia,"Microsoft YaHei",sans-serif;margin:8px 0}.book p{color:#e5eefd}.links{margin-top:18px;gap:21px}.links a{color:white;font-weight:600;border-bottom:1px solid #8eaad3}.links a:hover{text-decoration:none;border-color:white}
+.library{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;padding-bottom:40px}.library h3{font-size:18px;margin-bottom:8px}.library a{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #d5e0f1;gap:10px}.library a:after{content:"↗";color:#7391b6}footer{padding:21px 0 36px;font-size:14px;gap:1em;color:#536b8b;flex-wrap:wrap}
+@media(max-width:770px){header{padding:18px 0}.brand img{width:102px}.brand span{display:none}.switch button{padding:7px 12px}.primary{display:block;padding:34px 0 24px}.intro,.demo{width:100%}.intro p{margin:15px 0}.demo{margin-top:24px;padding:16px 14px}.demo div{margin-bottom:12px}.book,.library{grid-template-columns:1fr}.picture{min-height:0;aspect-ratio:1.82}.story{padding:23px}.library{gap:26px;padding-bottom:12px}.cta a{padding:11px 15px}.book h2{font-size:25px}.links{gap:15px}}
+</style></head>
+<body><div class="wrap"><header><div class="brand"><img src="zh/assets/Suli-logo.svg" alt="Suli"><span id="brand">素理语</span></div>
+<div class="switch" role="group" aria-label="语言 / Language"><button type="button" data-lang="zh" lang="zh-Hans">简体中文</button><button type="button" data-lang="en" lang="en">English</button></div></header>
+<main id="content"></main><noscript><a href="zh/index.html">素理语解析器</a> · <a href="en/index.html">Suli parser</a></noscript>
+<footer><span id="foot"></span><a href="https://github.com/Hydro-CyaNide/Suli">GitHub ↗</a></footer></div>
+<script>
+const buttons=[...document.querySelectorAll('[data-lang]')],main=document.getElementById('content');
+function display(lang){
+ const e=lang==='en',t=(z,a)=>e?a:z,path=lang+'/';
+ document.documentElement.lang=t('zh-Hans','en');
+ document.title=t('Suli · 素理语','Suli · Language and logic');
+ document.getElementById('brand').textContent=t('素理语','Language');
+ document.getElementById('foot').textContent=t('素理语 · 用之简，解之严','Suli · Simple in Use, Logical in Interpretation');
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+ main.replaceChildren(document.getElementById(lang).content.cloneNode(true));
+ main.querySelectorAll('a').forEach(a=>a.setAttribute('href',path+a.getAttribute('href')));
+ main.querySelector('img').src=path+'textbook/Cover.png';
+}
+function current(){let l=new URLSearchParams(location.search).get('lang');if(!l)try{l=localStorage.getItem('suli.home.lang')}catch{}return l==='zh'||l==='en'?l:(navigator.language.toLowerCase().startsWith('zh')?'zh':'en')}
+buttons.forEach(b=>b.onclick=()=>{let l=b.dataset.lang;display(l);try{localStorage.setItem('suli.home.lang',l)}catch{}try{history.replaceState(null,'','?lang='+l)}catch{}});
+</script>
+<template id="zh">
+<section class="primary"><div class="intro"><h1>用之简，解之严。</h1>
+<p>素理语是一门为日常交谈和精确推理设计的辅助语。从短语到整句，同一条规则就能找到中心。试着读一读这四个词。</p>
+<div class="cta"><a href="index.html">打开解析器 →</a><a href="index.html#lex">查词典</a></div></div>
+<a class="demo" href="GUIDE.html"><div><span><b>Wi</b>我</span><span><b>dati</b>给</span><span><b>buku</b>书</span><span><b>yu.</b>你</span></div><strong>我给你一本书。</strong><small>第二项是中心。其余三项依次是给者、物品和接收者。</small></a></section>
+<section class="book"><a class="picture" href="textbook/index.html"><img alt="露玛和米托在雾港"></a><div class="story">
+<div class="kicker">故事教材　/　六幕 · 二十四课</div>
+<h2>雾港的第四盏灯</h2><p>三座塔，四盏灯。一封信在等谁来拆？跟着见习邮差露玛读懂第一句话，点开例句查看每一步推理。</p><div class="links"><a href="textbook/index.html">开始阅读 →</a><a href="textbook/Suli-Story.pdf">教材 PDF</a><a href="textbook/README.html">使用说明</a></div></div></section>
+<div class="library">
+<section><h3>开始学习</h3><a href="GUIDE.html">从一句话读懂素理语</a><a href="cheatsheet.html">双页速查表</a><a href="cheatsheet.pdf">速查表 PDF</a><a href="DAILY.html">日常与网络用语</a><a href="FOUNDATIONS.html">基础概念与表达</a></section>
+<section><h3>查词与例句</h3><a href="LEXICON.html">分类词典</a><a href="LEXICON.tsv">词表下载 · TSV</a><a href="USAGE.html">逐词用例</a><a href="EXAMPLES.html">例句、语篇与对话</a><a href="SOURCES.html">助记来源</a></section>
+<section><h3>规范与工具</h3><a href="specification.html">语言规范与形式语义</a><a href="README.html">工作包指南</a><a href="Suli.html">单文件解析器</a><a href="data/words.json">词典数据 · JSON</a><a href="data/rules.json">解释码与模板 · JSON</a></section>
+</div></template>
+<template id="en">
+<section class="primary"><div class="intro"><h1>Simple in Use,<br>Logical in Interpretation</h1>
+<p>Suli is an auxiliary language for everyday conversation and precise reasoning. One rule takes you from a phrase to a whole sentence. Try these four words.</p>
+<div class="cta"><a href="index.html">Open parser →</a><a href="index.html#lex">Dictionary</a></div></div>
+<a class="demo" href="GUIDE.html"><div><span><b>Wi</b>I</span><span><b>dati</b>give</span><span><b>buku</b>book</span><span><b>yu.</b>you</span></div><strong>I give you a book.</strong><small>The second item is the head. The others name the giver, the gift and the recipient.</small></a></section>
+<section class="book"><a class="picture" href="textbook/index.html"><img alt="Luma and Mito in Fog Harbor"></a><div class="story">
+<div class="kicker">STORY COURSE　/　6 ACTS · 24 LESSONS</div>
+<h2>The Fourth Light in Fog Harbor</h2><p>Three towers. Four lights. Who gets to open the letter? Join Luma on her first shift and open any example to see how it works.</p><div class="links"><a href="textbook/index.html">Start reading →</a><a href="textbook/Suli-Story.pdf">Book PDF</a><a href="textbook/README.html">Reader’s guide</a></div></div></section>
+<div class="library">
+<section><h3>Learn</h3><a href="GUIDE.html">A first sentence</a><a href="cheatsheet.html">Quick reference</a><a href="cheatsheet.pdf">Quick reference PDF</a><a href="DAILY.html">Everyday life online</a><a href="FOUNDATIONS.html">367 basic concepts</a></section>
+<section><h3>Explore</h3><a href="LEXICON.html">Dictionary by topic</a><a href="LEXICON.tsv">Word list · TSV</a><a href="USAGE.html">Usage by word</a><a href="EXAMPLES.html">Examples and dialogues</a><a href="SOURCES.html">Mnemonic sources</a></section>
+<section><h3>Reference</h3><a href="specification.html">Full specification</a><a href="README.html">Package guide</a><a href="Suli.html">Standalone parser</a><a href="data/words.json">Dictionary · JSON</a><a href="data/rules.json">Operator codes · JSON</a></section>
+</div></template>
+<script>display(current())</script></body></html>

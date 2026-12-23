@@ -1,0 +1,1538 @@
+﻿词形	分层	领域	类型	符号或简式	释义	模组	解释码或模板	用例	助记来源
+wi	特殊	交际人称	e		我，根话轮说者	speech	hereI	wi	联想 · 汉语「我」
+yu	特殊	交际人称	e		你，直接行为的受话者，转述中取根听者	speech	hereYou	yu	联想 · 英语 you
+hiyu	特殊	交际人称	e		我们，包含说者和听者	speech	hereWe	hiyu	i＋yu · 我方也有你，包含听者
+hiwi	特殊	交际人称	e		我们，包含说者，排除听者	speech	hereExclusive	hiwi	i＋wi · 我方，不含听者
+huyu	特殊	交际人称	e		你们，以听者为中心的复数群体	speech	hereYouPlural	huyu	u＋yu · 你方，以听者为中心
+hoti	特殊	变量、绑定与回指	e	ref	绑定或回指代词甲	logic+math	var	ye tehu na hoti tete na hoti biye	回指甲 · ho 加 tame（1）的首辅音 t，奇数收 i
+hofu	特殊	变量、绑定与回指	e	ref	绑定或回指代词乙	logic+math	var	ye tehu na hofu tete na hofu biye	回指乙 · ho 加 fagi（2）的首辅音 f，偶数收 u
+hoki	特殊	变量、绑定与回指	e	ref	绑定或回指代词丙	logic+math	var	ye tehu na hoki tete na hoki biye	回指丙 · ho 加 kayo（3）的首辅音 k，奇数收 i
+hosu	特殊	变量、绑定与回指	e	ref	绑定或回指代词丁	logic+math	var	ye tehu na hosu tete na hosu biye	回指丁 · ho 加 sahu（4）的首辅音 s，偶数收 u
+homi	特殊	变量、绑定与回指	e	ref	绑定或回指代词戊	logic+math	var	ye tehu na homi tete na homi biye	回指戊 · ho 加 musa（5）的首辅音 m，奇数收 i
+hobu	特殊	变量、绑定与回指	e	ref	绑定或回指代词己	logic+math	var	ye tehu na hobu tete na hobu biye	回指己 · ho 加 buwe（6）的首辅音 b，偶数收 u
+tete	特殊	变量、绑定与回指	e>p>N	with	把第一项代词绑定到第二项命题，构成性质	logic+math	bind	ye tehu na hoti tete na hoti biye	性质抽象 · 与函数抽象 sefi 对照，代词在前，命题在后
+liyu	特殊	变量、绑定与回指	N>e>Q	intro	引入一个满足性质的对象，第二项给出回指标记	logic	mark	na gatu liyu hoti ni biye	引入对象 · 先说性质，再放回指代词。与 tete 的代词位置不同
+tehu	特殊	量化与定指	N>Q	∀	每个…都…	logic	all	ye tehu biye	—
+gefa	扩展	量化与定指	N>Q		类指。后一性质是前一类的典型特征，允许例外，不要求全称或固定比例。	-	-	gatuigefa lufu fisa	联想 · generic 类指
+fuyu	特殊	量化与定指	N>Q	card(A∩B) > card(A∖B)	严格过半的 A 满足 B，限有限域	logic	most	fuge fuyu mamo	—
+tomi	特殊	量化与定指	N>Q	∃	至少一个…满足…	logic	some	ye tomi biye	—
+sole	特殊	量化与定指	N>Q	¬∃	没有任何…满足…	logic	none	ye sole biye	—
+fako	特殊	量化与定指	N>Q	∃!	恰有一个…满足…	logic	one	ye fako biye	—
+mufo	特殊	量化与定指	N>Q	weakEvery	每个满足限制的对象都有一组见证使主述成立	logic	weakAll	na fama fike dofi na dagi liyu hofu ni ni mufo na hofu na fibo tife	—
+gaya	特殊	量化与定指	N>e	ι	唯一的…，有唯一性预设	logic	the	gatu gaya	—
+mahe	特殊	量化与定指	N	x = x	任意实体，无限制域	logic	universe	mahe tehu na losa lule	—
+silo	特殊	量化与定指	Q	∃	某个实体，不指定类别	logic	some(universe,$1)	wi lufu silo	—
+leye	特殊	量化与定指	N>e>Q	card(…) = n	恰好 n 个 A 满足 B	logic	exact	fuge leye kayo mamo	恰好 e–e
+fida	特殊	量化与定指	N>e>Q	card(…) ≥ n	至少 n 个 A 满足 B	logic	atLeast	fuge fida kayo mamo	下限 i，含界 a
+sowa	特殊	量化与定指	N>e>Q	card(…) ≤ n	至多 n 个 A 满足 B	logic	atMost	fuge sowa kayo mamo	上限 o，含界 a
+gile	特殊	量化与定指	N>e>Q	card(…) > n	多于 n 个 A 满足 B	logic	more	fuge gile kayo mamo	下限 i，不含界 e
+foke	特殊	量化与定指	N>e>Q	card(…) < n	少于 n 个 A 满足 B	logic	fewer	fuge foke kayo mamo	上限 o，不含界 e
+mayu	特殊	量化与定指	N>Q	biga°(card(…))	数量多，比较尺度由上下文给出	logic	@biga(sizeOf(lambda(x,and($1(x),$2(x)))))	gatu mayu biye	—
+lisi	特殊	量化与定指	N>Q	∃ … ∧ tila°(card(…))	有少量，非空且数量小	logic	and(some($1,$2),@tila(sizeOf(lambda(x,and($1(x),$2(x))))))	gatu lisi biye	—
+dumo	特殊	量化与定指	N>e>R>N>e>p	card(…) = m ∧ card(…) = n	参与指定关系的两端分别计数	logic	and(exact($1,$2,lambda(x,some($4,lambda(y,$3(x,y))))),exact($4,$5,lambda(y,some($1,lambda(x,$3(x,y))))))	gatu dumo kayo lufu fisa fagi	—
+sosu	特殊	量化与定指	N>e>R>N>e>p	∃r … card(…) = m ∧ card(…) = n	同一实例内按指定关系的两端分别计数	logic	exists(r,and(exact($1,$2,lambda(x,some($4,lambda(y,expose($3(x,y),r))))),exact($4,$5,lambda(y,some($1,lambda(x,expose($3(x,y),r)))))))	gatu sosu kayo lufu fisa fagi	—
+losa	特殊	真值与同一性	e>e>p	=	与…是同一个体	logic+math	eq	tame losa na fagi tayu tame	—
+goko	特殊	真值与同一性	p>p	¬	并非	logic	not	na wi soma bobe ni goko	—
+sala	特殊	真值与同一性	p>p>p	∧	且	logic	and	mawo sala mifu	且 a–a，与 faye 配对
+boma	特殊	真值与同一性	p>p>p	∨	或，允许两者都真	logic	or	mawo boma mifu	或 o–a，与 dose 配对
+tufa	特殊	真值与同一性	p>p>p	→	若前项则后项	logic	if	mawo tufa mifu	条件组 u–a
+mipe	特殊	真值与同一性	p>p>p	↔	当且仅当	logic	iff	mawo mipe mifu	等价 i–e，与 liwa 配对
+komi	特殊	真值与同一性	p	⊤	恒真	logic	truth	komi	—
+sewa	特殊	真值与同一性	p	⊥	恒假	logic	falsehood	sewa	—
+liwa	特殊	真值与同一性	p>p>p	⊕	异或，恰好一项成立	logic	xor	mawo liwa mifu	异或 i–a，与 mipe 配对
+faye	特殊	真值与同一性	p>p>p	↑	与非，二者不全为真	logic	nand	mawo faye mifu	与非 a–e，与 sala 配对
+dose	特殊	真值与同一性	p>p>p	↓	或非，两项都不成立	logic	nor	mawo dose mifu	或非 o–e，与 boma 配对
+sude	特殊	真值与同一性	p>p>p	¬Y → X	A 除非 B，若非 B 则 A	logic	unless	mawo sude mifu	条件组 u–e
+muli	特殊	真值与同一性	p>p>p	□→	反事实条件，若 A 本会 B	logic	counter	mawo muli mifu	条件组 u–i
+fupe	特殊	性质与关系操作	N>N>N	A(x) ∧ B(x)	同时具有两种性质	logic	intersect	wi na ye fupe pifi	—
+tife	特殊	性质与关系操作	R>R	R(y,x)	互换二元关系的两个论元	logic	flip	wi na poda tife ni yu	—
+sise	特殊	性质与关系操作	N>N	¬A(x)	性质的补集	logic	complement	bobe na mela sise	—
+fike	特殊	性质与关系操作	N>R>Q>N	A(x) ∧ Q(R(x))	限定 A，A 与量化对象存在指定关系	logic	restrictRel	na fama fike dofi na dagi tomi ni ni tehu mamo	—
+taso	特殊	性质与关系操作	N>N>N	A(x) ∨ B(x)	两种性质至少满足一种	logic	unionProp	wi na ye taso pifi	—
+bewi	特殊	性质与关系操作	N>N>N	A(x) ∧ ¬B(x)	满足前一性质但不满足后一性质	logic	diffProp	wi na ye bewi pifi	—
+kahu	特殊	性质与关系操作	R>R>R	R(x,y) ∧ T(x,y)	同一对对象同时满足两个关系	logic	relAnd	wi na guhe kahu puti ni yu	—
+mudu	特殊	性质与关系操作	R>R>R	∃z (R(x,z) ∧ T(z,y))	关系顺接，先满足前一关系再满足后一关系	logic	relThen	wi na guhe mudu puti ni yu	—
+lule	特殊	性质与关系操作	R>N	R(x,x)	关系作用于自身	logic	self	wi na puti lule	—
+fohi	特殊	实例操作	p>N>p	D(r) ∧ B(r)	用一个性质限定同一实例	logic	modify	na wi fiti ni fohi dayo	—
+meba	特殊	实例操作	p>R>e>p	D(r) ∧ H(r,z)	把同一实例作为关系的第一项	logic	relate	na wi mamo ni meba fudo kowa	—
+gami	特殊	实例操作	p>N	λr.D(r)	取原谓述的实例作为量化或指称对象	logic	expose	na mifu gami ni tomi pabi	—
+sewi	特殊	命题报告	e>p>p		转述，说者／命题	logic	report	bobe sewi na fami biye	—
+somo	特殊	命题报告	e>e>p>p		告诉，说者／听者／命题	logic	tell	bobe somo belo na fami poda fahu	—
+mema	特殊	命题报告	e>p>p		询问是否成立，说者／命题	logic	report	bobe mema na fami biye	—
+tawo	特殊	命题报告	e>p>p		请求使之成立，说者／命题	logic	report	bobe tawo na fami biye	—
+godu	特殊	命题报告	e>p>p		承诺使之成立，说者／命题	logic	report	bobe godu na fami biye	转述承诺 · 与直接承诺 goda 同用 god 开头
+sugu	特殊	命题报告	e>e>p>p		命令，命令者／受命者／命题	logic	tell	bobe sugu belo na fami poda fahu	—
+fami	特殊	转述与指称	e		原说话者	logic	speaker	bobe sewi na fami biye	转述 · fa 读本层原话，mi 取说者，i 呼应 wi
+fahu	特殊	转述与指称	e		原听者，未明说时保留听者项	logic	listener	bobe somo belo na fahu biye	转述 · fa 读本层原话，hu 取听者，u 呼应 yu
+fata	特殊	转述与指称	e		原发话时刻	logic	speechTime	bobe sewi na fata pele na bobe biye	转述 · fa 读本层原话，ta 取时刻，t 联想时间 T
+fawa	特殊	转述与指称	e		原发话地点	logic	speechPlace	bobe sewi na fami fudo fawa	转述 · fa 读本层原话，wa 取地点，wa 地方
+keki	特殊	转述与指称	e		原发话实例	logic	speechEvent	bobe sewi na keki fudo kowa	—
+beho	特殊	转述与指称	e>e		在上一级转述语境中取该项	logic	outerSpeech	bobe sewi na belo sewi na na fami beho ni biye	—
+kali	特殊	转述与指称	p>p		原发话前一天某时	logic	onDayBefore	bobe sewi na mawo kali	第二辅音 l 提示前一天，从原话看。与 malo 配对
+lihi	特殊	转述与指称	p>p		原发话当天某时	logic	onSameDay	bobe sewi na mawo lihi	第二辅音 h 提示当天，从原话看。与 luhe 配对
+feso	特殊	转述与指称	p>p		原发话后一天某时	logic	onDayAfter	bobe sewi na mawo feso	第二辅音 s 提示后一天，从原话看。与 sasi 配对
+hemi	特殊	转述与指称	e>e	Speaker	取指定发话实例的说者	logic	ofSpeaker	na na na bobe lume 「hi」 ni gami ni gaya ni hemi	转述 · he 查给定发话，mi 取说者，i 呼应 wi
+hehu	特殊	转述与指称	e>e	Addressee	取指定发话实例的听者	logic	ofAddressee	na na na bobe lume 「hi」 ni gami ni gaya ni hehu	转述 · he 查给定发话，hu 取听者，u 呼应 yu
+heta	特殊	转述与指称	e>e	Time	取指定发话实例的时刻	logic	ofTime	na na na bobe lume 「hi」 ni gami ni gaya ni heta	转述 · he 查给定发话，ta 取时刻，t 联想时间 T
+hewa	特殊	转述与指称	e>e	Place	取指定发话实例的地点	logic	ofPlace	na na na bobe lume 「hi」 ni gami ni gaya ni hewa	转述 · he 查给定发话，wa 取地点，wa 地方
+telo	特殊	时间对象与实例	e>e	τ	取给定关系实例的时间范围	logic	spanOf	na na na wi mamo ni gami ni gaya ni telo	—
+kawo	特殊	时间对象与实例	e>e>e	Interval	由起点与终点构成左闭右开区间	logic	interval	fiwa kawo lifa	—
+meha	特殊	时间对象与实例	e>e	SameDay	取给定时刻所在的日历日	logic	sameDay	mufe meha	—
+doga	特殊	时间对象与实例	e>e>e		从第一项时间向前回溯第二项时长	logic	shiftBack	saka doga na kayo daya	—
+miyo	特殊	时间对象与实例	e>e>e	Shift	从第一项时间向后推移第二项时长	logic	shift	mufe miyo na fagi dili	—
+kuga	特殊	时间对象与实例	p>e>p	In(τ(r), I)	同一实例的整个时间范围在给定区间内	logic	inInterval	na wi taha ni kuga na mufe meha	—
+bule	特殊	时间对象与实例	p>e>p	Elapsed(r,T,d)	同一实例截至参照时已持续给定时长	logic	elapsed	na wi mamo ni bule na kayo dili	—
+fiwa	基础	时间对象与实例	e		昨日某时，语境指定的昨日某一时刻	-	-	fiwa	—
+lifa	基础	时间对象与实例	e		明日某时，语境指定的明日某一时刻	-	-	lifa	—
+mowa	基础	时间对象与实例	R		早于（时间参照甲／时间参照乙）。甲早于乙。区别实例次序。	-	-	bobe mowa belo	—
+pabi	基础	时间对象与实例	N		在昨天，实例发生或成立于昨天	-	-	bobe pabi	—
+milu	基础	时间对象与实例	N		在今天，实例发生或成立于今天	-	-	bobe milu	—
+luye	基础	时间对象与实例	N		在明天，实例发生或成立于明天	-	-	bobe luye	—
+sawa	基础	时间对象与实例	N		在前天，实例发生或成立于前天	-	-	bobe sawa	—
+gale	基础	时间对象与实例	N		在后天，实例发生或成立于后天	-	-	bobe gale	—
+masa	基础	时间对象与实例	N		时间点，不带持续长度的时刻	-	-	bobe masa	印尼语 masa · 此处指时间点
+sahe	基础	时间对象与实例	N		时间区间，按两端及开闭条件区分	-	-	bobe sahe	—
+diha	基础	时间对象与实例	N		参照时刻，用作参照的时间点，不必等于发话时	-	-	bobe diha	—
+febi	特殊	时态与时序	p>p	∃t < T	早于当前参照时间的某时	logic	past	na wi soma bobe ni febi	f 起头，和 fabe 一样向过去看。与 gegu 配对
+gegu	特殊	时态与时序	p>p	∃t > T	晚于当前参照时间的某时	logic	future	na wi soma bobe ni gegu	—
+moti	特殊	时态与时序	p>p	@[S]	在叙述者发话时刻判断命题	logic	now	na wi soma bobe ni moti	—
+pele	特殊	时态与时序	e>p>p	@[t]	在指定时间判断整个命题，局部切换参照时间	logic	at	fiwa pele na wi mamo	—
+mufe	特殊	时态与时序	e	S	叙述者发话时间 S	logic	origin	mufe	—
+saka	特殊	时态与时序	e	T	当前层的参照时间 T，最外层默认 S	logic	refTime	saka	—
+pufi	特殊	时态与时序	p>p	∀t < T	过去一切时刻	logic	alwaysPast	na wi soma bobe ni pufi	保留 pu，f 呼应 febi 过去某时
+luso	特殊	时态与时序	p>p	∀t > T	未来一切时刻	logic	alwaysFuture	na wi soma bobe ni luso	—
+mugo	特殊	时态与时序	p>p		最近的过去某时	logic	recent	na wi soma bobe ni mugo	—
+padu	特殊	时态与时序	p>p		不久的将来某时	logic	soon	na wi soma bobe ni padu	—
+tisa	特殊	时态与时序	p>p		很久以前某时	logic	remotePast	na wi soma bobe ni tisa	—
+kiye	特殊	时态与时序	p>p		遥远将来某时	logic	remoteFuture	na wi soma bobe ni kiye	—
+malo	特殊	时态与时序	p>p		昨天某时，整句定位	logic	yesterday	na wi soma bobe ni malo	第二辅音 l 提示前一天，从现在说。转述用 kali
+luhe	特殊	时态与时序	p>p		今天某时，整句定位	logic	today	na wi soma bobe ni luhe	第二辅音 h 提示当天，从现在说。转述用 lihi
+sasi	特殊	时态与时序	p>p		明天某时，整句定位	logic	tomorrow	na wi soma bobe ni sasi	第二辅音 s 提示后一天，从现在说。转述用 feso
+fabe	特殊	时态与时序	e>p>p		给定时长之前，参照点取当前层	logic	ago	na kayo daya ni fabe na wi taha	f 起头，和 febi 一样向过去看。与 tala 配对
+tala	特殊	时态与时序	e>p>p		给定时长之后，参照点取当前层	logic	hence	na fagi dili ni tala na wi mamo	—
+tuya	特殊	时态与时序	e>p>p	∃t ∈ I	指定区间内某时	logic	during	na mufe meha ni tuya na wi biye	—
+mepo	特殊	时态与时序	e>p>p	∀t ∈ I	指定区间内每一时刻	logic	throughout	na fiwa kawo lifa ni mepo na wi mamo	—
+sibo	特殊	时态与时序	p>p>p		前项持续到后项成立，强直到	logic	until	na wi tosu yu ni sibo mawo	—
+laho	特殊	时态与时序	p>p>p		自后项曾成立以来前项持续，强自从	logic	since	mawo laho mifu	—
+sohe	特殊	体与阶段	p>p	PFV	完整体，将情状整体呈现	logic	perfective	na wi soma bobe ni sohe	—
+diwe	特殊	体与阶段	p>p	IPFV	未完整体，从内部看情状	logic	imperfective	na wi soma bobe ni diwe	—
+dofu	特殊	体与阶段	p>p	PROG	进行体，处在过程之中	logic	progressive	na wi soma bobe ni dofu	—
+fawi	特殊	体与阶段	p>p	PERF	完成时，先前情状与参照时刻有关	logic	perfect	na wi soma bobe ni fawi	—
+gubo	特殊	体与阶段	p>p	EXPER	经历体，参照时刻之前曾有过	logic	experiential	na wi soma bobe ni gubo	—
+lape	特殊	体与阶段	p>p	RES	结果体，结果状态仍成立	logic	resultative	na wi soma bobe ni lape	—
+lopo	特殊	体与阶段	p>p	HAB	习惯体，常规倾向	logic	habitual	na wi soma bobe ni lopo	—
+lesa	特殊	体与阶段	p>p	ITER	反复体，多次实现	logic	iterative	na wi soma bobe ni lesa	—
+lise	特殊	体与阶段	p>p	PROSP	将行体，处于事前准备或临近阶段	logic	prospective	na wi soma bobe ni lise	—
+soki	特殊	体与阶段	p>p	BEGIN	开始	logic	onset	na wi mamo ni soki	—
+mome	特殊	体与阶段	p>p	CONT	继续	logic	continue	na wi soma bobe ni mome	—
+gaka	特殊	体与阶段	p>p	STOP	停止，不保证达到终点	logic	cease	na wi soma bobe ni gaka	—
+fomu	特殊	体与阶段	p>p	FINISH	完成，达到内在终点	logic	complete	na wi soma bobe ni fomu	—
+guwi	特殊	体与阶段	p>p	RESUME	中断后恢复	logic	resume	na wi soma bobe ni guwi	—
+seko	特殊	体与阶段	p>p		仍然，先前成立且当前成立	logic	still	na wi soma bobe ni seko	—
+gewo	特殊	体与阶段	p>p		尚未，先前不成立且当前不成立	logic	notYet	na wi soma bobe ni gewo	—
+mage	特殊	体与阶段	p>p		已经，先前不成立而当前成立	logic	already	na wi soma bobe ni mage	—
+mese	特殊	体与阶段	p>p		不再，先前成立而当前不成立	logic	noLonger	na wi soma bobe ni mese	—
+maya	特殊	体与阶段	p>p		又、再次，预设有较早一次	logic	again	na wi soma bobe ni maya	—
+fimi	特殊	体与阶段	p>p		差点，接近实现但没有实现	logic	almost	na wi soma bobe ni fimi	—
+deme	特殊	体与阶段	p>p		经常，在相关场合中占比高	logic	often	na wi soma bobe ni deme	—
+soto	特殊	体与阶段	p>p		很少，在相关场合中占比低但非零	logic	rarely	na wi soma bobe ni soto	—
+liho	特殊	体与阶段	p>e	OccRate	相关场合中命题成立的比例	logic	occasionRate	na wi taha ni liho	—
+migi	特殊	情态与证据	p>p	◇	一般可能	logic	possible	na wi soma bobe ni migi	情态 · 一般。i 收尾表可能，与 lohu 配对
+lohu	特殊	情态与证据	p>p	□	一般必然	logic	necessary	na wi soma bobe ni lohu	情态 · 一般。u 收尾表必然，与 migi 配对
+bali	特殊	情态与证据	e>p>p	◇[X]	在给定依据下可能	logic	mayOn	na bobe lofi ni bali mawo	情态 · 明说依据。i 收尾表可能，与 paku 配对
+paku	特殊	情态与证据	e>p>p	□[X]	在给定依据下必然	logic	mustOn	na na wi haye kowa ni dake ni paku na wi mamo	情态 · 明说依据。u 收尾表必然，与 bali 配对
+lofi	特殊	情态与证据	e>e	KnowledgeOf	给定主体的知识所限定的情态依据	logic	knowledgeOf	bobe lofi	—
+dake	特殊	情态与证据	p>e	Goal	以给定命题为目标的情态依据	logic	goalBase	na wi haye kowa ni dake	—
+tafi	特殊	情态与证据	p>p	◇ᴱ	据已知信息可能	logic	epistemic	na wi soma bobe ni tafi	情态 · 已知信息，中间共用 af。i 收尾表可能，与 kafu 配对
+kafu	特殊	情态与证据	p>p	□ᴱ	据已知信息必然	logic	certain	na wi soma bobe ni kafu	情态 · 已知信息，中间共用 af。u 收尾表必然，与 tafi 配对
+koyu	特殊	情态与证据	p>p	PROBABLE	很可能，依语境阈值	logic	probable	na wi soma bobe ni koyu	—
+lutu	特殊	情态与证据	p>p	□ᴰ	依规范有义务	logic	oblige	na wi soma bobe ni lutu	—
+sawe	特殊	情态与证据	p>p	◇ᴰ	依规范获准	logic	permit	na wi soma bobe ni sawe	—
+mito	特殊	情态与证据	p>p	□ᴰ¬	依规范禁止	logic	forbid	na wi haye kowa ni mito	—
+liwo	特殊	情态与证据	p>p	OUGHT	应当，建议	logic	recommend	na wi soma bobe ni liwo	—
+tuye	特殊	情态与证据	p>p	◇ᶜ	条件允许	logic	circumstantial	na wi soma bobe ni tuye	—
+geya	特殊	情态与证据	p>p	□ᶜ	条件所迫、客观上不可避免	logic	unavoidable	na wi soma bobe ni geya	—
+pide	特殊	情态与证据	p>p	◇ᴰP ∧ ◇ᴰ¬P	做和不做都获准	logic	optional	na wi soma bobe ni pide	—
+fuwa	特殊	情态与证据	e>p>p	Evidence	据给定来源，来源／内容	logic	evidenceFrom	bobe fuwa mawo	—
+luma	特殊	情态与证据	p>p	REPORT	据转述	logic	reported	na wi soma bobe ni luma	—
+tudi	特殊	情态与证据	p>p	INFER	据迹象推断	logic	inferred	na wi soma bobe ni tudi	—
+suwo	特殊	情态与证据	p>p	WITNESS	据直接观察	logic	witnessed	na wi soma bobe ni suwo	—
+lata	特殊	数字与数制	e	0	零	math	d0	lata	数字 a 组，第 1 位
+tame	特殊	数字与数制	e	1	一	math	d1	tame	数字 a 组，第 2 位
+fagi	特殊	数字与数制	e	2	二	math	d2	fagi	数字 a 组，第 3 位
+kayo	特殊	数字与数制	e	3	三	math	d3	kayo	数字 a 组，第 4 位
+sahu	特殊	数字与数制	e	4	四	math	d4	sahu	数字 a 组，第 5 位
+musa	特殊	数字与数制	e	5	五	math	d5	musa	数字 u 组，第 1 位
+buwe	特殊	数字与数制	e	6	六	math	d6	buwe	数字 u 组，第 2 位
+sumi	特殊	数字与数制	e	7	七	math	d7	sumi	数字 u 组，第 3 位
+lugo	特殊	数字与数制	e	8	八	math	d8	lugo	数字 u 组，第 4 位
+dulu	特殊	数字与数制	e	9	九	math	d9	dulu	数字 u 组，第 5 位
+lali	特殊	数字与数制	e>e>e	拼接(X,Y)	按书写顺序拼接两个数字串	math	concat	kayo lali lata	—
+bepa	特殊	数字与数制	e>e>e	X.Y	小数点，整数部分／小数部分	math	decimal	kayo bepa musa	—
+sihi	特殊	数字与数制	e	10	十	math	ten	sihi	—
+gobi	特殊	数字与数制	e	100	一百	math	hundred	gobi	—
+lemu	特殊	数字与数制	e	1000	一千	math	thousand	lemu	—
+gema	特殊	数字与数制	e	1000000	一百万	math	million	gema	—
+kolo	特殊	数字与数制	e>e	ord	序数，第 n	math	ordinal	kayo kolo	—
+todo	特殊	数字与数制	e>e	X%	百分数，n 除以一百	math	percent	kayo todo	—
+sado	特殊	算术与比较	e>e>e	+	加	math	add	fagi sado kayo	—
+tayu	特殊	算术与比较	e>e>e	−	减	math	sub	fagi tayu kayo	—
+guge	特殊	算术与比较	e>e>e	×	乘	math	mul	fagi guge kayo	—
+sidi	特殊	算术与比较	e>e>e	/	除，亦作分数线	math	div	fagi sidi kayo	—
+fofo	特殊	算术与比较	e>e>e	^	幂，底数／指数	math	pow	fagi fofo kayo	—
+fiyu	特殊	算术与比较	e>e	−X	取相反数	math	neg	kayo fiyu	—
+labu	特殊	算术与比较	e>e	1/X	取倒数	math	recip	kayo labu	—
+feme	特殊	算术与比较	e>e	√	平方根，非负实主值	math	sqrt	kayo feme	—
+keha	特殊	算术与比较	e>e>e	root	n 次根，次数／被开方数	math	root	fagi keha kayo	—
+sopu	特殊	算术与比较	e>e	|X|	绝对值	math	abs	kayo sopu	—
+pesa	特殊	算术与比较	e>e	X!	阶乘	math	factorial	kayo pesa	—
+male	特殊	算术与比较	e>e	⌊X⌋	向下取整	math	floor	kayo male	—
+mowo	特殊	算术与比较	e>e	⌈X⌉	向上取整	math	ceil	kayo mowo	—
+moya	特殊	算术与比较	e>e>e	mod	模，非负余数	math	mod	fagi moya kayo	—
+tiku	特殊	算术与比较	e>e>e	:	比	math	ratio	fagi tiku kayo	—
+loye	特殊	算术与比较	e>e>e	min	较小值	math	min	fagi loye kayo	—
+mili	特殊	算术与比较	e>e>e	max	较大值	math	max	fagi mili kayo	—
+maku	特殊	算术与比较	e>e>e	gcd	最大公因数	math	gcd	fagi maku kayo	—
+luka	特殊	算术与比较	e>e>e	lcm	最小公倍数	math	lcm	fagi luka kayo	—
+tiya	特殊	算术与比较	e>e>e	choose	组合数，从 n 中选 k	math	choose	musa tiya fagi	—
+teyo	特殊	算术与比较	e>e>p	≠	不等于	math	neq	fagi teyo kayo	—
+dasi	特殊	算术与比较	e>e>p	<	严格小于	math	lt	fagi dasi kayo	比较组 · s 严格，末尾 i 对应较小，与 paso 配对
+paso	特殊	算术与比较	e>e>p	>	数学比较，前项严格大于后项	math	gt	kayo paso fagi	比较组 · s 严格，末尾 o 对应较大，与 dasi 配对
+seyu	特殊	算术与比较	e>e>p	≤	小于或等于	math	le	fagi seyu kayo	比较组 · y 含等号，和 piyo 配对。大于一侧用 p 起头
+piyo	特殊	算术与比较	e>e>p	≥	大于或等于	math	ge	kayo piyo fagi	比较组 · y 含等号，和 paso 同为 p 起头、o 收尾
+kuhi	特殊	算术与比较	e>e>p	≈	约等于，容差依语境	math	approx	lihe kuhi na kayo bepa na tame lali sahu	—
+sake	特殊	算术与比较	e>e>p	∣	前项整除后项	math	divides	fagi sake sahu	—
+kipe	特殊	算术与比较	N	even	偶整数	math	even	fagi kipe	—
+gomo	特殊	算术与比较	N	odd	奇整数	math	odd	kayo gomo	—
+lige	特殊	算术与比较	N	prime	素数	math	prime	fagi lige	—
+sawi	特殊	算术与比较	N	finite	有限集	math	finite	depi sawi	—
+lase	特殊	集合与数域	e	∅	空集	math	empty	lase	—
+depi	特殊	集合与数域	e	ℕ	自然数集，含零	math	naturals	depi	—
+feli	特殊	集合与数域	e	ℤ	整数集	math	integers	feli	—
+keso	特殊	集合与数域	e	ℚ	有理数集	math	rationals	keso	—
+sefo	特殊	集合与数域	e	ℝ	实数集	math	reals	sefo	—
+tido	特殊	集合与数域	e	ℂ	复数集	math	complex	tido	—
+teha	特殊	集合与数域	e>e>p	∈	属于	math	member	fagi teha depi	—
+toho	特殊	集合与数域	e>e>p	⊆	子集，允许相等	math	subset	depi toho feli	—
+pose	特殊	集合与数域	e>e>p	⊊	真子集	math	proper	depi pose feli	—
+mewe	特殊	集合与数域	e>e>e	∪	并集	math	union	depi mewe feli	—
+kimu	特殊	集合与数域	e>e>e	∩	交集	math	intersection	depi kimu feli	—
+lolu	特殊	集合与数域	e>e>e	∖	集合差	math	difference	feli lolu depi	—
+seya	特殊	集合与数域	e>e>e	×ₛ	笛卡尔积	math	cartesian	depi seya feli	—
+laha	特殊	集合与数域	e>e	𝒫	幂集	math	powerSet	depi laha	—
+sayo	特殊	集合与数域	e>e	{X}	单元素集	math	singleton	fagi sayo	—
+sulo	特殊	集合与数域	e>e	card	集合基数	math	card	depi sulo	—
+huko	特殊	集合与数域	N>e	{x | A(x)}	用性质构造集合	math	setOf	kipe huko	和 bohu 从集合取成员性质配对
+bohu	特殊	集合与数域	e>N	x ∈ X	集合变为成员性质	math	members	fagi na depi bohu	—
+loma	特殊	集合与数域	N>e	card({x | A(x)})	满足性质的对象数	math	sizeOf	mela loma	—
+fusu	特殊	集合与数域	e>e>e	pair	有序对	math	pair	fagi fusu kayo	—
+dipa	特殊	集合与数域	e>e	fst	有序对的第一项	math	first	na fagi fusu kayo ni dipa	—
+kuto	特殊	集合与数域	e>e	snd	有序对的第二项	math	second	na fagi fusu kayo ni kuto	—
+logi	特殊	集合与数域	e>e>e	[X, Y]	闭区间	math	closedInterval	fagi logi kayo	—
+keyu	特殊	集合与数域	e>e>e	(X, Y)	开区间	math	openInterval	fagi keyu kayo	—
+maso	特殊	集合与数域	e>e>e	range	整数闭区间	math	range	fagi maso kayo	—
+sefi	特殊	函数与分析	e>e>U	λ	以首项代词对实体表达式作函数抽象	math	abstract	hoti sefi na hoti fofo fagi	函数抽象 · 与性质抽象 tete 对照，代词在前，表达式在后
+mobe	特殊	函数与分析	U>e>e	f(x)	函数应用，函数／输入	math	apply	bido mobe lata	—
+pamu	特殊	函数与分析	U>U>U	f ∘ g	函数复合，先右后左	math	compose	na bido pamu feme ni mobe lata	—
+same	特殊	函数与分析	p>e>e>e	if	条件选值，条件／真值分支／假值分支	math	ite	mawo same tame lata	—
+lihe	特殊	函数与分析	e	π	圆周率	math	pi	lihe	—
+moku	特殊	函数与分析	e	ℯ	自然对数的底	math	euler	moku	—
+mehe	特殊	函数与分析	e	ⅈ	虚数单位	math	imag	mehe	—
+mego	特殊	函数与分析	e	∞	正无穷	math	infinity	mego	—
+bido	特殊	函数与分析	e>e	sin	正弦，默认弧度	math	sin	kayo bido	—
+semo	特殊	函数与分析	e>e	cos	余弦，默认弧度	math	cos	kayo semo	—
+mume	特殊	函数与分析	e>e	tan	正切，默认弧度	math	tan	kayo mume	—
+lisu	特殊	函数与分析	e>e	ln	自然对数	math	ln	kayo lisu	—
+dadu	特殊	函数与分析	e>e	exp	自然指数函数	math	exp	kayo dadu	—
+susi	特殊	函数与分析	e>e>e	log	对数，底数／真数	math	log	fagi susi kayo	—
+lubi	特殊	函数与分析	e>e>U>e	Σ	有限求和，整数下界／上界／函数	math	sum	tame lubi kayo na hoti sefi na hoti fofo fagi	—
+leka	特殊	函数与分析	e>e>U>e	Π	有限连乘，整数下界／上界／函数	math	product	tame leka kayo na hoti sefi na hoti fofo fagi	—
+mita	特殊	函数与分析	e>e>U>e	∫	定积分，下界／上界／函数	math	integral	tame mita kayo na hoti sefi na hoti fofo fagi	—
+lefo	特殊	函数与分析	U>e>e	lim	极限，函数／趋近点	math	limit	bido lefo lata	—
+salu	特殊	函数与分析	U>U	λx.D_at(f,x)	导函数	math	derivative	na bido salu ni mobe lata	—
+tesi	特殊	函数与分析	U>e>e	D_at	某点导数，函数／点	math	diffAt	bido tesi lata	—
+soku	特殊	线性代数与统计	e>e>e	index	索引，序列／从一开始的位置	math	index	bobe soku fagi	—
+toli	特殊	线性代数与统计	e>e>e	·	向量内积	math	dot	bobe toli belo	—
+susa	特殊	线性代数与统计	e>e	‖X‖	范数	math	norm	bobe susa	—
+melu	特殊	线性代数与统计	e>e>e	×ₘ	矩阵乘法	math	matrixMul	bobe melu belo	—
+muki	特殊	线性代数与统计	e>e	Xᵀ	矩阵转置	math	transpose	bobe muki	—
+gipi	特殊	线性代数与统计	e>e	det	行列式	math	det	bobe gipi	—
+mawe	特殊	线性代数与统计	e>e>p	∥	平行	math	parallel	bobe mawe belo	—
+sola	特殊	线性代数与统计	e>e>p	⊥	垂直	math	perpendicular	bobe sola belo	—
+muyu	特殊	线性代数与统计	e>e>e	dist	两点距离	math	distance	bobe muyu belo	—
+giso	特殊	线性代数与统计	e>e	mean	算术平均数	math	mean	bobe giso	—
+liga	特殊	线性代数与统计	e>e	median	中位数	math	median	bobe liga	—
+lemi	特殊	线性代数与统计	e>e	var	总体方差	math	variance	bobe lemi	—
+lado	特殊	线性代数与统计	e>e	sd	总体标准差	math	sd	bobe lado	—
+gemu	特殊	线性代数与统计	p>e	Pr	命题的概率	math	probability	mifu gemu	—
+mami	特殊	线性代数与统计	p>p>e	PrGiven	条件概率，事件／条件	math	conditionalProb	mifu mami mawo	—
+sifa	特殊	量与单位	e>e	seconds	秒数转时长	math	secondUnit	kayo sifa	短时长组 i–a
+fise	特殊	量与单位	e>e	minutes	分钟数转时长	math	minuteUnit	kayo fise	短时长组 i–e
+dili	特殊	量与单位	e>e	hours	小时数转时长	math	hourUnit	kayo dili	短时长组 i–i
+daya	特殊	量与单位	e>e	days	日数转时长	math	dayUnit	kayo daya	日历组 a–a
+kade	特殊	量与单位	e>e	weeks	周数转时长	math	weekUnit	kayo kade	日历组 a–e
+lawi	特殊	量与单位	e>e	months	月数转日历时长	math	monthUnit	kayo lawi	日历组 a–i
+mafo	特殊	量与单位	e>e	years	年数转日历时长	math	yearUnit	kayo mafo	日历组 a–o
+mula	特殊	量与单位	e>e	meters	米数转长度	math	meterUnit	kayo mula	—
+limo	特殊	量与单位	e>e	kilograms	千克数转质量	math	kilogramUnit	kayo limo	—
+soso	特殊	量与单位	e>e	degrees	度数转角度	math	degreeUnit	kayo soso	—
+maga	特殊	量与单位	e>e	radians	弧度数转角度	math	radianUnit	kayo maga	—
+suha	特殊	量与单位	e>e>e	freq	频率，次数／时长	math	frequency	fagi suha na tame kade	—
+pepu	特殊	询问与施为	p>a		询问命题是否成立	speech	askWhether	na yu biye ni pepu	问句组 · 与 pahe 同用 p 起头。pepu 问真假，pahe 问是谁或是什么
+pahe	特殊	询问与施为	N>a		询问满足性质的对象	speech	askWhich	biye pahe	问句组 · 与 pepu 同用 p 起头。pahe 问对象，miye 问对象对
+miye	特殊	询问与施为	R>a		询问满足关系的有序对	speech	askPair	puti miye	—
+fuho	特殊	询问与施为	p>p>a		在两个命题间提问	speech	askChoice	na yu biye ni fuho na yu mamo	—
+suya	特殊	询问与施为	N>a		请求听者做	speech	request	biye suya	—
+duwo	特殊	询问与施为	N>a		指令听者做	speech	command	biye duwo	—
+goda	特殊	询问与施为	N>a		说者承诺做	speech	promise	biye goda	直接承诺 · 与转述承诺 godu 同用 god 开头
+meti	特殊	询问与施为	N>a		提议说者和听者一起做	speech	propose	biye meti	—
+feku	特殊	询问与施为	p>a		祝愿命题成真	speech	wish	na yu biye ni feku	—
+sufe	特殊	询问与施为	e>a>a		指定受话者，听者／行为	speech	address	belo sufe na biye duwo	—
+bumi	特殊	询问与施为	e>a>p		报告某人实施言语行为，说者／行为	speech	reportAct	bobe bumi na belo sufe na biye duwo	—
+hola	特殊	交际与回应	a		你好	speech	greet	hola	联想 · 西班牙语 hola 的拼写，素理语读出 h
+bayo	特殊	交际与回应	a		再见	speech	farewell	bayo	联想 · 英语 bye，读作 ba-yo
+bumo	特殊	交际与回应	a		谢谢	speech	thank	bumo	—
+molo	特殊	交际与回应	a		对不起	speech	apologize	molo	—
+giga	特殊	交际与回应	a		恭喜	speech	congratulate	giga	—
+dama	特殊	交际与回应	a		不客气	speech	welcomeReply	dama	—
+sawo	特殊	交际与回应	a		没关系	speech	reassure	sawo	—
+fimo	特殊	交际与回应	a		嗯、收到，不判断真假也不接受安排	speech	acknowledge	biye suya. fimo	—
+lewe	特殊	交际与回应	a		肯定问题的完整命题或赞同断言	speech	affirm	mawo pepu. lewe	—
+gihu	特殊	交际与回应	a		否定问题的完整命题或反驳断言	speech	deny	mawo pepu. gihu	—
+muwi	特殊	交际与回应	a		接受请求、指令或提议	speech	accept	biye suya. muwi	—
+lagu	特殊	交际与回应	a		拒绝请求、指令或提议	speech	decline	biye suya. lagu	—
+dola	特殊	交际与回应	e>a		回答特指问题	speech	answer	biye pahe. bobe dola	—
+situ	特殊	交际与回应	e>e>a		回答双项问题，按关系论元顺序	speech	answerPair	puti miye. bobe situ belo	—
+guyu	特殊	交际与回应	a		选择前项	speech	firstChoice	mawo fuho mifu. guyu	—
+foso	特殊	交际与回应	a		选择后项	speech	secondChoice	mawo fuho mifu. foso	—
+dube	特殊	交际与回应	a		不知道答案	speech	unknown	mawo pepu. dube	—
+piwi	特殊	交际与回应	a		请重复上一句话	speech	repeatRequest	mawo pepu. piwi	—
+gasa	特殊	话语与修饰	e>a>a		指定所回应的话语	speech	respondTo	mawo pepu. gume gasa lewe	—
+pada	特殊	话语与修饰	e>e		取本段中给定序号的话语	speech	turnNumber	mawo pepu. na tame pada ni gasa lewe	—
+masi	特殊	话语与修饰	e		上一句话	speech	previousTurn	mawo. masi gasa fimo	—
+gume	特殊	话语与修饰	e		最近的一次提问	speech	previousQuestion	mawo pepu. gume gasa lewe	—
+foka	特殊	话语与修饰	e		最近的一次断言	speech	previousAssertion	mawo. foka gasa gihu	—
+sati	特殊	话语与修饰	e		最近的一次请求	speech	previousRequest	biye suya. sati gasa muwi	—
+fasu	特殊	话语与修饰	e>p		取所指发话的命题内容	speech	contentOf	mawo. wi luda na foka fasu	—
+dabo	特殊	话语与修饰	p>a		显式断言，供语力修饰和报告	speech	state	na yu biye ni dabo	—
+puye	特殊	话语与修饰	a>a		礼貌地	speech	polite	hola puye	—
+loya	特殊	话语与修饰	a>a		紧急地	speech	urgent	hola loya	—
+lewo	特殊	话语与修饰	a>a		正式地	speech	formal	hola lewo	—
+tiwi	特殊	话语与修饰	a>a		恭敬地	speech	respectful	hola tiwi	—
+miho	特殊	话语与修饰	a>a		开玩笑地	speech	joking	hola miho	—
+moma	特殊	话语与修饰	e>e		话题，保持原项指称	speech	topic	bobe moma	—
+letu	特殊	话语与修饰	e>e		焦点，保持原项指称	speech	focus	bobe letu	—
+maha	特殊	话语与修饰	p>a>a		顺带说明，旁注命题／主行为	speech	aside	na bobe mamo ni maha hola	—
+felu	特殊	感叹	a		惊讶	speech	surprise	felu	—
+biha	特殊	感叹	a		恍然	speech	realization	biha	—
+gesi	特殊	感叹	a		痛苦	speech	pain	gesi	—
+kege	特殊	感叹	a		厌恶	speech	disgust	kege	—
+haha	特殊	感叹	a		发笑	speech	amusement	haha	拟声 · 哈哈笑
+lite	特殊	感叹	a		迟疑	speech	hesitation	lite	—
+saye	特殊	感叹	a		疑惑	speech	doubt	saye	—
+lamo	特殊	感叹	a		松了一口气	speech	relief	lamo	—
+galu	特殊	感叹	a		赞叹	speech	admiration	galu	—
+tiwo	特殊	感叹	p>a		对某内容表示惊讶	speech	expressSurprise	na yu biye ni tiwo	—
+bobe	基础	对象与处所指示	e		近指对象，按当前指示确定，不限人或物	-	-	bobe	对照 · bobe 两个 b 指近处，belo 一个 b 指远处
+belo	基础	对象与处所指示	e		远指对象，与 bobe 共用指示中心	-	-	belo	对照 · belo 远指，bobe 近指。两词元音顺序相反
+kowa	基础	对象与处所指示	e		此地，取当前近指地点，非说者身份	-	-	kowa	联想 · 此地就在眼前，末尾 wa 也是「地方」
+suho	基础	对象与处所指示	e		彼地，取当前远指地点，非运动目标	-	-	suho	对照 · kowa 这里，suho 那里
+powa	基础	引用、名称与概念	N		名称，作为名称使用的符号形式，与所指分开	-	-	bobe powa	同根 · hubanpowa 账号，powanheko 用户名
+lume	基础	引用、名称与概念	R		说出原话（说者／文本）。要求说出所给文本。不保证说者相信内容。	-	-	bobe lume 「Hi!」	—
+pima	基础	引用、名称与概念	N		文本，符号序列，按内容分辨，区别载体	-	-	「fefo」 pima	同根 · katanpima 文章，pimanfafu 编辑
+saba	基础	引用、名称与概念	e>e		文本码点数，文本 → Unicode 码点数，不按字形计	-	-	「fefo」 saba	—
+famo	基础	引用、名称与概念	e>e		名称所指，名称文本 → 语境唯一所指，重名须先消歧	-	-	「Pome」 famo	—
+fusa	基础	引用、名称与概念	R		名为（对象／名称文本）。具有名称。不表示命名事件。	-	-	bobe fusa 「Luma」	—
+defo	基础	引用、名称与概念	e>e>e>p		在某语言中名为（对象／名称文本／语言）。指定语言下成立。与fusa保持前两项一致。	-	-	bobe defo 「Luma」 na 「Suli」 famo	—
+sila	基础	引用、名称与概念	N>e		性质概念，性质 → 概念对象，不给出该性质的实例	-	-	mela sila	—
+moyu	基础	引用、名称与概念	R>e		关系概念，二元关系 → 概念对象，不断言关系成立	-	-	poda moyu	—
+kahe	基础	引用、名称与概念	p>e		命题内容，命题 → 内容对象，不断言该命题	-	-	na wi biye ni kahe	—
+hefa	扩展	引用、名称与概念	Q>e		量化描述，把量词保留为目标或内容的条件。数量在描述中解释，不引入外层实物。	-	-	wi kimi na habiufagi hefa	—
+mule	术语接口	引用、名称与概念	e>N		术语性质，术语键、对象 → 命题，键不占对象槽	-	-	na 「cat」 mule ni tomi biye	—
+loto	术语接口	引用、名称与概念	e>R		术语关系，术语键、第一项、第二项 → 命题，保持术语规定的方向	-	-	wi na 「eat」 loto ni bobe	—
+hele	基础	实物、工具与建筑	N		刀，带刃的切削器具，区别刃本身 bipu	-	-	bobe hele	汤加语 hele
+fetu	基础	实物、工具与建筑	N		学校，教育机构，不以校舍为单位	-	-	bobe fetu	同根 · fetunyo 教室，fetunmupi 校舍
+fetunmupi	扩展	实物、工具与建筑	N		校舍，供学校使用的建筑，区别学校机构	-	-	bobe fetunmupi	fetu学校＋mupi建筑
+haka	基础	实物、工具与建筑	N		医院，诊疗机构，不以病房为单位	-	-	bobe haka	—
+buku	基础	实物、工具与建筑	N		书，一部书或一册书须依语境统一口径，载体不等于文本	-	-	bobe buku	印尼语 buku · Saramaccan búku · 同根 · katanbuku 词典 · 联想英语 book
+mowi	基础	实物、工具与建筑	N		纸	-	-	bobe mowi	同根 · somanmowi 书页，hubanmowi 网页
+lapi	基础	实物、工具与建筑	N		笔，手持书写或绘图工具	-	-	bobe lapi	Mapudungun lapi
+mesa	基础	实物、工具与建筑	N		桌子，有支承台面的家具	-	-	bobe mesa	西班牙语 mesa
+siya	基础	实物、工具与建筑	N		椅子，通常供一人坐的座具	-	-	bobe siya	Otomi siya
+kopo	基础	实物、工具与建筑	N		杯子，饮用器皿，一只杯不必盛有饮料	-	-	bobe kopo	Macushi kopo
+gapu	基础	实物、工具与建筑	N		门，供出入或启闭的门，区别开闭动作	-	-	bobe gapu	Azerbaijani (Terekeme dialect) gapu
+mado	基础	实物、工具与建筑	N		窗，供采光、通风或观察的窗	-	-	bobe mado	日语 mado
+gafi	基础	实物、工具与建筑	N		箱子，具有相对定形外壁的箱状容器	-	-	bobe gafi	容纳组，首元音 a
+loyo	基础	实物、工具与建筑	N		物件，可作为一个整体辨认的具体物，区别任意实体	-	-	bobe loyo	—
+ya	基础	实物、工具与建筑	N		工具，为执行任务制成或特意改造的器具，临时借用石头不改变其类别	-	-	bobe ya	同根 · lokanya 钥匙，tuhanya 相机
+we	基础	实物、工具与建筑	N		机器，部件配合运行，转换运动、能量或处理信号的装置，不要求用电	-	-	bobe we	同根 · mapunwe 电脑，kusunwe 洗衣机
+mapunwe	扩展	实物、工具与建筑	N		电脑，可编程的信息处理设备，按独立设备计	-	-	bobe mapunwe	mapu计算＋we机器
+dowensemanwe	扩展	实物、工具与建筑	N		电话，供远距离双向语音通话的设备	-	-	bobe dowensemanwe	dowe远＋sema说话＋we机器
+suwi	基础	实物、工具与建筑	R		是组成部分（部件／整体）。对象之间有组成关系。事件部分用mode。	-	-	bobe suwi wi	同根 · fulansuwi 翅膀，suwinloyo 一块
+mayo	基础	实物、工具与建筑	N		容器，设计成可在内部盛放并约束内容物的器物，允许开口	-	-	bobe mayo	容纳组，首元音 a
+gumi	基础	实物、工具与建筑	N		桥，跨越障碍的通行构筑物	-	-	bobe gumi	Dargwa gumi
+bawe	基础	实物、工具与建筑	N		瓶子，通常有收窄瓶口的容器	-	-	bobe bawe	容纳组，首元音 a
+kaye	基础	实物、工具与建筑	N		街道，聚落中的街路	-	-	bobe kaye	Otomi kaye
+koya	基础	实物、工具与建筑	N		戒指，戴在指上的环形饰物	-	-	bobe koya	Northern Selkup koja
+gike	基础	实物、工具与建筑	N		枪，枪类武器，区别上位 sula	-	-	bobe gike	—
+loka	基础	实物、工具与建筑	N		锁具，限制开启的装置，区别锁住的状态	-	-	bobe loka	汤加语 loka · 夏威夷语 laka（a→o）
+tepa	基础	实物、工具与建筑	N		布料	-	-	bobe tepa	Hokkaido Ainu tepa · 西班牙语 tela（l→p）
+kama	基础	实物、工具与建筑	N		床，供躺卧的家具，区别卧室	-	-	bobe kama	西班牙语 kama
+bola	基础	实物、工具与建筑	N		球，球状物或球类器具，区别球赛	-	-	bobe bola	印尼语 bola · 联想 英语 ball
+lopa	基础	实物、工具与建筑	N		衣服，穿着用的衣物	-	-	bobe lopa	西班牙语 ɾopa（ɾ→l）
+mupi	基础	实物、工具与建筑	N		建筑物，人工建成且可供人进入利用的建筑实体，含房屋	-	-	bobe mupi	建筑组，首元音 u
+buwo	基础	实物、工具与建筑	N		房屋，以居住等为用途的房屋实体，区别家庭和家园	-	-	bobe buwo	建筑组，首元音 u
+yo	基础	实物、工具与建筑	N		房间，由相对持久边界分出的可进入使用的室内空间，包括舱室	-	-	bobe yo	同根 · fetunyo 教室，pilonyo 诊室
+tima	基础	实物、工具与建筑	N		屋顶，覆盖建筑上部的结构	-	-	bobe tima	Sanapaná (Angaité dialect) tima
+hosi	基础	实物、工具与建筑	N		帽子，头部穿戴物	-	-	bobe hosi	Trinitario -hosi
+sewo	基础	实物、工具与建筑	N		腰带，束腰用带，区别带状物和携带	-	-	bobe sewo	—
+sula	基础	实物、工具与建筑	N		武器，攻击或防御用器械，不要求已经使用	-	-	bobe sula	—
+soye	基础	实物、工具与建筑	N		刷子，以刷毛等刷拭的器具	-	-	bobe soye	—
+kabe	基础	实物、工具与建筑	N		墙，划界或支承的立面，围墙未必属于房间	-	-	bobe kabe	日语 kabe
+palo	基础	实物、工具与建筑	N		地板，室内供站立的底面，不指楼层序号	-	-	bobe palo	Selice Romani paló
+kago	基础	实物、工具与建筑	N		篮子，以盛载为主的篮状器物	-	-	bobe kago	日语 kago
+sagu	基础	实物、工具与建筑	N		袋子，由柔性材料制成，可装物的袋状容器	-	-	bobe sagu	容纳组，首元音 a · 葡萄牙语 saco，转写 ˈsaku（k→g）
+tasa	基础	实物、工具与建筑	N		碗，敞口凹形的盛放器皿	-	-	bobe tasa	斯瓦希里语 tasa · 容纳组，首元音 a
+lepu	基础	实物、工具与建筑	N		勺子，以凹形前端舀取的器具	-	-	bobe lepu	Negerhollands lepu
+sihe	基础	实物、工具与建筑	N		缝针，缝合用细长穿刺器具，区别注射针	-	-	bobe sihe	—
+lasu	基础	实物、工具与建筑	N		绳，可牵拉或捆绑的长条柔性物	-	-	bobe lasu	Páez lasu
+hilu	基础	实物、工具与建筑	N		线，缝织用细线，区别几何线条	-	-	bobe hilu	Cayapa 'hilu
+pihe	扩展	实物、工具与建筑	N		塔，高耸的塔状构筑物	-	-	bobe pihe	—
+lomu	基础	实物、工具与建筑	N		钟，指示时间的器具，区别时刻或时长	-	-	bobe lomu	同根 · lomunya 手表，lomunseda 小时
+koti	基础	操作、交易与人际行为	R		切（切割者／被切物）。发生切割，不保证完全分开。刀具用fubu，切出物用medo。	-	-	bobe koti belo	Tuamotuan koti
+dofi	基础	操作、交易与人际行为	R		拥有（所有者／所有物）。所有关系成立。不等于持有或借入。	-	-	bobe dofi belo	—
+kimi	基础	操作、交易与人际行为	R		寻找（搜寻者／目标）。量化目标在搜寻条件内解释，给定对象可直接指明。不保证找到。	-	-	bobe kimi belo	Maori kimi
+topa	基础	操作、交易与人际行为	R		找到（发现者／对象）。定位或发现成功。不要求此前有意找。	-	-	bobe topa belo	Guaraní topa
+gula	基础	操作、交易与人际行为	R		使用（使用者／所用物）。不保证奏效。和事件的工具角色fubu分开。	-	-	bobe gula belo	同根 · hemongula 运行模型，gulankala 租金
+hada	基础	操作、交易与人际行为	R		制作（制作者／制品）。用进行体描述尚未成形的制品时，把制品量词放在进行体内。实际产出用 medo 明示。	-	-	bobe hada belo	韩语 hada · 同根 · hadanwa 工厂 · 仅取制作义
+falo	扩展	操作、交易与人际行为	R		填满（施事／容器）。达到语境中的满，所填材料用 misu	-	-	wi falo bobe	联想 · 英语full
+hide	扩展	操作、交易与人际行为	R		藏起（藏匿者／被藏物）。采取藏置行动，未承诺无人找到	-	-	wi hide bobe	联想 · 英语hide的拼写
+mumu	基础	操作、交易与人际行为	R		打开（操作者／对象）。对象进入打开状态，区别静态 hawa。	-	-	bobe mumu belo	联想 · 两个「目」一起睁开，记打开的动作
+hawa	扩展	操作、交易与人际行为	N		开着（可开闭的对象）。开启状态，不断言开启者或先前动作	-	-	bobe hawa	同根 · hubanhawa 在线
+loke	基础	操作、交易与人际行为	R		关闭（操作者／对象）。对象进入关闭状态，区别静态 heto。	-	-	bobe loke belo	Seychelles Creole loke · 联想 英语 lock
+heto	扩展	操作、交易与人际行为	N		关着（可开闭的对象）。关闭状态。半开容许另判	-	-	bobe heto	同根 · hubanheto 离线
+bowo	基础	操作、交易与人际行为	R		买（买方／标的物）。成立购买关系，不保证已收货。不能只换位得到卖。	-	-	bobe bowo belo	同根 · bowonmeki 订单，hubanbowo 网购
+lusi	基础	操作、交易与人际行为	R		卖（卖方／标的物）。成立出售关系，不保证已收款。与买共用标的槽。	-	-	bobe lusi belo	同根 · lusinwa 商店，hubanlusi 网店
+defa	扩展	操作、交易与人际行为	R		有标价（商品或服务／金额对象）。给定币种与计量条件下的报价，不表示实付	-	-	bobe defa belo	—
+dati	基础	操作、交易与人际行为	e>e>e>p		给予（给予者／转交物／接收者）。交接成功。不自动推出所有权永久改变。	-	-	wi dati bobe yu	Serbo-Croatian dati
+paye	扩展	操作、交易与人际行为	R		提供（提供者／可得物或服务）。使之可供取用，不保证接收或转移	-	-	wi paye bobe	—
+hife	基础	操作、交易与人际行为	R		帮助（帮助者／受助者）。有帮助行为，不保证任务成功。不把受助者当受损者。	-	-	bobe hife belo	德语 Hilfe（ɪ→i，ə→e，合并 lf→f） · 同根 · wenhife 智能助手
+safa	扩展	操作、交易与人际行为	R		服务，提供服务者／接受服务者	-	-	wi safa bobe	联想 · 英语serve
+hiki	基础	操作、交易与人际行为	R		携带（携带者／携带物）。随身移动，不指定终点。lomo补目的地。	-	-	bobe hiki belo	汤加语 hiki · 同根 · hikinwe 笔记本电脑
+hoye	扩展	操作、交易与人际行为	R		投掷（投掷者／被掷物）。物体已被抛出，目标非必填，不保证命中	-	-	wi hoye bobe	荷兰语 gooien（x→h，j→y，ə→e）
+huhi	基础	操作、交易与人际行为	e>e>e>p		教授（教师／内容／学生）。实施教学。不保证学会。	-	-	wi huhi bobe yu	同根 · hemonhuhi 训练模型，hubanhuhi 网课
+pafa	扩展	操作、交易与人际行为	e>p>p		允许（授权者／获准的事）。表明给予许可，不推出实际发生。	-	-	wi pafa na yu hehi bobe	联想 · 英语 pass 放行
+fubu	基础	事件角色	R		工具（实例／实用工具）。本次实际用到。不要求专门设计。	-	-	bobe fubu belo	—
+sago	基础	事件角色	R		导致（致因／结果实例）。实际因果关系。区别使能。	-	-	bobe sago belo	—
+duhu	基础	事件角色	R		施事（实例／主动实施者）。有主动实施关系。非所有第一项。	-	-	bobe duhu belo	—
+lelo	基础	事件角色	R		受事（实例／受影响者）。直接受到影响。非所有第二项。	-	-	bobe lelo belo	—
+sehe	基础	事件角色	R		主题（实例／主题物）。所涉及或移动的对象。不要求受损。	-	-	bobe sehe belo	—
+mohu	基础	事件角色	R		经历者（实例／经历者）。主体具有该体验。不要求主动。	-	-	bobe mohu belo	—
+sali	基础	事件角色	R		刺激（实例／刺激源）。引发感知或体验。区别具体感知到的内容。	-	-	bobe sali belo	—
+koka	基础	事件角色	R		接收角色（实例／接收者）。接收端角色。实际取得由具体动词决定。	-	-	bobe koka belo	—
+megu	基础	事件角色	R		受益（实例／受益者）。存在受益关系。不必是接收者。	-	-	bobe megu belo	对照 · megu 受益，tabi 受损，都先说事件
+tabi	基础	事件角色	R		受损（实例／受损者）。受到损害。比受事更窄。	-	-	bobe tabi belo	对照 · tabi 受损，megu 受益，都先说事件
+fehu	基础	事件角色	R		伴随（实例／同行参与者）。有伴随关系。不表示对手。	-	-	bobe fehu belo	—
+misu	基础	事件角色	R		材料（实例／原料）。作为本次投入。区别成品主要材质mahi。	-	-	bobe misu belo	—
+medo	基础	事件角色	R		产物（实例／输出物）。有对象产生。区别结果状态。	-	-	bobe medo belo	对照 · 做出的东西用 medo，造成的状态用 miwi
+muke	基础	事件角色	R		手段（实例／方式）。采用该方法。不限实物。	-	-	bobe muke belo	—
+kisa	基础	事件角色	R		媒介（实例／媒介）。通过该媒介。区别动力。	-	-	bobe kisa belo	—
+maye	基础	事件角色	R		动力（实例／能源）。由该来源供能。区别源地点。	-	-	bobe maye belo	同根 · mayenbama 能量，tisenmaye 电能
+toyo	基础	事件角色	R		观察者（实例／观察者）。观察这次事件。不等于所见物。	-	-	bobe toyo belo	—
+kilu	基础	事件角色	R		理由（实例／依据）。作为理由。不自动推出因果。	-	-	bobe kilu belo	—
+tugi	基础	事件角色	R		目的（实例／目的对象）。有目的。不预设达成。	-	-	bobe tugi belo	—
+miwi	基础	事件角色	R		结果状态（实例／状态实例）。该状态是结果。不能直接填性质N。	-	-	bobe miwi belo	对照 · 造成的状态用 miwi，做出的东西用 medo
+sose	基础	事件角色	R		使能（条件／目标实例）。提供可能性。不能直接用已发生实例表示未实现的可能。	-	-	bobe sose belo	—
+mode	基础	事件角色	R		事件部分（局部实例／整体实例）。事件组成。对象部分用suwi。	-	-	bobe mode belo	—
+feye	基础	时间空间与事件结构	R		发生于（实例／时刻）。在该时刻成立。不改整句参照时间。	-	-	bobe feye belo	—
+soyu	基础	时间空间与事件结构	R		起点（运动实例／来源地点）。路径起始。不等于对象原产地。	-	-	bobe soyu belo	—
+lomo	基础	时间空间与事件结构	R		终点（运动实例／路径终点）。作为路径终端。未实现目标不宜直接等同实际终点。	-	-	bobe lomo belo	—
+fika	基础	时间空间与事件结构	R		途经（运动实例／途经地）。经过此地。区别目的地。	-	-	bobe fika belo	—
+tahe	基础	时间空间与事件结构	R		线路（运动实例／路线）。行经路线。区别单点。	-	-	bobe tahe belo	—
+keba	基础	时间空间与事件结构	R		方向（运动实例／方向）。具该方向。不保证抵达。	-	-	bobe keba belo	—
+lama	基础	时间空间与事件结构	R		发生区间（实例／区间）。在该区间内。区别整个命题的时间限定。	-	-	bobe lama belo	—
+sulu	基础	时间空间与事件结构	R		起始（实例／时刻）。给出起点。区别soki。	-	-	bobe sulu belo	对照 · 和 soki 开始同用 s，sulu 给出起始时刻
+kewi	基础	时间空间与事件结构	R		结束（实例／时刻）。给出终点。不保证完成。	-	-	bobe kewi belo	对照 · sulu 给起点，kewi 给终点
+seda	基础	时间空间与事件结构	R		时长（实例／时长）。持续给定时间。不等于时刻。	-	-	bobe seda belo	同根 · lomunseda 小时，tilanseda 片刻
+fayo	基础	时间空间与事件结构	R		频率（实例／频率）。有相应频率。需给重复的观察范围。	-	-	bobe fayo belo	对照 · fayo 记频率，seda 记时长
+bami	基础	时间空间与事件结构	R		重叠（实例甲／实例乙）。时间有交集。允许部分重叠。	-	-	bobe bami belo	—
+dude	基础	时间空间与事件结构	R		接续（实例甲／实例乙）。甲结束时乙开始。先甲后乙。	-	-	bobe dude belo	联想 · du 接 de，前事一结束，后事就开始
+gese	基础	时间空间与事件结构	R		同起（实例甲／实例乙）。起点相同。终点可异。	-	-	bobe gese belo	对照 · gese 同起，sasa 同止，第二辅音均为 s
+sasa	基础	时间空间与事件结构	R		同止（实例甲／实例乙）。终点相同。起点可异。	-	-	bobe sasa belo	叠音 · 两个事件，各念一个 sa，记终点相同
+siwo	基础	时间空间与事件结构	R		同区间（实例甲／实例乙）。时间区间相同。不等于同一事件。	-	-	bobe siwo belo	对照 · 同起 gese 又同止 sasa，时间区间相同
+daku	基础	时间空间与事件结构	R		晚于（实例甲／实例乙）。按约定的时间定位，甲在乙之后。	-	-	bobe daku belo	—
+goma	基础	时间空间与事件结构	R		紧接（实例甲／实例乙）。甲在乙结束时开始。	-	-	bobe goma belo	—
+molu	基础	时间空间与事件结构	R		严格期间（实例甲／实例乙）。甲时间严格内含于乙。不允许相同端点。	-	-	bobe molu belo	—
+gohu	基础	时间空间与事件结构	N		状态，在一段时间成立，不要求内在变化	-	-	bobe gohu	同根 · duwangohu 事态，lakingohu 变得
+mugu	基础	时间空间与事件结构	N		活动，无内在终点的过程，仍可停止	-	-	bobe mugu	—
+hade	基础	时间空间与事件结构	N		有终点过程，具有内在完成条件，不保证已经达到	-	-	bobe hade	—
+giyu	基础	时间空间与事件结构	N		瞬时达成，瞬时达到终点的变化	-	-	bobe giyu	—
+mohe	基础	时间空间与事件结构	N		单次瞬时动作，一次短促动作，不要求结果状态	-	-	bobe mohe	—
+mumo	基础	时间空间与事件结构	N		有意实施，实例具有相关行动者的意图	-	-	bobe mumo	—
+medu	基础	时间空间与事件结构	N		非故意发生，就相关行动者而言非故意	-	-	bobe medu	对照 · mumo 有意，medu 非故意
+bato	基础	时间空间与事件结构	N		共同实施，同一活动中有协同参与，区别分别做	-	-	bobe bato	—
+lowa	基础	时间空间与事件结构	N		终点已达，同一实例实际达到其内在终点	-	-	bobe lowa	—
+ye	基础	人物、亲属与社会关系	N		人，按个体计，区别群体	-	-	bobe ye	同根 · lesenye 家人，peyonye 音乐家
+bala	基础	人物、亲属与社会关系	N		儿童，按年龄或发展阶段分类，不表示某人的子女	-	-	bobe bala	阿塞拜疆语 bala · 同根 · fetunbala 学童
+sate	基础	人物、亲属与社会关系	N		成人，达到相关成年标准的人	-	-	bobe sate	—
+mala	基础	人物、亲属与社会关系	N		朋友，具朋友身份的人，交往另一方依语境	-	-	bobe mala	毛利语 mara（r→l）
+papa	基础	人物、亲属与社会关系	N		父亲，具有父亲身份的人，未指定子女	-	-	bobe papa	印尼语 papa
+mama	基础	人物、亲属与社会关系	N		母亲，具有母亲身份的人，未指定子女	-	-	bobe mama	斯瓦希里语 mama
+ladi	基础	人物、亲属与社会关系	N		家长，有家长身份的人，含承担养育职责者	-	-	bobe ladi	同根 · mudanladi 祖辈
+fuge	基础	人物、亲属与社会关系	N		学生，具有学习者身份的人	-	-	bobe fuge	—
+pifi	基础	人物、亲属与社会关系	N		教师，以教学为职责的人	-	-	bobe pifi	—
+mopa	基础	人物、亲属与社会关系	N		医生，以诊疗为职业的人	-	-	bobe mopa	—
+kaho	基础	人物、亲属与社会关系	N		工人，从事相关生产劳动的人	-	-	bobe kaho	—
+lese	基础	人物、亲属与社会关系	N		家庭，由家庭关系联结的成员整体，区别单个家人	-	-	bobe lese	同根 · lesenye 家人
+lesenye	扩展	人物、亲属与社会关系	N		家人，按家庭成员个体计，区别家庭整体	-	-	bobe lesenye	lese家庭＋ye人
+leli	基础	人物、亲属与社会关系	N		家，具有居住或生活归属的家，区别实体房屋 buwo	-	-	bobe leli	同根 · lelinluwa 邻居，lelinmamo 居家办公
+miya	基础	人物、亲属与社会关系	N		女性，女性身份的人，不指非人动物的雌性	-	-	bobe miya	对照 · miya 女性，lema 男性。姐妹 simanmiya
+lema	基础	人物、亲属与社会关系	N		男性，男性身份的人，不指非人动物的雄性	-	-	bobe lema	对照 · lema 男性，miya 女性。兄弟 simanlema
+muda	基础	人物、亲属与社会关系	R		亲子（家长／子女）。亲子关系成立。反向表示子女，与儿童年龄义区分。	-	-	bobe muda belo	同根 · mudanlema 儿子，mudanmiya 女儿
+dilu	基础	人物、亲属与社会关系	R		是朋友（关系人／对方）。指明交往对象，区别朋友身份 mala。	-	-	bobe dilu belo	—
+gowe	基础	人物、亲属与社会关系	e>e		唯一母亲，子女 → 语境唯一确定的母亲	-	-	wi gowe	—
+sahi	基础	人物、亲属与社会关系	e>e		唯一父亲，子女 → 语境唯一确定的父亲	-	-	wi sahi	—
+fama	基础	人物、亲属与社会关系	N		农夫，以农业生产为业的人	-	-	bobe fama	Takia fama
+kala	基础	人物、亲属与社会关系	N		钱，金额或货币资源，数额须定币种	-	-	bobe kala	夏威夷语 kālā
+pihu	基础	人物、亲属与社会关系	N		团体，具有集体身份或组织联系的实体，不自动作为集合	-	-	bobe pihu	同根 · katanpihu 短语，muwenpihu 清单
+sudi	基础	人物、亲属与社会关系	N		法庭，审理案件的司法机构，区别场地	-	-	bobe sudi	Andi sudi
+bebi	基础	人物、亲属与社会关系	N		婴儿，处于婴儿期的人	-	-	bobe bebi	英语 baby（eɪ→e，ɪ→i）
+buhe	基础	人物、亲属与社会关系	N		和平（指定群体或局势）。和平状态。需限定关系范围。	-	-	bobe buhe	—
+lilo	基础	人物、亲属与社会关系	N		军队，以军事组织计，区别士兵 bila	-	-	bobe lilo	—
+lodu	基础	人物、亲属与社会关系	R		加入（加入者／组织）。获得成员身份。不表示集合并。	-	-	bobe lodu wi	—
+damu	基础	人物、亲属与社会关系	N		宾客，在相关场合以客人身份出现的人	-	-	bobe damu	印尼语 tamu（t→d）
+fufi	基础	人物、亲属与社会关系	R		相遇（参与者甲／参与者乙）。在同一场合相遇。不要求相识。	-	-	bobe fufi wi	同根 · peyonfufi 音乐会，hubanfufi 线上会议
+bila	基础	人物、亲属与社会关系	N		士兵，军队中的士兵个体	-	-	bobe bila	—
+dalo	基础	人物、亲属与社会关系	R		结婚（配偶甲／配偶乙）。发生缔结关系事件。不保证现在仍为配偶。	-	-	bobe dalo wi	Chechen (Akkin dialect) dālo
+gufu	基础	人物、亲属与社会关系	R		是配偶（配偶甲／配偶乙）。同一制度与时点下对称。不预设唯一。	-	-	bobe gufu wi	同根 · gufunlema 丈夫，gufunmiya 妻子
+sima	基础	人物、亲属与社会关系	R		手足关系（手足甲／手足乙）。亲缘或家庭认定标准依语境，性别和长幼另述。	-	-	bobe sima wi	同根 · simanlema 兄弟，simanmiya 姐妹
+simanlema	扩展	人物、亲属与社会关系	N		兄弟，作为某人男性手足的人，不分长幼。	-	-	bobe simanlema	sima手足关系＋lema男性
+simanmiya	扩展	人物、亲属与社会关系	N		姐妹，作为某人女性手足的人，不分长幼。	-	-	bobe simanmiya	sima手足关系＋miya女性
+mudanlema	扩展	人物、亲属与社会关系	N		儿子，亲子关系中的男性子女，不限年龄。	-	-	bobe mudanlema	muda亲子＋lema男性
+mudanmiya	扩展	人物、亲属与社会关系	N		女儿，亲子关系中的女性子女，不限年龄。	-	-	bobe mudanmiya	muda亲子＋miya女性
+mudanladi	扩展	人物、亲属与社会关系	N		祖辈，父母的父母之一。	-	-	bobe mudanladi	muda亲子＋ladi家长
+gufunlema	扩展	人物、亲属与社会关系	N		丈夫，男性配偶。	-	-	bobe gufunlema	gufu是配偶＋lema男性
+gufunmiya	扩展	人物、亲属与社会关系	N		妻子，女性配偶。	-	-	bobe gufunmiya	gufu是配偶＋miya女性
+luwo	基础	动物与植物	N		动物，动物个体，具体分类标准依语境	-	-	bobe luwo	Tocharian B luwo
+gatu	基础	动物与植物	N		猫	-	-	bobe gatu	阿尔奇语 gatu · 西班牙语 gato（o→u）
+foyo	基础	动物与植物	N		狗	-	-	bobe foyo	—
+fuli	基础	动物与植物	N		鸟	-	-	bobe fuli	丹麦语 fugl（uː→u，略喉塞，补尾 i） · 对照 fula 飞行
+fisa	基础	动物与植物	N		鱼	-	-	bobe fisa	英语 fish · 德语 Fisch（ɪ→i，ʃ→s，补尾 a）
+tumu	基础	动物与植物	N		树	-	-	bobe tumu	Rapa Nui tumu · 夏威夷语 kumu（k→t）
+lawo	基础	动物与植物	N		花，按花朵计，不指整株	-	-	bobe lawo	Chorote lawo
+luki	基础	动物与植物	N		种子，按粒计，不限谷物	-	-	bobe luki	—
+bime	基础	动物与植物	N		植物	-	-	bobe bime	阿尔巴尼亚语（托斯克） 'bimə（ə→e） · 同根 · lawanbime 洋葱
+dagi	基础	动物与植物	N		驴	-	-	bobe dagi	Aghul dagi
+hulu	基础	动物与植物	N		叶，按叶片计，不限树木	-	-	bobe hulu	汤加语 hulu
+kuso	基础	动物与植物	N		兔	-	-	bobe kuso	—
+sapi	基础	动物与植物	N		家牛	-	-	bobe sapi	印尼语 sapi
+kesa	基础	动物与植物	N		尾巴	-	-	bobe kesa	—
+hiha	基础	动物与植物	N		鸡	-	-	bobe hiha	Khwarshi hiha
+dimi	基础	动物与植物	N		绵羊	-	-	bobe dimi	Kanuri dímì
+dasu	基础	动物与植物	N		山羊	-	-	bobe dasu	—
+tawe	基础	动物与植物	N		猴	-	-	bobe tawe	Mundurukú tawe
+sase	基础	动物与植物	N		鼠	-	-	bobe sase	—
+tupu	基础	动物与植物	N		生长（生物）。发生生长。不等于有人栽培。	-	-	bobe tupu	汤加语 tupu · 夏威夷语 kupu（k→t）
+sisu	基础	动物与植物	N		草	-	-	bobe sisu	拟声联想 · 草丛里传来「窸窣」声
+kuda	基础	动物与植物	N		马	-	-	bobe kuda	印尼语 kuda
+filu	基础	动物与植物	N		蛇	-	-	bobe filu	Mapudungun filu
+malu	基础	动物与植物	N		雌性动物，限非人动物，与 luha 对称	-	-	bobe malu	—
+luha	基础	动物与植物	N		雄性动物，限非人动物，与 malu 对称	-	-	bobe luha	—
+hase	基础	动物与植物	N		昆虫，昆虫个体，区别蠕虫 koto	-	-	bobe hase	—
+habi	扩展	动物与植物	N		蝴蝶	-	-	bobe habi	Puinave habi
+muha	基础	动物与植物	N		苍蝇	-	-	bobe muha	Serbo-Croatian muha
+kemi	扩展	动物与植物	N		蜂	-	-	bobe kemi	Embera ke'mi
+lewi	扩展	动物与植物	N		蚂蚁	-	-	bobe lewi	—
+hagu	基础	动物与植物	N		猪	-	-	bobe hagu	Saramaccan hágu
+mewa	扩展	动物与植物	N		狮	-	-	bobe mewa	Lengua mewa
+halo	扩展	动物与植物	N		象	-	-	bobe halo	—
+faha	扩展	动物与植物	N		狐	-	-	bobe faha	—
+koto	扩展	动物与植物	N		蠕虫	-	-	bobe koto	—
+bole	扩展	动物与植物	N		鹰	-	-	bobe bole	Yuwana bole
+moko	扩展	动物与植物	N		蜥蜴	-	-	bobe moko	拉帕努伊语 moko
+gohi	扩展	动物与植物	N		鳄鱼	-	-	bobe gohi	Manange 1gohi
+lose	扩展	动物与植物	N		鲸	-	-	bobe lose	—
+hoka	扩展	动物与植物	N		独角兽，传说中具有独角的兽类。	-	-	bobe hoka	—
+hobi	扩展	动物与植物	N		龙，神话或传说中的龙，形态依相关传统。	-	-	bobe hobi	—
+kebu	扩展	动物与植物	N		灌木	-	-	bobe kebu	—
+lehe	扩展	动物与植物	N		小麦	-	-	bobe lehe	—
+babo	扩展	动物与植物	N		豆类	-	-	bobe babo	Selice Romani babo
+dowi	扩展	动物与植物	N		马铃薯	-	-	bobe dowi	—
+libe	扩展	动物与植物	N		棉花	-	-	bobe libe	—
+luwonmoho	扩展	动物与植物	N		熊，熊科动物，包含不常爬树的成员。	-	-	bobe luwonmoho	luwo动物＋moho力量
+tumunmiponluwo	扩展	动物与植物	N		鹿，鹿科动物，词形以树枝状的角作提示，非个体条件。	-	-	bobe tumunmiponluwo	tumu树＋mipo头＋luwo动物
+wonhiha	扩展	动物与植物	N		鸭，水禽中的鸭类，含家鸭及野鸭。	-	-	bobe wonhiha	wo水＋hiha鸡
+tuwinmewa	扩展	动物与植物	N		虎，有条纹的大型猫科动物，词首以条纹提示。	-	-	bobe tuwinmewa	tuwi线状物＋mewa狮
+tilangiwi	扩展	动物与植物	N		微生物，通常须借助放大设备才看得清的生物。	-	-	bobe tilangiwi	tila小＋giwi活着
+tilangiwinloyo	扩展	动物与植物	N		细菌，细菌域中的单细胞生物，区别病毒。	-	-	bobe tilangiwinloyo	tila小＋giwi活着＋loyo物件
+lawanbime	扩展	动物与植物	N		洋葱，具多层鳞茎的蔬菜。	-	-	bobe lawanbime	lawa圆形＋bime植物
+tusindehi	扩展	动物与植物	N		香蕉，包括果形较直的品种。	-	-	bobe tusindehi	tusi弯曲＋dehi水果
+giwinteye	扩展	动物与植物	N		物种，生物分类中的一个种。	-	-	bobe giwinteye	giwi活着＋teye类别
+fulansuwi	扩展	动物与植物	N		翅膀，动物的翼，退化的翼也算。	-	-	bobe fulansuwi	fula飞行＋suwi是组成部分
+tumungide	扩展	动物与植物	N		树根，树木的根部。	-	-	bobe tumungide	tumu树＋gide在下方
+dehi	基础	饮食	N		水果	-	-	bobe dehi	同根 · tusindehi 香蕉，dehinmepe 果酒
+mela	基础	饮食	N		苹果	-	-	bobe mela	意大利语 mela
+loti	基础	饮食	N		面包	-	-	bobe loti	印尼语 roti（r→l）
+mifa	基础	饮食	N		米饭	-	-	bobe mifa	汉语 米饭（略尾 n）
+fude	基础	饮食	N		食物，可作为食物的东西，不要求已吃	-	-	bobe fude	英语 food（uː→u，补尾 e） · 同根 · fudenfuhu 生食
+fawo	扩展	饮食	N		味道，味觉中可辨的味质，区别味道的来源	-	-	bobe fawo	—
+muya	基础	饮食	N		酸味，味质对象，区别有酸味的食物	-	-	bobe muya	—
+sami	基础	饮食	N		甜（味源或味觉性质）。有甜味。不保证含糖。	-	-	bobe sami	同根 · kumansami 巧克力，saminloti 蛋糕
+husa	扩展	饮食	N		酸（样品）。有酸味，区别味质对象muya	-	-	bobe husa	—
+kufa	扩展	饮食	N		苦（样品）。有苦味，不指处境	-	-	bobe kufa	联想 · 汉语苦
+hafi	扩展	饮食	N		咸（样品）。有咸味，不要求特定配方	-	-	bobe hafi	联想 · sayu食盐
+huma	扩展	饮食	N		有鲜味（样品）。味觉上的鲜，区别新鲜sesi	-	-	bobe huma	联想 · 日语umami
+soya	扩展	饮食	N		辛辣（味源）。有辛辣感。不等于温度高。	-	-	bobe soya	—
+sayu	基础	饮食	N		食盐	-	-	bobe sayu	De'kwana sayu
+wo	基础	饮食	N		水	-	-	bobe wo	同根 · wondesa 洪水，wonhiha 鸭
+dite	基础	饮食	N		茶	-	-	bobe dite	Malagasy dite
+gamo	基础	饮食	N		牛奶	-	-	bobe gamo	Tsimshian gamo
+supo	基础	饮食	N		汤	-	-	bobe supo	汤加语 supo · 斯瓦希里语 supu（u→o） · 联想 英语 soup
+lufu	基础	饮食	R		吃（进食者／食物）。有摄入，不保证吃尽。食物种类和一次进食的对象分开。	-	-	bobe lufu belo	—
+puse	基础	饮食	R		喝（饮用者／饮用物）。有饮用，不保证喝完。不限定饮料类别。	-	-	bobe puse belo	—
+fibo	基础	饮食	R		喂养（喂养者／被喂者）。不保证吃完。第二项是接受照料者，食物可加sehe。	-	-	bobe fibo belo	—
+suwe	基础	饮食	N		蛋，按枚计，不限鸡蛋	-	-	bobe suwe	Chatino (Zacatepec variety) suwe
+lola	基础	饮食	R		烹调（烹调者／食材）。实施烹调，不保证熟透。菜品用medo。	-	-	bobe lola wi	Khwarshi (Kwantlada dialect) lola
+kofe	基础	饮食	N		咖啡	-	-	bobe kofe	萨哈语 kofe · 夏威夷语 kope（p→f） · 联想 英语 coffee
+tapa	基础	饮食	R		咬（咬者／被咬物）。发生牙齿接触。不要求吞咽。	-	-	bobe tapa wi	Chong tap.A
+sowo	基础	饮食	N		醉（酒醉者）。以醉态为核心。醉起来另取变化。	-	-	bobe sowo	—
+hafa	基础	饮食	N		果汁	-	-	bobe hafa	—
+bahu	基础	饮食	N		餐，一次用餐，区别食物和菜品份数	-	-	bobe bahu	同根 · paginbahu 早餐，fulonbahu 午餐
+bahunlusinwa	扩展	饮食	N		餐馆，经营现制餐饮的场所	-	-	bobe bahunlusinwa	bahu餐＋lusi卖＋wa地方
+fafe	基础	饮食	N		玉米	-	-	bobe fafe	—
+kogi	基础	饮食	N		肉	-	-	bobe kogi	韩语 koɡi
+meli	基础	饮食	N		蜂蜜	-	-	bobe meli	夏威夷语 meli
+suka	基础	饮食	N		食用糖	-	-	bobe suka	汤加语 suka
+hatu	基础	饮食	N		谷粒，谷物的籽粒，区别磨成的粉	-	-	bobe hatu	越南语 hạt（补 u）
+kumansami	扩展	饮食	N		巧克力，以可可制成的食品，含无糖品种。	-	-	bobe kumansami	kuma黑＋sami甜
+lolanfato	扩展	饮食	N		食用油，用于烹调的油脂。	-	-	bobe lolanfato	lola烹调＋fato脂肪
+fudenfuhu	扩展	饮食	N		生食，未烹熟即供食用的食品。	-	-	bobe fudenfuhu	fude食物＋fuhu新
+fudenlola	扩展	饮食	N		熟食，已经加工熟制的食物。	-	-	bobe fudenlola	fude食物＋lola烹调
+hala	基础	地理、自然与天气	N		道路，供通行的道路实体	-	-	bobe hala	汤加语 hala · 同根 · halankihi 路口
+wa	基础	地理、自然与天气	N		地方，可辨的空间区域，区别房间或建筑	-	-	bobe wa	同根 · bukunwa 图书馆。和 yo 房间、ya 工具分开记
+hiwo	扩展	地理、自然与天气	N		地区，依地理或行政等标准划出的空间范围	-	-	bobe hiwo	同根 · tumunhiwo 森林
+site	基础	地理、自然与天气	N		城镇，按聚落计，规模界线依当地制度	-	-	bobe site	法语 siˈte
+fewe	基础	地理、自然与天气	N		城市，城市聚落，不强制和城镇互斥	-	-	bobe fewe	同根 · lusunfewe 首都
+biso	基础	地理、自然与天气	N		山	-	-	bobe biso	Bezhta bizo（z→s）
+kawa	基础	地理、自然与天气	N		河	-	-	bobe kawa	日语 käwä
+tahi	基础	地理、自然与天气	N		海	-	-	bobe tahi	汤加语 tahi
+fehe	基础	地理、自然与天气	N		太阳，语境中的太阳，不是白天	-	-	bobe fehe	—
+file	基础	地理、自然与天气	N		月亮，天体，区别日历月 sipu	-	-	bobe file	—
+telu	基础	地理、自然与天气	N		星，天体，区别星形	-	-	bobe telu	Selknam telu
+huya	基础	地理、自然与天气	N		雨，降雨现象，断言下雨用 mifu	-	-	bobe huya	Goajiro huya · 同根 · huwanhuya 风暴
+huwo	基础	地理、自然与天气	N		火	-	-	bobe huwo	汉语 火（x→h，ɔ→o，插 u）
+lala	基础	地理、自然与天气	N		天空，观察位置上方可见的天空区域	-	-	bobe lala	同根 · lalanposa 闪电，lalantope 雷声
+mifu	基础	地理、自然与天气	p		下雨（零元）。气象事件。地点用fudo，不增加虚主语。	-	-	mifu	—
+mawo	基础	地理、自然与天气	p		天亮（零元）。光照阶段开始。不要求日出可见。	-	-	mawo	斯瓦希里语 mawio（略介音 i）
+siha	基础	地理、自然与天气	N		石头，按独立石块计，作材料时须限定用量	-	-	bobe siha	Yavitero siha
+miwe	基础	地理、自然与天气	N		土壤	-	-	bobe miwe	—
+sule	基础	地理、自然与天气	N		空气	-	-	bobe sule	—
+huwa	基础	地理、自然与天气	N		风	-	-	bobe huwa	阿尔奇语 huwa
+tipi	基础	地理、自然与天气	N		云	-	-	bobe tipi	Upper Chehalis ti'pi-
+geye	基础	地理、自然与天气	N		洞	-	-	bobe geye	—
+duli	基础	地理、自然与天气	N		灰尘	-	-	bobe duli	印尼语 duli
+tise	基础	地理、自然与天气	N		电，电现象，电量和能量另给尺度及单位	-	-	bobe tise	同根 · tisenya 充电器，tisenmaye 电能
+tuho	基础	地理、自然与天气	N		玻璃	-	-	bobe tuho	—
+lole	基础	地理、自然与天气	N		冰	-	-	bobe lole	—
+lago	基础	地理、自然与天气	N		湖	-	-	bobe lago	意大利语 laɡo
+posa	基础	地理、自然与天气	N		光	-	-	bobe posa	古希腊语 phōs（pʰ→p，补尾 a） · 同根 · posanwe 电视机
+gebo	基础	地理、自然与天气	N		沙子	-	-	bobe gebo	Khwarshi (Khwarshi dialect) gebo
+lumi	基础	地理、自然与天气	N		雪，雪或降雪现象，积雪量另给单位	-	-	bobe lumi	芬兰语 lumi
+feya	基础	地理、自然与天气	N		世界，语境中的世界整体，非模态算子	-	-	bobe feya	—
+sili	基础	地理、自然与天气	N		陆地，相对于水域的陆地，区别土壤 miwe	-	-	bobe sili	—
+dimo	基础	地理、自然与天气	N		天气，一地某段时间的大气状况	-	-	bobe dimo	—
+sumu	基础	地理、自然与天气	N		雾，近地悬浮水滴等造成的低能见度现象	-	-	bobe sumu	芬兰语 sumu
+moda	基础	地理、自然与天气	N		泥	-	-	bobe moda	Chechen moda
+motu	基础	地理、自然与天气	N		岛屿	-	-	bobe motu	汤加语 motu · 夏威夷语 moku（k→t）
+muwo	基础	地理、自然与天气	N		地震	-	-	bobe muwo	—
+lefe	扩展	地理、自然与天气	N		火山	-	-	bobe lefe	—
+hiye	扩展	地理、自然与天气	N		阴影	-	-	bobe hiye	阿尔巴尼亚语（托斯克） 'hiye
+tuga	基础	地理、自然与天气	N		东方	-	-	bobe tuga	—
+sosi	基础	地理、自然与天气	N		西方	-	-	bobe sosi	—
+kudu	基础	地理、自然与天气	N		南方	-	-	bobe kudu	豪萨语 kudu
+kita	基础	地理、自然与天气	N		北方	-	-	bobe kita	日语 kita
+meda	扩展	地理、自然与天气	N		山谷	-	-	bobe meda	Akhvakh mēda
+busi	扩展	地理、自然与天气	N		岸，陆地与水体交接的地带	-	-	bobe busi	—
+fowe	扩展	地理、自然与天气	N		海滩，沿海滩地，区别一般岸边	-	-	bobe fowe	—
+mimu	扩展	地理、自然与天气	N		湿地	-	-	bobe mimu	—
+lumo	扩展	地理、自然与天气	N		小山	-	-	bobe lumo	—
+kuko	扩展	地理、自然与天气	N		陡崖	-	-	bobe kuko	—
+lahi	扩展	地理、自然与天气	N		小溪	-	-	bobe lahi	—
+tifo	扩展	地理、自然与天气	N		沙漠	-	-	bobe tifo	—
+laba	基础	地理、自然与天气	N		波浪	-	-	bobe laba	Hinuq laba · 同根 · labanwe 收音机
+gesu	基础	地理、自然与天气	N		温度，温度值，区别冷热性质	-	-	bobe gesu	—
+silinloyo	扩展	地理、自然与天气	N		地面，脚下或物体承托处的地表，不限土壤。	-	-	bobe silinloyo	sili陆地＋loyo物件
+tumunhiwo	扩展	地理、自然与天气	N		森林，树木连片生长的区域。	-	-	bobe tumunhiwo	tumu树＋hiwo地区
+wondesa	扩展	地理、自然与天气	N		洪水，水流漫出常态范围造成的淹没。	-	-	bobe wondesa	wo水＋desa更大
+huwanhuya	扩展	地理、自然与天气	N		风暴，强风等造成的剧烈天气，未必降雨。	-	-	bobe huwanhuya	huwa风＋huya雨
+kata	基础	语言、符号与交流	N		词，一个词汇单位，区别一次书写	-	-	bobe kata	印尼语 kata · 同根 · katanbuku 词典
+fuma	基础	语言、符号与交流	N		语言，语言系统，不是单次发话	-	-	bobe fuma	同根 · fumanmiwo 翻译，fumanhemo 语言模型
+tope	基础	语言、符号与交流	N		声音，可辨听觉现象，区别声源	-	-	bobe tope	同根 · katantope 发音为，topentila 安静
+hila	基础	语言、符号与交流	N		歌曲	-	-	bobe hila	马达加斯加语 hìra（r→l）
+mihi	基础	语言、符号与交流	N		问题，有待回答的问题，区别发问动作	-	-	bobe mihi	同根 · dewonmihi 难题，kilunmihi 原因问题
+dewonmihi	扩展	语言、符号与交流	N		难题，需要处理的困难情况，不要求有人提出疑问。	-	-	wi kobuntowa dewonmihi	dewo困难＋mihi问题
+piki	基础	语言、符号与交流	N		回答，针对问题给出的答复，不保证正确	-	-	bobe piki	Saramaccan píki
+samo	基础	语言、符号与交流	N		数，数对象，区别数词、数量限定和序数关系	-	-	bobe samo	Selice Romani sámo
+soma	基础	语言、符号与交流	R		阅读（阅读者／读物）。发生阅读。不要求读完或理解。	-	-	bobe soma belo	斯瓦希里语 -soma · 同根 · muwensoma 核查
+fafu	基础	语言、符号与交流	R		写下（书写者／所写内容）。有文字呈现，不要求完成整篇。纸张不占第二项。	-	-	bobe fafu belo	同根 · fafunya 键盘，katanfafu 拼写
+meki	基础	语言、符号与交流	N		消息	-	-	bobe meki	同根 · hemonmeki 提示词，hubanmeki 帖子
+dawi	基础	语言、符号与交流	R		感谢（致谢者／被感谢者）。已致谢。原因可加kilu。	-	-	bobe dawi belo	—
+tubo	基础	语言、符号与交流	R		问候（问候者／被问候者）。无须对方回应。独立问候行为另查交际词。	-	-	bobe tubo belo	—
+demi	基础	语言、符号与交流	R		呼叫（呼叫者／被呼叫者）。不保证听见。区别说出名称。	-	-	bobe demi belo	—
+hahe	基础	语言、符号与交流	N		地图	-	-	bobe hahe	—
+humu	基础	语言、符号与交流	N		嗓音，发声器官产生的声音，区别任意声响	-	-	bobe humu	联想 · 英语 hum，哼出声音
+folu	扩展	语言、符号与交流	N		名词，被描述语言中的名词类单位	-	-	bobe folu	—
+keho	扩展	语言、符号与交流	N		动词，被描述语言中的动词类单位	-	-	bobe keho	—
+heya	扩展	语言、符号与交流	N		属实（陈述或内容）。所述与事实符合。命题先用 kahe 取内容，区别恒真。	-	-	na wi biye ni kahe ni heya	联想 · 英语 yes 的起音
+katanpihu	扩展	语言、符号与交流	N		短语，作为一个单位使用的词组。	-	-	bobe katanpihu	kata词＋pihu团体
+katanbuku	扩展	语言、符号与交流	N		词典，按词目提供释义等信息的工具书，包括电子版。	-	-	bobe katanbuku	kata词＋buku书
+muwenpihu	扩展	语言、符号与交流	N		清单，逐项列出的记录，可有次序，并非任意一堆记录。	-	-	wi soma muwenpihu	muwe记录＋pihu团体
+katandudo	扩展	语言、符号与交流	N		字母，字母文字中的基本书写符号。	-	-	bobe katandudo	kata词＋dudo标记物
+katanmemo	扩展	语言、符号与交流	N		语法，一种语言中词和句的组织规则。	-	-	bobe katanmemo	kata词＋memo社会规则
+katantila	扩展	语言、符号与交流	N		缩写，替代较长表达的简短记号。	-	-	bobe katantila	kata词＋tila小
+katantope	扩展	语言、符号与交流	R		发音为（词或表达／读音），区别词形和书写。	-	-	kata katantope tope	kata词＋tope声音
+fumanmiwo	扩展	语言、符号与交流	e>e>e>p		翻译（译者／原文或原话／目标语言），译文用 medo，允许口译。	-	-	wi fumanmiwo pima oSuli	fuma语言＋miwo交换
+fidunheya	扩展	语言、符号与交流	e>p>p		判定是否（判断者／待定命题），对命题真假作出判断，不指定判断结果。	-	-	wi fidunheya na yu biye	fidu决定＋heya属实
+kilunmihi	扩展	语言、符号与交流	N		原因问题，以某件事的缘由为待答内容。	-	-	bobe kilunmihi	kilu理由＋mihi问题
+katanlihu	扩展	语言、符号与交流	N		形容词，主要用来描述性质的词类，供谈论有该分类的语言。	-	-	bobe katanlihu	kata词＋lihu形状
+katanfati	扩展	语言、符号与交流	N		副词，常修饰谓词、性质或整句的词类。	-	-	bobe katanfati	kata词＋fati做
+katanhumu	扩展	语言、符号与交流	N		元音，可独立构成音节核心的语音类别。	-	-	bobe katanhumu	kata词＋humu嗓音
+katankihi	扩展	语言、符号与交流	N		辅音，与元音相对的语音类别，含滑音。	-	-	bobe katankihi	kata词＋kihi连接
+katanfafu	扩展	语言、符号与交流	R		拼写（书写者／词），用字母或其他符号写出词形。	-	-	wi katanfafu bobe	kata词＋fafu写下
+katanteye	扩展	语言、符号与交流	N		术语，在特定领域内约定指称概念的词或短语。	-	-	bobe katanteye	kata词＋teye类别
+katanfusa	扩展	语言、符号与交流	N		标题，置于作品、章节或消息前的名称。	-	-	bobe katanfusa	kata词＋fusa名为
+katanpima	扩展	语言、符号与交流	N		文章，围绕某一主题写成的文本。	-	-	bobe katanpima	kata词＋pima文本
+fihanya	扩展	语言、符号与交流	N		例子，用以说明某个概念或规则的具体情形。	-	-	bobe fihanya	fiha解释＋ya工具
+bifonheya	扩展	语言、符号与交流	N		事实，有实际依据且成立的事，不以说者相信为准。	-	-	bobe bifonheya	bifo信息＋heya属实
+bifonmemo	扩展	语言、符号与交流	N		证据，用来支持或反驳判断的资料或事物。	-	-	bobe bifonmemo	bifo信息＋memo社会规则
+muwensoma	扩展	语言、符号与交流	R		核查（核查者／待核事项或对象），对照依据核实，不保证结果正确。	-	-	wi muwensoma fila	muwe记录＋soma阅读
+heyanfiha	扩展	语言、符号与交流	e>e>e>p		证明（论证者／命题内容／论证依据），给出足以确立结论的论证。	-	-	wi heyanfiha na na fagi paso tame ni kahe ni bifo	heya属实＋fiha解释
+kobunmoye	扩展	语言、符号与交流	R		建议（提出者／建议内容），给出可供对方考虑的做法，不要求采纳。	-	-	wi kobunmoye toya	kobu思考＋moye说服
+kobuntowa	扩展	语言、符号与交流	R		讨论（参与者／议题），交换意见，不预设意见相左。	-	-	wi kobuntowa mihi	kobu思考＋towa争论
+kobunfahi	扩展	语言、符号与交流	N		意见分歧，对同一问题持有不相容意见的情况。	-	-	bobe kobunfahi	kobu思考＋fahi分开
+biga	基础	属性、尺度与颜色	N		大（对象）。尺度高于语境基准。不直接表示多数。	-	-	bobe biga	英语 big（ɪ→i，补 a）
+tila	基础	属性、尺度与颜色	N		小（对象）。尺度低于语境基准。不直接表示少数。	-	-	bobe tila	Elamite tila
+meyu	基础	属性、尺度与颜色	N		长（延展物）。空间长度大。	-	-	bobe meyu	同根 · meyunya 尺，meyunbama 长度为
+poto	基础	属性、尺度与颜色	N		短（延展物）。长度小。不等于不长。	-	-	bobe poto	毛利语 poto
+hamo	基础	属性、尺度与颜色	N		高（对象）。高度或身高高。需固定基准面。	-	-	bobe hamo	Colorado ha'mo
+doso	基础	属性、尺度与颜色	N		低（对象）。按约定的高度或身高尺度衡量，含身材矮。	-	-	bobe doso	对照 · doso 低，hamo 高。低处两拍都收 o
+kasu	基础	属性、尺度与颜色	N		好（评价对象）。评价正面。需说明评价准则。	-	-	bobe kasu	吐火罗语 A kāsu · 同根 · kasundesa 更好
+leso	基础	属性、尺度与颜色	N		坏（评价对象）。评价负面。不等于损坏。	-	-	bobe leso	同根 · lesondesa 更差，lesontabi 有害于
+fuhu	基础	属性、尺度与颜色	N		新（对象）。产生或投入使用不久。和刚取得分开。	-	-	bobe fuhu	同根 · fudenfuhu 生食，filanfuhu 更新
+saha	基础	属性、尺度与颜色	N		旧（对象）。存续或使用时间长。年老另设。	-	-	bobe saha	巴斯克语 'sahar（略尾 r）
+hoto	基础	属性、尺度与颜色	N		热（受测物）。温度高。觉得热由经历者另述。	-	-	bobe hoto	英语 hot（ɒ→o，补 o）
+sebe	基础	属性、尺度与颜色	N		冷（受测物）。温度低。	-	-	bobe sebe	Yaqui sebe
+mabi	基础	属性、尺度与颜色	N		快（运动物或过程）。速度高。事件本身用fohi。	-	-	bobe mabi	Sirionó mabi̯
+dayo	基础	属性、尺度与颜色	N		慢（运动物或过程）。速度低。区别迟到。	-	-	bobe dayo	—
+boso	基础	属性、尺度与颜色	N		颜色	-	-	bobe boso	Andi boso
+pame	基础	属性、尺度与颜色	N		红（对象）。呈红色。色名概念用sila。	-	-	bobe pame	—
+foya	扩展	属性、尺度与颜色	N		橙色（物体）。呈橙色，区别柑橘	-	-	bobe foya	—
+gelo	基础	属性、尺度与颜色	N		黄（对象）。呈黄色。色名概念用sila。	-	-	bobe gelo	Old High German gelo
+saso	基础	属性、尺度与颜色	N		绿（对象）。呈绿色。色名概念用sila。	-	-	bobe saso	—
+subi	基础	属性、尺度与颜色	N		蓝（对象）。呈蓝色。色名概念用sila。	-	-	bobe subi	—
+pafu	扩展	属性、尺度与颜色	N		紫色（物体）。呈紫色	-	-	bobe pafu	联想 · 英语purple
+pifa	扩展	属性、尺度与颜色	N		粉色（物体）。呈粉红色	-	-	bobe pifa	联想 · 英语pink
+mahu	基础	属性、尺度与颜色	N		棕（对象）。呈棕色。从物质组转入颜色组。	-	-	bobe mahu	—
+sogo	基础	属性、尺度与颜色	N		白（对象）。呈白色。不等于明亮。	-	-	bobe sogo	—
+huwe	扩展	属性、尺度与颜色	N		灰色（物体）。呈灰色	-	-	bobe huwe	联想 · 汉语灰
+kuma	基础	属性、尺度与颜色	N		黑（对象）。呈黑色。不等于黑暗。	-	-	bobe kuma	Gawwada kuma
+desa	基础	属性、尺度与颜色	R		更大（较大者／较小者）。同一尺度严格超过。两者都高也可能不等高。	-	-	bobe desa belo	同根 · wondesa 洪水，kasundesa 更好
+dowe	基础	属性、尺度与颜色	R		远（对象甲／对象乙）。距离高于语境标准。中间距离可两者皆非。	-	-	bobe dowe wi	同根 · dowenbama 距离为，dowenhala 英里
+siho	基础	属性、尺度与颜色	N		干燥（对象）。含水量低。干燥过程用变干。	-	-	bobe siho	—
+miwa	基础	属性、尺度与颜色	N		圆的（对象）。轮廓近圆。不要求是数学圆。	-	-	bobe miwa	—
+lisa	基础	属性、尺度与颜色	N		年轻（生物）。相对年龄低。不等同儿童。	-	-	bobe lisa	—
+pawo	扩展	属性、尺度与颜色	N		年老（生物）。相对年龄高，区别旧物	-	-	bobe pawo	—
+hebi	基础	属性、尺度与颜色	N		重（受测物）。重量大。	-	-	bobe hebi	Saramaccan hébi · 联想英语 heavy
+lafa	扩展	属性、尺度与颜色	N		轻（受测物）。重量小	-	-	bobe lafa	对照 · lafa 轻，hebi 重
+salo	基础	属性、尺度与颜色	N		脏（对象）。有污物。与清洁之间可有中间状态。	-	-	bobe salo	Old High German salo
+leba	基础	属性、尺度与颜色	N		宽（对象）。横向尺寸大。和泛指大分开。	-	-	bobe leba	印尼语 lébar（r→l，略尾 r）
+lede	基础	属性、尺度与颜色	N		重要（对象）。对语境目标有显著影响。不等同大。	-	-	bobe lede	—
+moga	基础	属性、尺度与颜色	N		机灵（人或动物）。有机敏表现。不等于有知识。	-	-	bobe moga	同根 · wenmoga 人工智能，moganwe 人工智能系统
+hipa	基础	属性、尺度与颜色	N		直（线或对象）。方向不弯曲。不限竖直。	-	-	bobe hipa	Embera hi'pa
+desu	基础	属性、尺度与颜色	N		美（对象）。审美评价正面。不等于一般好。	-	-	bobe desu	—
+leyo	基础	属性、尺度与颜色	N		贫穷（人或群体）。可支配资源少。不等于缺某一物。	-	-	bobe leyo	—
+faba	扩展	属性、尺度与颜色	N		富裕（人或群体）。可支配资源丰足	-	-	bobe faba	—
+muye	基础	属性、尺度与颜色	N		湿（对象）。带有水分或液体。不要求彻底浸透。	-	-	bobe muye	法语 muˈje
+mali	基础	属性、尺度与颜色	N		危险（对象）。风险达到语境阈值。不保证伤害已经发生。	-	-	bobe mali	—
+luya	基础	属性、尺度与颜色	N		硬（材料）。硬度高。区别困难、僵硬。	-	-	bobe luya	芬兰语 luya
+moho	基础	属性、尺度与颜色	N		力量，力量或强度，需约定比较维度	-	-	bobe moho	同根 · luwonmoho 熊，toyanmoho 魔法
+dewo	基础	属性、尺度与颜色	N		困难（任务）。完成难度高。不推出无法完成。	-	-	bobe dewo	—
+segi	基础	属性、尺度与颜色	N		侧面，实体侧部，区别在某物左边或右边	-	-	bobe segi	印尼语 segi
+kiku	基础	属性、尺度与颜色	N		容易（任务）。完成难度低。不保证完成。	-	-	bobe kiku	Hunzib kiku
+mole	基础	属性、尺度与颜色	N		底部，实体下部，区别在某物下方	-	-	bobe mole	夏威夷语 mole
+safu	基础	属性、尺度与颜色	N		清洁（对象）。满足清洁标准。区别洗涤动作。	-	-	bobe safu	印地语 sāf（aː→a，补 u）
+kaha	基础	属性、尺度与颜色	N		强壮（生物）。体力强。不泛化为所有强度。	-	-	bobe kaha	毛利语 kaha
+mafa	扩展	属性、尺度与颜色	N		体弱（生物）。体力弱，不保证患病	-	-	bobe mafa	—
+lihu	基础	属性、尺度与颜色	N		形状	-	-	bobe lihu	—
+teye	基础	属性、尺度与颜色	N		类别，可分类的类目，不自动执行集合运算	-	-	bobe teye	同根 · giwinteye 物种，katanteye 术语
+tuwi	基础	属性、尺度与颜色	N		线状物，按可区分的线形计，不预设材料或用途	-	-	bobe tuwi	—
+lame	基础	属性、尺度与颜色	N		平坦（表面）。整体近似平面。不要求光滑。	-	-	bobe lame	爱沙尼亚语 lame
+kafa	扩展	属性、尺度与颜色	N		厚（受测物）。厚度大	-	-	bobe kafa	—
+masu	基础	属性、尺度与颜色	N		薄（对象）。厚度小。区别稀疏。	-	-	bobe masu	—
+saki	基础	属性、尺度与颜色	N		窄（对象）。横向尺寸小。和薄分开。	-	-	bobe saki	对照 · saki 窄，leba 宽。厚薄用 kafa、masu
+duyu	基础	属性、尺度与颜色	N		软（材料）。易受压变形。区别易弯。	-	-	bobe duyu	Evenki duju
+deda	基础	属性、尺度与颜色	N		平滑（表面）。局部起伏小。不要求整体为平面。	-	-	bobe deda	—
+muwa	基础	属性、尺度与颜色	N		粗糙（表面）。局部起伏大。不推出不平整。	-	-	bobe muwa	—
+siwe	基础	属性、尺度与颜色	N		锋利（边刃或尖端）。易切入。与sale配对。	-	-	bobe siwe	—
+dale	基础	属性、尺度与颜色	N		响亮（声音）。声强高。主体为声音，不是说话者。	-	-	bobe dale	—
+hesi	扩展	属性、尺度与颜色	N		声弱（声音）。声强低但可听见	-	-	bobe hesi	—
+kifo	基础	属性、尺度与颜色	R		相似（对象甲／对象乙）。共享语境相关特征。不等同。	-	-	bobe kifo wi	—
+leha	基础	属性、尺度与颜色	N		深（对象）。深度大。区别高。	-	-	bobe leha	对照 · leha 深，hema 浅。深度用 lehanbama
+hema	扩展	属性、尺度与颜色	N		浅（受测物）。深度小	-	-	bobe hema	对照 · 由深到浅，leha 和 hema 都用 e、a
+dudo	基础	属性、尺度与颜色	N		标记物	-	-	bobe dudo	同根 · katandudo 字母，guyondudo 日期
+halu	基础	属性、尺度与颜色	N		尺寸，相关维度上的尺寸值	-	-	bobe halu	—
+foye	基础	属性、尺度与颜色	N		年龄，相对参照时刻的年龄值	-	-	bobe foye	对照 · 年龄用 foye，年轻用 lisa，年老用 pawo
+lawa	基础	属性、尺度与颜色	N		圆形（几何图形）。限几何圆。不泛指圆形实物。	-	-	bobe lawa	—
+sota	基础	属性、尺度与颜色	N		正方形（几何图形）。满足正方形条件。和大致方正分开。	-	-	bobe sota	—
+tihu	扩展	属性、尺度与颜色	N		与性有关（对象）。与性有关系。不给出具体性别。	-	-	bobe tihu	—
+bili	扩展	属性、尺度与颜色	N		便宜（商品或服务）。相对价格低。数值价格另述。	-	-	bobe bili	丹麦语 ˈbili
+baha	扩展	属性、尺度与颜色	N		昂贵（商品或服务）。相对价格高。不推出已经付款。	-	-	bobe baha	阿塞拜疆语 baha
+mopu	扩展	属性、尺度与颜色	N		自豪（感受者）。感到自豪。缘由另述。	-	-	bobe mopu	—
+meho	扩展	属性、尺度与颜色	N		害羞（感受者）。感到羞怯。区分长期性格。	-	-	bobe meho	—
+dade	扩展	属性、尺度与颜色	N		懒惰（人）。有回避努力倾向。不等于当下休息。	-	-	bobe dade	Tuyuca da'de
+gihe	扩展	属性、尺度与颜色	N		诚实（人）。有如实表达的倾向。不保证从不犯错。	-	-	bobe gihe	—
+mitu	扩展	属性、尺度与颜色	N		忙碌（忙碌者）。事务占用精力。不保证有成果。	-	-	bobe mitu	—
+sesi	基础	属性、尺度与颜色	N		新鲜（对象）。保持新鲜状态。区别新制品。	-	-	bobe sesi	—
+hati	扩展	属性、尺度与颜色	N		易弯（材料）。有易弯曲倾向。不说明已经弯曲。	-	-	bobe hati	—
+tusi	扩展	属性、尺度与颜色	N		弯曲（对象）。形状弯曲。不说明易于变形。	-	-	bobe tusi	—
+tuyo	扩展	属性、尺度与颜色	N		黏（对象）。表面有黏着性。不表示已粘到特定东西。	-	-	bobe tuyo	—
+fime	扩展	属性、尺度与颜色	N		松动（结合部或物体）。连接不紧密。已松动和松开动作分开。	-	-	bobe fime	—
+somu	扩展	属性、尺度与颜色	N		僵硬（对象）。难活动或弯折。和硬度不同。	-	-	bobe somu	—
+sope	扩展	属性、尺度与颜色	N		稠密（分布对象）。单位范围内密度大。不与稀有配对。	-	-	bobe sope	—
+lofa	扩展	属性、尺度与颜色	N		稀疏（分布对象）。单位范围内分布密度低，不表示罕见	-	-	bobe lofa	—
+hefo	扩展	属性、尺度与颜色	N		稀有（类别或现象）。出现率低。不与稠密配对。	-	-	bobe hefo	—
+popa	扩展	属性、尺度与颜色	N		常见（类别或现象）。相关范围内出现率高	-	-	bobe popa	联想 · 英语popular
+feyu	扩展	属性、尺度与颜色	N		纯净（物质）。杂质少。不等于外表干净。	-	-	bobe feyu	—
+sale	扩展	属性、尺度与颜色	N		钝（边刃或尖端）。不易切入。不表示迟钝性格。	-	-	bobe sale	—
+seme	扩展	属性、尺度与颜色	N		礼貌（人）。有礼貌的倾向。一次礼貌由行为说明。	-	-	bobe seme	—
+suse	扩展	属性、尺度与颜色	N		粗鲁（人）。有粗鲁倾向。不等于不使用敬语。	-	-	bobe suse	—
+melo	扩展	属性、尺度与颜色	N		固执（人）。不易改变立场。与坚持某次决定分开。	-	-	bobe melo	—
+kase	扩展	属性、尺度与颜色	N		慷慨（人）。有乐于给予的倾向。不限定受赠人。	-	-	bobe kase	—
+layo	扩展	属性、尺度与颜色	N		残忍（人）。有施加痛苦的倾向。不要求此刻正在伤害。	-	-	bobe layo	—
+biwo	扩展	属性、尺度与颜色	N		孤独（感受者）。感到孤独。不要求独处。	-	-	bobe biwo	—
+fefe	扩展	属性、尺度与颜色	N>e>p		很（可分程度的性质／对象）。对象具备该性质且程度显著超过语境标准。	-	-	luhi fefe wi	联想 · 汉语「非常」的起音重叠
+bama	扩展	属性、尺度与颜色	R		量值为（被量对象／数值或带单位的量）。尺度由语境或量纲指定，成员个数优先用 loma。	-	-	wo bama na fagi limo	联想 · 汉语「码」作计量单位
+safe	扩展	属性、尺度与颜色	R		测量（测量者／测量对象）。按尺度测定，不保证准确，量值另述。	-	-	wi safe gumi	联想 · 汉语「算」和「分」的起音
+meyunbama	扩展	属性、尺度与颜色	R		长度为（对象／长度量）。测量空间延展，区别时间长短。	-	-	gumi meyunbama na sihi mula	meyu长＋bama量值为
+dowenbama	扩展	属性、尺度与颜色	e>e>e>p		距离为（地点甲／地点乙／距离量）。采用同一约定路径或度量。	-	-	kowa dowenbama suho na sihi mula	dowe远＋bama量值为
+hebinbama	扩展	属性、尺度与颜色	R		重量为（对象／量值）。日常按质量报数，科学语境须区分质量和力。	-	-	bobe hebinbama na fagi limo	hebi重＋bama量值为
+lehanbama	扩展	属性、尺度与颜色	R		深度为（对象／深度量），按指定基准面计算。	-	-	lago lehanbama na sihi mula	leha深＋bama量值为
+lebanbama	扩展	属性、尺度与颜色	R		宽度为（对象／宽度量），区别长度或厚度。	-	-	gapu lebanbama na tame mula	leba宽＋bama量值为
+hamonbama	扩展	属性、尺度与颜色	R		高度为（对象／高度量），须有共同基准。	-	-	tumu hamonbama na sihi mula	hamo高＋bama量值为
+mabinbama	扩展	属性、尺度与颜色	R		速度为（移动者／速率），不含方向。	-	-	bobe mabinbama belo	mabi快＋bama量值为
+kasundesa	扩展	属性、尺度与颜色	R		更好（较优者／比较对象），按当前评价标准，不预设任一方合格。	-	-	bobe kasundesa belo	kasu好＋desa更大
+lesondesa	扩展	属性、尺度与颜色	R		更差（较差者／比较对象），按当前评价标准。	-	-	bobe lesondesa belo	leso坏＋desa更大
+kasunmegu	扩展	属性、尺度与颜色	R		有益于（条件或事物／受益者），有改善作用，不要求已经受益。	-	-	bobe kasunmegu wi	kasu好＋megu受益
+lesontabi	扩展	属性、尺度与颜色	R		有害于（条件或事物／受害者），有致损作用，不要求已经受伤。	-	-	bobe lesontabi wi	leso坏＋tabi受损
+huho	基础	感受、生命与健康	N		开心（感受者）。快乐状态。刺激来源可加sali。	-	-	bobe huho	联想 · 开心时欢呼「呼嗬」
+gima	基础	感受、生命与健康	N		悲伤（感受者）。悲伤状态。不保证哭。	-	-	bobe gima	同根 · gimangoha 失望
+luhi	基础	感受、生命与健康	N		疲累（疲劳者）。有疲劳感。不直接推出睡眠。	-	-	bobe luhi	夏威夷语 luhi
+lake	基础	感受、生命与健康	N		饥饿（饥饿者）。有饥饿感。不直接推出缺食。	-	-	bobe lake	—
+gusa	基础	感受、生命与健康	N		口渴（口渴者）。有渴感。不直接推出缺水。	-	-	bobe gusa	—
+togu	基础	感受、生命与健康	N		健康（生物）。健康状态。不等同于否定某一疾病。	-	-	bobe togu	—
+biye	基础	感受、生命与健康	N		睡觉（睡者）。已在睡。入睡可用soki。	-	-	bobe biye	联想 · 想象闭上双眼入睡，bi 呼应「闭」
+simu	基础	感受、生命与健康	N		醒着（清醒者）。处于醒态。醒来可用soki。	-	-	bobe simu	联想 · 睡醒后「四目」相对，和 biye 睡觉成对记
+giwi	基础	感受、生命与健康	N		活着（生物）。处于生存状态。不表示居住。	-	-	bobe giwi	同根 · tilangiwi 微生物，giwinteye 物种
+mati	基础	感受、生命与健康	N		死亡（生物）。生命终止事件，不限死因。死后的状态与过程分开。	-	-	bobe mati	印尼语 mati
+bimu	基础	感受、生命与健康	N		生病（患病者）。处于患病状态。不要求已诊断。	-	-	bobe bimu	汉语 病（p→b，ŋ→m，补尾 u）
+dodi	基础	感受、生命与健康	N		安全（对象）。语境风险低。不要求绝对无危险。	-	-	bobe dodi	—
+kobu	基础	感受、生命与健康	R		思考（思考者／话题）。正在思考。不要求持特定立场。	-	-	bobe kobu wi	同根 · kobunmoye 建议，kobuntowa 讨论
+fafa	基础	感受、生命与健康	R		感受到（经历者／感受对象）。体验成立。不表示证据模态。	-	-	bobe fafa wi	Tuamotuan fāfā
+hapa	基础	感受、生命与健康	R		害怕（体验者／畏惧对象）。恐惧成立。使害怕可用poka，刺激对象与致因可能不同。	-	-	bobe hapa wi	汉语 害怕（x→h，ai→a，pʰ→p）
+tule	基础	感受、生命与健康	R		担心（主体／所忧对象）。有忧虑。不断言坏事发生。	-	-	bobe tule wi	—
+dogo	基础	感受、生命与健康	R		忘记（遗忘者／内容）。曾掌握而后失去可提取性。不同于从未知晓。	-	-	bobe dogo wi	—
+dita	基础	感受、生命与健康	R		原谅（原谅者／被原谅者）。原谅成立。不保证恢复关系。	-	-	bobe dita wi	Chechen dita
+diso	基础	感受、生命与健康	R		讨厌（体验者／厌恶对象）。反感成立。不等于不喜欢。	-	-	bobe diso wi	—
+toya	基础	感受、生命与健康	N		主意	-	-	bobe toya	同根 · toyanye 魔法师，toyanmoho 魔法
+gito	基础	感受、生命与健康	N		躯体疼痛这一感受状态的性质	-	-	bobe gito	Yaruro gito
+mawi	基础	感受、生命与健康	N		生气（感受者）。愤怒状态。对象另述。	-	-	bobe mawi	—
+mose	基础	感受、生命与健康	N		做梦（梦者）。不断言梦境成真。梦中内容可用kahe封装。	-	-	bobe mose	Rotuman mose
+seyo	基础	感受、生命与健康	R		记得（记忆者／内容）。内容能被记起。不保证内容为真。	-	-	bobe seyo wi	对照 · seyo 记得，dogo 忘记，都收 o
+laye	基础	感受、生命与健康	N		发烧（发热者）。处于发热状态。不等同环境热。	-	-	bobe laye	Chorote -laye
+golunhasa	扩展	感受、生命与健康	N		咳嗽（咳嗽者），由呼吸道的反射或主动动作引发。	-	-	bobe golunhasa	golu喉咙＋hasa呼吸
+tulenmawi	扩展	感受、生命与健康	N		嫉妒（感受者），因他人的优势或担心失去关系而生的不快。	-	-	bobe tulenmawi	tule担心＋mawi生气
+kobunmuhi	扩展	感受、生命与健康	N		失去理智（经历者），一时无法理性判断，非临床诊断。	-	-	bobe kobunmuhi	kobu思考＋muhi失去
+moganmafa	扩展	感受、生命与健康	N		愚笨，在相关事情上欠缺判断力。	-	-	bobe moganmafa	moga机灵＋mafa体弱
+gimangoha	扩展	感受、生命与健康	N		失望（感受者），因期待落空而难过。	-	-	bobe gimangoha	gima悲伤＋goha预期
+fasanlafi	扩展	感受、生命与健康	N		微笑（表情发出者），不要求发声。	-	-	bobe fasanlafi	fasa脸＋lafi笑
+topentila	扩展	感受、生命与健康	N		安静，声音很小或没有明显声响。	-	-	bobe topentila	tope声音＋tila小
+labonhehi	扩展	感受、生命与健康	N		感染（生物体），病原体已侵入并开始繁殖，不一定发病。	-	-	bobe labonhehi	labo疾病类别＋hehi进入
+labonmeka	扩展	感受、生命与健康	R		传染（传染源／被传染者），已使另一方感染。	-	-	wi labonmeka yu	labo疾病类别＋meka前往
+giwinsulu	扩展	感受、生命与健康	N		出生（新生者），由母体分娩或孵化等开始独立生活。	-	-	bobe giwinsulu	giwi活着＋sulu起始
+giwinguyo	扩展	感受、生命与健康	N		生日，每年对应出生日期的一天。	-	-	bobe giwinguyo	giwi活着＋guyo日
+fudenfalo	扩展	感受、生命与健康	N		饱（进食者），已经吃够，不再需要继续进食。	-	-	bobe fudenfalo	fude食物＋falo填满
+kamanfudo	扩展	感受、生命与健康	N		躺着（身体主体），躯干横卧，不限地点或睡眠状态。	-	-	bobe kamanfudo	kama床＋fudo位于
+famanwa	扩展	感受、生命与健康	N		农场，用于种植或养殖生产的场所。	-	-	bobe famanwa	fama农夫＋wa地方
+fiti	基础	活动与姿态	N		步行（行走者）。不要求抵达。另加路径或目的地。	-	-	bobe fiti	联想 · 英语 feet，双脚步行
+taye	基础	活动与姿态	N		跑（跑者）。不要求奔向目标。和快速移动分开。	-	-	bobe taye	Seychelles Creole taye
+lafi	基础	活动与姿态	N		笑（发笑者）。出现发笑行为，不必觉得好笑。区别直接发出的感叹。	-	-	bobe lafi	英语 laugh（ɑː→a，补 i） · 表示发笑的动作
+haya	基础	活动与姿态	N		哭（哭者）。不限定原因。可以因喜悦而哭。	-	-	bobe haya	Yavitero haya
+kode	基础	活动与姿态	N		坐着（坐者）。姿势已成立。坐下可用soki。	-	-	bobe kode	—
+hami	基础	活动与姿态	N		站立（站立者）。姿势已成立。站起来另表起始。	-	-	bobe hami	同根 · haminpihu 队列
+taha	基础	活动与姿态	N		游泳（游泳者）。不要求到岸。可派生游泳者与指定泳场。	-	-	bobe taha	Gawwada taaha（aː→a）
+peya	基础	活动与姿态	N		唱歌（歌唱者）。不要求唱完整首。职业歌手用gupa，所唱曲目可用sehe。	-	-	bobe peya	保加利亚语 péja
+mamo	基础	活动与姿态	N		工作（工作者）。不保证完成任务。雇主、地点和产物另述。	-	-	bobe mamo	Nuu-chah-nulth mamo- · 同根 · mamonye 雇员
+diki	基础	活动与姿态	R		挖（挖掘者／地面或材料）。不保证形成坑。孔穴用medo。	-	-	bobe diki wi	Saramaccan díki · 联想 英语 dig
+pilo	基础	活动与姿态	R		治疗（治疗者／患者）。不保证治愈。疾病另述。	-	-	bobe pilo wi	同根 · pilonyo 诊室
+kefe	基础	活动与姿态	R		栽培（栽培者／植物）。不保证成活。植物自己生长用tupu。	-	-	bobe kefe wi	—
+sofo	基础	活动与姿态	R		维修（维修者／待修物）。已维修，不保证修好。修好另加恢复状态。	-	-	bobe sofo wi	—
+liya	基础	活动与姿态	R		建造（建造者／所建对象）。结构性营造。尚未建成时可在进行体内限定制品，建材另述。	-	-	bobe liya wi	Khwarshi (Inkhokvari dialect) liya
+giwa	基础	活动与姿态	R		借入（借入者／借入物）。暂时取得，负有归还义务。	-	-	bobe giwa wi	—
+lowi	基础	感知、认知与态度	R		看向（观察者／目标）。有主动定向行为，不保证看见。目标不一定可见。	-	-	bobe lowi wi	联想 · 英语 look 开头的 lo，眼睛看向目标
+poda	基础	感知、认知与态度	R		看见（感知者／所见物）。视觉感知成立。不要求主动注视。	-	-	bobe poda belo	韩语 poda · 对照 lowi 看向
+lile	基础	感知、认知与态度	R		听（聆听者／声音或声源）。主动聆听，不保证听见或听懂。	-	-	bobe lile wi	联想 · 英语 listen 的 li，主动听
+gumo	基础	感知、认知与态度	R		听见（感知者／所听见的声音或声源）。听觉成立。不要求听懂。	-	-	bobe gumo belo	联想 · 声音传到「鼓膜」gǔmó
+kasi	基础	感知、认知与态度	R		嗅闻（嗅闻者／对象）。主动嗅探，不保证闻到。	-	-	bobe kasi wi	同尾音节 · kasi 嗅闻，fasi 闻到
+fasi	扩展	感知、认知与态度	R		闻到（感知者／气味来源）。嗅觉感知成立，不要求主动嗅闻	-	-	wi fasi bobe	同尾音节·kasi
+fapo	扩展	感知、认知与态度	R		主动尝（品尝者／食物或样品）。主动品尝，不保证尝出味道	-	-	wi fapo bobe	同尾音节·gapo
+gapo	基础	感知、认知与态度	R		尝出（品尝者／感知到的味道）。味觉成立。食物来源与味道不混用。	-	-	bobe gapo wi	同尾音节 · fapo 尝一尝，gapo 尝出滋味
+puti	基础	感知、认知与态度	R		爱（爱者／所爱对象）。情感成立。不要求互爱。	-	-	bobe puti belo	—
+balu	基础	感知、认知与态度	R		喜欢（喜欢者／对象）。偏好成立。不等于最喜欢。	-	-	bobe balu belo	同根 · hubanbalu 点赞
+puha	基础	感知、认知与态度	R		需要（需要者／所需对象）。量化目标在需求条件内解释，给定对象可直接指明。不保证已有或已取得。	-	-	bobe puha belo	—
+kupi	基础	感知、认知与态度	R		学习（学习者／内容）。有学习过程。不保证掌握。	-	-	bobe kupi belo	同根 · wenkupi 机器学习，kupinhemo 学习模型
+guhe	基础	感知、认知与态度	R		认识（认识者／人）。具有人际熟识。不等于知道关于此人的命题。	-	-	bobe guhe belo	同根 · hekonguhe 识别，guhenheko 验证码
+tosu	基础	感知、认知与态度	R		等待（等候者／所等对象）。不保证出现。和等候时长分开。	-	-	bobe tosu belo	哈萨克语 tosu
+luda	基础	感知、认知与态度	e>p>p		相信（相信者／所信命题）。不保证命题为真。不等于有证据。	-	-	wi luda na wi mamo	—
+ludanfolo	扩展	感知、认知与态度	R		信赖（信赖者／依靠的人或系统），期待对方可靠，不等于相信一句话。	-	-	wi ludanfolo yu	luda相信＋folo保管
+tahu	基础	感知、认知与态度	e>p>p		知道（知情者／所知命题）。真值为词义要求，解析器未强制。区别认识某人。	-	-	wi tahu na wi mamo	印尼语 tahu
+temo	基础	感知、认知与态度	e>p>p		希望（希望者／期望内容）。不保证有实现意愿。区别预期。	-	-	wi temo na wi mamo	—
+mefi	基础	感知、认知与态度	R		理解（理解者／内容）。理解成立。不保证赞同。	-	-	bobe mefi belo	—
+libi	基础	感知、认知与态度	e>p>p		有能力（能力主体／能实现的命题）。不保证实际实现。区别环境允许。	-	-	wi libi na wi mamo	—
+tigo	基础	感知、认知与态度	e>p>p		愿意（意愿主体／愿望内容）。不推出已着手。区别承诺行为。	-	-	wi tigo na wi mamo	—
+pedo	基础	感知、认知与态度	e>p>p		打算（计划者／计划内容）。有意图，不保证实施。不推出已尝试。	-	-	wi pedo na wi mamo	—
+seye	基础	感知、认知与态度	e>p>p		尝试（尝试者／拟实现命题）。已作尝试，不保证成功。不按已成事实提取结果。	-	-	wi seye na wi mamo	Seychelles Creole seye
+goha	基础	感知、认知与态度	e>p>p		预期（预期者／预期内容）。不保证为真或合心意。区别希望。	-	-	wi goha na wi mamo	同根 · gimangoha 失望
+hawi	扩展	感知、认知与态度	R		想要（意愿者／目标）。量化目标在愿望内解释，不要求实物存在。愿意做某事用带命题的 tigo。	-	-	wi hawi polinwe	联想 · 汉语「好想」和 wi 我
+diye	基础	运动、路径与位置	R		访问（访问者／到访地点）。实际到访。不以计划前往代替。	-	-	bobe diye belo	—
+meka	基础	运动、路径与位置	R		前往（移动者／目标地点）。不保证到达。目标已入槽。	-	-	bobe meka belo	Khwarshi (Kwantlada dialect) mek'a · 同根 · mekanwa 车站
+kuwo	基础	运动、路径与位置	R		来自（对象／来源地）。标记来源。不要求当下正在移动。	-	-	bobe kuwo belo	—
+fudo	基础	运动、路径与位置	R		位于（对象或实例／地点）。只断言位置。事件地点也用它。	-	-	bobe fudo belo	同根 · kamanfudo 躺着，feganfudo 在表面上
+buyo	基础	运动、路径与位置	R		在上方（定位物／参照物）。沿约定的上下轴定位，不保证接触。	-	-	bobe buyo belo	—
+gide	基础	运动、路径与位置	R		在下方（定位物／参照物）。沿约定的上下轴定位，不保证接触。	-	-	bobe gide belo	同根 · tumungide 树根，gidenlowe 地铁
+luwa	基础	运动、路径与位置	R		近（对象甲／对象乙）。距离低于语境标准。不与远互为逻辑否定。	-	-	bobe luwa belo	同根 · lelinluwa 邻居
+kamu	基础	运动、路径与位置	R		在里面（定位物／容纳物）。有内含位置。区别集合成员。	-	-	bobe kamu belo	—
+lela	基础	运动、路径与位置	e>e>e>p		移动（使动者／移动物／目标地）。发生位移，不保证抵达。无目标用路径另述。	-	-	wi lela bobe yu	车臣语 lela
+haye	基础	运动、路径与位置	R		离开（移动者／来源地）。已离开。不指定目的地。	-	-	bobe haye belo	Cofán haye
+bogi	基础	运动、路径与位置	R		向目标靠来（移动者／目标地点）。具有朝向参照点的视角，不保证抵达。不自动取说者位置。	-	-	bobe bogi wi	—
+fula	基础	运动、路径与位置	N		飞行（飞行者）。不保证抵达。飞行器类别另定。	-	-	bobe fula	英语 fly（aɪ→a，插 u） · 同根 · fulanye 飞行员 · 对照 fuli 鸟
+satu	基础	运动、路径与位置	R		攀爬（攀爬者／所攀物）。不保证登顶。目标顶点另述。	-	-	bobe satu wi	同根 · satunya 梯子
+taka	基础	运动、路径与位置	N		坠落（坠落物）。发生非支撑性下落。不要求触地。	-	-	bobe taka	Maori taka
+kila	基础	运动、路径与位置	N		到达（到达者）。到达语境中的终点。lomo补显式目标。	-	-	bobe kila	Chatino (Zacatepec variety) kila
+baya	基础	运动、路径与位置	N		旅行（旅行者）。不要求往返。旅行者和职业导游分开。	-	-	bobe baya	—
+hehi	基础	运动、路径与位置	R		进入（移动者／目标区域）。跨入内部。未必最终停留在那里。	-	-	bobe hehi wi	Siona hehi · 同根 · labonhehi 感染
+dape	基础	运动、路径与位置	N		小径，可沿行的小路，区别抽象路径角色	-	-	bobe dape	—
+deyu	基础	运动、路径与位置	R		在前方（定位物／参照物）。依约定的朝向。	-	-	bobe deyu wi	—
+laso	基础	运动、路径与位置	R		在后方（定位物／参照物）。依约定的朝向。	-	-	bobe laso wi	—
+late	基础	运动、路径与位置	e>e>e>p		在两者之间（定位物／端点甲／端点乙）。两端点在同一参照下可换。不等同正中点。	-	-	wi late bobe yu	—
+kehu	基础	运动、路径与位置	N		中心，按约定标准确定的中心区域	-	-	bobe kehu	—
+fega	基础	运动、路径与位置	N		表面，实体外表区域	-	-	bobe fega	—
+piko	基础	运动、路径与位置	N		顶部，实体上部，区别在某物上方	-	-	bobe piko	夏威夷语 piko
+kapa	基础	运动、路径与位置	N		界线，分隔区域的边界	-	-	bobe kapa	夏威夷语 kapa
+suye	基础	运动、路径与位置	R		在左侧（定位物／参照物）。依约定的观察视点。	-	-	bobe suye wi	—
+mele	基础	运动、路径与位置	R		在右侧（定位物／参照物）。依约定的观察视点。	-	-	bobe mele wi	—
+legi	基础	运动、路径与位置	R		在外面（定位物／参照物）。位于边界外。边界点未必在外。	-	-	bobe legi wi	—
+fofa	基础	运动、路径与位置	R		围绕（围绕者／中心物）。形成环绕布局。表示位置，不要求运动。	-	-	bobe fofa wi	联想 · 两个 f 绕着圆形 o
+tewi	基础	运动、路径与位置	N		方向，空间方向类别，区别位置和运动	-	-	bobe tewi	同根 · tewinbopo 朝上，tewinpati 朝下
+pasa	扩展	运动、路径与位置	N		漂浮（漂浮物）。在介质中保持悬浮。介质另述。	-	-	bobe pasa	Tuyuca pa'sa
+liki	扩展	运动、路径与位置	N		漫游（漫游者）。不以确定终点为必要条件。区别按路线旅行。	-	-	bobe liki	—
+hake	扩展	运动、路径与位置	N		爬行（爬行者）。不要求攀上对象。区别攀爬。	-	-	bobe hake	—
+mile	扩展	运动、路径与位置	N		跳跃（跳跃者）。发生跃起。不要求越过障碍。	-	-	bobe mile	—
+dema	扩展	运动、路径与位置	N		滑动（滑动物）。不保证失控。区别绊倒。	-	-	bobe dema	—
+sepa	扩展	运动、路径与位置	N		绊倒（经历者）。因受阻失衡倒下。区别单纯绊一下。	-	-	bobe sepa	—
+puhi	扩展	运动、路径与位置	N		溺水（经历者）。因浸没呼吸受阻，不蕴涵死亡。区别落水。	-	-	bobe puhi	—
+fesi	扩展	运动、路径与位置	N		呼吸受阻（经历者）。受阻状态。不蕴涵死亡。	-	-	bobe fesi	联想 · 肺部发出「嘶」声，记呼吸受阻
+sosa	扩展	运动、路径与位置	N		颤抖（经历者）。身体发抖。不限受寒。	-	-	bobe sosa	拟声联想 · 冷得「哆嗦」，牙齿打颤
+musu	扩展	运动、路径与位置	N		低声说话（说者）。不指定内容。可用fohi与lume约束同一次发话。	-	-	bobe musu	罗图马语 musu
+loyu	扩展	运动、路径与位置	N		尖叫（发声者）。发出尖厉的叫声，不指定对象。	-	-	bobe loyu	—
+piwa	扩展	运动、路径与位置	N		吹口哨（吹哨者）。不要求传递信号。和用哨子发声分开。	-	-	bobe piwa	泰语 phǐw (2)（pʰ→p，补尾 a）
+mete	扩展	运动、路径与位置	N		打喷嚏（经历者）。发生喷嚏。不要求患病。	-	-	bobe mete	—
+gilo	扩展	运动、路径与位置	N		呕吐（经历者）。实际呕吐。区分恶心感。	-	-	bobe gilo	—
+duse	扩展	运动、路径与位置	N		打呵欠（经历者）。发生呵欠。不保证困倦。	-	-	bobe duse	—
+tewinbopo	扩展	运动、路径与位置	N		朝上，面向较高方向，不要求已经移动。	-	-	bobe tewinbopo	tewi方向＋bopo上升
+tewinpati	扩展	运动、路径与位置	N		朝下，面向较低方向，不要求已经移动。	-	-	bobe tewinpati	tewi方向＋pati下降
+tewinmeka	扩展	运动、路径与位置	R		朝向（定向物／目标），不要求抵达或移动。	-	-	bobe tewinmeka kowa	tewi方向＋meka前往
+kapansegi	扩展	运动、路径与位置	N		末端，线状或延伸物的尽头。	-	-	bobe kapansegi	kapa界线＋segi侧面
+lasonsegi	扩展	运动、路径与位置	N		背面，物体朝后的一面，区别身体的背部。	-	-	bobe lasonsegi	laso在后方＋segi侧面
+suwinloyo	扩展	运动、路径与位置	N		一块，从整体分出或可辨的一份实体，不要求是功能部件。	-	-	bobe suwinloyo	suwi是组成部分＋loyo物件
+feganfudo	扩展	运动、路径与位置	R		在表面上（物体／承载物），接触其表面，不要求位于其上方。	-	-	bobe feganfudo mesa	fega表面＋fudo位于
+pikonfudo	扩展	运动、路径与位置	R		在顶上（物体／承载物），位于顶部并接触，区别仅在上方。	-	-	bobe pikonfudo buwo	piko顶部＋fudo位于
+seginfudo	扩展	运动、路径与位置	R		在一侧（物体／参照物），沿其某一侧，不要求接触。	-	-	bobe seginfudo hala	segi侧面＋fudo位于
+laga	基础	身体	N		身体，生物躯体整体，不含正文或组织义	-	-	bobe laga	Hinuq laga
+poli	基础	身体	N		手，上肢末端，不含前臂	-	-	bobe poli	同根 · polinwe 手机，polinya 鼠标
+kaki	基础	身体	N		脚	-	-	bobe kaki	印尼语 kaki · 同根 · kakinmubu 脚趾
+mipo	基础	身体	N		头	-	-	bobe mipo	—
+fasa	扩展	身体	N		脸，头部正面的面部区域，区别脸颊	-	-	bobe fasa	联想 · 英语face
+kaku	扩展	身体	N		脸颊	-	-	bobe kaku	Yavitero kaku
+mata	基础	身体	N		眼睛	-	-	bobe mata	汤加语 mata · 夏威夷语 maka（k→t）
+mimi	基础	身体	N		耳朵	-	-	bobe mimi	日语 mimi
+midi	基础	身体	N		鼻子	-	-	bobe midi	—
+buka	基础	身体	N		嘴	-	-	bobe buka	Saramaccan búka · 西班牙语 boca，转写 boka（o→u）
+buya	基础	身体	N		血液	-	-	bobe buya	Forest Enets buja
+buyandisi	扩展	身体	N		血管，血液在体内流经的管道	-	-	bobe buyandisi	buya血液＋disi管
+lafo	扩展	身体	N		动脉，沿血流离开心脏方向的血管	-	-	bobe lafo	对应·lufo静脉
+lufo	扩展	身体	N		静脉，回流至心脏方向的血管，不按血色区分	-	-	bobe lufo	—
+fala	基础	身体	N		骨	-	-	bobe fala	Iraqw fara（ɾ→l）
+lasi	基础	身体	N		舌头	-	-	bobe lasi	Kunza lasi
+moyo	基础	身体	N		心脏	-	-	bobe moyo	斯瓦希里语 moyo
+kimo	基础	身体	N		肝	-	-	bobe kimo	日语 kimo
+hota	扩展	身体	N		胃，消化器官，区别腹部toma	-	-	bobe hota	—
+teko	基础	身体	N		肺	-	-	bobe teko	—
+mape	扩展	身体	N		肾脏	-	-	bobe mape	拉帕努伊语 māpē
+talu	基础	身体	N		腿	-	-	bobe talu	—
+kuwe	基础	身体	N		颈部	-	-	bobe kuwe	—
+golu	基础	身体	N		喉咙	-	-	bobe golu	波斯语 golu · 意大利语 gola（a→u）
+hisa	基础	身体	N		膝盖	-	-	bobe hisa	日语 hiza（z→s）
+keme	基础	身体	N		牙	-	-	bobe keme	Tocharian B keme
+meye	基础	身体	N		大脑	-	-	bobe meye	Bashkir meje
+dada	基础	身体	N		胸部	-	-	bobe dada	印尼语 dada
+dosa	扩展	身体	N		背部，躯干背侧区域，区别后方	-	-	bobe dosa	罗马尼亚语 dos（补尾 a）
+toma	基础	身体	N		腹部	-	-	bobe toma	Yaqui toma
+lalu	扩展	身体	N		腰	-	-	bobe lalu	Lak laˁlu
+soke	基础	身体	N		手臂	-	-	bobe soke	Kunza soke
+peha	基础	身体	N		皮肤	-	-	bobe peha	Maori peha
+goba	基础	身体	N		手腕	-	-	bobe goba	—
+mubu	基础	身体	N		指趾，手指或脚趾的上位词，按单指或单趾计	-	-	bobe mubu	同根 · polinmubu 手指，kakinmubu 脚趾
+polinmubu	扩展	身体	N		手指，含拇指	-	-	bobe polinmubu	poli手＋mubu指趾
+kakinmubu	扩展	身体	N		脚趾，含大脚趾	-	-	bobe kakinmubu	kaki脚＋mubu指趾
+lula	基础	身体	N		拇指，手的大指，区别大脚趾	-	-	bobe lula	—
+moge	基础	身体	N		踝部	-	-	bobe moge	—
+laya	基础	身体	N		肩部	-	-	bobe laya	Gurindji laja
+hayo	基础	身体	N		肘部	-	-	bobe hayo	Bezhta hāyo
+simi	基础	身体	N		嘴唇	-	-	bobe simi	Karata (Tokitin dialect) simi
+kawi	基础	身体	N		泪液	-	-	bobe kawi	—
+limu	基础	身体	N		汗液	-	-	bobe limu	—
+lale	扩展	身体	N		伤口，按受损区域计，区别受伤事件	-	-	bobe lale	—
+dafo	扩展	身体	N		手掌	-	-	bobe dafo	—
+suwa	扩展	身体	N		肌肉	-	-	bobe suwa	—
+hipu	扩展	身体	N		髋部	-	-	bobe hipu	英语 hip（ɪ→i，补 u）
+tume	扩展	身体	N		脊柱	-	-	bobe tume	—
+kiba	扩展	身体	N		颌	-	-	bobe kiba	—
+komu	扩展	身体	N		神经	-	-	bobe komu	—
+bugi	扩展	身体	N		兽毛皮	-	-	bobe bugi	Chamalal bugi
+guyo	基础	时间与周期	N		日，日夜周期或日历日对象，日界由模型约定	-	-	bobe guyo	同根 · giwinguyo 生日，guyondudo 日期
+hali	基础	时间与周期	N		白天，当地日间时段，不含整个昼夜	-	-	bobe hali	印尼语 hari（r→l） · 对照 kose 夜晚
+kose	基础	时间与周期	N		夜晚，当地夜间时段	-	-	bobe kose	Cofán kose
+pagi	基础	时间与周期	N		早晨，一日较早的时段	-	-	bobe pagi	印尼语 pagi
+fulo	扩展	时间与周期	N		正午，按当地约定确定的中午	-	-	bobe fulo	同根 · fulonmesi 下午，fulonbahu 午餐
+mesi	基础	时间与周期	N		傍晚，白昼转入夜晚前后的时段	-	-	bobe mesi	同根 · fulonmesi 下午，mesinbahu 晚餐
+liwi	基础	时间与周期	N		周，日历周，区别任意连续七日	-	-	bobe liwi	联想 · 「礼」拜的 li，加英语 week 的 w
+sipu	基础	时间与周期	N		月，日历月份，区别月亮 file	-	-	bobe sipu	对照 · sipu 月，pulu 年。两个词都收 u
+pulu	基础	时间与周期	N		年，历法中的年份对象，不表示任意一年时长	-	-	bobe pulu	对照 · 月 sipu 的末拍 pu，接到年 pulu 的开头
+towo	基础	时间与周期	N		季节，当地年周期中可辨的时段，不要求四季制	-	-	bobe towo	—
+faya	扩展	时间与周期	N		春季，当地季节系统中的春季，不预设月份	-	-	bobe faya	联想 · 春天「发芽」fāyá
+leto	基础	时间与周期	N		夏季，当地季节系统中的夏季，不预设月份	-	-	bobe leto	Serbo-Croatian leto
+fowo	扩展	时间与周期	N		秋季，当地季节系统中的秋季，不预设月份	-	-	bobe fowo	对照 · 春季 faya，秋季 fowo，共用 f 起头
+dibu	基础	时间与周期	N		冬季，当地季节系统中的冬季，不预设有雪	-	-	bobe dibu	—
+lomunseda	扩展	时间与周期	N		小时，长为一小时的时段。时长数值用 dili。	-	-	bobe lomunseda	lomu钟＋seda时长
+fulonmesi	扩展	时间与周期	N		下午，正午之后至傍晚之前的一段时间。	-	-	bobe fulonmesi	fulo正午＋mesi傍晚
+guyondudo	扩展	时间与周期	N		日期，历法中标识某一日的值。	-	-	bobe guyondudo	guyo日＋dudo标记物
+tilanseda	扩展	时间与周期	N		片刻，极短的一段时间。	-	-	bobe tilanseda	tila小＋seda时长
+meyunseda	扩展	时间与周期	N		持续很久（实例），按该类事态的通常时间衡量。	-	-	wi mamo ni fohi meyunseda	meyu长＋seda时长
+potonseda	扩展	时间与周期	N		持续很短（实例），相对于语境中的时间尺度。	-	-	wi mamo ni fohi potonseda	poto短＋seda时长
+sedanlama	扩展	时间与周期	N		时段，起止之间的一段时间，不指其中某一点。	-	-	bobe sedanlama	seda时长＋lama发生区间
+paho	基础	动作与变化	R		接触（接触者／所触物）。已发生接触。不要求有意或感知。	-	-	bobe paho wi	—
+sika	基础	动作与变化	R		握持（握持者／所持物）。持续控制。不保证所有权。	-	-	bobe sika wi	斯瓦希里语 -shika（ʃ→s）
+tuku	基础	动作与变化	e>e>e>p		放置（放置者／放置物／目标位置）。放置到位。不要求永久留在原处。	-	-	wi tuku bobe yu	汤加语 tuku
+tawa	基础	动作与变化	R		拿取（拿取者／物品）。主动取得控制。不保证所有权。	-	-	bobe tawa wi	斯瓦希里语 -twaa（插 a）
+maba	基础	动作与变化	e>e>e>p		带来（带来者／所带物／目标地）。到达目标地。与hiki加方向区别。	-	-	wi maba bobe yu	同根 · mabanbahu 外卖，mabankila 送达
+duwa	基础	动作与变化	N		变化（变化物）。发生变化，方向未定。目标性质须另给。	-	-	bobe duwa	Aché duwa
+laki	基础	动作与变化	R		取得身份（主体／新身份或状态对象）。获得可指称的身份或状态。性质变化用 lakingohu，获得物品用 lasa。	-	-	bobe laki wi	对照 · 取得新状态，lakingohu 变得
+koho	基础	动作与变化	R		选中（选择者／所选项）。作出实际选择。备选集另述。	-	-	bobe koho wi	夏威夷语 koho
+pela	基础	动作与变化	R		放开（放开者／原受控对象）。主动解除控制。不等于丧失所有权。	-	-	bobe pela wi	—
+tebu	基础	动作与变化	R		踢（踢者／被踢物）。要求脚部触及对象。踢向目标但未触及另述。	-	-	bobe tebu wi	哈萨克语 tebu
+hasa	基础	动作与变化	N		呼吸（呼吸者）。不要求一次完整周期。一次吸气或呼气须另说。	-	-	bobe hasa	拟声联想 · 张口哈气，吸气时轻轻嘶一声
+fedi	基础	动作与变化	R		玩（参与者／游戏）。不保证结束。不指定游戏可填silo。	-	-	bobe fedi wi	—
+pehi	基础	动作与变化	R		杀死（致死者／死亡者）。死亡成立。死因不自动等于故意杀害。	-	-	bobe pehi wi	Marquesan pehi
+kewa	基础	动作与变化	N		搏斗（参战者）。不保证获胜。对手不同于同伴。	-	-	bobe kewa	Mapudungun kewa
+hika	基础	动作与变化	R		击中（命中者或物／目标）。必须命中。不要求有意。	-	-	bobe hika wi	Modern Hebrew hika
+layu	基础	动作与变化	R		狩猎（猎取者／猎物目标）。不保证捕获。针对尚未找到的种类可用概念项。	-	-	bobe layu wi	—
+mobo	基础	动作与变化	R		推（施力者／被推物）。不保证位移。方向可加keba。	-	-	bobe mobo wi	Aché mobo
+kusu	基础	动作与变化	R		洗（洗涤者／被洗物）。不保证干净。结果可加safu。	-	-	bobe kusu wi	Wayampi -kusu
+futa	基础	动作与变化	R		擦（拭擦者／表面或物体）。不保证除尽污迹。被除去物不占第二项。	-	-	bobe futa wi	斯瓦希里语 -futa
+tihi	基础	动作与变化	R		拉（施力者／被拉物）。不保证位移。不预设工具。	-	-	bobe tihi wi	—
+folo	基础	动作与变化	R		保管（保管者／所管物）。承担保管。不推出所有。	-	-	bobe folo wi	同根 · ludanfolo 信赖，filanfolo 保存
+liti	基础	动作与变化	R		倾倒（倾倒者／所倒物质）。物质被倒出，不要求装满容器。目标另用lomo。	-	-	bobe liti wi	Serbo-Croatian liti
+muhi	基础	动作与变化	R		失去（丧失者／原有对象）。原有关系终止。不要求知道去向。	-	-	bobe muhi wi	—
+bita	基础	动作与变化	R		打击（击打者／被打对象）。发生主动击打，不保证损伤。区分击中与殴打过程。	-	-	bobe bita wi	英语 biːt（iː→i，补 a）
+lulu	基础	动作与变化	N		摇动（摇动物）。往复运动。使摇用使动。	-	-	bobe lulu	汤加语 lulu
+sele	基础	动作与变化	R		绑（捆绑者／被绑物）。形成束缚或连接。绳具另加fubu。	-	-	bobe sele wi	Seychelles Creole sele
+kuli	基础	动作与变化	N		流（流动物）。发生流动。不保证流到终点。	-	-	bobe kuli	巴斯克语 'kuri（r→l）
+fifu	基础	动作与变化	R		救援（救援者／救援对象）。不保证脱险。职业和一次施救分开。	-	-	bobe fifu wi	—
+kego	基础	动作与变化	R		混合（混合者／材料总体）。开始混合，不要求均匀。混合物用medo。	-	-	bobe kego wi	Chechen kēgo
+mehu	基础	动作与变化	N		燃烧（燃烧物）。燃烧发生。不保证烧尽。	-	-	bobe mehu	—
+domu	基础	动作与变化	R		伤害（致害者／受害者）。受到损害。范围广于器物损坏。	-	-	bobe domu wi	—
+fema	基础	动作与变化	R		保护（保护者／保护对象）。有防护，不保证免受损害。泛防护。	-	-	bobe fema wi	同根 · femanhife 照料，femansefu 保险
+mawa	基础	动作与变化	R		挂（悬挂者／悬挂物）。使物处于悬挂状态。挂靠位置另述。	-	-	bobe mawa wi	—
+liko	基础	动作与变化	R		打破（破坏者／被破物）。结构破裂。不限完全毁坏。	-	-	bobe liko wi	—
+lasa	基础	动作与变化	R		获得（获得者／所得物）。获得成立，来源开放。包括非交接途径。	-	-	bobe lasa wi	Khwarshi lasa
+kuya	基础	动作与变化	R		抓住（捕捉者／所抓对象）。取得控制。不保证长期保有。	-	-	bobe kuya wi	—
+lipu	基础	动作与变化	R		偷取（偷取者／被偷物）。未经许可取走。原持有人另述。	-	-	bobe lipu wi	—
+suba	基础	动作与变化	R		攻击（攻击者／攻击目标）。不保证击中。区别造成伤害。	-	-	bobe suba wi	—
+fiwe	基础	动作与变化	R		获胜（获胜者／比赛）。胜出成立。对手不占第二项。	-	-	bobe fiwe wi	—
+lofe	基础	动作与变化	R		穿着（穿着者／衣物）。处于穿戴关系。进入该状态另述。	-	-	bobe lofe wi	—
+pohe	基础	动作与变化	R		创建（创建者／被创立事物）。要求开始存在。区别制作过程，可创立组织。	-	-	bobe pohe wi	同根 · wenpohe 生成，hubanpohe 注册
+bafi	基础	动作与变化	N		转动（旋转物）。发生旋转。不要求滚动位移。	-	-	bobe bafi	—
+tega	基础	动作与变化	R		缝制（缝制者／所缝物）。对衣物或部件加工，不保证制成。	-	-	bobe tega wi	Ingush tega
+meya	基础	动作与变化	R		举起（举起者／被举物）。被举物上移，含支承动作。区别任意使上升。	-	-	bobe meya wi	—
+tamo	基础	动作与变化	R		按压（施力者／被按物）。不保证形变。区别推移。	-	-	bobe tamo wi	—
+hasu	基础	动作与变化	R		遮盖（覆盖者／被覆盖物）。形成遮盖。不保证全部遮住。	-	-	bobe hasu wi	Kannada haːsu（aː→a）
+kihi	基础	动作与变化	e>e>e>p		连接（连接者／端点甲／端点乙）。已形成连接。两端点平行，方向另述。	-	-	wi kihi bobe yu	同根 · katankihi 辅音，kihinbola 网球
+sape	基础	动作与变化	R		阻止（阻止者／拟发生事项）。指定事项未发生。用事项描述或kahe内容，不提取未发生实例。	-	-	bobe sape wi	同根 · hubansape 屏蔽，doyensape 堵车
+deto	基础	动作与变化	R		摩擦（摩擦者／被摩擦物）。不保证表面改变。接触媒介另加。	-	-	bobe deto wi	—
+sopi	基础	动作与变化	R		扭转（操作者／被扭物）。施加扭转，不保证断裂。不限旋转角度。	-	-	bobe sopi wi	—
+semu	基础	动作与变化	R		点数（计数者／待点对象总体）。进行清点。不直接返回基数。	-	-	bobe semu wi	—
+sama	基础	动作与变化	e>e>e>p		比较（比较者／对象甲／对象乙）。进行对照。不推出任何大小次序。	-	-	wi sama bobe yu	联想 · 英语 same，比较是否相同
+muso	基础	动作与变化	R		操控（操作者／受控物）。有操作行为，不保证预期结果。区别单纯使用。	-	-	bobe muso wi	—
+hama	基础	动作与变化	R		损坏（致损者／物件）。完整性或功能受损。未必破裂。	-	-	bobe hama wi	英语 harm（ɑː→a，补 a）
+lebe	基础	动作与变化	R		表达意义（表达式／意义对象）。语境下具该义。不推出所述为真。	-	-	bobe lebe wi	—
+fiha	基础	动作与变化	e>e>e>p		解释（解释者／说明内容／受众）。说明成立。不保证听懂，命题转述另用somo。	-	-	wi fiha bobe yu	同根 · fihanya 例子，heyanfiha 证明
+paga	基础	动作与变化	e>e>e>p		支付（付款人／支付款项／收款人）。付款成立，不保证全额结清。价格另述。	-	-	wi paga bobe yu	Yavitero paga · 联想 英语 pay
+fidu	基础	动作与变化	R		决定（决策者／事项）。达成决定。不保证执行。	-	-	bobe fidu wi	—
+foba	基础	动作与变化	R		带领（带领者／被带领者）。不保证到达。目标地点另加。	-	-	bobe foba wi	—
+sata	基础	动作与变化	R		居住（居住者／居住地）。有生活居所，不要求当下在场。区别一次停留。	-	-	bobe sata wi	罗马尼亚语 sta（插 a） · 同根 · satanyo 公寓
+sige	基础	动作与变化	R		跟随（跟随者／跟随对象）。不保证追上。路线另述。	-	-	bobe sige wi	Otomi sige
+fahi	基础	动作与变化	R		分开（分离者／待分整体或群体）。至少部分分离。产出各部分另述。	-	-	bobe fahi wi	汤加语 fahi
+bopo	基础	动作与变化	N		上升（上升物）。高度增加。不要求有举起者。	-	-	bobe bopo	联想 · 英语 pop up，向上弹起
+pati	基础	动作与变化	N		下降（下降物）。高度减小。不限自由落体。	-	-	bobe pati	Colorado paʰ'ti-
+fumu	扩展	动作与变化	N		爆炸（爆炸物）。爆炸发生。不保证目标受损。	-	-	bobe fumu	—
+suki	扩展	动作与变化	R		拾取（拾取者／被拾物）。从原位置拿起。不等于取得所有权。	-	-	bobe suki wi	—
+hufi	扩展	动作与变化	R		拥抱（拥抱者／被抱者）。不保证对方回抱。不自动互换。	-	-	bobe hufi wi	Otomi hu̲fi
+lahe	扩展	动作与变化	R		拒收（拒收者／被提供物）。拒绝这次接收。不推出以后不取得。	-	-	bobe lahe wi	—
+gela	扩展	动作与变化	R		吞下（吞咽者／吞入物）。吞入成立。不限食物。	-	-	bobe gela wi	孟加拉语 ɡela
+lehu	扩展	动作与变化	R		挤压（施力者／被挤物）。不保证挤出东西。产出物另述。	-	-	bobe lehu wi	—
+tudu	扩展	动作与变化	N		赶忙（行动者）。有急迫性，不保证速度快。区别mabi。	-	-	bobe tudu	Páez tudu-
+fusi	扩展	动作与变化	R		逃离（逃离者／来源地点）。离开来源，不保证最终安全。与haye相比含逃避动机。	-	-	bobe fusi wi	Saramaccan fusí
+hole	扩展	动作与变化	R		追逐（追逐者／追逐目标）。不保证追上。区别跟随。	-	-	bobe hole wi	Yuwana hole
+mame	扩展	动作与变化	R		保卫（防守者／防守对象）。针对威胁采取防御，不保证守住。	-	-	bobe mame wi	—
+mofa	扩展	动作与变化	R		模仿（模仿者／原型）。不保证逼真。复制成品另用hafo。	-	-	bobe mofa wi	汉语 模仿（略尾 ŋ）
+toki	扩展	动作与变化	N		潜入水中（潜入者）。进入水下。不要求长期停留。	-	-	bobe toki	—
+seso	扩展	动作与变化	R		编织（编织者／织物）。尚未成形的织物可在进行体内量化，纱线另用 misu。	-	-	bobe seso wi	—
+dali	扩展	动作与变化	R		烘烤（烘烤者／受热食材）。实施烘烤，不保证熟透。区别一般烹调。	-	-	bobe dali wi	Takia -dali
+tohe	扩展	动作与变化	N		融化（融化物）。发生固液变化。不要求全部融完。	-	-	bobe tohe	—
+fuwi	扩展	动作与变化	N		沸腾（沸腾物）。处于沸腾过程。不要求烧干。	-	-	bobe fuwi	—
+sede	基础	动作与变化	e>e>e>p		借出（出借者／出借物／借入者）。限成功交接并预期返还。许可借用不一定已交付。	-	-	wi sede bobe yu	Seychelles Creole sede
+moha	扩展	动作与变化	R		挣得（获得者／所得报酬）。已取得报酬资格。不保证到账。	-	-	bobe moha wi	—
+muhu	扩展	动作与变化	e>e>e>p		欠（债务人／所欠物或金额／债权人）。未清偿义务。不推出已支付。	-	-	wi muhu bobe yu	—
+miwo	扩展	动作与变化	e>e>e>p		交换（交换者／对方／交出物）。本次交换已成立，第三项从第一人视角给出。换入物要能独立表达。	-	-	wi miwo bobe yu	—
+sasu	扩展	动作与变化	R		雇用（雇用者／受雇者）。雇佣关系建立。不保证已支付工资。	-	-	bobe sasu wi	同根 · sasunye 雇主
+liha	扩展	动作与变化	R		警告（警告者／受警告者）。不保证听从。风险内容另述。	-	-	bobe liha wi	—
+fati	扩展	动作与变化	R		做（行动者／所作用的对象）。实施某种行为，不指定方法或结果。	-	-	wi fati bobe	联想 · 英语 fact 中的 fa 与 t，做过的事
+fatinleso	扩展	动作与变化	N		差错，不合当前目标或规范的做法或结果，不暗示恶意。	-	-	wi topa fatinleso	fati做＋leso坏
+pedonfati	扩展	动作与变化	R		准备（准备者／所准备的对象），为随后使用而采取行动，不要求已就绪。	-	-	wi pedonfati fude	pedo打算＋fati做
+duwangohu	扩展	动作与变化	N		事态，实际发生或成立的事情，包括非人为事件。	-	-	bobe duwangohu	duwa变化＋gohu状态
+lakingohu	扩展	动作与变化	N>e>p		变得（性质／经历者），从不具备该性质转为具备，区别取得物品。	-	-	pifi lakingohu wi	laki取得身份＋gohu状态
+duwansehe	扩展	动作与变化	R		发生在…身上（事态／涉及者），不预设受损或有意。	-	-	duwangohu duwansehe wi	duwa变化＋sehe主题
+pofu	基础	语言知识与文化	e>e>e>p		展示（展示者／展示物／受众）。使对象可供观察。不保证看见。	-	-	wi pofu bobe yu	同根 · hubanpofu 发布
+pofa	基础	语言知识与文化	e>e>e>p		发送（发送者／发送物／预定接收者）。发出成立，不保证送达。不自动推出pawa。	-	-	wi pofa bobe yu	同根 · pofanye 配送员，mekinpofa 发消息
+duhe	基础	语言知识与文化	N		信件	-	-	bobe duhe	同根 · hubanduhe 电子邮件，duhenfudo 邮箱地址
+sema	基础	语言知识与文化	N		说话（说者）。不指定内容。原话用lume，转述用sewi。	-	-	bobe sema	斯瓦希里语 -sema · 联想 汉语「说嘛」
+miso	基础	语言知识与文化	N		绘画（画者）。画什么用 hiso 或给原实例加主题 sehe，实际画作用 medo。	-	-	bobe miso	—
+hiso	特殊	语言知识与文化	R		画出题材（画者／所画内容）。量化目标在画面内解释，给定对象可用作具体原型。与 miso 共享绘画实例，不保证已完稿。	logic	relate(@miso($1),@sehe,$2)	wi hiso habiufagi	同尾音节 · miso 绘画
+tuha	基础	语言知识与文化	N		图像	-	-	bobe tuha	汉语 图画（tʰ→t，x→h，ua→a） · 同根 · tuhanyo 电影院
+guku	基础	语言知识与文化	N		雕像，按独立造像计，区别表现对象	-	-	bobe guku	—
+fisu	基础	语言知识与文化	N		故事	-	-	bobe fisu	—
+kisi	基础	语言知识与文化	N		祈祷（祈祷者）。不保证应验。对象和愿望另述。	-	-	bobe kisi	—
+suso	基础	语言知识与文化	N		游戏，游戏活动，游戏规则体系另辨	-	-	bobe suso	同根 · lagansuso 体育运动，susonfiwe 比赛
+lupe	基础	语言知识与文化	N		新闻	-	-	bobe lupe	—
+mosu	基础	语言知识与文化	N		跳舞（舞者）。不要求表演。舞蹈作品须另取概念。	-	-	bobe mosu	—
+siko	基础	语言知识与文化	N		说谎（说者）。说者有误导意图，不保证对方相信。无意说错另述。	-	-	bobe siko	Rotuman siko
+peyo	基础	语言知识与文化	N		音乐	-	-	bobe peyo	同根 · peyonye 音乐家，peyonmesa 钢琴
+fifa	基础	语言知识与文化	N		科学	-	-	bobe fifa	—
+hufa	扩展	语言知识与文化	R		研究（研究者／课题对象）。系统调查，不保证得出结论	-	-	wi hufa bobe	—
+pume	扩展	语言知识与文化	N		理论	-	-	bobe pume	—
+mapu	基础	语言知识与文化	R		计算（计算者／题项）。执行计算。不保证正确，数值函数另用数学模组。	-	-	bobe mapu wi	同根 · mapunwe 电脑
+pawa	基础	语言知识与文化	R		接收（接收者／所收物）。要求来自一次传递。区别计划接收角色koka。	-	-	bobe pawa wi	同根 · pawanmowi 收据，paganpawa 退款
+dewa	扩展	语言知识与文化	N		神祇，按相关信仰体系中的个体计，词典不作存在断言	-	-	bobe dewa	印尼语 déwa · 同根 · hulundewa 仙子
+loho	基础	语言知识与文化	N		系统	-	-	bobe loho	同根 · hekonloho 软件，hubanloho 平台
+sita	扩展	语言知识与文化	N		诗	-	-	bobe sita	—
+mibi	扩展	语言知识与文化	N		旋律	-	-	bobe mibi	—
+dobo	扩展	语言知识与文化	N		鼓	-	-	bobe dobo	Selice Romani dobo
+diyo	扩展	语言知识与文化	N		长笛	-	-	bobe diyo	联想 · 「笛」声「悠」扬，di 加 yo
+sowe	扩展	语言知识与文化	N		小提琴	-	-	bobe sowe	—
+fuso	扩展	语言知识与文化	N		吉他	-	-	bobe fuso	—
+habu	扩展	语言知识与文化	N		笑话	-	-	bobe habu	—
+degu	扩展	语言知识与文化	N		闲谈（说者）。不要求就题达成共识。不限定消息可信度。	-	-	bobe degu	同根 · degunwe 聊天机器人，hubandegu 网聊
+ladu	基础	语言知识与文化	N		观点	-	-	bobe ladu	同根 · mekinladu 评论
+duta	扩展	语言知识与文化	N		警示标识	-	-	bobe duta	—
+sabu	扩展	语言知识与文化	e>e>e>p		指控（指控者／被指控者／所指行为）。不承诺指控为真。命题内容作对象时用kahe。	-	-	wi sabu bobe yu	—
+moye	扩展	语言知识与文化	e>e>e>p		说服（说服者／对方／行动内容）。对方已同意，不保证执行。劝说未成功不可直接用。	-	-	wi moye bobe yu	—
+dase	扩展	语言知识与文化	R		惩罚（惩罚者／受罚者）。已实施惩罚。不预设有罪。	-	-	bobe dase wi	—
+soga	扩展	语言知识与文化	R		欺骗（欺骗者／欺骗对象）。采取误导行为，不自动推出信以为真。可不用语言。	-	-	bobe soga wi	—
+miyu	扩展	语言知识与文化	R		忽视（主体／事项）。未给予应有注意。不等于未感知。	-	-	bobe miyu wi	—
+mihe	扩展	语言知识与文化	R		抱怨（抱怨者／所怨事项）。不要求对方处理。听者另述。	-	-	bobe mihe wi	—
+towa	扩展	语言知识与文化	e>e>e>p		争论（争论者／对方／议题）。不保证达成共识。限定同一争论时参与者可互换视角。	-	-	wi towa bobe yu	—
+samonfifa	扩展	语言知识与文化	N		数学，研究数、结构、空间等的学科。	-	-	bobe samonfifa	samo数＋fifa科学
+sahanmuwe	扩展	语言知识与文化	N		历史，过去发生的事及相关记述。	-	-	bobe sahanmuwe	saha旧＋muwe记录
+peyonmesa	扩展	语言知识与文化	N		钢琴，通过键盘击弦发声的乐器，含模拟这一乐器的电钢琴。	-	-	bobe peyonmesa	peyo音乐＋mesa桌子
+peyonye	扩展	语言知识与文化	N		音乐家，从事音乐创作或演奏的人。	-	-	bobe peyonye	peyo音乐＋ye人
+peyonfufi	扩展	语言知识与文化	N		音乐会，供听众欣赏现场音乐的活动。	-	-	bobe peyonfufi	peyo音乐＋fufi相遇
+sitanye	扩展	语言知识与文化	N		诗人，创作诗歌的人。	-	-	bobe sitanye	sita诗＋ye人
+tuhanyo	扩展	语言知识与文化	N		电影院，向观众放映影片的场所。	-	-	bobe tuhanyo	tuha图像＋yo房间
+kobuntuha	扩展	语言知识与文化	R		想象（想象者／想象内容），目标可不实际存在。	-	-	wi kobuntuha hobiufagi	kobu思考＋tuha图像
+toyanmoho	扩展	语言知识与文化	N		魔法，叙事中超出通常自然规律的力量或技艺。	-	-	bobe toyanmoho	toya主意＋moho力量
+toyanye	扩展	语言知识与文化	N		魔法师，故事中施行魔法的人物。	-	-	bobe toyanye	toya主意＋ye人
+hulundewa	扩展	语言知识与文化	N		仙子，故事中常与自然有关的精灵。	-	-	bobe hulundewa	hulu叶＋dewa神祇
+lesondewa	扩展	语言知识与文化	N		恶魔，宗教或故事中的邪恶超自然存在。	-	-	bobe lesondewa	leso坏＋dewa神祇
+kakinbola	扩展	语言知识与文化	N		足球，以脚踢球为主的团队运动。	-	-	bobe kakinbola	kaki脚＋bola球
+kihinbola	扩展	语言知识与文化	N		网球，隔网用球拍击球的运动。	-	-	bobe kihinbola	kihi连接＋bola球
+lidanbola	扩展	语言知识与文化	N		板球，持球板击球、在两端跑动得分的团队运动。	-	-	bobe lidanbola	lida木材＋bola球
+lagansuso	扩展	语言知识与文化	N		体育运动，以锻炼、竞技或娱乐为目的的身体活动。	-	-	bobe lagansuso	laga身体＋suso游戏
+susonfiwe	扩展	语言知识与文化	N		比赛，按约定规则争夺胜负的活动。	-	-	bobe susonfiwe	suso游戏＋fiwe获胜
+lida	基础	物质	N		木材，木质材料，不要求已加工	-	-	bobe lida	Khwarshi (Khwarshi dialect) lida
+pasi	基础	物质	N		材料类别，按材料种类计，区别一份原料	-	-	bobe pasi	—
+mafe	扩展	物质	N		金属，金属材料，区别一般材料类别pasi	-	-	bobe mafe	联想 · 金属的一个例子是铁，铁的符号 Fe
+mute	基础	物质	N		金	-	-	bobe mute	Dargwa (Kubachi dialect) mute
+besi	基础	物质	N		铁	-	-	bobe besi	印尼语 besi
+seke	扩展	物质	N		钢材	-	-	bobe seke	—
+deya	基础	物质	N		气体	-	-	bobe deya	同根 · hasandeya 氧气，molandeya 蒸气
+gowo	基础	物质	N		固态物	-	-	bobe gowo	—
+mola	基础	物质	N		液态物质	-	-	bobe mola	同根 · molanmafe 锡，molandeya 蒸气
+fato	基础	物质	N		脂肪	-	-	bobe fato	英语 fat（æ→a，补尾 o） · 同根 · lolanfato 食用油
+hoha	基础	物质	N		毛发	-	-	bobe hoha	Bagvalal hoha
+disi	扩展	物质	N		管，管状物，区别管中物	-	-	bobe disi	同根 · buyandisi 血管
+mepe	扩展	物质	N		醇类	-	-	bobe mepe	同根 · dehinmepe 果酒，hatunmepe 谷物酒
+feki	扩展	物质	N		煤炭	-	-	bobe feki	—
+hawo	扩展	物质	N		原子，按粒子计，区别元素种类	-	-	bobe hawo	—
+lusa	扩展	物质	N		化学物质，按物质种类或样本分别计	-	-	bobe lusa	同根 · lusanhusa 酸，domunlusa 毒物
+suhi	扩展	物质	N		黏土	-	-	bobe suhi	—
+hasandeya	扩展	物质	N		氧气，通常供呼吸的分子氧，并非空气的全部。	-	-	bobe hasandeya	hasa呼吸＋deya气体
+hatinpasi	扩展	物质	N		橡胶，具橡胶弹性的天然或合成材料。	-	-	bobe hatinpasi	hati易弯＋pasi材料类别
+luyansiha	扩展	物质	N		金刚石，宝石级的称钻石，不泛指一切硬石。	-	-	bobe luyansiha	luya硬＋siha石头
+pamenmafe	扩展	物质	N		铜，金属元素 Cu。	-	-	bobe pamenmafe	pame红＋mafe金属
+sogonmafe	扩展	物质	N		银，金属元素 Ag。	-	-	bobe sogonmafe	sogo白＋mafe金属
+gelonmafe	扩展	物质	N		黄铜，以铜和锌为主的合金。	-	-	bobe gelonmafe	gelo黄＋mafe金属
+molanmafe	扩展	物质	N		锡，金属元素 Sn。	-	-	bobe molanmafe	mola液态物质＋mafe金属
+molandeya	扩展	物质	N		蒸气，物质在特定条件下的气态，如水蒸气。	-	-	bobe molandeya	mola液态物质＋deya气体
+lusanhusa	扩展	物质	N		酸，具有酸的化学性质的物质，不要求能入口或有可觉察的酸味。	-	-	bobe lusanhusa	lusa化学物质＋husa酸
+domunlusa	扩展	物质	N		毒物，能在有关剂量和接触条件下使生物中毒的物质。	-	-	bobe domunlusa	domu伤害＋lusa化学物质
+sulenduli	扩展	物质	N		烟，燃烧等过程产生的悬浮颗粒混合物。	-	-	bobe sulenduli	sule空气＋duli灰尘
+mayenbama	扩展	物质	N		能量，物理量，不限于推动某次运动的动力来源。	-	-	bobe mayenbama	maye动力＋bama量值为
+sodu	基础	交通与运输	N		载具，专为运送人货制成，运行时与载荷同行	-	-	bobe sodu	交通组，首元音 o
+doye	基础	交通与运输	N		车，陆上车辆，不限汽车	-	-	bobe doye	交通组，首元音 o
+tukendoye	扩展	交通与运输	N		汽车，道路用自驱机动车，区别一般车	-	-	bobe tukendoye	tuke发动机＋doye车
+lowe	基础	交通与运输	N		火车，按列车整体计，区别车厢	-	-	bobe lowe	同根 · gidenlowe 地铁
+bote	基础	交通与运输	N		船，供水面航行的船类实体，不要求发动机	-	-	bobe bote	西班牙语 bote · 交通组，首元音 o · 联想 英语 boat
+fulansodu	扩展	交通与运输	N		航空器，设计用于空中运载的飞行器	-	-	bobe fulansodu	fula飞行＋sodu载具
+fulansodunwa	扩展	交通与运输	N		机场，供航空器起降并配有相应设施的场所	-	-	bobe fulansodunwa	fulansodu航空器＋wa地方
+didu	基础	交通与运输	N		轮子，能绕轴转动的轮形部件	-	-	bobe didu	Karata didu
+kedu	基础	交通与运输	R		驾驶（驾驶者／载具）。实施驾驶，不保证抵达。职业用gupa。	-	-	bobe kedu wi	—
+sihu	基础	交通与运输	R		骑乘（骑乘者／所骑对象）。不要求驾驶。不限动物。	-	-	bobe sihu wi	—
+guha	扩展	交通与运输	N		轨道，导引载具沿线行进的设施	-	-	bobe guha	—
+tuke	基础	交通与运输	N		发动机，把能量转为机械动力的装置	-	-	bobe tuke	同根 · tukendoye 汽车
+leku	基础	照护	N		药物，以预防或治疗为用途的物质或制剂，不保证奏效	-	-	bobe leku	Old Church Slavonic lěkŭ
+femanhife	扩展	照护	R		照料（照料者／被照料者），承担对方生活或健康所需的照顾。	-	-	wi femanhife bebi	fema保护＋hife帮助
+giyo	基础	用途、材料与职业	N>e>p		指定用途（活动性质／器具或设施）。具有设计或指定用途。不保证实际使用。	-	-	biye giyo bobe	对照 · giyo 看器具做什么，suta 看容器装什么
+suta	基础	用途、材料与职业	N>e>p		指定容纳（内容物性质／容器）。有指定容纳用途。不保证现在装有。	-	-	wo suta bobe	对照 · suta 看容器装什么，giyo 看器具做什么
+mahi	基础	用途、材料与职业	N>e>p		主要材质（材料性质／制成品）。主要由该类材料构成。不指定来源地。	-	-	lida mahi bobe	联想 · 英语 material 的 ma，先放材料，再说制品
+gupa	基础	用途、材料与职业	N>e>p		以某活动为业（活动性质／从业者）。具有职业职责。不保证此刻在做。	-	-	peya gupa wi	—
+memo	基础	社会	N		社会规则	-	-	bobe memo	同根 · katanmemo 语法，bifonmemo 证据
+fali	基础	社会	N		法律	-	-	bobe fali	汉语 法律（y→i） · 同根 · falinye 警察
+lusu	基础	社会	N		国家，政治共同体，区别国土或政府	-	-	bobe lusu	同根 · fofunlusu 共和国，lusunfewe 首都
+figo	基础	社会	N		政府，行使治理职能的机构整体	-	-	bobe figo	同根 · figonpihu 议会
+gehi	基础	社会	N		经营（经营者）。不保证盈利。公司是组织，经营是活动。	-	-	bobe gehi	—
+labo	基础	社会	N		疾病类别，按病种计，区别病例和患病者	-	-	bobe labo	—
+mase	基础	社会	N		句子，语言单位，区别命题内容	-	-	bobe mase	—
+losi	基础	社会	N		一节课	-	-	bobe losi	—
+siwa	基础	社会	N		厕所，便溺设施或专用处所，不要求独立房间	-	-	bobe siwa	—
+miku	基础	社会	N		谨慎（行动者）。有审慎倾向。不保证安全。	-	-	bobe miku	—
+sofa	基础	社会	N		礼物，按赠送物计，区别赠送事件	-	-	bobe sofa	—
+kosa	扩展	社会	N		罪行	-	-	bobe kosa	Iraqw kosa
+lolo	扩展	社会	N		薪酬	-	-	bobe lolo	—
+keyo	扩展	社会	N		税款	-	-	bobe keyo	—
+dike	扩展	社会	N		传统	-	-	bobe dike	—
+giya	扩展	社会	N		意外事故	-	-	bobe giya	—
+teli	扩展	社会	N		人群，在一处聚集的人构成的群体，不要求组织身份	-	-	bobe teli	Bezhta teli
+mofi	扩展	社会	N		战役，战争中的一次作战行动	-	-	bobe mofi	—
+poyu	扩展	社会	N		宗教	-	-	bobe poyu	同根 · poyunwa 宗教场所，poyunye 神职人员
+sedo	基础	社会	N		社会，具有持续社会联系的人群整体	-	-	bobe sedo	—
+falinye	扩展	社会	N		警察，依法履行公共治安职务的人，不泛指法律职业。	-	-	bobe falinye	fali法律＋ye人
+falinpihu	扩展	社会	N		警方，承担公共治安职能的机构。	-	-	bobe falinpihu	fali法律＋pihu团体
+falinsudi	扩展	社会	N		司法程序，依法审理案件的程序。	-	-	bobe falinsudi	fali法律＋sudi法庭
+lelinluwa	扩展	社会	N		邻居，住处相近的人。	-	-	bobe lelinluwa	leli家＋luwa近
+fetunbala	扩展	社会	N		学童，接受学校教育的儿童。	-	-	bobe fetunbala	fetu学校＋bala儿童
+mamonye	扩展	社会	N		雇员，受雇为雇主工作的人。	-	-	bobe mamonye	mamo工作＋ye人
+sasunye	扩展	社会	N		雇主，雇用他人工作的一方。	-	-	bobe sasunye	sasu雇用＋ye人
+bimunhifenye	扩展	社会	N		护理人员，以照料病人为职责的人，包括护士。	-	-	bobe bimunhifenye	bimu生病＋hife帮助＋ye人
+pilonyo	扩展	社会	N		诊室，医护人员为病人看诊的房间。	-	-	bobe pilonyo	pilo治疗＋yo房间
+fetunyo	扩展	社会	N		教室，进行课堂教学的房间。	-	-	bobe fetunyo	fetu学校＋yo房间
+bukunwa	扩展	社会	N		图书馆，组织藏书并提供阅览或借阅服务的机构或场所。	-	-	bobe bukunwa	buku书＋wa地方
+sodunye	扩展	社会	N		乘客，乘交通工具出行的人，不含当班驾驶者。	-	-	bobe sodunye	sodu载具＋ye人
+fulanye	扩展	社会	N		飞行员，驾驶航空器的人。	-	-	bobe fulanye	fula飞行＋ye人
+halankihi	扩展	社会	N		路口，两条或更多道路相交或相接的地点。	-	-	bobe halankihi	hala道路＋kihi连接
+halanposa	扩展	社会	N		交通信号灯，用灯光指示通行或停止的设施。	-	-	bobe halanposa	hala道路＋posa光
+sodunwa	扩展	社会	N		停车场，为停放车辆划定的场地。	-	-	bobe sodunwa	sodu载具＋wa地方
+satanyo	扩展	社会	N		公寓，建筑内可独立居住的一套住房。	-	-	bobe satanyo	sata居住＋yo房间
+mupanwa	扩展	社会	N		营地，为暂时驻留或露营使用的场地。	-	-	bobe mupanwa	mupa帐篷＋wa地方
+haminpihu	扩展	社会	N		队列，为依次通行或接受服务排成的行列。	-	-	bobe haminpihu	hami站立＋pihu团体
+dafa	基础	制度	N		大学，高等教育机构	-	-	bobe dafa	联想 · 上「大」学，学「法」律
+foha	基础	制度	N		银行，金融机构，区别营业网点	-	-	bobe foha	—
+fipa	扩展	制度	N		公司，按制度组织经营的企业实体	-	-	bobe fipa	—
+koso	扩展	制度	N		监狱，执行监禁的机构，区别单间牢房	-	-	bobe koso	卡努里语 kósò
+fofu	扩展	制度	N		选举	-	-	bobe fofu	—
+bopi	扩展	制度	N		总统，任总统职务的人，区别职务本身	-	-	bobe bopi	—
+femo	扩展	制度	N		部长，任部长职务的人，区别所辖部门	-	-	bobe femo	—
+fume	扩展	制度	N		皇帝，居皇帝之位的人	-	-	bobe fume	同根 · fumenlema 国王，fumenmiya 女王
+pete	扩展	制度	N		公平正义，评价原则，计数须给出具体准则	-	-	bobe pete	—
+goye	扩展	制度	N		奖章，按授予的实物计，区别荣誉本身	-	-	bobe goye	—
+lamu	扩展	制度	N		奖赏	-	-	bobe lamu	—
+ludi	扩展	制度	N		盗窃行为	-	-	bobe ludi	—
+liye	扩展	制度	N		欺诈行为	-	-	bobe liye	—
+hapo	基础	制度	N		战争，按持续的冲突整体计，区别单场战役	-	-	bobe hapo	—
+sefu	扩展	制度	N		条约	-	-	bobe sefu	同根 · kalansefu 合同，femansefu 保险
+fofunlusu	扩展	制度	N		共和国，国家元首职位不按君主世袭方式产生的政体。	-	-	bobe fofunlusu	fofu选举＋lusu国家
+figonpihu	扩展	制度	N		议会，依法行使立法或审议职能的机构。	-	-	bobe figonpihu	figo政府＋pihu团体
+fumenlema	扩展	制度	N		国王，男性君主。	-	-	bobe fumenlema	fume皇帝＋lema男性
+fumenmiya	扩展	制度	N		女王，女性君主。	-	-	bobe fumenmiya	fume皇帝＋miya女性
+fumenbuwo	扩展	制度	N		王宫，君主办公或居住的宫殿。	-	-	bobe fumenbuwo	fume皇帝＋buwo房屋
+sudinye	扩展	制度	N		法官，依法审理、裁判案件的人。	-	-	bobe sudinye	sudi法庭＋ye人
+falinhifenye	扩展	制度	N		律师，依法为当事人提供法律服务的人。	-	-	bobe falinhifenye	fali法律＋hife帮助＋ye人
+poyunwa	扩展	制度	N		宗教场所，用于集体礼拜、祈祷或举行宗教仪式的地点。	-	-	bobe poyunwa	poyu宗教＋wa地方
+poyunye	扩展	制度	N		神职人员，担任宗教职务的人。	-	-	bobe poyunye	poyu宗教＋ye人
+lusunfewe	扩展	制度	N		首都，国家法定或实际的中央政府所在地。	-	-	bobe lusunfewe	lusu国家＋fewe城市
+satansite	扩展	制度	N		村庄，通常规模较小的乡村聚落。	-	-	bobe satansite	sata居住＋site城镇
+kosonye	扩展	制度	N		囚犯，被关押在监狱中的人。	-	-	bobe kosonye	koso监狱＋ye人
+kadi	扩展	日用物品	N		铃，能发出铃声的器物，区别声音	-	-	bobe kadi	同根 · mekinkadi 通知
+lilu	扩展	日用物品	N		灯，照明器具，区别光 posa	-	-	bobe lilu	—
+saya	扩展	日用物品	N		裙子，裙类衣物	-	-	bobe saya	Negerhollands saya
+soti	扩展	日用物品	N		衬衫，衬衫类上衣	-	-	bobe soti	罗图马语 soti
+gute	扩展	日用物品	N		外套，穿于其他衣物外的衣服	-	-	bobe gute	—
+tefe	扩展	日用物品	N		盘子，较浅而宽的盛放器皿	-	-	bobe tefe	—
+lota	扩展	日用物品	N		毯子，覆盖或保暖用的织物制品	-	-	bobe lota	—
+migo	扩展	日用物品	N		砖，按成形砌块计	-	-	bobe migo	—
+kola	扩展	日用物品	N		围栏，分隔或围护区域的栏状设施	-	-	bobe kola	瓜拉尼语 kora（r→l）
+tula	扩展	日用物品	N		面具，遮盖或装饰面部的制品	-	-	bobe tula	同根 · bukantula 口罩
+dubi	扩展	日用物品	N		金属丝，按连续一段计，材质限金属	-	-	bobe dubi	—
+dotu	扩展	日用物品	N		衣扣，扣合衣物的部件	-	-	bobe dotu	—
+boho	扩展	日用物品	N		头盔，保护头部的装备	-	-	bobe boho	Otomi boho
+hame	扩展	日用物品	N		硬币，按枚计，无论面值	-	-	bobe hame	—
+dilo	扩展	日用物品	N		旗	-	-	bobe dilo	—
+teso	扩展	日用物品	N		日历	-	-	bobe teso	—
+mupa	扩展	日用物品	N		帐篷，可架设和拆收的遮蔽设施	-	-	bobe mupa	同根 · mupanwa 营地
+somanmowi	扩展	日用物品	N		书页，书本中单独一面的版面。	-	-	bobe somanmowi	soma阅读＋mowi纸
+bukantula	扩展	日用物品	N		口罩，覆盖口鼻用于防护或卫生的用品。	-	-	bobe bukantula	buka嘴＋tula面具
+lagangesu	扩展	日用物品	N		体温，身体的温度。	-	-	bobe lagangesu	laga身体＋gesu温度
+sesingafi	扩展	日用物品	N		冰箱，利用低温保存食品等物的设备。	-	-	bobe sesingafi	sesi新鲜＋gafi箱子
+kusunwe	扩展	日用物品	N		洗衣机，用于清洗衣物的机器。	-	-	bobe kusunwe	kusu洗＋we机器
+lomunya	扩展	日用物品	N		手表，戴在手腕上的计时器。	-	-	bobe lomunya	lomu钟＋ya工具
+lokanya	扩展	日用物品	N		钥匙，专门用于开锁的物件。	-	-	bobe lokanya	loka锁具＋ya工具
+lalanposa	扩展	日用物品	N		闪电，雷暴放电产生的光。	-	-	bobe lalanposa	lala天空＋posa光
+lalantope	扩展	日用物品	N		雷声，雷暴放电引起的声响。	-	-	bobe lalantope	lala天空＋tope声音
+kube	扩展	工艺与技术	N		电池，以一个供电单元计，电池组另定边界	-	-	bobe kube	同根 · kubenfalo 充电
+fowi	扩展	工艺与技术	N		螺钉，带外螺纹的紧固件	-	-	bobe fowi	—
+bipu	扩展	工艺与技术	N		刃，刀具等的切削边缘，不指整把刀	-	-	bobe bipu	—
+fihi	扩展	工艺与技术	N		船帆，利用风力推进船的部件	-	-	bobe fihi	—
+gulu	扩展	工艺与技术	N		铰链，允许绕轴转动的连接件	-	-	bobe gulu	—
+goli	扩展	工艺与技术	N		泵，输送流体的机械装置	-	-	bobe goli	—
+liso	扩展	工艺与技术	N		缆线，按独立连接或承力缆段计	-	-	bobe liso	同根 · tisenliso 电源线
+lawe	扩展	工艺与技术	R		印刷（印刷者／原稿或内容）。进行印制，不保证印完。印张用medo。	-	-	bobe lawe wi	—
+hafo	扩展	工艺与技术	R		复制（复制者／原件）。要求得到副本。副本用medo。	-	-	bobe hafo wi	同根 · filanhafo 备份
+sote	扩展	工艺与技术	R		扫描（扫描者／扫描源）。执行扫描，不保证生成文件。扫描件用medo。	-	-	bobe sote wi	—
+muwe	扩展	工艺与技术	R		记录（记录者／所记内容）。留下记录，不保证内容属实。保存的记录物用medo。	-	-	bobe muwe wi	同根 · muwenpihu 清单，muwensoma 核查
+sisa	扩展	工艺与技术	e>e>e>p		注入（注入者／注入物／目标体）。有内容进入目标体。不保证全部注完。	-	-	wi sisa bobe yu	—
+kome	扩展	工艺与技术	R		打磨（打磨者／工件）。表面加工，不保证光滑。砂石用fubu。	-	-	bobe kome wi	—
+tewe	扩展	工艺与技术	R		雕刻（雕刻者／被刻基材）。对基材加工，不保证成品。雕像用medo。	-	-	bobe tewe wi	—
+sibi	扩展	工艺与技术	R		磨碎（研磨者／原料）。发生碎化，不限定粒度。粉末用medo。	-	-	bobe sibi wi	—
+sudu	扩展	工艺与技术	R		钻孔（钻孔者／基材）。钻进加工，不要求贯穿。孔用medo。	-	-	bobe sudu wi	—
+faga	扩展	工艺与技术	R		设计（设计者／设计目标）。量化目标在设计方案内解释，不要求实物已经或终将制成。	-	-	wi faga gumiutame	—
+fodo	扩展	工艺与技术	N		实验	-	-	bobe fodo	—
+labanwe	扩展	工艺与技术	N		收音机，接收无线电广播并还原声音的设备。	-	-	bobe labanwe	laba波浪＋we机器
+labantope	扩展	工艺与技术	N		无线电广播，以无线电向公众传送的音频节目或活动。	-	-	bobe labantope	laba波浪＋tope声音
+posantuha	扩展	工艺与技术	N		照片，以光学成像记录的静态画面，包括数码照片。	-	-	wi hubandati posantuha yu	posa光＋tuha图像
+tuhanya	扩展	工艺与技术	N		相机，拍摄静态或活动影像的器具。	-	-	bobe tuhanya	tuha图像＋ya工具
+tuhanfati	扩展	工艺与技术	R		拍摄（拍摄者／实际取景对象），成像结果用 medo。	-	-	wi tuhanfati biso	tuha图像＋fati做
+posanwe	扩展	工艺与技术	N		电视机，接收和播放电视节目的设备。	-	-	bobe posanwe	posa光＋we机器
+lusanloyo	扩展	工艺与技术	N		塑料，可塑成形的聚合物材料。	-	-	bobe lusanloyo	lusa化学物质＋loyo物件
+tisenya	扩展	工艺与技术	N		充电器，向电池或设备供给充电电力的器具。	-	-	bobe tisenya	tise电＋ya工具
+kubenfalo	扩展	工艺与技术	R		充电（操作者／设备或电池），向其补充电能，不保证充满。	-	-	wi kubenfalo polinwe	kube电池＋falo填满
+tisenmaye	扩展	工艺与技术	N		电能，可由电源供给的能量。	-	-	bobe tisenmaye	tise电＋maye动力
+tisenlaba	扩展	工艺与技术	N		电磁波，含无线电波等，区别水波。	-	-	bobe tisenlaba	tise电＋laba波浪
+dikinya	扩展	工艺与技术	N		铲子，挖掘或铲移材料的工具。	-	-	bobe dikinya	diki挖＋ya工具
+kotinya	扩展	工艺与技术	N		剪刀，以相对运动的两刃剪切的工具。	-	-	bobe kotinya	koti切＋ya工具
+bitanya	扩展	工艺与技术	N		锤子，用于锤击的工具。	-	-	bobe bitanya	bita打击＋ya工具
+satunya	扩展	工艺与技术	N		梯子，供人攀爬的带横档工具。	-	-	bobe satunya	satu攀爬＋ya工具
+meyunya	扩展	工艺与技术	N		尺，测量长度或画直线的工具。	-	-	bobe meyunya	meyu长＋ya工具
+tilanmatanya	扩展	工艺与技术	N		显微镜，观察微小物体的光学或其他仪器。	-	-	bobe tilanmatanya	tila小＋mata眼睛＋ya工具
+molanbama	扩展	工艺与技术	R		容积为（容器或空间／体积量），以约定的体积单位表示。	-	-	bawe molanbama belo	mola液态物质＋bama量值为
+molanbamanloyo	扩展	工艺与技术	N		升，容积单位，一升等于一立方分米。以单位对象计，非数词算子。	-	-	bobe molanbamanloyo	mola液态物质＋bama量值为＋loyo物件
+dowenhala	扩展	工艺与技术	N		英里，国际英里这一长度单位，数值可另折合为米。	-	-	bobe dowenhala	dowe远＋hala道路
+sisi	扩展	饮食与起居	N		黄油	-	-	bobe sisi	—
+muka	扩展	饮食与起居	N		面粉	-	-	bobe muka	下索布语 muka
+lomi	扩展	饮食与起居	N		调味汁	-	-	bobe lomi	—
+kisu	扩展	饮食与起居	N		奶酪	-	-	bobe kisu	Tarifiyt Berber kisu
+leya	扩展	饮食与起居	N		柠檬	-	-	bobe leya	—
+sugo	扩展	饮食与起居	N		柑橘	-	-	bobe sugo	—
+kigi	扩展	饮食与起居	N		醋	-	-	bobe kigi	—
+sohu	扩展	饮食与起居	N		樱桃	-	-	bobe sohu	—
+lipo	扩展	饮食与起居	N		菠萝	-	-	bobe lipo	—
+haho	扩展	饮食与起居	N		蘑菇，以可辨的菌类子实体计，不归入植物	-	-	bobe haho	—
+tako	扩展	饮食与起居	N		烟草	-	-	bobe tako	Colorado tako
+fewo	扩展	饮食与起居	N		糖果，成件甜食，区别糖料 suka	-	-	bobe fewo	—
+fiho	扩展	饮食与起居	N		炊锅，烹调时盛放并加热食材的器具	-	-	bobe fiho	—
+gewe	扩展	饮食与起居	N		抽屉，可抽拉的储物部件，区别整柜	-	-	bobe gewe	—
+gepi	扩展	饮食与起居	N		窗帘，遮蔽窗户的帘状物	-	-	bobe gepi	—
+hasi	扩展	饮食与起居	N		地毯，铺在地面的毯状制品	-	-	bobe hasi	—
+tedi	扩展	饮食与起居	N		长凳，长条座具，不规定就座人数	-	-	bobe tedi	—
+lahu	基础	饮食与起居	N		镜子，以反射成像的器物	-	-	bobe lahu	—
+guho	扩展	饮食与起居	N		梳子，以齿整理毛发的器具	-	-	bobe guho	—
+foku	扩展	饮食与起居	N		餐叉，以叉齿取食的器具	-	-	bobe foku	日语 フォーク · 英语 fork（o̞ː→o，ɯ→u）
+paginbahu	扩展	饮食与起居	N		早餐，起床后通常在早上吃的一餐。	-	-	bobe paginbahu	pagi早晨＋bahu餐
+fulonbahu	扩展	饮食与起居	N		午餐，中午前后的一餐。	-	-	bobe fulonbahu	fulo正午＋bahu餐
+mesinbahu	扩展	饮食与起居	N		晚餐，傍晚或晚上吃的一餐。	-	-	bobe mesinbahu	mesi傍晚＋bahu餐
+lolanbime	扩展	饮食与起居	N		蔬菜，作为菜食使用的植物或其部分。	-	-	bobe lolanbime	lola烹调＋bime植物
+saminloti	扩展	饮食与起居	N		蛋糕，以面糊等烘制的糕点。	-	-	bobe saminloti	sami甜＋loti面包
+dehinmepe	扩展	饮食与起居	N		果酒，水果发酵制成的含酒精饮料。	-	-	bobe dehinmepe	dehi水果＋mepe醇类
+hatunmepe	扩展	饮食与起居	N		谷物酒，以谷物酿成的含酒精饮料。	-	-	bobe hatunmepe	hatu谷粒＋mepe醇类
+lolengamo	扩展	饮食与起居	N		冰淇淋，冷冻搅制的甜食，含非乳制品。	-	-	bobe lolengamo	lole冰＋gamo牛奶
+gamonfato	扩展	饮食与起居	N		奶油，从乳中分出的富脂部分。	-	-	bobe gamonfato	gamo牛奶＋fato脂肪
+lagankusu	扩展	饮食与起居	N		洗浴，清洗身体的活动。	-	-	bobe lagankusu	laga身体＋kusu洗
+kakinlopa	扩展	饮食与起居	N		鞋，保护脚部的外穿物。	-	-	bobe kakinlopa	kaki脚＋lopa衣服
+kakintepa	扩展	饮食与起居	N		袜子，贴脚穿的针织或织物用品。	-	-	bobe kakintepa	kaki脚＋tepa布料
+talunlopa	扩展	饮食与起居	N		裤子，分腿穿着的下装。	-	-	bobe talunlopa	talu腿＋lopa衣服
+matanya	扩展	饮食与起居	N		眼镜，佩戴在眼前用于矫正或防护的镜片装置。	-	-	bobe matanya	mata眼睛＋ya工具
+kusunya	扩展	饮食与起居	N		肥皂，供清洗使用的皂类用品。	-	-	bobe kusunya	kusu洗＋ya工具
+bifo	扩展	信息与计算	N		信息，可被传递、解释的内容。按一项信息计，不预设真实。	-	-	bobe bifo	联想 · 英语 info 的尾音
+heko	扩展	信息与计算	N		代码，按约定编码或表示指令的符号序列，也可指一段源代码。	-	-	bobe heko	联想 · 英语 code 的起音
+hemo	扩展	信息与计算	N		模型，用来表示、推断或生成的结构，包括实物模型和计算模型。	-	-	bobe hemo	联想 · 汉语「模型」的首音节
+fila	扩展	信息与计算	N		文件，作为一个单位保存、传送或读取的数字内容。	-	-	wi hubankimi filaifagi	联想 · 英语 file
+bifonsamo	扩展	信息与计算	N		数据，用于记录或处理的表示，可为文字、图像等，按一份数据计。	-	-	bobe bifonsamo	bifo信息＋samo数
+bifonpihu	扩展	信息与计算	N		数据集，按一定范围汇集、组织的数据集合。	-	-	wi hemonhuhi fumanhemo bifonpihu	bifo信息＋pihu团体
+bifongafi	扩展	信息与计算	N		数据库，按结构存取和查询数据的集合。	-	-	bobe bifongafi	bifo信息＋gafi箱子
+hekonloho	扩展	信息与计算	N		软件，供计算系统运行的一套程序及相关资源。	-	-	bobe hekonloho	heko代码＋loho系统
+hekonya	扩展	信息与计算	N		应用程序，面向用户任务的软件，简称应用或 App。	-	-	wi hubanpati hekonya	heko代码＋ya工具
+hekonmemo	扩展	信息与计算	N		算法，为解决一类问题而规定的可执行步骤。	-	-	bobe hekonmemo	heko代码＋memo社会规则
+hekonfafu	扩展	信息与计算	R		编程（编写者／所写程序），不保证程序运行正确。	-	-	wi hekonfafu hekonya	heko代码＋fafu写下
+hekonseye	扩展	信息与计算	R		测试（测试者／被测系统或程序），按预定情形检查表现。	-	-	wi hekonseye hekonya	heko代码＋seye尝试
+hekonleso	扩展	信息与计算	N		程序缺陷，可能导致实际行为偏离预期的错误，即 bug。	-	-	bobe hekonleso	heko代码＋leso坏
+filanyo	扩展	信息与计算	N		文件夹，组织文件及子目录的逻辑容器。	-	-	bobe filanyo	fila文件＋yo房间
+filanteye	扩展	信息与计算	N		文件格式，数据在文件中的编码和组织约定。	-	-	bobe filanteye	fila文件＋teye类别
+filankihi	扩展	信息与计算	R		附加文件（发送者／附件），使文件随消息附送，不表示已经送达。	-	-	wi filankihi fila	fila文件＋kihi连接
+filanfolo	扩展	信息与计算	R		保存（操作者／数字内容），写入可再次取用的存储。	-	-	wi filanfolo tuha	fila文件＋folo保管
+filanhafo	扩展	信息与计算	R		备份（操作者／数据），另存可用于恢复的副本。	-	-	wi filanhafo fila	fila文件＋hafo复制
+filanfahi	扩展	信息与计算	R		删除（操作者／所删内容），从当前存储或列表移除，不保证无法恢复。	-	-	wi filanfahi fila	fila文件＋fahi分开
+filanfuhu	扩展	信息与计算	R		更新（操作者／数字内容或软件），使之成为较新的版本。	-	-	wi filanfuhu hekonya	fila文件＋fuhu新
+filantuku	扩展	信息与计算	R		安装（操作者／软件），使程序可在目标设备上运行。	-	-	wi filantuku hekonya	fila文件＋tuku放置
+pimanfafu	扩展	信息与计算	R		编辑（编辑者／文本），修改已有内容。	-	-	wi pimanfafu pima	pima文本＋fafu写下
+hekonguhe	扩展	信息与计算	R		识别（系统或人／输入对象），判定其类别或身份，可有误。	-	-	moganwe hekonguhe tuha	heko代码＋guhe认识
+hekondudo	扩展	信息与计算	N		二维码，用二维图案编码信息的标识，如 QR 码。	-	-	bobe hekondudo	heko代码＋dudo标记物
+hekonsoma	扩展	信息与计算	R		读码（读取者／编码标识），扫描并识读条码或二维码。	-	-	wi hekonsoma hekondudo	heko代码＋soma阅读
+fatinmemo	扩展	信息与计算	N		操作规程，规定如何执行任务的一套步骤。	-	-	bobe fatinmemo	fati做＋memo社会规则
+wenmoga	扩展	智能与自动化	N		人工智能，机器实现识别、推理、生成或决策等能力的技术，简称 AI。具体系统用 moganwe。	-	-	wi hufa wenmoga	we机器＋moga机灵
+moganwe	扩展	智能与自动化	N		人工智能系统，能执行智能任务的系统或智能体，可仅以软件运行，不要求意识。	-	-	wi gula moganwe	moga机灵＋we机器
+wenkupi	扩展	智能与自动化	N		机器学习，利用数据改进模型表现的方法或过程。	-	-	bobe wenkupi	we机器＋kupi学习
+kupinhemo	扩展	智能与自动化	N		学习模型，由训练获得行为参数或规则的模型。	-	-	bobe kupinhemo	kupi学习＋hemo模型
+fumanhemo	扩展	智能与自动化	N		语言模型，对语言序列建模、预测或生成的模型。	-	-	wi hemonhuhi fumanhemo bifonpihu	fuma语言＋hemo模型
+biganfumanhemo	扩展	智能与自动化	N		大语言模型，规模较大的语言模型，简称 LLM。	-	-	bobe biganfumanhemo	biga大＋fuma语言＋hemo模型
+hemonhuhi	扩展	智能与自动化	e>e>e>p		训练模型（训练者／模型／训练数据），不保证达到预期性能。	-	-	wi hemonhuhi fumanhemo bifonpihu	hemo模型＋huhi教授
+hemongula	扩展	智能与自动化	e>e>e>p		运行模型（操作者／模型／输入），在给定输入上执行推断或生成。	-	-	wi hemongula fumanhemo hemonmeki	hemo模型＋gula使用
+hemonmeki	扩展	智能与自动化	N		提示词，引导模型工作的输入或指令，可含图像等非文字内容。	-	-	wi hemongula fumanhemo hemonmeki	hemo模型＋meki消息
+hemonmedo	扩展	智能与自动化	N		模型输出，模型针对输入产生的结果，不预设正确。	-	-	bobe hemonmedo	hemo模型＋medo产物
+wenpohe	扩展	智能与自动化	R		生成（系统／生成物），已产生所述数字内容，不蕴涵内容所描写的事物存在。	-	-	moganwe wenpohe tuhaifagi	we机器＋pohe创建
+wenhife	扩展	智能与自动化	N		智能助手，协助用户完成任务的软件代理。	-	-	bobe wenhife	we机器＋hife帮助
+degunwe	扩展	智能与自动化	N		聊天机器人，通过对话交互的程序，可基于规则。	-	-	degunwe pofa hidenmeki wi	degu闲谈＋we机器
+laganwe	扩展	智能与自动化	N		机器人，能在物理环境中执行任务的机器，不要求人形。	-	-	bobe laganwe	laga身体＋we机器
+wenfati	扩展	智能与自动化	N		自动运行（系统），在规定条件下无需逐步人工操作。	-	-	bobe wenfati	we机器＋fati做
+huba	扩展	设备与网络	N		网络，由节点和连接组成的通信网络，包括局域网。	-	-	bobe huba	联想 · 英语 hub
+feyanhuba	扩展	设备与网络	N		互联网，按共同协议互联的全球计算机网络。	-	-	bobe feyanhuba	feya世界＋huba网络
+hubanwa	扩展	设备与网络	N		网站，按同一服务或发布主体组织的网页集合。	-	-	bobe hubanwa	huba网络＋wa地方
+hubanmowi	扩展	设备与网络	N		网页，可单独查看的网络页面。	-	-	bobe hubanmowi	huba网络＋mowi纸
+hubankihi	扩展	设备与网络	N		链接，指向资源的可激活引用，不保证目标可达。	-	-	bobe hubankihi	huba网络＋kihi连接
+hubanfudo	扩展	设备与网络	N		网址，网络资源的地址，与可点击的链接相区别。	-	-	bobe hubanfudo	huba网络＋fudo位于
+hubanwe	扩展	设备与网络	N		服务器，为其他设备或程序提供网络服务的系统。	-	-	bobe hubanwe	huba网络＋we机器
+hubanya	扩展	设备与网络	N		浏览器，访问和显示网页的应用。	-	-	bobe hubanya	huba网络＋ya工具
+hubanloho	扩展	设备与网络	N		平台，供多个用户或服务提供者交互的网络系统。	-	-	bobe hubanloho	huba网络＋loho系统
+hubanfolo	扩展	设备与网络	N		云存储，经网络访问的远程存储服务。	-	-	bobe hubanfolo	huba网络＋folo保管
+hubanlaba	扩展	设备与网络	N		无线网络，使用无线链路的接入网络，如 Wi-Fi。	-	-	bobe hubanlaba	huba网络＋laba波浪
+hubanhehi	扩展	设备与网络	R		接入网络（用户或设备／网络），已建立可用连接。	-	-	polinwe hubanhehi hubanlaba	huba网络＋hehi进入
+hubanfahi	扩展	设备与网络	R		断开网络（用户或设备／网络），连接已中断，含意外掉线。	-	-	polinwe hubanfahi huba	huba网络＋fahi分开
+hubanhawa	扩展	设备与网络	N		在线（用户或设备），当前已连接到相关网络或服务。	-	-	bobe hubanhawa	huba网络＋hawa开着
+hubanheto	扩展	设备与网络	N		离线（用户或设备），当前未接入相关网络或服务。	-	-	polinwe hubanheto	huba网络＋heto关着
+hubanbopo	扩展	设备与网络	R		上传（发送方／所传内容），从本地向远端传输。目的地用 lomo。	-	-	wi hubanbopo fila	huba网络＋bopo上升
+hubanpati	扩展	设备与网络	R		下载（接收方／所取内容），从远端向本地传输。来源用 soyu。	-	-	wi hubanpati hekonya	huba网络＋pati下降
+hubankimi	扩展	设备与网络	R		搜索（使用者／检索目标），在网络中查找，目标可不存在，不保证命中。	-	-	wi hubankimi filaifagi	huba网络＋kimi寻找
+hubandiye	扩展	设备与网络	R		访问网站（访问者／站点或资源），请求已抵达，不保证获得所需内容。	-	-	wi hubandiye hubanwa	huba网络＋diye访问
+polinwe	扩展	设备与网络	N		手机，可手持使用的移动电话，包括智能手机。	-	-	wi hawi polinwe	poli手＋we机器
+hikinwe	扩展	设备与网络	N		笔记本电脑，便携、通常带可合盖屏幕的电脑。	-	-	bobe hikinwe	hiki携带＋we机器
+tuhanwa	扩展	设备与网络	N		屏幕，供设备显示图像或文字的表面。	-	-	bobe tuhanwa	tuha图像＋wa地方
+fafunya	扩展	设备与网络	N		键盘，以按键输入字符或指令的装置。	-	-	bobe fafunya	fafu写下＋ya工具
+polinya	扩展	设备与网络	N		鼠标，控制指针的手动输入设备，区别动物 sase。	-	-	bobe polinya	poli手＋ya工具
+miminya	扩展	设备与网络	N		耳机，贴耳使用的声音输出设备。	-	-	bobe miminya	mimi耳朵＋ya工具
+humunya	扩展	设备与网络	N		麦克风，将声音转换为信号的装置。	-	-	bobe humunya	humu嗓音＋ya工具
+matanwe	扩展	设备与网络	N		摄像头，供系统取得影像的摄像组件。	-	-	bobe matanwe	mata眼睛＋we机器
+tisenliso	扩展	设备与网络	N		电源线，给设备供电的线缆。	-	-	bobe tisenliso	tise电＋liso缆线
+hubanpowa	扩展	账号与交流	N		账号，用户在特定服务中持有的身份记录，区别显示名称。	-	-	wi hubanmumu hubanpowa	huba网络＋powa名称
+hubanye	扩展	账号与交流	N		用户，使用某项网络服务的人。	-	-	bobe hubanye	huba网络＋ye人
+powanheko	扩展	账号与交流	N		用户名，标识账号的名称或字符串。	-	-	bobe powanheko	powa名称＋heko代码
+lokanheko	扩展	账号与交流	N		密码，用于验证身份的秘密字符串。	-	-	bobe lokanheko	loka锁具＋heko代码
+guhenheko	扩展	账号与交流	N		验证码，用来完成一次验证的代码。	-	-	bobe guhenheko	guhe认识＋heko代码
+hubanfasa	扩展	账号与交流	N		头像，用户展示身份的图像。	-	-	bobe hubanfasa	huba网络＋fasa脸
+hubanpohe	扩展	账号与交流	R		注册（注册者／账号），完成新账号登记。	-	-	wi hubanpohe hubanpowa	huba网络＋pohe创建
+hubanmumu	扩展	账号与交流	R		登录（使用者／账号），已建立登录会话，区别仅接入网络。	-	-	wi hubanmumu hubanpowa	huba网络＋mumu打开
+hubanloke	扩展	账号与交流	R		退出登录（使用者／账号），结束当前会话，不删除账号。	-	-	wi hubanloke hubanpowa	huba网络＋loke关闭
+bifonhide	扩展	账号与交流	N		隐私，个人有权控制披露范围的信息或生活领域。	-	-	bobe bifonhide	bifo信息＋hide藏起
+hubanduhe	扩展	账号与交流	N		电子邮件，按一封邮件计，简称邮件。	-	-	wi pofa hubanduhe yu	huba网络＋duhe信件
+duhenfudo	扩展	账号与交流	N		邮箱地址，用于收发电子邮件的地址标识。	-	-	bobe duhenfudo	duhe信件＋fudo位于
+hubandegu	扩展	账号与交流	R		网聊（交谈者／对方），通过网络进行双向交谈。	-	-	wi hubandegu yu	huba网络＋degu闲谈
+hubanpihu	扩展	账号与交流	N		群组，供多名成员通信的线上群体，简称群。	-	-	bobe hubanpihu	huba网络＋pihu团体
+hubanmeki	扩展	账号与交流	N		帖子，在网络空间发布的一则内容，不限文字。	-	-	wi hubanbalu hubanmeki	huba网络＋meki消息
+hidenmeki	扩展	账号与交流	N		私信，仅发给特定接收方的非公开消息。	-	-	degunwe pofa hidenmeki wi	hide藏起＋meki消息
+hubanpofu	扩展	账号与交流	R		发布（发布者／所发内容），使目标受众可访问，不保证已有人看到。	-	-	wi hubanpofu tuhanduwa	huba网络＋pofu展示
+hubandati	扩展	账号与交流	e>e>e>p		分享（分享者／资源／接收方），给出访问途径或副本，原件仍可保留。	-	-	wi hubandati posantuha yu	huba网络＋dati给予
+mekinpiki	扩展	账号与交流	e>e>e>p		回复（回复者／回复内容／所回应的消息），面向原消息作答。	-	-	wi mekinpiki piki meki	meki消息＋piki回答
+mekinladu	扩展	账号与交流	e>e>e>p		评论（评论者／评论内容／所评对象），针对对象发表意见。	-	-	wi mekinladu ladu hubanmeki	meki消息＋ladu观点
+hubanbalu	扩展	账号与交流	R		点赞（操作者／对象），记录一次认可标记，不保证内心喜欢。	-	-	wi hubanbalu hubanmeki	huba网络＋balu喜欢
+hubansige	扩展	账号与交流	R		关注（关注者／账号或频道），建立持续接收更新的关系。	-	-	wi hubansige hubanpowa	huba网络＋sige跟随
+hubansape	扩展	账号与交流	R		屏蔽（操作者／来源或对象），限制其信息或交互，不删除对方账号。	-	-	wi hubansape hubanpowa	huba网络＋sape阻止
+mekinkadi	扩展	账号与交流	N		通知，系统向用户发出的提醒或提示。	-	-	bobe mekinkadi	meki消息＋kadi铃
+tuhanduwa	扩展	账号与交流	N		视频，可播放的连续影像内容，不要求有声音。	-	-	bobe tuhanduwa	tuha图像＋duwa变化
+topenmuwe	扩展	账号与交流	N		录音，已记录、可播放的音频内容。	-	-	bobe topenmuwe	tope声音＋muwe记录
+hubansema	扩展	账号与交流	R		通话（通话者／对方），通过通信设备实时进行语音交谈。	-	-	wi hubansema yu	huba网络＋sema说话
+hubanfufi	扩展	账号与交流	N		线上会议，经网络实时进行的会议。	-	-	bobe hubanfufi	huba网络＋fufi相遇
+hubanposa	扩展	账号与交流	N		直播，制作与传播近乎同时的网络节目。	-	-	bobe hubanposa	huba网络＋posa光
+tuhanfafa	扩展	账号与交流	N		表情图，用图像传达情绪或反应的符号，如表情包。	-	-	bobe tuhanfafa	tuha图像＋fafa感受到
+mekinpofa	扩展	账号与交流	R		发消息（发送者／收件方），已发出消息。指定消息内容时用 pofa。	-	-	wi mekinpofa yu	meki消息＋pofa发送
+hubanhuhi	扩展	账号与交流	N		网课，在线进行的课程或课次。	-	-	bobe hubanhuhi	huba网络＋huhi教授
+hubanlusi	扩展	账号与交流	N		网店，经网络提供商品或服务的商户。	-	-	bobe hubanlusi	huba网络＋lusi卖
+hubansuso	扩展	账号与交流	N		网络游戏，需通过网络与服务器或其他玩家交互的游戏。	-	-	bobe hubansuso	huba网络＋suso游戏
+sigenkewi	扩展	账号与交流	R		取消关注（关注者／账号或频道），终止持续接收其更新的关系。	-	-	wi sigenkewi hubanpowa	sige跟随＋kewi结束
+lusinwa	扩展	出行与消费	N		商店，销售商品的店铺，包括网店。	-	-	bobe lusinwa	lusi卖＋wa地方
+lusinloyo	扩展	出行与消费	N		商品，作为交易标的的物品。	-	-	bobe lusinloyo	lusi卖＋loyo物件
+bowonmeki	扩展	出行与消费	N		订单，记载所订商品或服务与约定的交易记录。	-	-	bobe bowonmeki	bowo买＋meki消息
+hubanbowo	扩展	出行与消费	R		网购（买方／商品），通过网络达成购买，不保证已经收货。	-	-	wi hubanbowo polinwe	huba网络＋bowo买
+mabanbahu	扩展	出行与消费	N		外卖，按订购后由店家备好供送取的一份餐食计。	-	-	bobe mabanbahu	maba带来＋bahu餐
+pofangafi	扩展	出行与消费	N		包裹，作为一个寄递单位打包的物品。	-	-	wi pawa pofangafi	pofa发送＋gafi箱子
+pofanye	扩展	出行与消费	N		配送员，负责向收件方递送物品的人。	-	-	bobe pofanye	pofa发送＋ye人
+mabankila	扩展	出行与消费	e>e>e>p		送达（递送者／所送物／接收方），已交到接收方或其指定地点。	-	-	wi mabankila pofangafi yu	maba带来＋kila到达
+paganmowi	扩展	出行与消费	N		账单，列明应付款项的单据或电子记录。	-	-	bobe paganmowi	paga支付＋mowi纸
+pawanmowi	扩展	出行与消费	N		收据，证明已收到款项或物品的凭证。	-	-	bobe pawanmowi	pawa接收＋mowi纸
+kalanya	扩展	出行与消费	N		支付卡，绑定资金账户用于付款的卡片。	-	-	bobe kalanya	kala钱＋ya工具
+paganpawa	扩展	出行与消费	e>e>e>p		退款（退款方／退回款项／收款方），返还已经支付的钱款。	-	-	wi paganpawa kala yu	paga支付＋pawa接收
+mekanmowi	扩展	出行与消费	N		票，允许乘坐交通工具或入场的凭证。	-	-	bobe mekanmowi	meka前往＋mowi纸
+mekanwa	扩展	出行与消费	N		车站，公共陆路交通的上下客地点。	-	-	bobe mekanwa	meka前往＋wa地方
+pihundoye	扩展	出行与消费	N		公交车，按公共线路载客的车辆。	-	-	bobe pihundoye	pihu团体＋doye车
+pagandoye	扩展	出行与消费	N		出租车，按次付费载客的车辆，含网约车。	-	-	bobe pagandoye	paga支付＋doye车
+kakindoye	扩展	出行与消费	N		自行车，以人力踩踏为主要动力的两轮车。	-	-	wi kalangula kakindoye	kaki脚＋doye车
+gidenlowe	扩展	出行与消费	N		地铁，城市快速轨道交通系统或列车，不要求全程地下。	-	-	bobe gidenlowe	gide在下方＋lowe火车
+doyenpihu	扩展	出行与消费	N		车流，在同一道路区域通行的车辆集合。	-	-	bobe doyenpihu	doye车＋pihu团体
+doyensape	扩展	出行与消费	N		堵车，道路交通因拥挤受阻的状态。	-	-	bobe doyensape	doye车＋sape阻止
+mamonwa	扩展	出行与消费	N		工作场所，开展职业工作的地点。	-	-	bobe mamonwa	mamo工作＋wa地方
+mamonyo	扩展	出行与消费	N		办公室，供办公使用的房间。	-	-	bobe mamonyo	mamo工作＋yo房间
+mamonfufi	扩展	出行与消费	N		工作会议，为协商或安排事务召开的会议。	-	-	bobe mamonfufi	mamo工作＋fufi相遇
+lelinmamo	扩展	出行与消费	N		居家办公，在家履行职业工作的活动。	-	-	bobe lelinmamo	leli家＋mamo工作
+luhinsofo	扩展	出行与消费	N		休息，暂时停下活动以恢复精力。	-	-	bobe luhinsofo	luhi疲累＋sofo维修
+lomunmeki	扩展	出行与消费	N		预约，预先安排在特定时段办理事务或会面的约定。	-	-	bobe lomunmeki	lomu钟＋meki消息
+gulankala	扩展	出行与消费	N		租金，按约定取得物品或房屋使用权而付的款项。	-	-	bobe gulankala	gula使用＋kala钱
+kalangula	扩展	出行与消费	R		租用（租用人／租用物），付费取得一段时间的使用权，不转移所有权。	-	-	wi kalangula kakindoye	kala钱＋gula使用
+mamonguyo	扩展	出行与消费	N		工作日，按当地或个人安排通常工作的日子。	-	-	bobe mamonguyo	mamo工作＋guyo日
+luhinguyo	扩展	出行与消费	N		假日，依约定放假或休假的一天。	-	-	bobe luhinguyo	luhi疲累＋guyo日
+pagansatanwa	扩展	出行与消费	N		旅馆，提供付费短期住宿的场所。	-	-	bobe pagansatanwa	paga支付＋sata居住＋wa地方
+lolanyo	扩展	出行与消费	N		厨房，用于烹调的空间。	-	-	bobe lolanyo	lola烹调＋yo房间
+mamonkala	扩展	出行与消费	N		收入，在一段时间内获得的钱款或财物。	-	-	bobe mamonkala	mamo工作＋kala钱
+mohankala	扩展	出行与消费	N		利润，收入扣除相关成本后的结余。	-	-	bobe mohankala	moha挣得＋kala钱
+kalanfolo	扩展	出行与消费	R		存钱（储蓄者／所存款项），保留钱款供以后使用。	-	-	wi kalanfolo kala	kala钱＋folo保管
+kalansefu	扩展	出行与消费	N		合同，具有约束力的协议，不限定为金钱交易。	-	-	bobe kalansefu	kala钱＋sefu条约
+femansefu	扩展	出行与消费	N		保险，按约定为风险提供损失补偿或给付的制度或服务。	-	-	bobe femansefu	fema保护＋sefu条约
+mamonhada	扩展	出行与消费	N		生产，按计划制造产品的活动。	-	-	bobe mamonhada	mamo工作＋hada制作
+hadanwa	扩展	出行与消费	N		工厂，组织化生产产品的场地。	-	-	bobe hadanwa	hada制作＋wa地方
+dela	特殊	群体与分配	N>e>Q	∃g … card(g) = n	选出一个恰有指定数量成员的子集	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))	gatu dela kayo na biye kitu ni	—
+kitu	特殊	群体与分配	N>N	∀x ∈ g	群体中每一成员均满足给定性质	logic	all(members($2),$1)	gatu guwa na biye kitu ni	—
+guwa	特殊	群体与分配	N>Q	∃g … card(g) ≥ 2	选出一个至少有两名成员的子集，数量未指定	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))	gatu guwa na biye kitu ni	—

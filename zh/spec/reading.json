@@ -1,0 +1,219 @@
+[
+  {
+    "label": "某物",
+    "source": "wi lufu silo",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃x1:e.(∃r1:e.(lufu(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), x1)))"
+  },
+  {
+    "label": "数量多",
+    "source": "gatu mayu biye",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃r1:e.(biga(r1, card({x1 | (∃r2:e.(gatu(r2, x1)) ∧ ∃r3:e.(biye(r3, x1)))})))"
+  },
+  {
+    "label": "有少量",
+    "source": "gatu lisi biye",
+    "fragment": false,
+    "type": "p",
+    "formula": "(∃x1:e.((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))) ∧ ∃r3:e.(tila(r3, card({x2 | (∃r4:e.(gatu(r4, x2)) ∧ ∃r5:e.(biye(r5, x2)))}))))"
+  },
+  {
+    "label": "过半数",
+    "source": "gatu fuyu biye",
+    "fragment": false,
+    "type": "p",
+    "formula": "(card({x1 | (∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))}) > card({x2 | (∃r3:e.(gatu(r3, x2)) ∧ ¬(∃r4:e.(biye(r4, x2))))}))"
+  },
+  {
+    "label": "借用性质",
+    "source": "na 「en:cat#animal」 mule ni tomi biye",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃x1:e.((∃r1:e.(mule(r1, Text(\"en:cat#animal\"), x1)) ∧ ∃r2:e.(biye(r2, x1))))"
+  },
+  {
+    "label": "借用关系",
+    "source": "wi na 「en:eat#food」 loto ni bobe",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃r1:e.(loto(r1, Text(\"en:eat#food\"), ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))))"
+  },
+  {
+    "label": "两端合计",
+    "source": "gatu dumo kayo lufu fisa fagi",
+    "fragment": false,
+    "type": "p",
+    "formula": "((card({x1 | (∃r1:e.(gatu(r1, x1)) ∧ ∃x2:e.((∃r2:e.(fisa(r2, x2)) ∧ ∃r3:e.(lufu(r3, x1, x2)))))}) = 3) ∧ (card({x3 | (∃r4:e.(fisa(r4, x3)) ∧ ∃x4:e.((∃r5:e.(gatu(r5, x4)) ∧ ∃r6:e.(lufu(r6, x4, x3)))))}) = 2))"
+  },
+  {
+    "label": "同一实例",
+    "source": "gatu sosu kayo lufu fisa fagi",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃x1:e.(((card({x2 | (∃r1:e.(gatu(r1, x2)) ∧ ∃x3:e.((∃r2:e.(fisa(r2, x3)) ∧ lufu(x1, x2, x3))))}) = 3) ∧ (card({x4 | (∃r3:e.(fisa(r3, x4)) ∧ ∃x5:e.((∃r4:e.(gatu(r4, x5)) ∧ lufu(x1, x5, x4))))}) = 2)))"
+  },
+  {
+    "label": "各自恰好",
+    "source": "na gatu leye kayo ni lufu na fisa leye fagi ni",
+    "fragment": false,
+    "type": "p",
+    "formula": "(card({x1 | (∃r1:e.(gatu(r1, x1)) ∧ (card({x2 | (∃r2:e.(fisa(r2, x2)) ∧ ∃r3:e.(lufu(r3, x1, x2)))}) = 2))}) = 3)"
+  },
+  {
+    "label": "单根口引",
+    "source": "egatu",
+    "fragment": true,
+    "type": "e",
+    "formula": "Text(\"gatu\")"
+  },
+  {
+    "label": "纯外语名字",
+    "source": "nuo wa New York wa",
+    "fragment": true,
+    "type": "e",
+    "formula": "ιv1:e.(∃r1:e.(famo(r1, Text(\"New York\"), v1)))"
+  },
+  {
+    "label": "多段专名",
+    "source": "nuLumaiTomao pifi",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"Luma Toma\"), v1)))))"
+  },
+  {
+    "label": "裸数恰好",
+    "source": "gatu kayo biye",
+    "fragment": false,
+    "type": "p",
+    "formula": "(card({x1 | (∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))}) = 3)"
+  },
+  {
+    "label": "至少三个",
+    "source": "gatu fida kayo biye",
+    "fragment": false,
+    "type": "p",
+    "formula": "(card({x1 | (∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))}) ≥ 3)"
+  },
+  {
+    "label": "至多三个",
+    "source": "gatu sowa kayo biye",
+    "fragment": false,
+    "type": "p",
+    "formula": "(card({x1 | (∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))}) ≤ 3)"
+  },
+  {
+    "label": "多位数十二",
+    "source": "gatu na tame lali fagi ni biye",
+    "fragment": false,
+    "type": "p",
+    "formula": "(card({x1 | (∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))}) = 12)"
+  },
+  {
+    "label": "不指定组大小",
+    "source": "gatu guwa na biye kitu ni",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃x1:e.((((x1 ⊆ {x2 | ∃r1:e.(gatu(r1, x2))}) ∧ (card(x1) ≥ 2)) ∧ ∀x3:e.(((x3 ∈ x1) → ∃r2:e.(biye(r2, x3))))))"
+  },
+  {
+    "label": "两组紧缩",
+    "source": "gatuikayo lufu fisaifagi",
+    "fragment": false,
+    "type": "p",
+    "formula": "(card({x1 | (∃r1:e.(gatu(r1, x1)) ∧ (card({x2 | (∃r2:e.(fisa(r2, x2)) ∧ ∃r3:e.(lufu(r3, x1, x2)))}) = 2))}) = 3)"
+  },
+  {
+    "label": "子集整体",
+    "source": "na gatu dela kayo ni lufu na fisa dela fagi ni",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃x1:e.((((x1 ⊆ {x2 | ∃r1:e.(gatu(r1, x2))}) ∧ (card(x1) = 3)) ∧ ∃x3:e.((((x3 ⊆ {x4 | ∃r2:e.(fisa(r2, x4))}) ∧ (card(x3) = 2)) ∧ ∃r3:e.(lufu(r3, x1, x3))))))"
+  },
+  {
+    "label": "成员逐一",
+    "source": "gatu dela kayo na biye kitu ni",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃x1:e.((((x1 ⊆ {x2 | ∃r1:e.(gatu(r1, x2))}) ∧ (card(x1) = 3)) ∧ ∀x3:e.(((x3 ∈ x1) → ∃r2:e.(biye(r2, x3))))))"
+  },
+  {
+    "label": "每只自选鱼组",
+    "source": "gatu dela kayo na na hoti tete na hoti lufu na fisa dela fagi ni ni ni kitu ni",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃x1:e.((((x1 ⊆ {x2 | ∃r1:e.(gatu(r1, x2))}) ∧ (card(x1) = 3)) ∧ ∀x3:e.(((x3 ∈ x1) → ∃x4:e.((((x4 ⊆ {x5 | ∃r2:e.(fisa(r2, x5))}) ∧ (card(x4) = 2)) ∧ ∃r3:e.(lufu(r3, x3, x4))))))))"
+  },
+  {
+    "label": "同音三用",
+    "source": "oLuma aLuma eLuma",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃r1:e.(借[\"Luma\"](r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"Luma\"), v1))), Text(\"Luma\")))"
+  },
+  {
+    "label": "一元借词",
+    "source": "wi aLuma",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃r1:e.(借[\"Luma\"](r1, ιv1:e.(∃r2:e.(wi(r2, v1)))))"
+  },
+  {
+    "label": "二元借词",
+    "source": "wi aLuma yu",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃r1:e.(借[\"Luma\"](r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))"
+  },
+  {
+    "label": "借词作限制域",
+    "source": "aLuma kayo biye",
+    "fragment": false,
+    "type": "p",
+    "formula": "(card({x1 | (∃r1:e.(借[\"Luma\"](r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))}) = 3)"
+  },
+  {
+    "label": "多音节名字",
+    "source": "nuMalikao pifi",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"Malika\"), v1)))))"
+  },
+  {
+    "label": "多段借词",
+    "source": "wi nuLumaiMalikaa yu",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃r1:e.(借[\"Luma Malika\"](r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))"
+  },
+  {
+    "label": "纯外语",
+    "source": "oLuma nua wa likes wa nuo wi New York wi",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃r1:e.(借[\"likes\"](r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"Luma\"), v1))), ιv2:e.(∃r3:e.(famo(r3, Text(\"New York\"), v2)))))"
+  },
+  {
+    "label": "明示类型",
+    "source": "eLuma mule",
+    "fragment": true,
+    "type": "N",
+    "formula": "λx1:e.(⟨∃r1:e.(mule(r1, Text(\"Luma\"), x1))⟩)"
+  },
+  {
+    "label": "露玛吃寿司",
+    "source": "oLuma lufu na aSusi tomi ni",
+    "fragment": false,
+    "type": "p",
+    "formula": "∃x1:e.((∃r1:e.(借[\"Susi\"](r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1))))"
+  },
+  {
+    "label": "两个借词",
+    "source": "oLuma aSuki na aSusi fagi ni",
+    "fragment": false,
+    "type": "p",
+    "formula": "(card({x1 | (∃r1:e.(借[\"Susi\"](r1, x1)) ∧ ∃r2:e.(借[\"Suki\"](r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1)))}) = 2)"
+  }
+]

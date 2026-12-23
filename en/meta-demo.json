@@ -1,0 +1,48 @@
+{
+  "format": "suli-mod/1",
+  "mod": "view",
+  "entries": [
+    {
+      "word": "siso",
+      "type": "e",
+      "expand": "get(view)",
+      "gloss": "current perspective holder"
+    },
+    {
+      "word": "sopo",
+      "type": "e>p>p",
+      "expand": "with(view,$1,$2)",
+      "gloss": "evaluate the second from the perspective of the first"
+    },
+    {
+      "word": "pepa",
+      "type": "e",
+      "expand": "outer(view,get(view))",
+      "gloss": "perspective holder one level out"
+    },
+    {
+      "word": "papu",
+      "type": "e>p>p",
+      "expand": "with(view,$1,@luda(get(view),$2))",
+      "gloss": "the first believes the second, with the perspective set to the believer"
+    },
+    {
+      "word": "kupu",
+      "type": "N>p>p",
+      "formula": "forall(x,X(x) → with(view,x,Y))",
+      "gloss": "evaluate the second from each matching individual’s perspective"
+    },
+    {
+      "word": "pate",
+      "type": "p>p",
+      "expand": "scope($1)",
+      "gloss": "keep new referents local to this proposition"
+    },
+    {
+      "word": "supa",
+      "type": "e>p>p",
+      "expand": "exists(x,with($1,x,$2))",
+      "gloss": "some entity, named by the first argument while evaluating the second"
+    }
+  ]
+}

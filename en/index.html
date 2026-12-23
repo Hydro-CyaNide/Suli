@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Suli · Parser and dictionary</title>
+<link rel="icon" href="assets/Suli-icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><a class="home" aria-label="Suli home" href="../index.html?lang=en"><img src="assets/Suli-logo.svg" alt="Suli"></a><span>Language</span></div>
+  <nav aria-label="Main navigation"><button id="navLab" aria-controls="lab" aria-current="page">Parser</button><button id="navLex" aria-controls="lex">Dictionary</button><button id="navGuide" aria-controls="guide">Grammar</button></nav>
+</div></header>
+<main class="wrap">
+<section id="lab">
+  <div class="headline"><h1 id="heading">Sentence analysis</h1>
+    <div class="samples"><select id="examples" aria-label="Choose an example"></select><button id="prev" aria-label="Previous example" title="Previous example">‹</button><button id="next" aria-label="Next example" title="Next example">›</button></div>
+  </div>
+  <div class="panel compose">
+    <label class="sr" for="source" id="prompt">Enter Suli</label>
+    <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off" rows="2" placeholder="Type a Suli sentence or choose an example above"></textarea>
+    <div class="toolbar">
+      <label><input type="checkbox" id="passage"> Discourse</label>
+      <button class="plain" id="settingsButton" aria-controls="settings" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>Settings</button>
+      <button class="plain" id="toolsButton" aria-controls="tools" aria-expanded="false">Writing tools</button>
+      <button class="primary" id="parse">Parse <span>↵</span></button>
+    </div>
+    <div id="settings" class="drawer" hidden>
+      <div class="actions"><span id="mode">General semantics</span><div id="mods"></div></div>
+      <div class="actions"><label><input type="checkbox" id="strict"> Strict checking</label><label><input type="checkbox" id="fragment"> Allow fragments</label><label title="Alternate A and B. Enables speech, logic and discourse."><input type="checkbox" id="alternate"> Alternate speakers</label></div>
+      <div class="hint">Separate sentences with a period, exclamation mark, ne or line break. Shift + Enter inserts a line break.</div>
+      <div id="quick" aria-label="Examples by topic"></div>
+    </div>
+    <div id="tools" class="drawer" hidden>
+      <div class="actions"><button id="quote" title="Quote selected text">Quote</button><button id="complete">Full spelling</button><span id="literal-tools" hidden><button id="written">Written quotation</button><button id="oral">Spoken quotation</button></span></div>
+    </div>
+  </div>
+  <div class="results" aria-live="polite">
+    <div id="error" role="alert"></div>
+    <section class="panel analysis">
+      <div class="formulaBlock">
+        <div class="row"><h2>Logical form <small id="sort"></small></h2><label class="hint"><input id="compact" type="checkbox"> Compact</label><button id="copy" class="plain">Copy</button></div>
+        <div id="formula"></div>
+        <div id="inferred" class="hint"></div>
+      </div>
+      <div class="split">
+        <div><h2>Words and meanings</h2><div id="tokens"></div></div>
+        <div><h2>Syntax tree <small>Head first</small></h2><div id="tree"></div></div>
+      </div>
+      <details id="detail"><summary>Analysis details</summary>
+        <pre id="brackets"></pre><div id="general"></div><div id="notation" class="hint"></div><div id="refs"></div>
+        <details id="derivations" hidden><summary>Definitions</summary><pre id="rules"></pre></details>
+        <details id="raw"><summary>Structured result · JSON</summary><pre id="json"></pre></details>
+      </details>
+    </section>
+    <section id="dialog" class="panel" hidden><h2>Turns</h2><div id="turns"></div><p id="pending" role="status"></p></section>
+  </div>
+</section>
+<section id="lex" hidden>
+  <div class="headline"><h1>Dictionary <small id="count"></small></h1><button id="register">＋ Add or import</button></div>
+  <details class="add panel" id="editor"><summary>Register a word or operator</summary>
+    <div class="actions"><span>Try a template</span><button id="hash">X#Y=Z</button><button id="linear">(X+1)×3=Y</button><button id="square">Square</button><button id="but">And not</button><button id="third">New module</button></div>
+    <div class="actions"><span>Metalanguage</span><button id="viewset">① Set perspective</button><button id="viewread">② Read perspective</button><button id="jointext">Join text</button><button id="newact">Speech act</button></div>
+    <form id="add">
+      <select id="saved" aria-label="Edit a saved word"><option value="">New entry</option></select>
+      <div class="pair"><label>Word<input required id="word" placeholder="kupo"></label><label>Type<input id="type" placeholder="Blank to infer"></label></div>
+      <input id="gloss" placeholder="English gloss (optional)" aria-label="Meaning">
+      <input id="target" placeholder="Target wrapper (R only, e.g. hefa)" aria-label="Target wrapper">
+      <label>Interpretation<select id="kind"><option value="plain">Ordinary word</option><option value="formula">Infix formula</option><option value="expand">Expansion</option><option value="op">Use an operator code</option><option value="call">New symbol · function</option><option value="infix">New symbol · infix</option><option value="constant">New symbol · constant</option></select></label>
+      <div id="special" hidden>
+        <label>Module<input id="mod" list="moduleNames" placeholder="logic, math, speech or a custom name"></label><datalist id="moduleNames"></datalist>
+        <label><span id="rulelabel">Expansion</span><input id="rule" spellcheck="false" placeholder="mul($1,$1)"></label>
+        <p class="hint" id="rulehint"></p>
+        <details><summary>Find an operator code</summary><select id="codes" aria-label="Available codes"></select><button type="button" id="fill">Use selected code</button></details>
+      </div>
+      <div class="actions"><button id="preview" type="button">Preview</button><button class="primary">Save</button><button id="remove" type="button" disabled>Delete</button></div>
+      <p class="hint">Preview enables the module temporarily. Once saved, toggle it under Settings to compare general and expanded forms.</p>
+    </form>
+    <div class="actions"><button id="import">Import JSON or module</button><input type="file" id="file" hidden accept=".json,application/json"><button id="export">Export custom entries</button><button id="download">Module template</button></div>
+    <details class="help"><summary>Writing definitions</summary>
+      <p>① Enter a valid word and type. Arguments 1–3 are X, Y, Z. For later arguments use $4, $5 and so on. The basic types are e for entities, p for propositions and a for speech acts.</p>
+      <p>② Choose Infix formula. Enter a module and a formula, for instance e&gt;e&gt;e&gt;p with X#Y=Z. The new symbol # defaults to a binary function. Equality yields a proposition.</p>
+      <p>③ Use parentheses, integers, function calls, forall(x,…), exists(x,…) or lambda(x,…). Preview shows the normalized expansion. Save and enable the module.</p>
+      <p>④ A custom module gets its own switch. Enable math as well to see numerals rendered as digits.</p>
+      <p>⑤ Try ① Set perspective. Save, enable view, then choose ② Read perspective and Preview. An inner perspective overrides the outer one until the inner scope ends.</p>
+      <p>get(k) reads the current value. with(k,X,Y) sets k to X inside Y. outer(k,Y) evaluates Y one level out. scope(X) limits new references. spell(text,X,"-",Y) joins text. spell(base16,X,Y) joins hexadecimal digits.</p>
+    </details>
+    <p id="status" role="status"></p>
+  </details>
+  <div class="panel vocab">
+    <div class="lookup"><input id="query" type="search" placeholder="Find a word, symbol, meaning, type or mnemonic" aria-label="Search dictionary"><select id="group" aria-label="Category"><option value="">All categories</option></select><label class="hint"><input type="checkbox" id="withHint"> Only entries with mnemonics</label></div>
+    <div class="hint note"><button id="backToParse" class="plain" hidden>← Back to analysis</button>Select a word to insert it. Hints include sound correspondences, patterns and associations. A dash means no hint is recorded.</div>
+    <div class="colhead"><span>Word</span><span>Type</span><span>Symbol and definition</span><span>Mnemonic</span></div>
+    <div id="words"></div>
+  </div>
+</section>
+<section id="guide" hidden>
+  <div class="headline"><h1>Grammar</h1></div>
+  <div class="grid">
+<details><summary>01　Sounds and boundaries</summary><p>Five vowels a e i o u. Fourteen consonants p b t d k g m n s f h l w y. Read w as [w] and y as [j]. Roots starting in w or y have one beat. Other roots have two. Within a compound, n joins roots.</p><code>wi poda yu　I see you</code></details>
+    <details><summary>02　The second item is the head</summary><p>na opens a group and ni closes one. A lone item stands on its own. A B means B(A), and A B C means B(A,C). Apply the same rule inside each group. An unmatched ni collects all preceding top-level items of this sentence. It needs at least two, with another item to come. Final closing markers are optional.</p><code>wi poda yu ni febi　I have seen you before</code></details>
+    <details><summary>03　Entities and relation instances</summary><p>e includes objects and relation instances. A saturated ordinary predicate describes an instance. fohi adds a property, meba attaches a relation, and gami exposes the instance for reference or counting.</p><code>na bobe mela ni fohi pabi　This was an apple yesterday</code></details>
+    <details><summary>04　Propositional scope</summary><p>p is a proposition. goko negates it. migi marks possibility, lohu necessity. febi and gegu select a past or future time. Put instance modifiers inside these operators.</p><code>na yu biye ni migi　You may be asleep</code></details>
+<details><summary>05　Quantification and scope</summary><p>A property in an entity slot of a complete proposition normally gets tomi. Quantifiers scope from left to right. Quantified targets of hiso, kimi, puha and faga are wrapped with hefa. Open Definitions for the semantic input.</p><code>wi hiso habiufagi　I drew two butterflies</code></details>
+    <details><summary>06　Reading formulas</summary><p>N is a property, R a binary relation and Q a generalized quantifier. ⟨φ⟩ is propositional content. The small ° hides an instance. JSON retains the full logical tree.</p><code>mela°(x) ≡ ∃r mela(r,x)</code></details>
+    <details><summary>07　Anaphora and donkey sentences</summary><p>liyu assigns a pronoun to a referent. Separate sentences with periods, exclamation marks, ne or line breaks. A referent introduced in a condition is available in its consequent but expires outside the conditional. In donkey readings, tehu covers every donkey and mufo at least one.</p><code>wi poda na gatu liyu hoti ne hoti biye.</code></details>
+    <details><summary>08　Tense, aspect and modality</summary><p>Build the event first, then add dofu for ongoing action, febi for the past or luma for hearsay, from the inside out. meba seda attaches a duration to one instance.</p><code>na na wi mamo ni dofu ni febi</code></details>
+    <details><summary>09　Numerals</summary><p>Read 0–9 as lata, tame, fagi, kayo, sahu, musa, buwe, sumi, lugo, dulu. lali joins digits. bepa inserts a decimal point. Turn on math for numeric display.</p><code>kayo bepa na lata lali musa　3.05</code></details>
+    <details><summary>10　Mathematics</summary><p>The second item remains the head. Add with sado, subtract with tayu, multiply with guge and divide with sidi. Group to specify order. U stands for e → e. sefi builds a function and mobe applies it.</p><code>na fagi sado kayo ni losa musa</code></details>
+    <details><summary>Type inference</summary><p>An unregistered word gets a type at each occurrence. Every ordinary word has an implicit instance. Here kupo takes three entities to form a proposition. Clear Compact to see r.</p><code>wi kupo yu bobe</code></details>
+    <details><summary>Quotation and names</summary><p>Text inside 「 」 is one entity. Line breaks and nesting are allowed. lume quotes, famo picks out a referent, fusa gives a name and defo also specifies a language. This works for people, places and languages.</p><code>oLuma pifi</code></details>
+<details><summary>Text and loans</summary><p>eLuma denotes text, oLuma its referent, and aLuma a loanword. Other lengths and multiple segments begin with nu and end with a role vowel. Use matching delimiters for verbatim speech.</p><code>oLuma lume 「wi biye」</code></details>
+    <details><summary>Laughter and exclamations</summary><p>Haha! expresses laughter. Wi lafi. says “I laugh.” Short ha (amusement), a (surprise), ya (realization) and wa (admiration) need an immediate period or exclamation mark. Inside a sentence ya means tool and wa means place.</p><code>Ha! Wi lafi. Wa!</code></details>
+    <details><summary>Possibility and necessity</summary><p>Use migi and lohu generally, bali and paku with an explicit basis, tafi and kafu for available information. The first of each pair expresses possibility, the second necessity.</p><code>na oLuma lofi ni bali na oToma biye</code></details>
+    <details><summary>Indirect speech</summary><p>sewi takes a speaker and a proposition. somo adds an addressee. With speech enabled, wi and yu stay anchored to the root turn. fami and fahu refer to the reported speaker and listener.</p><code>na 「Luma」 famo ni somo na 「Toma」 famo ni na fami poda fahu</code></details>
+    <details><summary>Time and place in a report</summary><p>fata and fawa give the reported speech time and place. For an explicit speech event, hemi, hehu, heta and hewa yield its speaker, listener, time and place. feso selects the next day. beho moves out one report level. Quotation preserves pronouns as text. Report-local labels stay local.</p><code>na 「Luma」 famo ni sewi na na fami meka fawa ni feso</code></details>
+    <details><summary>Reference time</summary><p>mufe denotes the narrator’s speech time S. saka reads the current reference time. pele evaluates at a specified time. bule gives elapsed duration of an instance up to the reference time.</p><code>fiwa pele na na wi mamo ni bule na kayo dili</code></details>
+    <details><summary>Stages and modality</summary><p>mage already, seko still, gewo not yet, mese no longer. PRE separates background from assertion. Contrast what is possible with what is known, required or permitted.</p><code>na na 「Luma」 famo ni lofi ni bali na na 「Toma」 famo ni biye</code></details>
+    <details><summary>Speech acts · speech</summary><p>p is a proposition and a a speech act. A bare top-level proposition defaults to an assertion. biye duwo issues a directive. bumi reports someone performing an act.</p><code>biye suya. muwi.</code></details>
+    <details><summary>Personal pronouns · speech</summary><p>wi is I and yu is you. hiyu includes the listener, hiwi excludes the listener, and huyu means plural you. Alternate speakers to see the referents change across turns.</p><code>hiwi poda huyu. hiwi poda huyu.</code></details>
+    <details><summary>Questions and replies</summary><p>pepu asks whether a claim holds. pahe asks for a matching entity. lewe affirms the proposition, gihu denies it and fimo merely acknowledges. Use muwi to accept, lagu to decline and dola for an entity answer.</p><code>na ye fupe biye ni pahe. na 「Luma」 famo ni dola.</code></details>
+    <details><summary>Adding a relation</summary><p>Register kupo with type R or e&gt;e&gt;p. Its form names the predicate. The gloss is a reading aid.</p><code>na wi soma bobe ni meba kupo kowa</code></details>
+    <details><summary>Adding an operator</summary><p>Open Add or import and choose Square. Type e&gt;e takes one entity, and mul($1,$1) multiplies it by itself. Save and enable the module to expand it.</p><code>kayo kupo　→　(3 × 3)</code></details></div>
+</section>
+</main>
+<footer class="wrap"><span>Simple in Use, Logical in Interpretation</span><span>Suli</span></footer>
+<script src="syntax.js"></script><script src="operators.js"></script><script src="discourse.js"></script><script src="infix.js"></script><script src="metalanguage.js"></script><script src="registry.js"></script><script src="tam.js"></script><script src="speech.js"></script><script src="semantics.js"></script>
+<script src="symbols.js"></script><script src="mnemonics.js"></script><script src="lexicon.js"></script><script src="examples.js"></script><script src="editor.js"></script><script src="app.js"></script>
+
+</body></html>

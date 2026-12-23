@@ -1,0 +1,459 @@
+Word	Sense	Language	Source form	Adaptation	Dataset	Record ID
+lapi	pen	Mapudungun	lapi	direct	IDS	mapudungun-18-570-1
+mesa	table	Spanish	mesa	direct	NorthEuraLex	spa-311_table-1
+mesa	table	Páez	mesa	direct	IDS	paez-7-440-1
+mesa	table	Wichí	mesa	direct	WOLD	Wichi-7-44-1
+mesa	table	Cofán	mesa	direct	IDS	cofan-7-440-1
+mesa	table	Siona	mesa	direct	IDS	siona-7-440-1
+mesa	table	Macushi	mesa	direct	IDS	macushi-7-440-1
+mesa	table	Puinave	mesa	direct	IDS	puinave-7-440-1
+mesa	table	Guaraní	mesa	direct	IDS	guarani-7-440-2
+mesa	table	Yanomámi	mesa	direct	IDS	yanomami-7-440-1
+mesa	table	Ignaciano	mesa	direct	IDS	ignaciano-7-440-1
+mesa	table	Mapudungun	mesa	direct	WOLD	Mapudungun-7-44-1
+mesa	table	Chiriguano	mesa	direct	IDS	chiriguano-7-440-1
+mesa	table	Mapudungun	mesa	direct	IDS	mapudungun-7-440-2
+mesa	table	Epena	'mesa	direct	IDS	epena-7-440-1
+mesa	table	Cayapa	'mesa	direct	IDS	cayapa-7-440-1
+mesa	table	Embera	'mesa	direct	IDS	embera-7-440-1
+mesa	table	Yavitero	'mesa	direct	IDS	yavitero-7-440-1
+mesa	table	Swahili	meza	z→s	WOLD	Swahili-7-44-1
+mesa	table	Iraqw	meesa	eː→e	WOLD	Iraqw-7-44-1
+mesa	table	Yaqui	meesa	eː→e	WOLD	Yaqui-7-44-1
+mesa	table	Zinacantán Tzotzil	mesha	ʃ→s	WOLD	ZinacantanTzotzil-7-44-1
+mesa	table	Sanapaná (Enlhet dialect)	meesa	eː→e	IDS	sanapanaenlhetdialect-7-440-1
+siya	chair	Otomi	siya	direct	WOLD	Otomi-7-43-4
+siya	chair	Wichí	siya	direct	WOLD	Wichi-7-43-2
+siya	chair	Panare	siya	direct	IDS	panare-7-430-1
+siya	chair	Ignaciano	siya	direct	IDS	ignaciano-7-430-1
+siya	chair	Chiriguano	siya	direct	IDS	chiriguano-7-430-2
+kopo	cup	Macushi	kopo	direct	IDS	macushi-5-350-1
+kopo	cup	Iraqw	koopo	oː→o	WOLD	Iraqw-5-35-1
+gapu	door	Azerbaijani (Terekeme dialect)	gapu	direct	IDS	azerbaijaniterekemedialect-7-220-1
+gapu	door	Avar (Salatav dialect)	g'apu	direct	IDS	avarsalatavdialect-7-220-4
+mado	window	Japanese	mado	direct	WOLD	Japanese-7-25-1
+koti	cut	Tuamotuan	koti	direct	IDS	tuamotuan-9-220-4
+koti	cut	Saramaccan	kóti	direct	WOLD	Saramaccan-9-22-1
+kimi	look for	Maori	kimi	direct	IDS	maori-11-310-5
+kimi	look for	Rapa Nui	kimi	direct	IDS	rapanui-11-310-1
+kimi	look for	Tuamotuan	kimi	direct	IDS	tuamotuan-11-310-2
+loke	close	Seychelles Creole	loke	direct	WOLD	SeychellesCreole-12-25-2
+dati	give	Serbo-Croatian	dati	direct	IDS	serbocroatian-11-210-1
+dati	give	Old Church Slavonic	dati	direct	IDS	oldchurchslavonic-11-210-1
+dati	give	Croatian	dâti	direct	NorthEuraLex	hrv-898_give-1
+dati	give	Slovene	da˨ːti	aː→a	NorthEuraLex	slv-898_give-1
+papa	father	Indonesian	papa	direct	WOLD	Indonesian-2-35-3
+papa	father	Chácobo	papa	direct	IDS	chacobo-2-350-1
+papa	father	Wayampi	papa	direct	IDS	wayampi-2-350-2
+papa	father	Seychelles Creole	papa	direct	WOLD	SeychellesCreole-2-35-1
+papa	father	Azerbaijani (Terekeme dialect)	papa	direct	IDS	azerbaijaniterekemedialect-2-350-3
+papa	father	Waurá	pa'pa	direct	IDS	waura-2-350-1
+papa	father	Rapa Nui	pāpā	direct	IDS	rapanui-2-350-1
+mama	mother	Swahili	mama	direct	WOLD	Swahili-2-36-1
+mama	mother	Indonesian	mama	direct	WOLD	Indonesian-2-36-5
+mama	mother	Páez	mama	direct	IDS	paez-2-360-1
+mama	mother	Cofán	mama	direct	IDS	cofan-2-360-2
+mama	mother	Chipaya	mama	direct	IDS	chipaya-2-360-1
+mama	mother	Gününa Küne	mama	direct	IDS	gununakune-2-360-1
+mama	mother	Selice Romani	mama	direct	WOLD	SeliceRomani-2-36-2
+mama	mother	Lower Sorbian	mama	direct	WOLD	LowerSorbian-2-36-3
+mama	mother	Imbabura Quechua	mama	direct	WOLD	ImbaburaQuechua-2-36-1
+mama	mother	Azerbaijani (Terekeme dialect)	mama	direct	IDS	azerbaijaniterekemedialect-2-360-2
+mama	mother	Hawaiian	māmā	direct	IDS	hawaiian-2-360-2
+mama	mother	Modern Greek	ma'ma	direct	IDS	moderngreek-2-360-2
+mama	mother	Waurá	ma'ma	direct	IDS	waura-2-360-1
+mama	mother	Cayapa	'mama	direct	IDS	cayapa-2-360-2
+mama	mother	Rapa Nui	māmā	direct	IDS	rapanui-2-360-1
+mama	mother	Saramaccan	mamá	direct	WOLD	Saramaccan-2-36-1
+mama	mother	Burushaski	ˈmama	direct	NorthEuraLex	bsk-203_mother-2
+mama	mother	Slovene	ma˨ːma	aː→a	NorthEuraLex	slv-203_mother-1
+fama	farmer	Takia	fama	direct	WOLD	Takia-8-11-1
+fama	farmer	Negerhollands	fama	direct	IDS	negerhollands-8-110-1
+fama	farmer	Jamaican Creole (Limonese Creole dialect)	fāma	direct	IDS	jamaicancreolelimonesecreoledialect-8-110-1
+luwo	animal	Tocharian B	luwo	direct	IDS	tocharianb-3-110-1
+gatu	cat	Archi	gatu	direct	WOLD	Archi-3-62-1
+gatu	cat	Yavitero	gatu	direct	IDS	yavitero-3-620-1
+gatu	cat	Gününa Küne	gatu	direct	IDS	gununakune-3-620-1
+gatu	cat	Archi (variety 1)	gatu	direct	IDS	archivariety1-3-620-1
+gatu	cat	Archi (variety 2)	gatu	direct	IDS	archivariety2-3-620-1
+gatu	cat	Dargwa (Megeb dialect)	gatu	direct	IDS	dargwamegebdialect-3-620-1
+gatu	cat	Tabasaran (Southern dialect)	gatu	direct	IDS	tabasaransoutherndialect-3-620-1
+gatu	cat	Tabasaran (Northern dialect Khanag subdialect)	gatu	direct	IDS	tabasarannortherndialectkhanagsubdialect-3-620-1
+tumu	tree	Rapa Nui	tumu	direct	IDS	rapanui-1-420-1
+tumu	tree	Rapa Nui	tumu	direct	IDS	rapanui-8-600-1
+lawo	flower	Chorote	lawo	direct	IDS	chorote-8-570-1
+dagi	donkey	Aghul	dagi	direct	IDS	aghul-3-460-1
+dagi	donkey	Aghul (Koshan dialect)	dagi	direct	IDS	aghulkoshandialect-3-460-1
+loti	bread	Indonesian	roti	r→l	WOLD	Indonesian-5-51-1
+loti	bread	Ceq Wong	roti	r→l	WOLD	CeqWong-5-51-1
+sayu	salt	De'kwana	sayu	direct	IDS	dekwana-5-810-1
+sayu	salt	Yanomámi	sayu	direct	IDS	yanomami-5-810-1
+dite	tea	Malagasy	dite	direct	WOLD	Malagasy-23-9-1
+dite	tea	Seychelles Creole	dite	direct	WOLD	SeychellesCreole-23-9-2
+gamo	milk	Tsimshian	gamo	direct	IDS	tsimshian-5-860-3
+supo	soup	Tongan	supo	direct	IDS	tongan-5-640-1
+site	town	French	siˈte	direct	NorthEuraLex	fra-406_town-1
+tahi	sea	Tongan	tahi	direct	IDS	tongan-1-320-1
+telu	star	Selknam	telu	direct	IDS	selknam-1-540-1
+samo	number	Selice Romani	sámo	direct	WOLD	SeliceRomani-23-39-1
+tila	small	Elamite	tila	direct	IDS	elamite-12-560-1
+sebe	cold	Yaqui	sebe	direct	WOLD	Yaqui-15-86-1
+mabi	fast	Sirionó	mabi̯	direct	IDS	siriono-14-210-4
+kuma	black	Gawwada	kuma	direct	WOLD	Gawwada-15-65-1
+luhi	tired	Hawaiian	luhi	direct	IDS	hawaiian-4-910-1
+taye	run	Seychelles Creole	taye	direct	WOLD	SeychellesCreole-10-46-1
+tosu	wait for	Kazakh	tosu	direct	NorthEuraLex	kaz-783_wait-1
+seye	try	Seychelles Creole	seye	direct	WOLD	SeychellesCreole-17-48-1
+laga	body	Hinuq	laga	direct	IDS	hinuq-4-110-1
+laga	body	Tindi	laga	direct	IDS	tindi-4-110-2
+laga	body	Bezhta	laga	direct	WOLD	Bezhta-4-11-2
+laga	body	Bezhta	laga	direct	IDS	bezhta-4-110-2
+laga	body	Botlikh	laga	direct	IDS	botlikh-4-110-2
+laga	body	Bagvalal	laga	direct	IDS	bagvalal-4-110-1
+laga	body	Chamalal	laga	direct	IDS	chamalal-4-110-1
+laga	body	Tsez (Mokok dialect)	laga	direct	IDS	tsezmokokdialect-4-110-1
+laga	body	Tsez (Sagada dialect)	laga	direct	IDS	tsezsagadadialect-4-110-1
+laga	body	Avar (Salatav dialect)	laga	direct	IDS	avarsalatavdialect-4-110-2
+laga	body	Karata (Tokitin dialect)	laga	direct	IDS	karatatokitindialect-4-110-2
+laga	body	Botlikh (Miarso dialect)	laga	direct	IDS	botlikhmiarsodialect-4-110-2
+laga	body	Akhvakh (Southern dialect)	laga	direct	IDS	akhvakhsoutherndialect-4-110-1
+laga	body	Chamalal (Gigatli dialect)	laga	direct	IDS	chamalalgigatlidialect-4-110-2
+laga	body	Khwarshi (Khwarshi dialect)	laga	direct	IDS	khwarshikhwarshidialect-4-110-1
+laga	body	Avar (East Gergebil dialect)	laga	direct	IDS	avareastgergebildialect-4-110-3
+laga	body	Khwarshi (Kwantlada dialect)	laga	direct	IDS	khwarshikwantladadialect-4-110-1
+laga	body	Khwarshi (Inkhokvari dialect)	laga	direct	IDS	khwarshiinkhokvaridialect-4-110-1
+laga	body	Bezhta (Tlyadal dialect, Karauzek subdialect)	laga	direct	IDS	bezhtatlyadaldialectkarauzeksubdialect-4-110-3
+mata	eye	Tongan	mata	direct	IDS	tongan-4-210-1
+mata	eye	Indonesian	mata	direct	WOLD	Indonesian-4-21-1
+mata	eye	Maori	mata	direct	IDS	maori-4-210-3
+mata	eye	Rapa Nui	mata	direct	IDS	rapanui-4-210-1
+mata	eye	Marquesan	mata	direct	IDS	marquesan-4-210-1
+mata	eye	Kasong	mat.A	direct	IDS	kasong-4-210-1
+buka	mouth	Saramaccan	búka	direct	WOLD	Saramaccan-4-24-1
+buya	blood	Forest Enets	buja	direct	NorthEuraLex	enf-41_blood-1
+suwe	egg	Chatino (Zacatepec variety)	suwe	direct	IDS	chatinozacatepecvariety-5-970-2
+gelo	yellow	Old High German	gelo	direct	WOLD	OldHighGerman-15-69-1
+kala	money	Hawaiian	kālā	direct	WOLD	Hawaiian-11-43-1
+kala	money	Colorado	ka'la	direct	IDS	colorado-11-430-1
+tuku	put	Tongan	tuku	direct	IDS	tongan-12-120-1
+tuku	put	Rotuman	tuku	direct	IDS	rotuman-12-120-1
+tuku	put	Mapudungun	tuku	direct	IDS	mapudungun-12-120-1
+duwa	change	Aché	duwa	direct	IDS	ache-12-930-1
+koho	select	Hawaiian	koho	direct	WOLD	Hawaiian-16-622-1
+koho	select	Hawaiian	koho	direct	IDS	hawaiian-16-622-1
+gumi	bridge	Dargwa	gumi	direct	IDS	dargwa-10-740-1
+gumi	bridge	Dargwa (Megeb dialect)	gumi	direct	IDS	dargwamegebdialect-10-740-1
+gumi	bridge	Dargwa (Gubden dialect)	gumi	direct	IDS	dargwagubdendialect-10-740-1
+gumi	bridge	Dargwa (Mekegi dialect)	gumi	direct	IDS	dargwamekegidialect-10-740-1
+gumi	bridge	Dargwa	ɡumi	direct	NorthEuraLex	dar-399_bridge-1
+sudi	court	Andi	sudi	direct	IDS	andi-21-150-2
+sudi	court	Akhvakh (Northern dialect)	sudi	direct	IDS	akhvakhnortherndialect-21-150-1
+sudi	court	Tindi	s̄udi	direct	IDS	tindi-21-150-2
+lola	cook	Khwarshi (Kwantlada dialect)	lola	direct	IDS	khwarshikwantladadialect-5-210-1
+lola	cook	Khwarshi (Inkhokvari dialect)	lola	direct	IDS	khwarshiinkhokvaridialect-5-210-1
+tebu	kick	Kazakh	tebu	direct	NorthEuraLex	kaz-935_kick-1
+sapi	cattle	Indonesian	sapi	direct	WOLD	Indonesian-3-2-1
+lasi	tongue	Kunza	lasi	direct	IDS	kunza-4-260-2
+moyo	heart	Swahili	moyo	direct	WOLD	Swahili-4-44-1
+kimo	liver	Japanese	kimo	direct	WOLD	Japanese-4-45-1
+salo	dirty	Old High German	salo	direct	WOLD	OldHighGerman-15-88-1
+taka	fall	Maori	taka	direct	IDS	maori-10-230-2
+taka	fall	Waurá	taka	direct	IDS	waura-10-230-1
+kofe	coffee	Sakha	kofe	direct	WOLD	Sakha-23-91-1
+kofe	coffee	Kildin Saami	kōfe	oː→o	WOLD	KildinSaami-23-91-1
+dimi	sheep	Kanuri	dímì	direct	WOLD	Kanuri-3-25-1
+leto	summer	Serbo-Croatian	leto	direct	IDS	serbocroatian-14-760-1
+leto	summer	Old Church Slavonic	lěto	direct	IDS	oldchurchslavonic-14-760-2
+leto	summer	Czech	lɛːto	ɛː→e	NorthEuraLex	ces-459_summer-1
+golu	throat	Persian	golu	direct	IDS	persian-4-290-2
+golu	throat	Budukh	golu	direct	IDS	budukh-4-290-1
+tawe	monkey	Mundurukú	tawe	direct	IDS	munduruku-3-760-2
+kaye	street	Otomi	kaye	direct	WOLD	Otomi-23-395-3
+kaye	street	Wichí	kaye	direct	WOLD	Wichi-23-395-1
+mute	gold	Dargwa (Kubachi dialect)	mute	direct	IDS	dargwakubachidialect-9-640-1
+koya	ring	Northern Selkup	koja	direct	NorthEuraLex	sel-380_ring-1
+keme	tooth	Tocharian B	keme	direct	IDS	tocharianb-4-270-1
+kila	arrive	Chatino (Zacatepec variety)	kila	direct	IDS	chatinozacatepecvariety-10-550-1
+pehi	kill	Marquesan	pehi	direct	IDS	marquesan-4-760-3
+kewa	fight	Mapudungun	kewa	direct	IDS	mapudungun-20-110-1
+mobo	push	Aché	mobo	direct	IDS	ache-10-670-1
+kusu	wash	Wayampi	-kusu	direct	IDS	wayampi-9-360-1
+liti	pour	Serbo-Croatian	liti	direct	IDS	serbocroatian-9-350-1
+tipi	cloud	Upper Chehalis	ti'pi-	direct	IDS	upperchehalis-1-730-2
+muha	fly (insect)	Serbo-Croatian	muha	direct	IDS	serbocroatian-3-830-1
+dita	forgive	Chechen	dita	direct	IDS	chechen-16-690-2
+meye	brain	Bashkir	meje	direct	NorthEuraLex	bak-45_brain-1
+loka	lock	Tongan	loka	direct	IDS	tongan-7-230-1
+tepa	cloth	Hokkaido Ainu	tepa	direct	NorthEuraLex	ain-365_cloth-1
+sema	speak	Swahili	-sema	direct	WOLD	Swahili-18-21-1
+kama	bed	Spanish	kama	direct	NorthEuraLex	spa-314_bed-1
+kama	bed	Waurá	kama	direct	IDS	waura-7-420-1
+kama	bed	Yanomámi	kama	direct	IDS	yanomami-7-420-1
+kama	bed	Yavitero	kama	direct	IDS	yavitero-7-420-1
+kama	bed	Imbabura Quechua	kama	direct	WOLD	ImbaburaQuechua-7-42-1
+kama	bed	Ninam (Shirishana variety)	kama	direct	IDS	ninamshirishanavariety-7-420-1
+kama	bed	Hup	káma	direct	WOLD	Hup-7-42-1
+soke	arm	Kunza	soke	direct	IDS	kunza-4-310-2
+muye	wet	French	muˈje	direct	NorthEuraLex	fra-508_wet-1
+gito	physical pain	Yaruro	gito	direct	IDS	yaruro-16-310-1
+bote	boat	Spanish	bote	direct	NorthEuraLex	spa-287_boat-1
+bote	boat	Yaqui	boote	oː→o	WOLD	Yaqui-10-83-2
+bola	ball	Indonesian	bola	direct	WOLD	Indonesian-12-83-1
+luya	hard	Finnish	luya	direct	IDS	finnish-15-740-2
+lopa	clothing	Spanish	ɾopa	ɾ→l	NorthEuraLex	spa-371_clothes-1
+lopa	clothing	Páez	ropa	r→l	IDS	paez-6-120-1
+lulu	shake	Tongan	lulu	direct	IDS	tongan-10-260-3
+sele	tie	Seychelles Creole	sele	direct	WOLD	SeychellesCreole-9-16-1
+duli	dust	Indonesian	duli	direct	WOLD	Indonesian-1-213-3
+kuli	flow	Basque	'kuri	r→l	IDS	basque-10-320-2
+kuli	flow	Negerhollands	kuri	r→l	IDS	negerhollands-10-320-1
+kego	mix	Chechen	kēgo	direct	IDS	chechen-5-490-2
+kego	mix	Chechen (Akkin dialect)	kēgo	direct	IDS	chechenakkindialect-5-490-1
+dalo	marry	Chechen (Akkin dialect)	dālo	direct	IDS	chechenakkindialect-2-330-2
+tupu	grow	Tongan	tupu	direct	IDS	tongan-12-530-1
+tupu	grow	Maori	tupu	direct	IDS	maori-12-530-3
+siko	lie	Rotuman	siko	direct	IDS	rotuman-16-670-1
+kuda	horse	Indonesian	kuda	direct	WOLD	Indonesian-3-41-1
+lago	lake	Italian	laɡo	direct	NorthEuraLex	ita-89_lake-1
+kogi	meat	Korean	koɡi	direct	NorthEuraLex	kor-350_meat-1
+gebo	sand	Khwarshi (Khwarshi dialect)	gebo	direct	IDS	khwarshikhwarshidialect-1-215-1
+segi	side	Indonesian	segi	direct	WOLD	Indonesian-12-36-3
+kiku	easy	Hunzib	kiku	direct	IDS	hunzib-17-460-1
+mole	bottom	Hawaiian	mole	direct	WOLD	Hawaiian-12-34-2
+mole	bottom	Hawaiian	mole	direct	IDS	hawaiian-12-340-2
+mole	bottom	Negerhollands	mole-	direct	IDS	negerhollands-12-340-2
+filu	snake	Mapudungun	filu	direct	WOLD	Mapudungun-3-85-1
+filu	snake	Mapudungun	filu	direct	IDS	mapudungun-3-850-1
+peha	skin	Maori	peha	direct	IDS	maori-4-120-5
+tima	roof	Sanapaná (Angaité dialect)	tima	direct	IDS	sanapanaangaitedialect-7-510-2
+lumi	snow	Finnish	lumi	direct	IDS	finnish-1-760-1
+lumi	snow	Estonian	lumi	direct	IDS	estonian-1-760-1
+lumi	snow	Estonian	lumi	direct	NorthEuraLex	ekk-77_snow-1
+lumi	snow	Finnish	lʊmi	ʊ→u	NorthEuraLex	fin-77_snow-1
+lumi	snow	Veps	lʊmi	ʊ→u	NorthEuraLex	vep-77_snow-1
+lumi	snow	North Karelian	lʊmi	ʊ→u	NorthEuraLex	krl-77_snow-1
+lumi	snow	Olonets Karelian	lʊmi	ʊ→u	NorthEuraLex	olo-77_snow-1
+toma	abdomen	Yaqui	toma	direct	WOLD	Yaqui-4-46-1
+meli	honey	Hawaiian	meli	direct	WOLD	Hawaiian-5-84-1
+meli	honey	Hawaiian	meli	direct	IDS	hawaiian-5-840-1
+meli	honey	Modern Greek	meli	direct	NorthEuraLex	ell-360_honey-1
+meli	honey	Modern Greek	'meli	direct	IDS	moderngreek-5-840-1
+meli	honey	Ancient Greek	'meli	direct	IDS	ancientgreek-5-840-1
+meli	honey	Rapa Nui	meri	r→l	IDS	rapanui-5-840-1
+tega	sew	Ingush	tega	direct	IDS	ingush-6-350-1
+tega	sew	Chechen	tēga	direct	IDS	chechen-6-350-1
+tega	sew	Chechen (Akkin dialect)	tēga	direct	IDS	chechenakkindialect-6-350-1
+lida	wood	Khwarshi (Khwarshi dialect)	lida	direct	IDS	khwarshikhwarshidialect-1-430-1
+palo	floor	Selice Romani	paló	direct	WOLD	SeliceRomani-7-26-1
+didu	wheel	Karata	didu	direct	IDS	karata-10-760-1
+diki	dig	Saramaccan	díki	direct	WOLD	Saramaccan-8-22-1
+kago	basket	Japanese	kago	direct	WOLD	Japanese-9-76-1
+tasa	bowl	Swahili	tasa	direct	WOLD	Swahili-5-33-1
+tasa	bowl	Kanuri	tásà	direct	WOLD	Kanuri-5-33-2
+tasa	bowl	Embera	'tasa	direct	IDS	embera-5-330-1
+lepu	spoon	Negerhollands	lepu	direct	IDS	negerhollands-5-370-1
+lasu	rope	Páez	lasu	direct	IDS	paez-9-190-1
+hagu	pig	Saramaccan	hágu	direct	WOLD	Saramaccan-3-35-1
+suka	sugar	Tongan	suka	direct	IDS	tongan-5-850-1
+suka	sugar	Yagán	suka	direct	IDS	yagan-5-850-1
+suka	sugar	Rotuman	suka	direct	IDS	rotuman-5-850-1
+sumu	fog	Finnish	sumu	direct	IDS	finnish-1-740-1
+moda	mud	Chechen	moda	direct	IDS	chechen-1-214-1
+moda	mud	Chechen (Akkin dialect)	moda	direct	IDS	chechenakkindialect-1-214-1
+laya	shoulder	Gurindji	laja	direct	WOLD	Gurindji-4-3-1
+simi	lip	Karata (Tokitin dialect)	simi	direct	IDS	karatatokitindialect-4-250-1
+simi	lip	Botlikh (Miarso dialect)	simi	direct	IDS	botlikhmiarsodialect-4-250-1
+simi	lip	Imbabura Quechua	shimi	ʃ→s	WOLD	ImbaburaQuechua-4-25-1
+liya	build	Khwarshi (Inkhokvari dialect)	liya	direct	IDS	khwarshiinkhokvaridialect-9-440-1
+leku	medicine	Old Church Slavonic	lěkŭ	direct	IDS	oldchurchslavonic-4-880-2
+kapa	boundary	Hawaiian	kapa	direct	IDS	hawaiian-19-170-4
+kapa	boundary	Cayapa	'kapa	direct	IDS	cayapa-19-170-1
+duyu	soft	Evenki	duju	direct	NorthEuraLex	evn-495_soft-1
+paga	pay	Yavitero	paga	direct	IDS	yavitero-11-650-1
+paga	pay	Embera	pa'ga-	direct	IDS	embera-11-650-1
+sige	follow	Otomi	sige	direct	WOLD	Otomi-10-52-2
+fahi	separate	Tongan	fahi	direct	IDS	tongan-9-270-4
+pati	descend	Colorado	paʰ'ti-	direct	IDS	colorado-10-473-1
+motu	island	Tongan	motu	direct	IDS	tongan-1-250-1
+motu	island	Maori	motu	direct	IDS	maori-1-250-1
+motu	island	Rapa Nui	motu	direct	IDS	rapanui-1-250-1
+motu	island	Marquesan	motu	direct	IDS	marquesan-1-250-1
+motu	island	Tuamotuan	motu	direct	IDS	tuamotuan-1-250-1
+laye	have a fever	Chorote	-laye	direct	IDS	chorote-4-841-1
+kudu	south	Hausa	kudu	direct	IDS	hausa-12-480-1
+kudu	south	Polci	kudu	direct	IDS	polci-12-480-1
+kudu	south	Hausa	kúdù	direct	WOLD	Hausa-12-48-1
+sede	lend	Seychelles Creole	sede	direct	WOLD	SeychellesCreole-11-61-2
+gohi	crocodile	Manange	1gohi	direct	WOLD	Manange-3-97-1
+dali	bake	Takia	-dali	direct	WOLD	Takia-5-24-1
+muka	flour	Lower Sorbian	muka	direct	WOLD	LowerSorbian-5-55-1
+babo	beans	Selice Romani	babo	direct	WOLD	SeliceRomani-5-66-1
+kisu	cheese	Tarifiyt Berber	kisu	direct	WOLD	TarifiytBerber-5-88-1
+kisu	cheese	Imbabura Quechua	kizu	z→s	WOLD	ImbaburaQuechua-5-88-1
+kola	fence	Yaqui	kora	r→l	WOLD	Yaqui-8-16-1
+dobo	drum	Selice Romani	dobo	direct	WOLD	SeliceRomani-18-72-1
+boho	helmet	Otomi	boho	direct	WOLD	Otomi-20-33-3
+koso	prison	Kanuri	kósò	direct	WOLD	Kanuri-21-39-1
+kosa	crime	Iraqw	kosa	direct	WOLD	Iraqw-23-37-1
+meda	valley	Akhvakh (Northern dialect)	mēda	direct	IDS	akhvakhnortherndialect-1-240-1
+teli	crowd	Hunzib	telli	lː→l	IDS	hunzib-13-190-2
+baha	expensive	Aghul	baha	direct	IDS	aghul-11-880-1
+baha	expensive	Lezgian	baha	direct	IDS	lezgian-11-880-1
+baha	expensive	Lezgi (Mikrakh dialect)	baha	direct	IDS	lezgimikrakhdialect-11-880-1
+baha	expensive	Tabasaran (Southern dialect)	baha	direct	IDS	tabasaransoutherndialect-11-880-1
+baha	expensive	Khinalug	baha	direct	IDS	khinalug-11-880-1
+baha	expensive	Azerbaijani	baha	direct	IDS	azerbaijani-11-880-1
+baha	expensive	Kumyk	baha	direct	IDS	kumyk-11-880-1
+muka	flour	Selkup	muka	direct	IDS	selkup-5-550-1
+baha	expensive	Lezgian (Quba dialect)	baha	direct	IDS	lezgianqubadialect-11-880-1
+saya	skirt	Wai Wai	saaya	aː→a	IDS	waiwai-6-460-1
+saya	skirt	Negerhollands	saya	direct	IDS	negerhollands-6-460-1
+kisu	cheese	Chatino (Zacatepec variety)	kišu	ʃ→s	IDS	chatinozacatepecvariety-5-880-1
+moko	lizard	Rapa Nui	moko	direct	IDS	rapanui-3-960-1
+mape	kidney	Rapa Nui	māpē	direct	IDS	rapanui-4-451-1
+soti	shirt	Rotuman	soti	direct	IDS	rotuman-6-440-1
+musu	speak softly	Rotuman	musu	direct	IDS	rotuman-18-150-1
+moko	lizard	Tongan	moko	direct	IDS	tongan-3-960-1
+kisu	cheese	Páez	kisu	direct	IDS	paez-5-880-1
+tudu	hurry	Páez	tudu-	direct	IDS	paez-14-230-1
+tako	tobacco	Colorado	tako	direct	IDS	colorado-8-680-1
+kemi	bee	Embera	ke'mi	direct	IDS	embera-3-820-1
+habi	butterfly	Puinave	habi	direct	IDS	puinave-3-920-1
+bole	eagle	Yuwana	bole	direct	IDS	yuwana-3-584-1
+dade	lazy	Tuyuca	da'de	direct	IDS	tuyuca-4-920-1
+saya	skirt	Tuyuca	'saya	direct	IDS	tuyuca-6-460-1
+kaku	cheek	Yavitero	kaku	direct	IDS	yavitero-4-208-1
+kola	fence	Guaraní	kora	r→l	IDS	guarani-8-160-1
+mewa	lion	Lengua	mewa	direct	IDS	lengua-3-720-1
+bugi	fur	Chamalal (Gigatli dialect)	bugi	direct	IDS	chamalalgigatlidialect-6-280-1
+teli	crowd	Bezhta (Khasharkhota dialect)	tēli	direct	IDS	bezhtakhasharkhotadialect-13-190-1
+baha	expensive	Kryz	baha	direct	IDS	kryz-11-880-1
+baha	expensive	Kumyk (Kajtak Tumenler dialect)	baha	direct	IDS	kumykkajtaktumenlerdialect-11-880-1
+baha	expensive	Kumyk (Kajtak dialect)	baha	direct	IDS	kumykkajtakdialect-11-880-1
+baha	expensive	Kumyk (Karabudakhkent dialect)	baha	direct	IDS	kumykkarabudakhkentdialect-11-880-1
+baha	expensive	Kumyk (Ter Bragun dialect)	baha	direct	IDS	kumykterbragundialect-11-880-1
+teli	crowd	Bezhta (Tlyadal dialect, Karauzek subdialect)	teli	direct	IDS	bezhtatlyadaldialectkarauzeksubdialect-13-190-2
+gela	swallow	Bengali	ɡela	direct	NorthEuraLex	ben-738_swallow-1
+bili	cheap	Danish	ˈbili	direct	NorthEuraLex	dan-532_cheap-1
+baha	expensive	Lezgian	baha	direct	NorthEuraLex	lez-533_expensive-1
+mata	eye	Hawaiian	maka	k→t	WOLD	Hawaiian-4-21-1
+supo	soup	Swahili	supu	u→o	WOLD	Swahili-5-64-1
+loka	lock	Hawaiian	laka	a→o	WOLD	Hawaiian-7-23-1
+damu	guest	Indonesian	tamu	t→d	WOLD	Indonesian-19-56-1
+kofe	coffee	Hawaiian	kope	p→f	WOLD	Hawaiian-23-91-1
+motu	island	Hawaiian	moku	k→t	IDS	hawaiian-1-250-1
+tumu	tree	Hawaiian	kumu	k→t	IDS	hawaiian-8-600-3
+tupu	grow	Hawaiian	kupu	k→t	IDS	hawaiian-12-530-3
+buka	mouth	Spanish	boka	o→u	NorthEuraLex	spa-4_mouth-1
+gatu	cat	Spanish	ɡato	o→u	NorthEuraLex	spa-140_cat-1
+tepa	cloth	Spanish	tela	l→p	NorthEuraLex	spa-365_cloth-1
+sagu	bag	Portuguese	ˈsaku	k→g	NorthEuraLex	por-339_bag-1
+golu	throat	Italian	ɡola	a→u	NorthEuraLex	ita-16_throat-1
+masa	instant	Indonesian	masa	direct	WOLD	Indonesian-14-11-2
+hele	knife	Tongan	hele	direct	IDS	tongan-5-380-1
+hosi	hat	Trinitario	-hosi	direct	IDS	trinitario-6-550-1
+kabe	wall	Japanese	kabe	direct	WOLD	Japanese-7-27-1
+hilu	thread	Cayapa	'hilu	direct	IDS	cayapa-6-380-1
+topa	find	Guaraní	topa	direct	IDS	guarani-11-320-2
+hada	make	Korean	hada	direct	NorthEuraLex	kor-834_make-1
+hiki	carry	Tongan	hiki	direct	IDS	tongan-10-610-2
+mala	friend	Maori	mara	r→l	IDS	maori-19-510-3
+bime	plant	Albanian (Tosk variety)	'bimə	ə→e	IDS	albaniantoskvariety-8-530-1
+hulu	leaf	Tongan	hulu	direct	IDS	tongan-8-560-2
+hiha	chicken	Khwarshi (Khwarshi dialect)	hiha	direct	IDS	khwarshikhwarshidialect-3-550-1
+mela	apple	Italian	mela	direct	NorthEuraLex	ita-172_apple-1
+tapa	bite	Chong	tap.A	direct	IDS	chong-4-580-1
+hala	road	Tongan	hala	direct	IDS	tongan-10-710-1
+kawa	river	Japanese	käwä	direct	NorthEuraLex	jpn-102_river-1
+huwa	wind	Archi (variety 1)	huwa	direct	IDS	archivariety1-1-720-1
+hiye	shadow	Albanian (Tosk variety)	'hiye	direct	IDS	albaniantoskvariety-1-630-1
+kita	north	Japanese	kita	direct	WOLD	Japanese-12-47-1
+laba	wave	Hinuq	laba	direct	IDS	hinuq-1-350-1
+kata	word	Indonesian	kata	direct	WOLD	Indonesian-18-26-1
+soma	read	Swahili	-soma	direct	WOLD	Swahili-18-52-1
+biga	big	English	big	ɪ→i, add a	WOLD	English-12-55-1
+hamo	high	Colorado	ha'mo	direct	IDS	colorado-12-310-1
+hoto	hot	English	hot	ɒ→o, add o	WOLD	English-15-85-1
+boso	color	Andi	boso	direct	IDS	andi-15-610-1
+hebi	heavy	Saramaccan	hébi	direct	WOLD	Saramaccan-15-81-1
+leba	wide	Indonesian	lébar	r→l, drop final r	WOLD	Indonesian-12-61-1
+hipa	straight	Embera	hi'pa	direct	IDS	embera-12-730-1
+kaha	strong	Maori	kaha	direct	IDS	maori-4-810-2
+lame	flat	Estonian	lame	direct	IDS	estonian-12-710-1
+mati	die	Indonesian	mati	direct	WOLD	Indonesian-4-75-1
+fafa	feel	Tuamotuan	fāfā	direct	IDS	tuamotuan-15-720-1
+mose	dream	Rotuman	mose	direct	IDS	rotuman-4-620-1
+lafi	laugh	English	laugh	ɑː→a, add i	WOLD	English-16-25-1
+haya	cry	Yavitero	haya	direct	IDS	yavitero-16-370-1
+peya	sing	Bulgarian	péja	direct	IDS	bulgarian-18-120-1
+mamo	work	Nuu-chah-nulth	mamo-	direct	IDS	nuuchahnulth-9-120-1
+poda	see	Korean	poda	direct	NorthEuraLex	kor-800_see-1
+tahu	know	Indonesian	tahu	direct	WOLD	Indonesian-17-17-1
+lela	move	Chechen	lela	direct	IDS	chechen-10-110-1
+haye	leave	Cofán	haye	direct	IDS	cofan-10-490-1
+hehi	enter	Siona	hehi	direct	IDS	siona-10-570-2
+piko	top	Hawaiian	piko	direct	IDS	hawaiian-12-330-2
+pasa	float	Tuyuca	pa'sa	direct	IDS	tuyuca-10-340-1
+kaki	foot	Indonesian	kaki	direct	WOLD	Indonesian-4-37-1
+mimi	ear	Japanese	mimi	direct	WOLD	Japanese-4-22-1
+hisa	knee	Japanese	hiza	z→s	WOLD	Japanese-4-36-1
+dada	chest	Indonesian	dada	direct	WOLD	Indonesian-4-4-1
+lalu	waist	Lak	laˁlu	direct	IDS	lak-4-462-1
+hayo	elbow	Bezhta	hāyo	direct	IDS	bezhta-4-320-1
+hipu	hip	English	hip	ɪ→i, add u	WOLD	English-4-463-1
+hali	daytime	Indonesian	hari	r→l	WOLD	Indonesian-14-411-1
+kose	night	Cofán	kose	direct	IDS	cofan-14-420-1
+pagi	morning	Indonesian	pagi	direct	WOLD	Indonesian-14-44-1
+sika	hold	Swahili	-shika	ʃ→s	WOLD	Swahili-11-15-1
+hika	hit	Modern Hebrew	hika	direct	NorthEuraLex	heb-861_hit-1
+futa	wipe	Swahili	-futa	direct	WOLD	Swahili-9-311-1
+bita	strike	English	biːt	iː→i, add a	NorthEuraLex	eng-934_beat-1
+lasa	obtain	Khwarshi (Khwarshi dialect)	lasa	direct	IDS	khwarshikhwarshidialect-11-160-1
+hasu	cover	Kannada	haːsu	aː→a	NorthEuraLex	kan-906_cover-1
+hama	damage	English	harm	ɑː→a, add a	WOLD	English-11-29-2
+hufi	hug	Otomi	hu̲fi	direct	WOLD	Otomi-16-3-1
+hole	chase	Yuwana	hole	direct	IDS	yuwana-10-530-1
+dewa	deity	Indonesian	déwa	direct	WOLD	Indonesian-22-12-1
+besi	iron	Indonesian	besi	direct	WOLD	Indonesian-9-67-1
+hoha	hair	Bagvalal	hoha	direct	IDS	bagvalal-4-140-1
+buku	book	Indonesian	buku	direct	WOLD	Indonesian-18-61-1
+buku	book	Saramaccan	búku	direct	WOLD	Saramaccan-18-61-1
+hife	help	German	hɪlfə	ɪ→i, ə→e, merge lf→f	NorthEuraLex	deu-250_help-1
+hoye	throw	Dutch	gooien	x→h, j→y, ə→e	WOLD	Dutch-10-25-1
+bala	child	Azerbaijani	bala	direct	IDS	azerbaijani-2-270-1
+bebi	baby	English	baby	eɪ→e, ɪ→i	WOLD	English-2-28-1
+fuli	bird	Danish	fuːˀl	uː→u, omit glottal stop, append i	NorthEuraLex	dan-148_bird-1
+fisa	fish	English	fish	ɪ→i, ʃ→s, append a	WOLD	English-3-65-1
+fisa	fish	German	fɪʃ	ɪ→i, ʃ→s, append a	NorthEuraLex	deu-160_fish-1
+mifa	cooked rice	Mandarin Chinese	mi3fan4	drop final n	WOLD	MandarinChinese-8-48-3
+fude	food	English	food	uː→u, append e	WOLD	English-5-12-1
+hatu	grain	Vietnamese	hạt	add u	IDS	vietnamese-8-420-1
+biso	mountain	Bezhta	bizo	z→s	IDS	bezhta-1-220-2
+huya	rain	Goajiro	huya	direct	IDS	goajiro-1-750-1
+huwo	fire	Mandarin Chinese	huo3	x→h, ɔ→o, insert u	WOLD	MandarinChinese-1-81-1
+mawo	dawn breaks	Swahili	mawio	omit glide i	WOLD	Swahili-14-43-3
+siha	stone	Yavitero	siha	direct	IDS	yavitero-1-440-1
+posa	light	Ancient Greek	pʰōs	pʰ→p, append a	IDS	ancientgreek-1-610-1
+hila	song	Malagasy	hìra	r→l	WOLD	Malagasy-23-64-1
+piki	answer	Saramaccan	píki	direct	WOLD	Saramaccan-18-32-1
+poto	short	Maori	poto	direct	IDS	maori-12-590-1
+kasu	good	Tocharian A	kāsu	direct	IDS	tochariana-16-710-1
+saha	old	Basque	'sahar	drop final r	IDS	basque-14-150-1
+safu	clean	Hindi	saːf	aː→a, add u	NorthEuraLex	hin-514_clean-1
+bimu	ill	Mandarin Chinese	bing4	p→b, ŋ→m, append u	WOLD	MandarinChinese-4-84-2
+hapa	fear	Mandarin Chinese	hai4pa4	x→h, ai→a, pʰ→p	WOLD	MandarinChinese-16-53-1
+taha	swim	Gawwada	taaha	aː→a	WOLD	Gawwada-10-35-1
+meka	go to	Khwarshi (Kwantlada dialect)	mek'a	direct	IDS	khwarshikwantladadialect-10-470-1
+fula	fly	English	fly	aɪ→a, insert u	WOLD	English-10-37-1
+piwa	whistle	Thai	phǐw	pʰ→p, append a	WOLD	Thai-18-17-1
+fala	bone	Iraqw	fara	ɾ→l	WOLD	Iraqw-4-16-1
+dosa	back	Romanian	dos	append a	NorthEuraLex	ron-20_back-1
+tawa	take	Swahili	-twaa	insert a	WOLD	Swahili-11-13-1
+sata	reside	Romanian	sta	insert a	NorthEuraLex	ron-945_dwell-1
+fusi	flee	Saramaccan	fusí	direct	WOLD	Saramaccan-10-51-1
+mofa	imitate	Mandarin Chinese	mo2fang3	drop final ŋ	WOLD	MandarinChinese-17-172-1
+tuha	image	Mandarin Chinese	tʰǔxuä̂	tʰ→t, x→h, ua→a	NorthEuraLex	cmn-334_picture-1
+fato	fat	English	fæt	æ→a, append o	NorthEuraLex	eng-355_fat-1
+fali	law	Mandarin Chinese	fa3lü4	y→i	WOLD	MandarinChinese-21-11-1
+foku	fork	Japanese	fo̞ːkɯ	o̞ː→o, ɯ→u	NorthEuraLex	jpn-326_fork-1
+foku	fork	English	fork	ɔː→o, add u	WOLD	English-5-39-1

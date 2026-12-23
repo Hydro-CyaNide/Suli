@@ -1,0 +1,44 @@
+{
+  "format": "suli-mod/1",
+  "mod": "demo",
+  "entries": [
+    {
+      "word": "kupa",
+      "type": "e>e>e",
+      "style": "infix",
+      "symbol": "⊛",
+      "gloss": "custom binary operation"
+    },
+    {
+      "word": "papi",
+      "type": "e>e>e>p",
+      "formula": "@kupa(X,Y)=Z",
+      "gloss": "applying the operation to the first two yields the third"
+    },
+    {
+      "word": "kupe",
+      "type": "e>p",
+      "symbol": "Valid",
+      "style": "call",
+      "gloss": "valid"
+    },
+    {
+      "word": "papo",
+      "type": "N>R>p",
+      "formula": "forall(x,X(x) → exists(y,Y(x,y)))",
+      "gloss": "each entity satisfying the first bears the second relation to some entity"
+    },
+    {
+      "word": "tusa",
+      "type": "p>p>p",
+      "expand": "and($1,not($2))",
+      "gloss": "and not"
+    },
+    {
+      "word": "lipa",
+      "type": "e>e>p",
+      "formula": "exists(x,@kupe(x) ∧ @kupa(X,x)=Y)",
+      "gloss": "there is a valid right operand making the operation hold"
+    }
+  ]
+}

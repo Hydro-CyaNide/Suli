@@ -1,0 +1,24 @@
+{
+  "format": "suli-mod/1",
+  "mod": "glyph",
+  "entries": [
+    {
+      "word": "teta",
+      "type": "e",
+      "expand": "spell(base16,\"A\")",
+      "gloss": "hexadecimal digit A"
+    },
+    {
+      "word": "pipa",
+      "type": "e>e>e",
+      "expand": "spell(base16,$1,$2)",
+      "gloss": "join hexadecimal digits"
+    },
+    {
+      "word": "laka",
+      "type": "e>e>e",
+      "expand": "spell(text,$1,\"-\",$2)",
+      "gloss": "join texts with a hyphen"
+    }
+  ]
+}

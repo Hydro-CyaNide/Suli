@@ -1,0 +1,36 @@
+{
+  "format": "suli-mod/1",
+  "mod": "math",
+  "entries": [
+    {
+      "word": "lapu",
+      "type": "e>e>e>p",
+      "formula": "X#Y=Z",
+      "gloss": "applying # to the first two yields the third"
+    },
+    {
+      "word": "pape",
+      "type": "e>e>p",
+      "formula": "(X+1)*3=Y",
+      "gloss": "the second equals three times the first plus three"
+    },
+    {
+      "word": "pupa",
+      "type": "e>e>e",
+      "formula": "X#Y",
+      "gloss": "binary operator #"
+    },
+    {
+      "word": "kiki",
+      "type": "e>e",
+      "formula": "sum(1,X,lambda(x,x*x))",
+      "gloss": "sum of squares from one through the first argument"
+    },
+    {
+      "word": "mapa",
+      "type": "e>e>e",
+      "formula": "sqrt(X^2+Y^2)",
+      "gloss": "square root of the sum of two squares"
+    }
+  ]
+}

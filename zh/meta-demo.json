@@ -1,0 +1,48 @@
+{
+  "format": "suli-mod/1",
+  "mod": "view",
+  "entries": [
+    {
+      "word": "siso",
+      "type": "e",
+      "expand": "get(view)",
+      "gloss": "当前视角的持有者"
+    },
+    {
+      "word": "sopo",
+      "type": "e>p>p",
+      "expand": "with(view,$1,$2)",
+      "gloss": "在第一项的视角下解释第二项"
+    },
+    {
+      "word": "pepa",
+      "type": "e",
+      "expand": "outer(view,get(view))",
+      "gloss": "上一层的视角持有者"
+    },
+    {
+      "word": "papu",
+      "type": "e>p>p",
+      "expand": "with(view,$1,@luda(get(view),$2))",
+      "gloss": "第一项相信第二项，内容中的视角指向信念持有者"
+    },
+    {
+      "word": "kupu",
+      "type": "N>p>p",
+      "formula": "forall(x,X(x) → with(view,x,Y))",
+      "gloss": "对每个满足第一项的个体，从其视角解释第二项"
+    },
+    {
+      "word": "pate",
+      "type": "p>p",
+      "expand": "scope($1)",
+      "gloss": "把新引入的先行词限制在这个命题内"
+    },
+    {
+      "word": "supa",
+      "type": "e>p>p",
+      "expand": "exists(x,with($1,x,$2))",
+      "gloss": "存在一个个体，用第一项代指它来解释第二项"
+    }
+  ]
+}

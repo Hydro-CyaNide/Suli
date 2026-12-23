@@ -1,0 +1,44 @@
+{
+  "format": "suli-mod/1",
+  "mod": "demo",
+  "entries": [
+    {
+      "word": "kupa",
+      "type": "e>e>e",
+      "style": "infix",
+      "symbol": "⊛",
+      "gloss": "自定义二元运算"
+    },
+    {
+      "word": "papi",
+      "type": "e>e>e>p",
+      "formula": "@kupa(X,Y)=Z",
+      "gloss": "前两项运算结果等于第三项"
+    },
+    {
+      "word": "kupe",
+      "type": "e>p",
+      "symbol": "Valid",
+      "style": "call",
+      "gloss": "有效"
+    },
+    {
+      "word": "papo",
+      "type": "N>R>p",
+      "formula": "forall(x,X(x) → exists(y,Y(x,y)))",
+      "gloss": "每个满足第一项的对象都与某对象满足第二项关系"
+    },
+    {
+      "word": "tusa",
+      "type": "p>p>p",
+      "expand": "and($1,not($2))",
+      "gloss": "且非"
+    },
+    {
+      "word": "lipa",
+      "type": "e>e>p",
+      "formula": "exists(x,@kupe(x) ∧ @kupa(X,x)=Y)",
+      "gloss": "存在有效的右操作数使运算成立"
+    }
+  ]
+}

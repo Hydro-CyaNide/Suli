@@ -1,0 +1,24 @@
+{
+  "format": "suli-mod/1",
+  "mod": "glyph",
+  "entries": [
+    {
+      "word": "teta",
+      "type": "e",
+      "expand": "spell(base16,\"A\")",
+      "gloss": "十六进制数码 A"
+    },
+    {
+      "word": "pipa",
+      "type": "e>e>e",
+      "expand": "spell(base16,$1,$2)",
+      "gloss": "拼成十六进制数字串"
+    },
+    {
+      "word": "laka",
+      "type": "e>e>e",
+      "expand": "spell(text,$1,\"-\",$2)",
+      "gloss": "用连字符拼写两段原文"
+    }
+  ]
+}

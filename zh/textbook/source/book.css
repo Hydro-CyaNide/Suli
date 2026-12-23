@@ -1,0 +1,135 @@
+*{box-sizing:border-box}
+:root{--ink:#122f4a;--main:#184989;--mute:#4e697d;--rust:#ac472d;--sea:#007675;--line:#cedee5;--sky:#edf5f9;--paper:#fffaf0}
+html{font:15.5px/1.66 "Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);background:#e5eff5;scroll-padding-top:76px;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body,p,h1,h2,h3,h4{margin:0}
+a{text-decoration:none;color:inherit}button,select,input{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+button:hover,a:hover{color:var(--sea)} button:focus-visible,a:focus-visible{outline:3px solid #f39848}
+main{margin:22px auto 100px;width:180mm}
+.page{padding:10.5mm 13mm 8mm;background:white;position:relative;min-height:249.65mm;display:flex;flex-direction:column;margin-bottom:20px;box-shadow:0 6px 25px #162e4212;isolation:isolate}
+.folio,.foot,.coverHead,.coverEnd,.wlinks,header,nav{display:flex;align-items:center;justify-content:space-between}
+.folio,.foot,.coverHead,.coverEnd{font-size:12.2px;letter-spacing:.08em;color:var(--mute);font-weight:600}
+.folio{border-top:2px solid var(--main);padding-top:7px;margin-bottom:21px}
+.folio span{color:var(--sea)}.foot{margin-top:auto;padding-top:14px;font-weight:400;letter-spacing:.035em}.foot b{font:600 18px Georgia;color:var(--main)}
+.kicker,h4{font-size:12.4px;font-weight:700;color:var(--rust);letter-spacing:.13em}
+h1,.coverName p,.lead{font-family:"Noto Serif SC",SimSun,serif}
+h1{font-size:32px;line-height:1.36;letter-spacing:.02em;margin:5px 0 10px}
+.sub{font-size:14px;color:var(--mute);margin:-2px 0 11px}
+h3{color:var(--main);font-size:17px;margin:13px 0 3px;line-height:1.49}
+.story,.lead{font-size:16px;line-height:1.76;margin:3px 0 9px}
+.story{background:var(--paper);border-left:3px solid #ebb456;padding:10px 15px}
+.note{background:#edf6f4;padding:13px 17px;border-radius:4px;margin:12px 0}
+.note strong{color:#006663;font-weight:700;display:block;margin-bottom:3px}
+.note p{font-size:14.6px}
+.examples{margin:3px 0 0}
+.ex{width:100%;position:relative;padding:8px 12px 8px 76px;display:block;border-bottom:1px solid var(--line);border-radius:0;line-height:1.3;break-inside:avoid}
+.ex:hover{background:#f2f8ff}.go{position:absolute;top:8px;right:2px;color:#497986;font:14px Arial}
+.ex>.role{position:absolute;left:1px;top:13px;color:var(--sea);font-size:12.2px;font-weight:600;width:68px}
+.phrase{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 13px}
+.pair{display:flex;flex-direction:column;align-items:start;gap:2px}
+.pair b{font:600 18px/1.22 "Segoe UI",Arial;color:var(--main)}
+.pair span{font:12.3px/1.36 "Microsoft YaHei",sans-serif;color:#536c80}
+.readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;font-size:14px;line-height:1.48;margin-top:4px}
+.readout code{font:13px/1.35 "Cambria Math",Cambria,serif;color:#496277;overflow-wrap:anywhere}
+.target{margin-top:auto;padding-top:14px}.lex{display:flex;gap:4px 17px;flex-wrap:wrap;line-height:1.48;margin:5px 0}
+.lex button,.lexgrid button{font-size:14px}
+.lex b,.lexgrid b{font:600 16px "Segoe UI",sans-serif;color:var(--main)}
+.strip{display:flex;align-items:center;justify-content:space-between;padding:0 24px 0 10px;margin:5px 0 14px;border-top:1px solid #cddfea;border-bottom:1px solid #cddfea;background:linear-gradient(105deg,#e7f3fa,#f6fafc)}
+.mini{height:87px;width:99px;display:block}
+.stages{display:flex;align-items:center;justify-content:space-evenly;gap:7px;flex:1;font-size:15px;color:var(--main)}
+.stages span{color:var(--rust);font-size:19px}
+.work{margin-top:auto}
+.work h3{font-size:15.4px}
+.opts{margin:7px 0 14px;display:flex;gap:10px;flex-wrap:wrap}
+.opts button{border:1px solid #bdd1df;min-width:32%;padding:7px 12px;font-size:14px;border-radius:4px}
+.opts b{color:var(--rust)}.rule{height:42px;border-bottom:1px dotted #647e90;margin-bottom:7px}
+.wlinks{color:var(--sea);font-size:13px}
+.opts .yes{background:#d8f6e8}.opts .no{background:#ffe6d9}.feedback{font-size:14px;color:var(--rust)}
+.hero{line-height:0}.hero svg{width:100%}
+.plate .hero{margin:0 -13mm 24px}
+.plate h1{font-size:40px}
+.plate .lead{font-size:21px;line-height:1.64}
+.itinerary,.contents,.endlinks{display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;color:var(--main);font-size:14px;margin-top:14px}
+.cover{background:#fff9eb;padding:0}
+.cover .foot,.cover .folio{display:none}
+.coverHead,.coverEnd{padding:32px 40px}
+.coverHead img{width:145px;margin-left:-8px}
+.coverHead span{letter-spacing:.22em;font-size:15px}
+.coverName{padding:56px 42px 0}
+.coverName h1{font-size:53px;letter-spacing:.035em;color:var(--ink);margin:12px 0}
+.coverName p{font-size:20px;letter-spacing:.06em}
+.coverEnd{margin-top:auto;font-size:14px}.seal{position:absolute;right:42px;bottom:103px;font:700 22px/1.18 "Noto Serif SC",serif;border:3px double var(--rust);transform:rotate(-11deg);padding:6px;color:var(--rust)}
+.coverEnd strong{letter-spacing:.2em}
+.people .lead{font-size:18px}.profile{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:18px;margin:12px 0}.profile h3{margin:0 0 4px}
+.profile .mini{border-radius:50%;background:var(--sky);width:113px;height:113px}
+.contents{gap:21px 30px;margin:18px 0}.contents a{display:flex;justify-content:space-between;align-items:center;padding:3px 0;line-height:1.7}
+.contents a.actlink{color:var(--ink);font-weight:700;font-size:15.3px;border-bottom:1.5px solid var(--line);padding:0 0 7px;margin-bottom:3px}
+.contents .rev{font-size:13px;color:var(--sea)}
+.contents small,.contents b{font-size:13px;font-family:Georgia;color:var(--rust)}
+.endlinks{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.review .lex{margin:10px 0}.review h3{font-size:14.7px;margin-top:11px}
+.review .note{margin-top:auto;margin-bottom:0}
+.short{padding:6px 12px 8px 50px}.short .role{width:44px}.short .readout{font-size:13.6px}
+.short .pair b{font-size:16px}
+.extra p{margin:6px 0}.extra .note{margin-bottom:0}.extra .note p{margin:0}
+.lexgrid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(22,auto);column-gap:26px;margin:8px 0 14px}.lexgrid>div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:4px}
+.lexgrid b{min-width:94px;display:inline-block}.lexgrid a{font-size:12px;color:var(--sea);padding:0 4px}
+nav{position:sticky;top:0;background:white;padding:10px max(calc(50% - 90mm),10px);box-shadow:0 1px 12px #102c4912;z-index:4;color:var(--main);font-size:14px}
+nav img{width:95px;display:block}nav button{padding:6px 10px;border-radius:5px;font-weight:600}nav button:hover{background:var(--sky)}nav span{font-size:12px}
+dialog{padding:0;border:0;max-width:min(94vw,680px);width:100%;border-radius:13px;color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#0b203eb0}
+body:has(dialog[open]){overflow:hidden}
+header{padding:14px 20px;background:var(--sky)}
+#dismiss{color:var(--rust);font-size:14px;padding:4px}
+#panel{padding:14px 22px;max-height:74dvh;overflow:auto}
+#panel a{display:block;border-bottom:1px solid var(--line);padding:9px 3px}
+#pop.full{max-width:1080px;width:96vw}iframe{width:100%;height:80dvh;border:0;display:block}
+[hidden]{display:none!important}
+#panel button,#panel select{padding:8px 12px;margin:6px 5px 6px 0;border:1px solid var(--line);border-radius:6px}
+#panel select{max-width:100%}.card{text-align:center;padding:22px 0}.card h1{font:600 38px 'Segoe UI','Microsoft YaHei';margin:20px;color:var(--main)}
+#panel .primary{color:white;background:var(--main)}
+.mask .ex:not(.shown) :is(.readout,.pair span){visibility:hidden}
+@page{size:180mm 250mm;margin:0}
+@media print{
+html{background:#fff}main{margin:0}nav,dialog,.go,.feedback,.wlinks button{display:none!important}
+.page{margin:0;box-shadow:none;break-after:page}.page:last-of-type{break-after:auto}.ex:hover,.opts .no,.opts .yes{background:transparent}
+.mask .ex:not(.shown) :is(.readout,.pair span){visibility:visible}
+}
+@media screen and (max-width:716px){
+html{font-size:16px}main{margin:0;width:100%}.page{padding:22px 5vw;min-height:0;margin:0 0 7px}
+.cover{padding:0}.coverHead,.coverEnd{padding:20px}.coverName{padding:27px 20px 18px}.coverName h1{font-size:8.2vw}.coverName p{font-size:4.15vw}.coverHead img{width:24vw}.coverHead span,.coverEnd{font-size:12px}.cover .kicker{font-size:10px}.seal{display:none}
+nav{font-size:13px}nav img{width:65px}nav button{padding:6px 3px}#count{display:none}
+h1,.plate h1{font-size:27px}.plate .hero{margin:0 -5vw 17px}.plate .lead{font-size:18px}.contents{grid-template-columns:1fr}
+.lexgrid{grid-template-columns:1fr;grid-auto-flow:row}.lexgrid b{min-width:105px}
+.profile{grid-template-columns:74px 1fr;gap:12px}.profile .mini{width:74px;height:74px}
+.folio{margin-bottom:13px}.folio,.foot{font-size:11px}.foot{margin-top:19px}
+.ex,.short{padding:10px 14px 10px 0}.ex>.role{position:static;display:block;width:auto;margin-bottom:5px;font-size:13px}.pair b{font-size:18px}
+.pair span{font-size:13px}.phrase{gap:6px 11px}.readout{font-size:15px}.target{margin-top:10px}
+.strip{padding:0 7px 0 0}.mini{width:68px;height:72px}.stages{font-size:13px;gap:3px}.stages span{font-size:15px}
+#pop.full{width:100vw;max-width:100vw;max-height:100dvh;border-radius:0}iframe{height:calc(100dvh - 62px)}
+}
+@media print,screen and (min-width:717px){
+ .profile{margin:6px 0}
+ #use .lead{font-size:16px;margin-bottom:2px}
+ #use h3,.extra h3{margin-top:9px}
+ .index .lexgrid>div{padding:2px 4px}
+ .lesson .ex,.extra .ex{padding-top:6px;padding-bottom:6px}
+ .lesson .folio,.extra .folio{margin-bottom:14px}
+ :is(#l3,#l11,#l18,#l22) .ex{padding-top:4px;padding-bottom:4px}
+ :is(#l3,#l11,#l18,#l22) .story{line-height:1.58}
+ :is(#l18,#l22) .block p{line-height:1.54}
+ :is(#b21,#b24) .mini{height:62px}
+ :is(#b21,#b24) .rule{height:25px}
+ :is(#b21,#b24) .strip{margin-bottom:8px}
+ .extra p{margin:4px 0}
+ #x3 .ex{padding-top:4px;padding-bottom:4px}
+ #x3 .note{margin-top:7px}
+ #case h3{margin-top:7px}
+}
+.diagram{display:grid;grid-template-columns:repeat(var(--columns),1fr);margin:6px 0 12px;background:#f4f9fc;border:1px solid var(--line);color:var(--main);text-align:center;font:600 14px/1.8 "Segoe UI","Microsoft YaHei",sans-serif}
+.diagram span:nth-child(5n+1){color:var(--sea)}
+#b9 .diagram span:nth-child(-n+4),#b16 .diagram span:nth-child(-n+5),#b20 .diagram span:nth-child(5n+1){background:#ddecf5;color:var(--ink)}
+.diagram .contra{color:var(--rust);background:#ffecd7}
+@media screen and (max-width:520px){.diagram{font-size:12px;align-items:center}}
+#dialogTitle{font-size:14px;max-width:85%}
+@media print{.page{break-inside:avoid}}
+

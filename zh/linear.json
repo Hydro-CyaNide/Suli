@@ -1,0 +1,9 @@
+[
+  {
+    "word": "pape",
+    "type": "e>e>p",
+    "mod": "math",
+    "gloss": "第二项等于第一项加一后乘三",
+    "expand": "eq(mul(add($1,d1),d3),$2)"
+  }
+]

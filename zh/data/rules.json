@@ -1,0 +1,5668 @@
+[
+  {
+    "id": "report",
+    "type": "e>p>p",
+    "flat": [
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sewi",
+      "mema",
+      "tawo",
+      "godu"
+    ],
+    "kind": "native",
+    "definition": "∃r.w(r,X,⟨Y⟩ᵣ) · 听者 Addressee(r)，报告帧 §6.1"
+  },
+  {
+    "id": "tell",
+    "type": "e>e>p>p",
+    "flat": [
+      "e",
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "somo",
+      "sugu"
+    ],
+    "kind": "native",
+    "definition": "∃r.w(r,X,Y,⟨Z⟩ᵣ) · X 说者，Y 听者，报告帧 §6.1"
+  },
+  {
+    "id": "speaker",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fami"
+    ],
+    "kind": "expand",
+    "definition": "get(speaker)"
+  },
+  {
+    "id": "listener",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fahu"
+    ],
+    "kind": "expand",
+    "definition": "get(listener)"
+  },
+  {
+    "id": "speechTime",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fata"
+    ],
+    "kind": "expand",
+    "definition": "ofTime(get(speechEvent))"
+  },
+  {
+    "id": "speechPlace",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fawa"
+    ],
+    "kind": "expand",
+    "definition": "ofPlace(get(speechEvent))"
+  },
+  {
+    "id": "speechEvent",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "keki"
+    ],
+    "kind": "expand",
+    "definition": "get(speechEvent)"
+  },
+  {
+    "id": "outerSpeech",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "beho"
+    ],
+    "kind": "expand",
+    "definition": "outer(speechEvent,$1)"
+  },
+  {
+    "id": "all",
+    "type": "N>Q",
+    "flat": [
+      "N",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tehu"
+    ],
+    "kind": "native",
+    "definition": "∀x.(X(x) → Y(x))"
+  },
+  {
+    "id": "some",
+    "type": "N>Q",
+    "flat": [
+      "N",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tomi"
+    ],
+    "kind": "native",
+    "definition": "∃x.(X(x) ∧ Y(x))"
+  },
+  {
+    "id": "none",
+    "type": "N>Q",
+    "flat": [
+      "N",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sole"
+    ],
+    "kind": "native",
+    "definition": "¬∃x.(X(x) ∧ Y(x))"
+  },
+  {
+    "id": "one",
+    "type": "N>Q",
+    "flat": [
+      "N",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fako"
+    ],
+    "kind": "native",
+    "definition": "∃!x.(X(x) ∧ Y(x))"
+  },
+  {
+    "id": "the",
+    "type": "N>e",
+    "flat": [
+      "N",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "gaya"
+    ],
+    "kind": "native",
+    "definition": "ιx.X(x)"
+  },
+  {
+    "id": "eq",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic",
+      "math"
+    ],
+    "owners": [
+      "losa"
+    ],
+    "kind": "native",
+    "definition": "X = Y"
+  },
+  {
+    "id": "modify",
+    "type": "p>N>p",
+    "flat": [
+      "p",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fohi"
+    ],
+    "kind": "native",
+    "definition": "D′(r)=D_X(r)∧Y(r) · 允许进入量词主述 §3.4"
+  },
+  {
+    "id": "relate",
+    "type": "p>R>e>p",
+    "flat": [
+      "p",
+      "R",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "meba"
+    ],
+    "kind": "expand",
+    "definition": "modify($1,lambda(r,$2(r,$3)))"
+  },
+  {
+    "id": "expose",
+    "type": "p>N",
+    "flat": [
+      "p",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "gami"
+    ],
+    "kind": "native",
+    "definition": "λr.D_X(r) · 需单一实例接口"
+  },
+  {
+    "id": "complement",
+    "type": "N>N",
+    "flat": [
+      "N",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sise"
+    ],
+    "kind": "expand",
+    "definition": "not($1($2))"
+  },
+  {
+    "id": "intersect",
+    "type": "N>N>N",
+    "flat": [
+      "N",
+      "N",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fupe"
+    ],
+    "kind": "expand",
+    "definition": "and($1($3),$2($3))"
+  },
+  {
+    "id": "flip",
+    "type": "R>R",
+    "flat": [
+      "R",
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tife"
+    ],
+    "kind": "expand",
+    "definition": "$1($3,$2)"
+  },
+  {
+    "id": "var",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic",
+      "math"
+    ],
+    "owners": [
+      "hoti",
+      "hofu",
+      "hoki",
+      "hosu",
+      "homi",
+      "hobu"
+    ],
+    "kind": "native",
+    "definition": "以词形 w 为键，词法帧优先，其次 ref(w) 或数学名称 §4.2"
+  },
+  {
+    "id": "bind",
+    "type": "e>p>N",
+    "flat": [
+      "e",
+      "p",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic",
+      "math"
+    ],
+    "owners": [
+      "tete"
+    ],
+    "kind": "expand",
+    "definition": "with($1,$3,$2)"
+  },
+  {
+    "id": "and",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sala"
+    ],
+    "kind": "native",
+    "definition": "X ∧ Y · 环境从左传至右"
+  },
+  {
+    "id": "or",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "boma"
+    ],
+    "kind": "native",
+    "definition": "X ∨ Y"
+  },
+  {
+    "id": "if",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tufa"
+    ],
+    "kind": "native",
+    "definition": "X → Y · 前件标记在条件内全称闭合"
+  },
+  {
+    "id": "iff",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mipe"
+    ],
+    "kind": "native",
+    "definition": "X ↔ Y"
+  },
+  {
+    "id": "not",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "goko"
+    ],
+    "kind": "native",
+    "definition": "¬X"
+  },
+  {
+    "id": "ofSpeaker",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "hemi"
+    ],
+    "kind": "native",
+    "definition": "Speaker(X)"
+  },
+  {
+    "id": "ofAddressee",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "hehu"
+    ],
+    "kind": "native",
+    "definition": "Addressee(X)"
+  },
+  {
+    "id": "ofTime",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "heta"
+    ],
+    "kind": "native",
+    "definition": "Time(X)"
+  },
+  {
+    "id": "ofPlace",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "hewa"
+    ],
+    "kind": "native",
+    "definition": "Place(X)"
+  },
+  {
+    "id": "dayBefore",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "native",
+    "definition": "DayBefore(X)"
+  },
+  {
+    "id": "sameDay",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "meha"
+    ],
+    "kind": "native",
+    "definition": "SameDay(X)"
+  },
+  {
+    "id": "dayAfter",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "native",
+    "definition": "DayAfter(X)"
+  },
+  {
+    "id": "truth",
+    "type": "p",
+    "flat": [
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "komi"
+    ],
+    "kind": "notation",
+    "definition": "⊤"
+  },
+  {
+    "id": "falsehood",
+    "type": "p",
+    "flat": [
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sewa"
+    ],
+    "kind": "notation",
+    "definition": "⊥"
+  },
+  {
+    "id": "xor",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "liwa"
+    ],
+    "kind": "notation",
+    "definition": "(X ⊕ Y)"
+  },
+  {
+    "id": "nand",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "faye"
+    ],
+    "kind": "notation",
+    "definition": "(X ↑ Y)"
+  },
+  {
+    "id": "nor",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "dose"
+    ],
+    "kind": "notation",
+    "definition": "(X ↓ Y)"
+  },
+  {
+    "id": "counter",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "muli"
+    ],
+    "kind": "notation",
+    "definition": "(X □→ Y)"
+  },
+  {
+    "id": "origin",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mufe"
+    ],
+    "kind": "native",
+    "definition": "S 或 Time(uᵢ)"
+  },
+  {
+    "id": "refTime",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "saka"
+    ],
+    "kind": "expand",
+    "definition": "get(time)"
+  },
+  {
+    "id": "at",
+    "type": "e>p>p",
+    "flat": [
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "pele"
+    ],
+    "kind": "native",
+    "definition": "@[X](Y[time↦X])"
+  },
+  {
+    "id": "isTime",
+    "type": "N",
+    "flat": [
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "IsTime(X)"
+  },
+  {
+    "id": "timeBefore",
+    "type": "R",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "Before(X, Y)"
+  },
+  {
+    "id": "timeIn",
+    "type": "R",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "In(X, Y)"
+  },
+  {
+    "id": "nearTime",
+    "type": "R",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "Near(X, Y)"
+  },
+  {
+    "id": "farTime",
+    "type": "R",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "Far(X, Y)"
+  },
+  {
+    "id": "otherOccasion",
+    "type": "R",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "OtherOccasion(X, Y)"
+  },
+  {
+    "id": "spanOf",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "telo"
+    ],
+    "kind": "notation",
+    "definition": "τ(X)"
+  },
+  {
+    "id": "priorStage",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "Prior(X)"
+  },
+  {
+    "id": "negativeDuration",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "NegDuration(X)"
+  },
+  {
+    "id": "shift",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "miyo"
+    ],
+    "kind": "notation",
+    "definition": "Shift(X, Y)"
+  },
+  {
+    "id": "interval",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "kawo"
+    ],
+    "kind": "notation",
+    "definition": "Interval(X, Y)"
+  },
+  {
+    "id": "someTime",
+    "type": "N>p>p",
+    "flat": [
+      "N",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "native",
+    "definition": "∃t.((IsTime(t) ∧ X(t)) ∧ @[t]Y) · §4.3"
+  },
+  {
+    "id": "everyTime",
+    "type": "N>p>p",
+    "flat": [
+      "N",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "native",
+    "definition": "∀t.((IsTime(t) ∧ X(t)) → @[t]Y)"
+  },
+  {
+    "id": "shiftBack",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "doga"
+    ],
+    "kind": "expand",
+    "definition": "shift($1,negativeDuration($2))"
+  },
+  {
+    "id": "until",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sibo"
+    ],
+    "kind": "expand",
+    "definition": "exists(t,and(and(isTime(t),not(timeBefore(t,refTime))),and(at(t,$2),everyTime(lambda(u,and(not(timeBefore(u,refTime)),timeBefore(u,t))),$1))))"
+  },
+  {
+    "id": "since",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "laho"
+    ],
+    "kind": "expand",
+    "definition": "exists(t,and(and(isTime(t),not(timeBefore(refTime,t))),and(at(t,$2),everyTime(lambda(u,and(timeBefore(t,u),not(timeBefore(refTime,u)))),$1))))"
+  },
+  {
+    "id": "during",
+    "type": "e>p>p",
+    "flat": [
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tuya"
+    ],
+    "kind": "expand",
+    "definition": "someTime(lambda(t,timeIn(t,$1)),$2)"
+  },
+  {
+    "id": "throughout",
+    "type": "e>p>p",
+    "flat": [
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mepo"
+    ],
+    "kind": "expand",
+    "definition": "everyTime(lambda(t,timeIn(t,$1)),$2)"
+  },
+  {
+    "id": "ago",
+    "type": "e>p>p",
+    "flat": [
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fabe"
+    ],
+    "kind": "expand",
+    "definition": "at(shiftBack(refTime,$1),$2)"
+  },
+  {
+    "id": "hence",
+    "type": "e>p>p",
+    "flat": [
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tala"
+    ],
+    "kind": "expand",
+    "definition": "scope(at(shift(refTime,$1),$2))"
+  },
+  {
+    "id": "now",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "moti"
+    ],
+    "kind": "expand",
+    "definition": "at(origin,$1)"
+  },
+  {
+    "id": "past",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "febi"
+    ],
+    "kind": "expand",
+    "definition": "someTime(lambda(t,timeBefore(t,refTime)),$1)"
+  },
+  {
+    "id": "future",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "gegu"
+    ],
+    "kind": "expand",
+    "definition": "scope(someTime(lambda(t,timeBefore(refTime,t)),$1))"
+  },
+  {
+    "id": "alwaysPast",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "pufi"
+    ],
+    "kind": "expand",
+    "definition": "everyTime(lambda(t,timeBefore(t,refTime)),$1)"
+  },
+  {
+    "id": "alwaysFuture",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "luso"
+    ],
+    "kind": "expand",
+    "definition": "everyTime(lambda(t,timeBefore(refTime,t)),$1)"
+  },
+  {
+    "id": "recent",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mugo"
+    ],
+    "kind": "expand",
+    "definition": "someTime(lambda(t,and(timeBefore(t,refTime),nearTime(t,refTime))),$1)"
+  },
+  {
+    "id": "soon",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "padu"
+    ],
+    "kind": "expand",
+    "definition": "scope(someTime(lambda(t,and(timeBefore(refTime,t),nearTime(t,refTime))),$1))"
+  },
+  {
+    "id": "remotePast",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tisa"
+    ],
+    "kind": "expand",
+    "definition": "someTime(lambda(t,and(timeBefore(t,refTime),farTime(t,refTime))),$1)"
+  },
+  {
+    "id": "remoteFuture",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "kiye"
+    ],
+    "kind": "expand",
+    "definition": "scope(someTime(lambda(t,and(timeBefore(refTime,t),farTime(t,refTime))),$1))"
+  },
+  {
+    "id": "yesterday",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "malo"
+    ],
+    "kind": "expand",
+    "definition": "during(dayBefore(origin),$1)"
+  },
+  {
+    "id": "today",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "luhe"
+    ],
+    "kind": "expand",
+    "definition": "during(sameDay(origin),$1)"
+  },
+  {
+    "id": "tomorrow",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sasi"
+    ],
+    "kind": "expand",
+    "definition": "scope(during(dayAfter(origin),$1))"
+  },
+  {
+    "id": "onDayBefore",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "kali"
+    ],
+    "kind": "expand",
+    "definition": "during(dayBefore(speechTime),$1)"
+  },
+  {
+    "id": "onSameDay",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "lihi"
+    ],
+    "kind": "expand",
+    "definition": "during(sameDay(speechTime),$1)"
+  },
+  {
+    "id": "onDayAfter",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "feso"
+    ],
+    "kind": "expand",
+    "definition": "scope(during(dayAfter(speechTime),$1))"
+  },
+  {
+    "id": "elapsedAt",
+    "type": "e>e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "Elapsed(X, Y, Z)"
+  },
+  {
+    "id": "inInterval",
+    "type": "p>e>p",
+    "flat": [
+      "p",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "kuga"
+    ],
+    "kind": "expand",
+    "definition": "modify($1,lambda(r,timeIn(spanOf(r),$2)))"
+  },
+  {
+    "id": "elapsed",
+    "type": "p>e>p",
+    "flat": [
+      "p",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "bule"
+    ],
+    "kind": "expand",
+    "definition": "modify($1,lambda(r,elapsedAt(r,refTime,$2)))"
+  },
+  {
+    "id": "perfective",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sohe"
+    ],
+    "kind": "notation",
+    "definition": "PFV(X)"
+  },
+  {
+    "id": "imperfective",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "diwe"
+    ],
+    "kind": "notation",
+    "definition": "IPFV(X)"
+  },
+  {
+    "id": "progressive",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "dofu"
+    ],
+    "kind": "notation",
+    "definition": "PROG(X)"
+  },
+  {
+    "id": "perfect",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fawi"
+    ],
+    "kind": "notation",
+    "definition": "PERF(X)"
+  },
+  {
+    "id": "experiential",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "gubo"
+    ],
+    "kind": "notation",
+    "definition": "EXPER(X)"
+  },
+  {
+    "id": "resultative",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "lape"
+    ],
+    "kind": "notation",
+    "definition": "RES(X)"
+  },
+  {
+    "id": "habitual",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "lopo"
+    ],
+    "kind": "notation",
+    "definition": "HAB(X)"
+  },
+  {
+    "id": "iterative",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "lesa"
+    ],
+    "kind": "notation",
+    "definition": "ITER(X)"
+  },
+  {
+    "id": "prospective",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "lise"
+    ],
+    "kind": "notation",
+    "definition": "PROSP(X)"
+  },
+  {
+    "id": "onset",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "soki"
+    ],
+    "kind": "notation",
+    "definition": "BEGIN(X)"
+  },
+  {
+    "id": "continue",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mome"
+    ],
+    "kind": "notation",
+    "definition": "CONT(X)"
+  },
+  {
+    "id": "cease",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "gaka"
+    ],
+    "kind": "notation",
+    "definition": "STOP(X)"
+  },
+  {
+    "id": "complete",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fomu"
+    ],
+    "kind": "notation",
+    "definition": "FINISH(X)"
+  },
+  {
+    "id": "resume",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "guwi"
+    ],
+    "kind": "notation",
+    "definition": "RESUME(X)"
+  },
+  {
+    "id": "closeTo",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "NearRealization(X)"
+  },
+  {
+    "id": "presuppose",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "native",
+    "definition": "PRE[X](Y)"
+  },
+  {
+    "id": "previously",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "expand",
+    "definition": "at(priorStage(refTime),$1)"
+  },
+  {
+    "id": "still",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "seko"
+    ],
+    "kind": "expand",
+    "definition": "presuppose(previously($1),at(refTime,$1))"
+  },
+  {
+    "id": "notYet",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "gewo"
+    ],
+    "kind": "expand",
+    "definition": "presuppose(previously(not($1)),at(refTime,not($1)))"
+  },
+  {
+    "id": "already",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mage"
+    ],
+    "kind": "expand",
+    "definition": "presuppose(previously(not($1)),at(refTime,$1))"
+  },
+  {
+    "id": "noLonger",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mese"
+    ],
+    "kind": "expand",
+    "definition": "presuppose(previously($1),at(refTime,not($1)))"
+  },
+  {
+    "id": "again",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "maya"
+    ],
+    "kind": "expand",
+    "definition": "presuppose(someTime(lambda(t,and(timeBefore(t,refTime),otherOccasion(t,refTime))),$1),at(refTime,$1))"
+  },
+  {
+    "id": "almost",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fimi"
+    ],
+    "kind": "expand",
+    "definition": "and(closeTo($1),not($1))"
+  },
+  {
+    "id": "occasionRate",
+    "type": "p>e",
+    "flat": [
+      "p",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "liho"
+    ],
+    "kind": "notation",
+    "definition": "OccRate(X)"
+  },
+  {
+    "id": "goalBase",
+    "type": "p>e",
+    "flat": [
+      "p",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "dake"
+    ],
+    "kind": "notation",
+    "definition": "Goal(X)"
+  },
+  {
+    "id": "highRate",
+    "type": "N",
+    "flat": [
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "HighRate(X)"
+  },
+  {
+    "id": "lowPositiveRate",
+    "type": "N",
+    "flat": [
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "LowPositiveRate(X)"
+  },
+  {
+    "id": "often",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "deme"
+    ],
+    "kind": "expand",
+    "definition": "highRate(occasionRate($1))"
+  },
+  {
+    "id": "rarely",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "soto"
+    ],
+    "kind": "expand",
+    "definition": "lowPositiveRate(occasionRate($1))"
+  },
+  {
+    "id": "generalBase",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "Generic"
+  },
+  {
+    "id": "epistemicBase",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "Knowledge"
+  },
+  {
+    "id": "normBase",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "Norms"
+  },
+  {
+    "id": "circumstanceBase",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [],
+    "kind": "notation",
+    "definition": "Facts"
+  },
+  {
+    "id": "knowledgeOf",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "lofi"
+    ],
+    "kind": "notation",
+    "definition": "KnowledgeOf(X)"
+  },
+  {
+    "id": "mayOn",
+    "type": "e>p>p",
+    "flat": [
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "bali"
+    ],
+    "kind": "native",
+    "definition": "◇[X](Y)"
+  },
+  {
+    "id": "mustOn",
+    "type": "e>p>p",
+    "flat": [
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "paku"
+    ],
+    "kind": "expand",
+    "definition": "not(mayOn($1,not($2)))"
+  },
+  {
+    "id": "possible",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "migi"
+    ],
+    "kind": "expand",
+    "definition": "mayOn(generalBase,$1)"
+  },
+  {
+    "id": "necessary",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "lohu"
+    ],
+    "kind": "expand",
+    "definition": "mustOn(generalBase,$1)"
+  },
+  {
+    "id": "epistemic",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tafi"
+    ],
+    "kind": "expand",
+    "definition": "mayOn(epistemicBase,$1)"
+  },
+  {
+    "id": "certain",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "kafu"
+    ],
+    "kind": "expand",
+    "definition": "mustOn(epistemicBase,$1)"
+  },
+  {
+    "id": "permit",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sawe"
+    ],
+    "kind": "expand",
+    "definition": "mayOn(normBase,$1)"
+  },
+  {
+    "id": "oblige",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "lutu"
+    ],
+    "kind": "expand",
+    "definition": "mustOn(normBase,$1)"
+  },
+  {
+    "id": "forbid",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mito"
+    ],
+    "kind": "expand",
+    "definition": "oblige(not($1))"
+  },
+  {
+    "id": "optional",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "pide"
+    ],
+    "kind": "expand",
+    "definition": "and(permit($1),permit(not($1)))"
+  },
+  {
+    "id": "circumstantial",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tuye"
+    ],
+    "kind": "expand",
+    "definition": "mayOn(circumstanceBase,$1)"
+  },
+  {
+    "id": "unavoidable",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "geya"
+    ],
+    "kind": "expand",
+    "definition": "mustOn(circumstanceBase,$1)"
+  },
+  {
+    "id": "probable",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "koyu"
+    ],
+    "kind": "notation",
+    "definition": "PROBABLE(X)"
+  },
+  {
+    "id": "recommend",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "liwo"
+    ],
+    "kind": "notation",
+    "definition": "OUGHT(X)"
+  },
+  {
+    "id": "reported",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "luma"
+    ],
+    "kind": "notation",
+    "definition": "REPORT(X)"
+  },
+  {
+    "id": "inferred",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "tudi"
+    ],
+    "kind": "notation",
+    "definition": "INFER(X)"
+  },
+  {
+    "id": "witnessed",
+    "type": "p>p",
+    "flat": [
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "suwo"
+    ],
+    "kind": "notation",
+    "definition": "WITNESS(X)"
+  },
+  {
+    "id": "evidenceFrom",
+    "type": "e>p>p",
+    "flat": [
+      "e",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fuwa"
+    ],
+    "kind": "notation",
+    "definition": "Evidence(X, Y)"
+  },
+  {
+    "id": "unless",
+    "type": "p>p>p",
+    "flat": [
+      "p",
+      "p",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sude"
+    ],
+    "kind": "expand",
+    "definition": "if(not($2),$1)"
+  },
+  {
+    "id": "universe",
+    "type": "N",
+    "flat": [
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mahe"
+    ],
+    "kind": "expand",
+    "definition": "eq($1,$1)"
+  },
+  {
+    "id": "restrictRel",
+    "type": "N>R>Q>N",
+    "flat": [
+      "N",
+      "R",
+      "Q",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fike"
+    ],
+    "kind": "expand",
+    "definition": "and($1($4),$3($2($4)))"
+  },
+  {
+    "id": "unionProp",
+    "type": "N>N>N",
+    "flat": [
+      "N",
+      "N",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "taso"
+    ],
+    "kind": "expand",
+    "definition": "or($1($3),$2($3))"
+  },
+  {
+    "id": "diffProp",
+    "type": "N>N>N",
+    "flat": [
+      "N",
+      "N",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "bewi"
+    ],
+    "kind": "expand",
+    "definition": "and($1($3),not($2($3)))"
+  },
+  {
+    "id": "relAnd",
+    "type": "R>R>R",
+    "flat": [
+      "R",
+      "R",
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "kahu"
+    ],
+    "kind": "expand",
+    "definition": "and($1($3,$4),$2($3,$4))"
+  },
+  {
+    "id": "relThen",
+    "type": "R>R>R",
+    "flat": [
+      "R",
+      "R",
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mudu"
+    ],
+    "kind": "expand",
+    "definition": "exists(z,and($1($3,z),$2(z,$4)))"
+  },
+  {
+    "id": "self",
+    "type": "R>N",
+    "flat": [
+      "R",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "lule"
+    ],
+    "kind": "expand",
+    "definition": "$1($2,$2)"
+  },
+  {
+    "id": "mark",
+    "type": "N>e>Q",
+    "flat": [
+      "N",
+      "e",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "liyu"
+    ],
+    "kind": "native",
+    "definition": "intro_Y(x,X(x)) ∧ Z(x) · Y 须有代词键"
+  },
+  {
+    "id": "weakAll",
+    "type": "N>Q",
+    "flat": [
+      "N",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "mufo"
+    ],
+    "kind": "native",
+    "definition": "weakEvery(x,X(x),Y(x)) · §4.3"
+  },
+  {
+    "id": "setOf",
+    "type": "N>e",
+    "flat": [
+      "N",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "huko"
+    ],
+    "kind": "native",
+    "definition": "{x | X(x)}"
+  },
+  {
+    "id": "members",
+    "type": "e>N",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "bohu"
+    ],
+    "kind": "native",
+    "definition": "Y ∈ X"
+  },
+  {
+    "id": "sizeOf",
+    "type": "N>e",
+    "flat": [
+      "N",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "loma"
+    ],
+    "kind": "native",
+    "definition": "card({x | X(x)})"
+  },
+  {
+    "id": "exact",
+    "type": "N>e>Q",
+    "flat": [
+      "N",
+      "e",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "leye"
+    ],
+    "kind": "native",
+    "definition": "card({x | X(x) ∧ Z(x)}) = Y"
+  },
+  {
+    "id": "atLeast",
+    "type": "N>e>Q",
+    "flat": [
+      "N",
+      "e",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fida"
+    ],
+    "kind": "native",
+    "definition": "card({x | X(x) ∧ Z(x)}) ≥ Y"
+  },
+  {
+    "id": "atMost",
+    "type": "N>e>Q",
+    "flat": [
+      "N",
+      "e",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "sowa"
+    ],
+    "kind": "native",
+    "definition": "card({x | X(x) ∧ Z(x)}) ≤ Y"
+  },
+  {
+    "id": "more",
+    "type": "N>e>Q",
+    "flat": [
+      "N",
+      "e",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "gile"
+    ],
+    "kind": "native",
+    "definition": "card({x | X(x) ∧ Z(x)}) > Y"
+  },
+  {
+    "id": "fewer",
+    "type": "N>e>Q",
+    "flat": [
+      "N",
+      "e",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "foke"
+    ],
+    "kind": "native",
+    "definition": "card({x | X(x) ∧ Z(x)}) < Y"
+  },
+  {
+    "id": "most",
+    "type": "N>Q",
+    "flat": [
+      "N",
+      "N",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "fuyu"
+    ],
+    "kind": "native",
+    "definition": "card({x | X(x) ∧ Y(x)}) > card({x | X(x) ∧ ¬Y(x)})"
+  },
+  {
+    "id": "d0",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lata"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"0\")"
+  },
+  {
+    "id": "d1",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "tame"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"1\")"
+  },
+  {
+    "id": "d2",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "fagi"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"2\")"
+  },
+  {
+    "id": "d3",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "kayo"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"3\")"
+  },
+  {
+    "id": "d4",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sahu"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"4\")"
+  },
+  {
+    "id": "d5",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "musa"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"5\")"
+  },
+  {
+    "id": "d6",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "buwe"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"6\")"
+  },
+  {
+    "id": "d7",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sumi"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"7\")"
+  },
+  {
+    "id": "d8",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lugo"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"8\")"
+  },
+  {
+    "id": "d9",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "dulu"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"9\")"
+  },
+  {
+    "id": "concat",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lali"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,$1,$2)"
+  },
+  {
+    "id": "decimal",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "bepa"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,$1,\".\",$2)"
+  },
+  {
+    "id": "pi",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lihe"
+    ],
+    "kind": "notation",
+    "definition": "π"
+  },
+  {
+    "id": "euler",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "moku"
+    ],
+    "kind": "notation",
+    "definition": "ℯ"
+  },
+  {
+    "id": "imag",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mehe"
+    ],
+    "kind": "notation",
+    "definition": "ⅈ"
+  },
+  {
+    "id": "infinity",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mego"
+    ],
+    "kind": "notation",
+    "definition": "∞"
+  },
+  {
+    "id": "empty",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lase"
+    ],
+    "kind": "notation",
+    "definition": "∅"
+  },
+  {
+    "id": "naturals",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "depi"
+    ],
+    "kind": "notation",
+    "definition": "ℕ"
+  },
+  {
+    "id": "integers",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "feli"
+    ],
+    "kind": "notation",
+    "definition": "ℤ"
+  },
+  {
+    "id": "rationals",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "keso"
+    ],
+    "kind": "notation",
+    "definition": "ℚ"
+  },
+  {
+    "id": "reals",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sefo"
+    ],
+    "kind": "notation",
+    "definition": "ℝ"
+  },
+  {
+    "id": "complex",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "tido"
+    ],
+    "kind": "notation",
+    "definition": "ℂ"
+  },
+  {
+    "id": "ten",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sihi"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"10\")"
+  },
+  {
+    "id": "hundred",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "gobi"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"100\")"
+  },
+  {
+    "id": "thousand",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lemu"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"1000\")"
+  },
+  {
+    "id": "million",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "gema"
+    ],
+    "kind": "expand",
+    "definition": "spell(base10,\"1000000\")"
+  },
+  {
+    "id": "add",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sado"
+    ],
+    "kind": "notation",
+    "definition": "(X + Y)"
+  },
+  {
+    "id": "sub",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "tayu"
+    ],
+    "kind": "notation",
+    "definition": "(X − Y)"
+  },
+  {
+    "id": "mul",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "guge"
+    ],
+    "kind": "notation",
+    "definition": "(X × Y)"
+  },
+  {
+    "id": "div",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sidi"
+    ],
+    "kind": "notation",
+    "definition": "(X / Y)"
+  },
+  {
+    "id": "pow",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "fofo"
+    ],
+    "kind": "notation",
+    "definition": "(X ^ Y)"
+  },
+  {
+    "id": "mod",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "moya"
+    ],
+    "kind": "notation",
+    "definition": "(X mod Y)"
+  },
+  {
+    "id": "ratio",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "tiku"
+    ],
+    "kind": "notation",
+    "definition": "(X : Y)"
+  },
+  {
+    "id": "union",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mewe"
+    ],
+    "kind": "notation",
+    "definition": "(X ∪ Y)"
+  },
+  {
+    "id": "intersection",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "kimu"
+    ],
+    "kind": "notation",
+    "definition": "(X ∩ Y)"
+  },
+  {
+    "id": "difference",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lolu"
+    ],
+    "kind": "notation",
+    "definition": "(X ∖ Y)"
+  },
+  {
+    "id": "cartesian",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "seya"
+    ],
+    "kind": "notation",
+    "definition": "(X ×ₛ Y)"
+  },
+  {
+    "id": "dot",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "toli"
+    ],
+    "kind": "notation",
+    "definition": "(X · Y)"
+  },
+  {
+    "id": "matrixMul",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "melu"
+    ],
+    "kind": "notation",
+    "definition": "(X ×ₘ Y)"
+  },
+  {
+    "id": "neq",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "teyo"
+    ],
+    "kind": "notation",
+    "definition": "(X ≠ Y)"
+  },
+  {
+    "id": "lt",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "dasi"
+    ],
+    "kind": "notation",
+    "definition": "(X < Y)"
+  },
+  {
+    "id": "gt",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "paso"
+    ],
+    "kind": "notation",
+    "definition": "(X > Y)"
+  },
+  {
+    "id": "le",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "seyu"
+    ],
+    "kind": "notation",
+    "definition": "(X ≤ Y)"
+  },
+  {
+    "id": "ge",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "piyo"
+    ],
+    "kind": "notation",
+    "definition": "(X ≥ Y)"
+  },
+  {
+    "id": "approx",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "kuhi"
+    ],
+    "kind": "notation",
+    "definition": "(X ≈ Y)"
+  },
+  {
+    "id": "divides",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sake"
+    ],
+    "kind": "notation",
+    "definition": "(X ∣ Y)"
+  },
+  {
+    "id": "member",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "teha"
+    ],
+    "kind": "notation",
+    "definition": "(X ∈ Y)"
+  },
+  {
+    "id": "subset",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "toho"
+    ],
+    "kind": "notation",
+    "definition": "(X ⊆ Y)"
+  },
+  {
+    "id": "proper",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "pose"
+    ],
+    "kind": "notation",
+    "definition": "(X ⊊ Y)"
+  },
+  {
+    "id": "parallel",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mawe"
+    ],
+    "kind": "notation",
+    "definition": "(X ∥ Y)"
+  },
+  {
+    "id": "perpendicular",
+    "type": "e>e>p",
+    "flat": [
+      "e",
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sola"
+    ],
+    "kind": "notation",
+    "definition": "(X ⊥ Y)"
+  },
+  {
+    "id": "neg",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "fiyu"
+    ],
+    "kind": "notation",
+    "definition": "−(X)"
+  },
+  {
+    "id": "recip",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "labu"
+    ],
+    "kind": "notation",
+    "definition": "recip(X)"
+  },
+  {
+    "id": "sqrt",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "feme"
+    ],
+    "kind": "notation",
+    "definition": "√(X)"
+  },
+  {
+    "id": "abs",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sopu"
+    ],
+    "kind": "notation",
+    "definition": "abs(X)"
+  },
+  {
+    "id": "factorial",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "pesa"
+    ],
+    "kind": "notation",
+    "definition": "fact(X)"
+  },
+  {
+    "id": "floor",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "male"
+    ],
+    "kind": "notation",
+    "definition": "floor(X)"
+  },
+  {
+    "id": "ceil",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mowo"
+    ],
+    "kind": "notation",
+    "definition": "ceil(X)"
+  },
+  {
+    "id": "percent",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "todo"
+    ],
+    "kind": "notation",
+    "definition": "pct(X)"
+  },
+  {
+    "id": "sin",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "bido"
+    ],
+    "kind": "notation",
+    "definition": "sin(X)"
+  },
+  {
+    "id": "cos",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "semo"
+    ],
+    "kind": "notation",
+    "definition": "cos(X)"
+  },
+  {
+    "id": "tan",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mume"
+    ],
+    "kind": "notation",
+    "definition": "tan(X)"
+  },
+  {
+    "id": "exp",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "dadu"
+    ],
+    "kind": "notation",
+    "definition": "exp(X)"
+  },
+  {
+    "id": "ln",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lisu"
+    ],
+    "kind": "notation",
+    "definition": "ln(X)"
+  },
+  {
+    "id": "card",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sulo"
+    ],
+    "kind": "notation",
+    "definition": "card(X)"
+  },
+  {
+    "id": "powerSet",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "laha"
+    ],
+    "kind": "notation",
+    "definition": "𝒫(X)"
+  },
+  {
+    "id": "singleton",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sayo"
+    ],
+    "kind": "notation",
+    "definition": "singleton(X)"
+  },
+  {
+    "id": "first",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "dipa"
+    ],
+    "kind": "notation",
+    "definition": "fst(X)"
+  },
+  {
+    "id": "second",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "kuto"
+    ],
+    "kind": "notation",
+    "definition": "snd(X)"
+  },
+  {
+    "id": "ordinal",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "kolo"
+    ],
+    "kind": "notation",
+    "definition": "ord(X)"
+  },
+  {
+    "id": "norm",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "susa"
+    ],
+    "kind": "notation",
+    "definition": "norm(X)"
+  },
+  {
+    "id": "det",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "gipi"
+    ],
+    "kind": "notation",
+    "definition": "det(X)"
+  },
+  {
+    "id": "transpose",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "muki"
+    ],
+    "kind": "notation",
+    "definition": "transpose(X)"
+  },
+  {
+    "id": "mean",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "giso"
+    ],
+    "kind": "notation",
+    "definition": "mean(X)"
+  },
+  {
+    "id": "median",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "liga"
+    ],
+    "kind": "notation",
+    "definition": "median(X)"
+  },
+  {
+    "id": "variance",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lemi"
+    ],
+    "kind": "notation",
+    "definition": "var(X)"
+  },
+  {
+    "id": "sd",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lado"
+    ],
+    "kind": "notation",
+    "definition": "sd(X)"
+  },
+  {
+    "id": "secondUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sifa"
+    ],
+    "kind": "notation",
+    "definition": "seconds(X)"
+  },
+  {
+    "id": "minuteUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "fise"
+    ],
+    "kind": "notation",
+    "definition": "minutes(X)"
+  },
+  {
+    "id": "hourUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "dili"
+    ],
+    "kind": "notation",
+    "definition": "hours(X)"
+  },
+  {
+    "id": "dayUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "daya"
+    ],
+    "kind": "notation",
+    "definition": "days(X)"
+  },
+  {
+    "id": "weekUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "kade"
+    ],
+    "kind": "notation",
+    "definition": "weeks(X)"
+  },
+  {
+    "id": "monthUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lawi"
+    ],
+    "kind": "notation",
+    "definition": "months(X)"
+  },
+  {
+    "id": "yearUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mafo"
+    ],
+    "kind": "notation",
+    "definition": "years(X)"
+  },
+  {
+    "id": "meterUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mula"
+    ],
+    "kind": "notation",
+    "definition": "meters(X)"
+  },
+  {
+    "id": "kilogramUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "limo"
+    ],
+    "kind": "notation",
+    "definition": "kilograms(X)"
+  },
+  {
+    "id": "degreeUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "soso"
+    ],
+    "kind": "notation",
+    "definition": "degrees(X)"
+  },
+  {
+    "id": "radianUnit",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "maga"
+    ],
+    "kind": "notation",
+    "definition": "radians(X)"
+  },
+  {
+    "id": "root",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "keha"
+    ],
+    "kind": "notation",
+    "definition": "root(X, Y)"
+  },
+  {
+    "id": "log",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "susi"
+    ],
+    "kind": "notation",
+    "definition": "log(X, Y)"
+  },
+  {
+    "id": "min",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "loye"
+    ],
+    "kind": "notation",
+    "definition": "min(X, Y)"
+  },
+  {
+    "id": "max",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mili"
+    ],
+    "kind": "notation",
+    "definition": "max(X, Y)"
+  },
+  {
+    "id": "gcd",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "maku"
+    ],
+    "kind": "notation",
+    "definition": "gcd(X, Y)"
+  },
+  {
+    "id": "lcm",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "luka"
+    ],
+    "kind": "notation",
+    "definition": "lcm(X, Y)"
+  },
+  {
+    "id": "choose",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "tiya"
+    ],
+    "kind": "notation",
+    "definition": "choose(X, Y)"
+  },
+  {
+    "id": "pair",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "fusu"
+    ],
+    "kind": "notation",
+    "definition": "pair(X, Y)"
+  },
+  {
+    "id": "closedInterval",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "logi"
+    ],
+    "kind": "notation",
+    "definition": "closed(X, Y)"
+  },
+  {
+    "id": "openInterval",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "keyu"
+    ],
+    "kind": "notation",
+    "definition": "open(X, Y)"
+  },
+  {
+    "id": "distance",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "muyu"
+    ],
+    "kind": "notation",
+    "definition": "dist(X, Y)"
+  },
+  {
+    "id": "index",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "soku"
+    ],
+    "kind": "notation",
+    "definition": "index(X, Y)"
+  },
+  {
+    "id": "range",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "maso"
+    ],
+    "kind": "notation",
+    "definition": "range(X, Y)"
+  },
+  {
+    "id": "frequency",
+    "type": "e>e>e",
+    "flat": [
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "suha"
+    ],
+    "kind": "notation",
+    "definition": "freq(X, Y)"
+  },
+  {
+    "id": "ite",
+    "type": "p>e>e>e",
+    "flat": [
+      "p",
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "same"
+    ],
+    "kind": "notation",
+    "definition": "if(X, Y, Z)"
+  },
+  {
+    "id": "even",
+    "type": "N",
+    "flat": [
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "kipe"
+    ],
+    "kind": "notation",
+    "definition": "even(X)"
+  },
+  {
+    "id": "odd",
+    "type": "N",
+    "flat": [
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "gomo"
+    ],
+    "kind": "notation",
+    "definition": "odd(X)"
+  },
+  {
+    "id": "prime",
+    "type": "N",
+    "flat": [
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lige"
+    ],
+    "kind": "notation",
+    "definition": "prime(X)"
+  },
+  {
+    "id": "finite",
+    "type": "N",
+    "flat": [
+      "e",
+      "p"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sawi"
+    ],
+    "kind": "notation",
+    "definition": "finite(X)"
+  },
+  {
+    "id": "probability",
+    "type": "p>e",
+    "flat": [
+      "p",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "gemu"
+    ],
+    "kind": "notation",
+    "definition": "Pr(X)"
+  },
+  {
+    "id": "conditionalProb",
+    "type": "p>p>e",
+    "flat": [
+      "p",
+      "p",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mami"
+    ],
+    "kind": "notation",
+    "definition": "PrGiven(X, Y)"
+  },
+  {
+    "id": "derivative",
+    "type": "U>U",
+    "flat": [
+      "U",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "salu"
+    ],
+    "kind": "native",
+    "definition": "diffAt(X,Y) · U>U 展平为 U,e→e"
+  },
+  {
+    "id": "limit",
+    "type": "U>e>e",
+    "flat": [
+      "U",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lefo"
+    ],
+    "kind": "notation",
+    "definition": "lim(X, Y)"
+  },
+  {
+    "id": "diffAt",
+    "type": "U>e>e",
+    "flat": [
+      "U",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "tesi"
+    ],
+    "kind": "notation",
+    "definition": "D_at(X, Y)"
+  },
+  {
+    "id": "sum",
+    "type": "e>e>U>e",
+    "flat": [
+      "e",
+      "e",
+      "U",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "lubi"
+    ],
+    "kind": "notation",
+    "definition": "Σ(X, Y, Z)"
+  },
+  {
+    "id": "product",
+    "type": "e>e>U>e",
+    "flat": [
+      "e",
+      "e",
+      "U",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "leka"
+    ],
+    "kind": "notation",
+    "definition": "Π(X, Y, Z)"
+  },
+  {
+    "id": "integral",
+    "type": "e>e>U>e",
+    "flat": [
+      "e",
+      "e",
+      "U",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mita"
+    ],
+    "kind": "notation",
+    "definition": "∫(X, Y, Z)"
+  },
+  {
+    "id": "abstract",
+    "type": "e>e>U",
+    "flat": [
+      "e",
+      "e",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "sefi"
+    ],
+    "kind": "expand",
+    "definition": "with($1,$3,$2)"
+  },
+  {
+    "id": "apply",
+    "type": "U>e>e",
+    "flat": [
+      "U",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "mobe"
+    ],
+    "kind": "expand",
+    "definition": "$1($2)"
+  },
+  {
+    "id": "compose",
+    "type": "U>U>U",
+    "flat": [
+      "U",
+      "U",
+      "e",
+      "e"
+    ],
+    "mod": "math",
+    "enabledBy": [
+      "math"
+    ],
+    "owners": [
+      "pamu"
+    ],
+    "kind": "expand",
+    "definition": "$1($2($3))"
+  },
+  {
+    "id": "hereI",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "wi"
+    ],
+    "kind": "native",
+    "definition": "Iᵢ"
+  },
+  {
+    "id": "hereYou",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "yu"
+    ],
+    "kind": "native",
+    "definition": "非嵌入取当前 addressee，嵌入取 Yᵢ"
+  },
+  {
+    "id": "hereWe",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "hiyu"
+    ],
+    "kind": "native",
+    "definition": "Inclusive(hereI,hereYou)"
+  },
+  {
+    "id": "hereExclusive",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "hiwi"
+    ],
+    "kind": "native",
+    "definition": "Exclusive(hereI,hereYou)"
+  },
+  {
+    "id": "hereYouPlural",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "huyu"
+    ],
+    "kind": "native",
+    "definition": "YouPlural(hereYou)"
+  },
+  {
+    "id": "joint",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [],
+    "kind": "native",
+    "definition": "Inclusive(get(actor),get(addressee))"
+  },
+  {
+    "id": "reportAct",
+    "type": "e>a>p",
+    "flat": [
+      "e",
+      "a",
+      "p"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "bumi"
+    ],
+    "kind": "native",
+    "definition": "∃r.Perform(r,Yᵣ) · 行为者 X，内层行为帧 §6.1"
+  },
+  {
+    "id": "topic",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "moma"
+    ],
+    "kind": "native",
+    "definition": "Topic(X) · 保持指称"
+  },
+  {
+    "id": "focus",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "letu"
+    ],
+    "kind": "native",
+    "definition": "Focus(X) · 保持指称"
+  },
+  {
+    "id": "aside",
+    "type": "p>a>a",
+    "flat": [
+      "p",
+      "a",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "maha"
+    ],
+    "kind": "native",
+    "definition": "Aside(X,Y) · 旁注 X，主行为 Y"
+  },
+  {
+    "id": "contentOf",
+    "type": "e>p",
+    "flat": [
+      "e",
+      "p"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "fasu"
+    ],
+    "kind": "native",
+    "definition": "ContentOf(X) · 符号投射"
+  },
+  {
+    "id": "askWhether",
+    "type": "p>a",
+    "flat": [
+      "p",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "pepu"
+    ],
+    "kind": "expand",
+    "definition": "act(ask,$1)"
+  },
+  {
+    "id": "askWhich",
+    "type": "N>a",
+    "flat": [
+      "N",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "pahe"
+    ],
+    "kind": "expand",
+    "definition": "act(ask,$1)"
+  },
+  {
+    "id": "askPair",
+    "type": "R>a",
+    "flat": [
+      "R",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "miye"
+    ],
+    "kind": "expand",
+    "definition": "act(ask,$1)"
+  },
+  {
+    "id": "askChoice",
+    "type": "p>p>a",
+    "flat": [
+      "p",
+      "p",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "fuho"
+    ],
+    "kind": "expand",
+    "definition": "act(ask,$1,$2)"
+  },
+  {
+    "id": "request",
+    "type": "N>a",
+    "flat": [
+      "N",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "suya"
+    ],
+    "kind": "expand",
+    "definition": "act(request,$1(get(addressee)))"
+  },
+  {
+    "id": "command",
+    "type": "N>a",
+    "flat": [
+      "N",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "duwo"
+    ],
+    "kind": "expand",
+    "definition": "act(command,$1(get(addressee)))"
+  },
+  {
+    "id": "promise",
+    "type": "N>a",
+    "flat": [
+      "N",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "goda"
+    ],
+    "kind": "expand",
+    "definition": "act(promise,$1(get(actor)))"
+  },
+  {
+    "id": "propose",
+    "type": "N>a",
+    "flat": [
+      "N",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "meti"
+    ],
+    "kind": "expand",
+    "definition": "act(propose,$1(joint))"
+  },
+  {
+    "id": "wish",
+    "type": "p>a",
+    "flat": [
+      "p",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "feku"
+    ],
+    "kind": "expand",
+    "definition": "act(wish,$1)"
+  },
+  {
+    "id": "address",
+    "type": "e>a>a",
+    "flat": [
+      "e",
+      "a",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "sufe"
+    ],
+    "kind": "expand",
+    "definition": "with(addressee,$1,$2)"
+  },
+  {
+    "id": "respondTo",
+    "type": "e>a>a",
+    "flat": [
+      "e",
+      "a",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "gasa"
+    ],
+    "kind": "expand",
+    "definition": "with(target,$1,$2)"
+  },
+  {
+    "id": "turnNumber",
+    "type": "e>e",
+    "flat": [
+      "e",
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "pada"
+    ],
+    "kind": "expand",
+    "definition": "history($1)"
+  },
+  {
+    "id": "previousTurn",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "masi"
+    ],
+    "kind": "expand",
+    "definition": "history(last)"
+  },
+  {
+    "id": "previousQuestion",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "gume"
+    ],
+    "kind": "expand",
+    "definition": "history(question)"
+  },
+  {
+    "id": "previousAssertion",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "foka"
+    ],
+    "kind": "expand",
+    "definition": "history(assertion)"
+  },
+  {
+    "id": "answer",
+    "type": "e>a",
+    "flat": [
+      "e",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "dola"
+    ],
+    "kind": "expand",
+    "definition": "reply(answer,$1)"
+  },
+  {
+    "id": "answerPair",
+    "type": "e>e>a",
+    "flat": [
+      "e",
+      "e",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "situ"
+    ],
+    "kind": "expand",
+    "definition": "reply(answer,$1,$2)"
+  },
+  {
+    "id": "previousRequest",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "sati"
+    ],
+    "kind": "expand",
+    "definition": "history(request)"
+  },
+  {
+    "id": "state",
+    "type": "p>a",
+    "flat": [
+      "p",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "dabo"
+    ],
+    "kind": "expand",
+    "definition": "act(assert,$1)"
+  },
+  {
+    "id": "expressSurprise",
+    "type": "p>a",
+    "flat": [
+      "p",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "tiwo"
+    ],
+    "kind": "expand",
+    "definition": "act(surprise,$1)"
+  },
+  {
+    "id": "greet",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "hola"
+    ],
+    "kind": "expand",
+    "definition": "act(greet)"
+  },
+  {
+    "id": "farewell",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "bayo"
+    ],
+    "kind": "expand",
+    "definition": "act(farewell)"
+  },
+  {
+    "id": "thank",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "bumo"
+    ],
+    "kind": "expand",
+    "definition": "act(thank)"
+  },
+  {
+    "id": "apologize",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "molo"
+    ],
+    "kind": "expand",
+    "definition": "act(apologize)"
+  },
+  {
+    "id": "congratulate",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "giga"
+    ],
+    "kind": "expand",
+    "definition": "act(congratulate)"
+  },
+  {
+    "id": "welcomeReply",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "dama"
+    ],
+    "kind": "expand",
+    "definition": "act(welcomeReply)"
+  },
+  {
+    "id": "reassure",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "sawo"
+    ],
+    "kind": "expand",
+    "definition": "act(reassure)"
+  },
+  {
+    "id": "surprise",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "felu"
+    ],
+    "kind": "expand",
+    "definition": "act(surprise)"
+  },
+  {
+    "id": "realization",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "biha"
+    ],
+    "kind": "expand",
+    "definition": "act(realization)"
+  },
+  {
+    "id": "pain",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "gesi"
+    ],
+    "kind": "expand",
+    "definition": "act(pain)"
+  },
+  {
+    "id": "disgust",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "kege"
+    ],
+    "kind": "expand",
+    "definition": "act(disgust)"
+  },
+  {
+    "id": "amusement",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "haha"
+    ],
+    "kind": "expand",
+    "definition": "act(amusement)"
+  },
+  {
+    "id": "hesitation",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "lite"
+    ],
+    "kind": "expand",
+    "definition": "act(hesitation)"
+  },
+  {
+    "id": "doubt",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "saye"
+    ],
+    "kind": "expand",
+    "definition": "act(doubt)"
+  },
+  {
+    "id": "relief",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "lamo"
+    ],
+    "kind": "expand",
+    "definition": "act(relief)"
+  },
+  {
+    "id": "admiration",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "galu"
+    ],
+    "kind": "expand",
+    "definition": "act(admiration)"
+  },
+  {
+    "id": "affirm",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "lewe"
+    ],
+    "kind": "expand",
+    "definition": "reply(affirm)"
+  },
+  {
+    "id": "deny",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "gihu"
+    ],
+    "kind": "expand",
+    "definition": "reply(deny)"
+  },
+  {
+    "id": "accept",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "muwi"
+    ],
+    "kind": "expand",
+    "definition": "reply(accept)"
+  },
+  {
+    "id": "decline",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "lagu"
+    ],
+    "kind": "expand",
+    "definition": "reply(decline)"
+  },
+  {
+    "id": "acknowledge",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "fimo"
+    ],
+    "kind": "expand",
+    "definition": "reply(acknowledge)"
+  },
+  {
+    "id": "unknown",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "dube"
+    ],
+    "kind": "expand",
+    "definition": "reply(unknown)"
+  },
+  {
+    "id": "repeatRequest",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "piwi"
+    ],
+    "kind": "expand",
+    "definition": "reply(repeatRequest)"
+  },
+  {
+    "id": "firstChoice",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "guyu"
+    ],
+    "kind": "expand",
+    "definition": "reply(firstChoice)"
+  },
+  {
+    "id": "secondChoice",
+    "type": "a",
+    "flat": [
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "foso"
+    ],
+    "kind": "expand",
+    "definition": "reply(secondChoice)"
+  },
+  {
+    "id": "polite",
+    "type": "a>a",
+    "flat": [
+      "a",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "puye"
+    ],
+    "kind": "expand",
+    "definition": "manner(polite,$1)"
+  },
+  {
+    "id": "formal",
+    "type": "a>a",
+    "flat": [
+      "a",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "lewo"
+    ],
+    "kind": "expand",
+    "definition": "manner(formal,$1)"
+  },
+  {
+    "id": "urgent",
+    "type": "a>a",
+    "flat": [
+      "a",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "loya"
+    ],
+    "kind": "expand",
+    "definition": "manner(urgent,$1)"
+  },
+  {
+    "id": "respectful",
+    "type": "a>a",
+    "flat": [
+      "a",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "tiwi"
+    ],
+    "kind": "expand",
+    "definition": "manner(respectful,$1)"
+  },
+  {
+    "id": "joking",
+    "type": "a>a",
+    "flat": [
+      "a",
+      "a"
+    ],
+    "mod": "speech",
+    "enabledBy": [
+      "speech"
+    ],
+    "owners": [
+      "miho"
+    ],
+    "kind": "expand",
+    "definition": "manner(joking,$1)"
+  }
+]

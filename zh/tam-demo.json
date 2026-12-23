@@ -1,0 +1,48 @@
+{
+  "format": "suli-mod/1",
+  "mod": "tamdemo",
+  "entries": [
+    {
+      "word": "tipa",
+      "type": "p>p>p",
+      "expand": "or(until($1,$2),and($1,alwaysFuture($1)))",
+      "gloss": "弱直到，允许第二项始终不发生"
+    },
+    {
+      "word": "tipe",
+      "type": "p>p>p",
+      "expand": "or(since($1,$2),and($1,alwaysPast($1)))",
+      "gloss": "弱自从，允许第二项从未发生"
+    },
+    {
+      "word": "tipo",
+      "type": "e>p>p",
+      "expand": "someTime(lambda(t,and(timeBefore(t,refTime),not(timeBefore(t,shiftBack(refTime,$1))))),$2)",
+      "gloss": "过去给定时长内某时，含左端不含当前参照时刻"
+    },
+    {
+      "word": "tipu",
+      "type": "p>e>p",
+      "expand": "modify($1,lambda(r,timeIn($2,spanOf(r))))",
+      "gloss": "给定时刻或区间落在这个实例的时间范围内"
+    },
+    {
+      "word": "kepe",
+      "type": "e>p>p",
+      "expand": "not(mustOn($1,$2))",
+      "gloss": "按给定依据不必如此"
+    },
+    {
+      "word": "kepi",
+      "type": "e>p>p",
+      "expand": "mustOn($1,not($2))",
+      "gloss": "按给定依据不得如此"
+    },
+    {
+      "word": "mipi",
+      "type": "p>p",
+      "expand": "almost(complete($1))",
+      "gloss": "差一点完成"
+    }
+  ]
+}

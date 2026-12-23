@@ -1,0 +1,36 @@
+{
+  "format": "suli-mod/1",
+  "mod": "math",
+  "entries": [
+    {
+      "word": "lapu",
+      "type": "e>e>e>p",
+      "formula": "X#Y=Z",
+      "gloss": "第一项与第二项经 # 运算得到第三项"
+    },
+    {
+      "word": "pape",
+      "type": "e>e>p",
+      "formula": "(X+1)*3=Y",
+      "gloss": "第二项等于第一项加一后乘三"
+    },
+    {
+      "word": "pupa",
+      "type": "e>e>e",
+      "formula": "X#Y",
+      "gloss": "二元运算 #"
+    },
+    {
+      "word": "kiki",
+      "type": "e>e",
+      "formula": "sum(1,X,lambda(x,x*x))",
+      "gloss": "从一到第一项的平方和"
+    },
+    {
+      "word": "mapa",
+      "type": "e>e>e",
+      "formula": "sqrt(X^2+Y^2)",
+      "gloss": "两项平方和的平方根"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+# Learning Suli one sentence at a time
+
+Open the [parser](Suli.html) and keep logic and math enabled in Settings. Copy any gray box below into the input area. Select Discourse for multiple sentences and alternate speakers for dialogue.
+
+## 1　Who Sees Whom
+
+~~~text
+wi poda yu
+~~~
+
+wi means I, yu means you, and poda means to see. Swapping the first and third items gives yu poda wi, meaning you see me. The center of both sentences is poda. The parser writes the center at the beginning of the tree, so the first sentence is displayed as (poda wi yu).
+
+Shrinking the sentence to wi poda leaves the property "that I saw", awaiting an object. To explicitly say "I saw something", you can place silo at the end. In strict mode, to view unfilled expressions, select "Allow fragments".
+
+## 2　Placing a Group in One Position
+
+~~~text
+wi poda na gatu tomi ni
+~~~
+
+Read the group first. gatu means cat, and tomi means at least one. The entire group is in the original position of yu, resulting in "I saw at least one cat". This group can also be placed at the beginning of the sentence.
+
+~~~text
+na gatu tomi ni biye
+~~~
+
+biye means to sleep. Here, the entire group gatu tomi is at the beginning of the sentence, so the initial na can be omitted, written as `gatu tomi ni biye`. It can also be contracted to `gatuitomi biye`, or directly stated as `gatu biye` according to the existence quantification rules in the next section.
+
+### Grouping back to the start
+
+~~~text
+wi poda yu ni febi
+~~~
+
+Read wi poda yu (I see you). When ni has no open na to close, it gathers all the preceding items into one group. Now febi applies to the whole group, giving “I once saw you.” This is backward grouping. The second item is still the head.
+
+~~~text
+wi poda yu ni febi ni goko
+wi poda yu ni goko ni febi
+~~~
+
+The first sentence negates “I saw you at some time”, giving “I have never seen you.” The second puts “I did not see you” at some past time. Compare examples 14 and 15 in the parser and locate the negation sign.
+
+~~~text
+wi poda yu ni sala na yu poda wi
+~~~
+
+This sentence omits one marker at each end. It means “I see you and you see me.” The middle na starts the second group. A ni must close any open na first. Only backward grouping requires at least two preceding items and a fresh item afterward. A complete group counts as one item.
+
+Long sentences can also retain the initial na to prompt the listener. To check grouping, you can expand "Parsing Details" to compare with the complement form. To rewrite the input into a complete canonical form, select "Canonical Writing" in the "Writing Tools".
+
+## 3　Understanding quantifier scope
+
+~~~text
+na ye tehu ni soma na buku tomi
+~~~
+
+ye is person, tehu means each, soma is read, buku is book. Every person reads at least one book. The books chosen by each person can be different.
+
+~~~text
+na buku tomi ni na soma tife ni na ye tehu
+~~~
+
+tife reverses the two slots of the reading relation. Put “there is a book” first to get “There’s a book that everyone reads.” Compare ∀ and ∃ in parser examples 1 and 2, reading from the outside in.
+
+### Short Sentences and Scenes
+
+~~~text
+fuli fula
+~~~
+
+fuli means bird, fula means fly. Combining them means "There are birds flying." If you want to say "Every bird flies," you can write `fuliutehu fula`.
+
+~~~text
+gatu lufu fisa                A cat eats a fish.
+gatuigefa lufu fisa           Cats have the habit of eating fish.
+gatuitehu lufu fisa           Every cat eats fish.
+~~~
+
+The cat and fish in the first sentence can both be supplemented with tomi, still indicating the same thing. The second sentence uses gefa to describe the characteristic of a type of thing, allowing for exceptions. The third sentence uses tehu, requiring every cat to conform. Saying wi lufu alone does not provide food, so the whole sentence requires an additional item. For example, wi lufu fisa means I eat fish.
+
+~~~text
+wi poda habiufagi             I see two butterflies.
+wi hiso habiufagi             I drew two butterflies.
+habi fagi na wi hiso          There are two butterflies that are the prototype I depict.
+~~~
+
+The same real butterfly can appear twice in a drawing. The second sentence counts the images in the scene. The third sentence counts the actual objects. If you want to say that the drawing is this one in front of you, use wi hiso bobe. miso can still separately indicate the activity of drawing. If you want to specify that two dragons were drawn, you can use wi hiso hobiufagi.
+
+Searching, needing, and designing can also directly take a quantity object. wi kimi habiufagi says the goal is to find two butterflies. habi fagi na wi kimi, however, first points out that there are actually two butterflies that I am looking for. The former does not imply that there are truly any in reality, while the latter does not guarantee finding them. Generally, the goal is written after the verb, and the given object directly uses a name or pronoun. To specify the quantity in the outer layer, place the classifier before the entire property.
+
+When expanding the "compositional definition" in parsing details, you can view the inserted tomi and hefa. The former indicates at least one, while the latter places the quantity into the description. Loanwords that are not registered, if to be used as properties, must retain the word that explicitly gives the type.
+
+## 4　Adding details to the same action
+
+~~~text
+na wi koti bobe ni meba fubu belo
+~~~
+
+First, say "I cut this." meba adds the relationship and object that follow to the same cut. fubu is the tool relationship, and belo is the thing. The whole sentence means I cut this with that thing. To cancel "abbreviation," find the instance variable r that is commonly used for the cut and tool relationship. You can also enclose the whole sentence, using meba fudo kowa to indicate that this cut happened here.
+
+## 5　Letting the listener know who the next sentence refers to
+
+~~~text
+wi poda na gatu liyu hoti ne hoti biye.
+~~~
+
+ne marks the sentence boundary, with the same effect as a period. In spoken language, a long pause can also end a sentence. Here, ne also completes the ni omitted in the previous group.
+
+liyu introduces an individual that meets the condition, and marks it with hoti. The hoti in the next sentence refers to the same cat. If the first sentence is changed to gatu tomi, quantification still holds, but this mark is not left for the second sentence. The strict mode will point out that no binder is found. See specification §4 for more scope boundaries.
+
+There are six anaphora tags. First, say ho, followed by the initial consonants t, f, k, s, m, b of the previous one to six. Odd numbers end with i, and even numbers end with u. The tag only distinguishes the object, and can be used directly at any time with hosu. 
+
+| A | B | C | D | E | F |
+|---|---|---|---|---|---|
+| hoti | hofu | hoki | hosu | homi | hobu |
+
+~~~text
+wi poda na gatu liyu hoti. I see a cat.
+wi poda na fisa liyu hofu. I see a fish.
+hoti lufu hofu. The cat eats the fish.
+~~~
+
+Regarding the two parties in conversation, single number uses wi, yu. After opening the communication module, hiwi refers to me, excluding you. hiyu includes you. huyu refers to you (plural). For example, hiwi poda huyu means "We see you all". These personal pronouns take their value from the conversation turn and do not require prior introduction with liyu.
+
+## 6　Distinguishing direct speech and reported speech
+
+~~~text
+oLuma lume 「wi biye」
+~~~
+
+Luma said the direct speech "wi biye". The personal pronouns in the quotation are retained in the text.
+
+~~~text
+oLuma sewi na fami biye
+~~~
+
+Luma said that she was sleeping. Here, a proposition is reported, and fami takes the original speaker in the report. By examining the tree and formula, we can see that the first sentence retains Text, while the second sentence combines a proposition of sleeping.
+
+The speaker, listener, time, and place in the direct speech are sequentially represented by fami, fahu, fata, and fawa. To check a known utterance, replace the first syllable with he. For example, to mark an utterance from yesterday, and then take its speaker.
+
+~~~text
+na na oLuma lume 「hi」 ni gami ni liyu hoti pabi.
+na hoti hemi ni losa oLuma.
+~~~
+
+The content of the reported speech can also include speculation. oLuma somo oToma na na fami poda fahu ni tafi means Luma told Toma that, according to known information, she might have seen the other person. If tafi is changed to kafu, it becomes that she must have seen the other person based on the same information.
+
+## 7　Asking and Answering
+
+~~~text
+na ye fupe biye ni pahe. oLuma dola.
+~~~
+
+Activate "two-person turn-taking". The first person asks who is sleeping, and the other person answers Luma. fupe requires the same object to be both a person and sleeping. pahe asks with this property, and dola provides an object to answer. Expand the "discourse record" to check which turn the second response addressed, and the proposition promised by the respondent.
+
+## 8　Applying the same rule to mathematics
+
+~~~text
+na fagi sado kayo ni losa musa
+~~~
+
+The left group is two plus three, losa means equal, and musa means five. The second item still determines how to combine, and parentheses determine the order of operations. The parser prints the equation without calculating or proving it. Close the math module and observe how numerals and addition return to general interpretation.
+
+For further reading, try types and instances in §3 of the [specification](SULI.md), or choose a topic in the [example collection](EXAMPLES.md).
+
+## Laughter and Exclamations
+
+`Haha!` indicates laughter, and `Wi lafi.` means I laugh. Independent exclamations can also be written as `Ha!` (laughter), `A!` (surprise), `Ya!` (sudden realization), and `Wa!` (admiration). Short forms are followed immediately by a period or an exclamation mark. Compare `Wa!` and `Bobe wa.`, where the latter sentence states that it is a place. 

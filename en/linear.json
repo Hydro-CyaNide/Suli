@@ -1,0 +1,9 @@
+[
+  {
+    "word": "pape",
+    "type": "e>e>p",
+    "mod": "math",
+    "gloss": "the second equals three times the first plus three",
+    "expand": "eq(mul(add($1,d1),d3),$2)"
+  }
+]

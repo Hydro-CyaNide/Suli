@@ -1,0 +1,31 @@
+[
+  {
+    "word": "kupo",
+    "type": "e>e",
+    "mod": "math",
+    "gloss": "平方",
+    "expand": "mul($1,$1)"
+  },
+  {
+    "word": "lupo",
+    "type": "p>p>p",
+    "mod": "logic",
+    "gloss": "且非",
+    "expand": "and($1,not($2))"
+  },
+  {
+    "word": "puku",
+    "type": "e>e",
+    "mod": "math",
+    "gloss": "平方加一",
+    "expand": "add(kupo($1),d1)"
+  },
+  {
+    "word": "kuki",
+    "type": "e>e>e",
+    "mod": "chem",
+    "gloss": "键",
+    "symbol": "Bond",
+    "style": "call"
+  }
+]

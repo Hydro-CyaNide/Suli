@@ -1,0 +1,30 @@
+{
+  "format": "suli-mod/1",
+  "mod": "speech",
+  "entries": [
+    {
+      "word": "pato",
+      "type": "a",
+      "expand": "act(welcomeBack)",
+      "gloss": "welcome back"
+    },
+    {
+      "word": "patu",
+      "type": "p>a",
+      "expand": "act(request,$1)",
+      "gloss": "request that the addressee make this proposition true"
+    },
+    {
+      "word": "paka",
+      "type": "N>a",
+      "expand": "manner(polite,act(request,$1(get(addressee))))",
+      "gloss": "politely request an action by the listener"
+    },
+    {
+      "word": "tapi",
+      "type": "a",
+      "expand": "reply(acknowledge)",
+      "gloss": "read and acknowledged"
+    }
+  ]
+}

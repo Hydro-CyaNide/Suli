@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suli 素理语</title><link rel="icon" href="assets/Suli-icon.svg">
+<style>
+*{box-sizing:border-box}body{max-width:1150px;margin:auto;padding:0 4vw 70px;color:#20324d;background:#fbfdff;font:16.5px/1.72 "Segoe UI","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}nav{display:flex;align-items:center;gap:1.3em;border-bottom:1px solid #d8e4f1;padding:18px 0;margin-bottom:2em}nav a:first-child{margin-right:auto}nav img{display:block;width:92px}a{color:#174eab;text-decoration:none}a:hover{text-decoration:underline}h1,h2,h3{line-height:1.3;color:#14386d}h1{font-size:clamp(27px,4vw,40px)}h2{margin-top:2.2em;border-top:1px solid #c8d9ee;padding-top:1.2em}p{max-width:86ch}p img{max-width:100%;max-height:140px}details{padding:12px 18px;background:#eaf2ff;border-radius:8px}summary{cursor:pointer;color:#183c7b}details div{columns:2}details a{display:block;padding:.2em;font-size:15px;break-inside:avoid}.wide,pre{overflow:auto;border:1px solid #dbe6f4;border-radius:9px;margin:1em 0;background:white}table{font-size:14px;border-collapse:collapse;width:100%;line-height:1.5}td,th{padding:.56em .8em;text-align:left;vertical-align:top;min-width:7em;overflow-wrap:normal;max-width:48em}td:first-child{color:#184a9e}th{background:#e5effd;color:#1b407b}tr:nth-child(odd){background:#f3f7fd}pre{padding:1em;background:#f2f6fc}pre,code{font:14px/1.65 Consolas,monospace;color:#183f7b}pre code{white-space:pre}p code{background:#edf3fe;padding:.12em .28em}.up{position:fixed;bottom:18px;right:15px;border-radius:50%;width:40px;height:40px;text-align:center;padding:5px;background:#193876;color:white}@media(max-width:660px){nav{font-size:14px;gap:.8em}nav img{width:77px}details div{columns:1}body{font-size:16px}}@media print{nav,details,.up{display:none}pre,pre code{white-space:pre-wrap}.wide{overflow:visible}td,th{min-width:0;overflow-wrap:anywhere;font-size:10px}}
+</style></head><body id="top"><nav><a href="../index.html?lang=zh"><img alt="Suli" src="assets/Suli-logo.svg"></a><a href="index.html">解析器</a><a href="index.html#lex">词典</a><a href="textbook/index.html">教材</a></nav>
+<h1 id="s1">Suli 素理语</h1>
+<details><summary>本页目录</summary><div><a href="#s2">阅读与使用</a>
+<a href="#s3">命令行</a>
+<a href="#s4">文件与数据</a>
+<a href="#s5">数据与维护</a></div></details>
+<p><a href="../index.html?lang=zh">首页</a> · <a href="../en/README.html">English</a> · <a href="https://hydro-cyanide.github.io/Suli/?lang=zh">中文版网站</a></p>
+<p><a href="textbook/README.html">互动教材</a> · <a href="textbook/Suli-Story.pdf">教材 PDF</a> · <a href="cheatsheet.html">速查表</a> · <a href="cheatsheet.pdf">速查表 PDF</a></p>
+<p><img alt="Suli · 用之简，解之严" src="assets/Suli.png"></p>
+<p>Suli 以同一套组合法表达日常陈述、问答、叙事和形式推理。读一个句子时，先找每一组的第二项，再把其余各项依次交给它。</p>
+<pre tabindex="0"><code>wi poda yu                    我看见你。
+wi poda gatu                  我看见至少一只猫。
+gatu lufu fisa                有猫吃鱼。
+wi hiso habiufagi             我画了两只蝴蝶。
+wi poda yu ni febi            我曾见过你。</code></pre>
+<p>打开 <a href="Suli.html">Suli.html</a> 即可离线输入、查词和查看解析结果。页面从“我看见你”开始。选择“日常短句”可练习读书、吃饭、感知和动作等表达。选例后可继续改写，切换模组，比较词序、分组和解释的变化。在“词典”页按词形、数学与逻辑符号、释义或助记来源搜索，可勾选“仅看有助记的词”。点选词条即插入原来的光标位置。</p>
+<p>“分词与词义”只显示基本义。点击已登记的词可在词典中查看完整释义和论元顺序。点“返回解析”可回到原句。</p>
+<p>ni 先关闭最近的 na。若没有待闭组，它把本句此前的全部项收成一组，前面至少两项，后面还须有新项。句末可省 ni。展开“解析细节”可查看补全的分组。</p>
+<p>“解析设置”收纳模组、严格检查与话轮选项。多句时勾选“语篇”，可用句号、叹号、换行或 ne 分句。“语法速查”收录常用结构及示例。</p>
+<h2 id="s2">阅读与使用</h2>
+<p><a href="DAILY.html">日常与网络用语</a> 归纳常用搭配。<a href="FOUNDATIONS.html">基础概念对照</a> 可按场景查找词形和例句。</p>
+<div class="wide" tabindex="0"><table>
+<tr><th>目的</th><th>入口</th></tr>
+<tr><td>从例句开始学习</td><td><a href="GUIDE.html">入门</a> 从一个动作读到一段对话</td></tr>
+<tr><td>查阅完整语言设定</td><td><a href="specification.html">SULI.md</a> 自含音系、词法、句法、形式语义、语言领域、元语言、解析器接口与定义附录</td></tr>
+<tr><td>了解一个词怎样用</td><td><a href="LEXICON.html">分类词典</a> 按主题并列相关词，给出签名、符号或简式、义项、参数顺序和助记来源。逐词用例与结果见 <a href="USAGE.html">用例表</a></td></tr>
+<tr><td>排序或筛选词汇</td><td><a href="LEXICON.tsv">LEXICON.tsv</a> 按用途、学习分层和解释机制检索</td></tr>
+<tr><td>对照完整推导</td><td><a href="EXAMPLES.html">例句集</a> 含 246 组例句、语篇与对话，编号与网页一致</td></tr>
+<tr><td>运行或扩展</td><td><a href="cli.js">命令行</a>、<a href="index.html">源码页面</a> 和规范 §7–8</td></tr>
+</table></div>
+<p>语言规范与词典均以当前实际拼写为准。逻辑式中的普通词符号直接使用词形。解释码用于登记和定义，不用在句中读出。一般模式保留普通组合。logic 展开逻辑、量化、时体、转述和回指，math 展开数学，speech 处理交际人称、言语行为与回应。网页示例启用逻辑和数学，交际例另开双人轮换。命令行和 API 由调用者选择模组。</p>
+<h2 id="s3">命令行</h2>
+<p>在解压后的本目录使用 Node.js 24，无需安装依赖。以下命令分别查看应用树、量词作用域、跨句回指和对话。</p>
+<pre tabindex="0"><code>node cli.js --syntax &quot;wi poda yu&quot;
+node cli.js --strict --mod logic,math --full &quot;na ye tehu ni soma na buku tomi&quot;
+node cli.js --strict --mod logic --discourse &quot;wi poda na gatu liyu hoti ne hoti biye.&quot;
+node cli.js --dialogue &quot;na ye fupe biye ni pahe. oLuma dola.&quot;</code></pre>
+<h2 id="s4">文件与数据</h2>
+<p>标志与字标在 <a href="https://github.com/Hydro-CyaNide/Suli/tree/main/zh/assets">assets</a> 中。网页使用青花配色，底色 #F1F5FC、字色 #193876、点色 #356CDF。</p>
+<p>自定义模组导出为 suli-mod/1，导入仍接受旧版模组格式。</p>
+<h2 id="s5">数据与维护</h2>
+<p>• <a href="data/words.json">data/words.json</a> 为可导入的全词典。重载全表时用 <code>--empty --dict data/words.json</code>。根目录的示例词包在附录 D 中说明，切勿同时叠加同名定义。浏览器的自定义词条需另行导出保存。</p>
+<p>• <a href="data/rules.json">data/rules.json</a> 收录解释码和语义模板。直接写在词条上的模板见词典的 expand 字段。<a href="data/usage.jsonl">data/usage.jsonl</a> 每个实词一条，<a href="data/examples.jsonl">data/examples.jsonl</a> 每个编号一条，包含原文、参数、树与结果。机器可读的参照数据不作词包载入。</p>
+<p>• 修改规范正文使用 spec/01–05。内置词定义在 lexicon.js，助记提示在 mnemonics.js，来源及署名见 <a href="SOURCES.html">助记说明</a>，分层在 spec/levels.json，逐词例在 frames.js，成组用例在 examples.js。程序模块分工见规范 §8.3。</p>
+<p>• 运行 <code>node build.js</code> 生成规范、词典、例句集、数据和离线单文件。再执行 <code>node --test</code> 与 <code>node build.js --check</code>。测试覆盖逐词与整句复算、词典重建、分组与作用域、模组定义、话轮和离线页面交互。</p>
+<p>单独阅读 SULI.md 即可了解规范。要独立运行、验证或继续开发，请保留整个目录。</p>
+<a href="#top" class="up" aria-label="回到开头">↑</a></body></html>
