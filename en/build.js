@@ -76,7 +76,7 @@ const abbreviations={
   concat:'concat(X,Y)',decimal:'X.Y',neg:'−X',recip:'1/X',abs:'|X|',floor:'⌊X⌋',ceil:'⌈X⌉',factorial:'X!',percent:'X%',
   singleton:'{X}',closedInterval:'[X, Y]',openInterval:'(X, Y)',norm:'‖X‖',transpose:'Xᵀ'
 };
-const templateSigns={silo:'∃',mayu:'biga°(card(…))',lisi:'∃ … ∧ tila°(card(…))',
+const templateSigns={kapi:'C(x) ∧ kado(C,D,x)',depo:'C(x) ∧ ¬∃y(C(y) ∧ R(y,x))',silo:'∃',mayu:'biga°(card(…))',lisi:'∃ … ∧ tila°(card(…))',
   dela:'∃g … card(g) = n',kitu:'∀x ∈ g',guwa:'∃g … card(g) ≥ 2',dumo:'card(…) = m ∧ card(…) = n',sosu:'∃r … card(…) = m ∧ card(…) = n'};
 for(const k of Object.keys(abbreviations)) assert(ruleMap.has(k),'Unknown operator code '+k);
 for(const k of Object.keys(templateSigns)) assert(words.find(w=>w.word===k)?.expand,'Missing template '+k);
@@ -157,7 +157,7 @@ const usageDoc=['# Suli · Usage by word','[Dictionary](LEXICON.md) · [Parser](
 const catalog=['# Suli · Dictionary','[Specification](SULI.md) · [Examples](EXAMPLES.md) · [Importable dictionary](data/words.json)',
   counts+' Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.'];
 const cell=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('[','&#91;').replaceAll('|','&#124;').replaceAll('\n','<br>');
-catalog.push('## Overview by use','The ordinary lexicon has 600 core and 609 extended entries plus two term interfaces. Special words are classified by interpretation. Filter the [TSV](LEXICON.tsv) to explore them. Related entries are adjacent. The level column gives the module for special words. Syllable counts refer to the full spelling. Shared logic+math entries count once.');
+catalog.push('## Overview by use','The ordinary lexicon has 600 core and 618 extended entries plus two term interfaces. Special words are classified by interpretation. Filter the [TSV](LEXICON.tsv) to explore them. Related entries are adjacent. The level column gives the module for special words. Syllable counts refer to the full spelling. Shared logic+math entries count once.');
 const overview=['| Topic | Total | Ordinary | logic | logic+math | math | speech | One beat | Two beats | Compound |','|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|'];
 for(const [topic,rows] of [...topics,['Total',words]]){
   const counts=['-','logic','logic+math','math','speech'].map(key=>rows.filter(w=>owner(w)===key).length);

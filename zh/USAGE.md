@@ -82,6 +82,8 @@
 | tife | flip | wi na poda tife ni yu | poda°(yu°, wi°) |
 | sise | complement | bobe na mela sise | ¬(mela°(bobe°)) |
 | fike | restrictRel | na fama fike dofi na dagi tomi ni ni tehu mamo | ∀x1:e.(((fama°(x1) ∧ ∃x2:e.((dagi°(x2) ∧ dofi°(x1, x2)))) → mamo°(x1))) |
+| kapi | and($1($3),@kado($1,$2,$3)) | gatu kapi tila ni biye | ∃x1:e.(((gatu°(x1) ∧ kado°(λx2:e.(⟨gatu°(x2)⟩), λx3:e.(⟨tila°(x3)⟩), x1)) ∧ biye°(x1))) |
+| depo | restrictRel($1,flip($2),none($1),$3) | gatu depo desa ni biye | ∃x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ desa°(x2, x1))))) ∧ biye°(x1))) |
 | taso | unionProp | wi na ye taso pifi | (ye°(wi°) ∨ pifi°(wi°)) |
 | bewi | diffProp | wi na ye bewi pifi | (ye°(wi°) ∧ ¬(pifi°(wi°))) |
 | kahu | relAnd | wi na guhe kahu puti ni yu | (guhe°(wi°, yu°) ∧ puti°(wi°, yu°)) |
@@ -472,6 +474,7 @@
 | saba | - | 「fefo」 saba | saba°(Text("fefo")) |
 | famo | - | 「Pome」 famo | famo°(Text("Pome")) |
 | fusa | - | bobe fusa 「Luma」 | fusa°(bobe°, Text("Luma")) |
+| piba | - | bobe na mopa piba | piba°(λx1:e.(⟨mopa°(x1)⟩), bobe°) |
 | defo | - | bobe defo 「Luma」 na 「Suli」 famo | defo°(bobe°, Text("Luma"), famo°(Text("Suli"))) |
 | sila | - | mela sila | sila°(λx1:e.(⟨mela°(x1)⟩)) |
 | moyu | - | poda moyu | moyu°(λx1:e.(λx2:e.(⟨poda°(x1, x2)⟩))) |
@@ -636,6 +639,8 @@
 | fuge | - | bobe fuge | fuge°(bobe°) |
 | pifi | - | bobe pifi | pifi°(bobe°) |
 | mopa | - | bobe mopa | mopa°(bobe°) |
+| boga | - | bobe na mopa boga | boga°(λx1:e.(⟨mopa°(x1)⟩), bobe°) |
+| titu | - | bobe na bopi titu | titu°(λx1:e.(⟨bopi°(x1)⟩), bobe°) |
 | kaho | - | bobe kaho | kaho°(bobe°) |
 | lese | - | bobe lese | lese°(bobe°) |
 | lesenye | - | bobe lesenye | lesenye°(bobe°) |
@@ -916,6 +921,7 @@
 | huwe | - | bobe huwe | huwe°(bobe°) |
 | kuma | - | bobe kuma | kuma°(bobe°) |
 | desa | - | bobe desa belo | desa°(bobe°, belo°) |
+| degi | - | wi na tila degi ni yu | degi°(λx1:e.(⟨tila°(x1)⟩), wi°, yu°) |
 | dowe | - | bobe dowe wi | dowe°(bobe°, wi°) |
 | siho | - | bobe siho | siho°(bobe°) |
 | miwa | - | bobe miwa | miwa°(bobe°) |
@@ -990,6 +996,7 @@
 | layo | - | bobe layo | layo°(bobe°) |
 | biwo | - | bobe biwo | biwo°(bobe°) |
 | fefe | - | luhi fefe wi | fefe°(λx1:e.(⟨luhi°(x1)⟩), wi°) |
+| kado | - | bobe na mopa kado kasu | kado°(λx1:e.(⟨mopa°(x1)⟩), λx2:e.(⟨kasu°(x2)⟩), bobe°) |
 | bama | - | wo bama na fagi limo | ∃x1:e.((wo°(x1) ∧ bama°(x1, kilograms(2)))) |
 | safe | - | wi safe gumi | ∃x1:e.((gumi°(x1) ∧ safe°(wi°, x1))) |
 | meyunbama | - | gumi meyunbama na sihi mula | ∃x1:e.((gumi°(x1) ∧ meyunbama°(x1, meters(10)))) |
@@ -1087,6 +1094,7 @@
 | guhe | - | bobe guhe belo | guhe°(bobe°, belo°) |
 | tosu | - | bobe tosu belo | tosu°(bobe°, belo°) |
 | luda | - | wi luda na wi mamo | luda°(wi°, ⟨mamo°(wi°)⟩) |
+| duba | - | bobe na kosanpehi duba | duba°(⟨kosanpehi°(bobe°)⟩) |
 | ludanfolo | - | wi ludanfolo yu | ludanfolo°(wi°, yu°) |
 | tahu | - | wi tahu na wi mamo | tahu°(wi°, ⟨mamo°(wi°)⟩) |
 | temo | - | wi temo na wi mamo | temo°(wi°, ⟨mamo°(wi°)⟩) |
@@ -1257,6 +1265,7 @@
 | hasa | - | bobe hasa | hasa°(bobe°) |
 | fedi | - | bobe fedi wi | fedi°(bobe°, wi°) |
 | pehi | - | bobe pehi wi | pehi°(bobe°, wi°) |
+| kosanpehi | - | bobe na kosanpehi duba | duba°(⟨kosanpehi°(bobe°)⟩) |
 | kewa | - | bobe kewa | kewa°(bobe°) |
 | hika | - | bobe hika wi | hika°(bobe°, wi°) |
 | layu | - | bobe layu wi | layu°(bobe°, wi°) |
@@ -1319,6 +1328,7 @@
 | hole | - | bobe hole wi | hole°(bobe°, wi°) |
 | mame | - | bobe mame wi | mame°(bobe°, wi°) |
 | mofa | - | bobe mofa wi | mofa°(bobe°, wi°) |
+| kipo | - | wi poda na gike kipo | ∃x1:e.((kipo°(λx2:e.(⟨gike°(x2)⟩), x1) ∧ poda°(wi°, x1))) |
 | toki | - | bobe toki | toki°(bobe°) |
 | seso | - | bobe seso wi | seso°(bobe°, wi°) |
 | dali | - | bobe dali wi | dali°(bobe°, wi°) |
@@ -1350,6 +1360,7 @@
 | tuha | - | bobe tuha | tuha°(bobe°) |
 | guku | - | bobe guku | guku°(bobe°) |
 | fisu | - | bobe fisu | fisu°(bobe°) |
+| fobi | - | bobe fobi na gatu biye | fobi°(bobe°, ⟨∃x1:e.((gatu°(x1) ∧ biye°(x1)))⟩) |
 | kisi | - | bobe kisi | kisi°(bobe°) |
 | suso | - | bobe suso | suso°(bobe°) |
 | lupe | - | bobe lupe | lupe°(bobe°) |

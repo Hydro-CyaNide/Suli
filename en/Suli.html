@@ -218,6 +218,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     <details><summary>10　Mathematics</summary><p>The second item remains the head. Add with sado, subtract with tayu, multiply with guge and divide with sidi. Repeat operands after sado or guge. Read tame seyu fagi dasi kayo as 1 ≤ 2 < 3. Group mixed operations. U stands for e → e. sefi builds a function and mobe applies it.</p><code>na fagi sado kayo ni losa musa</code></details>
     <details><summary>Several properties of one entity</summary><p>Put beke second. In gatu beke kuma desu, one cat is both black and beautiful. Close the group with ni to use it as the subject. With two properties you can also use fupe.</p><code>gatu beke kuma desu ni lufu na fisa beke gelo tila</code></details>
     <details><summary>Several actions</summary><p>Use bigu to share both arguments. To share only the subject, follow bupu with verb and object pairs. Here I eat an apple, drink water and read a book.</p><code>wi bupu lufu mela puse wo soma buku</code></details>
+    <details><summary>Properties over time</summary><p>bopi mese means a former president. Only the presidency is in the past. Join the words as bopiumese to use the group as an object. See the modifier in the expanded definitions.</p><code>wi poda bopiumese</code></details>
     <details><summary>Type inference</summary><p>An unregistered word gets a type at each occurrence. Every ordinary word has an implicit instance. Here kupo takes three entities to form a proposition. Clear Compact to see r.</p><code>wi kupo yu bobe</code></details>
     <details><summary>Quotation and names</summary><p>Text inside 「 」 is one entity. Line breaks and nesting are allowed. lume quotes, famo picks out a referent, fusa gives a name and defo also specifies a language. This works for people, places and languages.</p><code>oLuma pifi</code></details>
 <details><summary>Text and loans</summary><p>For two beats, put the marker first. oLuma picks out a referent, eLuma gives text and aLuma borrows a word. For any length use no and put the marker last. Adapted forms also allow z, r, v, ts, ch, sh and j. Quote verbatim to keep spaces and punctuation.</p><code>oAnna poda noMalikao.</code></details>
@@ -976,7 +977,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       }};
     }
   }
-  return {form,lookup,read,push};
+  return {form,lookup,read,push,under};
 });
 
 </script><script>
@@ -1716,9 +1717,16 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const inferred=[], slots=new WeakMap(), expanded=new Set();
     function visit(ast,want,sentence) {
       let head=ast, args=[];
-      while(head.kind==='apply') {
+      while(head.kind==='apply'&&!head.pointwise) {
         args=head.args.concat(args);
         head=head.head;
+      }
+      // Keep the property's argument outside the operator's application.
+      if(head.pointwise){
+        visit(head.head,undefined,sentence);
+        visit(head.args[0],'N',sentence);
+        args.forEach((x,i)=>visit(x,i===0?'e':undefined,sentence));
+        return args.length===0?'N':args.length===1?'p':'?';
       }
       const entry=head.kind==='text'?{sig:['e']}:dict.get(head.text);
       if(entry?.enabled) expanded.add(head.text);
@@ -1751,6 +1759,17 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const label = syntax.tree(ast.head);
     if((head.entry?.fold?.min===2 || head.entry?.op==='intersectMany') && args.length<2)
       throw Error(label+' requires two or more arguments in this group');
+    if(ast.pointwise){
+      if(typeName(head.sig)!=='p>p'||args.length!==1||typeName(args[0].sig)!=='N')
+        throw Error(label+' requires a property and a unary proposition operator');
+      // The referent belongs to the outer context, even under tense or report.
+      const value=x=>{
+        const tag=Symbol('subject');
+        const body=head.value(args[0].value(c=>meta.read(c,tag)));
+        return meta.under(body,c=>meta.push(c,[[tag,x(c)]]));
+      };
+      return {sig:['e','p'],value};
+    }
     const series=ast.head.series;
     if(!series)return combine(head,args,label);
     const {mode,sig,malformed}=series;
@@ -1956,6 +1975,10 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
       const head=walk(a.head),args=a.args.map(walk);
+      // Lift only a complete group with both signatures known before inference.
+      if(head.sig?.join('>')==='p>p' && args.length===1 && args[0].sig?.join('>')==='e>p'){
+        return {ast:{...a,head:head.ast,args:[args[0].ast],pointwise:true},sig:['e','p']};
+      }
       // A lexical fold ends at its own group. Its result can still be applied.
       if(head.fold && args.length>=2){
         const by=head.fold.by;
@@ -2085,6 +2108,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "tife": "R(y,x)",
   "sise": "¬A(x)",
   "fike": "A(x) ∧ Q(R(x))",
+  "kapi": "C(x) ∧ kado(C,D,x)",
+  "depo": "C(x) ∧ ¬∃y(C(y) ∧ R(y,x))",
   "taso": "A(x) ∨ B(x)",
   "bewi": "A(x) ∧ ¬B(x)",
   "kahu": "R(x,y) ∧ T(x,y)",
@@ -2279,6 +2304,17 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 </script><script>
 (function(root){
   const hints={
+  "kado": "ka cues a class, paired with kapi",
+  "kapi": "ka as in kado, with membership",
+  "degi": "de as in desa, compare degrees",
+  "depo": "de as in desa and degi, top rank",
+  "duba": "Cue · English dubious",
+  "kipo": "Cue · English copy",
+  "boga": "Cue · English bogus",
+  "piba": "pi recalls pima (text), a label",
+  "titu": "Cue · Latin titulus",
+  "fobi": "Cue · English fable",
+  "kosanpehi": "kosa crime + pehi kill",
   "beke": "be for properties, k or g for all",
   "befu": "be for properties, f for at least one",
   "bigu": "bi for relations, k or g for all",
@@ -3245,6 +3281,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"tife","type":"R>R","op":"flip","group":"Operations on properties and relations","gloss":"reverse the two arguments of a binary relation"},
     {"word":"sise","type":"N>N","op":"complement","group":"Operations on properties and relations","gloss":"complement of a property"},
     {"word":"fike","type":"N>R>Q>N","op":"restrictRel","group":"Operations on properties and relations","gloss":"restrict A to those bearing the given relation to quantified objects"},
+    {"word":"kapi","type":"N>N>N","op":"-","group":"Operations on properties and relations","gloss":"Class-relative property (class / quality / object). The object belongs to the class and meets its standard for the quality.","mod":"logic","expand":"and($1($3),@kado($1,$2,$3))"},
+    {"word":"depo","type":"N>R>N","op":"-","group":"Operations on properties and relations","gloss":"Top of a class (class / strict precedence relation / object). A member with no other member ahead of it. Ties are allowed.","mod":"logic","expand":"restrictRel($1,flip($2),none($1),$3)"},
     {"word":"taso","type":"N>N>N","op":"unionProp","group":"Operations on properties and relations","gloss":"satisfy either property or both"},
     {"word":"bewi","type":"N>N>N","op":"diffProp","group":"Operations on properties and relations","gloss":"have the first property but lack the second"},
     {"word":"kahu","type":"R>R>R","op":"relAnd","group":"Operations on properties and relations","gloss":"same pair satisfies both relations"},
@@ -3540,6 +3578,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"saba","type":"e>e","op":"-","group":"Quotation, names and concepts","gloss":"code point count, text → number of Unicode code points, independent of glyph count"},
     {"word":"famo","type":"e>e","op":"-","group":"Quotation, names and concepts","gloss":"referent of a name, name text → unique referent in context. Resolve any ambiguity first."},
     {"word":"fusa","type":"R","op":"-","group":"Quotation, names and concepts","gloss":"be called (entity / name text). Describes having a name, distinct from the act of naming."},
+    {"word":"piba","type":"N>N","op":"-","group":"Quotation, names and concepts","gloss":"Called (class / object). Referred to as a member of this class, with no commitment to correctness or irony."},
     {"word":"defo","type":"e>e>e>p","op":"-","group":"Quotation, names and concepts","gloss":"be called in a language (entity / name text / language). First two slots as in fusa."},
     {"word":"sila","type":"N>e","op":"-","group":"Quotation, names and concepts","gloss":"property concept, property → concept object. Supplies no instance."},
     {"word":"moyu","type":"R>e","op":"-","group":"Quotation, names and concepts","gloss":"relation concept, binary relation → concept object. Does not assert the relation."},
@@ -3679,6 +3718,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"fuge","type":"N","op":"-","group":"People, family and social relations","gloss":"student (learner)"},
     {"word":"pifi","type":"N","op":"-","group":"People, family and social relations","gloss":"teacher (person responsible for teaching)"},
     {"word":"mopa","type":"N","op":"-","group":"People, family and social relations","gloss":"doctor (person whose profession is diagnosis and treatment)"},
+    {"word":"boga","type":"N>N","op":"-","group":"People, family and social relations","gloss":"Impostor (role / person). Falsely and deliberately presents themself as holding the role. Success is not required."},
+    {"word":"titu","type":"N>N","op":"-","group":"People, family and social relations","gloss":"In title (role / holder). Formally holds the title or designation. Actual performance is a separate question."},
     {"word":"kaho","type":"N","op":"-","group":"People, family and social relations","gloss":"worker (person engaged in related production labor)"},
     {"word":"lese","type":"N","op":"-","group":"People, family and social relations","gloss":"family (a whole of members connected by family relations, distinct from individual family members)"},
     {"word":"lesenye","type":"N","op":"-","group":"People, family and social relations","gloss":"family member (individual counted as a family member, distinct from the whole family)"},
@@ -3934,6 +3975,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"huwe","type":"N","op":"-","group":"Attributes, scales and colors","gloss":"gray (object). Be gray."},
     {"word":"kuma","type":"N","op":"-","group":"Attributes, scales and colors","gloss":"black (object). Be black. Not equal to dark."},
     {"word":"desa","type":"R","op":"-","group":"Attributes, scales and colors","gloss":"larger than (larger thing / smaller thing). Strictly exceeds on the same scale. Both may or may not be high."},
+    {"word":"degi","type":"N>R","op":"-","group":"Attributes, scales and colors","gloss":"More (gradable property / first object / second object). The first ranks strictly higher in the given direction. Both may fall below the usual standard."},
     {"word":"dowe","type":"R","op":"-","group":"Attributes, scales and colors","gloss":"far from (object A / object B). Distance higher than context standard. Intermediate distance may be neither."},
     {"word":"siho","type":"N","op":"-","group":"Attributes, scales and colors","gloss":"dry (object). Low moisture content. Express drying as a change of state."},
     {"word":"miwa","type":"N","op":"-","group":"Attributes, scales and colors","gloss":"round (object). Outline nearly round. Does not require to be a mathematical circle."},
@@ -4008,6 +4050,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"layo","type":"N","op":"-","group":"Attributes, scales and colors","gloss":"cruel (person). Tendency to inflict pain. Does not require currently harming."},
     {"word":"biwo","type":"N","op":"-","group":"Attributes, scales and colors","gloss":"lonely (experiencer). Feel lonely. Does not require solitude."},
     {"word":"fefe","type":"N>e>p","op":"-","group":"Attributes, scales and colors","gloss":"very (divisible property / object). Object possesses the property and the degree significantly exceeds the context standard."},
+    {"word":"kado","type":"N>N>N","op":"-","group":"Attributes, scales and colors","gloss":"Evaluate by class (reference class / quality / object). The object meets the standard in the relevant respect, without a membership requirement."},
     {"word":"bama","type":"R","op":"-","group":"Attributes, scales and colors","gloss":"has a magnitude of (measured object / value or quantity with unit). Scale specified by context or dimension, number of members preferably use loma."},
     {"word":"safe","type":"R","op":"-","group":"Attributes, scales and colors","gloss":"measure (measurer / measured object). Measured according to scale, does not guarantee accuracy, value stated separately."},
     {"word":"meyunbama","type":"R","op":"-","group":"Attributes, scales and colors","gloss":"has a length of (object / length unit). Measures spatial extension, distinguishes time duration."},
@@ -4090,6 +4133,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"guhe","type":"R","op":"-","group":"Perception, cognition and attitudes","gloss":"be acquainted with (knower / person). Has interpersonal familiarity. Not equal to knowing a proposition about this person."},
     {"word":"tosu","type":"R","op":"-","group":"Perception, cognition and attitudes","gloss":"wait for (waiter / object waited for). Does not guarantee appearance. Separated from waiting duration."},
     {"word":"luda","type":"e>p>p","op":"-","group":"Perception, cognition and attitudes","gloss":"believe (believer / proposition believed). Does not guarantee the proposition is true. Not equal to having evidence."},
+    {"word":"duba","type":"p>p","op":"-","group":"Perception, cognition and attitudes","gloss":"Suspected (proposition). The context supplies a person with specific grounds for suspicion. Truth is left open."},
     {"word":"ludanfolo","type":"R","op":"-","group":"Perception, cognition and attitudes","gloss":"trust (trustor / person or system relied on), expects the other party to be reliable, not equal to believing a sentence."},
     {"word":"tahu","type":"e>p>p","op":"-","group":"Perception, cognition and attitudes","gloss":"know (knower / proposition known). Truth value required by semantics, not enforced by parser. Distinguishes from knowing a person."},
     {"word":"temo","type":"e>p>p","op":"-","group":"Perception, cognition and attitudes","gloss":"hope (hoper / content hoped for). Does not guarantee intention to realize. Distinguishes from expectation."},
@@ -4240,6 +4284,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"hasa","type":"N","op":"-","group":"Actions and changes","gloss":"breathe (breather). Does not require one complete cycle. One inhalation or exhalation must be stated separately."},
     {"word":"fedi","type":"R","op":"-","group":"Actions and changes","gloss":"play (participant / game). Does not guarantee ending. If the game is not specified, silo can be filled."},
     {"word":"pehi","type":"R","op":"-","group":"Actions and changes","gloss":"kill (killer / deceased). Death is established. Cause of death does not automatically equal intentional killing."},
+    {"word":"kosanpehi","type":"N","op":"-","group":"Actions and changes","gloss":"Murderer in the case at hand, a person who intentionally and unlawfully killed someone."},
     {"word":"kewa","type":"N","op":"-","group":"Actions and changes","gloss":"fight (combatant). Does not guarantee winning. Opponent is different from companion."},
     {"word":"hika","type":"R","op":"-","group":"Actions and changes","gloss":"hit (striker or object hit / target). Must hit. Does not require intention."},
     {"word":"layu","type":"R","op":"-","group":"Actions and changes","gloss":"hunt (hunter / prey target). Does not guarantee capture. Concept item usable for species not yet found."},
@@ -4302,6 +4347,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"hole","type":"R","op":"-","group":"Actions and changes","gloss":"chase (chaser / chased object). No guarantee of catching up. Different from follow."},
     {"word":"mame","type":"R","op":"-","group":"Actions and changes","gloss":"defend (defender / object defended). Taking defensive action against a threat, no guarantee of holding."},
     {"word":"mofa","type":"R","op":"-","group":"Actions and changes","gloss":"imitate (imitator / prototype). No guarantee of realism. Copying finished product uses hafo."},
+    {"word":"kipo","type":"N>N","op":"-","group":"Actions and changes","gloss":"Imitation (model class / item). Made to imitate that kind. No particular original is required. It may also be a member of the class."},
     {"word":"toki","type":"N","op":"-","group":"Actions and changes","gloss":"dive (diver). Entering underwater. No requirement for long stay."},
     {"word":"seso","type":"R","op":"-","group":"Actions and changes","gloss":"weave (weaver / fabric). Quantify unfinished fabric inside the progressive. Use misu for the yarn."},
     {"word":"dali","type":"R","op":"-","group":"Actions and changes","gloss":"bake (baker / heat-exposed ingredient). Implementing baking, no guarantee of being fully cooked. Different from general cooking."},
@@ -4328,6 +4374,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"tuha","type":"N","op":"-","group":"Language, knowledge and culture","gloss":"image"},
     {"word":"guku","type":"N","op":"-","group":"Language, knowledge and culture","gloss":"statue. Counted as an independent sculpture, distinct from the object depicted."},
     {"word":"fisu","type":"N","op":"-","group":"Language, knowledge and culture","gloss":"story"},
+    {"word":"fobi","type":"e>p>p","op":"-","group":"Language, knowledge and culture","gloss":"In the story (narrative / content). The content holds within the narrative. Its truth outside the story is left open."},
     {"word":"kisi","type":"N","op":"-","group":"Language, knowledge and culture","gloss":"pray (prayer). Does not guarantee fulfillment. Object and wish stated separately."},
     {"word":"suso","type":"N","op":"-","group":"Language, knowledge and culture","gloss":"game. Game activity, game rule system specified separately."},
     {"word":"lupe","type":"N","op":"-","group":"Language, knowledge and culture","gloss":"news"},
@@ -5011,7 +5058,30 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     ["Mixed adjacent comparisons","tame seyu fagi dasi kayo","Multiple arguments"],
     ["Three pairwise distinct values","tame teyo fagi kayo","Multiple arguments"],
     ["Enumerate a set and count its elements","tame sayo fagi kayo ni sulo ni losa kayo","Multiple arguments"],
-    ["Three equal values","fagi losa na tame sado tame ni na sahu tayu fagi","Multiple arguments"]
+    ["Three equal values","fagi losa na tame sado tame ni na sahu tayu fagi","Multiple arguments"],
+    ["The tool and place of one opening","wi mumu bobe ni meba fubu belo ni meba fudo kowa","Instances and counting"],
+    ["Opening a box deliberately","wi mumu bobe ni fohi mumo","Instances and counting"],
+    ["Opening a box exactly twice","wi mumu bobe ni gami ni fagi mahe","Instances and counting"],
+    ["I see a former president","wi poda bopiumese","Modifiers and comparison"],
+    ["A former president is asleep","bopi mese ni biye","Modifiers and comparison"],
+    ["It is no longer the case that a president is asleep","bopi biye ni mese","Modifiers and comparison"],
+    ["I see someone who has been president","wi poda na bopi febi","Modifiers and comparison"],
+    ["I see someone you believe to be president","wi poda na bopi na yu luda","Modifiers and comparison"],
+    ["Someone or something I once saw is asleep","wi poda ni febi ni biye","Modifiers and comparison"],
+    ["A cat that is small for a cat is asleep","gatu kapi tila ni biye","Modifiers and comparison"],
+    ["This person does well by a doctor’s standards","bobe na mopa kado kasu","Modifiers and comparison"],
+    ["This is an excellent doctor","bobe na mopa kapi na kasu fefe","Modifiers and comparison"],
+    ["This one is smaller than that one","bobe na tila degi ni belo","Modifiers and comparison"],
+    ["Exactly one cat ranks first in size","gatu depo desa ni fako mahe","Modifiers and comparison"],
+    ["Exactly one of the largest cats is asleep","gatu depo desa ni fako ni biye","Modifiers and comparison"],
+    ["One of the smallest cats is asleep","gatu depo na tila degi ni ni biye","Modifiers and comparison"],
+    ["People call this person a doctor","bobe na mopa piba","Modifiers and comparison"],
+    ["This person holds the title of doctor","bobe na mopa titu","Modifiers and comparison"],
+    ["This person poses as a doctor","bobe na mopa boga","Modifiers and comparison"],
+    ["This person is suspected of murder","bobe na kosanpehi duba","Modifiers and comparison"],
+    ["I see a replica that is not a real gun","wi poda na na gike kipo ni bewi gike","Modifiers and comparison"],
+    ["In this story a cat is asleep","bobe fobi na gatu biye","Modifiers and comparison"],
+    ["I am a doctor in this story","wi na mopa na bobe fobi","Modifiers and comparison"]
   ];
  if(typeof module==='object') module.exports=examples;
  else root.SuliExamples=examples;
@@ -5275,7 +5345,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     tehu:'every',fuyu:'over half',tomi:'at least one',sole:'none',fako:'exactly one',mufo:'weak universal',gaya:'the unique',
     leye:'exactly n',fida:'at least n',sowa:'at most n',gile:'more than n',foke:'fewer than n',
     dumo:'count both sides',sosu:'count in one instance',losa:'identical to',tufa:'if … then …',sude:'unless',
-    befu:'any property',bigu:'all relations',bife:'any relation',bupu:'shared subject',beke:'all properties',fupe:'both properties',tife:'swap arguments',fike:'restrict by relation',taso:'either property',bewi:'property difference',kahu:'both relations',
+    befu:'any property',bigu:'all relations',bife:'any relation',kado:'class standard',kapi:'in class',degi:'more',depo:'top rank',duba:'suspected',kipo:'imitation',boga:'impostor',piba:'called',titu:'in title',fobi:'in the story',kosanpehi:'murderer',bupu:'shared subject',beke:'all properties',fupe:'both properties',tife:'swap arguments',fike:'restrict by relation',taso:'either property',bewi:'property difference',kahu:'both relations',
     lule:'reflexive',fohi:'instance property',meba:'instance relation',gami:'expose instance',
     beho:'outer report',hemi:'speaker',hehu:'addressee',heta:'speech time',hewa:'speech location',
     telo:'time span',kawo:'half-open interval',meha:'calendar day',doga:'shift back',miyo:'shift forward',
@@ -5373,6 +5443,8 @@ function SuliEditor({$,L,S,refresh,example}) {
       Object.assign(data,passage.checked?L.discourse(asts,dict,{alternate:$('alternate').checked}):L.translate(data.ast,dict,{fragment:$('fragment').checked}));
       showTurns(data);
       $('sort').textContent = data.type;
+      const lifted=a=>a.kind==='apply'&&(a.pointwise||lifted(a.head)||a.args.some(lifted));
+      if(semantic.some(lifted))definitions.set('pointwise','Property modifier · P F → λx.F(P(x)) · Fix the referent before applying the operator.');
       if(data.semanticTree)definitions.set('semantic','Semantic input · '+data.semanticTree.join(' / '));
       $('rules').textContent=[...definitions.values()].join('\n');
       $('derivations').hidden=!definitions.size;

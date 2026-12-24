@@ -4,7 +4,7 @@
 
 Ordinary words provide properties, relations, or output values, while special words change bindings, scopes, contexts, or representations by definition. The basis for discrimination is compositional semantics. Taking pronouns as an example, bobe and belo take context-near and context-far objects from the model, and are processed as ordinary e words. wi and yu read the turn role in communication, and hoti et al. read local bindings or discourse anaphors, each with specific definitions. Even if they are all e, they do not require the same value derivation process.
 
-The dictionary is organized by semantic domain, and the learning index divides ordinary words into basic, extended, and technical interface. There are 600 basic items, 609 extended items, and 2 technical interface items. All layers can independently enter the same group and instance construction. Legal forms that are not registered do not automatically acquire any semantic entries.
+The dictionary is organized by semantic domain, and the learning index divides ordinary words into basic, extended, and technical interface. There are 600 basic items, 618 extended items, and 2 technical interface items. All layers can independently enter the same group and instance construction. Legal forms that are not registered do not automatically acquire any semantic entries.
 
 **Data Contract**
 

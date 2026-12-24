@@ -108,8 +108,8 @@ test('Roots, compounds and source records',()=>{
   const terms=new Map(words.map(x=>[x.word,x]));
   const ordinary=words.filter(x=>x.op==='-'&&!x.expand);
   const roots=new Set(ordinary.filter(x=>!x.word.includes('n')).map(x=>x.word));
-  assert.equal(roots.size,857);
-  assert.equal(ordinary.length-roots.size,354);
+  assert.equal(roots.size,865);
+  assert.equal(ordinary.length-roots.size,355);
   for(const w of Object.keys(hints))assert.ok(terms.has(w),w);
   const records=fs.readFileSync(__dirname+'/spec/sources.tsv','utf8').trimEnd().split(/\r?\n/).slice(1);
   const ids=new Set(),attested=new Set();

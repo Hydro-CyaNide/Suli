@@ -160,12 +160,12 @@ There are two identical copper boxes in the dry dock. Toma takes a key from his 
 >Toma|Wi mumu bobe.|I open this|I open this.
 >Toma|Wi mumu bobe ni meba fubu belo.|I open this group-back same-event tool that|I open this with that thing.
 >Luma|oToma sofo lilu.|name·Toma repair lamp|Toma fixes the lamp.
-There can also be an identity.|Opening the box yesterday and opening the box today, using the same key can also be two actions. Suli has reserved a slot for the concrete realization of a general relationship, called instance, commonly marked with r. It is not usually spoken. In the parser, you can find it by canceling “abbreviation”.
-Seeing the location of the tool.|meba The left side is the original action, and the right side sequentially fills in the relationship and object. fubu asks what tool was actually used this time. The short root ya classifies the object. A key on the table is a tool, which is not the same as actually using it when opening this box.
+Who opened it, and which time?|In Wi mumu bobe, call the opener I and the box b. Then mumu°(I,b) means ∃r mumu(r,I,b). Read ∃ as “there exists”. Open the same box twice and you have two instances r with the same participants.
+Which opening used the key?|meba passes that very r to fubu. A key on the table may be a tool. To say it opened this box, link it to this opening. Turn off Compact and follow the same r number.
 = Also bind the location to this opening of the box.|For every addition, first summarize what has already been said, and then use meba. The second ni summarizes a larger group. Use the desk and the dry dock in the picture as two locations, and think about where the event happened.
 >Workbook|Wi mumu bobe ni meba fubu belo ni meba fudo kowa.|I open this group-back same-event tool that group-back same-event located here|I opened this here with that thing.
 >Compare|Belo fudo kowa.|that located here|That thing is here.
-!∃r [open(r,I,this) ∧ tool(r,that) ∧ at(r,here)]|This is a simplified teaching form that omits the self-witnessing of the supplementary relationship. The three r refer to the same opening of the box. If the last sentence only says the key is here, the location of the box opening has not been stated.
+!∃r [open(r,I,this) ∧ tool(r,that) ∧ at(r,here)]|Tool and place share the opening r. In fubu(s,r,that), s records the tool relation itself. The opening is still r. In Lab 7, gami lets you count openings.
 ?If I only know “I open the box” and “I have the key,” can I determine that I used it to open the box?|Yes.|No.|2|Perhaps the box was not locked. The tool relationship must be connected to that opening of the box.
 +Using “that” to refer to the tool, saying “I fix this lamp with that,” and using “this” to refer to the lamp.|Wi sofo bobe ni meba fubu belo.|I repair this group-back same-event tool that|First, talk about the repair, then attach this tool. Repair doesn't guarantee it will be fixed.
 # A lamp not yet built|Using the progressive aspect to talk about unfinished items, distinguishing process from product|hada:make dofu:in_progress lowa:culminate medo:product fohi:same_event gaka:stop
@@ -200,7 +200,7 @@ When it got dark, a faint ringing sound came from the repair shed. Toma pressed 
 >Middle|Wi gumo tope ni seko.|I hear sound group-back still|I can still hear the sound.
 >End|Wi gumo tope ni mese.|I hear sound group-back no-longer|I no longer hear the sound.
 Draw two boxes on the paper.|Write 'previously' in the left box, and 'now' in the right box. 'mage' is from no-to-yes, 'seko' is from yes-to-yes, 'gewo' is from no-to-no, and 'mese' is from yes-to-no. Here, 'yes' means that the thing inside is true. Ask yourself where you knew about the previous box.
-Presupposition and Assertion|The left box is the background content assumed when speaking, called presupposition. The right box is the direct assertion. When hearing 'still', if you don't know it happened before, you can ask for clarification. The parser saves the two boxes separately and will not fill in the facts for you.
+Presupposition and assertion|The first box holds the background assumption. The second holds the claim. Try mese on a property. From bopi (president) we get bopi mese (former president). Keep this card for Lab 8.
 = Change the main character and flip four more cards.|Mito had been asleep. Now all Luma could see was one upright ear. “Not asleep yet” would suggest he hadn’t been asleep before. That sits badly with the earlier entry.
 >Case A|oMito biye ni gewo.|name·Mito sleep group-back not-yet|Mito is not asleep yet.
 >Case B|oMito biye ni mese.|name·Mito sleep group-back no-longer|Mito is no longer sleeping.

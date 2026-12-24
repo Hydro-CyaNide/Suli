@@ -28,7 +28,7 @@ Starting from the first sentence. wi and yu provide two objects, and poda means 
 
 **Notation**　w is a word form, id an operator code or metalanguage identifier. φ and ψ denote propositions, A and B usually properties, H the head and D an instance description. ≔ introduces a definition, ≡ an equivalence of interpretation and ⇒ a construction step. Use §7 input syntax to register the formulas shown here. X, Y and Z stand for the first three arguments after flattening. Bound variables are equivalent up to α-renaming.
 
-Built-in words 1542, ordinary 1211, special 331, operator codes 334, examples and discourses 265. Optional packages are excluded.
+Built-in words 1553, ordinary 1220, special 333, operator codes 334, examples and discourses 288. Optional packages are excluded.
 
 ## 1　Sounds and word forms
 
@@ -211,6 +211,21 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    expected e, received Q, grou
 ~~~
 
 Check each slot in order. A match gives ordinary application. Missing arguments leave a partial application. Lift a quantifier in an e slot only if the remaining signature of the group is exactly [p]. Nest quantifiers in argument order, with the first outermost. Lifting never crosses an already formed inner proposition. Use `tife` or `tete` to reorder explicitly. The metalanguage requires exact declared types with no automatic lifting. See §3.4 for the separate instance-slot conversion.
+
+**Proposition operators on properties.** A group with exactly one argument P and head F yields λx.F(P(x)) of type N when their remaining signatures are known as N and p→p before inference for unregistered words. Either constituent can be a group. Fix x in the outer context before evaluating F under a time shift or report. The internal binding is private to this application. This surface rule preserves syntax and does not guess the type of a loan. A bare N remains a fragment.
+
+~~~text
+bopi mese                 λx.NoLonger(President(x))
+bopi na wi luda           λx.Believe(I, President(x))
+wi poda ni febi           λx.Past(See(I,x))
+wi poda bopiumese         ∃x(NoLonger(President(x)) ∧ See(I,x))
+~~~
+
+bopi febi leaves current service open. bopi mese takes prior service for granted and asserts present nonmembership. bopi febi ni bewi bopi asserts both facts. In bopi mese ni biye the title changes. In bopi biye ni mese the operator scopes over the claim that a president sleeps. For an untyped loan use explicit binding, as in hoti tete na na hoti aSushi ni mese.
+
+**Standards and ranking.** C kado D evaluates an object by D in the respect or on the scale supplied by C. C kapi D also requires membership in C. D degi compares degrees in the direction of D. Neither object has to meet the threshold for D. fefe raises that threshold. The model supplies the scale and comparability. C depo R selects members of C that no member outranks under strict R. It equals C fike na R tife ni na C sole. Ties are possible. A partial order yields maximal elements. Use gaya for unique reference.
+
+**Roles and narratives.** piba describes a label, titu a formal title. boga requires a false identity and intent to deceive. A replica P kipo can be a P. P kipo ni bewi P rules out membership. duba signals grounds for suspicion and leaves the claim open. The second argument of fobi is a proposition within a narrative. Existentials inside it carry no corresponding commitment outside the story. The model supplies these lexical constraints.
 
 **Multiple arguments in one group.** A V B C combines A, B and C in that order only when V directly heads this group. The outer group may apply the resulting property or relation. With sala all propositions must hold. With boma at least one must hold. Conjunction passes referents from left to right. Disjuncts have separate scopes.
 
@@ -539,7 +554,7 @@ Person, tense, and deictics in the question are determined at the time of questi
 
 Ordinary words provide properties, relations, or output values, while special words change bindings, scopes, contexts, or representations by definition. The basis for discrimination is compositional semantics. Taking pronouns as an example, bobe and belo take context-near and context-far objects from the model, and are processed as ordinary e words. wi and yu read the turn role in communication, and hoti et al. read local bindings or discourse anaphors, each with specific definitions. Even if they are all e, they do not require the same value derivation process.
 
-The dictionary is organized by semantic domain, and the learning index divides ordinary words into basic, extended, and technical interface. There are 600 basic items, 609 extended items, and 2 technical interface items. All layers can independently enter the same group and instance construction. Legal forms that are not registered do not automatically acquire any semantic entries.
+The dictionary is organized by semantic domain, and the learning index divides ordinary words into basic, extended, and technical interface. There are 600 basic items, 618 extended items, and 2 technical interface items. All layers can independently enter the same group and instance construction. Legal forms that are not registered do not automatically acquire any semantic entries.
 
 **Data Contract**
 
@@ -714,6 +729,8 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 Independent exclamation short forms retain terminal punctuation in S.sentences, which is restored to the corresponding long form in S.tokenize. The start and end of the AST are relative to the current input's UTF-16 half-open interval [start,end), with the start counted from zero. For a group of single items, the range of sub-items is taken after folding. The error offset is counted from zero, and the reported error position is displayed as offset+1. Standard rewriting sorts by parameter one, head, and other parameters. Nested apply explicitly wraps na…ni. When comparing trees before and after modification, offsets and original whitespace are ignored.
 
 `L.signature(s)` returns a flat array. `L.codes` provides operator codes and available templates. `L.unpack(pack)` expands a word package. `L.dictionary(entries,{mods,strict})` generates a Map containing mods, strict, and available. Each record has an entry, sig, enabled, instances, template, and value. The value is a callable value, and the entry itself is used for data exchange. `L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` are used as described above. `L.counting(ast,d)` only counts integer word heads. `L.elaborate(ast,d)` processes groups from the inside out, folding registered groups and assigning slots for comparisons and shared subjects and inserting existential quantifiers and target descriptions according to declared signatures. For web and CLI JSON, a separate semanticTree is listed when grouping changes, displaying the prefix representation of this tree. Filled-in words take the zero-width position at the end of the original parameters. The original text, spoken form, and syntactic tree remain unchanged. Running parameters do not change the original AST. The API's alternate only assigns roles. The module is explicitly enabled by d.
+
+L.elaborate marks a unary proposition operator applied to a property with pointwise: true. Source positions and the syntax tree are preserved.
 
 `S.parseDetails(source)` returns {ast,brackets}. ast is the same as `S.parse(source)`. brackets.prefix lists the starting positions of the ni brackets triggering sentence-initial brackets in order, and brackets.suffix lists the ending positions of the na brackets needing closing in reverse order from inside to outside. Positions are relative to the input segment, counted from zero using UTF-16. brackets.restored only fills in the grouping markers at both ends, preserving existing contractions, names, and citations. Filled na do not occupy original offsets. A bracket group starts from the first marker and ends at the triggering ni. For web, CLI, JSON, and word-by-word example data, the brackets array contains brackets arranged by sentence when there are omissions.
 
@@ -1180,7 +1197,7 @@ hubanhuhi hubanlusi hubansuso sigenkewi lusinwa lusinloyo bowonmeki hubanbowo ma
 pofanye mabankila paganmowi pawanmowi kalanya paganpawa mekanmowi mekanwa pihundoye pagandoye
 kakindoye gidenlowe doyenpihu doyensape mamonwa mamonyo mamonfufi lelinmamo luhinsofo lomunmeki
 gulankala kalangula mamonguyo luhinguyo pagansatanwa lolanyo mamonkala mohankala kalanfolo kalansefu
-femansefu mamonhada hadanwa
+femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi
 ~~~
 
 Term interfaces
@@ -1254,7 +1271,7 @@ sude	p>p>p	unless	Truth and identity	A unless B						Conditionals u–e
 muli	p>p>p	counter	Truth and identity	counterfactual conditional						Conditionals u–i
 ~~~
 
-### B.5　Operations on properties and relations（14）
+### B.5　Operations on properties and relations（16）
 
 ~~~text
 fupe	N>N>N	intersect	Operations on properties and relations	satisfy both properties						—
@@ -1266,6 +1283,8 @@ bupu	e>R>e>p	share	Operations on properties and relations	one subject with one o
 tife	R>R	flip	Operations on properties and relations	reverse the two arguments of a binary relation						—
 sise	N>N	complement	Operations on properties and relations	complement of a property						—
 fike	N>R>Q>N	restrictRel	Operations on properties and relations	restrict A to those bearing the given relation to quantified objects						—
+kapi	N>N>N	-	Operations on properties and relations	Class-relative property (class / quality / object). The object belongs to the class and meets its standard for the quality.	logic	and($1($3),@kado($1,$2,$3))				ka as in kado, with membership
+depo	N>R>N	-	Operations on properties and relations	Top of a class (class / strict precedence relation / object). A member with no other member ahead of it. Ties are allowed.	logic	restrictRel($1,flip($2),none($1),$3)				de as in desa and degi, top rank
 taso	N>N>N	unionProp	Operations on properties and relations	satisfy either property or both						—
 bewi	N>N>N	diffProp	Operations on properties and relations	have the first property but lack the second						—
 kahu	R>R>R	relAnd	Operations on properties and relations	same pair satisfies both relations						—
@@ -1647,7 +1666,7 @@ kowa	e	-	Pointing to objects and places	here, the place indicated nearby, indepe
 suho	e	-	Pointing to objects and places	there, the distant place indicated, independent of any motion						kowa here, suho there
 ~~~
 
-### B.24　Quotation, names and concepts（13）
+### B.24　Quotation, names and concepts（14）
 
 ~~~text
 powa	N	-	Quotation, names and concepts	name, a symbolic form distinct from its referent						Related · hubanpowa account, powanheko username
@@ -1656,6 +1675,7 @@ pima	N	-	Quotation, names and concepts	text, a sequence of symbols identified by
 saba	e>e	-	Quotation, names and concepts	code point count, text → number of Unicode code points, independent of glyph count						—
 famo	e>e	-	Quotation, names and concepts	referent of a name, name text → unique referent in context. Resolve any ambiguity first.						—
 fusa	R	-	Quotation, names and concepts	be called (entity / name text). Describes having a name, distinct from the act of naming.						—
+piba	N>N	-	Quotation, names and concepts	Called (class / object). Referred to as a member of this class, with no commitment to correctness or irony.						pi recalls pima (text), a label
 defo	e>e>e>p	-	Quotation, names and concepts	be called in a language (entity / name text / language). First two slots as in fusa.						—
 sila	N>e	-	Quotation, names and concepts	property concept, property → concept object. Supplies no instance.						—
 moyu	R>e	-	Quotation, names and concepts	relation concept, binary relation → concept object. Does not assert the relation.						—
@@ -1807,7 +1827,7 @@ bato	N	-	Space, time and event structure	joint action, collaborative participati
 lowa	N	-	Space, time and event structure	endpoint reached, the same instance has actually reached its inherent end point.						—
 ~~~
 
-### B.29　People, family and social relations（41）
+### B.29　People, family and social relations（43）
 
 ~~~text
 ye	N	-	People, family and social relations	person, counted by individual, different from group.						Related · lesenye family member, peyonye musician
@@ -1820,6 +1840,8 @@ ladi	N	-	People, family and social relations	parent, a person with the status of
 fuge	N	-	People, family and social relations	student (learner)						—
 pifi	N	-	People, family and social relations	teacher (person responsible for teaching)						—
 mopa	N	-	People, family and social relations	doctor (person whose profession is diagnosis and treatment)						—
+boga	N>N	-	People, family and social relations	Impostor (role / person). Falsely and deliberately presents themself as holding the role. Success is not required.						Cue · English bogus
+titu	N>N	-	People, family and social relations	In title (role / holder). Formally holds the title or designation. Actual performance is a separate question.						Cue · Latin titulus
 kaho	N	-	People, family and social relations	worker (person engaged in related production labor)						—
 lese	N	-	People, family and social relations	family (a whole of members connected by family relations, distinct from individual family members)						Related · lesenye family member
 lesenye	N	-	People, family and social relations	family member (individual counted as a family member, distinct from the whole family)						lese family + ye person
@@ -2070,7 +2092,7 @@ kobuntowa	R	-	Language, signs and communication	discuss (participants / topic) -
 kobunfahi	N	-	Language, signs and communication	disagreement, incompatible views of the same issue						kobu think + fahi separate
 ~~~
 
-### B.34　Attributes, scales and colors（114）
+### B.34　Attributes, scales and colors（116）
 
 ~~~text
 biga	N	-	Attributes, scales and colors	big (object) - Scale higher than the contextual standard. Does not directly indicate majority.						English big (ɪ→i, add a)
@@ -2100,6 +2122,7 @@ sogo	N	-	Attributes, scales and colors	white (object). Be white. Not equal to br
 huwe	N	-	Attributes, scales and colors	gray (object). Be gray.						Mandarin huī 灰
 kuma	N	-	Attributes, scales and colors	black (object). Be black. Not equal to dark.						Gawwada kuma
 desa	R	-	Attributes, scales and colors	larger than (larger thing / smaller thing). Strictly exceeds on the same scale. Both may or may not be high.						Related · wondesa flood, kasundesa better than
+degi	N>R	-	Attributes, scales and colors	More (gradable property / first object / second object). The first ranks strictly higher in the given direction. Both may fall below the usual standard.						de as in desa, compare degrees
 dowe	R	-	Attributes, scales and colors	far from (object A / object B). Distance higher than context standard. Intermediate distance may be neither.						Related · dowenbama distance between, dowenhala mile
 siho	N	-	Attributes, scales and colors	dry (object). Low moisture content. Express drying as a change of state.						—
 miwa	N	-	Attributes, scales and colors	round (object). Outline nearly round. Does not require to be a mathematical circle.						—
@@ -2174,6 +2197,7 @@ kase	N	-	Attributes, scales and colors	generous (person). Tendency to give readi
 layo	N	-	Attributes, scales and colors	cruel (person). Tendency to inflict pain. Does not require currently harming.						—
 biwo	N	-	Attributes, scales and colors	lonely (experiencer). Feel lonely. Does not require solitude.						—
 fefe	N>e>p	-	Attributes, scales and colors	very (divisible property / object). Object possesses the property and the degree significantly exceeds the context standard.						Repeated onset of Mandarin fēicháng 非常
+kado	N>N>N	-	Attributes, scales and colors	Evaluate by class (reference class / quality / object). The object meets the standard in the relevant respect, without a membership requirement.						ka cues a class, paired with kapi
 bama	R	-	Attributes, scales and colors	has a magnitude of (measured object / value or quantity with unit). Scale specified by context or dimension, number of members preferably use loma.						Mandarin mǎ 码, a unit of measure
 safe	R	-	Attributes, scales and colors	measure (measurer / measured object). Measured according to scale, does not guarantee accuracy, value stated separately.						Initials of Mandarin suàn 算 and fēn 分
 meyunbama	R	-	Attributes, scales and colors	has a length of (object / length unit). Measures spatial extension, distinguishes time duration.						meyu long + bama has a magnitude of
@@ -2253,7 +2277,7 @@ liya	R	-	Activities and posture	build (builder / structure). In the progressive 
 giwa	R	-	Activities and posture	borrow (borrower / item). Temporary possession with an obligation to return.						—
 ~~~
 
-### B.37　Perception, cognition and attitudes（25）
+### B.37　Perception, cognition and attitudes（26）
 
 ~~~text
 lowi	R	-	Perception, cognition and attitudes	look at (observer / target). Deliberate orientation. The target may be invisible and seeing is not entailed.						lo in English look, directing your gaze
@@ -2271,6 +2295,7 @@ kupi	R	-	Perception, cognition and attitudes	learn (learner / content). Learning
 guhe	R	-	Perception, cognition and attitudes	be acquainted with (knower / person). Has interpersonal familiarity. Not equal to knowing a proposition about this person.						Related · hekonguhe recognize, guhenheko verification code
 tosu	R	-	Perception, cognition and attitudes	wait for (waiter / object waited for). Does not guarantee appearance. Separated from waiting duration.						Kazakh tosu
 luda	e>p>p	-	Perception, cognition and attitudes	believe (believer / proposition believed). Does not guarantee the proposition is true. Not equal to having evidence.						—
+duba	p>p	-	Perception, cognition and attitudes	Suspected (proposition). The context supplies a person with specific grounds for suspicion. Truth is left open.						Cue · English dubious
 ludanfolo	R	-	Perception, cognition and attitudes	trust (trustor / person or system relied on), expects the other party to be reliable, not equal to believing a sentence.						luda believe + folo keep safe
 tahu	e>p>p	-	Perception, cognition and attitudes	know (knower / proposition known). Truth value required by semantics, not enforced by parser. Distinguishes from knowing a person.						Indonesian tahu
 temo	e>p>p	-	Perception, cognition and attitudes	hope (hoper / content hoped for). Does not guarantee intention to realize. Distinguishes from expectation.						—
@@ -2425,7 +2450,7 @@ potonseda	N	-	Time and cycles	last a short time (example), / Relative to the tim
 sedanlama	N	-	Time and cycles	period, / A period of time between a start and end, not referring to a specific point within it.						seda duration + lama time interval
 ~~~
 
-### B.41　Actions and changes（92）
+### B.41　Actions and changes（94）
 
 ~~~text
 paho	R	-	Actions and changes	touch (contactee / object contacted). Contact has occurred. Does not require intention or perception.						—
@@ -2441,6 +2466,7 @@ tebu	R	-	Actions and changes	kick (kicker / object kicked). Requiring foot conta
 hasa	N	-	Actions and changes	breathe (breather). Does not require one complete cycle. One inhalation or exhalation must be stated separately.						An open-mouthed ha and a hiss of indrawn breath
 fedi	R	-	Actions and changes	play (participant / game). Does not guarantee ending. If the game is not specified, silo can be filled.						—
 pehi	R	-	Actions and changes	kill (killer / deceased). Death is established. Cause of death does not automatically equal intentional killing.						Marquesan pehi
+kosanpehi	N	-	Actions and changes	Murderer in the case at hand, a person who intentionally and unlawfully killed someone.						kosa crime + pehi kill
 kewa	N	-	Actions and changes	fight (combatant). Does not guarantee winning. Opponent is different from companion.						Mapudungun kewa
 hika	R	-	Actions and changes	hit (striker or object hit / target). Must hit. Does not require intention.						Modern Hebrew hika
 layu	R	-	Actions and changes	hunt (hunter / prey target). Does not guarantee capture. Concept item usable for species not yet found.						—
@@ -2503,6 +2529,7 @@ fusi	R	-	Actions and changes	flee (escapee / source location). Leaving the sourc
 hole	R	-	Actions and changes	chase (chaser / chased object). No guarantee of catching up. Different from follow.						Yuwana hole
 mame	R	-	Actions and changes	defend (defender / object defended). Taking defensive action against a threat, no guarantee of holding.						—
 mofa	R	-	Actions and changes	imitate (imitator / prototype). No guarantee of realism. Copying finished product uses hafo.						Mandarin 模仿 (drop final ŋ)
+kipo	N>N	-	Actions and changes	Imitation (model class / item). Made to imitate that kind. No particular original is required. It may also be a member of the class.						Cue · English copy
 toki	N	-	Actions and changes	dive (diver). Entering underwater. No requirement for long stay.						—
 seso	R	-	Actions and changes	weave (weaver / fabric). Quantify unfinished fabric inside the progressive. Use misu for the yarn.						—
 dali	R	-	Actions and changes	bake (baker / heat-exposed ingredient). Implementing baking, no guarantee of being fully cooked. Different from general cooking.						Takia -dali
@@ -2522,7 +2549,7 @@ lakingohu	N>e>p	-	Actions and changes	become (property / experiencer). Change fr
 duwansehe	R	-	Actions and changes	happen to (event / subject). Does not presuppose damage or intent.						duwa change + sehe theme
 ~~~
 
-### B.42　Language, knowledge and culture（56）
+### B.42　Language, knowledge and culture（57）
 
 ~~~text
 pofu	e>e>e>p	-	Language, knowledge and culture	show (displayer / object displayed / audience). Make an object observable. Does not guarantee being seen.						Related · hubanpofu publish
@@ -2534,6 +2561,7 @@ hiso	R	-	Language, knowledge and culture	depict (artist / subject). Count quanti
 tuha	N	-	Language, knowledge and culture	image						Mandarin 图画 (tʰ→t, x→h, ua→a) · Related · tuhanyo cinema
 guku	N	-	Language, knowledge and culture	statue. Counted as an independent sculpture, distinct from the object depicted.						—
 fisu	N	-	Language, knowledge and culture	story						—
+fobi	e>p>p	-	Language, knowledge and culture	In the story (narrative / content). The content holds within the narrative. Its truth outside the story is left open.						Cue · English fable
 kisi	N	-	Language, knowledge and culture	pray (prayer). Does not guarantee fulfillment. Object and wish stated separately.						—
 suso	N	-	Language, knowledge and culture	game. Game activity, game rule system specified separately.						Related · lagansuso sport, susonfiwe competition
 lupe	N	-	Language, knowledge and culture	news						—

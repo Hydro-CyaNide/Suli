@@ -6,13 +6,13 @@
 <h1 id="s1">Learning Suli one sentence at a time</h1>
 <details><summary>On this page</summary><div><a href="#s2">1　Who Sees Whom</a>
 <a href="#s3">2　Placing a Group in One Position</a>
-<a href="#s6">3　Understanding quantifier scope</a>
-<a href="#s9">4　Adding details to the same action</a>
-<a href="#s10">5　Letting the listener know who the next sentence refers to</a>
-<a href="#s11">6　Names, quotations and reported speech</a>
-<a href="#s14">7　Asking and Answering</a>
-<a href="#s15">8　Applying the same rule to mathematics</a>
-<a href="#s16">Laughter and Exclamations</a></div></details>
+<a href="#s7">3　Understanding quantifier scope</a>
+<a href="#s10">4　Adding details to the same action</a>
+<a href="#s11">5　Letting the listener know who the next sentence refers to</a>
+<a href="#s12">6　Names, quotations and reported speech</a>
+<a href="#s15">7　Asking and Answering</a>
+<a href="#s16">8　Applying the same rule to mathematics</a>
+<a href="#s17">Laughter and Exclamations</a></div></details>
 <p>Open the <a href="Suli.html">parser</a> and keep logic and math enabled in Settings. Copy any gray box below into the input area. Select Discourse for multiple sentences and alternate speakers for dialogue.</p>
 <h2 id="s2">1　Who Sees Whom</h2>
 <pre tabindex="0"><code>wi poda yu</code></pre>
@@ -37,12 +37,18 @@ wi poda yu ni goko ni febi</code></pre>
 <pre tabindex="0"><code>gatu beke kuma desu ni biye
 gatu beke kuma desu ni lufu na fisa beke gelo tila</code></pre>
 <p>A beautiful black cat is asleep in the first sentence. In the second, a beautiful black cat eats a small yellow fish. The ni closes the description of the cat. The na opens the description of the fish, which is both yellow (gelo) and small (tila). Replace biye in the first sentence with tehu biye to say that every beautiful black cat is asleep.</p>
-<h2 id="s6">3　Understanding quantifier scope</h2>
+<h3 id="s6">A former president and the largest cat</h3>
+<pre tabindex="0"><code>Wi poda bopiumese.
+Bopi mese ni biye.
+Bopi biye ni mese.</code></pre>
+<p>In bopi mese the presidency has ended. Join the words with u in the first example, “I see a former president.” The second says a former president is asleep. In the third, the claim that a president is asleep no longer holds. A known property can combine directly with a known unary proposition operator. Try bopi na wi luda for a person I believe to be president.</p>
+<p>gatu kapi tila means small for a cat. bobe na tila degi ni belo compares two objects in size. gatu depo desa selects all cats that no cat outranks in size, including ties. mopa piba reports a label, while mopa boga asserts impersonation. See Labs 8–12 in the story course.</p>
+<h2 id="s7">3　Understanding quantifier scope</h2>
 <pre tabindex="0"><code>na ye tehu ni soma na buku tomi</code></pre>
 <p>ye is person, tehu means each, soma is read, buku is book. Every person reads at least one book. The books chosen by each person can be different.</p>
 <pre tabindex="0"><code>na buku tomi ni na soma tife ni na ye tehu</code></pre>
 <p>tife reverses the two slots of the reading relation. Put “there is a book” first to get “There’s a book that everyone reads.” Compare ∀ and ∃ in parser examples 1 and 2, reading from the outside in.</p>
-<h3 id="s7">Short Sentences and Scenes</h3>
+<h3 id="s8">Short Sentences and Scenes</h3>
 <pre tabindex="0"><code>fuli fula</code></pre>
 <p>fuli means bird, fula means fly. Combining them means &quot;There are birds flying.&quot; If you want to say &quot;Every bird flies,&quot; you can write <code>fuliutehu fula</code>.</p>
 <pre tabindex="0"><code>gatu lufu fisa                A cat eats a fish.
@@ -55,14 +61,14 @@ habi fagi na wi hiso          There are two butterflies that are the prototype I
 <p>The same real butterfly can appear twice in a drawing. The second sentence counts the images in the scene. The third sentence counts the actual objects. If you want to say that the drawing is this one in front of you, use wi hiso bobe. miso can still separately indicate the activity of drawing. If you want to specify that two dragons were drawn, you can use wi hiso hobiufagi.</p>
 <p>Searching, needing, and designing can also directly take a quantity object. wi kimi habiufagi says the goal is to find two butterflies. habi fagi na wi kimi, however, first points out that there are actually two butterflies that I am looking for. The former does not imply that there are truly any in reality, while the latter does not guarantee finding them. Generally, the goal is written after the verb, and the given object directly uses a name or pronoun. To specify the quantity in the outer layer, place the classifier before the entire property.</p>
 <p>When expanding the &quot;compositional definition&quot; in parsing details, you can view the inserted tomi and hefa. The former indicates at least one, while the latter places the quantity into the description. Loanwords that are not registered, if to be used as properties, must retain the word that explicitly gives the type.</p>
-<h3 id="s8">One subject, several actions</h3>
+<h3 id="s9">One subject, several actions</h3>
 <pre tabindex="0"><code>Wi bupu lufu mela puse wo soma buku.
 Wi na poda bigu hufi ni yu.</code></pre>
 <p>The first sentence says “I eat an apple, drink water and read a book.” After bupu read three pairs, each with its own object. The second says “I see you and hug you.” Both actions involve the same two people, so use bigu. With bife at least one action must hold. Use befu for alternatives describing one entity, as in bobe na gatu befu fisa.</p>
-<h2 id="s9">4　Adding details to the same action</h2>
+<h2 id="s10">4　Adding details to the same action</h2>
 <pre tabindex="0"><code>na wi koti bobe ni meba fubu belo</code></pre>
-<p>First, say &quot;I cut this.&quot; meba adds the relationship and object that follow to the same cut. fubu is the tool relationship, and belo is the thing. The whole sentence means I cut this with that thing. To cancel &quot;abbreviation,&quot; find the instance variable r that is commonly used for the cut and tool relationship. You can also enclose the whole sentence, using meba fudo kowa to indicate that this cut happened here.</p>
-<h2 id="s10">5　Letting the listener know who the next sentence refers to</h2>
+<p>Let I and b stand for the speaker and the object. Read koti°(I,b) as ∃r koti(r,I,b). There is at least one cut r by me on this object. meba links the tool to that cut. Clear Compact to find fubu(s,r,tool), where s belongs to the tool relation itself. Add meba fudo kowa to locate the same cut here. Use gami to count cuts.</p>
+<h2 id="s11">5　Letting the listener know who the next sentence refers to</h2>
 <pre tabindex="0"><code>wi poda na gatu liyu hoti ne hoti biye.</code></pre>
 <p>ne marks the sentence boundary, with the same effect as a period. In spoken language, a long pause can also end a sentence. Here, ne also completes the ni omitted in the previous group.</p>
 <p>liyu introduces an individual that meets the condition, and marks it with hoti. The hoti in the next sentence refers to the same cat. If the first sentence is changed to gatu tomi, quantification still holds, but this mark is not left for the second sentence. The strict mode will point out that no binder is found. See specification §4 for more scope boundaries.</p>
@@ -75,13 +81,13 @@ Wi na poda bigu hufi ni yu.</code></pre>
 wi poda na fisa liyu hofu. I see a fish.
 hoti lufu hofu. The cat eats the fish.</code></pre>
 <p>Regarding the two parties in conversation, single number uses wi, yu. After opening the communication module, hiwi refers to me, excluding you. hiyu includes you. huyu refers to you (plural). For example, hiwi poda huyu means &quot;We see you all&quot;. These personal pronouns take their value from the conversation turn and do not require prior introduction with liyu.</p>
-<h2 id="s11">6　Names, quotations and reported speech</h2>
-<h3 id="s12">Names, loans and exact wording</h3>
+<h2 id="s12">6　Names, quotations and reported speech</h2>
+<h3 id="s13">Names, loans and exact wording</h3>
 <pre tabindex="0"><code>oAnna poda noMalikao.
 oAnna lufu na aSushi tomi.
 oAnna lume eShanhai.</code></pre>
 <p>Anna sees Malika, eats sushi and says “Shanhai”. With two beats, put the marker first. Use o for the referent, a to borrow a word and e for the text. In oAnna, put a glottal stop between o and A. In Shanhai, ai takes one beat. For any length, put no first and the marker last. Reading spaces in the long form do not enter the name. Use nuo「Anna Lee」 for the exact spelling.</p>
-<h3 id="s13">Distinguishing direct speech and reported speech</h3>
+<h3 id="s14">Distinguishing direct speech and reported speech</h3>
 <pre tabindex="0"><code>oLuma lume 「wi biye」</code></pre>
 <p>Luma said the direct speech &quot;wi biye&quot;. The personal pronouns in the quotation are retained in the text.</p>
 <pre tabindex="0"><code>oLuma sewi na fami biye</code></pre>
@@ -90,14 +96,14 @@ oAnna lume eShanhai.</code></pre>
 <pre tabindex="0"><code>na na oLuma lume 「hi」 ni gami ni liyu hoti pabi.
 na hoti hemi ni losa oLuma.</code></pre>
 <p>The content of the reported speech can also include speculation. oLuma somo oToma na na fami poda fahu ni tafi means Luma told Toma that, according to known information, she might have seen the other person. If tafi is changed to kafu, it becomes that she must have seen the other person based on the same information.</p>
-<h2 id="s14">7　Asking and Answering</h2>
+<h2 id="s15">7　Asking and Answering</h2>
 <pre tabindex="0"><code>na ye fupe biye ni pahe. oLuma dola.</code></pre>
 <p>Activate &quot;two-person turn-taking&quot;. The first person asks who is sleeping, and the other person answers Luma. fupe requires the same object to be both a person and sleeping. pahe asks with this property, and dola provides an object to answer. Expand the &quot;discourse record&quot; to check which turn the second response addressed, and the proposition promised by the respondent.</p>
-<h2 id="s15">8　Applying the same rule to mathematics</h2>
+<h2 id="s16">8　Applying the same rule to mathematics</h2>
 <p>Try tame sado fagi kayo for 1 + 2 + 3 and tame sayo fagi kayo for the set {1,2,3}. Read tame dasi fagi kayo as 1 &lt; 2 &lt; 3. Change dasi to teyo to require all three numbers to be distinct.</p>
 <pre tabindex="0"><code>na fagi sado kayo ni losa musa</code></pre>
 <p>The left group is two plus three, losa means equal, and musa means five. The second item still determines how to combine, and parentheses determine the order of operations. The parser prints the equation without calculating or proving it. Close the math module and observe how numerals and addition return to general interpretation.</p>
 <p>For further reading, try types and instances in §3 of the <a href="specification.html">specification</a>, or choose a topic in the <a href="EXAMPLES.html">example collection</a>.</p>
-<h2 id="s16">Laughter and Exclamations</h2>
+<h2 id="s17">Laughter and Exclamations</h2>
 <p><code>Haha!</code> indicates laughter, and <code>Wi lafi.</code> means I laugh. Independent exclamations can also be written as <code>Ha!</code> (laughter), <code>A!</code> (surprise), <code>Ya!</code> (sudden realization), and <code>Wa!</code> (admiration). Short forms are followed immediately by a period or an exclamation mark. Compare <code>Wa!</code> and <code>Bobe wa.</code>, where the latter sentence states that it is a place.</p>
 <a href="#top" class="up" aria-label="Back to top">↑</a></body></html>

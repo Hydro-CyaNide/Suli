@@ -270,7 +270,30 @@
     ["Mixed adjacent comparisons","tame seyu fagi dasi kayo","Multiple arguments"],
     ["Three pairwise distinct values","tame teyo fagi kayo","Multiple arguments"],
     ["Enumerate a set and count its elements","tame sayo fagi kayo ni sulo ni losa kayo","Multiple arguments"],
-    ["Three equal values","fagi losa na tame sado tame ni na sahu tayu fagi","Multiple arguments"]
+    ["Three equal values","fagi losa na tame sado tame ni na sahu tayu fagi","Multiple arguments"],
+    ["The tool and place of one opening","wi mumu bobe ni meba fubu belo ni meba fudo kowa","Instances and counting"],
+    ["Opening a box deliberately","wi mumu bobe ni fohi mumo","Instances and counting"],
+    ["Opening a box exactly twice","wi mumu bobe ni gami ni fagi mahe","Instances and counting"],
+    ["I see a former president","wi poda bopiumese","Modifiers and comparison"],
+    ["A former president is asleep","bopi mese ni biye","Modifiers and comparison"],
+    ["It is no longer the case that a president is asleep","bopi biye ni mese","Modifiers and comparison"],
+    ["I see someone who has been president","wi poda na bopi febi","Modifiers and comparison"],
+    ["I see someone you believe to be president","wi poda na bopi na yu luda","Modifiers and comparison"],
+    ["Someone or something I once saw is asleep","wi poda ni febi ni biye","Modifiers and comparison"],
+    ["A cat that is small for a cat is asleep","gatu kapi tila ni biye","Modifiers and comparison"],
+    ["This person does well by a doctor’s standards","bobe na mopa kado kasu","Modifiers and comparison"],
+    ["This is an excellent doctor","bobe na mopa kapi na kasu fefe","Modifiers and comparison"],
+    ["This one is smaller than that one","bobe na tila degi ni belo","Modifiers and comparison"],
+    ["Exactly one cat ranks first in size","gatu depo desa ni fako mahe","Modifiers and comparison"],
+    ["Exactly one of the largest cats is asleep","gatu depo desa ni fako ni biye","Modifiers and comparison"],
+    ["One of the smallest cats is asleep","gatu depo na tila degi ni ni biye","Modifiers and comparison"],
+    ["People call this person a doctor","bobe na mopa piba","Modifiers and comparison"],
+    ["This person holds the title of doctor","bobe na mopa titu","Modifiers and comparison"],
+    ["This person poses as a doctor","bobe na mopa boga","Modifiers and comparison"],
+    ["This person is suspected of murder","bobe na kosanpehi duba","Modifiers and comparison"],
+    ["I see a replica that is not a real gun","wi poda na na gike kipo ni bewi gike","Modifiers and comparison"],
+    ["In this story a cat is asleep","bobe fobi na gatu biye","Modifiers and comparison"],
+    ["I am a doctor in this story","wi na mopa na bobe fobi","Modifiers and comparison"]
   ];
  if(typeof module==='object') module.exports=examples;
  else root.SuliExamples=examples;

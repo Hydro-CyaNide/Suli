@@ -2,11 +2,11 @@
 
 [Specification](SULI.md) · [Examples](EXAMPLES.md) · [Importable dictionary](data/words.json)
 
-Built-in words 1542, ordinary 1211, special 331, operator codes 334, examples and discourses 265. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
+Built-in words 1553, ordinary 1220, special 333, operator codes 334, examples and discourses 288. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
 
 ## Overview by use
 
-The ordinary lexicon has 600 core and 609 extended entries plus two term interfaces. Special words are classified by interpretation. Filter the [TSV](LEXICON.tsv) to explore them. Related entries are adjacent. The level column gives the module for special words. Syllable counts refer to the full spelling. Shared logic+math entries count once.
+The ordinary lexicon has 600 core and 618 extended entries plus two term interfaces. Special words are classified by interpretation. Filter the [TSV](LEXICON.tsv) to explore them. Related entries are adjacent. The level column gives the module for special words. Syllable counts refer to the full spelling. Shared logic+math entries count once.
 
 | Topic | Total | Ordinary | logic | logic+math | math | speech | One beat | Two beats | Compound |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -14,7 +14,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | Variables, binding and anaphora | 8 | 0 | 1 | 7 | 0 | 0 | 0 | 8 | 0 |
 | Quantification and definiteness | 19 | 1 | 18 | 0 | 0 | 0 | 0 | 19 | 0 |
 | Truth and identity | 13 | 0 | 12 | 1 | 0 | 0 | 0 | 13 | 0 |
-| Operations on properties and relations | 14 | 0 | 14 | 0 | 0 | 0 | 0 | 14 | 0 |
+| Operations on properties and relations | 16 | 0 | 16 | 0 | 0 | 0 | 0 | 16 | 0 |
 | Instance operations | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
 | Propositional reports | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 6 | 0 |
 | Reference in reported speech | 13 | 0 | 13 | 0 | 0 | 0 | 0 | 13 | 0 |
@@ -33,25 +33,25 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | Discourse and modifiers | 16 | 0 | 0 | 0 | 0 | 16 | 0 | 16 | 0 |
 | Exclamations | 10 | 0 | 0 | 0 | 0 | 10 | 0 | 10 | 0 |
 | Pointing to objects and places | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 4 | 0 |
-| Quotation, names and concepts | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
+| Quotation, names and concepts | 14 | 14 | 0 | 0 | 0 | 0 | 0 | 14 | 0 |
 | Objects, tools and buildings | 49 | 49 | 0 | 0 | 0 | 0 | 3 | 43 | 3 |
 | Actions, trade and social interaction | 23 | 23 | 0 | 0 | 0 | 0 | 0 | 23 | 0 |
 | Event roles | 22 | 22 | 0 | 0 | 0 | 0 | 0 | 22 | 0 |
 | Space, time and event structure | 28 | 28 | 0 | 0 | 0 | 0 | 0 | 28 | 0 |
-| People, family and social relations | 41 | 41 | 0 | 0 | 0 | 0 | 1 | 32 | 8 |
+| People, family and social relations | 43 | 43 | 0 | 0 | 0 | 0 | 1 | 34 | 8 |
 | Animals and plants | 57 | 57 | 0 | 0 | 0 | 0 | 0 | 46 | 11 |
 | Food and drink | 38 | 38 | 0 | 0 | 0 | 0 | 1 | 32 | 5 |
 | Geography, nature and weather | 57 | 57 | 0 | 0 | 0 | 0 | 1 | 52 | 4 |
 | Language, signs and communication | 45 | 45 | 0 | 0 | 0 | 0 | 0 | 18 | 27 |
-| Attributes, scales and colors | 114 | 114 | 0 | 0 | 0 | 0 | 0 | 103 | 11 |
+| Attributes, scales and colors | 116 | 116 | 0 | 0 | 0 | 0 | 0 | 105 | 11 |
 | Feelings, life and health | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 25 | 14 |
 | Activities and posture | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 15 | 0 |
-| Perception, cognition and attitudes | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 24 | 1 |
+| Perception, cognition and attitudes | 26 | 26 | 0 | 0 | 0 | 0 | 0 | 25 | 1 |
 | Motion, routes and position | 54 | 54 | 0 | 0 | 0 | 0 | 0 | 45 | 9 |
 | The body | 52 | 52 | 0 | 0 | 0 | 0 | 0 | 49 | 3 |
 | Time and cycles | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 14 | 7 |
-| Actions and changes | 92 | 92 | 0 | 0 | 0 | 0 | 0 | 87 | 5 |
-| Language, knowledge and culture | 56 | 55 | 1 | 0 | 0 | 0 | 0 | 39 | 17 |
+| Actions and changes | 94 | 94 | 0 | 0 | 0 | 0 | 0 | 88 | 6 |
+| Language, knowledge and culture | 57 | 56 | 1 | 0 | 0 | 0 | 0 | 40 | 17 |
 | Materials | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 17 | 12 |
 | Transportation | 12 | 12 | 0 | 0 | 0 | 0 | 0 | 9 | 3 |
 | Care | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 1 | 1 |
@@ -67,7 +67,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | Accounts and communication | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 35 |
 | Travel and shopping | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 39 |
 | Groups and distribution | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
-| Total | 1542 | 1211 | 142 | 8 | 121 | 60 | 8 | 1180 | 354 |
+| Total | 1553 | 1220 | 144 | 8 | 121 | 60 | 8 | 1190 | 355 |
 
 ## Browse by topic
 
@@ -136,7 +136,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **sude** | Special · logic | p>p>p | ¬Y → X | A unless B | Conditionals u–e |
 | **muli** | Special · logic | p>p>p | □→ | counterfactual conditional | Conditionals u–i |
 
-### Operations on properties and relations（14）
+### Operations on properties and relations（16）
 
 | Word | Level | Type | Symbol | Definition and arguments | Mnemonic |
 |---|---|---|---|---|---|
@@ -149,6 +149,8 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **tife** | Special · logic | R>R | R(y,x) | reverse the two arguments of a binary relation | — |
 | **sise** | Special · logic | N>N | ¬A(x) | complement of a property | — |
 | **fike** | Special · logic | N>R>Q>N | A(x) ∧ Q(R(x)) | restrict A to those bearing the given relation to quantified objects | — |
+| **kapi** | Special · logic | N>N>N | C(x) ∧ kado(C,D,x) | Class-relative property (class / quality / object). The object belongs to the class and meets its standard for the quality. | ka as in kado, with membership |
+| **depo** | Special · logic | N>R>N | C(x) ∧ ¬∃y(C(y) ∧ R(y,x)) | Top of a class (class / strict precedence relation / object). A member with no other member ahead of it. Ties are allowed. | de as in desa and degi, top rank |
 | **taso** | Special · logic | N>N>N | A(x) ∨ B(x) | satisfy either property or both | — |
 | **bewi** | Special · logic | N>N>N | A(x) ∧ ¬B(x) | have the first property but lack the second | — |
 | **kahu** | Special · logic | R>R>R | R(x,y) ∧ T(x,y) | same pair satisfies both relations | — |
@@ -529,7 +531,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **kowa** | Core | e | here, the place indicated nearby, independent of speaker identity | This place ends in wa, place |
 | **suho** | Core | e | there, the distant place indicated, independent of any motion | kowa here, suho there |
 
-### Quotation, names and concepts（13）
+### Quotation, names and concepts（14）
 
 | Word | Level | Type | Definition and arguments | Mnemonic |
 |---|---|---|---|---|
@@ -539,6 +541,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **saba** | Core | e>e | code point count, text → number of Unicode code points, independent of glyph count | — |
 | **famo** | Core | e>e | referent of a name, name text → unique referent in context. Resolve any ambiguity first. | — |
 | **fusa** | Core | R | be called (entity / name text). Describes having a name, distinct from the act of naming. | — |
+| **piba** | Extended | N>N | Called (class / object). Referred to as a member of this class, with no commitment to correctness or irony. | pi recalls pima (text), a label |
 | **defo** | Core | e>e>e>p | be called in a language (entity / name text / language). First two slots as in fusa. | — |
 | **sila** | Core | N>e | property concept, property → concept object. Supplies no instance. | — |
 | **moyu** | Core | R>e | relation concept, binary relation → concept object. Does not assert the relation. | — |
@@ -689,7 +692,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **bato** | Core | N | joint action, collaborative participation in the same activity, different from separate actions. | — |
 | **lowa** | Core | N | endpoint reached, the same instance has actually reached its inherent end point. | — |
 
-### People, family and social relations（41）
+### People, family and social relations（43）
 
 | Word | Level | Type | Definition and arguments | Mnemonic |
 |---|---|---|---|---|
@@ -703,6 +706,8 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **fuge** | Core | N | student (learner) | — |
 | **pifi** | Core | N | teacher (person responsible for teaching) | — |
 | **mopa** | Core | N | doctor (person whose profession is diagnosis and treatment) | — |
+| **boga** | Extended | N>N | Impostor (role / person). Falsely and deliberately presents themself as holding the role. Success is not required. | Cue · English bogus |
+| **titu** | Extended | N>N | In title (role / holder). Formally holds the title or designation. Actual performance is a separate question. | Cue · Latin titulus |
 | **kaho** | Core | N | worker (person engaged in related production labor) | — |
 | **lese** | Core | N | family (a whole of members connected by family relations, distinct from individual family members) | Related · lesenye family member |
 | **lesenye** | Extended | N | family member (individual counted as a family member, distinct from the whole family) | lese family + ye person |
@@ -952,7 +957,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **kobuntowa** | Extended | R | discuss (participants / topic) - To exchange opinions, without presupposing disagreement. | kobu think + towa argue |
 | **kobunfahi** | Extended | N | disagreement, incompatible views of the same issue | kobu think + fahi separate |
 
-### Attributes, scales and colors（114）
+### Attributes, scales and colors（116）
 
 | Word | Level | Type | Definition and arguments | Mnemonic |
 |---|---|---|---|---|
@@ -983,6 +988,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **huwe** | Extended | N | gray (object). Be gray. | Mandarin huī 灰 |
 | **kuma** | Core | N | black (object). Be black. Not equal to dark. | Gawwada kuma |
 | **desa** | Core | R | larger than (larger thing / smaller thing). Strictly exceeds on the same scale. Both may or may not be high. | Related · wondesa flood, kasundesa better than |
+| **degi** | Extended | N>R | More (gradable property / first object / second object). The first ranks strictly higher in the given direction. Both may fall below the usual standard. | de as in desa, compare degrees |
 | **dowe** | Core | R | far from (object A / object B). Distance higher than context standard. Intermediate distance may be neither. | Related · dowenbama distance between, dowenhala mile |
 | **siho** | Core | N | dry (object). Low moisture content. Express drying as a change of state. | — |
 | **miwa** | Core | N | round (object). Outline nearly round. Does not require to be a mathematical circle. | — |
@@ -1057,6 +1063,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **layo** | Extended | N | cruel (person). Tendency to inflict pain. Does not require currently harming. | — |
 | **biwo** | Extended | N | lonely (experiencer). Feel lonely. Does not require solitude. | — |
 | **fefe** | Extended | N>e>p | very (divisible property / object). Object possesses the property and the degree significantly exceeds the context standard. | Repeated onset of Mandarin fēicháng 非常 |
+| **kado** | Extended | N>N>N | Evaluate by class (reference class / quality / object). The object meets the standard in the relevant respect, without a membership requirement. | ka cues a class, paired with kapi |
 | **bama** | Extended | R | has a magnitude of (measured object / value or quantity with unit). Scale specified by context or dimension, number of members preferably use loma. | Mandarin mǎ 码, a unit of measure |
 | **safe** | Extended | R | measure (measurer / measured object). Measured according to scale, does not guarantee accuracy, value stated separately. | Initials of Mandarin suàn 算 and fēn 分 |
 | **meyunbama** | Extended | R | has a length of (object / length unit). Measures spatial extension, distinguishes time duration. | meyu long + bama has a magnitude of |
@@ -1135,7 +1142,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **liya** | Core | R | build (builder / structure). In the progressive the product can be quantified within the process before completion. Specify materials separately. | Khwarshi (Inkhokvari dialect) liya |
 | **giwa** | Core | R | borrow (borrower / item). Temporary possession with an obligation to return. | — |
 
-### Perception, cognition and attitudes（25）
+### Perception, cognition and attitudes（26）
 
 | Word | Level | Type | Definition and arguments | Mnemonic |
 |---|---|---|---|---|
@@ -1154,6 +1161,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **guhe** | Core | R | be acquainted with (knower / person). Has interpersonal familiarity. Not equal to knowing a proposition about this person. | Related · hekonguhe recognize, guhenheko verification code |
 | **tosu** | Core | R | wait for (waiter / object waited for). Does not guarantee appearance. Separated from waiting duration. | Kazakh tosu |
 | **luda** | Core | e>p>p | believe (believer / proposition believed). Does not guarantee the proposition is true. Not equal to having evidence. | — |
+| **duba** | Extended | p>p | Suspected (proposition). The context supplies a person with specific grounds for suspicion. Truth is left open. | Cue · English dubious |
 | **ludanfolo** | Extended | R | trust (trustor / person or system relied on), expects the other party to be reliable, not equal to believing a sentence. | luda believe + folo keep safe |
 | **tahu** | Core | e>p>p | know (knower / proposition known). Truth value required by semantics, not enforced by parser. Distinguishes from knowing a person. | Indonesian tahu |
 | **temo** | Core | e>p>p | hope (hoper / content hoped for). Does not guarantee intention to realize. Distinguishes from expectation. | — |
@@ -1307,7 +1315,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **potonseda** | Extended | N | last a short time (example), / Relative to the time scale in the context. | poto short + seda duration |
 | **sedanlama** | Extended | N | period, / A period of time between a start and end, not referring to a specific point within it. | seda duration + lama time interval |
 
-### Actions and changes（92）
+### Actions and changes（94）
 
 | Word | Level | Type | Definition and arguments | Mnemonic |
 |---|---|---|---|---|
@@ -1324,6 +1332,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **hasa** | Core | N | breathe (breather). Does not require one complete cycle. One inhalation or exhalation must be stated separately. | An open-mouthed ha and a hiss of indrawn breath |
 | **fedi** | Core | R | play (participant / game). Does not guarantee ending. If the game is not specified, silo can be filled. | — |
 | **pehi** | Core | R | kill (killer / deceased). Death is established. Cause of death does not automatically equal intentional killing. | Marquesan pehi |
+| **kosanpehi** | Extended | N | Murderer in the case at hand, a person who intentionally and unlawfully killed someone. | kosa crime + pehi kill |
 | **kewa** | Core | N | fight (combatant). Does not guarantee winning. Opponent is different from companion. | Mapudungun kewa |
 | **hika** | Core | R | hit (striker or object hit / target). Must hit. Does not require intention. | Modern Hebrew hika |
 | **layu** | Core | R | hunt (hunter / prey target). Does not guarantee capture. Concept item usable for species not yet found. | — |
@@ -1386,6 +1395,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **hole** | Extended | R | chase (chaser / chased object). No guarantee of catching up. Different from follow. | Yuwana hole |
 | **mame** | Extended | R | defend (defender / object defended). Taking defensive action against a threat, no guarantee of holding. | — |
 | **mofa** | Extended | R | imitate (imitator / prototype). No guarantee of realism. Copying finished product uses hafo. | Mandarin 模仿 (drop final ŋ) |
+| **kipo** | Extended | N>N | Imitation (model class / item). Made to imitate that kind. No particular original is required. It may also be a member of the class. | Cue · English copy |
 | **toki** | Extended | N | dive (diver). Entering underwater. No requirement for long stay. | — |
 | **seso** | Extended | R | weave (weaver / fabric). Quantify unfinished fabric inside the progressive. Use misu for the yarn. | — |
 | **dali** | Extended | R | bake (baker / heat-exposed ingredient). Implementing baking, no guarantee of being fully cooked. Different from general cooking. | Takia -dali |
@@ -1404,7 +1414,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **lakingohu** | Extended | N>e>p | become (property / experiencer). Change from not having a property to having it, distinct from acquiring an object. | laki acquire a status + gohu state |
 | **duwansehe** | Extended | R | happen to (event / subject). Does not presuppose damage or intent. | duwa change + sehe theme |
 
-### Language, knowledge and culture（56）
+### Language, knowledge and culture（57）
 
 | Word | Level | Type | Definition and arguments | Mnemonic |
 |---|---|---|---|---|
@@ -1417,6 +1427,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **tuha** | Core | N | image | Mandarin 图画 (tʰ→t, x→h, ua→a) · Related · tuhanyo cinema |
 | **guku** | Core | N | statue. Counted as an independent sculpture, distinct from the object depicted. | — |
 | **fisu** | Core | N | story | — |
+| **fobi** | Extended | e>p>p | In the story (narrative / content). The content holds within the narrative. Its truth outside the story is left open. | Cue · English fable |
 | **kisi** | Core | N | pray (prayer). Does not guarantee fulfillment. Object and wish stated separately. | — |
 | **suso** | Core | N | game. Game activity, game rule system specified separately. | Related · lagansuso sport, susonfiwe competition |
 | **lupe** | Core | N | news | — |

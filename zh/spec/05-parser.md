@@ -36,6 +36,8 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 
 `L.signature(s)` 返回 flat 数组。`L.codes` 提供解释码及可用模板。`L.unpack(pack)` 展开词包。`L.dictionary(entries,{mods,strict})` 产生 Map，含 mods、strict、available，各记录有 entry、sig、enabled、instances、template、value。value 是可调用值，交换数据用词条本身。`L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` 用法如上。`L.counting(ast,d)` 只规整数词中心。`L.elaborate(ast,d)` 自底向上处理各组，按 fold 归并同组实参，给连续比较和共享主项分配参数位置，并根据登记签名补入存在量词和目标描述。网页与 CLI JSON 在分组变化时另列 semanticTree，展示该树的前缀表示。补入词取原参数末端的零宽位置，原文、口语和句法树不变。运行参数不改变原 AST。API 的 alternate 只分配角色，模组另由 d 明确启用。
 
+语义预处理 L.elaborate 在性质受一元命题算子修饰的组上标记 pointwise: true。它不改动源码位置或句法树。
+
 `S.parseDetails(source)` 返回 {ast,brackets}。ast 与 `S.parse(source)` 相同。brackets.prefix 依次列出触发句首回括的 ni 起点，brackets.suffix 按从内向外的闭合次序列出在句末补闭的 na 起点。位置均相对于输入分句，按 UTF-16 从零计。brackets.restored 只补两端的分组标记，保留原有的紧缩、名字和引文。补出的 na 不占用原文偏移。回括组从首个记号开始，到触发的 ni 结束。网页、CLI 的 JSON 和逐词用例数据在有省略时包含按句排列的 brackets 数组。
 
 **文本转换**　S.spell 的 mode 取 written 或 oral。S.frameOf(value,role,oral=true) 接受 text、name、loan。书写模式把名称展开为 famo，规范拼写借词可用 nua「…」。口语模式在能逐字还原时优先使用两拍短式，其余合音系的词体用 no 长式。值中实际含有空格时走原样引用。原样引文界标不足时保留书面引文。

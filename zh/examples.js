@@ -406,7 +406,30 @@
     ["相邻比较，先小于等于再小于","tame seyu fagi dasi kayo","多项组合"],
     ["三项两两不同","tame teyo fagi kayo","多项组合"],
     ["列举集合并数元素","tame sayo fagi kayo ni sulo ni losa kayo","多项组合"],
-    ["三项相等","fagi losa na tame sado tame ni na sahu tayu fagi","多项组合"]
+    ["三项相等","fagi losa na tame sado tame ni na sahu tayu fagi","多项组合"],
+    ["同一次开箱的工具和地点","wi mumu bobe ni meba fubu belo ni meba fudo kowa","实例与计数"],
+    ["有意开箱","wi mumu bobe ni fohi mumo","实例与计数"],
+    ["开箱恰好两次","wi mumu bobe ni gami ni fagi mahe","实例与计数"],
+    ["我看见一位前总统","wi poda bopiumese","修饰与比较"],
+    ["有位前总统在睡觉","bopi mese ni biye","修饰与比较"],
+    ["现在没有总统在睡觉了","bopi biye ni mese","修饰与比较"],
+    ["我看见一位曾任总统的人","wi poda na bopi febi","修饰与比较"],
+    ["我看见你认为是总统的人","wi poda na bopi na yu luda","修饰与比较"],
+    ["我曾看见的一个对象正在睡觉","wi poda ni febi ni biye","修饰与比较"],
+    ["有一只猫按猫的标准算小，正在睡觉","gatu kapi tila ni biye","修饰与比较"],
+    ["这人按医生的标准表现得好","bobe na mopa kado kasu","修饰与比较"],
+    ["这是一位优秀的医生","bobe na mopa kapi na kasu fefe","修饰与比较"],
+    ["这个比那个小","bobe na tila degi ni belo","修饰与比较"],
+    ["最大者只有一只","gatu depo desa ni fako mahe","修饰与比较"],
+    ["最大者中恰有一只在睡觉","gatu depo desa ni fako ni biye","修饰与比较"],
+    ["有只最小的猫在睡觉","gatu depo na tila degi ni ni biye","修饰与比较"],
+    ["人们称这人为医生","bobe na mopa piba","修饰与比较"],
+    ["这人有医生的正式头衔","bobe na mopa titu","修饰与比较"],
+    ["这人冒充医生","bobe na mopa boga","修饰与比较"],
+    ["这人是疑似凶手","bobe na kosanpehi duba","修饰与比较"],
+    ["我看见一把不是真枪的仿制枪","wi poda na na gike kipo ni bewi gike","修饰与比较"],
+    ["这个故事里有猫睡觉","bobe fobi na gatu biye","修饰与比较"],
+    ["在这个故事里我是医生","wi na mopa na bobe fobi","修饰与比较"]
   ];
   if(typeof module==='object') module.exports=examples;
   else root.SuliExamples=examples;

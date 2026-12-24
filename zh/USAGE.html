@@ -136,6 +136,8 @@
 <tr><td>tife</td><td>flip</td><td>wi na poda tife ni yu</td><td>poda°(yu°, wi°)</td></tr>
 <tr><td>sise</td><td>complement</td><td>bobe na mela sise</td><td>¬(mela°(bobe°))</td></tr>
 <tr><td>fike</td><td>restrictRel</td><td>na fama fike dofi na dagi tomi ni ni tehu mamo</td><td>∀x1:e.(((fama°(x1) ∧ ∃x2:e.((dagi°(x2) ∧ dofi°(x1, x2)))) → mamo°(x1)))</td></tr>
+<tr><td>kapi</td><td>and($1($3),@kado($1,$2,$3))</td><td>gatu kapi tila ni biye</td><td>∃x1:e.(((gatu°(x1) ∧ kado°(λx2:e.(⟨gatu°(x2)⟩), λx3:e.(⟨tila°(x3)⟩), x1)) ∧ biye°(x1)))</td></tr>
+<tr><td>depo</td><td>restrictRel($1,flip($2),none($1),$3)</td><td>gatu depo desa ni biye</td><td>∃x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ desa°(x2, x1))))) ∧ biye°(x1)))</td></tr>
 <tr><td>taso</td><td>unionProp</td><td>wi na ye taso pifi</td><td>(ye°(wi°) ∨ pifi°(wi°))</td></tr>
 <tr><td>bewi</td><td>diffProp</td><td>wi na ye bewi pifi</td><td>(ye°(wi°) ∧ ¬(pifi°(wi°)))</td></tr>
 <tr><td>kahu</td><td>relAnd</td><td>wi na guhe kahu puti ni yu</td><td>(guhe°(wi°, yu°) ∧ puti°(wi°, yu°))</td></tr>
@@ -507,6 +509,7 @@
 <tr><td>saba</td><td>-</td><td>「fefo」 saba</td><td>saba°(Text(&quot;fefo&quot;))</td></tr>
 <tr><td>famo</td><td>-</td><td>「Pome」 famo</td><td>famo°(Text(&quot;Pome&quot;))</td></tr>
 <tr><td>fusa</td><td>-</td><td>bobe fusa 「Luma」</td><td>fusa°(bobe°, Text(&quot;Luma&quot;))</td></tr>
+<tr><td>piba</td><td>-</td><td>bobe na mopa piba</td><td>piba°(λx1:e.(⟨mopa°(x1)⟩), bobe°)</td></tr>
 <tr><td>defo</td><td>-</td><td>bobe defo 「Luma」 na 「Suli」 famo</td><td>defo°(bobe°, Text(&quot;Luma&quot;), famo°(Text(&quot;Suli&quot;)))</td></tr>
 <tr><td>sila</td><td>-</td><td>mela sila</td><td>sila°(λx1:e.(⟨mela°(x1)⟩))</td></tr>
 <tr><td>moyu</td><td>-</td><td>poda moyu</td><td>moyu°(λx1:e.(λx2:e.(⟨poda°(x1, x2)⟩)))</td></tr>
@@ -666,6 +669,8 @@
 <tr><td>fuge</td><td>-</td><td>bobe fuge</td><td>fuge°(bobe°)</td></tr>
 <tr><td>pifi</td><td>-</td><td>bobe pifi</td><td>pifi°(bobe°)</td></tr>
 <tr><td>mopa</td><td>-</td><td>bobe mopa</td><td>mopa°(bobe°)</td></tr>
+<tr><td>boga</td><td>-</td><td>bobe na mopa boga</td><td>boga°(λx1:e.(⟨mopa°(x1)⟩), bobe°)</td></tr>
+<tr><td>titu</td><td>-</td><td>bobe na bopi titu</td><td>titu°(λx1:e.(⟨bopi°(x1)⟩), bobe°)</td></tr>
 <tr><td>kaho</td><td>-</td><td>bobe kaho</td><td>kaho°(bobe°)</td></tr>
 <tr><td>lese</td><td>-</td><td>bobe lese</td><td>lese°(bobe°)</td></tr>
 <tr><td>lesenye</td><td>-</td><td>bobe lesenye</td><td>lesenye°(bobe°)</td></tr>
@@ -941,6 +946,7 @@
 <tr><td>huwe</td><td>-</td><td>bobe huwe</td><td>huwe°(bobe°)</td></tr>
 <tr><td>kuma</td><td>-</td><td>bobe kuma</td><td>kuma°(bobe°)</td></tr>
 <tr><td>desa</td><td>-</td><td>bobe desa belo</td><td>desa°(bobe°, belo°)</td></tr>
+<tr><td>degi</td><td>-</td><td>wi na tila degi ni yu</td><td>degi°(λx1:e.(⟨tila°(x1)⟩), wi°, yu°)</td></tr>
 <tr><td>dowe</td><td>-</td><td>bobe dowe wi</td><td>dowe°(bobe°, wi°)</td></tr>
 <tr><td>siho</td><td>-</td><td>bobe siho</td><td>siho°(bobe°)</td></tr>
 <tr><td>miwa</td><td>-</td><td>bobe miwa</td><td>miwa°(bobe°)</td></tr>
@@ -1015,6 +1021,7 @@
 <tr><td>layo</td><td>-</td><td>bobe layo</td><td>layo°(bobe°)</td></tr>
 <tr><td>biwo</td><td>-</td><td>bobe biwo</td><td>biwo°(bobe°)</td></tr>
 <tr><td>fefe</td><td>-</td><td>luhi fefe wi</td><td>fefe°(λx1:e.(⟨luhi°(x1)⟩), wi°)</td></tr>
+<tr><td>kado</td><td>-</td><td>bobe na mopa kado kasu</td><td>kado°(λx1:e.(⟨mopa°(x1)⟩), λx2:e.(⟨kasu°(x2)⟩), bobe°)</td></tr>
 <tr><td>bama</td><td>-</td><td>wo bama na fagi limo</td><td>∃x1:e.((wo°(x1) ∧ bama°(x1, kilograms(2))))</td></tr>
 <tr><td>safe</td><td>-</td><td>wi safe gumi</td><td>∃x1:e.((gumi°(x1) ∧ safe°(wi°, x1)))</td></tr>
 <tr><td>meyunbama</td><td>-</td><td>gumi meyunbama na sihi mula</td><td>∃x1:e.((gumi°(x1) ∧ meyunbama°(x1, meters(10))))</td></tr>
@@ -1109,6 +1116,7 @@
 <tr><td>guhe</td><td>-</td><td>bobe guhe belo</td><td>guhe°(bobe°, belo°)</td></tr>
 <tr><td>tosu</td><td>-</td><td>bobe tosu belo</td><td>tosu°(bobe°, belo°)</td></tr>
 <tr><td>luda</td><td>-</td><td>wi luda na wi mamo</td><td>luda°(wi°, ⟨mamo°(wi°)⟩)</td></tr>
+<tr><td>duba</td><td>-</td><td>bobe na kosanpehi duba</td><td>duba°(⟨kosanpehi°(bobe°)⟩)</td></tr>
 <tr><td>ludanfolo</td><td>-</td><td>wi ludanfolo yu</td><td>ludanfolo°(wi°, yu°)</td></tr>
 <tr><td>tahu</td><td>-</td><td>wi tahu na wi mamo</td><td>tahu°(wi°, ⟨mamo°(wi°)⟩)</td></tr>
 <tr><td>temo</td><td>-</td><td>wi temo na wi mamo</td><td>temo°(wi°, ⟨mamo°(wi°)⟩)</td></tr>
@@ -1275,6 +1283,7 @@
 <tr><td>hasa</td><td>-</td><td>bobe hasa</td><td>hasa°(bobe°)</td></tr>
 <tr><td>fedi</td><td>-</td><td>bobe fedi wi</td><td>fedi°(bobe°, wi°)</td></tr>
 <tr><td>pehi</td><td>-</td><td>bobe pehi wi</td><td>pehi°(bobe°, wi°)</td></tr>
+<tr><td>kosanpehi</td><td>-</td><td>bobe na kosanpehi duba</td><td>duba°(⟨kosanpehi°(bobe°)⟩)</td></tr>
 <tr><td>kewa</td><td>-</td><td>bobe kewa</td><td>kewa°(bobe°)</td></tr>
 <tr><td>hika</td><td>-</td><td>bobe hika wi</td><td>hika°(bobe°, wi°)</td></tr>
 <tr><td>layu</td><td>-</td><td>bobe layu wi</td><td>layu°(bobe°, wi°)</td></tr>
@@ -1337,6 +1346,7 @@
 <tr><td>hole</td><td>-</td><td>bobe hole wi</td><td>hole°(bobe°, wi°)</td></tr>
 <tr><td>mame</td><td>-</td><td>bobe mame wi</td><td>mame°(bobe°, wi°)</td></tr>
 <tr><td>mofa</td><td>-</td><td>bobe mofa wi</td><td>mofa°(bobe°, wi°)</td></tr>
+<tr><td>kipo</td><td>-</td><td>wi poda na gike kipo</td><td>∃x1:e.((kipo°(λx2:e.(⟨gike°(x2)⟩), x1) ∧ poda°(wi°, x1)))</td></tr>
 <tr><td>toki</td><td>-</td><td>bobe toki</td><td>toki°(bobe°)</td></tr>
 <tr><td>seso</td><td>-</td><td>bobe seso wi</td><td>seso°(bobe°, wi°)</td></tr>
 <tr><td>dali</td><td>-</td><td>bobe dali wi</td><td>dali°(bobe°, wi°)</td></tr>
@@ -1367,6 +1377,7 @@
 <tr><td>tuha</td><td>-</td><td>bobe tuha</td><td>tuha°(bobe°)</td></tr>
 <tr><td>guku</td><td>-</td><td>bobe guku</td><td>guku°(bobe°)</td></tr>
 <tr><td>fisu</td><td>-</td><td>bobe fisu</td><td>fisu°(bobe°)</td></tr>
+<tr><td>fobi</td><td>-</td><td>bobe fobi na gatu biye</td><td>fobi°(bobe°, ⟨∃x1:e.((gatu°(x1) ∧ biye°(x1)))⟩)</td></tr>
 <tr><td>kisi</td><td>-</td><td>bobe kisi</td><td>kisi°(bobe°)</td></tr>
 <tr><td>suso</td><td>-</td><td>bobe suso</td><td>suso°(bobe°)</td></tr>
 <tr><td>lupe</td><td>-</td><td>bobe lupe</td><td>lupe°(bobe°)</td></tr>

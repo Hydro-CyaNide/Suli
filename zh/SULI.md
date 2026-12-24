@@ -28,7 +28,7 @@ hoti biye.                       它在睡觉。
 
 **记法**　w 为词形，id 为解释码或元语言标识符。φ、ψ 为命题，A、B 常为性质，H 为中心项，D 为实例描述。≔ 给出定义，≡ 表示释义等价，⇒ 表示构造步骤。逻辑式供阅读，登记时使用 §7 的输入语法。模板中的 X、Y、Z 对应展平后的前三项。绑定变量按 α 改名等价。
 
-内置实词 1542，普通 1211，特殊 331，解释码 334，例句与语篇 265。 可选词包不计入内置词表。
+内置实词 1553，普通 1220，特殊 333，解释码 334，例句与语篇 288。 可选词包不计入内置词表。
 
 ## 1　音系与词形
 
@@ -211,6 +211,21 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    槽 e，实际 Q，本组填
 ~~~
 
 依次检查每个槽。匹配则用普通应用，缺参数形成部分应用。e 槽量词提升仅在本组剩余签名恰为 [p] 时允许，按参数序号由小到大套在外层，第一个量词辖域最大。提升不越过已组成的内层命题。显式换序用 `tife` 或 `tete`。元语言内部直接按声明精确匹配，不自动提升。另一个受限转换是 §3.4 的实例槽。
+
+**命题算子修饰性质**　同一组恰有一个参数 P 和一个中心 F。若两项的剩余签名在未登记词推断前已能分别确定为 N 与 p→p，P F 得到性质 λx.F(P(x))。P 和 F 均可为组。对对象求值时先在外层固定 x，再进入 F 的时间或转述语境。绑定使用独立的内部位置，不能被词典中的语境键覆盖。此转换只在表层组使用，不改变句法树，不从待推断的借词倒猜类型，不能把所得 N 单独当作完整陈述。
+
+~~~text
+bopi mese                 λx.NoLonger(President(x))
+bopi na wi luda           λx.Believe(I, President(x))
+wi poda ni febi           λx.Past(See(I,x))
+wi poda bopiumese         ∃x(NoLonger(President(x)) ∧ See(I,x))
+~~~
+
+bopi febi 容许现在仍在任。bopi mese 以先前在任为背景，断言现已不在任。bopi febi ni bewi bopi 明说曾任且现不任。bopi mese ni biye 修饰身份，bopi biye ni mese 作用于整个睡觉命题。对未知类型的借词可以显式写 hoti tete na na hoti aSushi ni mese。
+
+**评价与排序**　C kado D 按类别 C 的相关标准以 D 评价对象。C kapi D 还要求属于 C。类内评价可改变尺度阈值或评价方面。D degi 比较两项在 D 方向上的程度，不断言任一项满足 D。fefe 提高正级标准。尺度和可比性由模型提供。C depo R 选出 C 中没有同类 y 按严格关系 R 排在它前面的成员，等价于 C fike na R tife ni na C sole。允许同分。偏序只保证极大，唯一指称另用 gaya。
+
+**身份与叙事**　piba 表示称呼，titu 表示名分，boga 要求无该身份且有意冒充。仿制品 P kipo 可以也是 P，严格排除用 P kipo ni bewi P。duba 表示有具体理由怀疑，未断言内容的真假。fobi 的第二项是故事内的命题，内部量词不对现实作相同的存在承诺。这些普通词的语义约束由模型给出。
 
 **同组多项。** 只合并本组直接中心收到的参数。A V B C 按 A、B、C 的次序处理。外组可以继续应用所得的性质或关系。sala 要求所有命题成立，boma 要求至少一个成立。合取按语序传递回指，析取的分支互相隔离。
 
@@ -539,7 +554,7 @@ na biye duwo ni goko                  类型不合，not 需要 p
 
 普通词提供性质、关系或输出值，特殊词由定义改变绑定、作用域、语境或表示方式。判别依据是组合语义。以代词为例，bobe 和 belo 由模型给出语境近指和远指对象，按普通 e 词处理。wi 和 yu 在交际中读取话轮角色，hoti 等读取局部绑定或语篇先行词，分别有专门定义。同为 e 并不要求相同的取值过程。
 
-词典按语义领域编排，学习索引将普通词分为基础、扩展与术语接口。基础 600 项、扩展 609 项、术语接口 2 项。所有层都能独立进入相同的组和实例构造。未登记的合法形不自动取得任何义项。
+词典按语义领域编排，学习索引将普通词分为基础、扩展与术语接口。基础 600 项、扩展 618 项、术语接口 2 项。所有层都能独立进入相同的组和实例构造。未登记的合法形不自动取得任何义项。
 
 **数据合同**
 
@@ -710,6 +725,8 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 `S.tokenize(source)`、`S.parse(source)`、`S.tree(ast)`、`S.spell(ast,nested=false,mode='written')`、`S.quoted(value)`、`S.spoken(value)`、`S.sentences(text)`、`S.records(text)`。独立感叹短式在 S.sentences 中保留末标点，在 S.tokenize 中还原为对应的长式。AST 的 start、end 是相对当前输入的 UTF-16 半开区间 [start,end)，起点从零计。单项组折叠后取子项范围。错误 offset 从零计，报错位置显示为 offset+1。规范写回按参数一、中心、其余参数排序，嵌套 apply 显式包 na…ni。比较改写前后的树时忽略偏移和原空白。
 
 `L.signature(s)` 返回 flat 数组。`L.codes` 提供解释码及可用模板。`L.unpack(pack)` 展开词包。`L.dictionary(entries,{mods,strict})` 产生 Map，含 mods、strict、available，各记录有 entry、sig、enabled、instances、template、value。value 是可调用值，交换数据用词条本身。`L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` 用法如上。`L.counting(ast,d)` 只规整数词中心。`L.elaborate(ast,d)` 自底向上处理各组，按 fold 归并同组实参，给连续比较和共享主项分配参数位置，并根据登记签名补入存在量词和目标描述。网页与 CLI JSON 在分组变化时另列 semanticTree，展示该树的前缀表示。补入词取原参数末端的零宽位置，原文、口语和句法树不变。运行参数不改变原 AST。API 的 alternate 只分配角色，模组另由 d 明确启用。
+
+语义预处理 L.elaborate 在性质受一元命题算子修饰的组上标记 pointwise: true。它不改动源码位置或句法树。
 
 `S.parseDetails(source)` 返回 {ast,brackets}。ast 与 `S.parse(source)` 相同。brackets.prefix 依次列出触发句首回括的 ni 起点，brackets.suffix 按从内向外的闭合次序列出在句末补闭的 na 起点。位置均相对于输入分句，按 UTF-16 从零计。brackets.restored 只补两端的分组标记，保留原有的紧缩、名字和引文。补出的 na 不占用原文偏移。回括组从首个记号开始，到触发的 ni 结束。网页、CLI 的 JSON 和逐词用例数据在有省略时包含按句排列的 brackets 数组。
 
@@ -1176,7 +1193,7 @@ hubanhuhi hubanlusi hubansuso sigenkewi lusinwa lusinloyo bowonmeki hubanbowo ma
 pofanye mabankila paganmowi pawanmowi kalanya paganpawa mekanmowi mekanwa pihundoye pagandoye
 kakindoye gidenlowe doyenpihu doyensape mamonwa mamonyo mamonfufi lelinmamo luhinsofo lomunmeki
 gulankala kalangula mamonguyo luhinguyo pagansatanwa lolanyo mamonkala mohankala kalanfolo kalansefu
-femansefu mamonhada hadanwa
+femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi
 ~~~
 
 术语接口
@@ -1250,7 +1267,7 @@ sude	p>p>p	unless	真值与同一性	A 除非 B，若非 B 则 A						条件组 
 muli	p>p>p	counter	真值与同一性	反事实条件，若 A 本会 B						条件组 u–i
 ~~~
 
-### B.5　性质与关系操作（14）
+### B.5　性质与关系操作（16）
 
 ~~~text
 fupe	N>N>N	intersect	性质与关系操作	同时具有两种性质						—
@@ -1262,6 +1279,8 @@ bupu	e>R>e>p	share	性质与关系操作	同一主项分别满足各组关系和
 tife	R>R	flip	性质与关系操作	互换二元关系的两个论元						—
 sise	N>N	complement	性质与关系操作	性质的补集						—
 fike	N>R>Q>N	restrictRel	性质与关系操作	限定 A，A 与量化对象存在指定关系						—
+kapi	N>N>N	-	性质与关系操作	类内评价（类别／评价性质／对象）。属于该类，并按该类标准符合给定性质。	logic	and($1($3),@kado($1,$2,$3))				ka 同 kado，另要求属于该类
+depo	N>R>N	-	性质与关系操作	类内居首（类别／严格优先关系／对象）。属于该类，且该类中没有排在它前面的成员。允许并列。	logic	restrictRel($1,flip($2),none($1),$3)				de 同 desa、degi，取居首者
 taso	N>N>N	unionProp	性质与关系操作	两种性质至少满足一种						—
 bewi	N>N>N	diffProp	性质与关系操作	满足前一性质但不满足后一性质						—
 kahu	R>R>R	relAnd	性质与关系操作	同一对对象同时满足两个关系						—
@@ -1643,7 +1662,7 @@ kowa	e	-	对象与处所指示	此地，取当前近指地点，非说者身份	
 suho	e	-	对象与处所指示	彼地，取当前远指地点，非运动目标						对照 · kowa 这里，suho 那里
 ~~~
 
-### B.24　引用、名称与概念（13）
+### B.24　引用、名称与概念（14）
 
 ~~~text
 powa	N	-	引用、名称与概念	名称，作为名称使用的符号形式，与所指分开						同根 · hubanpowa 账号，powanheko 用户名
@@ -1652,6 +1671,7 @@ pima	N	-	引用、名称与概念	文本，符号序列，按内容分辨，区�
 saba	e>e	-	引用、名称与概念	文本码点数，文本 → Unicode 码点数，不按字形计						—
 famo	e>e	-	引用、名称与概念	名称所指，名称文本 → 语境唯一所指，重名须先消歧						—
 fusa	R	-	引用、名称与概念	名为（对象／名称文本）。具有名称。不表示命名事件。						—
+piba	N>N	-	引用、名称与概念	被称作（类别／对象）。被人以该类别称呼或介绍，不承诺分类正确，也不自带讽刺。						pi 联想 pima（文本），留意称呼
 defo	e>e>e>p	-	引用、名称与概念	在某语言中名为（对象／名称文本／语言）。指定语言下成立。与fusa保持前两项一致。						—
 sila	N>e	-	引用、名称与概念	性质概念，性质 → 概念对象，不给出该性质的实例						—
 moyu	R>e	-	引用、名称与概念	关系概念，二元关系 → 概念对象，不断言关系成立						—
@@ -1803,7 +1823,7 @@ bato	N	-	时间空间与事件结构	共同实施，同一活动中有协同参�
 lowa	N	-	时间空间与事件结构	终点已达，同一实例实际达到其内在终点						—
 ~~~
 
-### B.29　人物、亲属与社会关系（41）
+### B.29　人物、亲属与社会关系（43）
 
 ~~~text
 ye	N	-	人物、亲属与社会关系	人，按个体计，区别群体						同根 · lesenye 家人，peyonye 音乐家
@@ -1816,6 +1836,8 @@ ladi	N	-	人物、亲属与社会关系	家长，有家长身份的人，含承�
 fuge	N	-	人物、亲属与社会关系	学生，具有学习者身份的人						—
 pifi	N	-	人物、亲属与社会关系	教师，以教学为职责的人						—
 mopa	N	-	人物、亲属与社会关系	医生，以诊疗为职业的人						—
+boga	N>N	-	人物、亲属与社会关系	冒充（身份／冒充者）。没有该身份却有意使人误认自己具有它。不要求欺骗成功。						联想 · 英语 bogus
+titu	N>N	-	人物、亲属与社会关系	名义上（身份／持有者）。依制度或声明有该名分或头衔，履职情况另述。						联想 · 拉丁语 titulus
 kaho	N	-	人物、亲属与社会关系	工人，从事相关生产劳动的人						—
 lese	N	-	人物、亲属与社会关系	家庭，由家庭关系联结的成员整体，区别单个家人						同根 · lesenye 家人
 lesenye	N	-	人物、亲属与社会关系	家人，按家庭成员个体计，区别家庭整体						lese家庭＋ye人
@@ -2066,7 +2088,7 @@ kobuntowa	R	-	语言、符号与交流	讨论（参与者／议题），交换�
 kobunfahi	N	-	语言、符号与交流	意见分歧，对同一问题持有不相容意见的情况。						kobu思考＋fahi分开
 ~~~
 
-### B.34　属性、尺度与颜色（114）
+### B.34　属性、尺度与颜色（116）
 
 ~~~text
 biga	N	-	属性、尺度与颜色	大（对象）。尺度高于语境基准。不直接表示多数。						英语 big（ɪ→i，补 a）
@@ -2096,6 +2118,7 @@ sogo	N	-	属性、尺度与颜色	白（对象）。呈白色。不等于明亮�
 huwe	N	-	属性、尺度与颜色	灰色（物体）。呈灰色						联想 · 汉语灰
 kuma	N	-	属性、尺度与颜色	黑（对象）。呈黑色。不等于黑暗。						Gawwada kuma
 desa	R	-	属性、尺度与颜色	更大（较大者／较小者）。同一尺度严格超过。两者都高也可能不等高。						同根 · wondesa 洪水，kasundesa 更好
+degi	N>R	-	属性、尺度与颜色	更（可分程度的性质／前项／后项）。沿该性质的方向前项严格超过后项。两者都可未达到通常标准。						de 同 desa，比较程度
 dowe	R	-	属性、尺度与颜色	远（对象甲／对象乙）。距离高于语境标准。中间距离可两者皆非。						同根 · dowenbama 距离为，dowenhala 英里
 siho	N	-	属性、尺度与颜色	干燥（对象）。含水量低。干燥过程用变干。						—
 miwa	N	-	属性、尺度与颜色	圆的（对象）。轮廓近圆。不要求是数学圆。						—
@@ -2170,6 +2193,7 @@ kase	N	-	属性、尺度与颜色	慷慨（人）。有乐于给予的倾向。�
 layo	N	-	属性、尺度与颜色	残忍（人）。有施加痛苦的倾向。不要求此刻正在伤害。						—
 biwo	N	-	属性、尺度与颜色	孤独（感受者）。感到孤独。不要求独处。						—
 fefe	N>e>p	-	属性、尺度与颜色	很（可分程度的性质／对象）。对象具备该性质且程度显著超过语境标准。						联想 · 汉语「非常」的起音重叠
+kado	N>N>N	-	属性、尺度与颜色	按类别评价（参照类别／评价性质／对象）。按该类相关方面和标准符合该性质，不要求对象属于该类。						ka 提示类别，与 kapi 成对
 bama	R	-	属性、尺度与颜色	量值为（被量对象／数值或带单位的量）。尺度由语境或量纲指定，成员个数优先用 loma。						联想 · 汉语「码」作计量单位
 safe	R	-	属性、尺度与颜色	测量（测量者／测量对象）。按尺度测定，不保证准确，量值另述。						联想 · 汉语「算」和「分」的起音
 meyunbama	R	-	属性、尺度与颜色	长度为（对象／长度量）。测量空间延展，区别时间长短。						meyu长＋bama量值为
@@ -2249,7 +2273,7 @@ liya	R	-	活动与姿态	建造（建造者／所建对象）。结构性营造�
 giwa	R	-	活动与姿态	借入（借入者／借入物）。暂时取得，负有归还义务。						—
 ~~~
 
-### B.37　感知、认知与态度（25）
+### B.37　感知、认知与态度（26）
 
 ~~~text
 lowi	R	-	感知、认知与态度	看向（观察者／目标）。有主动定向行为，不保证看见。目标不一定可见。						联想 · 英语 look 开头的 lo，眼睛看向目标
@@ -2267,6 +2291,7 @@ kupi	R	-	感知、认知与态度	学习（学习者／内容）。有学习过�
 guhe	R	-	感知、认知与态度	认识（认识者／人）。具有人际熟识。不等于知道关于此人的命题。						同根 · hekonguhe 识别，guhenheko 验证码
 tosu	R	-	感知、认知与态度	等待（等候者／所等对象）。不保证出现。和等候时长分开。						哈萨克语 tosu
 luda	e>p>p	-	感知、认知与态度	相信（相信者／所信命题）。不保证命题为真。不等于有证据。						—
+duba	p>p	-	感知、认知与态度	疑似（命题）。语境中的判断者有具体理由怀疑该命题成立，不承诺其真假。						联想 · 英语 dubious
 ludanfolo	R	-	感知、认知与态度	信赖（信赖者／依靠的人或系统），期待对方可靠，不等于相信一句话。						luda相信＋folo保管
 tahu	e>p>p	-	感知、认知与态度	知道（知情者／所知命题）。真值为词义要求，解析器未强制。区别认识某人。						印尼语 tahu
 temo	e>p>p	-	感知、认知与态度	希望（希望者／期望内容）。不保证有实现意愿。区别预期。						—
@@ -2421,7 +2446,7 @@ potonseda	N	-	时间与周期	持续很短（实例），相对于语境中的�
 sedanlama	N	-	时间与周期	时段，起止之间的一段时间，不指其中某一点。						seda时长＋lama发生区间
 ~~~
 
-### B.41　动作与变化（92）
+### B.41　动作与变化（94）
 
 ~~~text
 paho	R	-	动作与变化	接触（接触者／所触物）。已发生接触。不要求有意或感知。						—
@@ -2437,6 +2462,7 @@ tebu	R	-	动作与变化	踢（踢者／被踢物）。要求脚部触及对象�
 hasa	N	-	动作与变化	呼吸（呼吸者）。不要求一次完整周期。一次吸气或呼气须另说。						拟声联想 · 张口哈气，吸气时轻轻嘶一声
 fedi	R	-	动作与变化	玩（参与者／游戏）。不保证结束。不指定游戏可填silo。						—
 pehi	R	-	动作与变化	杀死（致死者／死亡者）。死亡成立。死因不自动等于故意杀害。						Marquesan pehi
+kosanpehi	N	-	动作与变化	凶手，实施相关故意非法杀人行为的人。区别一般的致死者。						kosa 罪行 + pehi 杀死
 kewa	N	-	动作与变化	搏斗（参战者）。不保证获胜。对手不同于同伴。						Mapudungun kewa
 hika	R	-	动作与变化	击中（命中者或物／目标）。必须命中。不要求有意。						Modern Hebrew hika
 layu	R	-	动作与变化	狩猎（猎取者／猎物目标）。不保证捕获。针对尚未找到的种类可用概念项。						—
@@ -2499,6 +2525,7 @@ fusi	R	-	动作与变化	逃离（逃离者／来源地点）。离开来源，�
 hole	R	-	动作与变化	追逐（追逐者／追逐目标）。不保证追上。区别跟随。						Yuwana hole
 mame	R	-	动作与变化	保卫（防守者／防守对象）。针对威胁采取防御，不保证守住。						—
 mofa	R	-	动作与变化	模仿（模仿者／原型）。不保证逼真。复制成品另用hafo。						汉语 模仿（略尾 ŋ）
+kipo	N>N	-	动作与变化	仿制（原型类别／物件）。按该类仿造或模拟，不要求有特定原件，也不排除属于该类。						联想 · 英语 copy
 toki	N	-	动作与变化	潜入水中（潜入者）。进入水下。不要求长期停留。						—
 seso	R	-	动作与变化	编织（编织者／织物）。尚未成形的织物可在进行体内量化，纱线另用 misu。						—
 dali	R	-	动作与变化	烘烤（烘烤者／受热食材）。实施烘烤，不保证熟透。区别一般烹调。						Takia -dali
@@ -2518,7 +2545,7 @@ lakingohu	N>e>p	-	动作与变化	变得（性质／经历者），从不具备�
 duwansehe	R	-	动作与变化	发生在…身上（事态／涉及者），不预设受损或有意。						duwa变化＋sehe主题
 ~~~
 
-### B.42　语言知识与文化（56）
+### B.42　语言知识与文化（57）
 
 ~~~text
 pofu	e>e>e>p	-	语言知识与文化	展示（展示者／展示物／受众）。使对象可供观察。不保证看见。						同根 · hubanpofu 发布
@@ -2530,6 +2557,7 @@ hiso	R	-	语言知识与文化	画出题材（画者／所画内容）。量化�
 tuha	N	-	语言知识与文化	图像						汉语 图画（tʰ→t，x→h，ua→a） · 同根 · tuhanyo 电影院
 guku	N	-	语言知识与文化	雕像，按独立造像计，区别表现对象						—
 fisu	N	-	语言知识与文化	故事						—
+fobi	e>p>p	-	语言知识与文化	故事中成立（叙事／内容）。内容在该叙事中成立，不断言它在现实中成立或不成立。						联想 · 英语 fable
 kisi	N	-	语言知识与文化	祈祷（祈祷者）。不保证应验。对象和愿望另述。						—
 suso	N	-	语言知识与文化	游戏，游戏活动，游戏规则体系另辨						同根 · lagansuso 体育运动，susonfiwe 比赛
 lupe	N	-	语言知识与文化	新闻						—

@@ -169,9 +169,16 @@
     const inferred=[], slots=new WeakMap(), expanded=new Set();
     function visit(ast,want,sentence) {
       let head=ast, args=[];
-      while(head.kind==='apply') {
+      while(head.kind==='apply'&&!head.pointwise) {
         args=head.args.concat(args);
         head=head.head;
+      }
+      // Keep the property's argument outside the operator's application.
+      if(head.pointwise){
+        visit(head.head,undefined,sentence);
+        visit(head.args[0],'N',sentence);
+        args.forEach((x,i)=>visit(x,i===0?'e':undefined,sentence));
+        return args.length===0?'N':args.length===1?'p':'?';
       }
       const entry=head.kind==='text'?{sig:['e']}:dict.get(head.text);
       if(entry?.enabled) expanded.add(head.text);
@@ -204,6 +211,17 @@
     const label = syntax.tree(ast.head);
     if((head.entry?.fold?.min===2 || head.entry?.op==='intersectMany') && args.length<2)
       throw Error(label+' 在同一组中至少需要两项');
+    if(ast.pointwise){
+      if(typeName(head.sig)!=='p>p'||args.length!==1||typeName(args[0].sig)!=='N')
+        throw Error(label+' 需要性质和一元命题算子');
+      // The referent belongs to the outer context, even under tense or report.
+      const value=x=>{
+        const tag=Symbol('subject');
+        const body=head.value(args[0].value(c=>meta.read(c,tag)));
+        return meta.under(body,c=>meta.push(c,[[tag,x(c)]]));
+      };
+      return {sig:['e','p'],value};
+    }
     const series=ast.head.series;
     if(!series)return combine(head,args,label);
     const {mode,sig,malformed}=series;
@@ -409,6 +427,10 @@
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
       const head=walk(a.head),args=a.args.map(walk);
+      // Lift only a complete group with both signatures known before inference.
+      if(head.sig?.join('>')==='p>p' && args.length===1 && args[0].sig?.join('>')==='e>p'){
+        return {ast:{...a,head:head.ast,args:[args[0].ast],pointwise:true},sig:['e','p']};
+      }
       // A lexical fold ends at its own group. Its result can still be applied.
       if(head.fold && args.length>=2){
         const by=head.fold.by;

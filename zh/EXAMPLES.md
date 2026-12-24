@@ -2695,3 +2695,235 @@ fagi losa na tame sado tame ni na sahu tayu fagi
 (losa fagi (sado tame tame) (tayu sahu fagi))
 ((2 = (1 + 1)) ∧ ((1 + 1) = (4 − 2)))
 ~~~
+
+## 实例与计数
+
+### 266　同一次开箱的工具和地点
+
+~~~text
+wi mumu bobe ni meba fubu belo ni meba fudo kowa
+补全分组　na na wi mumu bobe ni meba fubu belo ni meba fudo kowa
+(meba (meba (mumu wi bobe) fubu belo) fudo kowa)
+∃r1:e.(((mumu(r1, wi°, bobe°) ∧ fubu°(r1, belo°)) ∧ fudo°(r1, kowa°)))
+∃r1:e.(((mumu(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))) ∧ ∃r4:e.(fubu(r4, r1, ιv3:e.(∃r5:e.(belo(r5, v3)))))) ∧ ∃r6:e.(fudo(r6, r1, ιv4:e.(∃r7:e.(kowa(r7, v4)))))))
+~~~
+
+### 267　有意开箱
+
+~~~text
+wi mumu bobe ni fohi mumo
+补全分组　na wi mumu bobe ni fohi mumo
+(fohi (mumu wi bobe) mumo)
+∃r1:e.((mumu(r1, wi°, bobe°) ∧ mumo°(r1)))
+∃r1:e.((mumu(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))) ∧ ∃r4:e.(mumo(r4, r1))))
+~~~
+
+### 268　开箱恰好两次
+
+~~~text
+wi mumu bobe ni gami ni fagi mahe
+补全分组　na na wi mumu bobe ni gami ni fagi mahe
+(fagi (gami (mumu wi bobe)) mahe)
+语义输入　(leye (gami (mumu wi bobe)) fagi mahe)
+(card({x1 | (mumu(x1, wi°, bobe°) ∧ (x1 = x1))}) = 2)
+(card({x1 | (mumu(x1, ιv1:e.(∃r1:e.(wi(r1, v1))), ιv2:e.(∃r2:e.(bobe(r2, v2)))) ∧ (x1 = x1))}) = 2)
+~~~
+
+## 修饰与比较
+
+### 269　我看见一位前总统
+
+~~~text
+wi poda bopiumese
+(poda wi (mese bopi))
+语义输入　(poda wi (tomi (mese bopi)))
+∃x1:e.((PRE[@[Prior(S)](bopi°(x1))](@[S](¬(bopi°(x1)))) ∧ poda°(wi°, x1)))
+∃x1:e.((PRE[@[Prior(S)](∃r1:e.(bopi(r1, x1)))](@[S](¬(∃r2:e.(bopi(r2, x1))))) ∧ ∃r3:e.(poda(r3, ιv1:e.(∃r4:e.(wi(r4, v1))), x1))))
+~~~
+
+### 270　有位前总统在睡觉
+
+~~~text
+bopi mese ni biye
+补全分组　na bopi mese ni biye
+(biye (mese bopi))
+语义输入　(biye (tomi (mese bopi)))
+∃x1:e.((PRE[@[Prior(S)](bopi°(x1))](@[S](¬(bopi°(x1)))) ∧ biye°(x1)))
+∃x1:e.((PRE[@[Prior(S)](∃r1:e.(bopi(r1, x1)))](@[S](¬(∃r2:e.(bopi(r2, x1))))) ∧ ∃r3:e.(biye(r3, x1))))
+~~~
+
+### 271　现在没有总统在睡觉了
+
+~~~text
+bopi biye ni mese
+补全分组　na bopi biye ni mese
+(mese (biye bopi))
+语义输入　(mese (biye (tomi bopi)))
+PRE[@[Prior(S)](∃x1:e.((bopi°(x1) ∧ biye°(x1))))](@[S](¬(∃x2:e.((bopi°(x2) ∧ biye°(x2))))))
+PRE[@[Prior(S)](∃x1:e.((∃r1:e.(bopi(r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))))](@[S](¬(∃x2:e.((∃r3:e.(bopi(r3, x2)) ∧ ∃r4:e.(biye(r4, x2)))))))
+~~~
+
+### 272　我看见一位曾任总统的人
+
+~~~text
+wi poda na bopi febi
+(poda wi (febi bopi))
+语义输入　(poda wi (tomi (febi bopi)))
+∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](bopi°(x1)))) ∧ poda°(wi°, x1)))
+∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](∃r1:e.(bopi(r1, x1))))) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))
+~~~
+
+### 273　我看见你认为是总统的人
+
+~~~text
+wi poda na bopi na yu luda
+(poda wi ((luda yu) bopi))
+语义输入　(poda wi (tomi ((luda yu) bopi)))
+∃x1:e.((luda°(yu°, ⟨bopi°(x1)⟩) ∧ poda°(wi°, x1)))
+∃x1:e.((∃r1:e.(luda(r1, ιv1:e.(∃r2:e.(yu(r2, v1))), ⟨∃r3:e.(bopi(r3, x1))⟩)) ∧ ∃r4:e.(poda(r4, ιv2:e.(∃r5:e.(wi(r5, v2))), x1))))
+~~~
+
+### 274　我曾看见的一个对象正在睡觉
+
+~~~text
+wi poda ni febi ni biye
+补全分组　na na wi poda ni febi ni biye
+(biye (febi (poda wi)))
+语义输入　(biye (tomi (febi (poda wi))))
+∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](poda°(wi°, x1)))) ∧ biye°(x1)))
+∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](∃r1:e.(poda(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), x1))))) ∧ ∃r3:e.(biye(r3, x1))))
+~~~
+
+### 275　有一只猫按猫的标准算小，正在睡觉
+
+~~~text
+gatu kapi tila ni biye
+补全分组　na gatu kapi tila ni biye
+(biye (kapi gatu tila))
+语义输入　(biye (tomi (kapi gatu tila)))
+∃x1:e.(((gatu°(x1) ∧ kado°(λx2:e.(⟨gatu°(x2)⟩), λx3:e.(⟨tila°(x3)⟩), x1)) ∧ biye°(x1)))
+∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kado(r2, λx2:e.(⟨∃r3:e.(gatu(r3, x2))⟩), λx3:e.(⟨∃r4:e.(tila(r4, x3))⟩), x1))) ∧ ∃r5:e.(biye(r5, x1))))
+~~~
+
+### 276　这人按医生的标准表现得好
+
+~~~text
+bobe na mopa kado kasu
+((kado mopa kasu) bobe)
+kado°(λx1:e.(⟨mopa°(x1)⟩), λx2:e.(⟨kasu°(x2)⟩), bobe°)
+∃r1:e.(kado(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), λx2:e.(⟨∃r3:e.(kasu(r3, x2))⟩), ιv1:e.(∃r4:e.(bobe(r4, v1)))))
+~~~
+
+### 277　这是一位优秀的医生
+
+~~~text
+bobe na mopa kapi na kasu fefe
+((kapi mopa (fefe kasu)) bobe)
+(mopa°(bobe°) ∧ kado°(λx1:e.(⟨mopa°(x1)⟩), λx2:e.(⟨fefe°(λx3:e.(⟨kasu°(x3)⟩), x2)⟩), bobe°))
+(∃r1:e.(mopa(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))))) ∧ ∃r3:e.(kado(r3, λx1:e.(⟨∃r4:e.(mopa(r4, x1))⟩), λx2:e.(⟨∃r5:e.(fefe(r5, λx3:e.(⟨∃r6:e.(kasu(r6, x3))⟩), x2))⟩), ιv2:e.(∃r7:e.(bobe(r7, v2))))))
+~~~
+
+### 278　这个比那个小
+
+~~~text
+bobe na tila degi ni belo
+((degi tila) bobe belo)
+degi°(λx1:e.(⟨tila°(x1)⟩), bobe°, belo°)
+∃r1:e.(degi(r1, λx1:e.(⟨∃r2:e.(tila(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1))), ιv2:e.(∃r4:e.(belo(r4, v2)))))
+~~~
+
+### 279　最大者只有一只
+
+~~~text
+gatu depo desa ni fako mahe
+补全分组　na gatu depo desa ni fako mahe
+(fako (depo gatu desa) mahe)
+∃!x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ desa°(x2, x1))))) ∧ (x1 = x1)))
+∃!x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ¬(∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(desa(r3, x2, x1)))))) ∧ (x1 = x1)))
+~~~
+
+### 280　最大者中恰有一只在睡觉
+
+~~~text
+gatu depo desa ni fako ni biye
+补全分组　na na gatu depo desa ni fako ni biye
+(biye (fako (depo gatu desa)))
+∃!x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ desa°(x2, x1))))) ∧ biye°(x1)))
+∃!x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ¬(∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(desa(r3, x2, x1)))))) ∧ ∃r4:e.(biye(r4, x1))))
+~~~
+
+### 281　有只最小的猫在睡觉
+
+~~~text
+gatu depo na tila degi ni ni biye
+补全分组　na gatu depo na tila degi ni ni biye
+(biye (depo gatu (degi tila)))
+语义输入　(biye (tomi (depo gatu (degi tila))))
+∃x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ degi°(λx3:e.(⟨tila°(x3)⟩), x2, x1))))) ∧ biye°(x1)))
+∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ¬(∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(degi(r3, λx3:e.(⟨∃r4:e.(tila(r4, x3))⟩), x2, x1)))))) ∧ ∃r5:e.(biye(r5, x1))))
+~~~
+
+### 282　人们称这人为医生
+
+~~~text
+bobe na mopa piba
+((piba mopa) bobe)
+piba°(λx1:e.(⟨mopa°(x1)⟩), bobe°)
+∃r1:e.(piba(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))
+~~~
+
+### 283　这人有医生的正式头衔
+
+~~~text
+bobe na mopa titu
+((titu mopa) bobe)
+titu°(λx1:e.(⟨mopa°(x1)⟩), bobe°)
+∃r1:e.(titu(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))
+~~~
+
+### 284　这人冒充医生
+
+~~~text
+bobe na mopa boga
+((boga mopa) bobe)
+boga°(λx1:e.(⟨mopa°(x1)⟩), bobe°)
+∃r1:e.(boga(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))
+~~~
+
+### 285　这人是疑似凶手
+
+~~~text
+bobe na kosanpehi duba
+((duba kosanpehi) bobe)
+duba°(⟨kosanpehi°(bobe°)⟩)
+∃r2:e.(duba(r2, ⟨∃r3:e.(kosanpehi(r3, ιv1:e.(∃r1:e.(bobe(r1, v1)))))⟩))
+~~~
+
+### 286　我看见一把不是真枪的仿制枪
+
+~~~text
+wi poda na na gike kipo ni bewi gike
+(poda wi (bewi (kipo gike) gike))
+语义输入　(poda wi (tomi (bewi (kipo gike) gike)))
+∃x1:e.(((kipo°(λx2:e.(⟨gike°(x2)⟩), x1) ∧ ¬(gike°(x1))) ∧ poda°(wi°, x1)))
+∃x1:e.(((∃r1:e.(kipo(r1, λx2:e.(⟨∃r2:e.(gike(r2, x2))⟩), x1)) ∧ ¬(∃r3:e.(gike(r3, x1)))) ∧ ∃r4:e.(poda(r4, ιv1:e.(∃r5:e.(wi(r5, v1))), x1))))
+~~~
+
+### 287　这个故事里有猫睡觉
+
+~~~text
+bobe fobi na gatu biye
+(fobi bobe (biye gatu))
+语义输入　(fobi bobe (biye (tomi gatu)))
+fobi°(bobe°, ⟨∃x1:e.((gatu°(x1) ∧ biye°(x1)))⟩)
+∃r1:e.(fobi(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), ⟨∃x1:e.((∃r3:e.(gatu(r3, x1)) ∧ ∃r4:e.(biye(r4, x1))))⟩))
+~~~
+
+### 288　在这个故事里我是医生
+
+~~~text
+wi na mopa na bobe fobi
+(((fobi bobe) mopa) wi)
+fobi°(bobe°, ⟨mopa°(wi°)⟩)
+∃r2:e.(fobi(r2, ιv2:e.(∃r3:e.(bobe(r3, v2))), ⟨∃r4:e.(mopa(r4, ιv1:e.(∃r1:e.(wi(r1, v1)))))⟩))
+~~~

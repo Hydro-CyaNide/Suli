@@ -1,5 +1,16 @@
 (function(root){
   const hints={
+  "kado": "ka cues a class, paired with kapi",
+  "kapi": "ka as in kado, with membership",
+  "degi": "de as in desa, compare degrees",
+  "depo": "de as in desa and degi, top rank",
+  "duba": "Cue · English dubious",
+  "kipo": "Cue · English copy",
+  "boga": "Cue · English bogus",
+  "piba": "pi recalls pima (text), a label",
+  "titu": "Cue · Latin titulus",
+  "fobi": "Cue · English fable",
+  "kosanpehi": "kosa crime + pehi kill",
   "beke": "be for properties, k or g for all",
   "befu": "be for properties, f for at least one",
   "bigu": "bi for relations, k or g for all",

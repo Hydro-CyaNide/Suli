@@ -79,7 +79,7 @@
     tehu:'每个都',fuyu:'过半',tomi:'至少一个',sole:'没有一个',fako:'恰有一个',mufo:'全称弱读',gaya:'唯一的',
     leye:'恰好 n 个',fida:'至少 n 个',sowa:'至多 n 个',gile:'多于 n 个',foke:'少于 n 个',
     dumo:'两端分别计数',sosu:'同一实例两端计数',losa:'同一对象',tufa:'如果…就…',sude:'除非',
-    sala:'且',boma:'或',sayo:'列举成集',befu:'多项性质析取',bigu:'多项关系合取',bife:'多项关系析取',bupu:'共享主项',beke:'多项性质合取',fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
+    sala:'且',boma:'或',sayo:'列举成集',befu:'多项性质析取',bigu:'多项关系合取',bife:'多项关系析取',kado:'按类别评价',kapi:'类内评价',degi:'更',depo:'居首',duba:'疑似',kipo:'仿制',boga:'冒充',piba:'被称作',titu:'名义上',fobi:'故事中',kosanpehi:'凶手',bupu:'共享主项',beke:'多项性质合取',fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
     lule:'自身关系',fohi:'实例性质限定',meba:'实例关系限定',gami:'实例化为对象',
     beho:'上层转述语境',hemi:'发话者',hehu:'受话者',heta:'发话时刻',hewa:'发话地点',
     telo:'实例时间范围',kawo:'左闭右开区间',meha:'所在日',doga:'往前推',miyo:'往后推',
@@ -177,6 +177,8 @@
       Object.assign(data,passage.checked?L.discourse(asts,dict,{alternate:$('alternate').checked}):L.translate(data.ast,dict,{fragment:$('fragment').checked}));
       showTurns(data);
       $('sort').textContent = data.type;
+      const lifted=a=>a.kind==='apply'&&(a.pointwise||lifted(a.head)||a.args.some(lifted));
+      if(semantic.some(lifted))definitions.set('pointwise','性质修饰　P F → λx.F(P(x))　先固定对象，再对它的性质使用命题算子。');
       if(data.semanticTree)definitions.set('semantic','语义输入　'+data.semanticTree.join(' / '));
       $('rules').textContent=[...definitions.values()].join('\n');
       $('derivations').hidden=!definitions.size;

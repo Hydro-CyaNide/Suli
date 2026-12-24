@@ -34,7 +34,7 @@ Settings contains module, strict-checking and speaker options. Select Discourse 
 | Consult full language specifications | [SULI.md](SULI.md) Contains phonology, lexicon, syntax, formal semantics, language domains, metalanguage, parser interface, and definition appendix |
 | How to use a word | [Lexicon](LEXICON.md) Lists related words by theme, providing signatures, symbols, or abbreviations, entries, parameter order, and mnemonic sources. See [Usage Table](USAGE.md) for word-by-word examples and results |
 | Sort or filter vocabulary | [LEXICON.tsv](LEXICON.tsv) Search by usage, learning level, and interpretation mechanism |
-| Compare full derivations | [Example Set](EXAMPLES.md) Contains 265 groups of examples, discourses, and dialogues, numbered consistent with the web page |
+| Compare full derivations | [Example Set](EXAMPLES.md) Contains 288 groups of examples, discourses, and dialogues, numbered consistent with the web page |
 | Run or extend | [Command Line](cli.js), [Source Code Page](index.html), and Specification §7–8 |
 
 Both language specifications and lexicons adhere to the current actual spelling. Ordinary word symbols in logical formulas use the word form directly. Operator codes are used for registration and definition and are not read aloud in a sentence. The general mode retains ordinary combinations. logic expands logic, quantification, tense, narration, and anaphora. Math expands mathematics. Speech processes communicative person, speech act, and response. Web page examples enable logic and math, while communicative examples use separate two-person turn-taking. The command line and API are module choices for the caller.

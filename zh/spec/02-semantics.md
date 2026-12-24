@@ -54,6 +54,21 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    槽 e，实际 Q，本组填
 
 依次检查每个槽。匹配则用普通应用，缺参数形成部分应用。e 槽量词提升仅在本组剩余签名恰为 [p] 时允许，按参数序号由小到大套在外层，第一个量词辖域最大。提升不越过已组成的内层命题。显式换序用 `tife` 或 `tete`。元语言内部直接按声明精确匹配，不自动提升。另一个受限转换是 §3.4 的实例槽。
 
+**命题算子修饰性质**　同一组恰有一个参数 P 和一个中心 F。若两项的剩余签名在未登记词推断前已能分别确定为 N 与 p→p，P F 得到性质 λx.F(P(x))。P 和 F 均可为组。对对象求值时先在外层固定 x，再进入 F 的时间或转述语境。绑定使用独立的内部位置，不能被词典中的语境键覆盖。此转换只在表层组使用，不改变句法树，不从待推断的借词倒猜类型，不能把所得 N 单独当作完整陈述。
+
+~~~text
+bopi mese                 λx.NoLonger(President(x))
+bopi na wi luda           λx.Believe(I, President(x))
+wi poda ni febi           λx.Past(See(I,x))
+wi poda bopiumese         ∃x(NoLonger(President(x)) ∧ See(I,x))
+~~~
+
+bopi febi 容许现在仍在任。bopi mese 以先前在任为背景，断言现已不在任。bopi febi ni bewi bopi 明说曾任且现不任。bopi mese ni biye 修饰身份，bopi biye ni mese 作用于整个睡觉命题。对未知类型的借词可以显式写 hoti tete na na hoti aSushi ni mese。
+
+**评价与排序**　C kado D 按类别 C 的相关标准以 D 评价对象。C kapi D 还要求属于 C。类内评价可改变尺度阈值或评价方面。D degi 比较两项在 D 方向上的程度，不断言任一项满足 D。fefe 提高正级标准。尺度和可比性由模型提供。C depo R 选出 C 中没有同类 y 按严格关系 R 排在它前面的成员，等价于 C fike na R tife ni na C sole。允许同分。偏序只保证极大，唯一指称另用 gaya。
+
+**身份与叙事**　piba 表示称呼，titu 表示名分，boga 要求无该身份且有意冒充。仿制品 P kipo 可以也是 P，严格排除用 P kipo ni bewi P。duba 表示有具体理由怀疑，未断言内容的真假。fobi 的第二项是故事内的命题，内部量词不对现实作相同的存在承诺。这些普通词的语义约束由模型给出。
+
 **同组多项。** 只合并本组直接中心收到的参数。A V B C 按 A、B、C 的次序处理。外组可以继续应用所得的性质或关系。sala 要求所有命题成立，boma 要求至少一个成立。合取按语序传递回指，析取的分支互相隔离。
 
 | 共享的参数 | 全部成立 | 至少一项成立 | 结果 |

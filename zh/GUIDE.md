@@ -60,6 +60,18 @@ gatu beke kuma desu ni lufu na fisa beke gelo tila
 
 第一句说有只漂亮的黑猫在睡觉。第二句说有只漂亮的黑猫吃黄色的小鱼。ni 收起对猫的描述，na 开始对鱼的描述。gelo 和 tila 说明这条鱼又黄又小。把第一句的 biye 换成 tehu biye，就成了“每只漂亮的黑猫都在睡觉”。
 
+### 前总统和最大的猫
+
+~~~text
+Wi poda bopiumese.
+Bopi mese ni biye.
+Bopi biye ni mese.
+~~~
+
+bopi mese 把“不再”用在身份上。第一句用 u 把两词收成一组，说我看见一位前总统。第二句有位前总统在睡觉。第三句先说有总统在睡觉，再说现在不再如此。性质和一元命题算子的类型都确定时，两项可直接这样组合。bopi na wi luda 表示我相信是总统的人。
+
+gatu kapi tila 是在猫中算小的猫。bobe na tila degi ni belo 比较两个对象谁更小。gatu depo desa 找没有同类比它大的猫，允许并列。mopa piba 只说被称作医生，mopa boga 才断定冒充。更多例子见教材选修 8–12。
+
 ## 3　看懂量词的范围
 
 ~~~text
@@ -117,7 +129,7 @@ Wi na poda bigu hufi ni yu.
 na wi koti bobe ni meba fubu belo
 ~~~
 
-先说“我切这个”。meba 把后面的关系和对象加在同一次切割上，fubu 是工具关系，belo 是那个东西。整句表示我用那个东西切这个。取消“简写”，找到切割和工具关系共同使用的实例变量 r。还可以再把整句括起来，用 meba fudo kowa 说明这次切割发生在这里。
+把人和物简写成 I、b。koti°(I,b) 展开为 ∃r koti(r,I,b)，表示至少有一次我切这个物件。r 指这次切割。meba 把工具关系接到同一个 r 上。取消“简写”可看到 fubu(s,r,工具)，其中 s 是工具关系自身的实例。继续加 meba fudo kowa，地点也限定这次切割。要数切了几次，用 gami 取出实例。
 
 ## 5　让听者知道下一句指谁
 

@@ -218,6 +218,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     <details><summary>10　数学</summary><p>所有运算仍以第二项为中心。sado 加，tayu 减，guge 乘，sidi 除。sado、guge 可连续使用。tame seyu fagi dasi kayo 表示 1 ≤ 2 < 3。用组明确先后。U 是 e → e，sefi 构造函数，mobe 应用函数。</p><code>na fagi sado kayo ni losa musa</code></details>
     <details><summary>同一对象的多项性质</summary><p>把 beke 放在第二项。gatu beke kuma desu 把猫、黑、漂亮合成一个性质，ni 把它收作主语。两项时也可用 fupe。</p><code>gatu beke kuma desu ni lufu na fisa beke gelo tila</code></details>
     <details><summary>多个动作</summary><p>bigu 让多个关系共用两端。若只有主语相同，用 bupu 后接一对对动词和宾语。下句说我吃苹果、喝水、读书。</p><code>wi bupu lufu mela puse wo soma buku</code></details>
+    <details><summary>性质和时间</summary><p>bopi mese 表示前总统。mese 只作用于此人的任职。连成 bopiumese 也能直接放进宾语位置。展开组合定义可查看性质修饰。</p><code>wi poda bopiumese</code></details>
     <details><summary>类型推断</summary><p>未登录词按本次出现的位置推断。每个普通实词都有隐含实例。下例的中心词 kupo 接三个实体，生成命题。取消简写可查看 r。</p><code>wi kupo yu bobe</code></details>
     <details><summary>原话与名称</summary><p>「 」内的文字作为一个实体，允许换行和嵌套。lume 报告原话。famo 取得名字所指，fusa 表示具有某名称，defo 另接语言。人名、地名和语言名都可这样处理。</p><code>oLuma pifi</code></details>
 <details><summary>文本和借用</summary><p>两拍用前标记。oLuma 指人或物，eLuma 指文字，aLuma 借作实词。任意长度用 no 开头，末尾标用途。音译可用 z、r、v、ts、ch、sh、j。要保留空格和标点用原样引文。</p><code>oAnna poda noMalikao.</code></details>
@@ -976,7 +977,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       }};
     }
   }
-  return {form,lookup,read,push};
+  return {form,lookup,read,push,under};
 });
 
 </script><script>
@@ -1716,9 +1717,16 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const inferred=[], slots=new WeakMap(), expanded=new Set();
     function visit(ast,want,sentence) {
       let head=ast, args=[];
-      while(head.kind==='apply') {
+      while(head.kind==='apply'&&!head.pointwise) {
         args=head.args.concat(args);
         head=head.head;
+      }
+      // Keep the property's argument outside the operator's application.
+      if(head.pointwise){
+        visit(head.head,undefined,sentence);
+        visit(head.args[0],'N',sentence);
+        args.forEach((x,i)=>visit(x,i===0?'e':undefined,sentence));
+        return args.length===0?'N':args.length===1?'p':'?';
       }
       const entry=head.kind==='text'?{sig:['e']}:dict.get(head.text);
       if(entry?.enabled) expanded.add(head.text);
@@ -1751,6 +1759,17 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const label = syntax.tree(ast.head);
     if((head.entry?.fold?.min===2 || head.entry?.op==='intersectMany') && args.length<2)
       throw Error(label+' 在同一组中至少需要两项');
+    if(ast.pointwise){
+      if(typeName(head.sig)!=='p>p'||args.length!==1||typeName(args[0].sig)!=='N')
+        throw Error(label+' 需要性质和一元命题算子');
+      // The referent belongs to the outer context, even under tense or report.
+      const value=x=>{
+        const tag=Symbol('subject');
+        const body=head.value(args[0].value(c=>meta.read(c,tag)));
+        return meta.under(body,c=>meta.push(c,[[tag,x(c)]]));
+      };
+      return {sig:['e','p'],value};
+    }
     const series=ast.head.series;
     if(!series)return combine(head,args,label);
     const {mode,sig,malformed}=series;
@@ -1956,6 +1975,10 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
       const head=walk(a.head),args=a.args.map(walk);
+      // Lift only a complete group with both signatures known before inference.
+      if(head.sig?.join('>')==='p>p' && args.length===1 && args[0].sig?.join('>')==='e>p'){
+        return {ast:{...a,head:head.ast,args:[args[0].ast],pointwise:true},sig:['e','p']};
+      }
       // A lexical fold ends at its own group. Its result can still be applied.
       if(head.fold && args.length>=2){
         const by=head.fold.by;
@@ -2085,6 +2108,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "tife": "R(y,x)",
   "sise": "¬A(x)",
   "fike": "A(x) ∧ Q(R(x))",
+  "kapi": "C(x) ∧ kado(C,D,x)",
+  "depo": "C(x) ∧ ¬∃y(C(y) ∧ R(y,x))",
   "taso": "A(x) ∨ B(x)",
   "bewi": "A(x) ∧ ¬B(x)",
   "kahu": "R(x,y) ∧ T(x,y)",
@@ -2280,6 +2305,17 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 'use strict';
 (function(root){
   const hints={
+  "kado": "ka 提示类别，与 kapi 成对",
+  "kapi": "ka 同 kado，另要求属于该类",
+  "degi": "de 同 desa，比较程度",
+  "depo": "de 同 desa、degi，取居首者",
+  "duba": "联想 · 英语 dubious",
+  "kipo": "联想 · 英语 copy",
+  "boga": "联想 · 英语 bogus",
+  "piba": "pi 联想 pima（文本），留意称呼",
+  "titu": "联想 · 拉丁语 titulus",
+  "fobi": "联想 · 英语 fable",
+  "kosanpehi": "kosa 罪行 + pehi 杀死",
   "beke": "be 提示性质，k 或 g 提示全部",
   "befu": "be 提示性质，f 提示至少一项",
   "bigu": "bi 提示关系，k 或 g 提示全部",
@@ -3246,6 +3282,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"tife","type":"R>R","op":"flip","group":"性质与关系操作","gloss":"互换二元关系的两个论元"},
     {"word":"sise","type":"N>N","op":"complement","group":"性质与关系操作","gloss":"性质的补集"},
     {"word":"fike","type":"N>R>Q>N","op":"restrictRel","group":"性质与关系操作","gloss":"限定 A，A 与量化对象存在指定关系"},
+    {"word":"kapi","type":"N>N>N","op":"-","group":"性质与关系操作","gloss":"类内评价（类别／评价性质／对象）。属于该类，并按该类标准符合给定性质。","mod":"logic","expand":"and($1($3),@kado($1,$2,$3))"},
+    {"word":"depo","type":"N>R>N","op":"-","group":"性质与关系操作","gloss":"类内居首（类别／严格优先关系／对象）。属于该类，且该类中没有排在它前面的成员。允许并列。","mod":"logic","expand":"restrictRel($1,flip($2),none($1),$3)"},
     {"word":"taso","type":"N>N>N","op":"unionProp","group":"性质与关系操作","gloss":"两种性质至少满足一种"},
     {"word":"bewi","type":"N>N>N","op":"diffProp","group":"性质与关系操作","gloss":"满足前一性质但不满足后一性质"},
     {"word":"kahu","type":"R>R>R","op":"relAnd","group":"性质与关系操作","gloss":"同一对对象同时满足两个关系"},
@@ -3541,6 +3579,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"saba","type":"e>e","op":"-","group":"引用、名称与概念","gloss":"文本码点数，文本 → Unicode 码点数，不按字形计"},
     {"word":"famo","type":"e>e","op":"-","group":"引用、名称与概念","gloss":"名称所指，名称文本 → 语境唯一所指，重名须先消歧"},
     {"word":"fusa","type":"R","op":"-","group":"引用、名称与概念","gloss":"名为（对象／名称文本）。具有名称。不表示命名事件。"},
+    {"word":"piba","type":"N>N","op":"-","group":"引用、名称与概念","gloss":"被称作（类别／对象）。被人以该类别称呼或介绍，不承诺分类正确，也不自带讽刺。"},
     {"word":"defo","type":"e>e>e>p","op":"-","group":"引用、名称与概念","gloss":"在某语言中名为（对象／名称文本／语言）。指定语言下成立。与fusa保持前两项一致。"},
     {"word":"sila","type":"N>e","op":"-","group":"引用、名称与概念","gloss":"性质概念，性质 → 概念对象，不给出该性质的实例"},
     {"word":"moyu","type":"R>e","op":"-","group":"引用、名称与概念","gloss":"关系概念，二元关系 → 概念对象，不断言关系成立"},
@@ -3680,6 +3719,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"fuge","type":"N","op":"-","group":"人物、亲属与社会关系","gloss":"学生，具有学习者身份的人"},
     {"word":"pifi","type":"N","op":"-","group":"人物、亲属与社会关系","gloss":"教师，以教学为职责的人"},
     {"word":"mopa","type":"N","op":"-","group":"人物、亲属与社会关系","gloss":"医生，以诊疗为职业的人"},
+    {"word":"boga","type":"N>N","op":"-","group":"人物、亲属与社会关系","gloss":"冒充（身份／冒充者）。没有该身份却有意使人误认自己具有它。不要求欺骗成功。"},
+    {"word":"titu","type":"N>N","op":"-","group":"人物、亲属与社会关系","gloss":"名义上（身份／持有者）。依制度或声明有该名分或头衔，履职情况另述。"},
     {"word":"kaho","type":"N","op":"-","group":"人物、亲属与社会关系","gloss":"工人，从事相关生产劳动的人"},
     {"word":"lese","type":"N","op":"-","group":"人物、亲属与社会关系","gloss":"家庭，由家庭关系联结的成员整体，区别单个家人"},
     {"word":"lesenye","type":"N","op":"-","group":"人物、亲属与社会关系","gloss":"家人，按家庭成员个体计，区别家庭整体"},
@@ -3935,6 +3976,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"huwe","type":"N","op":"-","group":"属性、尺度与颜色","gloss":"灰色（物体）。呈灰色"},
     {"word":"kuma","type":"N","op":"-","group":"属性、尺度与颜色","gloss":"黑（对象）。呈黑色。不等于黑暗。"},
     {"word":"desa","type":"R","op":"-","group":"属性、尺度与颜色","gloss":"更大（较大者／较小者）。同一尺度严格超过。两者都高也可能不等高。"},
+    {"word":"degi","type":"N>R","op":"-","group":"属性、尺度与颜色","gloss":"更（可分程度的性质／前项／后项）。沿该性质的方向前项严格超过后项。两者都可未达到通常标准。"},
     {"word":"dowe","type":"R","op":"-","group":"属性、尺度与颜色","gloss":"远（对象甲／对象乙）。距离高于语境标准。中间距离可两者皆非。"},
     {"word":"siho","type":"N","op":"-","group":"属性、尺度与颜色","gloss":"干燥（对象）。含水量低。干燥过程用变干。"},
     {"word":"miwa","type":"N","op":"-","group":"属性、尺度与颜色","gloss":"圆的（对象）。轮廓近圆。不要求是数学圆。"},
@@ -4009,6 +4051,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"layo","type":"N","op":"-","group":"属性、尺度与颜色","gloss":"残忍（人）。有施加痛苦的倾向。不要求此刻正在伤害。"},
     {"word":"biwo","type":"N","op":"-","group":"属性、尺度与颜色","gloss":"孤独（感受者）。感到孤独。不要求独处。"},
     {"word":"fefe","type":"N>e>p","op":"-","group":"属性、尺度与颜色","gloss":"很（可分程度的性质／对象）。对象具备该性质且程度显著超过语境标准。"},
+    {"word":"kado","type":"N>N>N","op":"-","group":"属性、尺度与颜色","gloss":"按类别评价（参照类别／评价性质／对象）。按该类相关方面和标准符合该性质，不要求对象属于该类。"},
     {"word":"bama","type":"R","op":"-","group":"属性、尺度与颜色","gloss":"量值为（被量对象／数值或带单位的量）。尺度由语境或量纲指定，成员个数优先用 loma。"},
     {"word":"safe","type":"R","op":"-","group":"属性、尺度与颜色","gloss":"测量（测量者／测量对象）。按尺度测定，不保证准确，量值另述。"},
     {"word":"meyunbama","type":"R","op":"-","group":"属性、尺度与颜色","gloss":"长度为（对象／长度量）。测量空间延展，区别时间长短。"},
@@ -4091,6 +4134,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"guhe","type":"R","op":"-","group":"感知、认知与态度","gloss":"认识（认识者／人）。具有人际熟识。不等于知道关于此人的命题。"},
     {"word":"tosu","type":"R","op":"-","group":"感知、认知与态度","gloss":"等待（等候者／所等对象）。不保证出现。和等候时长分开。"},
     {"word":"luda","type":"e>p>p","op":"-","group":"感知、认知与态度","gloss":"相信（相信者／所信命题）。不保证命题为真。不等于有证据。"},
+    {"word":"duba","type":"p>p","op":"-","group":"感知、认知与态度","gloss":"疑似（命题）。语境中的判断者有具体理由怀疑该命题成立，不承诺其真假。"},
     {"word":"ludanfolo","type":"R","op":"-","group":"感知、认知与态度","gloss":"信赖（信赖者／依靠的人或系统），期待对方可靠，不等于相信一句话。"},
     {"word":"tahu","type":"e>p>p","op":"-","group":"感知、认知与态度","gloss":"知道（知情者／所知命题）。真值为词义要求，解析器未强制。区别认识某人。"},
     {"word":"temo","type":"e>p>p","op":"-","group":"感知、认知与态度","gloss":"希望（希望者／期望内容）。不保证有实现意愿。区别预期。"},
@@ -4241,6 +4285,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"hasa","type":"N","op":"-","group":"动作与变化","gloss":"呼吸（呼吸者）。不要求一次完整周期。一次吸气或呼气须另说。"},
     {"word":"fedi","type":"R","op":"-","group":"动作与变化","gloss":"玩（参与者／游戏）。不保证结束。不指定游戏可填silo。"},
     {"word":"pehi","type":"R","op":"-","group":"动作与变化","gloss":"杀死（致死者／死亡者）。死亡成立。死因不自动等于故意杀害。"},
+    {"word":"kosanpehi","type":"N","op":"-","group":"动作与变化","gloss":"凶手，实施相关故意非法杀人行为的人。区别一般的致死者。"},
     {"word":"kewa","type":"N","op":"-","group":"动作与变化","gloss":"搏斗（参战者）。不保证获胜。对手不同于同伴。"},
     {"word":"hika","type":"R","op":"-","group":"动作与变化","gloss":"击中（命中者或物／目标）。必须命中。不要求有意。"},
     {"word":"layu","type":"R","op":"-","group":"动作与变化","gloss":"狩猎（猎取者／猎物目标）。不保证捕获。针对尚未找到的种类可用概念项。"},
@@ -4303,6 +4348,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"hole","type":"R","op":"-","group":"动作与变化","gloss":"追逐（追逐者／追逐目标）。不保证追上。区别跟随。"},
     {"word":"mame","type":"R","op":"-","group":"动作与变化","gloss":"保卫（防守者／防守对象）。针对威胁采取防御，不保证守住。"},
     {"word":"mofa","type":"R","op":"-","group":"动作与变化","gloss":"模仿（模仿者／原型）。不保证逼真。复制成品另用hafo。"},
+    {"word":"kipo","type":"N>N","op":"-","group":"动作与变化","gloss":"仿制（原型类别／物件）。按该类仿造或模拟，不要求有特定原件，也不排除属于该类。"},
     {"word":"toki","type":"N","op":"-","group":"动作与变化","gloss":"潜入水中（潜入者）。进入水下。不要求长期停留。"},
     {"word":"seso","type":"R","op":"-","group":"动作与变化","gloss":"编织（编织者／织物）。尚未成形的织物可在进行体内量化，纱线另用 misu。"},
     {"word":"dali","type":"R","op":"-","group":"动作与变化","gloss":"烘烤（烘烤者／受热食材）。实施烘烤，不保证熟透。区别一般烹调。"},
@@ -4329,6 +4375,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"tuha","type":"N","op":"-","group":"语言知识与文化","gloss":"图像"},
     {"word":"guku","type":"N","op":"-","group":"语言知识与文化","gloss":"雕像，按独立造像计，区别表现对象"},
     {"word":"fisu","type":"N","op":"-","group":"语言知识与文化","gloss":"故事"},
+    {"word":"fobi","type":"e>p>p","op":"-","group":"语言知识与文化","gloss":"故事中成立（叙事／内容）。内容在该叙事中成立，不断言它在现实中成立或不成立。"},
     {"word":"kisi","type":"N","op":"-","group":"语言知识与文化","gloss":"祈祷（祈祷者）。不保证应验。对象和愿望另述。"},
     {"word":"suso","type":"N","op":"-","group":"语言知识与文化","gloss":"游戏，游戏活动，游戏规则体系另辨"},
     {"word":"lupe","type":"N","op":"-","group":"语言知识与文化","gloss":"新闻"},
@@ -5148,7 +5195,30 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     ["相邻比较，先小于等于再小于","tame seyu fagi dasi kayo","多项组合"],
     ["三项两两不同","tame teyo fagi kayo","多项组合"],
     ["列举集合并数元素","tame sayo fagi kayo ni sulo ni losa kayo","多项组合"],
-    ["三项相等","fagi losa na tame sado tame ni na sahu tayu fagi","多项组合"]
+    ["三项相等","fagi losa na tame sado tame ni na sahu tayu fagi","多项组合"],
+    ["同一次开箱的工具和地点","wi mumu bobe ni meba fubu belo ni meba fudo kowa","实例与计数"],
+    ["有意开箱","wi mumu bobe ni fohi mumo","实例与计数"],
+    ["开箱恰好两次","wi mumu bobe ni gami ni fagi mahe","实例与计数"],
+    ["我看见一位前总统","wi poda bopiumese","修饰与比较"],
+    ["有位前总统在睡觉","bopi mese ni biye","修饰与比较"],
+    ["现在没有总统在睡觉了","bopi biye ni mese","修饰与比较"],
+    ["我看见一位曾任总统的人","wi poda na bopi febi","修饰与比较"],
+    ["我看见你认为是总统的人","wi poda na bopi na yu luda","修饰与比较"],
+    ["我曾看见的一个对象正在睡觉","wi poda ni febi ni biye","修饰与比较"],
+    ["有一只猫按猫的标准算小，正在睡觉","gatu kapi tila ni biye","修饰与比较"],
+    ["这人按医生的标准表现得好","bobe na mopa kado kasu","修饰与比较"],
+    ["这是一位优秀的医生","bobe na mopa kapi na kasu fefe","修饰与比较"],
+    ["这个比那个小","bobe na tila degi ni belo","修饰与比较"],
+    ["最大者只有一只","gatu depo desa ni fako mahe","修饰与比较"],
+    ["最大者中恰有一只在睡觉","gatu depo desa ni fako ni biye","修饰与比较"],
+    ["有只最小的猫在睡觉","gatu depo na tila degi ni ni biye","修饰与比较"],
+    ["人们称这人为医生","bobe na mopa piba","修饰与比较"],
+    ["这人有医生的正式头衔","bobe na mopa titu","修饰与比较"],
+    ["这人冒充医生","bobe na mopa boga","修饰与比较"],
+    ["这人是疑似凶手","bobe na kosanpehi duba","修饰与比较"],
+    ["我看见一把不是真枪的仿制枪","wi poda na na gike kipo ni bewi gike","修饰与比较"],
+    ["这个故事里有猫睡觉","bobe fobi na gatu biye","修饰与比较"],
+    ["在这个故事里我是医生","wi na mopa na bobe fobi","修饰与比较"]
   ];
   if(typeof module==='object') module.exports=examples;
   else root.SuliExamples=examples;
@@ -5411,7 +5481,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     tehu:'每个都',fuyu:'过半',tomi:'至少一个',sole:'没有一个',fako:'恰有一个',mufo:'全称弱读',gaya:'唯一的',
     leye:'恰好 n 个',fida:'至少 n 个',sowa:'至多 n 个',gile:'多于 n 个',foke:'少于 n 个',
     dumo:'两端分别计数',sosu:'同一实例两端计数',losa:'同一对象',tufa:'如果…就…',sude:'除非',
-    sala:'且',boma:'或',sayo:'列举成集',befu:'多项性质析取',bigu:'多项关系合取',bife:'多项关系析取',bupu:'共享主项',beke:'多项性质合取',fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
+    sala:'且',boma:'或',sayo:'列举成集',befu:'多项性质析取',bigu:'多项关系合取',bife:'多项关系析取',kado:'按类别评价',kapi:'类内评价',degi:'更',depo:'居首',duba:'疑似',kipo:'仿制',boga:'冒充',piba:'被称作',titu:'名义上',fobi:'故事中',kosanpehi:'凶手',bupu:'共享主项',beke:'多项性质合取',fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
     lule:'自身关系',fohi:'实例性质限定',meba:'实例关系限定',gami:'实例化为对象',
     beho:'上层转述语境',hemi:'发话者',hehu:'受话者',heta:'发话时刻',hewa:'发话地点',
     telo:'实例时间范围',kawo:'左闭右开区间',meha:'所在日',doga:'往前推',miyo:'往后推',
@@ -5509,6 +5579,8 @@ function SuliEditor({$,L,S,refresh,example}) {
       Object.assign(data,passage.checked?L.discourse(asts,dict,{alternate:$('alternate').checked}):L.translate(data.ast,dict,{fragment:$('fragment').checked}));
       showTurns(data);
       $('sort').textContent = data.type;
+      const lifted=a=>a.kind==='apply'&&(a.pointwise||lifted(a.head)||a.args.some(lifted));
+      if(semantic.some(lifted))definitions.set('pointwise','性质修饰　P F → λx.F(P(x))　先固定对象，再对它的性质使用命题算子。');
       if(data.semanticTree)definitions.set('semantic','语义输入　'+data.semanticTree.join(' / '));
       $('rules').textContent=[...definitions.values()].join('\n');
       $('derivations').hidden=!definitions.size;

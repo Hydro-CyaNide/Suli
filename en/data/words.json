@@ -403,6 +403,24 @@
     "gloss": "restrict A to those bearing the given relation to quantified objects"
   },
   {
+    "word": "kapi",
+    "type": "N>N>N",
+    "op": "-",
+    "group": "Operations on properties and relations",
+    "gloss": "Class-relative property (class / quality / object). The object belongs to the class and meets its standard for the quality.",
+    "mod": "logic",
+    "expand": "and($1($3),@kado($1,$2,$3))"
+  },
+  {
+    "word": "depo",
+    "type": "N>R>N",
+    "op": "-",
+    "group": "Operations on properties and relations",
+    "gloss": "Top of a class (class / strict precedence relation / object). A member with no other member ahead of it. Ties are allowed.",
+    "mod": "logic",
+    "expand": "restrictRel($1,flip($2),none($1),$3)"
+  },
+  {
     "word": "taso",
     "type": "N>N>N",
     "op": "unionProp",
@@ -2480,6 +2498,13 @@
     "gloss": "be called (entity / name text). Describes having a name, distinct from the act of naming."
   },
   {
+    "word": "piba",
+    "type": "N>N",
+    "op": "-",
+    "group": "Quotation, names and concepts",
+    "gloss": "Called (class / object). Referred to as a member of this class, with no commitment to correctness or irony."
+  },
+  {
     "word": "defo",
     "type": "e>e>e>p",
     "op": "-",
@@ -3452,6 +3477,20 @@
     "op": "-",
     "group": "People, family and social relations",
     "gloss": "doctor (person whose profession is diagnosis and treatment)"
+  },
+  {
+    "word": "boga",
+    "type": "N>N",
+    "op": "-",
+    "group": "People, family and social relations",
+    "gloss": "Impostor (role / person). Falsely and deliberately presents themself as holding the role. Success is not required."
+  },
+  {
+    "word": "titu",
+    "type": "N>N",
+    "op": "-",
+    "group": "People, family and social relations",
+    "gloss": "In title (role / holder). Formally holds the title or designation. Actual performance is a separate question."
   },
   {
     "word": "kaho",
@@ -5239,6 +5278,13 @@
     "gloss": "larger than (larger thing / smaller thing). Strictly exceeds on the same scale. Both may or may not be high."
   },
   {
+    "word": "degi",
+    "type": "N>R",
+    "op": "-",
+    "group": "Attributes, scales and colors",
+    "gloss": "More (gradable property / first object / second object). The first ranks strictly higher in the given direction. Both may fall below the usual standard."
+  },
+  {
     "word": "dowe",
     "type": "R",
     "op": "-",
@@ -5755,6 +5801,13 @@
     "op": "-",
     "group": "Attributes, scales and colors",
     "gloss": "very (divisible property / object). Object possesses the property and the degree significantly exceeds the context standard."
+  },
+  {
+    "word": "kado",
+    "type": "N>N>N",
+    "op": "-",
+    "group": "Attributes, scales and colors",
+    "gloss": "Evaluate by class (reference class / quality / object). The object meets the standard in the relevant respect, without a membership requirement."
   },
   {
     "word": "bama",
@@ -6330,6 +6383,13 @@
     "op": "-",
     "group": "Perception, cognition and attitudes",
     "gloss": "believe (believer / proposition believed). Does not guarantee the proposition is true. Not equal to having evidence."
+  },
+  {
+    "word": "duba",
+    "type": "p>p",
+    "op": "-",
+    "group": "Perception, cognition and attitudes",
+    "gloss": "Suspected (proposition). The context supplies a person with specific grounds for suspicion. Truth is left open."
   },
   {
     "word": "ludanfolo",
@@ -7383,6 +7443,13 @@
     "gloss": "kill (killer / deceased). Death is established. Cause of death does not automatically equal intentional killing."
   },
   {
+    "word": "kosanpehi",
+    "type": "N",
+    "op": "-",
+    "group": "Actions and changes",
+    "gloss": "Murderer in the case at hand, a person who intentionally and unlawfully killed someone."
+  },
+  {
     "word": "kewa",
     "type": "N",
     "op": "-",
@@ -7817,6 +7884,13 @@
     "gloss": "imitate (imitator / prototype). No guarantee of realism. Copying finished product uses hafo."
   },
   {
+    "word": "kipo",
+    "type": "N>N",
+    "op": "-",
+    "group": "Actions and changes",
+    "gloss": "Imitation (model class / item). Made to imitate that kind. No particular original is required. It may also be a member of the class."
+  },
+  {
     "word": "toki",
     "type": "N",
     "op": "-",
@@ -8000,6 +8074,13 @@
     "op": "-",
     "group": "Language, knowledge and culture",
     "gloss": "story"
+  },
+  {
+    "word": "fobi",
+    "type": "e>p>p",
+    "op": "-",
+    "group": "Language, knowledge and culture",
+    "gloss": "In the story (narrative / content). The content holds within the narrative. Its truth outside the story is left open."
   },
   {
     "word": "kisi",

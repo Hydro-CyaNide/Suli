@@ -1,6 +1,17 @@
 'use strict';
 (function(root){
   const hints={
+  "kado": "ka 提示类别，与 kapi 成对",
+  "kapi": "ka 同 kado，另要求属于该类",
+  "degi": "de 同 desa，比较程度",
+  "depo": "de 同 desa、degi，取居首者",
+  "duba": "联想 · 英语 dubious",
+  "kipo": "联想 · 英语 copy",
+  "boga": "联想 · 英语 bogus",
+  "piba": "pi 联想 pima（文本），留意称呼",
+  "titu": "联想 · 拉丁语 titulus",
+  "fobi": "联想 · 英语 fable",
+  "kosanpehi": "kosa 罪行 + pehi 杀死",
   "beke": "be 提示性质，k 或 g 提示全部",
   "befu": "be 提示性质，f 提示至少一项",
   "bigu": "bi 提示关系，k 或 g 提示全部",

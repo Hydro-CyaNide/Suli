@@ -60,6 +60,18 @@ gatu beke kuma desu ni lufu na fisa beke gelo tila
 
 A beautiful black cat is asleep in the first sentence. In the second, a beautiful black cat eats a small yellow fish. The ni closes the description of the cat. The na opens the description of the fish, which is both yellow (gelo) and small (tila). Replace biye in the first sentence with tehu biye to say that every beautiful black cat is asleep.
 
+### A former president and the largest cat
+
+~~~text
+Wi poda bopiumese.
+Bopi mese ni biye.
+Bopi biye ni mese.
+~~~
+
+In bopi mese the presidency has ended. Join the words with u in the first example, “I see a former president.” The second says a former president is asleep. In the third, the claim that a president is asleep no longer holds. A known property can combine directly with a known unary proposition operator. Try bopi na wi luda for a person I believe to be president.
+
+gatu kapi tila means small for a cat. bobe na tila degi ni belo compares two objects in size. gatu depo desa selects all cats that no cat outranks in size, including ties. mopa piba reports a label, while mopa boga asserts impersonation. See Labs 8–12 in the story course.
+
 ## 3　Understanding quantifier scope
 
 ~~~text
@@ -117,7 +129,7 @@ The first sentence says “I eat an apple, drink water and read a book.” After
 na wi koti bobe ni meba fubu belo
 ~~~
 
-First, say "I cut this." meba adds the relationship and object that follow to the same cut. fubu is the tool relationship, and belo is the thing. The whole sentence means I cut this with that thing. To cancel "abbreviation," find the instance variable r that is commonly used for the cut and tool relationship. You can also enclose the whole sentence, using meba fudo kowa to indicate that this cut happened here.
+Let I and b stand for the speaker and the object. Read koti°(I,b) as ∃r koti(r,I,b). There is at least one cut r by me on this object. meba links the tool to that cut. Clear Compact to find fubu(s,r,tool), where s belongs to the tool relation itself. Add meba fudo kowa to locate the same cut here. Use gami to count cuts.
 
 ## 5　Letting the listener know who the next sentence refers to
 

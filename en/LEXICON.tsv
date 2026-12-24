@@ -53,6 +53,8 @@ bupu	Special	Operations on properties and relations	e>R>e>p	R₁(x,y₁) ∧ …
 tife	Special	Operations on properties and relations	R>R	R(y,x)	reverse the two arguments of a binary relation	logic	flip	wi na poda tife ni yu			—
 sise	Special	Operations on properties and relations	N>N	¬A(x)	complement of a property	logic	complement	bobe na mela sise			—
 fike	Special	Operations on properties and relations	N>R>Q>N	A(x) ∧ Q(R(x))	restrict A to those bearing the given relation to quantified objects	logic	restrictRel	na fama fike dofi na dagi tomi ni ni tehu mamo			—
+kapi	Special	Operations on properties and relations	N>N>N	C(x) ∧ kado(C,D,x)	Class-relative property (class / quality / object). The object belongs to the class and meets its standard for the quality.	logic	and($1($3),@kado($1,$2,$3))	gatu kapi tila ni biye			ka as in kado, with membership
+depo	Special	Operations on properties and relations	N>R>N	C(x) ∧ ¬∃y(C(y) ∧ R(y,x))	Top of a class (class / strict precedence relation / object). A member with no other member ahead of it. Ties are allowed.	logic	restrictRel($1,flip($2),none($1),$3)	gatu depo desa ni biye			de as in desa and degi, top rank
 taso	Special	Operations on properties and relations	N>N>N	A(x) ∨ B(x)	satisfy either property or both	logic	unionProp	wi na ye taso pifi			—
 bewi	Special	Operations on properties and relations	N>N>N	A(x) ∧ ¬B(x)	have the first property but lack the second	logic	diffProp	wi na ye bewi pifi			—
 kahu	Special	Operations on properties and relations	R>R>R	R(x,y) ∧ T(x,y)	same pair satisfies both relations	logic	relAnd	wi na guhe kahu puti ni yu			—
@@ -348,6 +350,7 @@ pima	Core	Quotation, names and concepts	N		text, a sequence of symbols identifie
 saba	Core	Quotation, names and concepts	e>e		code point count, text → number of Unicode code points, independent of glyph count	-	-	「fefo」 saba			—
 famo	Core	Quotation, names and concepts	e>e		referent of a name, name text → unique referent in context. Resolve any ambiguity first.	-	-	「Pome」 famo			—
 fusa	Core	Quotation, names and concepts	R		be called (entity / name text). Describes having a name, distinct from the act of naming.	-	-	bobe fusa 「Luma」			—
+piba	Extended	Quotation, names and concepts	N>N		Called (class / object). Referred to as a member of this class, with no commitment to correctness or irony.	-	-	bobe na mopa piba			pi recalls pima (text), a label
 defo	Core	Quotation, names and concepts	e>e>e>p		be called in a language (entity / name text / language). First two slots as in fusa.	-	-	bobe defo 「Luma」 na 「Suli」 famo			—
 sila	Core	Quotation, names and concepts	N>e		property concept, property → concept object. Supplies no instance.	-	-	mela sila			—
 moyu	Core	Quotation, names and concepts	R>e		relation concept, binary relation → concept object. Does not assert the relation.	-	-	poda moyu			—
@@ -487,6 +490,8 @@ ladi	Core	People, family and social relations	N		parent, a person with the statu
 fuge	Core	People, family and social relations	N		student (learner)	-	-	bobe fuge			—
 pifi	Core	People, family and social relations	N		teacher (person responsible for teaching)	-	-	bobe pifi			—
 mopa	Core	People, family and social relations	N		doctor (person whose profession is diagnosis and treatment)	-	-	bobe mopa			—
+boga	Extended	People, family and social relations	N>N		Impostor (role / person). Falsely and deliberately presents themself as holding the role. Success is not required.	-	-	bobe na mopa boga			Cue · English bogus
+titu	Extended	People, family and social relations	N>N		In title (role / holder). Formally holds the title or designation. Actual performance is a separate question.	-	-	bobe na bopi titu			Cue · Latin titulus
 kaho	Core	People, family and social relations	N		worker (person engaged in related production labor)	-	-	bobe kaho			—
 lese	Core	People, family and social relations	N		family (a whole of members connected by family relations, distinct from individual family members)	-	-	bobe lese			Related · lesenye family member
 lesenye	Extended	People, family and social relations	N		family member (individual counted as a family member, distinct from the whole family)	-	-	bobe lesenye			lese family + ye person
@@ -742,6 +747,7 @@ sogo	Core	Attributes, scales and colors	N		white (object). Be white. Not equal t
 huwe	Extended	Attributes, scales and colors	N		gray (object). Be gray.	-	-	bobe huwe			Mandarin huī 灰
 kuma	Core	Attributes, scales and colors	N		black (object). Be black. Not equal to dark.	-	-	bobe kuma			Gawwada kuma
 desa	Core	Attributes, scales and colors	R		larger than (larger thing / smaller thing). Strictly exceeds on the same scale. Both may or may not be high.	-	-	bobe desa belo			Related · wondesa flood, kasundesa better than
+degi	Extended	Attributes, scales and colors	N>R		More (gradable property / first object / second object). The first ranks strictly higher in the given direction. Both may fall below the usual standard.	-	-	wi na tila degi ni yu			de as in desa, compare degrees
 dowe	Core	Attributes, scales and colors	R		far from (object A / object B). Distance higher than context standard. Intermediate distance may be neither.	-	-	bobe dowe wi			Related · dowenbama distance between, dowenhala mile
 siho	Core	Attributes, scales and colors	N		dry (object). Low moisture content. Express drying as a change of state.	-	-	bobe siho			—
 miwa	Core	Attributes, scales and colors	N		round (object). Outline nearly round. Does not require to be a mathematical circle.	-	-	bobe miwa			—
@@ -816,6 +822,7 @@ kase	Extended	Attributes, scales and colors	N		generous (person). Tendency to gi
 layo	Extended	Attributes, scales and colors	N		cruel (person). Tendency to inflict pain. Does not require currently harming.	-	-	bobe layo			—
 biwo	Extended	Attributes, scales and colors	N		lonely (experiencer). Feel lonely. Does not require solitude.	-	-	bobe biwo			—
 fefe	Extended	Attributes, scales and colors	N>e>p		very (divisible property / object). Object possesses the property and the degree significantly exceeds the context standard.	-	-	luhi fefe wi			Repeated onset of Mandarin fēicháng 非常
+kado	Extended	Attributes, scales and colors	N>N>N		Evaluate by class (reference class / quality / object). The object meets the standard in the relevant respect, without a membership requirement.	-	-	bobe na mopa kado kasu			ka cues a class, paired with kapi
 bama	Extended	Attributes, scales and colors	R		has a magnitude of (measured object / value or quantity with unit). Scale specified by context or dimension, number of members preferably use loma.	-	-	wo bama na fagi limo			Mandarin mǎ 码, a unit of measure
 safe	Extended	Attributes, scales and colors	R		measure (measurer / measured object). Measured according to scale, does not guarantee accuracy, value stated separately.	-	-	wi safe gumi			Initials of Mandarin suàn 算 and fēn 分
 meyunbama	Extended	Attributes, scales and colors	R		has a length of (object / length unit). Measures spatial extension, distinguishes time duration.	-	-	gumi meyunbama na sihi mula			meyu long + bama has a magnitude of
@@ -898,6 +905,7 @@ kupi	Core	Perception, cognition and attitudes	R		learn (learner / content). Lear
 guhe	Core	Perception, cognition and attitudes	R		be acquainted with (knower / person). Has interpersonal familiarity. Not equal to knowing a proposition about this person.	-	-	bobe guhe belo			Related · hekonguhe recognize, guhenheko verification code
 tosu	Core	Perception, cognition and attitudes	R		wait for (waiter / object waited for). Does not guarantee appearance. Separated from waiting duration.	-	-	bobe tosu belo			Kazakh tosu
 luda	Core	Perception, cognition and attitudes	e>p>p		believe (believer / proposition believed). Does not guarantee the proposition is true. Not equal to having evidence.	-	-	wi luda na wi mamo			—
+duba	Extended	Perception, cognition and attitudes	p>p		Suspected (proposition). The context supplies a person with specific grounds for suspicion. Truth is left open.	-	-	bobe na kosanpehi duba			Cue · English dubious
 ludanfolo	Extended	Perception, cognition and attitudes	R		trust (trustor / person or system relied on), expects the other party to be reliable, not equal to believing a sentence.	-	-	wi ludanfolo yu			luda believe + folo keep safe
 tahu	Core	Perception, cognition and attitudes	e>p>p		know (knower / proposition known). Truth value required by semantics, not enforced by parser. Distinguishes from knowing a person.	-	-	wi tahu na wi mamo			Indonesian tahu
 temo	Core	Perception, cognition and attitudes	e>p>p		hope (hoper / content hoped for). Does not guarantee intention to realize. Distinguishes from expectation.	-	-	wi temo na wi mamo			—
@@ -1048,6 +1056,7 @@ tebu	Core	Actions and changes	R		kick (kicker / object kicked). Requiring foot c
 hasa	Core	Actions and changes	N		breathe (breather). Does not require one complete cycle. One inhalation or exhalation must be stated separately.	-	-	bobe hasa			An open-mouthed ha and a hiss of indrawn breath
 fedi	Core	Actions and changes	R		play (participant / game). Does not guarantee ending. If the game is not specified, silo can be filled.	-	-	bobe fedi wi			—
 pehi	Core	Actions and changes	R		kill (killer / deceased). Death is established. Cause of death does not automatically equal intentional killing.	-	-	bobe pehi wi			Marquesan pehi
+kosanpehi	Extended	Actions and changes	N		Murderer in the case at hand, a person who intentionally and unlawfully killed someone.	-	-	bobe na kosanpehi duba			kosa crime + pehi kill
 kewa	Core	Actions and changes	N		fight (combatant). Does not guarantee winning. Opponent is different from companion.	-	-	bobe kewa			Mapudungun kewa
 hika	Core	Actions and changes	R		hit (striker or object hit / target). Must hit. Does not require intention.	-	-	bobe hika wi			Modern Hebrew hika
 layu	Core	Actions and changes	R		hunt (hunter / prey target). Does not guarantee capture. Concept item usable for species not yet found.	-	-	bobe layu wi			—
@@ -1110,6 +1119,7 @@ fusi	Extended	Actions and changes	R		flee (escapee / source location). Leaving t
 hole	Extended	Actions and changes	R		chase (chaser / chased object). No guarantee of catching up. Different from follow.	-	-	bobe hole wi			Yuwana hole
 mame	Extended	Actions and changes	R		defend (defender / object defended). Taking defensive action against a threat, no guarantee of holding.	-	-	bobe mame wi			—
 mofa	Extended	Actions and changes	R		imitate (imitator / prototype). No guarantee of realism. Copying finished product uses hafo.	-	-	bobe mofa wi			Mandarin 模仿 (drop final ŋ)
+kipo	Extended	Actions and changes	N>N		Imitation (model class / item). Made to imitate that kind. No particular original is required. It may also be a member of the class.	-	-	wi poda na gike kipo			Cue · English copy
 toki	Extended	Actions and changes	N		dive (diver). Entering underwater. No requirement for long stay.	-	-	bobe toki			—
 seso	Extended	Actions and changes	R		weave (weaver / fabric). Quantify unfinished fabric inside the progressive. Use misu for the yarn.	-	-	bobe seso wi			—
 dali	Extended	Actions and changes	R		bake (baker / heat-exposed ingredient). Implementing baking, no guarantee of being fully cooked. Different from general cooking.	-	-	bobe dali wi			Takia -dali
@@ -1136,6 +1146,7 @@ hiso	Special	Language, knowledge and culture	R		depict (artist / subject). Count
 tuha	Core	Language, knowledge and culture	N		image	-	-	bobe tuha			Mandarin 图画 (tʰ→t, x→h, ua→a) · Related · tuhanyo cinema
 guku	Core	Language, knowledge and culture	N		statue. Counted as an independent sculpture, distinct from the object depicted.	-	-	bobe guku			—
 fisu	Core	Language, knowledge and culture	N		story	-	-	bobe fisu			—
+fobi	Extended	Language, knowledge and culture	e>p>p		In the story (narrative / content). The content holds within the narrative. Its truth outside the story is left open.	-	-	bobe fobi na gatu biye			Cue · English fable
 kisi	Core	Language, knowledge and culture	N		pray (prayer). Does not guarantee fulfillment. Object and wish stated separately.	-	-	bobe kisi			—
 suso	Core	Language, knowledge and culture	N		game. Game activity, game rule system specified separately.	-	-	bobe suso			Related · lagansuso sport, susonfiwe competition
 lupe	Core	Language, knowledge and culture	N		news	-	-	bobe lupe			—

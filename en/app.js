@@ -80,7 +80,7 @@
     tehu:'every',fuyu:'over half',tomi:'at least one',sole:'none',fako:'exactly one',mufo:'weak universal',gaya:'the unique',
     leye:'exactly n',fida:'at least n',sowa:'at most n',gile:'more than n',foke:'fewer than n',
     dumo:'count both sides',sosu:'count in one instance',losa:'identical to',tufa:'if … then …',sude:'unless',
-    befu:'any property',bigu:'all relations',bife:'any relation',bupu:'shared subject',beke:'all properties',fupe:'both properties',tife:'swap arguments',fike:'restrict by relation',taso:'either property',bewi:'property difference',kahu:'both relations',
+    befu:'any property',bigu:'all relations',bife:'any relation',kado:'class standard',kapi:'in class',degi:'more',depo:'top rank',duba:'suspected',kipo:'imitation',boga:'impostor',piba:'called',titu:'in title',fobi:'in the story',kosanpehi:'murderer',bupu:'shared subject',beke:'all properties',fupe:'both properties',tife:'swap arguments',fike:'restrict by relation',taso:'either property',bewi:'property difference',kahu:'both relations',
     lule:'reflexive',fohi:'instance property',meba:'instance relation',gami:'expose instance',
     beho:'outer report',hemi:'speaker',hehu:'addressee',heta:'speech time',hewa:'speech location',
     telo:'time span',kawo:'half-open interval',meha:'calendar day',doga:'shift back',miyo:'shift forward',
@@ -178,6 +178,8 @@
       Object.assign(data,passage.checked?L.discourse(asts,dict,{alternate:$('alternate').checked}):L.translate(data.ast,dict,{fragment:$('fragment').checked}));
       showTurns(data);
       $('sort').textContent = data.type;
+      const lifted=a=>a.kind==='apply'&&(a.pointwise||lifted(a.head)||a.args.some(lifted));
+      if(semantic.some(lifted))definitions.set('pointwise','Property modifier · P F → λx.F(P(x)) · Fix the referent before applying the operator.');
       if(data.semanticTree)definitions.set('semantic','Semantic input · '+data.semanticTree.join(' / '));
       $('rules').textContent=[...definitions.values()].join('\n');
       $('derivations').hidden=!definitions.size;

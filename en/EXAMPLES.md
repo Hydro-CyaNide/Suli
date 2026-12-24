@@ -2695,3 +2695,235 @@ fagi losa na tame sado tame ni na sahu tayu fagi
 (losa fagi (sado tame tame) (tayu sahu fagi))
 ((2 = (1 + 1)) ∧ ((1 + 1) = (4 − 2)))
 ~~~
+
+## Instances and counting
+
+### 266　The tool and place of one opening
+
+~~~text
+wi mumu bobe ni meba fubu belo ni meba fudo kowa
+Restored groups · na na wi mumu bobe ni meba fubu belo ni meba fudo kowa
+(meba (meba (mumu wi bobe) fubu belo) fudo kowa)
+∃r1:e.(((mumu(r1, wi°, bobe°) ∧ fubu°(r1, belo°)) ∧ fudo°(r1, kowa°)))
+∃r1:e.(((mumu(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))) ∧ ∃r4:e.(fubu(r4, r1, ιv3:e.(∃r5:e.(belo(r5, v3)))))) ∧ ∃r6:e.(fudo(r6, r1, ιv4:e.(∃r7:e.(kowa(r7, v4)))))))
+~~~
+
+### 267　Opening a box deliberately
+
+~~~text
+wi mumu bobe ni fohi mumo
+Restored groups · na wi mumu bobe ni fohi mumo
+(fohi (mumu wi bobe) mumo)
+∃r1:e.((mumu(r1, wi°, bobe°) ∧ mumo°(r1)))
+∃r1:e.((mumu(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))) ∧ ∃r4:e.(mumo(r4, r1))))
+~~~
+
+### 268　Opening a box exactly twice
+
+~~~text
+wi mumu bobe ni gami ni fagi mahe
+Restored groups · na na wi mumu bobe ni gami ni fagi mahe
+(fagi (gami (mumu wi bobe)) mahe)
+Semantic input · (leye (gami (mumu wi bobe)) fagi mahe)
+(card({x1 | (mumu(x1, wi°, bobe°) ∧ (x1 = x1))}) = 2)
+(card({x1 | (mumu(x1, ιv1:e.(∃r1:e.(wi(r1, v1))), ιv2:e.(∃r2:e.(bobe(r2, v2)))) ∧ (x1 = x1))}) = 2)
+~~~
+
+## Modifiers and comparison
+
+### 269　I see a former president
+
+~~~text
+wi poda bopiumese
+(poda wi (mese bopi))
+Semantic input · (poda wi (tomi (mese bopi)))
+∃x1:e.((PRE[@[Prior(S)](bopi°(x1))](@[S](¬(bopi°(x1)))) ∧ poda°(wi°, x1)))
+∃x1:e.((PRE[@[Prior(S)](∃r1:e.(bopi(r1, x1)))](@[S](¬(∃r2:e.(bopi(r2, x1))))) ∧ ∃r3:e.(poda(r3, ιv1:e.(∃r4:e.(wi(r4, v1))), x1))))
+~~~
+
+### 270　A former president is asleep
+
+~~~text
+bopi mese ni biye
+Restored groups · na bopi mese ni biye
+(biye (mese bopi))
+Semantic input · (biye (tomi (mese bopi)))
+∃x1:e.((PRE[@[Prior(S)](bopi°(x1))](@[S](¬(bopi°(x1)))) ∧ biye°(x1)))
+∃x1:e.((PRE[@[Prior(S)](∃r1:e.(bopi(r1, x1)))](@[S](¬(∃r2:e.(bopi(r2, x1))))) ∧ ∃r3:e.(biye(r3, x1))))
+~~~
+
+### 271　It is no longer the case that a president is asleep
+
+~~~text
+bopi biye ni mese
+Restored groups · na bopi biye ni mese
+(mese (biye bopi))
+Semantic input · (mese (biye (tomi bopi)))
+PRE[@[Prior(S)](∃x1:e.((bopi°(x1) ∧ biye°(x1))))](@[S](¬(∃x2:e.((bopi°(x2) ∧ biye°(x2))))))
+PRE[@[Prior(S)](∃x1:e.((∃r1:e.(bopi(r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))))](@[S](¬(∃x2:e.((∃r3:e.(bopi(r3, x2)) ∧ ∃r4:e.(biye(r4, x2)))))))
+~~~
+
+### 272　I see someone who has been president
+
+~~~text
+wi poda na bopi febi
+(poda wi (febi bopi))
+Semantic input · (poda wi (tomi (febi bopi)))
+∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](bopi°(x1)))) ∧ poda°(wi°, x1)))
+∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](∃r1:e.(bopi(r1, x1))))) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))
+~~~
+
+### 273　I see someone you believe to be president
+
+~~~text
+wi poda na bopi na yu luda
+(poda wi ((luda yu) bopi))
+Semantic input · (poda wi (tomi ((luda yu) bopi)))
+∃x1:e.((luda°(yu°, ⟨bopi°(x1)⟩) ∧ poda°(wi°, x1)))
+∃x1:e.((∃r1:e.(luda(r1, ιv1:e.(∃r2:e.(yu(r2, v1))), ⟨∃r3:e.(bopi(r3, x1))⟩)) ∧ ∃r4:e.(poda(r4, ιv2:e.(∃r5:e.(wi(r5, v2))), x1))))
+~~~
+
+### 274　Someone or something I once saw is asleep
+
+~~~text
+wi poda ni febi ni biye
+Restored groups · na na wi poda ni febi ni biye
+(biye (febi (poda wi)))
+Semantic input · (biye (tomi (febi (poda wi))))
+∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](poda°(wi°, x1)))) ∧ biye°(x1)))
+∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](∃r1:e.(poda(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), x1))))) ∧ ∃r3:e.(biye(r3, x1))))
+~~~
+
+### 275　A cat that is small for a cat is asleep
+
+~~~text
+gatu kapi tila ni biye
+Restored groups · na gatu kapi tila ni biye
+(biye (kapi gatu tila))
+Semantic input · (biye (tomi (kapi gatu tila)))
+∃x1:e.(((gatu°(x1) ∧ kado°(λx2:e.(⟨gatu°(x2)⟩), λx3:e.(⟨tila°(x3)⟩), x1)) ∧ biye°(x1)))
+∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kado(r2, λx2:e.(⟨∃r3:e.(gatu(r3, x2))⟩), λx3:e.(⟨∃r4:e.(tila(r4, x3))⟩), x1))) ∧ ∃r5:e.(biye(r5, x1))))
+~~~
+
+### 276　This person does well by a doctor’s standards
+
+~~~text
+bobe na mopa kado kasu
+((kado mopa kasu) bobe)
+kado°(λx1:e.(⟨mopa°(x1)⟩), λx2:e.(⟨kasu°(x2)⟩), bobe°)
+∃r1:e.(kado(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), λx2:e.(⟨∃r3:e.(kasu(r3, x2))⟩), ιv1:e.(∃r4:e.(bobe(r4, v1)))))
+~~~
+
+### 277　This is an excellent doctor
+
+~~~text
+bobe na mopa kapi na kasu fefe
+((kapi mopa (fefe kasu)) bobe)
+(mopa°(bobe°) ∧ kado°(λx1:e.(⟨mopa°(x1)⟩), λx2:e.(⟨fefe°(λx3:e.(⟨kasu°(x3)⟩), x2)⟩), bobe°))
+(∃r1:e.(mopa(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))))) ∧ ∃r3:e.(kado(r3, λx1:e.(⟨∃r4:e.(mopa(r4, x1))⟩), λx2:e.(⟨∃r5:e.(fefe(r5, λx3:e.(⟨∃r6:e.(kasu(r6, x3))⟩), x2))⟩), ιv2:e.(∃r7:e.(bobe(r7, v2))))))
+~~~
+
+### 278　This one is smaller than that one
+
+~~~text
+bobe na tila degi ni belo
+((degi tila) bobe belo)
+degi°(λx1:e.(⟨tila°(x1)⟩), bobe°, belo°)
+∃r1:e.(degi(r1, λx1:e.(⟨∃r2:e.(tila(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1))), ιv2:e.(∃r4:e.(belo(r4, v2)))))
+~~~
+
+### 279　Exactly one cat ranks first in size
+
+~~~text
+gatu depo desa ni fako mahe
+Restored groups · na gatu depo desa ni fako mahe
+(fako (depo gatu desa) mahe)
+∃!x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ desa°(x2, x1))))) ∧ (x1 = x1)))
+∃!x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ¬(∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(desa(r3, x2, x1)))))) ∧ (x1 = x1)))
+~~~
+
+### 280　Exactly one of the largest cats is asleep
+
+~~~text
+gatu depo desa ni fako ni biye
+Restored groups · na na gatu depo desa ni fako ni biye
+(biye (fako (depo gatu desa)))
+∃!x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ desa°(x2, x1))))) ∧ biye°(x1)))
+∃!x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ¬(∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(desa(r3, x2, x1)))))) ∧ ∃r4:e.(biye(r4, x1))))
+~~~
+
+### 281　One of the smallest cats is asleep
+
+~~~text
+gatu depo na tila degi ni ni biye
+Restored groups · na gatu depo na tila degi ni ni biye
+(biye (depo gatu (degi tila)))
+Semantic input · (biye (tomi (depo gatu (degi tila))))
+∃x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ degi°(λx3:e.(⟨tila°(x3)⟩), x2, x1))))) ∧ biye°(x1)))
+∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ¬(∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(degi(r3, λx3:e.(⟨∃r4:e.(tila(r4, x3))⟩), x2, x1)))))) ∧ ∃r5:e.(biye(r5, x1))))
+~~~
+
+### 282　People call this person a doctor
+
+~~~text
+bobe na mopa piba
+((piba mopa) bobe)
+piba°(λx1:e.(⟨mopa°(x1)⟩), bobe°)
+∃r1:e.(piba(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))
+~~~
+
+### 283　This person holds the title of doctor
+
+~~~text
+bobe na mopa titu
+((titu mopa) bobe)
+titu°(λx1:e.(⟨mopa°(x1)⟩), bobe°)
+∃r1:e.(titu(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))
+~~~
+
+### 284　This person poses as a doctor
+
+~~~text
+bobe na mopa boga
+((boga mopa) bobe)
+boga°(λx1:e.(⟨mopa°(x1)⟩), bobe°)
+∃r1:e.(boga(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))
+~~~
+
+### 285　This person is suspected of murder
+
+~~~text
+bobe na kosanpehi duba
+((duba kosanpehi) bobe)
+duba°(⟨kosanpehi°(bobe°)⟩)
+∃r2:e.(duba(r2, ⟨∃r3:e.(kosanpehi(r3, ιv1:e.(∃r1:e.(bobe(r1, v1)))))⟩))
+~~~
+
+### 286　I see a replica that is not a real gun
+
+~~~text
+wi poda na na gike kipo ni bewi gike
+(poda wi (bewi (kipo gike) gike))
+Semantic input · (poda wi (tomi (bewi (kipo gike) gike)))
+∃x1:e.(((kipo°(λx2:e.(⟨gike°(x2)⟩), x1) ∧ ¬(gike°(x1))) ∧ poda°(wi°, x1)))
+∃x1:e.(((∃r1:e.(kipo(r1, λx2:e.(⟨∃r2:e.(gike(r2, x2))⟩), x1)) ∧ ¬(∃r3:e.(gike(r3, x1)))) ∧ ∃r4:e.(poda(r4, ιv1:e.(∃r5:e.(wi(r5, v1))), x1))))
+~~~
+
+### 287　In this story a cat is asleep
+
+~~~text
+bobe fobi na gatu biye
+(fobi bobe (biye gatu))
+Semantic input · (fobi bobe (biye (tomi gatu)))
+fobi°(bobe°, ⟨∃x1:e.((gatu°(x1) ∧ biye°(x1)))⟩)
+∃r1:e.(fobi(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), ⟨∃x1:e.((∃r3:e.(gatu(r3, x1)) ∧ ∃r4:e.(biye(r4, x1))))⟩))
+~~~
+
+### 288　I am a doctor in this story
+
+~~~text
+wi na mopa na bobe fobi
+(((fobi bobe) mopa) wi)
+fobi°(bobe°, ⟨mopa°(wi°)⟩)
+∃r2:e.(fobi(r2, ιv2:e.(∃r3:e.(bobe(r3, v2))), ⟨∃r4:e.(mopa(r4, ιv1:e.(∃r1:e.(wi(r1, v1)))))⟩))
+~~~

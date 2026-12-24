@@ -76,7 +76,7 @@ const abbreviations={
   concat:'拼接(X,Y)',decimal:'X.Y',neg:'−X',recip:'1/X',abs:'|X|',floor:'⌊X⌋',ceil:'⌈X⌉',factorial:'X!',percent:'X%',
   singleton:'{X}',closedInterval:'[X, Y]',openInterval:'(X, Y)',norm:'‖X‖',transpose:'Xᵀ'
 };
-const templateSigns={silo:'∃',mayu:'biga°(card(…))',lisi:'∃ … ∧ tila°(card(…))',
+const templateSigns={kapi:'C(x) ∧ kado(C,D,x)',depo:'C(x) ∧ ¬∃y(C(y) ∧ R(y,x))',silo:'∃',mayu:'biga°(card(…))',lisi:'∃ … ∧ tila°(card(…))',
   dela:'∃g … card(g) = n',kitu:'∀x ∈ g',guwa:'∃g … card(g) ≥ 2',dumo:'card(…) = m ∧ card(…) = n',sosu:'∃r … card(…) = m ∧ card(…) = n'};
 for(const k of Object.keys(abbreviations)) assert(ruleMap.has(k),'未知解释码 '+k);
 for(const k of Object.keys(templateSigns)) assert(words.find(w=>w.word===k)?.expand,'模板缺失 '+k);
@@ -157,7 +157,7 @@ const usageDoc=['# Suli｜逐词用例','[返回词典](LEXICON.md) · [解析�
 const catalog=['# Suli｜实词词典','[形式规范](SULI.md) · [全部例句](EXAMPLES.md) · [可导入词典](data/words.json)',
   counts+' 按主题查词。符号或简式用于识别运算与参数关系，不能代替句中的词形。部分运算用常见数学写法，如 X! 对应 fact(X)。完整输入与输出见 [逐词用例](USAGE.md)。[助记来源](SOURCES.md) 给出语言比对、系列提示或联想，— 表示未记录。'];
 const cell=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('[','&#91;').replaceAll('|','&#124;').replaceAll('\n','<br>');
-catalog.push('## 按用途总览','基础 600 和扩展 609 是普通词的学习分层，另有两个普通术语接口。特殊词按解释机制分类。可使用 [制表词表](LEXICON.tsv) 筛选。同一系列按意义相邻排列。特殊词的分层栏注明模组。单拍、双拍与复合按完整拼写分类。共享的 logic+math 只计一次。');
+catalog.push('## 按用途总览','基础 600 和扩展 618 是普通词的学习分层，另有两个普通术语接口。特殊词按解释机制分类。可使用 [制表词表](LEXICON.tsv) 筛选。同一系列按意义相邻排列。特殊词的分层栏注明模组。单拍、双拍与复合按完整拼写分类。共享的 logic+math 只计一次。');
 const overview=['| 主题 | 总数 | 普通 | logic | logic+math | math | speech | 单拍 | 双拍 | 复合 |','|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|'];
 for(const [topic,rows] of [...topics,['合计',words]]){
   const counts=['-','logic','logic+math','math','speech'].map(key=>rows.filter(w=>owner(w)===key).length);

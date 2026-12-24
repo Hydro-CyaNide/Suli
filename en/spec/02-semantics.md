@@ -54,6 +54,21 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    expected e, received Q, grou
 
 Check each slot in order. A match gives ordinary application. Missing arguments leave a partial application. Lift a quantifier in an e slot only if the remaining signature of the group is exactly [p]. Nest quantifiers in argument order, with the first outermost. Lifting never crosses an already formed inner proposition. Use `tife` or `tete` to reorder explicitly. The metalanguage requires exact declared types with no automatic lifting. See §3.4 for the separate instance-slot conversion.
 
+**Proposition operators on properties.** A group with exactly one argument P and head F yields λx.F(P(x)) of type N when their remaining signatures are known as N and p→p before inference for unregistered words. Either constituent can be a group. Fix x in the outer context before evaluating F under a time shift or report. The internal binding is private to this application. This surface rule preserves syntax and does not guess the type of a loan. A bare N remains a fragment.
+
+~~~text
+bopi mese                 λx.NoLonger(President(x))
+bopi na wi luda           λx.Believe(I, President(x))
+wi poda ni febi           λx.Past(See(I,x))
+wi poda bopiumese         ∃x(NoLonger(President(x)) ∧ See(I,x))
+~~~
+
+bopi febi leaves current service open. bopi mese takes prior service for granted and asserts present nonmembership. bopi febi ni bewi bopi asserts both facts. In bopi mese ni biye the title changes. In bopi biye ni mese the operator scopes over the claim that a president sleeps. For an untyped loan use explicit binding, as in hoti tete na na hoti aSushi ni mese.
+
+**Standards and ranking.** C kado D evaluates an object by D in the respect or on the scale supplied by C. C kapi D also requires membership in C. D degi compares degrees in the direction of D. Neither object has to meet the threshold for D. fefe raises that threshold. The model supplies the scale and comparability. C depo R selects members of C that no member outranks under strict R. It equals C fike na R tife ni na C sole. Ties are possible. A partial order yields maximal elements. Use gaya for unique reference.
+
+**Roles and narratives.** piba describes a label, titu a formal title. boga requires a false identity and intent to deceive. A replica P kipo can be a P. P kipo ni bewi P rules out membership. duba signals grounds for suspicion and leaves the claim open. The second argument of fobi is a proposition within a narrative. Existentials inside it carry no corresponding commitment outside the story. The model supplies these lexical constraints.
+
 **Multiple arguments in one group.** A V B C combines A, B and C in that order only when V directly heads this group. The outer group may apply the resulting property or relation. With sala all propositions must hold. With boma at least one must hold. Conjunction passes referents from left to right. Disjuncts have separate scopes.
 
 | Shared arguments | All hold | At least one holds | Result |

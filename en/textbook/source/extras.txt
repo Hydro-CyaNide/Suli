@@ -44,10 +44,12 @@ Treat the language name Suli as a proper noun. After entering the parser, first 
 >Learner|Wi kupi oSuli.|I learn name·Suli|I’m learning Suli.
 >Fragment|wi kupi|I learn|What I learn... (needs another object)
 >Language name|oSuli fuma.|name·Suli language|Suli is a language.
-~e is the object, p is the proposition, a is the communicative act. N is written as e → p, judging with an object. R is written as e → e → p, taking two objects in sequence. Q is written as N → p, judging with a property. Arrows associate to the right, first feeding a wi to kupi to get N.
+~e is an entity, p a proposition and a a speech act. An N takes an entity, an R takes two, and a Q takes a property. All yield p. Give kupi its first argument, wi. What remains is a property N.
 >Quantification|Yeutehu kupi oSuli.|person·link·all learn name·Suli|Every person learns Suli.
-~When placing a quantifier in the usual object position, the system first leaves a variable and forms the remaining judgment containing it as a property, which is then given to the quantifier. Thus, every person can sequentially fill the position of the learner. The small circle ° in the simplified form encapsulates a local instance of a common relation.
-!Type correct, can it guarantee that the last sentence is true?|No. A person not learning can make it false. Syntax and type provide conditions for checking truth, but real evidence determines whether the condition is met.
+~Leave the learner slot open for the quantifier. Now try a cat. Trace who is asleep, then look for an instance of sleeping.
+>Trace|Gatu biye.|cat sleep|A cat is asleep.
+~Clear Compact. In gatu(r1,x) and biye(r2,x), x is the same cat. Even being a cat has an instance r1. Sleeping has its own variable r2. Separate variables impose no requirement that their values coincide or differ.
+!Does a well-typed sentence prove a cat is asleep?|No. The formula tells you what to check. Look behind the counter.
 @ Add a test record to the dictionary|Metalanguage, Definition, and Strict Checking|sila:property_concept mefi:understand
 Look up a word before registering a new one. Ordinary words combine through their roles and types. A special word can specify an operator code or a compositional definition. Choose a legal form that is still free. First try reusing a familiar word without adding a new dictionary sense.
 >Object|Bobe lilu.|this lamp|This is a lamp.
@@ -57,3 +59,66 @@ Look up a word before registering a new one. Ordinary words combine through thei
 ~Try a separate word pack. Enter bupi as the word, N as its type and “duty lamp” as the gloss. This trial category has one entity slot. Registering it makes no claim about whether a duty lamp actually exists. Remove the trial entry when you finish.
 ~Register the entry in the parser’s dictionary. For a binary relation whose second slot takes a target description, declare R and set target to hefa. Use formula for an infix definition or expand for a prefix definition. Choose one. Strict checking rejects ordinary words with no type.
 !Should “who operates what” have type N or R?|R. List the operator first, then the object operated. Try a sentence with both. With N the first entity already gives a proposition, leaving no slot for the second.
+@ How many openings?|Tracking an instance|mumu:open meba:same_event fubu:tool fudo:at mumo:deliberate gami:instances mahe:any_entity
+Luma logs one line per opening. Same box, same person, morning and night. That makes two lines. Here r identifies an opening.
+>Open|Wi mumu bobe.|I open this|I open this box.
+~Write I for me and b for the box. Read mumu°(I,b) as ∃r mumu(r,I,b). There is at least one opening of b by me. The sentence leaves the count open. You never say r aloud.
+>Intent|Wi mumu bobe ni fohi mumo.|I open this close qualify deliberate|I open it on purpose.
+>One line|Wi mumu bobe ni meba fubu belo ni meba fudo kowa.|I open this close same-event tool that close same-event at here|I open it here with that tool.
+~Turn off Compact. Follow the first argument of mumu. In fubu(s,r,tool) and fudo(t,r,here), r points back to that opening. The tool and location relations have their own instances s and t. The parser numbers them all with r.
+>Count|Wi mumu bobe ni gami ni fagi mahe.|I open this close instances close two anything|I open it exactly twice.
+~gami makes openings countable. mahe keeps them all. Replace it with mumo to count only deliberate openings.
+!Morning, here by hand. Evening, elsewhere with a key. Did I use a key here?|No. Neither line has both details for the same r.
+@ The post office photo|What changes over time?|bopi:president mese:no_longer febi:past luma:reportedly luda:believe
+Toma points to a man asleep in a photo. “I’ve met him!” Only a year is written on the back. Which title still fits?
+>Fragment|bopi febi|president past|someone who has been president, perhaps still in office
+>Fragment|bopi mese|president no-longer|a former president
+~Keep the person fixed. mese takes earlier service for granted and says the person is now out of office. Join the two words with u inside a sentence.
+>Toma|Wi poda bopiumese.|I see president·link·no-longer|I see a former president.
+>Title|Bopi mese ni biye.|president no-longer close sleep|A former president is asleep.
+>Claim|Bopi biye ni mese.|president sleep close no-longer|It is no longer the case that a president is asleep.
+>Fragment|bopi na wi luda|president open I believe|someone I believe to be president
+~wi luda awaits a statement. Supply “this person is president” to describe the person through my belief.
+!What is reported in bopi mese ni luma?|The whole claim of former service. In bopi luma ni mese it is the report that has ceased.
+@ Two cats share first place|Size and ties|kapi:in_class degi:more depo:top desa:larger gaya:the_only fako:exactly_one
+Weigh-in day. Mito and the tabby weigh six kilos each. The third cat weighs four. Only Mito is asleep.
+>Fragment|gatu kapi tila|cat in-class small|a cat that is small for a cat
+>Toma|Bobe na tila degi ni belo.|this open small more close that|This one is smaller than that one.
+~Even two large cats can differ in size. degi sets the direction. After depo use a strict comparison. Keep every member that no other member outranks.
+>Fragment|gatu depo desa|cat top larger|the largest cats, ties allowed
+>Fragment|gatu depo na tila degi|cat top open small more|the smallest cat or cats
+>Unique?|Gatu depo desa ni fako mahe.|cat top larger close exactly-one anything|There is exactly one largest cat.
+>Asleep|Gatu depo desa ni fako ni biye.|cat top larger close exactly-one close sleep|Exactly one of the largest cats is asleep.
+!Can both claims hold? Which holds today?|Yes, if a sole winner sleeps. Today only the last holds. With a tie, gaya cannot pick out a unique winner.
+@ Who gets the ship’s job?|Standards and roles|mopa:doctor kado:by_standard kasu:good fefe:very kasundesa:better lisa:young
+Sela asks Luma to sort applications. A reference says “a good person.” Can she copy that into the box for medical skill?
+>Fragment|mopa beke kasu|doctor both good|a doctor who is good by the current standard
+>Fragment|mopa kapi kasu|doctor in-class good|a good doctor
+>Fragment|mopa kapi na kasu fefe|doctor in-class open good very|an excellent doctor
+~beke keeps the two tests independent. kapi makes the role supply the standard. fefe raises the bar for “good.”
+>Trial|Bobe na mopa kado kasu.|this open doctor standard good|This person does well by a doctor’s standards.
+~kado borrows the standard. A student on a rescue drill could pass this test. kapi also requires membership.
+>Fragment|mopa depo kasundesa|doctor top better|the best doctor or doctors in the group
+>Fragment|mopa depo na lisa degi|doctor top open young more|the youngest doctor or doctors
+!Must the top candidate pass the hiring test?|No. depo ranks the group. Everyone could fall below the threshold.
+@ The borrowed white coat|Labels and roles|piba:called titu:in_title boga:impostor fusa:named duba:suspected
+A travelling company arrives at the pier. Everyone calls the actor in the white coat “Doctor.” Luma asks why.
+>Label|Bobe na mopa piba.|this open doctor called|People call this person a doctor.
+>Report|Bobe na mopa luma.|this open doctor reportedly|This person is reportedly a doctor.
+>Title|Bobe na mopa titu.|this open doctor in-title|This person holds the title of doctor.
+~piba records a label. luma reports a claim. titu gives a formal title. Ask separately about actual duties. Use fusa with text for a name.
+>Name|Bobe fusa emopa.|this named text·mopa|This person’s name is “mopa.”
+>Pretence|Bobe na mopa boga.|this open doctor impostor|This person falsely poses as a doctor.
+>Suspicion|Bobe na na mopa boga ni duba.|this open open doctor impostor close suspected|This person is suspected of posing as a doctor.
+!Does the coat prove deception at the curtain call?|No. boga requires a false identity and intent to deceive. duba leaves the claim open.
+@ A bang on stage|Imitation and fiction|gike:gun kipo:imitation bewi:excluding kosanpehi:murderer fisu:story fobi:in_story
+Bang! The curtain falls. Toma picks up a wooden prop. Luma points to the script. “Does this go in the harbor log too?”
+>Fragment|gike kipo|gun imitation|a replica gun
+>Fragment|gike kipo ni bewi gike|gun imitation close excluding gun|a replica that is not a gun
+~A replica might still be a working gun. bewi rules that out. A desk also fails to be a gun, but that alone hardly makes it a replica.
+>Fragment|gike kipo ni bewi gike ni duba|gun imitation close excluding gun close suspected|a suspected dummy gun
+>Fragment|kosanpehi duba|murderer suspected|a suspected murderer
+>Script|Bobe fobi na gatu biye.|this in-story open cat sleep|In this story a cat is asleep.
+~Let bobe point to the play. Even the claim that there is a cat falls inside fobi. A projection will do on stage.
+>Fragment|mopa na bobe fobi|doctor open this in-story|someone who is a doctor in this play
+!Must the doctor be invented?|A real person can appear in a play. fobi leaves reality open.
