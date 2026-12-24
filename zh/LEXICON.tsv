@@ -219,8 +219,8 @@ feli	特殊	集合与数域	e	ℤ	整数集	math	integers	feli			—
 keso	特殊	集合与数域	e	ℚ	有理数集	math	rationals	keso			—
 sefo	特殊	集合与数域	e	ℝ	实数集	math	reals	sefo			—
 tido	特殊	集合与数域	e	ℂ	复数集	math	complex	tido			—
-teha	特殊	集合与数域	e>e>p	∈	属于	math	member	fagi teha depi			—
-toho	特殊	集合与数域	e>e>p	⊆	子集，允许相等	math	subset	depi toho feli			—
+teha	特殊	集合与数域	e>e>p	∈	属于集合（元素／集合）。反向表示集合含有该元素。团体成员用 mebu。	math	member	fagi teha depi			—
+toho	特殊	集合与数域	e>e>p	⊆	子集（子集／包含它的集合）。允许相等。真子集用 pose。	math	subset	depi toho feli			—
 pose	特殊	集合与数域	e>e>p	⊊	真子集	math	proper	depi pose feli			—
 mewe	特殊	集合与数域	e>e>e	∪	并集	math	union	depi mewe feli	true		—
 kimu	特殊	集合与数域	e>e>e	∩	交集	math	intersection	depi kimu feli	true		—
@@ -376,7 +376,7 @@ ya	基础	实物、工具与建筑	N		工具，为执行任务制成或特意改
 we	基础	实物、工具与建筑	N		机器，部件配合运行，转换运动、能量或处理信号的装置，不要求用电	-	-	bobe we			同根 · mapunwe 电脑，kusunwe 洗衣机
 mapunwe	扩展	实物、工具与建筑	N		电脑，可编程的信息处理设备，按独立设备计	-	-	bobe mapunwe			mapu计算＋we机器
 dowensemanwe	扩展	实物、工具与建筑	N		电话，供远距离双向语音通话的设备	-	-	bobe dowensemanwe			dowe远＋sema说话＋we机器
-suwi	基础	实物、工具与建筑	R		是组成部分（部件／整体）。对象之间有组成关系。事件部分用mode。	-	-	bobe suwi wi			同根 · fulansuwi 翅膀，suwinloyo 一块
+suwi	基础	实物、工具与建筑	R		是组成部分（部分／整体）。按当前划分计部件或内容部分，不要求列尽。事件部分用 mode，空间位置用 kamu。	-	-	bobe suwi wi			同根 · fulansuwi 翅膀，suwinloyo 一块
 mayo	基础	实物、工具与建筑	N		容器，设计成可在内部盛放并约束内容物的器物，允许开口	-	-	bobe mayo			容纳组，首元音 a
 gumi	基础	实物、工具与建筑	N		桥，跨越障碍的通行构筑物	-	-	bobe gumi			Dargwa gumi
 bawe	基础	实物、工具与建筑	N		瓶子，通常有收窄瓶口的容器	-	-	bobe bawe			容纳组，首元音 a
@@ -408,7 +408,7 @@ hilu	基础	实物、工具与建筑	N		线，缝织用细线，区别几何线�
 pihe	扩展	实物、工具与建筑	N		塔，高耸的塔状构筑物	-	-	bobe pihe			—
 lomu	基础	实物、工具与建筑	N		钟，指示时间的器具，区别时刻或时长	-	-	bobe lomu			同根 · lomunya 手表，lomunseda 小时
 koti	基础	操作、交易与人际行为	R		切（切割者／被切物）。发生切割，不保证完全分开。刀具用fubu，切出物用medo。	-	-	bobe koti belo			Tuamotuan koti
-dofi	基础	操作、交易与人际行为	R		拥有（所有者／所有物）。所有关系成立。不等于持有或借入。	-	-	bobe dofi belo			—
+dofi	基础	操作、交易与人际行为	R		拥有（所有者／所有物）。持有或借来不保证拥有。用 dofi tife 表示物品属于谁。	-	-	bobe dofi belo			—
 kimi	基础	操作、交易与人际行为	R		寻找（搜寻者／目标）。量化目标在搜寻条件内解释，给定对象可直接指明。不保证找到。	-	-	bobe kimi belo			Maori kimi
 topa	基础	操作、交易与人际行为	R		找到（发现者／对象）。定位或发现成功。不要求此前有意找。	-	-	bobe topa belo			Guaraní topa
 gula	基础	操作、交易与人际行为	R		使用（使用者／所用物）。不保证奏效。和事件的工具角色fubu分开。	-	-	bobe gula belo			同根 · hemongula 运行模型，gulankala 租金
@@ -434,7 +434,7 @@ fubu	基础	事件角色	R		工具（实例／实用工具）。本次实际用�
 sago	基础	事件角色	R		导致（致因／结果实例）。实际因果关系。区别使能。	-	-	bobe sago belo			—
 duhu	基础	事件角色	R		施事（实例／主动实施者）。有主动实施关系。非所有第一项。	-	-	bobe duhu belo			—
 lelo	基础	事件角色	R		受事（实例／受影响者）。直接受到影响。非所有第二项。	-	-	bobe lelo belo			—
-sehe	基础	事件角色	R		主题（实例／主题物）。所涉及或移动的对象。不要求受损。	-	-	bobe sehe belo			—
+sehe	基础	事件角色	R		主题角色（实例／主题物）。该次事件涉及或移动的对象，不要求受损。作品或话语的题材用 topo。	-	-	bobe sehe belo			—
 mohu	基础	事件角色	R		经历者（实例／经历者）。主体具有该体验。不要求主动。	-	-	bobe mohu belo			—
 sali	基础	事件角色	R		刺激（实例／刺激源）。引发感知或体验。区别具体感知到的内容。	-	-	bobe sali belo			—
 koka	基础	事件角色	R		接收角色（实例／接收者）。接收端角色。实际取得由具体动词决定。	-	-	bobe koka belo			—
@@ -509,7 +509,7 @@ sudi	基础	人物、亲属与社会关系	N		法庭，审理案件的司法机�
 bebi	基础	人物、亲属与社会关系	N		婴儿，处于婴儿期的人	-	-	bobe bebi			英语 baby（eɪ→e，ɪ→i）
 buhe	基础	人物、亲属与社会关系	N		和平（指定群体或局势）。和平状态。需限定关系范围。	-	-	bobe buhe			—
 lilo	基础	人物、亲属与社会关系	N		军队，以军事组织计，区别士兵 bila	-	-	bobe lilo			—
-lodu	基础	人物、亲属与社会关系	R		加入（加入者／组织）。获得成员身份。不表示集合并。	-	-	bobe lodu wi			—
+lodu	基础	人物、亲属与社会关系	R		加入（加入者／团体）。表示取得成员身份的事件。当前成员身份用 mebu。	-	-	bobe lodu wi			—
 damu	基础	人物、亲属与社会关系	N		宾客，在相关场合以客人身份出现的人	-	-	bobe damu			印尼语 tamu（t→d）
 fufi	基础	人物、亲属与社会关系	R		相遇（参与者甲／参与者乙）。在同一场合相遇。不要求相识。	-	-	bobe fufi wi			同根 · peyonfufi 音乐会，hubanfufi 线上会议
 bila	基础	人物、亲属与社会关系	N		士兵，军队中的士兵个体	-	-	bobe bila			—
@@ -923,7 +923,7 @@ fudo	基础	运动、路径与位置	R		位于（对象或实例／地点）。�
 buyo	基础	运动、路径与位置	R		在上方（定位物／参照物）。沿约定的上下轴定位，不保证接触。	-	-	bobe buyo belo			—
 gide	基础	运动、路径与位置	R		在下方（定位物／参照物）。沿约定的上下轴定位，不保证接触。	-	-	bobe gide belo			同根 · tumungide 树根，gidenlowe 地铁
 luwa	基础	运动、路径与位置	R		近（对象甲／对象乙）。距离低于语境标准。不与远互为逻辑否定。	-	-	bobe luwa belo			同根 · lelinluwa 邻居
-kamu	基础	运动、路径与位置	R		在里面（定位物／容纳物）。有内含位置。区别集合成员。	-	-	bobe kamu belo			—
+kamu	基础	运动、路径与位置	R		在里面（定位物／容纳物）。表示空间位置。部件用 suwi，集合成员用 teha。	-	-	bobe kamu belo			—
 lela	基础	运动、路径与位置	e>e>e>p		移动（使动者／移动物／目标地）。发生位移，不保证抵达。无目标用路径另述。	-	-	wi lela bobe yu			车臣语 lela
 haye	基础	运动、路径与位置	R		离开（移动者／来源地）。已离开。不指定目的地。	-	-	bobe haye belo			Cofán haye
 bogi	基础	运动、路径与位置	R		向目标靠来（移动者／目标地点）。具有朝向参照点的视角，不保证抵达。不自动取说者位置。	-	-	bobe bogi wi			—
@@ -1098,7 +1098,7 @@ semu	基础	动作与变化	R		点数（计数者／待点对象总体）。进�
 sama	基础	动作与变化	e>e>e>p		比较（比较者／对象甲／对象乙）。进行对照。不推出任何大小次序。	-	-	wi sama bobe yu			联想 · 英语 same，比较是否相同
 muso	基础	动作与变化	R		操控（操作者／受控物）。有操作行为，不保证预期结果。区别单纯使用。	-	-	bobe muso wi			—
 hama	基础	动作与变化	R		损坏（致损者／物件）。完整性或功能受损。未必破裂。	-	-	bobe hama wi			英语 harm（ɑː→a，补 a）
-lebe	基础	动作与变化	R		表达意义（表达式／意义对象）。语境下具该义。不推出所述为真。	-	-	bobe lebe wi			—
+lebe	基础	动作与变化	R		表示、意指（表达式或符号／所表达的意义）。不承诺所述为真。代表他人用 dele。	-	-	bobe lebe wi			—
 fiha	基础	动作与变化	e>e>e>p		解释（解释者／说明内容／受众）。说明成立。不保证听懂，命题转述另用somo。	-	-	wi fiha bobe yu			同根 · fihanya 例子，heyanfiha 证明
 paga	基础	动作与变化	e>e>e>p		支付（付款人／支付款项／收款人）。付款成立，不保证全额结清。价格另述。	-	-	wi paga bobe yu			Yavitero paga · 联想 英语 pay
 fidu	基础	动作与变化	R		决定（决策者／事项）。达成决定。不保证执行。	-	-	bobe fidu wi			—
@@ -1552,3 +1552,10 @@ hadanwa	扩展	出行与消费	N		工厂，组织化生产产品的场地。	-	-
 dela	特殊	群体与分配	N>e>Q	∃g … card(g) = n	选出一个恰有指定数量成员的子集	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))	gatu dela kayo na biye kitu ni			—
 kitu	特殊	群体与分配	N>N	∀x ∈ g	群体中每一成员均满足给定性质	logic	all(members($2),$1)	gatu guwa na biye kitu ni			—
 guwa	特殊	群体与分配	N>Q	∃g … card(g) ≥ 2	选出一个至少有两名成员的子集，数量未指定	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))	gatu guwa na biye kitu ni			—
+gahi	扩展	抽象关系	R		有关（对象甲／对象乙）。在当前话题下有实质联系。同一语境下对称，不保证传递，也不说明因果。	-	-	duhe gahi yu			联想 · 汉语“关系”
+topo	扩展	抽象关系	R		关于（作品、话语或议论／话题）。以第二项为话题之一。谈一类事物时可用 sila，谈命题内容用 kahe。	-	-	buku topo na gatu sila			联想 · 英语 topic
+pewe	扩展	抽象关系	R		对应（待配项／对应项）。按给定规则或对照表配到一起。可多对一或一对多，不要求相似或相等。	-	-	bobe pewe belo			联想 · 英语 pair
+dipe	扩展	抽象关系	R		依赖（依赖方／所依条件、资源或对象）。前项的运作、成立或取值有赖于后项，后项未必是唯一条件。	-	-	lilu dipe kube			联想 · 英语 depend
+feta	扩展	抽象关系	R		影响（影响源／受影响者）。对后者的状态、行为或结果产生实际作用，不要求独自决定结果。	-	-	dimo feta wi			联想 · 英语 affect
+mebu	扩展	抽象关系	R		是成员（成员／团体或组织）。在参照时刻具有成员身份。加入用 lodu，集合成员用 teha。	-	-	wi mebu pihu			联想 · 英语 member
+dele	扩展	抽象关系	R		代表（代表者／所代表的人或团体）。在相关事务中代其发言或行事，不要求具有成员身份。符号表示意义用 lebe。	-	-	wi dele yu			联想 · 英语 delegate

@@ -2927,3 +2927,240 @@ wi na mopa na bobe fobi
 fobi°(bobe°, ⟨mopa°(wi°)⟩)
 ∃r2:e.(fobi(r2, ιv2:e.(∃r3:e.(bobe(r3, v2))), ⟨∃r4:e.(mopa(r4, ιv1:e.(∃r1:e.(wi(r1, v1)))))⟩))
 ~~~
+
+## Abstract relations
+
+### 289　A letter has something to do with you
+
+~~~text
+duhe gahi yu
+(gahi duhe yu)
+Semantic input · (gahi (tomi duhe) yu)
+∃x1:e.((duhe°(x1) ∧ gahi°(x1, yu°)))
+∃x1:e.((∃r1:e.(duhe(r1, x1)) ∧ ∃r2:e.(gahi(r2, x1, ιv1:e.(∃r3:e.(yu(r3, v1)))))))
+~~~
+
+### 290　A letter is about you
+
+~~~text
+duhe topo yu
+(topo duhe yu)
+Semantic input · (topo (tomi duhe) yu)
+∃x1:e.((duhe°(x1) ∧ topo°(x1, yu°)))
+∃x1:e.((∃r1:e.(duhe(r1, x1)) ∧ ∃r2:e.(topo(r2, x1, ιv1:e.(∃r3:e.(yu(r3, v1)))))))
+~~~
+
+### 291　A book is about cats
+
+~~~text
+buku topo na gatu sila
+(topo buku (sila gatu))
+Semantic input · (topo (tomi buku) (sila gatu))
+∃x1:e.((buku°(x1) ∧ topo°(x1, sila°(λx2:e.(⟨gatu°(x2)⟩)))))
+∃x1:e.((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(topo(r2, x1, ιv1:e.(∃r3:e.(sila(r3, λx2:e.(⟨∃r4:e.(gatu(r4, x2))⟩), v1)))))))
+~~~
+
+### 292　I read a book about a particular cat
+
+~~~text
+wi soma na buku fike topo na gatu tomi
+(soma wi (fike buku topo (tomi gatu)))
+Semantic input · (soma wi (tomi (fike buku topo (tomi gatu))))
+∃x1:e.(((buku°(x1) ∧ ∃x2:e.((gatu°(x2) ∧ topo°(x1, x2)))) ∧ soma°(wi°, x1)))
+∃x1:e.(((∃r1:e.(buku(r1, x1)) ∧ ∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(topo(r3, x1, x2))))) ∧ ∃r4:e.(soma(r4, ιv1:e.(∃r5:e.(wi(r5, v1))), x1))))
+~~~
+
+### 293　I read a book related to you
+
+~~~text
+wi soma na buku beke na yu gahi
+(soma wi (beke buku (gahi yu)))
+Semantic input · (soma wi (tomi (beke buku (gahi yu))))
+∃x1:e.(((buku°(x1) ∧ gahi°(yu°, x1)) ∧ soma°(wi°, x1)))
+∃x1:e.(((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(gahi(r2, ιv1:e.(∃r3:e.(yu(r3, v1))), x1))) ∧ ∃r4:e.(soma(r4, ιv2:e.(∃r5:e.(wi(r5, v2))), x1))))
+~~~
+
+### 294　This entry corresponds to that one
+
+~~~text
+bobe pewe belo
+(pewe bobe belo)
+pewe°(bobe°, belo°)
+∃r1:e.(pewe(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), ιv2:e.(∃r3:e.(belo(r3, v2)))))
+~~~
+
+### 295　A key is paired with a lock
+
+~~~text
+lokanya pewe loka
+(pewe lokanya loka)
+Semantic input · (pewe (tomi lokanya) (tomi loka))
+∃x1:e.((lokanya°(x1) ∧ ∃x2:e.((loka°(x2) ∧ pewe°(x1, x2)))))
+∃x1:e.((∃r1:e.(lokanya(r1, x1)) ∧ ∃x2:e.((∃r2:e.(loka(r2, x2)) ∧ ∃r3:e.(pewe(r3, x1, x2))))))
+~~~
+
+### 296　A lamp depends on a battery
+
+~~~text
+lilu dipe kube
+(dipe lilu kube)
+Semantic input · (dipe (tomi lilu) (tomi kube))
+∃x1:e.((lilu°(x1) ∧ ∃x2:e.((kube°(x2) ∧ dipe°(x1, x2)))))
+∃x1:e.((∃r1:e.(lilu(r1, x1)) ∧ ∃x2:e.((∃r2:e.(kube(r2, x2)) ∧ ∃r3:e.(dipe(r3, x1, x2))))))
+~~~
+
+### 297　The weather affects me
+
+~~~text
+dimo feta wi
+(feta dimo wi)
+Semantic input · (feta (tomi dimo) wi)
+∃x1:e.((dimo°(x1) ∧ feta°(x1, wi°)))
+∃x1:e.((∃r1:e.(dimo(r1, x1)) ∧ ∃r2:e.(feta(r2, x1, ιv1:e.(∃r3:e.(wi(r3, v1)))))))
+~~~
+
+### 298　I belong to a group
+
+~~~text
+wi mebu pihu
+(mebu wi pihu)
+Semantic input · (mebu wi (tomi pihu))
+∃x1:e.((pihu°(x1) ∧ mebu°(wi°, x1)))
+∃x1:e.((∃r1:e.(pihu(r1, x1)) ∧ ∃r2:e.(mebu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))
+~~~
+
+### 299　I represent you
+
+~~~text
+wi dele yu
+(dele wi yu)
+dele°(wi°, yu°)
+∃r1:e.(dele(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))
+~~~
+
+### 300　The form gatu denotes the concept of a cat
+
+~~~text
+egatu lebe na gatu sila
+(lebe Text("gatu") (sila gatu))
+lebe°(Text("gatu"), sila°(λx1:e.(⟨gatu°(x1)⟩)))
+∃r1:e.(lebe(r1, Text("gatu"), ιv1:e.(∃r2:e.(sila(r2, λx1:e.(⟨∃r3:e.(gatu(r3, x1))⟩), v1)))))
+Written · 「gatu」 lebe na gatu sila ni
+Spoken · egatu lebe na gatu sila ni
+~~~
+
+### 301　This belongs to me
+
+~~~text
+bobe na dofi tife ni wi
+((tife dofi) bobe wi)
+dofi°(wi°, bobe°)
+∃r1:e.(dofi(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))))
+~~~
+
+### 302　This is a cat
+
+~~~text
+bobe gatu
+(gatu bobe)
+gatu°(bobe°)
+∃r1:e.(gatu(r1, ιv1:e.(∃r2:e.(bobe(r2, v1)))))
+~~~
+
+### 303　The set of cats is a subset of the set of animals
+
+~~~text
+gatu huko ni toho na luwo huko
+Restored groups · na gatu huko ni toho na luwo huko ni
+(toho (huko gatu) (huko luwo))
+({x1 | gatu°(x1)} ⊆ {x2 | luwo°(x2)})
+({x1 | ∃r1:e.(gatu(r1, x1))} ⊆ {x2 | ∃r2:e.(luwo(r2, x2))})
+~~~
+
+### 304　The set {1, 2} contains the element 2
+
+~~~text
+tame sayo fagi ni na teha tife ni fagi
+Restored groups · na tame sayo fagi ni na teha tife ni fagi
+((tife teha) (sayo tame fagi) fagi)
+Semantic input · ((tife teha) (mewe (sayo tame) (sayo fagi)) fagi)
+(2 ∈ (singleton(1) ∪ singleton(2)))
+~~~
+
+### 305　This set includes that set, possibly as an equal
+
+~~~text
+bobe na toho tife ni belo
+((tife toho) bobe belo)
+(belo° ⊆ bobe°)
+(ιv1:e.(∃r1:e.(belo(r1, v1))) ⊆ ιv2:e.(∃r2:e.(bobe(r2, v2))))
+~~~
+
+### 306　This contains a book
+
+~~~text
+bobe na kamu tife ni buku
+((tife kamu) bobe buku)
+Semantic input · ((tife kamu) bobe (tomi buku))
+∃x1:e.((buku°(x1) ∧ kamu°(x1, bobe°)))
+∃x1:e.((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(kamu(r2, x1, ιv1:e.(∃r3:e.(bobe(r3, v1)))))))
+~~~
+
+### 307　This whole includes that component
+
+~~~text
+bobe na suwi tife ni belo
+((tife suwi) bobe belo)
+suwi°(belo°, bobe°)
+∃r1:e.(suwi(r1, ιv1:e.(∃r2:e.(belo(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))))
+~~~
+
+### 308　This is made mainly of wood
+
+~~~text
+bobe na lida mahi
+((mahi lida) bobe)
+mahi°(λx1:e.(⟨lida°(x1)⟩), bobe°)
+∃r1:e.(mahi(r1, λx1:e.(⟨∃r2:e.(lida(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))
+~~~
+
+### 309　This group consists of you and me
+
+~~~text
+bobe na mebu tife ni ni huko ni losa na wi sayo yu
+Restored groups · na na bobe na mebu tife ni ni huko ni losa na wi sayo yu ni
+(losa (huko ((tife mebu) bobe)) (sayo wi yu))
+Semantic input · (losa (huko ((tife mebu) bobe)) (mewe (sayo wi) (sayo yu)))
+({x1 | mebu°(x1, bobe°)} = (singleton(wi°) ∪ singleton(yu°)))
+({x1 | ∃r1:e.(mebu(r1, x1, ιv1:e.(∃r2:e.(bobe(r2, v1)))))} = (singleton(ιv2:e.(∃r3:e.(wi(r3, v2)))) ∪ singleton(ιv3:e.(∃r4:e.(yu(r4, v3))))))
+~~~
+
+### 310　At this level the unit consists of just the lamp and the battery
+
+~~~text
+bobe na suwi tife ni ni huko ni losa na na lilu gaya ni sayo na kube gaya
+Restored groups · na na bobe na suwi tife ni ni huko ni losa na na lilu gaya ni sayo na kube gaya ni ni
+(losa (huko ((tife suwi) bobe)) (sayo (gaya lilu) (gaya kube)))
+Semantic input · (losa (huko ((tife suwi) bobe)) (mewe (sayo (gaya lilu)) (sayo (gaya kube))))
+({x1 | suwi°(x1, bobe°)} = (singleton(ιx2:e.(lilu°(x2))) ∪ singleton(ιx3:e.(kube°(x3)))))
+({x1 | ∃r1:e.(suwi(r1, x1, ιv1:e.(∃r2:e.(bobe(r2, v1)))))} = (singleton(ιx2:e.(∃r3:e.(lilu(r3, x2)))) ∪ singleton(ιx3:e.(∃r4:e.(kube(r4, x3))))))
+~~~
+
+### 311　I read a book about you
+
+~~~text
+wi soma na buku beke na yu na topo tife
+(soma wi (beke buku ((tife topo) yu)))
+Semantic input · (soma wi (tomi (beke buku ((tife topo) yu))))
+∃x1:e.(((buku°(x1) ∧ topo°(x1, yu°)) ∧ soma°(wi°, x1)))
+∃x1:e.(((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(topo(r2, x1, ιv1:e.(∃r3:e.(yu(r3, v1)))))) ∧ ∃r4:e.(soma(r4, ιv2:e.(∃r5:e.(wi(r5, v2))), x1))))
+~~~
+
+### 312　This concerns the claim that I am asleep and leaves it open
+
+~~~text
+bobe topo na na wi biye ni kahe
+(topo bobe (kahe (biye wi)))
+topo°(bobe°, kahe°(⟨biye°(wi°)⟩))
+∃r1:e.(topo(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), ιv2:e.(∃r3:e.(kahe(r3, ⟨∃r4:e.(biye(r4, ιv3:e.(∃r5:e.(wi(r5, v3)))))⟩, v2)))))
+~~~

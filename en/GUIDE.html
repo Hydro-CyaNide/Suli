@@ -7,12 +7,12 @@
 <details><summary>On this page</summary><div><a href="#s2">1　Who Sees Whom</a>
 <a href="#s3">2　Placing a Group in One Position</a>
 <a href="#s7">3　Understanding quantifier scope</a>
-<a href="#s10">4　Adding details to the same action</a>
-<a href="#s11">5　Letting the listener know who the next sentence refers to</a>
-<a href="#s12">6　Names, quotations and reported speech</a>
-<a href="#s15">7　Asking and Answering</a>
-<a href="#s16">8　Applying the same rule to mathematics</a>
-<a href="#s17">Laughter and Exclamations</a></div></details>
+<a href="#s11">4　Adding details to the same action</a>
+<a href="#s12">5　Letting the listener know who the next sentence refers to</a>
+<a href="#s13">6　Names, quotations and reported speech</a>
+<a href="#s16">7　Asking and Answering</a>
+<a href="#s17">8　Applying the same rule to mathematics</a>
+<a href="#s18">Laughter and Exclamations</a></div></details>
 <p>Open the <a href="Suli.html">parser</a> and keep logic and math enabled in Settings. Copy any gray box below into the input area. Select Discourse for multiple sentences and alternate speakers for dialogue.</p>
 <h2 id="s2">1　Who Sees Whom</h2>
 <pre tabindex="0"><code>wi poda yu</code></pre>
@@ -65,10 +65,40 @@ habi fagi na wi hiso          There are two butterflies that are the prototype I
 <pre tabindex="0"><code>Wi bupu lufu mela puse wo soma buku.
 Wi na poda bigu hufi ni yu.</code></pre>
 <p>The first sentence says “I eat an apple, drink water and read a book.” After bupu read three pairs, each with its own object. The second says “I see you and hug you.” Both actions involve the same two people, so use bigu. With bife at least one action must hold. Use befu for alternatives describing one entity, as in bobe na gatu befu fisa.</p>
-<h2 id="s10">4　Adding details to the same action</h2>
+<h3 id="s10">Association, membership and composition</h3>
+<p>Choose a relation by identifying both arguments. A and B each stand for one entity.</p>
+<div class="wide" tabindex="0"><table>
+<tr><th>Form</th><th>Reading</th><th>What to check</th></tr>
+<tr><td>A gahi B</td><td>A is related to B</td><td>Symmetric in context. No causal claim</td></tr>
+<tr><td>A topo B</td><td>A is about B</td><td>A is a work, utterance or discussion. For the theme of an event use sehe</td></tr>
+<tr><td>A pewe B</td><td>A corresponds to B</td><td>A pairing scheme need not be one-to-one</td></tr>
+<tr><td>A dipe B</td><td>A depends on B</td><td>The dependent comes first. Use ludanfolo for trust and puha for need</td></tr>
+<tr><td>A feta B</td><td>A affects B</td><td>The factor comes first. Use sago to specify the resulting event it causes</td></tr>
+<tr><td>A mebu B</td><td>A belongs to group B</td><td>For joining use lodu</td></tr>
+<tr><td>A dele B</td><td>A acts for B</td><td>For a sign or expression conveying meaning use lebe</td></tr>
+</table></div>
+<pre tabindex="0"><code>Duhe gahi yu.
+Duhe topo yu.
+Buku topo na gatu sila.
+Wi soma na buku fike topo na gatu tomi.</code></pre>
+<p>The first letter could concern a lamp you must fix. The second has you as a topic. The third example uses sila for cats as a kind. In the fourth I read a book about a particular cat. For the content of a proposition use kahe.</p>
+<p><strong>Belonging and inclusion.</strong> Classify something directly with bobe gatu. For ownership, bobe na dofi tife ni wi means “This belongs to me.” Use tife to reverse the two arguments in each row.</p>
+<div class="wide" tabindex="0"><table>
+<tr><th>From the part or member</th><th>From the other end</th></tr>
+<tr><td>A suwi B · A is part of B</td><td>B na suwi tife ni A · B includes A as a part</td></tr>
+<tr><td>A kamu B · A is inside B</td><td>B na kamu tife ni A · B contains A</td></tr>
+<tr><td>A mebu B · A belongs to group B</td><td>B na mebu tife ni A · B has A as a member</td></tr>
+<tr><td>A teha B · A is an element of set B</td><td>B na teha tife ni A · B contains element A</td></tr>
+<tr><td>A toho B · A is a subset of B</td><td>B na toho tife ni A · B includes subset A</td></tr>
+</table></div>
+<p>Enable math for sets and logic for reversal and identity. toho allows equality. Use pose for a proper subset and mode for part of an event. In bobe na lida mahi the object is mainly made of wood. Distinguish materials from contents and components.</p>
+<p><strong>Exhaustive composition.</strong> Equate the set of members with an explicit list.</p>
+<pre tabindex="0"><code>Bobe na mebu tife ni ni huko ni losa na wi sayo yu.</code></pre>
+<p>The group consists of just you and me. For a complete inventory of parts, replace mebu with suwi and keep the level of detail fixed. Sets ignore order and repetitions. See Labs 13–15.</p>
+<h2 id="s11">4　Adding details to the same action</h2>
 <pre tabindex="0"><code>na wi koti bobe ni meba fubu belo</code></pre>
 <p>Let I and b stand for the speaker and the object. Read koti°(I,b) as ∃r koti(r,I,b). There is at least one cut r by me on this object. meba links the tool to that cut. Clear Compact to find fubu(s,r,tool), where s belongs to the tool relation itself. Add meba fudo kowa to locate the same cut here. Use gami to count cuts.</p>
-<h2 id="s11">5　Letting the listener know who the next sentence refers to</h2>
+<h2 id="s12">5　Letting the listener know who the next sentence refers to</h2>
 <pre tabindex="0"><code>wi poda na gatu liyu hoti ne hoti biye.</code></pre>
 <p>ne marks the sentence boundary, with the same effect as a period. In spoken language, a long pause can also end a sentence. Here, ne also completes the ni omitted in the previous group.</p>
 <p>liyu introduces an individual that meets the condition, and marks it with hoti. The hoti in the next sentence refers to the same cat. If the first sentence is changed to gatu tomi, quantification still holds, but this mark is not left for the second sentence. The strict mode will point out that no binder is found. See specification §4 for more scope boundaries.</p>
@@ -81,13 +111,13 @@ Wi na poda bigu hufi ni yu.</code></pre>
 wi poda na fisa liyu hofu. I see a fish.
 hoti lufu hofu. The cat eats the fish.</code></pre>
 <p>Regarding the two parties in conversation, single number uses wi, yu. After opening the communication module, hiwi refers to me, excluding you. hiyu includes you. huyu refers to you (plural). For example, hiwi poda huyu means &quot;We see you all&quot;. These personal pronouns take their value from the conversation turn and do not require prior introduction with liyu.</p>
-<h2 id="s12">6　Names, quotations and reported speech</h2>
-<h3 id="s13">Names, loans and exact wording</h3>
+<h2 id="s13">6　Names, quotations and reported speech</h2>
+<h3 id="s14">Names, loans and exact wording</h3>
 <pre tabindex="0"><code>oAnna poda noMalikao.
 oAnna lufu na aSushi tomi.
 oAnna lume eShanhai.</code></pre>
 <p>Anna sees Malika, eats sushi and says “Shanhai”. With two beats, put the marker first. Use o for the referent, a to borrow a word and e for the text. In oAnna, put a glottal stop between o and A. In Shanhai, ai takes one beat. For any length, put no first and the marker last. Reading spaces in the long form do not enter the name. Use nuo「Anna Lee」 for the exact spelling.</p>
-<h3 id="s14">Distinguishing direct speech and reported speech</h3>
+<h3 id="s15">Distinguishing direct speech and reported speech</h3>
 <pre tabindex="0"><code>oLuma lume 「wi biye」</code></pre>
 <p>Luma said the direct speech &quot;wi biye&quot;. The personal pronouns in the quotation are retained in the text.</p>
 <pre tabindex="0"><code>oLuma sewi na fami biye</code></pre>
@@ -96,14 +126,14 @@ oAnna lume eShanhai.</code></pre>
 <pre tabindex="0"><code>na na oLuma lume 「hi」 ni gami ni liyu hoti pabi.
 na hoti hemi ni losa oLuma.</code></pre>
 <p>The content of the reported speech can also include speculation. oLuma somo oToma na na fami poda fahu ni tafi means Luma told Toma that, according to known information, she might have seen the other person. If tafi is changed to kafu, it becomes that she must have seen the other person based on the same information.</p>
-<h2 id="s15">7　Asking and Answering</h2>
+<h2 id="s16">7　Asking and Answering</h2>
 <pre tabindex="0"><code>na ye fupe biye ni pahe. oLuma dola.</code></pre>
 <p>Activate &quot;two-person turn-taking&quot;. The first person asks who is sleeping, and the other person answers Luma. fupe requires the same object to be both a person and sleeping. pahe asks with this property, and dola provides an object to answer. Expand the &quot;discourse record&quot; to check which turn the second response addressed, and the proposition promised by the respondent.</p>
-<h2 id="s16">8　Applying the same rule to mathematics</h2>
+<h2 id="s17">8　Applying the same rule to mathematics</h2>
 <p>Try tame sado fagi kayo for 1 + 2 + 3 and tame sayo fagi kayo for the set {1,2,3}. Read tame dasi fagi kayo as 1 &lt; 2 &lt; 3. Change dasi to teyo to require all three numbers to be distinct.</p>
 <pre tabindex="0"><code>na fagi sado kayo ni losa musa</code></pre>
 <p>The left group is two plus three, losa means equal, and musa means five. The second item still determines how to combine, and parentheses determine the order of operations. The parser prints the equation without calculating or proving it. Close the math module and observe how numerals and addition return to general interpretation.</p>
 <p>For further reading, try types and instances in §3 of the <a href="specification.html">specification</a>, or choose a topic in the <a href="EXAMPLES.html">example collection</a>.</p>
-<h2 id="s17">Laughter and Exclamations</h2>
+<h2 id="s18">Laughter and Exclamations</h2>
 <p><code>Haha!</code> indicates laughter, and <code>Wi lafi.</code> means I laugh. Independent exclamations can also be written as <code>Ha!</code> (laughter), <code>A!</code> (surprise), <code>Ya!</code> (sudden realization), and <code>Wa!</code> (admiration). Short forms are followed immediately by a period or an exclamation mark. Compare <code>Wa!</code> and <code>Bobe wa.</code>, where the latter sentence states that it is a place.</p>
 <a href="#top" class="up" aria-label="Back to top">↑</a></body></html>

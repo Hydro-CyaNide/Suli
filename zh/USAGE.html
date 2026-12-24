@@ -60,7 +60,8 @@
 <a href="#s55">设备与网络</a>
 <a href="#s56">账号与交流</a>
 <a href="#s57">出行与消费</a>
-<a href="#s58">群体与分配</a></div></details>
+<a href="#s58">群体与分配</a>
+<a href="#s59">抽象关系</a></div></details>
 <p><a href="LEXICON.html">返回词典</a> · <a href="Suli.html">解析器</a></p>
 <p>严格检查，单项允许片段。默认启用 logic、math，交际组另启用 speech 和双人轮换。° 隐去普通实例。</p>
 <h2 id="s2">交际人称</h2>
@@ -1843,5 +1844,16 @@
 <tr><td>dela</td><td>exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))</td><td>gatu dela kayo na biye kitu ni</td><td>∃x1:e.((((x1 ⊆ {x2 &#124; gatu°(x2)}) ∧ (card(x1) = 3)) ∧ ∀x3:e.(((x3 ∈ x1) → biye°(x3)))))</td></tr>
 <tr><td>kitu</td><td>all(members($2),$1)</td><td>gatu guwa na biye kitu ni</td><td>∃x1:e.((((x1 ⊆ {x2 &#124; gatu°(x2)}) ∧ (card(x1) ≥ 2)) ∧ ∀x3:e.(((x3 ∈ x1) → biye°(x3)))))</td></tr>
 <tr><td>guwa</td><td>exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))</td><td>gatu guwa na biye kitu ni</td><td>∃x1:e.((((x1 ⊆ {x2 &#124; gatu°(x2)}) ∧ (card(x1) ≥ 2)) ∧ ∀x3:e.(((x3 ∈ x1) → biye°(x3)))))</td></tr>
+</table></div>
+<h2 id="s59">抽象关系</h2>
+<div class="wide" tabindex="0"><table>
+<tr><th>词形</th><th>解释码或模板</th><th>输入</th><th>输出</th></tr>
+<tr><td>gahi</td><td>-</td><td>duhe gahi yu</td><td>∃x1:e.((duhe°(x1) ∧ gahi°(x1, yu°)))</td></tr>
+<tr><td>topo</td><td>-</td><td>buku topo na gatu sila</td><td>∃x1:e.((buku°(x1) ∧ topo°(x1, sila°(λx2:e.(⟨gatu°(x2)⟩)))))</td></tr>
+<tr><td>pewe</td><td>-</td><td>bobe pewe belo</td><td>pewe°(bobe°, belo°)</td></tr>
+<tr><td>dipe</td><td>-</td><td>lilu dipe kube</td><td>∃x1:e.((lilu°(x1) ∧ ∃x2:e.((kube°(x2) ∧ dipe°(x1, x2)))))</td></tr>
+<tr><td>feta</td><td>-</td><td>dimo feta wi</td><td>∃x1:e.((dimo°(x1) ∧ feta°(x1, wi°)))</td></tr>
+<tr><td>mebu</td><td>-</td><td>wi mebu pihu</td><td>∃x1:e.((pihu°(x1) ∧ mebu°(wi°, x1)))</td></tr>
+<tr><td>dele</td><td>-</td><td>wi dele yu</td><td>dele°(wi°, yu°)</td></tr>
 </table></div>
 <a href="#top" class="up" aria-label="回到开头">↑</a></body></html>

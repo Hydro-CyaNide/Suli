@@ -122,3 +122,34 @@ Bang! The curtain falls. Toma picks up a wooden prop. Luma points to the script.
 ~Let bobe point to the play. Even the claim that there is a cat falls inside fobi. A projection will do on stage.
 >Fragment|mopa na bobe fobi|doctor open this in-story|someone who is a doctor in this play
 !Must the doctor be invented?|A real person can appear in a play. fobi leaves reality open.
+@ Whose story is it?|Connections and direction|gahi:related topo:about pewe:correspond dipe:depend feta:affect kube:battery dimo:weather
+The light goes out again. Luma hands Toma a letter that concerns him. He reads it twice. His name is nowhere in it.
+>Luma|Bobe gahi yu.|this related you|This letter concerns you.
+>Swap|Bobe topo yu.|this about you|This letter is about you.
+~gahi works both ways. With topo put the work first and its topic second. A letter for a mechanic might discuss only a lamp.
+>Topic|Buku topo na gatu sila.|book about open cat concept|A book is about cats as a kind.
+~sila supplies a concept. Drop na and sila and gatu fills an entity slot, introducing an individual cat.
+>Pairing|Bobe pewe belo.|this matches that|This number corresponds to that lamp.
+>Power|Lilu dipe kube.|lamp relies-on battery|A lamp relies on a battery.
+>Effect|Dimo feta wi.|weather affects me|The weather affects me.
+!The battery affects the lamp. Who comes first with dipe?|The lamp. dipe starts with what relies on something. feta starts with what has an effect. Each claim needs evidence.
+@ Who speaks for the team?|Membership and representation|mebu:member lodu:join dele:represent lebe:mean dofi:own pihu:group
+The night crew needs a speaker at a meeting. Sela brings an old roster and a letter of authorization signed this morning.
+>Past|Wi lodu bobe ni febi.|I join this close past|I joined this group once.
+>Status|Wi mebu bobe.|I member this|I belong to this group.
+>Mandate|Wi dele bobe.|I represent this|I represent this group.
+~A member can leave. An outsider can speak for a group. The old list alone settles neither of the last two claims.
+>Owner|Bobe na dofi tife ni wi.|this open own swap close I|This letter belongs to me.
+>Sign|Egatu lebe na gatu sila.|text·gatu means open cat concept|The form gatu stands for the concept of a cat.
+~For ownership, reverse dofi. When a word or sign stands for a meaning, use lebe.
+!Can you reverse Wi dele yu by swapping the two people?|Yes. Yu dele wi. Keep the people in place and reverse the relation for Wi na dele tife ni yu.
+@ Inside the repair box|Parts and complete lists|kamu:inside suwi:part_of mahi:main_material huko:set_of sayo:enumerate toho:subset
+Mito tips over a wooden box. A battery rolls out. Can you tell what it was part of?
+>Inside|Kube kamu gafi.|battery inside box|A battery is inside a box.
+>Part|Kube suwi lilu.|battery part-of lamp|A battery is part of a lamp.
+>Material|Bobe na lida mahi.|this open wood material|This box is made mainly of wood.
+~To put the container first, use kamu tife. For the whole before a part, use suwi tife. Location alone does not establish a part relation.
+>Sets|Gatu huko ni toho na luwo huko.|cat set-of close subset open animal set-of|The set of cats is a subset of the set of animals.
+~teha takes an element first. toho compares sets. To check a complete roster, compare two sets for equality.
+>Roster|Bobe na mebu tife ni ni huko ni losa na wi sayo yu.|this open member swap close close set-of close equals open I list you|This group consists of just you and me.
+!If we both belong, does that exclude Sela?|No. The final line collects every member on the left. losa requires an exact match with the list on the right.

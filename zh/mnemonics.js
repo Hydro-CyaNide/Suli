@@ -1,6 +1,13 @@
 'use strict';
 (function(root){
   const hints={
+  "gahi": "联想 · 汉语“关系”",
+  "topo": "联想 · 英语 topic",
+  "pewe": "联想 · 英语 pair",
+  "dipe": "联想 · 英语 depend",
+  "feta": "联想 · 英语 affect",
+  "mebu": "联想 · 英语 member",
+  "dele": "联想 · 英语 delegate",
   "kado": "ka 提示类别，与 kapi 成对",
   "kapi": "ka 同 kado，另要求属于该类",
   "degi": "de 同 desa，比较程度",

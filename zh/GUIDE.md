@@ -123,6 +123,49 @@ Wi na poda bigu hufi ni yu.
 
 第一句说“我吃苹果、喝水、读书”。读到 bupu，就把后面分成三对，分别是吃什么、喝什么、读什么。第二句说“我看见你，也拥抱你”。两件事的双方都相同，用 bigu。把 bigu 换成 bife，至少一件成立就够了。说同一个对象至少有一种性质用 befu，例如 bobe na gatu befu fisa。
 
+### 关联、归属与组成
+
+先看两端各是什么，再选关系。下表中 A、B 各占一个对象位置。
+
+| 写法 | 读法 | 注意 |
+|---|---|---|
+| A gahi B | A 与 B 有关 | 同一语境下可对调，不推出因果 |
+| A topo B | A 以 B 为话题 | A 是作品、话语或讨论。事件角色用 sehe |
+| A pewe B | A 对应 B | 看配对规则，不保证一一对应 |
+| A dipe B | A 依赖 B | 依赖方在前。信赖用 ludanfolo，需要用 puha |
+| A feta B | A 影响 B | 影响源在前。直接指定导致的结果实例用 sago |
+| A mebu B | A 是 B 的成员 | 团体可有成员。加入的事件用 lodu |
+| A dele B | A 代表 B 行事 | 表达式或符号表示的意义用 lebe |
+
+~~~text
+Duhe gahi yu.
+Duhe topo yu.
+Buku topo na gatu sila.
+Wi soma na buku fike topo na gatu tomi.
+~~~
+
+第一封信可以只写你要修的灯，第二句把你列为话题。第三句用 sila 谈猫这一类，第四句是我读一本关于某只猫的书。谈命题内容可用 kahe。
+
+**“属于”和“包含”**　bobe gatu 直接分类。物品属于我说 bobe na dofi tife ni wi。tife 调换关系的两端，所以下列关系都可以反过来说。
+
+| 从部分或成员说起 | 从另一端说起 |
+|---|---|
+| A suwi B　A 是 B 的部件或内容部分 | B na suwi tife ni A　B 包含 A 这一部分 |
+| A kamu B　A 在 B 里面 | B na kamu tife ni A　B 里面有 A |
+| A mebu B　A 是 B 的成员 | B na mebu tife ni A　B 有成员 A |
+| A teha B　元素 A 属于集合 B | B na teha tife ni A　集合 B 含元素 A |
+| A toho B　集合 A 是 B 的子集 | B na toho tife ni A　集合 B 包含子集 A |
+
+集合运算启用 math，换位和等同启用 logic。toho 允许相等，真子集用 pose。事件的部分用 mode。bobe na lida mahi 说主要材质为木材。材料、容器里装的东西和构件是三种关系。
+
+**完整组成**　要明确列尽，把全部成员的集合与列举集合相等同。
+
+~~~text
+Bobe na mebu tife ni ni huko ni losa na wi sayo yu.
+~~~
+
+左边是这个团体的全体成员，右边是我和你。列出全部部件时把 mebu 换为 suwi，并保持相同的划分层次。集合不保存次序和重复次数。见教材选修 13–15。
+
 ## 4　在同一次动作上添加细节
 
 ~~~text

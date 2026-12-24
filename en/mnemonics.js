@@ -1,5 +1,12 @@
 (function(root){
   const hints={
+  "gahi": "Cue · Mandarin guānxi (connection)",
+  "topo": "Cue · English topic",
+  "pewe": "Cue · English pair",
+  "dipe": "Cue · English depend",
+  "feta": "Cue · English affect",
+  "mebu": "Cue · English member",
+  "dele": "Cue · English delegate",
   "kado": "ka cues a class, paired with kapi",
   "kapi": "ka as in kado, with membership",
   "degi": "de as in desa, compare degrees",

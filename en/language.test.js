@@ -59,7 +59,7 @@ test('Discourse and scope reference cases',()=>{
  for(const x of [...require('./spec/reading.json'),...require('./context-fixtures.json')])
   A.equal(run(x.source,x.fragment??true).formula,x.formula,x.source);
  const levels=Object.values(require('./spec/levels.json'));
- A.deepEqual(Object.fromEntries(Object.entries(Object.groupBy(levels,x=>x)).map(([k,v])=>[k,v.length])),{Core:600,Extended:618,'Term interface':2,Special:333});
+ A.deepEqual(Object.fromEntries(Object.entries(Object.groupBy(levels,x=>x)).map(([k,v])=>[k,v.length])),{Core:600,Extended:625,'Term interface':2,Special:333});
 });
 
 test('Adapted nuclei and adjoining words',()=>{

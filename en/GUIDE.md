@@ -123,6 +123,49 @@ Wi na poda bigu hufi ni yu.
 
 The first sentence says “I eat an apple, drink water and read a book.” After bupu read three pairs, each with its own object. The second says “I see you and hug you.” Both actions involve the same two people, so use bigu. With bife at least one action must hold. Use befu for alternatives describing one entity, as in bobe na gatu befu fisa.
 
+### Association, membership and composition
+
+Choose a relation by identifying both arguments. A and B each stand for one entity.
+
+| Form | Reading | What to check |
+|---|---|---|
+| A gahi B | A is related to B | Symmetric in context. No causal claim |
+| A topo B | A is about B | A is a work, utterance or discussion. For the theme of an event use sehe |
+| A pewe B | A corresponds to B | A pairing scheme need not be one-to-one |
+| A dipe B | A depends on B | The dependent comes first. Use ludanfolo for trust and puha for need |
+| A feta B | A affects B | The factor comes first. Use sago to specify the resulting event it causes |
+| A mebu B | A belongs to group B | For joining use lodu |
+| A dele B | A acts for B | For a sign or expression conveying meaning use lebe |
+
+~~~text
+Duhe gahi yu.
+Duhe topo yu.
+Buku topo na gatu sila.
+Wi soma na buku fike topo na gatu tomi.
+~~~
+
+The first letter could concern a lamp you must fix. The second has you as a topic. The third example uses sila for cats as a kind. In the fourth I read a book about a particular cat. For the content of a proposition use kahe.
+
+**Belonging and inclusion.** Classify something directly with bobe gatu. For ownership, bobe na dofi tife ni wi means “This belongs to me.” Use tife to reverse the two arguments in each row.
+
+| From the part or member | From the other end |
+|---|---|
+| A suwi B · A is part of B | B na suwi tife ni A · B includes A as a part |
+| A kamu B · A is inside B | B na kamu tife ni A · B contains A |
+| A mebu B · A belongs to group B | B na mebu tife ni A · B has A as a member |
+| A teha B · A is an element of set B | B na teha tife ni A · B contains element A |
+| A toho B · A is a subset of B | B na toho tife ni A · B includes subset A |
+
+Enable math for sets and logic for reversal and identity. toho allows equality. Use pose for a proper subset and mode for part of an event. In bobe na lida mahi the object is mainly made of wood. Distinguish materials from contents and components.
+
+**Exhaustive composition.** Equate the set of members with an explicit list.
+
+~~~text
+Bobe na mebu tife ni ni huko ni losa na wi sayo yu.
+~~~
+
+The group consists of just you and me. For a complete inventory of parts, replace mebu with suwi and keep the level of detail fixed. Sets ignore order and repetitions. See Labs 13–15.
+
 ## 4　Adding details to the same action
 
 ~~~text

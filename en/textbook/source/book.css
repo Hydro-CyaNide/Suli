@@ -137,7 +137,7 @@ h1,.plate h1{font-size:27px}.plate .hero{margin:0 -5vw 17px}.plate .lead{font-si
 .coverEnd{letter-spacing:0;gap:14px}.coverName h1{line-height:1.09}.coverEnd strong{font-weight:600}.role{overflow-wrap:anywhere}
 
 @media print,screen and (min-width:717px){
- :is(#x7,#x8,#x9,#x10,#x11,#x12) .ex{padding-block:4px}
+ :is(#x7,#x8,#x9,#x10,#x11,#x12,#x13,#x14,#x15) .ex{padding-block:4px}
  #x10 .folio{margin-bottom:9px}
  #x10 p{line-height:1.48}
 }

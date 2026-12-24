@@ -62,11 +62,12 @@
 <a href="#s57">设备与网络（28）</a>
 <a href="#s58">账号与交流（35）</a>
 <a href="#s59">出行与消费（39）</a>
-<a href="#s60">群体与分配（3）</a></div></details>
+<a href="#s60">群体与分配（3）</a>
+<a href="#s61">抽象关系（7）</a></div></details>
 <p><a href="specification.html">形式规范</a> · <a href="EXAMPLES.html">全部例句</a> · <a href="data/words.json">可导入词典</a></p>
-<p>内置实词 1553，普通 1220，特殊 333，解释码 334，例句与语篇 288。 按主题查词。符号或简式用于识别运算与参数关系，不能代替句中的词形。部分运算用常见数学写法，如 X! 对应 fact(X)。完整输入与输出见 <a href="USAGE.html">逐词用例</a>。<a href="SOURCES.html">助记来源</a> 给出语言比对、系列提示或联想，— 表示未记录。</p>
+<p>内置实词 1560，普通 1227，特殊 333，解释码 334，例句与语篇 312。 按主题查词。符号或简式用于识别运算与参数关系，不能代替句中的词形。部分运算用常见数学写法，如 X! 对应 fact(X)。完整输入与输出见 <a href="USAGE.html">逐词用例</a>。<a href="SOURCES.html">助记来源</a> 给出语言比对、系列提示或联想，— 表示未记录。</p>
 <h2 id="s2">按用途总览</h2>
-<p>基础 600 和扩展 618 是普通词的学习分层，另有两个普通术语接口。特殊词按解释机制分类。可使用 <a href="LEXICON.tsv">制表词表</a> 筛选。同一系列按意义相邻排列。特殊词的分层栏注明模组。单拍、双拍与复合按完整拼写分类。共享的 logic+math 只计一次。</p>
+<p>基础 600 和扩展 625 是普通词的学习分层，另有两个普通术语接口。特殊词按解释机制分类。可使用 <a href="LEXICON.tsv">制表词表</a> 筛选。同一系列按意义相邻排列。特殊词的分层栏注明模组。单拍、双拍与复合按完整拼写分类。共享的 logic+math 只计一次。</p>
 <div class="wide" tabindex="0"><table>
 <tr><th>主题</th><th>总数</th><th>普通</th><th>logic</th><th>logic+math</th><th>math</th><th>speech</th><th>单拍</th><th>双拍</th><th>复合</th></tr>
 <tr><td>交际人称</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>5</td><td>2</td><td>3</td><td>0</td></tr>
@@ -126,7 +127,8 @@
 <tr><td>账号与交流</td><td>35</td><td>35</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>35</td></tr>
 <tr><td>出行与消费</td><td>39</td><td>39</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>39</td></tr>
 <tr><td>群体与分配</td><td>3</td><td>0</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>0</td></tr>
-<tr><td>合计</td><td>1553</td><td>1220</td><td>144</td><td>8</td><td>121</td><td>60</td><td>8</td><td>1190</td><td>355</td></tr>
+<tr><td>抽象关系</td><td>7</td><td>7</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td><td>0</td></tr>
+<tr><td>合计</td><td>1560</td><td>1227</td><td>144</td><td>8</td><td>121</td><td>60</td><td>8</td><td>1197</td><td>355</td></tr>
 </table></div>
 <h2 id="s3">按主题查词</h2>
 <h3 id="s4">交际人称（5）</h3>
@@ -408,8 +410,8 @@
 <tr><td><strong>keso</strong></td><td>特殊 · math</td><td>e</td><td>ℚ</td><td>有理数集</td><td>—</td></tr>
 <tr><td><strong>sefo</strong></td><td>特殊 · math</td><td>e</td><td>ℝ</td><td>实数集</td><td>—</td></tr>
 <tr><td><strong>tido</strong></td><td>特殊 · math</td><td>e</td><td>ℂ</td><td>复数集</td><td>—</td></tr>
-<tr><td><strong>teha</strong></td><td>特殊 · math</td><td>e&gt;e&gt;p</td><td>∈</td><td>属于</td><td>—</td></tr>
-<tr><td><strong>toho</strong></td><td>特殊 · math</td><td>e&gt;e&gt;p</td><td>⊆</td><td>子集，允许相等</td><td>—</td></tr>
+<tr><td><strong>teha</strong></td><td>特殊 · math</td><td>e&gt;e&gt;p</td><td>∈</td><td>属于集合（元素／集合）。反向表示集合含有该元素。团体成员用 mebu。</td><td>—</td></tr>
+<tr><td><strong>toho</strong></td><td>特殊 · math</td><td>e&gt;e&gt;p</td><td>⊆</td><td>子集（子集／包含它的集合）。允许相等。真子集用 pose。</td><td>—</td></tr>
 <tr><td><strong>pose</strong></td><td>特殊 · math</td><td>e&gt;e&gt;p</td><td>⊊</td><td>真子集</td><td>—</td></tr>
 <tr><td><strong>mewe</strong></td><td>特殊 · math</td><td>e&gt;e&gt;e</td><td>∪</td><td>并集</td><td>—</td></tr>
 <tr><td><strong>kimu</strong></td><td>特殊 · math</td><td>e&gt;e&gt;e</td><td>∩</td><td>交集</td><td>—</td></tr>
@@ -605,7 +607,7 @@
 <tr><td><strong>we</strong></td><td>基础</td><td>N</td><td>机器，部件配合运行，转换运动、能量或处理信号的装置，不要求用电</td><td>同根 · mapunwe 电脑，kusunwe 洗衣机</td></tr>
 <tr><td><strong>mapunwe</strong></td><td>扩展</td><td>N</td><td>电脑，可编程的信息处理设备，按独立设备计</td><td>mapu计算＋we机器</td></tr>
 <tr><td><strong>dowensemanwe</strong></td><td>扩展</td><td>N</td><td>电话，供远距离双向语音通话的设备</td><td>dowe远＋sema说话＋we机器</td></tr>
-<tr><td><strong>suwi</strong></td><td>基础</td><td>R</td><td>是组成部分（部件／整体）。对象之间有组成关系。事件部分用mode。</td><td>同根 · fulansuwi 翅膀，suwinloyo 一块</td></tr>
+<tr><td><strong>suwi</strong></td><td>基础</td><td>R</td><td>是组成部分（部分／整体）。按当前划分计部件或内容部分，不要求列尽。事件部分用 mode，空间位置用 kamu。</td><td>同根 · fulansuwi 翅膀，suwinloyo 一块</td></tr>
 <tr><td><strong>mayo</strong></td><td>基础</td><td>N</td><td>容器，设计成可在内部盛放并约束内容物的器物，允许开口</td><td>容纳组，首元音 a</td></tr>
 <tr><td><strong>gumi</strong></td><td>基础</td><td>N</td><td>桥，跨越障碍的通行构筑物</td><td>Dargwa gumi</td></tr>
 <tr><td><strong>bawe</strong></td><td>基础</td><td>N</td><td>瓶子，通常有收窄瓶口的容器</td><td>容纳组，首元音 a</td></tr>
@@ -641,7 +643,7 @@
 <div class="wide" tabindex="0"><table>
 <tr><th>词形</th><th>分层</th><th>类型</th><th>释义与参数</th><th>助记来源</th></tr>
 <tr><td><strong>koti</strong></td><td>基础</td><td>R</td><td>切（切割者／被切物）。发生切割，不保证完全分开。刀具用fubu，切出物用medo。</td><td>Tuamotuan koti</td></tr>
-<tr><td><strong>dofi</strong></td><td>基础</td><td>R</td><td>拥有（所有者／所有物）。所有关系成立。不等于持有或借入。</td><td>—</td></tr>
+<tr><td><strong>dofi</strong></td><td>基础</td><td>R</td><td>拥有（所有者／所有物）。持有或借来不保证拥有。用 dofi tife 表示物品属于谁。</td><td>—</td></tr>
 <tr><td><strong>kimi</strong></td><td>基础</td><td>R</td><td>寻找（搜寻者／目标）。量化目标在搜寻条件内解释，给定对象可直接指明。不保证找到。</td><td>Maori kimi</td></tr>
 <tr><td><strong>topa</strong></td><td>基础</td><td>R</td><td>找到（发现者／对象）。定位或发现成功。不要求此前有意找。</td><td>Guaraní topa</td></tr>
 <tr><td><strong>gula</strong></td><td>基础</td><td>R</td><td>使用（使用者／所用物）。不保证奏效。和事件的工具角色fubu分开。</td><td>同根 · hemongula 运行模型，gulankala 租金</td></tr>
@@ -671,7 +673,7 @@
 <tr><td><strong>sago</strong></td><td>基础</td><td>R</td><td>导致（致因／结果实例）。实际因果关系。区别使能。</td><td>—</td></tr>
 <tr><td><strong>duhu</strong></td><td>基础</td><td>R</td><td>施事（实例／主动实施者）。有主动实施关系。非所有第一项。</td><td>—</td></tr>
 <tr><td><strong>lelo</strong></td><td>基础</td><td>R</td><td>受事（实例／受影响者）。直接受到影响。非所有第二项。</td><td>—</td></tr>
-<tr><td><strong>sehe</strong></td><td>基础</td><td>R</td><td>主题（实例／主题物）。所涉及或移动的对象。不要求受损。</td><td>—</td></tr>
+<tr><td><strong>sehe</strong></td><td>基础</td><td>R</td><td>主题角色（实例／主题物）。该次事件涉及或移动的对象，不要求受损。作品或话语的题材用 topo。</td><td>—</td></tr>
 <tr><td><strong>mohu</strong></td><td>基础</td><td>R</td><td>经历者（实例／经历者）。主体具有该体验。不要求主动。</td><td>—</td></tr>
 <tr><td><strong>sali</strong></td><td>基础</td><td>R</td><td>刺激（实例／刺激源）。引发感知或体验。区别具体感知到的内容。</td><td>—</td></tr>
 <tr><td><strong>koka</strong></td><td>基础</td><td>R</td><td>接收角色（实例／接收者）。接收端角色。实际取得由具体动词决定。</td><td>—</td></tr>
@@ -754,7 +756,7 @@
 <tr><td><strong>bebi</strong></td><td>基础</td><td>N</td><td>婴儿，处于婴儿期的人</td><td>英语 baby（eɪ→e，ɪ→i）</td></tr>
 <tr><td><strong>buhe</strong></td><td>基础</td><td>N</td><td>和平（指定群体或局势）。和平状态。需限定关系范围。</td><td>—</td></tr>
 <tr><td><strong>lilo</strong></td><td>基础</td><td>N</td><td>军队，以军事组织计，区别士兵 bila</td><td>—</td></tr>
-<tr><td><strong>lodu</strong></td><td>基础</td><td>R</td><td>加入（加入者／组织）。获得成员身份。不表示集合并。</td><td>—</td></tr>
+<tr><td><strong>lodu</strong></td><td>基础</td><td>R</td><td>加入（加入者／团体）。表示取得成员身份的事件。当前成员身份用 mebu。</td><td>—</td></tr>
 <tr><td><strong>damu</strong></td><td>基础</td><td>N</td><td>宾客，在相关场合以客人身份出现的人</td><td>印尼语 tamu（t→d）</td></tr>
 <tr><td><strong>fufi</strong></td><td>基础</td><td>R</td><td>相遇（参与者甲／参与者乙）。在同一场合相遇。不要求相识。</td><td>同根 · peyonfufi 音乐会，hubanfufi 线上会议</td></tr>
 <tr><td><strong>bila</strong></td><td>基础</td><td>N</td><td>士兵，军队中的士兵个体</td><td>—</td></tr>
@@ -1204,7 +1206,7 @@
 <tr><td><strong>buyo</strong></td><td>基础</td><td>R</td><td>在上方（定位物／参照物）。沿约定的上下轴定位，不保证接触。</td><td>—</td></tr>
 <tr><td><strong>gide</strong></td><td>基础</td><td>R</td><td>在下方（定位物／参照物）。沿约定的上下轴定位，不保证接触。</td><td>同根 · tumungide 树根，gidenlowe 地铁</td></tr>
 <tr><td><strong>luwa</strong></td><td>基础</td><td>R</td><td>近（对象甲／对象乙）。距离低于语境标准。不与远互为逻辑否定。</td><td>同根 · lelinluwa 邻居</td></tr>
-<tr><td><strong>kamu</strong></td><td>基础</td><td>R</td><td>在里面（定位物／容纳物）。有内含位置。区别集合成员。</td><td>—</td></tr>
+<tr><td><strong>kamu</strong></td><td>基础</td><td>R</td><td>在里面（定位物／容纳物）。表示空间位置。部件用 suwi，集合成员用 teha。</td><td>—</td></tr>
 <tr><td><strong>lela</strong></td><td>基础</td><td>e&gt;e&gt;e&gt;p</td><td>移动（使动者／移动物／目标地）。发生位移，不保证抵达。无目标用路径另述。</td><td>车臣语 lela</td></tr>
 <tr><td><strong>haye</strong></td><td>基础</td><td>R</td><td>离开（移动者／来源地）。已离开。不指定目的地。</td><td>Cofán haye</td></tr>
 <tr><td><strong>bogi</strong></td><td>基础</td><td>R</td><td>向目标靠来（移动者／目标地点）。具有朝向参照点的视角，不保证抵达。不自动取说者位置。</td><td>—</td></tr>
@@ -1391,7 +1393,7 @@
 <tr><td><strong>sama</strong></td><td>基础</td><td>e&gt;e&gt;e&gt;p</td><td>比较（比较者／对象甲／对象乙）。进行对照。不推出任何大小次序。</td><td>联想 · 英语 same，比较是否相同</td></tr>
 <tr><td><strong>muso</strong></td><td>基础</td><td>R</td><td>操控（操作者／受控物）。有操作行为，不保证预期结果。区别单纯使用。</td><td>—</td></tr>
 <tr><td><strong>hama</strong></td><td>基础</td><td>R</td><td>损坏（致损者／物件）。完整性或功能受损。未必破裂。</td><td>英语 harm（ɑː→a，补 a）</td></tr>
-<tr><td><strong>lebe</strong></td><td>基础</td><td>R</td><td>表达意义（表达式／意义对象）。语境下具该义。不推出所述为真。</td><td>—</td></tr>
+<tr><td><strong>lebe</strong></td><td>基础</td><td>R</td><td>表示、意指（表达式或符号／所表达的意义）。不承诺所述为真。代表他人用 dele。</td><td>—</td></tr>
 <tr><td><strong>fiha</strong></td><td>基础</td><td>e&gt;e&gt;e&gt;p</td><td>解释（解释者／说明内容／受众）。说明成立。不保证听懂，命题转述另用somo。</td><td>同根 · fihanya 例子，heyanfiha 证明</td></tr>
 <tr><td><strong>paga</strong></td><td>基础</td><td>e&gt;e&gt;e&gt;p</td><td>支付（付款人／支付款项／收款人）。付款成立，不保证全额结清。价格另述。</td><td>Yavitero paga · 联想 英语 pay</td></tr>
 <tr><td><strong>fidu</strong></td><td>基础</td><td>R</td><td>决定（决策者／事项）。达成决定。不保证执行。</td><td>—</td></tr>
@@ -1909,5 +1911,16 @@
 <tr><td><strong>dela</strong></td><td>特殊 · logic</td><td>N&gt;e&gt;Q</td><td>∃g … card(g) = n</td><td>选出一个恰有指定数量成员的子集</td><td>—</td></tr>
 <tr><td><strong>kitu</strong></td><td>特殊 · logic</td><td>N&gt;N</td><td>∀x ∈ g</td><td>群体中每一成员均满足给定性质</td><td>—</td></tr>
 <tr><td><strong>guwa</strong></td><td>特殊 · logic</td><td>N&gt;Q</td><td>∃g … card(g) ≥ 2</td><td>选出一个至少有两名成员的子集，数量未指定</td><td>—</td></tr>
+</table></div>
+<h3 id="s61">抽象关系（7）</h3>
+<div class="wide" tabindex="0"><table>
+<tr><th>词形</th><th>分层</th><th>类型</th><th>释义与参数</th><th>助记来源</th></tr>
+<tr><td><strong>gahi</strong></td><td>扩展</td><td>R</td><td>有关（对象甲／对象乙）。在当前话题下有实质联系。同一语境下对称，不保证传递，也不说明因果。</td><td>联想 · 汉语“关系”</td></tr>
+<tr><td><strong>topo</strong></td><td>扩展</td><td>R</td><td>关于（作品、话语或议论／话题）。以第二项为话题之一。谈一类事物时可用 sila，谈命题内容用 kahe。</td><td>联想 · 英语 topic</td></tr>
+<tr><td><strong>pewe</strong></td><td>扩展</td><td>R</td><td>对应（待配项／对应项）。按给定规则或对照表配到一起。可多对一或一对多，不要求相似或相等。</td><td>联想 · 英语 pair</td></tr>
+<tr><td><strong>dipe</strong></td><td>扩展</td><td>R</td><td>依赖（依赖方／所依条件、资源或对象）。前项的运作、成立或取值有赖于后项，后项未必是唯一条件。</td><td>联想 · 英语 depend</td></tr>
+<tr><td><strong>feta</strong></td><td>扩展</td><td>R</td><td>影响（影响源／受影响者）。对后者的状态、行为或结果产生实际作用，不要求独自决定结果。</td><td>联想 · 英语 affect</td></tr>
+<tr><td><strong>mebu</strong></td><td>扩展</td><td>R</td><td>是成员（成员／团体或组织）。在参照时刻具有成员身份。加入用 lodu，集合成员用 teha。</td><td>联想 · 英语 member</td></tr>
+<tr><td><strong>dele</strong></td><td>扩展</td><td>R</td><td>代表（代表者／所代表的人或团体）。在相关事务中代其发言或行事，不要求具有成员身份。符号表示意义用 lebe。</td><td>联想 · 英语 delegate</td></tr>
 </table></div>
 <a href="#top" class="up" aria-label="回到开头">↑</a></body></html>

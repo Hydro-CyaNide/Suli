@@ -1841,3 +1841,15 @@ Strict checking with fragments allowed. Examples use logic and math. Conversatio
 | dela | exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g))) | gatu dela kayo na biye kitu ni | ∃x1:e.((((x1 ⊆ {x2 &#124; gatu°(x2)}) ∧ (card(x1) = 3)) ∧ ∀x3:e.(((x3 ∈ x1) → biye°(x3))))) |
 | kitu | all(members($2),$1) | gatu guwa na biye kitu ni | ∃x1:e.((((x1 ⊆ {x2 &#124; gatu°(x2)}) ∧ (card(x1) ≥ 2)) ∧ ∀x3:e.(((x3 ∈ x1) → biye°(x3))))) |
 | guwa | exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g))) | gatu guwa na biye kitu ni | ∃x1:e.((((x1 ⊆ {x2 &#124; gatu°(x2)}) ∧ (card(x1) ≥ 2)) ∧ ∀x3:e.(((x3 ∈ x1) → biye°(x3))))) |
+
+## Abstract relations
+
+| Word | Code or template | Input | Output |
+|---|---|---|---|
+| gahi | - | duhe gahi yu | ∃x1:e.((duhe°(x1) ∧ gahi°(x1, yu°))) |
+| topo | - | buku topo na gatu sila | ∃x1:e.((buku°(x1) ∧ topo°(x1, sila°(λx2:e.(⟨gatu°(x2)⟩))))) |
+| pewe | - | bobe pewe belo | pewe°(bobe°, belo°) |
+| dipe | - | lilu dipe kube | ∃x1:e.((lilu°(x1) ∧ ∃x2:e.((kube°(x2) ∧ dipe°(x1, x2))))) |
+| feta | - | dimo feta wi | ∃x1:e.((dimo°(x1) ∧ feta°(x1, wi°))) |
+| mebu | - | wi mebu pihu | ∃x1:e.((pihu°(x1) ∧ mebu°(wi°, x1))) |
+| dele | - | wi dele yu | dele°(wi°, yu°) |

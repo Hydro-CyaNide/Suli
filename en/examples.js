@@ -293,7 +293,31 @@
     ["This person is suspected of murder","bobe na kosanpehi duba","Modifiers and comparison"],
     ["I see a replica that is not a real gun","wi poda na na gike kipo ni bewi gike","Modifiers and comparison"],
     ["In this story a cat is asleep","bobe fobi na gatu biye","Modifiers and comparison"],
-    ["I am a doctor in this story","wi na mopa na bobe fobi","Modifiers and comparison"]
+    ["I am a doctor in this story","wi na mopa na bobe fobi","Modifiers and comparison"],
+    ["A letter has something to do with you","duhe gahi yu","Abstract relations"],
+    ["A letter is about you","duhe topo yu","Abstract relations"],
+    ["A book is about cats","buku topo na gatu sila","Abstract relations"],
+    ["I read a book about a particular cat","wi soma na buku fike topo na gatu tomi","Abstract relations"],
+    ["I read a book related to you","wi soma na buku beke na yu gahi","Abstract relations"],
+    ["This entry corresponds to that one","bobe pewe belo","Abstract relations"],
+    ["A key is paired with a lock","lokanya pewe loka","Abstract relations"],
+    ["A lamp depends on a battery","lilu dipe kube","Abstract relations"],
+    ["The weather affects me","dimo feta wi","Abstract relations"],
+    ["I belong to a group","wi mebu pihu","Abstract relations"],
+    ["I represent you","wi dele yu","Abstract relations"],
+    ["The form gatu denotes the concept of a cat","egatu lebe na gatu sila","Abstract relations"],
+    ["This belongs to me","bobe na dofi tife ni wi","Abstract relations"],
+    ["This is a cat","bobe gatu","Abstract relations"],
+    ["The set of cats is a subset of the set of animals","gatu huko ni toho na luwo huko","Abstract relations"],
+    ["The set {1, 2} contains the element 2","tame sayo fagi ni na teha tife ni fagi","Abstract relations"],
+    ["This set includes that set, possibly as an equal","bobe na toho tife ni belo","Abstract relations"],
+    ["This contains a book","bobe na kamu tife ni buku","Abstract relations"],
+    ["This whole includes that component","bobe na suwi tife ni belo","Abstract relations"],
+    ["This is made mainly of wood","bobe na lida mahi","Abstract relations"],
+    ["This group consists of you and me","bobe na mebu tife ni ni huko ni losa na wi sayo yu","Abstract relations"],
+    ["At this level the unit consists of just the lamp and the battery","bobe na suwi tife ni ni huko ni losa na na lilu gaya ni sayo na kube gaya","Abstract relations"],
+    ["I read a book about you","wi soma na buku beke na yu na topo tife","Abstract relations"],
+    ["This concerns the claim that I am asleep and leaves it open","bobe topo na na wi biye ni kahe","Abstract relations"]
   ];
  if(typeof module==='object') module.exports=examples;
  else root.SuliExamples=examples;

@@ -2,11 +2,11 @@
 
 [Specification](SULI.md) · [Examples](EXAMPLES.md) · [Importable dictionary](data/words.json)
 
-Built-in words 1553, ordinary 1220, special 333, operator codes 334, examples and discourses 288. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
+Built-in words 1560, ordinary 1227, special 333, operator codes 334, examples and discourses 312. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
 
 ## Overview by use
 
-The ordinary lexicon has 600 core and 618 extended entries plus two term interfaces. Special words are classified by interpretation. Filter the [TSV](LEXICON.tsv) to explore them. Related entries are adjacent. The level column gives the module for special words. Syllable counts refer to the full spelling. Shared logic+math entries count once.
+The ordinary lexicon has 600 core and 625 extended entries plus two term interfaces. Special words are classified by interpretation. Filter the [TSV](LEXICON.tsv) to explore them. Related entries are adjacent. The level column gives the module for special words. Syllable counts refer to the full spelling. Shared logic+math entries count once.
 
 | Topic | Total | Ordinary | logic | logic+math | math | speech | One beat | Two beats | Compound |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -67,7 +67,8 @@ The ordinary lexicon has 600 core and 618 extended entries plus two term interfa
 | Accounts and communication | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 35 |
 | Travel and shopping | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 39 |
 | Groups and distribution | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
-| Total | 1553 | 1220 | 144 | 8 | 121 | 60 | 8 | 1190 | 355 |
+| Abstract relations | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
+| Total | 1560 | 1227 | 144 | 8 | 121 | 60 | 8 | 1197 | 355 |
 
 ## Browse by topic
 
@@ -365,8 +366,8 @@ The ordinary lexicon has 600 core and 618 extended entries plus two term interfa
 | **keso** | Special · math | e | ℚ | rational numbers | — |
 | **sefo** | Special · math | e | ℝ | real numbers | — |
 | **tido** | Special · math | e | ℂ | complex numbers | — |
-| **teha** | Special · math | e>e>p | ∈ | is a member of | — |
-| **toho** | Special · math | e>e>p | ⊆ | subset of, including equality | — |
+| **teha** | Special · math | e>e>p | ∈ | Set membership (element / set). The reverse says that a set contains an element. Use mebu for membership in a group. | — |
+| **toho** | Special · math | e>e>p | ⊆ | Subset (subset / superset). Equality is allowed. Use pose for a proper subset. | — |
 | **pose** | Special · math | e>e>p | ⊊ | proper subset of | — |
 | **mewe** | Special · math | e>e>e | ∪ | set union | — |
 | **kimu** | Special · math | e>e>e | ∩ | set intersection | — |
@@ -572,7 +573,7 @@ The ordinary lexicon has 600 core and 618 extended entries plus two term interfa
 | **we** | Core | N | machine (device where components work together to convert motion, energy, or process signals, no electricity required) | Related · mapunwe computer, kusunwe washing machine |
 | **mapunwe** | Extended | N | computer (programmable information processing device, counted as an independent device) | mapu calculate + we machine |
 | **dowensemanwe** | Extended | N | telephone (device for two-way voice communication over a distance) | dowe far from + sema speak + we machine |
-| **suwi** | Core | R | part of (part / whole). There is a composition relationship between objects. Use mode for event parts. | Related · fulansuwi wing, suwinloyo piece |
+| **suwi** | Core | R | Part of (component / whole). Covers structural parts and parts of a work at the relevant level. No exhaustive list is implied. Use mode for parts of events and kamu for spatial containment. | Related · fulansuwi wing, suwinloyo piece |
 | **mayo** | Core | N | container (vessel designed to hold and constrain contents, allowing an opening) | Containers, first vowel a |
 | **gumi** | Core | N | bridge (structure for crossing an obstacle) | Dargwa gumi |
 | **bawe** | Core | N | bottle (container usually with a narrowed mouth) | Containers, first vowel a |
@@ -609,7 +610,7 @@ The ordinary lexicon has 600 core and 618 extended entries plus two term interfa
 | Word | Level | Type | Definition and arguments | Mnemonic |
 |---|---|---|---|---|
 | **koti** | Core | R | cut (cutter / object). Separation need not be complete. Use fubu for the implement and medo for the product. | Tuamotuan koti |
-| **dofi** | Core | R | own (owner / possession). Distinguish ownership from temporary control. | — |
+| **dofi** | Core | R | Own (owner / possession). Holding or borrowing an item does not establish ownership. Reverse with dofi tife to say who an item belongs to. | — |
 | **kimi** | Core | R | look for (seeker / target). Interpret a quantified target within the search. A known target can be specified directly. Success remains open. | Maori kimi |
 | **topa** | Core | R | find (finder / object). Successful discovery, with or without a prior search. | Guaraní topa |
 | **gula** | Core | R | use (User / Object used). Does not guarantee effectiveness. Separate from the tool role of an event, fubu. | Related · hemongula run a model, gulankala rent payment |
@@ -640,7 +641,7 @@ The ordinary lexicon has 600 core and 618 extended entries plus two term interfa
 | **sago** | Core | R | cause (cause / result instance). Actual causal relationship. Distinct from enable. | — |
 | **duhu** | Core | R | agent (instance / active implementer). Has an active implementation relationship. Not all first item. | — |
 | **lelo** | Core | R | patient (instance / affected person). Directly affected. Not all second item. | — |
-| **sehe** | Core | R | theme (instance / topic object). Object involved or moved. Does not require damage. | — |
+| **sehe** | Core | R | Theme role (instance / theme). The entity involved or moved in this event. It need not be harmed. Use topo for what a work or utterance is about. | — |
 | **mohu** | Core | R | experiencer (instance / experiencer). Subject having the experience. No requirement for active participation. | — |
 | **sali** | Core | R | stimulus (instance / stimulus source). Causing perception or experience. Distinguishes the content perceived. | — |
 | **koka** | Core | R | intended recipient (instance / recipient). Receiving role. The actual acquisition is determined by the specific verb. | — |
@@ -725,7 +726,7 @@ The ordinary lexicon has 600 core and 618 extended entries plus two term interfa
 | **bebi** | Core | N | baby (person in the infant stage) | English baby (eɪ→e, ɪ→i) |
 | **buhe** | Core | N | peace (specified group or situation) (State of peace. Requires specification of the scope of the relationship.) | — |
 | **lilo** | Core | N | army (counted as a military organization, distinct from soldier bila) | — |
-| **lodu** | Core | R | join (joiner / organization) (Acquire member status. Does not indicate collection.) | — |
+| **lodu** | Core | R | Join (new member / group). The event of becoming a member. Use mebu for membership at the reference time. | — |
 | **damu** | Core | N | guest (person appearing as a guest at a related occasion) | Indonesian tamu (t→d) |
 | **fufi** | Core | R | meet (participant A / participant B) (Meet at the same occasion. Does not require acquaintance.) | Related · peyonfufi concert, hubanfufi online meeting |
 | **bila** | Core | N | soldier (individual soldier in the army) | — |
@@ -1184,7 +1185,7 @@ The ordinary lexicon has 600 core and 618 extended entries plus two term interfa
 | **buyo** | Core | R | above (located object / reference object). Positions along the designated vertical axis, does not guarantee contact. | — |
 | **gide** | Core | R | below (located object / reference object). Positions along the designated vertical axis, does not guarantee contact. | Related · tumungide plant root, gidenlowe subway |
 | **luwa** | Core | R | near (object A / object B). Distance is below the context standard. Not a logical negation of far. | Related · lelinluwa neighbor |
-| **kamu** | Core | R | inside (object / container). Has internal location. Distinguishes from set member. | — |
+| **kamu** | Core | R | Inside (item / container). Spatial containment. Use suwi for a component and teha for set membership. | — |
 | **lela** | Core | e>e>e>p | move (agent / object / destination). Involves displacement, arrival not guaranteed. Use separate path for destination. | Chechen lela |
 | **haye** | Core | R | leave (mover / source). Has departed. Does not specify destination. | Cofán haye |
 | **bogi** | Core | R | approach (mover / destination). Has a perspective towards a reference point, arrival not guaranteed. Does not automatically take speaker's position. | — |
@@ -1374,7 +1375,7 @@ The ordinary lexicon has 600 core and 618 extended entries plus two term interfa
 | **sama** | Core | e>e>e>p | compare (comparator / object A / object B). Performs comparison. Does not deduce any size or order. | English same |
 | **muso** | Core | R | control (manipulator / controlled object). Has an operation behavior. Does not guarantee expected result. Differs from mere use. | — |
 | **hama** | Core | R | damage (damager / object). Integrity or function is damaged. Does not necessarily break. | English harm (ɑː→a, add a) |
-| **lebe** | Core | R | mean (expression / meaning object). Has this meaning in context. Does not deduce that what is stated is true. | — |
+| **lebe** | Core | R | Mean or stand for (expression or sign / meaning). Makes no claim of truth. Use dele for acting on someone’s behalf. | — |
 | **fiha** | Core | e>e>e>p | explain (explainer / explanation content / audience). Explanation is established. Does not guarantee understanding. Proposition restatement uses somo. | Related · fihanya example, heyanfiha prove |
 | **paga** | Core | e>e>e>p | pay (payer / paid amount / recipient). Payment is established. Does not guarantee full settlement. Price is described elsewhere. | Yavitero paga · Recall English pay |
 | **fidu** | Core | R | decide (decider / matter). A decision is reached. Does not guarantee execution. | — |
@@ -1908,3 +1909,15 @@ The ordinary lexicon has 600 core and 618 extended entries plus two term interfa
 | **dela** | Special · logic | N>e>Q | ∃g … card(g) = n | select a subset with exactly the specified number of members | — |
 | **kitu** | Special · logic | N>N | ∀x ∈ g | each member of the group satisfies the property | — |
 | **guwa** | Special · logic | N>Q | ∃g … card(g) ≥ 2 | select a subset of at least two members, with no exact size specified | — |
+
+### Abstract relations（7）
+
+| Word | Level | Type | Definition and arguments | Mnemonic |
+|---|---|---|---|---|
+| **gahi** | Extended | R | Related to (one item / another). A relevant connection in context. Symmetric in the same context. It need not be transitive or causal. | Cue · Mandarin guānxi (connection) |
+| **topo** | Extended | R | About (work, utterance or discussion / topic). The second item is one of its subjects. Use sila for a kind or kahe for propositional content. | Cue · English topic |
+| **pewe** | Extended | R | Correspond to (item / counterpart). Paired under a given scheme or key. The pairing need not be unique, and the items need not be similar or equal. | Cue · English pair |
+| **dipe** | Extended | R | Depend on (dependent / condition, resource or support). The first relies on the second for its operation, viability or value. Other factors may also matter. | Cue · English depend |
+| **feta** | Extended | R | Affect (factor / affected entity). Makes a difference to the state, behavior or outcome of the second item. Other causes may contribute. | Cue · English affect |
+| **mebu** | Extended | R | Belong to (member / group or organization). Membership holds at the reference time. Use lodu for joining and teha for set membership. | Cue · English member |
+| **dele** | Extended | R | Represent (representative / person or group represented). Speaks or acts on their behalf in the matter at hand. Membership is optional. For a sign conveying meaning use lebe. | Cue · English delegate |

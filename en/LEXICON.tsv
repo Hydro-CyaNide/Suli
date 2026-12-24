@@ -219,8 +219,8 @@ feli	Special	Sets and number systems	e	ℤ	integers	math	integers	feli			—
 keso	Special	Sets and number systems	e	ℚ	rational numbers	math	rationals	keso			—
 sefo	Special	Sets and number systems	e	ℝ	real numbers	math	reals	sefo			—
 tido	Special	Sets and number systems	e	ℂ	complex numbers	math	complex	tido			—
-teha	Special	Sets and number systems	e>e>p	∈	is a member of	math	member	fagi teha depi			—
-toho	Special	Sets and number systems	e>e>p	⊆	subset of, including equality	math	subset	depi toho feli			—
+teha	Special	Sets and number systems	e>e>p	∈	Set membership (element / set). The reverse says that a set contains an element. Use mebu for membership in a group.	math	member	fagi teha depi			—
+toho	Special	Sets and number systems	e>e>p	⊆	Subset (subset / superset). Equality is allowed. Use pose for a proper subset.	math	subset	depi toho feli			—
 pose	Special	Sets and number systems	e>e>p	⊊	proper subset of	math	proper	depi pose feli			—
 mewe	Special	Sets and number systems	e>e>e	∪	set union	math	union	depi mewe feli	true		—
 kimu	Special	Sets and number systems	e>e>e	∩	set intersection	math	intersection	depi kimu feli	true		—
@@ -376,7 +376,7 @@ ya	Core	Objects, tools and buildings	N		tool (implement made or specially modifi
 we	Core	Objects, tools and buildings	N		machine (device where components work together to convert motion, energy, or process signals, no electricity required)	-	-	bobe we			Related · mapunwe computer, kusunwe washing machine
 mapunwe	Extended	Objects, tools and buildings	N		computer (programmable information processing device, counted as an independent device)	-	-	bobe mapunwe			mapu calculate + we machine
 dowensemanwe	Extended	Objects, tools and buildings	N		telephone (device for two-way voice communication over a distance)	-	-	bobe dowensemanwe			dowe far from + sema speak + we machine
-suwi	Core	Objects, tools and buildings	R		part of (part / whole). There is a composition relationship between objects. Use mode for event parts.	-	-	bobe suwi wi			Related · fulansuwi wing, suwinloyo piece
+suwi	Core	Objects, tools and buildings	R		Part of (component / whole). Covers structural parts and parts of a work at the relevant level. No exhaustive list is implied. Use mode for parts of events and kamu for spatial containment.	-	-	bobe suwi wi			Related · fulansuwi wing, suwinloyo piece
 mayo	Core	Objects, tools and buildings	N		container (vessel designed to hold and constrain contents, allowing an opening)	-	-	bobe mayo			Containers, first vowel a
 gumi	Core	Objects, tools and buildings	N		bridge (structure for crossing an obstacle)	-	-	bobe gumi			Dargwa gumi
 bawe	Core	Objects, tools and buildings	N		bottle (container usually with a narrowed mouth)	-	-	bobe bawe			Containers, first vowel a
@@ -408,7 +408,7 @@ hilu	Core	Objects, tools and buildings	N		thread, distinct from geometric line	-
 pihe	Extended	Objects, tools and buildings	N		tower, tower-shaped structure	-	-	bobe pihe			—
 lomu	Core	Objects, tools and buildings	N		clock, distinct from moment or duration	-	-	bobe lomu			Related · lomunya wristwatch, lomunseda hour
 koti	Core	Actions, trade and social interaction	R		cut (cutter / object). Separation need not be complete. Use fubu for the implement and medo for the product.	-	-	bobe koti belo			Tuamotuan koti
-dofi	Core	Actions, trade and social interaction	R		own (owner / possession). Distinguish ownership from temporary control.	-	-	bobe dofi belo			—
+dofi	Core	Actions, trade and social interaction	R		Own (owner / possession). Holding or borrowing an item does not establish ownership. Reverse with dofi tife to say who an item belongs to.	-	-	bobe dofi belo			—
 kimi	Core	Actions, trade and social interaction	R		look for (seeker / target). Interpret a quantified target within the search. A known target can be specified directly. Success remains open.	-	-	bobe kimi belo			Maori kimi
 topa	Core	Actions, trade and social interaction	R		find (finder / object). Successful discovery, with or without a prior search.	-	-	bobe topa belo			Guaraní topa
 gula	Core	Actions, trade and social interaction	R		use (User / Object used). Does not guarantee effectiveness. Separate from the tool role of an event, fubu.	-	-	bobe gula belo			Related · hemongula run a model, gulankala rent payment
@@ -434,7 +434,7 @@ fubu	Core	Event roles	R		instrument (instance / implement). Actually used in thi
 sago	Core	Event roles	R		cause (cause / result instance). Actual causal relationship. Distinct from enable.	-	-	bobe sago belo			—
 duhu	Core	Event roles	R		agent (instance / active implementer). Has an active implementation relationship. Not all first item.	-	-	bobe duhu belo			—
 lelo	Core	Event roles	R		patient (instance / affected person). Directly affected. Not all second item.	-	-	bobe lelo belo			—
-sehe	Core	Event roles	R		theme (instance / topic object). Object involved or moved. Does not require damage.	-	-	bobe sehe belo			—
+sehe	Core	Event roles	R		Theme role (instance / theme). The entity involved or moved in this event. It need not be harmed. Use topo for what a work or utterance is about.	-	-	bobe sehe belo			—
 mohu	Core	Event roles	R		experiencer (instance / experiencer). Subject having the experience. No requirement for active participation.	-	-	bobe mohu belo			—
 sali	Core	Event roles	R		stimulus (instance / stimulus source). Causing perception or experience. Distinguishes the content perceived.	-	-	bobe sali belo			—
 koka	Core	Event roles	R		intended recipient (instance / recipient). Receiving role. The actual acquisition is determined by the specific verb.	-	-	bobe koka belo			—
@@ -509,7 +509,7 @@ sudi	Core	People, family and social relations	N		court (judicial institution for
 bebi	Core	People, family and social relations	N		baby (person in the infant stage)	-	-	bobe bebi			English baby (eɪ→e, ɪ→i)
 buhe	Core	People, family and social relations	N		peace (specified group or situation) (State of peace. Requires specification of the scope of the relationship.)	-	-	bobe buhe			—
 lilo	Core	People, family and social relations	N		army (counted as a military organization, distinct from soldier bila)	-	-	bobe lilo			—
-lodu	Core	People, family and social relations	R		join (joiner / organization) (Acquire member status. Does not indicate collection.)	-	-	bobe lodu wi			—
+lodu	Core	People, family and social relations	R		Join (new member / group). The event of becoming a member. Use mebu for membership at the reference time.	-	-	bobe lodu wi			—
 damu	Core	People, family and social relations	N		guest (person appearing as a guest at a related occasion)	-	-	bobe damu			Indonesian tamu (t→d)
 fufi	Core	People, family and social relations	R		meet (participant A / participant B) (Meet at the same occasion. Does not require acquaintance.)	-	-	bobe fufi wi			Related · peyonfufi concert, hubanfufi online meeting
 bila	Core	People, family and social relations	N		soldier (individual soldier in the army)	-	-	bobe bila			—
@@ -923,7 +923,7 @@ fudo	Core	Motion, routes and position	R		be located at (object or instance / loc
 buyo	Core	Motion, routes and position	R		above (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.	-	-	bobe buyo belo			—
 gide	Core	Motion, routes and position	R		below (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.	-	-	bobe gide belo			Related · tumungide plant root, gidenlowe subway
 luwa	Core	Motion, routes and position	R		near (object A / object B). Distance is below the context standard. Not a logical negation of far.	-	-	bobe luwa belo			Related · lelinluwa neighbor
-kamu	Core	Motion, routes and position	R		inside (object / container). Has internal location. Distinguishes from set member.	-	-	bobe kamu belo			—
+kamu	Core	Motion, routes and position	R		Inside (item / container). Spatial containment. Use suwi for a component and teha for set membership.	-	-	bobe kamu belo			—
 lela	Core	Motion, routes and position	e>e>e>p		move (agent / object / destination). Involves displacement, arrival not guaranteed. Use separate path for destination.	-	-	wi lela bobe yu			Chechen lela
 haye	Core	Motion, routes and position	R		leave (mover / source). Has departed. Does not specify destination.	-	-	bobe haye belo			Cofán haye
 bogi	Core	Motion, routes and position	R		approach (mover / destination). Has a perspective towards a reference point, arrival not guaranteed. Does not automatically take speaker's position.	-	-	bobe bogi wi			—
@@ -1098,7 +1098,7 @@ semu	Core	Actions and changes	R		count (counter / object set to be counted). Per
 sama	Core	Actions and changes	e>e>e>p		compare (comparator / object A / object B). Performs comparison. Does not deduce any size or order.	-	-	wi sama bobe yu			English same
 muso	Core	Actions and changes	R		control (manipulator / controlled object). Has an operation behavior. Does not guarantee expected result. Differs from mere use.	-	-	bobe muso wi			—
 hama	Core	Actions and changes	R		damage (damager / object). Integrity or function is damaged. Does not necessarily break.	-	-	bobe hama wi			English harm (ɑː→a, add a)
-lebe	Core	Actions and changes	R		mean (expression / meaning object). Has this meaning in context. Does not deduce that what is stated is true.	-	-	bobe lebe wi			—
+lebe	Core	Actions and changes	R		Mean or stand for (expression or sign / meaning). Makes no claim of truth. Use dele for acting on someone’s behalf.	-	-	bobe lebe wi			—
 fiha	Core	Actions and changes	e>e>e>p		explain (explainer / explanation content / audience). Explanation is established. Does not guarantee understanding. Proposition restatement uses somo.	-	-	wi fiha bobe yu			Related · fihanya example, heyanfiha prove
 paga	Core	Actions and changes	e>e>e>p		pay (payer / paid amount / recipient). Payment is established. Does not guarantee full settlement. Price is described elsewhere.	-	-	wi paga bobe yu			Yavitero paga · Recall English pay
 fidu	Core	Actions and changes	R		decide (decider / matter). A decision is reached. Does not guarantee execution.	-	-	bobe fidu wi			—
@@ -1552,3 +1552,10 @@ hadanwa	Extended	Travel and shopping	N		factory, a site for organized production
 dela	Special	Groups and distribution	N>e>Q	∃g … card(g) = n	select a subset with exactly the specified number of members	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))	gatu dela kayo na biye kitu ni			—
 kitu	Special	Groups and distribution	N>N	∀x ∈ g	each member of the group satisfies the property	logic	all(members($2),$1)	gatu guwa na biye kitu ni			—
 guwa	Special	Groups and distribution	N>Q	∃g … card(g) ≥ 2	select a subset of at least two members, with no exact size specified	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))	gatu guwa na biye kitu ni			—
+gahi	Extended	Abstract relations	R		Related to (one item / another). A relevant connection in context. Symmetric in the same context. It need not be transitive or causal.	-	-	duhe gahi yu			Cue · Mandarin guānxi (connection)
+topo	Extended	Abstract relations	R		About (work, utterance or discussion / topic). The second item is one of its subjects. Use sila for a kind or kahe for propositional content.	-	-	buku topo na gatu sila			Cue · English topic
+pewe	Extended	Abstract relations	R		Correspond to (item / counterpart). Paired under a given scheme or key. The pairing need not be unique, and the items need not be similar or equal.	-	-	bobe pewe belo			Cue · English pair
+dipe	Extended	Abstract relations	R		Depend on (dependent / condition, resource or support). The first relies on the second for its operation, viability or value. Other factors may also matter.	-	-	lilu dipe kube			Cue · English depend
+feta	Extended	Abstract relations	R		Affect (factor / affected entity). Makes a difference to the state, behavior or outcome of the second item. Other causes may contribute.	-	-	dimo feta wi			Cue · English affect
+mebu	Extended	Abstract relations	R		Belong to (member / group or organization). Membership holds at the reference time. Use lodu for joining and teha for set membership.	-	-	wi mebu pihu			Cue · English member
+dele	Extended	Abstract relations	R		Represent (representative / person or group represented). Speaks or acts on their behalf in the matter at hand. Membership is optional. For a sign conveying meaning use lebe.	-	-	wi dele yu			Cue · English delegate

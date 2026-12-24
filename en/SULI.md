@@ -28,7 +28,7 @@ Starting from the first sentence. wi and yu provide two objects, and poda means 
 
 **Notation**　w is a word form, id an operator code or metalanguage identifier. φ and ψ denote propositions, A and B usually properties, H the head and D an instance description. ≔ introduces a definition, ≡ an equivalence of interpretation and ⇒ a construction step. Use §7 input syntax to register the formulas shown here. X, Y and Z stand for the first three arguments after flattening. Bound variables are equivalent up to α-renaming.
 
-Built-in words 1553, ordinary 1220, special 333, operator codes 334, examples and discourses 288. Optional packages are excluded.
+Built-in words 1560, ordinary 1227, special 333, operator codes 334, examples and discourses 312. Optional packages are excluded.
 
 ## 1　Sounds and word forms
 
@@ -554,7 +554,7 @@ Person, tense, and deictics in the question are determined at the time of questi
 
 Ordinary words provide properties, relations, or output values, while special words change bindings, scopes, contexts, or representations by definition. The basis for discrimination is compositional semantics. Taking pronouns as an example, bobe and belo take context-near and context-far objects from the model, and are processed as ordinary e words. wi and yu read the turn role in communication, and hoti et al. read local bindings or discourse anaphors, each with specific definitions. Even if they are all e, they do not require the same value derivation process.
 
-The dictionary is organized by semantic domain, and the learning index divides ordinary words into basic, extended, and technical interface. There are 600 basic items, 618 extended items, and 2 technical interface items. All layers can independently enter the same group and instance construction. Legal forms that are not registered do not automatically acquire any semantic entries.
+The dictionary is organized by semantic domain, and the learning index divides ordinary words into basic, extended, and technical interface. There are 600 basic items, 625 extended items, and 2 technical interface items. All layers can independently enter the same group and instance construction. Legal forms that are not registered do not automatically acquire any semantic entries.
 
 **Data Contract**
 
@@ -1197,7 +1197,8 @@ hubanhuhi hubanlusi hubansuso sigenkewi lusinwa lusinloyo bowonmeki hubanbowo ma
 pofanye mabankila paganmowi pawanmowi kalanya paganpawa mekanmowi mekanwa pihundoye pagandoye
 kakindoye gidenlowe doyenpihu doyensape mamonwa mamonyo mamonfufi lelinmamo luhinsofo lomunmeki
 gulankala kalangula mamonguyo luhinguyo pagansatanwa lolanyo mamonkala mohankala kalanfolo kalansefu
-femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi
+femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi gahi topo pewe dipe
+feta mebu dele
 ~~~
 
 Term interfaces
@@ -1499,8 +1500,8 @@ feli	e	integers	Sets and number systems	integers						—
 keso	e	rationals	Sets and number systems	rational numbers						—
 sefo	e	reals	Sets and number systems	real numbers						—
 tido	e	complex	Sets and number systems	complex numbers						—
-teha	e>e>p	member	Sets and number systems	is a member of						—
-toho	e>e>p	subset	Sets and number systems	subset of, including equality						—
+teha	e>e>p	member	Sets and number systems	Set membership (element / set). The reverse says that a set contains an element. Use mebu for membership in a group.						—
+toho	e>e>p	subset	Sets and number systems	Subset (subset / superset). Equality is allowed. Use pose for a proper subset.						—
 pose	e>e>p	proper	Sets and number systems	proper subset of						—
 mewe	e>e>e	union	Sets and number systems	set union				true		—
 kimu	e>e>e	intersection	Sets and number systems	set intersection				true		—
@@ -1706,7 +1707,7 @@ ya	N	-	Objects, tools and buildings	tool (implement made or specially modified f
 we	N	-	Objects, tools and buildings	machine (device where components work together to convert motion, energy, or process signals, no electricity required)						Related · mapunwe computer, kusunwe washing machine
 mapunwe	N	-	Objects, tools and buildings	computer (programmable information processing device, counted as an independent device)						mapu calculate + we machine
 dowensemanwe	N	-	Objects, tools and buildings	telephone (device for two-way voice communication over a distance)						dowe far from + sema speak + we machine
-suwi	R	-	Objects, tools and buildings	part of (part / whole). There is a composition relationship between objects. Use mode for event parts.						Related · fulansuwi wing, suwinloyo piece
+suwi	R	-	Objects, tools and buildings	Part of (component / whole). Covers structural parts and parts of a work at the relevant level. No exhaustive list is implied. Use mode for parts of events and kamu for spatial containment.						Related · fulansuwi wing, suwinloyo piece
 mayo	N	-	Objects, tools and buildings	container (vessel designed to hold and constrain contents, allowing an opening)						Containers, first vowel a
 gumi	N	-	Objects, tools and buildings	bridge (structure for crossing an obstacle)						Dargwa gumi
 bawe	N	-	Objects, tools and buildings	bottle (container usually with a narrowed mouth)						Containers, first vowel a
@@ -1743,7 +1744,7 @@ lomu	N	-	Objects, tools and buildings	clock, distinct from moment or duration			
 
 ~~~text
 koti	R	-	Actions, trade and social interaction	cut (cutter / object). Separation need not be complete. Use fubu for the implement and medo for the product.						Tuamotuan koti
-dofi	R	-	Actions, trade and social interaction	own (owner / possession). Distinguish ownership from temporary control.						—
+dofi	R	-	Actions, trade and social interaction	Own (owner / possession). Holding or borrowing an item does not establish ownership. Reverse with dofi tife to say who an item belongs to.						—
 kimi	R	-	Actions, trade and social interaction	look for (seeker / target). Interpret a quantified target within the search. A known target can be specified directly. Success remains open.			hefa			Maori kimi
 topa	R	-	Actions, trade and social interaction	find (finder / object). Successful discovery, with or without a prior search.						Guaraní topa
 gula	R	-	Actions, trade and social interaction	use (User / Object used). Does not guarantee effectiveness. Separate from the tool role of an event, fubu.						Related · hemongula run a model, gulankala rent payment
@@ -1774,7 +1775,7 @@ fubu	R	-	Event roles	instrument (instance / implement). Actually used in this in
 sago	R	-	Event roles	cause (cause / result instance). Actual causal relationship. Distinct from enable.						—
 duhu	R	-	Event roles	agent (instance / active implementer). Has an active implementation relationship. Not all first item.						—
 lelo	R	-	Event roles	patient (instance / affected person). Directly affected. Not all second item.						—
-sehe	R	-	Event roles	theme (instance / topic object). Object involved or moved. Does not require damage.						—
+sehe	R	-	Event roles	Theme role (instance / theme). The entity involved or moved in this event. It need not be harmed. Use topo for what a work or utterance is about.						—
 mohu	R	-	Event roles	experiencer (instance / experiencer). Subject having the experience. No requirement for active participation.						—
 sali	R	-	Event roles	stimulus (instance / stimulus source). Causing perception or experience. Distinguishes the content perceived.						—
 koka	R	-	Event roles	intended recipient (instance / recipient). Receiving role. The actual acquisition is determined by the specific verb.						—
@@ -1859,7 +1860,7 @@ sudi	N	-	People, family and social relations	court (judicial institution for han
 bebi	N	-	People, family and social relations	baby (person in the infant stage)						English baby (eɪ→e, ɪ→i)
 buhe	N	-	People, family and social relations	peace (specified group or situation) (State of peace. Requires specification of the scope of the relationship.)						—
 lilo	N	-	People, family and social relations	army (counted as a military organization, distinct from soldier bila)						—
-lodu	R	-	People, family and social relations	join (joiner / organization) (Acquire member status. Does not indicate collection.)						—
+lodu	R	-	People, family and social relations	Join (new member / group). The event of becoming a member. Use mebu for membership at the reference time.						—
 damu	N	-	People, family and social relations	guest (person appearing as a guest at a related occasion)						Indonesian tamu (t→d)
 fufi	R	-	People, family and social relations	meet (participant A / participant B) (Meet at the same occasion. Does not require acquaintance.)						Related · peyonfufi concert, hubanfufi online meeting
 bila	N	-	People, family and social relations	soldier (individual soldier in the army)						—
@@ -2318,7 +2319,7 @@ fudo	R	-	Motion, routes and position	be located at (object or instance / locatio
 buyo	R	-	Motion, routes and position	above (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.						—
 gide	R	-	Motion, routes and position	below (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.						Related · tumungide plant root, gidenlowe subway
 luwa	R	-	Motion, routes and position	near (object A / object B). Distance is below the context standard. Not a logical negation of far.						Related · lelinluwa neighbor
-kamu	R	-	Motion, routes and position	inside (object / container). Has internal location. Distinguishes from set member.						—
+kamu	R	-	Motion, routes and position	Inside (item / container). Spatial containment. Use suwi for a component and teha for set membership.						—
 lela	e>e>e>p	-	Motion, routes and position	move (agent / object / destination). Involves displacement, arrival not guaranteed. Use separate path for destination.						Chechen lela
 haye	R	-	Motion, routes and position	leave (mover / source). Has departed. Does not specify destination.						Cofán haye
 bogi	R	-	Motion, routes and position	approach (mover / destination). Has a perspective towards a reference point, arrival not guaranteed. Does not automatically take speaker's position.						—
@@ -2508,7 +2509,7 @@ semu	R	-	Actions and changes	count (counter / object set to be counted). Perform
 sama	e>e>e>p	-	Actions and changes	compare (comparator / object A / object B). Performs comparison. Does not deduce any size or order.						English same
 muso	R	-	Actions and changes	control (manipulator / controlled object). Has an operation behavior. Does not guarantee expected result. Differs from mere use.						—
 hama	R	-	Actions and changes	damage (damager / object). Integrity or function is damaged. Does not necessarily break.						English harm (ɑː→a, add a)
-lebe	R	-	Actions and changes	mean (expression / meaning object). Has this meaning in context. Does not deduce that what is stated is true.						—
+lebe	R	-	Actions and changes	Mean or stand for (expression or sign / meaning). Makes no claim of truth. Use dele for acting on someone’s behalf.						—
 fiha	e>e>e>p	-	Actions and changes	explain (explainer / explanation content / audience). Explanation is established. Does not guarantee understanding. Proposition restatement uses somo.						Related · fihanya example, heyanfiha prove
 paga	e>e>e>p	-	Actions and changes	pay (payer / paid amount / recipient). Payment is established. Does not guarantee full settlement. Price is described elsewhere.						Yavitero paga · Recall English pay
 fidu	R	-	Actions and changes	decide (decider / matter). A decision is reached. Does not guarantee execution.						—
@@ -3042,6 +3043,18 @@ hadanwa	N	-	Travel and shopping	factory, a site for organized production of prod
 dela	N>e>Q	-	Groups and distribution	select a subset with exactly the specified number of members	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))				—
 kitu	N>N	-	Groups and distribution	each member of the group satisfies the property	logic	all(members($2),$1)				—
 guwa	N>Q	-	Groups and distribution	select a subset of at least two members, with no exact size specified	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))				—
+~~~
+
+### B.58　Abstract relations（7）
+
+~~~text
+gahi	R	-	Abstract relations	Related to (one item / another). A relevant connection in context. Symmetric in the same context. It need not be transitive or causal.						Cue · Mandarin guānxi (connection)
+topo	R	-	Abstract relations	About (work, utterance or discussion / topic). The second item is one of its subjects. Use sila for a kind or kahe for propositional content.						Cue · English topic
+pewe	R	-	Abstract relations	Correspond to (item / counterpart). Paired under a given scheme or key. The pairing need not be unique, and the items need not be similar or equal.						Cue · English pair
+dipe	R	-	Abstract relations	Depend on (dependent / condition, resource or support). The first relies on the second for its operation, viability or value. Other factors may also matter.						Cue · English depend
+feta	R	-	Abstract relations	Affect (factor / affected entity). Makes a difference to the state, behavior or outcome of the second item. Other causes may contribute.						Cue · English affect
+mebu	R	-	Abstract relations	Belong to (member / group or organization). Membership holds at the reference time. Use lodu for joining and teha for set membership.						Cue · English member
+dele	R	-	Abstract relations	Represent (representative / person or group represented). Speaks or acts on their behalf in the matter at hand. Membership is optional. For a sign conveying meaning use lebe.						Cue · English delegate
 ~~~
 
 ## Appendix C　Diagnostic examples

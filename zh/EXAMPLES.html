@@ -25,7 +25,8 @@
 <a href="#s266">多项性质</a>
 <a href="#s272">多项组合</a>
 <a href="#s287">实例与计数</a>
-<a href="#s291">修饰与比较</a></div></details>
+<a href="#s291">修饰与比较</a>
+<a href="#s312">抽象关系</a></div></details>
 <p>严格模式。非交际例启用 logic、math，交际例再启用 speech 和 alternate。编号对应网页。全部原始树与参数见 data/examples.jsonl。</p>
 <h2 id="s2">基础</h2>
 <h3 id="s3">1　每个人都读至少一本书，书可以不同</h3>
@@ -1779,4 +1780,144 @@ fobi°(bobe°, ⟨∃x1:e.((gatu°(x1) ∧ biye°(x1)))⟩)
 (((fobi bobe) mopa) wi)
 fobi°(bobe°, ⟨mopa°(wi°)⟩)
 ∃r2:e.(fobi(r2, ιv2:e.(∃r3:e.(bobe(r3, v2))), ⟨∃r4:e.(mopa(r4, ιv1:e.(∃r1:e.(wi(r1, v1)))))⟩))</code></pre>
+<h2 id="s312">抽象关系</h2>
+<h3 id="s313">289　有封信与你有关</h3>
+<pre tabindex="0"><code>duhe gahi yu
+(gahi duhe yu)
+语义输入　(gahi (tomi duhe) yu)
+∃x1:e.((duhe°(x1) ∧ gahi°(x1, yu°)))
+∃x1:e.((∃r1:e.(duhe(r1, x1)) ∧ ∃r2:e.(gahi(r2, x1, ιv1:e.(∃r3:e.(yu(r3, v1)))))))</code></pre>
+<h3 id="s314">290　有封信谈到你这个人</h3>
+<pre tabindex="0"><code>duhe topo yu
+(topo duhe yu)
+语义输入　(topo (tomi duhe) yu)
+∃x1:e.((duhe°(x1) ∧ topo°(x1, yu°)))
+∃x1:e.((∃r1:e.(duhe(r1, x1)) ∧ ∃r2:e.(topo(r2, x1, ιv1:e.(∃r3:e.(yu(r3, v1)))))))</code></pre>
+<h3 id="s315">291　有一本关于猫的书</h3>
+<pre tabindex="0"><code>buku topo na gatu sila
+(topo buku (sila gatu))
+语义输入　(topo (tomi buku) (sila gatu))
+∃x1:e.((buku°(x1) ∧ topo°(x1, sila°(λx2:e.(⟨gatu°(x2)⟩)))))
+∃x1:e.((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(topo(r2, x1, ιv1:e.(∃r3:e.(sila(r3, λx2:e.(⟨∃r4:e.(gatu(r4, x2))⟩), v1)))))))</code></pre>
+<h3 id="s316">292　我读一本关于某只猫的书</h3>
+<pre tabindex="0"><code>wi soma na buku fike topo na gatu tomi
+(soma wi (fike buku topo (tomi gatu)))
+语义输入　(soma wi (tomi (fike buku topo (tomi gatu))))
+∃x1:e.(((buku°(x1) ∧ ∃x2:e.((gatu°(x2) ∧ topo°(x1, x2)))) ∧ soma°(wi°, x1)))
+∃x1:e.(((∃r1:e.(buku(r1, x1)) ∧ ∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(topo(r3, x1, x2))))) ∧ ∃r4:e.(soma(r4, ιv1:e.(∃r5:e.(wi(r5, v1))), x1))))</code></pre>
+<h3 id="s317">293　我读一本与你有关的书</h3>
+<pre tabindex="0"><code>wi soma na buku beke na yu gahi
+(soma wi (beke buku (gahi yu)))
+语义输入　(soma wi (tomi (beke buku (gahi yu))))
+∃x1:e.(((buku°(x1) ∧ gahi°(yu°, x1)) ∧ soma°(wi°, x1)))
+∃x1:e.(((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(gahi(r2, ιv1:e.(∃r3:e.(yu(r3, v1))), x1))) ∧ ∃r4:e.(soma(r4, ιv2:e.(∃r5:e.(wi(r5, v2))), x1))))</code></pre>
+<h3 id="s318">294　这项对应那项</h3>
+<pre tabindex="0"><code>bobe pewe belo
+(pewe bobe belo)
+pewe°(bobe°, belo°)
+∃r1:e.(pewe(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), ιv2:e.(∃r3:e.(belo(r3, v2)))))</code></pre>
+<h3 id="s319">295　有把钥匙对应一把锁</h3>
+<pre tabindex="0"><code>lokanya pewe loka
+(pewe lokanya loka)
+语义输入　(pewe (tomi lokanya) (tomi loka))
+∃x1:e.((lokanya°(x1) ∧ ∃x2:e.((loka°(x2) ∧ pewe°(x1, x2)))))
+∃x1:e.((∃r1:e.(lokanya(r1, x1)) ∧ ∃x2:e.((∃r2:e.(loka(r2, x2)) ∧ ∃r3:e.(pewe(r3, x1, x2))))))</code></pre>
+<h3 id="s320">296　有盏灯依赖电池</h3>
+<pre tabindex="0"><code>lilu dipe kube
+(dipe lilu kube)
+语义输入　(dipe (tomi lilu) (tomi kube))
+∃x1:e.((lilu°(x1) ∧ ∃x2:e.((kube°(x2) ∧ dipe°(x1, x2)))))
+∃x1:e.((∃r1:e.(lilu(r1, x1)) ∧ ∃x2:e.((∃r2:e.(kube(r2, x2)) ∧ ∃r3:e.(dipe(r3, x1, x2))))))</code></pre>
+<h3 id="s321">297　天气影响我</h3>
+<pre tabindex="0"><code>dimo feta wi
+(feta dimo wi)
+语义输入　(feta (tomi dimo) wi)
+∃x1:e.((dimo°(x1) ∧ feta°(x1, wi°)))
+∃x1:e.((∃r1:e.(dimo(r1, x1)) ∧ ∃r2:e.(feta(r2, x1, ιv1:e.(∃r3:e.(wi(r3, v1)))))))</code></pre>
+<h3 id="s322">298　我是某个团体的成员</h3>
+<pre tabindex="0"><code>wi mebu pihu
+(mebu wi pihu)
+语义输入　(mebu wi (tomi pihu))
+∃x1:e.((pihu°(x1) ∧ mebu°(wi°, x1)))
+∃x1:e.((∃r1:e.(pihu(r1, x1)) ∧ ∃r2:e.(mebu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
+<h3 id="s323">299　我代表你</h3>
+<pre tabindex="0"><code>wi dele yu
+(dele wi yu)
+dele°(wi°, yu°)
+∃r1:e.(dele(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))</code></pre>
+<h3 id="s324">300　词形 gatu 表示猫这个概念</h3>
+<pre tabindex="0"><code>egatu lebe na gatu sila
+(lebe Text(&quot;gatu&quot;) (sila gatu))
+lebe°(Text(&quot;gatu&quot;), sila°(λx1:e.(⟨gatu°(x1)⟩)))
+∃r1:e.(lebe(r1, Text(&quot;gatu&quot;), ιv1:e.(∃r2:e.(sila(r2, λx1:e.(⟨∃r3:e.(gatu(r3, x1))⟩), v1)))))
+书面　「gatu」 lebe na gatu sila ni
+口语　egatu lebe na gatu sila ni</code></pre>
+<h3 id="s325">301　这个属于我</h3>
+<pre tabindex="0"><code>bobe na dofi tife ni wi
+((tife dofi) bobe wi)
+dofi°(wi°, bobe°)
+∃r1:e.(dofi(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))))</code></pre>
+<h3 id="s326">302　这个属于猫这一类</h3>
+<pre tabindex="0"><code>bobe gatu
+(gatu bobe)
+gatu°(bobe°)
+∃r1:e.(gatu(r1, ιv1:e.(∃r2:e.(bobe(r2, v1)))))</code></pre>
+<h3 id="s327">303　猫的集合是动物集合的子集</h3>
+<pre tabindex="0"><code>gatu huko ni toho na luwo huko
+补全分组　na gatu huko ni toho na luwo huko ni
+(toho (huko gatu) (huko luwo))
+({x1 | gatu°(x1)} ⊆ {x2 | luwo°(x2)})
+({x1 | ∃r1:e.(gatu(r1, x1))} ⊆ {x2 | ∃r2:e.(luwo(r2, x2))})</code></pre>
+<h3 id="s328">304　集合 {1, 2} 含有元素 2</h3>
+<pre tabindex="0"><code>tame sayo fagi ni na teha tife ni fagi
+补全分组　na tame sayo fagi ni na teha tife ni fagi
+((tife teha) (sayo tame fagi) fagi)
+语义输入　((tife teha) (mewe (sayo tame) (sayo fagi)) fagi)
+(2 ∈ (singleton(1) ∪ singleton(2)))</code></pre>
+<h3 id="s329">305　这个集合包含那个集合，允许相等</h3>
+<pre tabindex="0"><code>bobe na toho tife ni belo
+((tife toho) bobe belo)
+(belo° ⊆ bobe°)
+(ιv1:e.(∃r1:e.(belo(r1, v1))) ⊆ ιv2:e.(∃r2:e.(bobe(r2, v2))))</code></pre>
+<h3 id="s330">306　这里面有一本书</h3>
+<pre tabindex="0"><code>bobe na kamu tife ni buku
+((tife kamu) bobe buku)
+语义输入　((tife kamu) bobe (tomi buku))
+∃x1:e.((buku°(x1) ∧ kamu°(x1, bobe°)))
+∃x1:e.((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(kamu(r2, x1, ιv1:e.(∃r3:e.(bobe(r3, v1)))))))</code></pre>
+<h3 id="s331">307　这个整体包含那个部件</h3>
+<pre tabindex="0"><code>bobe na suwi tife ni belo
+((tife suwi) bobe belo)
+suwi°(belo°, bobe°)
+∃r1:e.(suwi(r1, ιv1:e.(∃r2:e.(belo(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))))</code></pre>
+<h3 id="s332">308　这个主要由木材制成</h3>
+<pre tabindex="0"><code>bobe na lida mahi
+((mahi lida) bobe)
+mahi°(λx1:e.(⟨lida°(x1)⟩), bobe°)
+∃r1:e.(mahi(r1, λx1:e.(⟨∃r2:e.(lida(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))</code></pre>
+<h3 id="s333">309　这个团体恰由我和你组成</h3>
+<pre tabindex="0"><code>bobe na mebu tife ni ni huko ni losa na wi sayo yu
+补全分组　na na bobe na mebu tife ni ni huko ni losa na wi sayo yu ni
+(losa (huko ((tife mebu) bobe)) (sayo wi yu))
+语义输入　(losa (huko ((tife mebu) bobe)) (mewe (sayo wi) (sayo yu)))
+({x1 | mebu°(x1, bobe°)} = (singleton(wi°) ∪ singleton(yu°)))
+({x1 | ∃r1:e.(mebu(r1, x1, ιv1:e.(∃r2:e.(bobe(r2, v1)))))} = (singleton(ιv2:e.(∃r3:e.(wi(r3, v2)))) ∪ singleton(ιv3:e.(∃r4:e.(yu(r4, v3))))))</code></pre>
+<h3 id="s334">310　按当前划分，这个装置恰由那盏灯和那块电池组成</h3>
+<pre tabindex="0"><code>bobe na suwi tife ni ni huko ni losa na na lilu gaya ni sayo na kube gaya
+补全分组　na na bobe na suwi tife ni ni huko ni losa na na lilu gaya ni sayo na kube gaya ni ni
+(losa (huko ((tife suwi) bobe)) (sayo (gaya lilu) (gaya kube)))
+语义输入　(losa (huko ((tife suwi) bobe)) (mewe (sayo (gaya lilu)) (sayo (gaya kube))))
+({x1 | suwi°(x1, bobe°)} = (singleton(ιx2:e.(lilu°(x2))) ∪ singleton(ιx3:e.(kube°(x3)))))
+({x1 | ∃r1:e.(suwi(r1, x1, ιv1:e.(∃r2:e.(bobe(r2, v1)))))} = (singleton(ιx2:e.(∃r3:e.(lilu(r3, x2)))) ∪ singleton(ιx3:e.(∃r4:e.(kube(r4, x3))))))</code></pre>
+<h3 id="s335">311　我读一本关于你的书</h3>
+<pre tabindex="0"><code>wi soma na buku beke na yu na topo tife
+(soma wi (beke buku ((tife topo) yu)))
+语义输入　(soma wi (tomi (beke buku ((tife topo) yu))))
+∃x1:e.(((buku°(x1) ∧ topo°(x1, yu°)) ∧ soma°(wi°, x1)))
+∃x1:e.(((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(topo(r2, x1, ιv1:e.(∃r3:e.(yu(r3, v1)))))) ∧ ∃r4:e.(soma(r4, ιv2:e.(∃r5:e.(wi(r5, v2))), x1))))</code></pre>
+<h3 id="s336">312　这谈的是我睡觉这件事，不断言其真假</h3>
+<pre tabindex="0"><code>bobe topo na na wi biye ni kahe
+(topo bobe (kahe (biye wi)))
+topo°(bobe°, kahe°(⟨biye°(wi°)⟩))
+∃r1:e.(topo(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), ιv2:e.(∃r3:e.(kahe(r3, ⟨∃r4:e.(biye(r4, ιv3:e.(∃r5:e.(wi(r5, v3)))))⟩, v2)))))</code></pre>
 <a href="#top" class="up" aria-label="回到开头">↑</a></body></html>

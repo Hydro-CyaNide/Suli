@@ -14,8 +14,8 @@
 <a href="#s32">8　解析器与数据接口</a>
 <a href="#s36">附录 A　解释码全集</a>
 <a href="#s40">附录 B　全部内置实词</a>
-<a href="#s98">附录 C　判别用例</a>
-<a href="#s137">附录 D　可选词包与定义样本</a></div></details>
+<a href="#s99">附录 C　判别用例</a>
+<a href="#s138">附录 D　可选词包与定义样本</a></div></details>
 <p><strong>Simple in Use, Logical in Interpretation</strong>　用之简，解之严。</p>
 <p>Suli 是一门以日常交际和确定性逻辑表达为目标的先验逻辑语言。整句和句中短语都按同一条规则组合。单项可以独立成组。两项以上的组以第二项为中心，其余各项依原序作参数。</p>
 <pre tabindex="0"><code>wi poda yu                       我看见你。
@@ -35,7 +35,7 @@ hoti biye.                       它在睡觉。</code></pre>
 <tr><td>解释</td><td>逻辑树与模型 → 指称或真值</td><td>解析器负责构造表达式。世界知识、语境选取与求值由模型提供</td></tr>
 </table></div>
 <p><strong>记法</strong>　w 为词形，id 为解释码或元语言标识符。φ、ψ 为命题，A、B 常为性质，H 为中心项，D 为实例描述。≔ 给出定义，≡ 表示释义等价，⇒ 表示构造步骤。逻辑式供阅读，登记时使用 §7 的输入语法。模板中的 X、Y、Z 对应展平后的前三项。绑定变量按 α 改名等价。</p>
-<p>内置实词 1553，普通 1220，特殊 333，解释码 334，例句与语篇 288。 可选词包不计入内置词表。</p>
+<p>内置实词 1560，普通 1227，特殊 333，解释码 334，例句与语篇 312。 可选词包不计入内置词表。</p>
 <h2 id="s2">1　音系与词形</h2>
 <h3 id="s3">1.1　音位与读法</h3>
 <p>Suli /ˈsu.li/。本土音系有五个元音 a e i o u，十四个辅音 p b t d k g m n s f h l w y。无词汇声调或元音长短对立。本土词每个元音自成一拍。实词首拍重读，组界助词通常轻读。非重读元音仍保留音质。</p>
@@ -390,7 +390,7 @@ na biye duwo ni goko                  类型不合，not 需要 p</code></pre>
 <h2 id="s26">7　统一语义元语言与词汇登记</h2>
 <h3 id="s27">7.1　词与解释</h3>
 <p>普通词提供性质、关系或输出值，特殊词由定义改变绑定、作用域、语境或表示方式。判别依据是组合语义。以代词为例，bobe 和 belo 由模型给出语境近指和远指对象，按普通 e 词处理。wi 和 yu 在交际中读取话轮角色，hoti 等读取局部绑定或语篇先行词，分别有专门定义。同为 e 并不要求相同的取值过程。</p>
-<p>词典按语义领域编排，学习索引将普通词分为基础、扩展与术语接口。基础 600 项、扩展 618 项、术语接口 2 项。所有层都能独立进入相同的组和实例构造。未登记的合法形不自动取得任何义项。</p>
+<p>词典按语义领域编排，学习索引将普通词分为基础、扩展与术语接口。基础 600 项、扩展 625 项、术语接口 2 项。所有层都能独立进入相同的组和实例构造。未登记的合法形不自动取得任何义项。</p>
 <p><strong>数据合同</strong></p>
 <p>外部输入是词条数组，或下列单模组包。UTF-8 JSON。CLI 的多个 <code>--dict</code> 都向同一个名字空间追加，不能覆盖已存在词形。</p>
 <pre tabindex="0"><code>{
@@ -946,7 +946,8 @@ hubanhuhi hubanlusi hubansuso sigenkewi lusinwa lusinloyo bowonmeki hubanbowo ma
 pofanye mabankila paganmowi pawanmowi kalanya paganpawa mekanmowi mekanwa pihundoye pagandoye
 kakindoye gidenlowe doyenpihu doyensape mamonwa mamonyo mamonfufi lelinmamo luhinsofo lomunmeki
 gulankala kalangula mamonguyo luhinguyo pagansatanwa lolanyo mamonkala mohankala kalanfolo kalansefu
-femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi</code></pre>
+femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi gahi topo pewe dipe
+feta mebu dele</code></pre>
 <p>术语接口</p>
 <pre tabindex="0"><code>mule loto</code></pre>
 <h3 id="s41">B.1　交际人称（5）</h3>
@@ -1184,8 +1185,8 @@ feli	e	integers	集合与数域	整数集						—
 keso	e	rationals	集合与数域	有理数集						—
 sefo	e	reals	集合与数域	实数集						—
 tido	e	complex	集合与数域	复数集						—
-teha	e&gt;e&gt;p	member	集合与数域	属于						—
-toho	e&gt;e&gt;p	subset	集合与数域	子集，允许相等						—
+teha	e&gt;e&gt;p	member	集合与数域	属于集合（元素／集合）。反向表示集合含有该元素。团体成员用 mebu。						—
+toho	e&gt;e&gt;p	subset	集合与数域	子集（子集／包含它的集合）。允许相等。真子集用 pose。						—
 pose	e&gt;e&gt;p	proper	集合与数域	真子集						—
 mewe	e&gt;e&gt;e	union	集合与数域	并集				true		—
 kimu	e&gt;e&gt;e	intersection	集合与数域	交集				true		—
@@ -1351,7 +1352,7 @@ ya	N	-	实物、工具与建筑	工具，为执行任务制成或特意改造的
 we	N	-	实物、工具与建筑	机器，部件配合运行，转换运动、能量或处理信号的装置，不要求用电						同根 · mapunwe 电脑，kusunwe 洗衣机
 mapunwe	N	-	实物、工具与建筑	电脑，可编程的信息处理设备，按独立设备计						mapu计算＋we机器
 dowensemanwe	N	-	实物、工具与建筑	电话，供远距离双向语音通话的设备						dowe远＋sema说话＋we机器
-suwi	R	-	实物、工具与建筑	是组成部分（部件／整体）。对象之间有组成关系。事件部分用mode。						同根 · fulansuwi 翅膀，suwinloyo 一块
+suwi	R	-	实物、工具与建筑	是组成部分（部分／整体）。按当前划分计部件或内容部分，不要求列尽。事件部分用 mode，空间位置用 kamu。						同根 · fulansuwi 翅膀，suwinloyo 一块
 mayo	N	-	实物、工具与建筑	容器，设计成可在内部盛放并约束内容物的器物，允许开口						容纳组，首元音 a
 gumi	N	-	实物、工具与建筑	桥，跨越障碍的通行构筑物						Dargwa gumi
 bawe	N	-	实物、工具与建筑	瓶子，通常有收窄瓶口的容器						容纳组，首元音 a
@@ -1384,7 +1385,7 @@ pihe	N	-	实物、工具与建筑	塔，高耸的塔状构筑物						—
 lomu	N	-	实物、工具与建筑	钟，指示时间的器具，区别时刻或时长						同根 · lomunya 手表，lomunseda 小时</code></pre>
 <h3 id="s66">B.26　操作、交易与人际行为（23）</h3>
 <pre tabindex="0"><code>koti	R	-	操作、交易与人际行为	切（切割者／被切物）。发生切割，不保证完全分开。刀具用fubu，切出物用medo。						Tuamotuan koti
-dofi	R	-	操作、交易与人际行为	拥有（所有者／所有物）。所有关系成立。不等于持有或借入。						—
+dofi	R	-	操作、交易与人际行为	拥有（所有者／所有物）。持有或借来不保证拥有。用 dofi tife 表示物品属于谁。						—
 kimi	R	-	操作、交易与人际行为	寻找（搜寻者／目标）。量化目标在搜寻条件内解释，给定对象可直接指明。不保证找到。			hefa			Maori kimi
 topa	R	-	操作、交易与人际行为	找到（发现者／对象）。定位或发现成功。不要求此前有意找。						Guaraní topa
 gula	R	-	操作、交易与人际行为	使用（使用者／所用物）。不保证奏效。和事件的工具角色fubu分开。						同根 · hemongula 运行模型，gulankala 租金
@@ -1411,7 +1412,7 @@ pafa	e&gt;p&gt;p	-	操作、交易与人际行为	允许（授权者／获准的
 sago	R	-	事件角色	导致（致因／结果实例）。实际因果关系。区别使能。						—
 duhu	R	-	事件角色	施事（实例／主动实施者）。有主动实施关系。非所有第一项。						—
 lelo	R	-	事件角色	受事（实例／受影响者）。直接受到影响。非所有第二项。						—
-sehe	R	-	事件角色	主题（实例／主题物）。所涉及或移动的对象。不要求受损。						—
+sehe	R	-	事件角色	主题角色（实例／主题物）。该次事件涉及或移动的对象，不要求受损。作品或话语的题材用 topo。						—
 mohu	R	-	事件角色	经历者（实例／经历者）。主体具有该体验。不要求主动。						—
 sali	R	-	事件角色	刺激（实例／刺激源）。引发感知或体验。区别具体感知到的内容。						—
 koka	R	-	事件角色	接收角色（实例／接收者）。接收端角色。实际取得由具体动词决定。						—
@@ -1488,7 +1489,7 @@ sudi	N	-	人物、亲属与社会关系	法庭，审理案件的司法机构，�
 bebi	N	-	人物、亲属与社会关系	婴儿，处于婴儿期的人						英语 baby（eɪ→e，ɪ→i）
 buhe	N	-	人物、亲属与社会关系	和平（指定群体或局势）。和平状态。需限定关系范围。						—
 lilo	N	-	人物、亲属与社会关系	军队，以军事组织计，区别士兵 bila						—
-lodu	R	-	人物、亲属与社会关系	加入（加入者／组织）。获得成员身份。不表示集合并。						—
+lodu	R	-	人物、亲属与社会关系	加入（加入者／团体）。表示取得成员身份的事件。当前成员身份用 mebu。						—
 damu	N	-	人物、亲属与社会关系	宾客，在相关场合以客人身份出现的人						印尼语 tamu（t→d）
 fufi	R	-	人物、亲属与社会关系	相遇（参与者甲／参与者乙）。在同一场合相遇。不要求相识。						同根 · peyonfufi 音乐会，hubanfufi 线上会议
 bila	N	-	人物、亲属与社会关系	士兵，军队中的士兵个体						—
@@ -1911,7 +1912,7 @@ fudo	R	-	运动、路径与位置	位于（对象或实例／地点）。只断�
 buyo	R	-	运动、路径与位置	在上方（定位物／参照物）。沿约定的上下轴定位，不保证接触。						—
 gide	R	-	运动、路径与位置	在下方（定位物／参照物）。沿约定的上下轴定位，不保证接触。						同根 · tumungide 树根，gidenlowe 地铁
 luwa	R	-	运动、路径与位置	近（对象甲／对象乙）。距离低于语境标准。不与远互为逻辑否定。						同根 · lelinluwa 邻居
-kamu	R	-	运动、路径与位置	在里面（定位物／容纳物）。有内含位置。区别集合成员。						—
+kamu	R	-	运动、路径与位置	在里面（定位物／容纳物）。表示空间位置。部件用 suwi，集合成员用 teha。						—
 lela	e&gt;e&gt;e&gt;p	-	运动、路径与位置	移动（使动者／移动物／目标地）。发生位移，不保证抵达。无目标用路径另述。						车臣语 lela
 haye	R	-	运动、路径与位置	离开（移动者／来源地）。已离开。不指定目的地。						Cofán haye
 bogi	R	-	运动、路径与位置	向目标靠来（移动者／目标地点）。具有朝向参照点的视角，不保证抵达。不自动取说者位置。						—
@@ -2089,7 +2090,7 @@ semu	R	-	动作与变化	点数（计数者／待点对象总体）。进行清�
 sama	e&gt;e&gt;e&gt;p	-	动作与变化	比较（比较者／对象甲／对象乙）。进行对照。不推出任何大小次序。						联想 · 英语 same，比较是否相同
 muso	R	-	动作与变化	操控（操作者／受控物）。有操作行为，不保证预期结果。区别单纯使用。						—
 hama	R	-	动作与变化	损坏（致损者／物件）。完整性或功能受损。未必破裂。						英语 harm（ɑː→a，补 a）
-lebe	R	-	动作与变化	表达意义（表达式／意义对象）。语境下具该义。不推出所述为真。						—
+lebe	R	-	动作与变化	表示、意指（表达式或符号／所表达的意义）。不承诺所述为真。代表他人用 dele。						—
 fiha	e&gt;e&gt;e&gt;p	-	动作与变化	解释（解释者／说明内容／受众）。说明成立。不保证听懂，命题转述另用somo。						同根 · fihanya 例子，heyanfiha 证明
 paga	e&gt;e&gt;e&gt;p	-	动作与变化	支付（付款人／支付款项／收款人）。付款成立，不保证全额结清。价格另述。						Yavitero paga · 联想 英语 pay
 fidu	R	-	动作与变化	决定（决策者／事项）。达成决定。不保证执行。						—
@@ -2559,111 +2560,119 @@ hadanwa	N	-	出行与消费	工厂，组织化生产产品的场地。						hada
 <pre tabindex="0"><code>dela	N&gt;e&gt;Q	-	群体与分配	选出一个恰有指定数量成员的子集	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))				—
 kitu	N&gt;N	-	群体与分配	群体中每一成员均满足给定性质	logic	all(members($2),$1)				—
 guwa	N&gt;Q	-	群体与分配	选出一个至少有两名成员的子集，数量未指定	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))				—</code></pre>
-<h2 id="s98">附录 C　判别用例</h2>
+<h3 id="s98">B.58　抽象关系（7）</h3>
+<pre tabindex="0"><code>gahi	R	-	抽象关系	有关（对象甲／对象乙）。在当前话题下有实质联系。同一语境下对称，不保证传递，也不说明因果。						联想 · 汉语“关系”
+topo	R	-	抽象关系	关于（作品、话语或议论／话题）。以第二项为话题之一。谈一类事物时可用 sila，谈命题内容用 kahe。						联想 · 英语 topic
+pewe	R	-	抽象关系	对应（待配项／对应项）。按给定规则或对照表配到一起。可多对一或一对多，不要求相似或相等。						联想 · 英语 pair
+dipe	R	-	抽象关系	依赖（依赖方／所依条件、资源或对象）。前项的运作、成立或取值有赖于后项，后项未必是唯一条件。						联想 · 英语 depend
+feta	R	-	抽象关系	影响（影响源／受影响者）。对后者的状态、行为或结果产生实际作用，不要求独自决定结果。						联想 · 英语 affect
+mebu	R	-	抽象关系	是成员（成员／团体或组织）。在参照时刻具有成员身份。加入用 lodu，集合成员用 teha。						联想 · 英语 member
+dele	R	-	抽象关系	代表（代表者／所代表的人或团体）。在相关事务中代其发言或行事，不要求具有成员身份。符号表示意义用 lebe。						联想 · 英语 delegate</code></pre>
+<h2 id="s99">附录 C　判别用例</h2>
 <p>严格模式。非交际例启用 logic、math，交际例再启用 speech 和 alternate。编号对应网页。全部原始树与参数见 data/examples.jsonl。</p>
-<h3 id="s99">1　每个人都读至少一本书，书可以不同</h3>
+<h3 id="s100">1　每个人都读至少一本书，书可以不同</h3>
 <pre tabindex="0"><code>na ye tehu ni soma na buku tomi
 ∀x1:e.((ye°(x1) → ∃x2:e.((buku°(x2) ∧ soma°(x1, x2)))))</code></pre>
-<h3 id="s100">2　有一本书，人人都读它</h3>
+<h3 id="s101">2　有一本书，人人都读它</h3>
 <pre tabindex="0"><code>na buku tomi ni na soma tife ni na ye tehu
 ∃x1:e.((buku°(x1) ∧ ∀x2:e.((ye°(x2) → soma°(x2, x1)))))</code></pre>
-<h3 id="s101">3　有一本书人人都读，显式绑定</h3>
+<h3 id="s102">3　有一本书人人都读，显式绑定</h3>
 <pre tabindex="0"><code>buku tomi na hoti tete na na ye tehu ni soma hoti
 ∃x1:e.((buku°(x1) ∧ ∀x2:e.((ye°(x2) → soma°(x2, x1)))))</code></pre>
-<h3 id="s102">13　我曾见过你</h3>
+<h3 id="s103">13　我曾见过你</h3>
 <pre tabindex="0"><code>wi poda yu ni febi
 补全分组　na wi poda yu ni febi
 ∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](poda°(wi°, yu°))))</code></pre>
-<h3 id="s103">14　我从没见过你</h3>
+<h3 id="s104">14　我从没见过你</h3>
 <pre tabindex="0"><code>wi poda yu ni febi ni goko
 补全分组　na na wi poda yu ni febi ni goko
 ¬(∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](poda°(wi°, yu°)))))</code></pre>
-<h3 id="s104">15　过去有一刻我没看见你</h3>
+<h3 id="s105">15　过去有一刻我没看见你</h3>
 <pre tabindex="0"><code>wi poda yu ni goko ni febi
 补全分组　na na wi poda yu ni goko ni febi
 ∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](¬(poda°(wi°, yu°)))))</code></pre>
-<h3 id="s105">42　驴句 · 每个农夫喂他拥有的每一头驴</h3>
+<h3 id="s106">42　驴句 · 每个农夫喂他拥有的每一头驴</h3>
 <pre tabindex="0"><code>na fama fike dofi na dagi liyu hofu ni ni tehu na hofu na fibo tife
 ∀x1:e.(∀x2:e.(((fama°(x1) ∧ (dagi°(x2) ∧ dofi°(x1, x2))) → fibo°(x1, x2))))</code></pre>
-<h3 id="s106">43　驴句 · 每个有驴的农夫至少喂其中一头</h3>
+<h3 id="s107">43　驴句 · 每个有驴的农夫至少喂其中一头</h3>
 <pre tabindex="0"><code>na fama fike dofi na dagi liyu hofu ni ni mufo na hofu na fibo tife
 ∀x1:e.((∃x2:e.((fama°(x1) ∧ (dagi°(x2) ∧ dofi°(x1, x2)))) → ∃x2:e.(((fama°(x1) ∧ (dagi°(x2) ∧ dofi°(x1, x2))) ∧ fibo°(x1, x2)))))</code></pre>
-<h3 id="s107">44　条件句 · 如果农夫有驴，他就喂它</h3>
+<h3 id="s108">44　条件句 · 如果农夫有驴，他就喂它</h3>
 <pre tabindex="0"><code>na na fama liyu hoti ni dofi na dagi liyu hofu ni ni tufa na hoti fibo hofu
 ∀x1:e.(∀x2:e.(((fama°(x1) ∧ (dagi°(x2) ∧ dofi°(x1, x2))) → fibo°(x1, x2))))</code></pre>
-<h3 id="s108">98　从一到三的平方和为十四</h3>
+<h3 id="s109">98　从一到三的平方和为十四</h3>
 <pre tabindex="0"><code>na tame lubi kayo na hoti sefi na hoti fofo fagi ni ni ni losa na tame lali sahu
 (Σ(1, 3, λx1:e.((x1 ^ 2))) = 14)</code></pre>
-<h3 id="s109">107　嵌套原话 · 保留内层引号与句号</h3>
+<h3 id="s110">107　嵌套原话 · 保留内层引号与句号</h3>
 <pre tabindex="0"><code>oLuma lume 「oToma lume 「wi biye.」」
 lume°(famo°(Text(&quot;Luma&quot;)), Text(&quot;oToma lume 「wi biye.」&quot;))</code></pre>
-<h3 id="s110">124　嵌套转述 · 托玛说自己看见了露玛</h3>
+<h3 id="s111">124　嵌套转述 · 托玛说自己看见了露玛</h3>
 <pre tabindex="0"><code>na 「Luma」 famo ni somo na 「Toma」 famo ni na fahu sewi na fami poda na fami beho
 somo°(famo°(Text(&quot;Luma&quot;)), famo°(Text(&quot;Toma&quot;)), ⟨sewi°(famo°(Text(&quot;Toma&quot;)), ⟨poda°(famo°(Text(&quot;Toma&quot;)), famo°(Text(&quot;Luma&quot;)))⟩)⟩)</code></pre>
-<h3 id="s111">128　各自曾经生病 · 时间在个体量词内</h3>
+<h3 id="s112">128　各自曾经生病 · 时间在个体量词内</h3>
 <pre tabindex="0"><code>ye tehu na hoti tete na na hoti bimu ni febi
 ∀x1:e.((ye°(x1) → ∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](bimu°(x1))))))</code></pre>
-<h3 id="s112">129　曾有一刻所有人都生病 · 时间在最外层</h3>
+<h3 id="s113">129　曾有一刻所有人都生病 · 时间在最外层</h3>
 <pre tabindex="0"><code>ye tehu bimu ni febi
 补全分组　na ye tehu bimu ni febi
 ∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](∀x1:e.((ye°(x1) → bimu°(x1))))))</code></pre>
-<h3 id="s113">138　先前不在睡，现在已经在睡</h3>
+<h3 id="s114">138　先前不在睡，现在已经在睡</h3>
 <pre tabindex="0"><code>wi biye ni mage
 补全分组　na wi biye ni mage
 PRE[@[Prior(S)](¬(biye°(wi°)))](@[S](biye°(wi°)))</code></pre>
-<h3 id="s114">145　根据露玛所知，托玛可能在睡觉</h3>
+<h3 id="s115">145　根据露玛所知，托玛可能在睡觉</h3>
 <pre tabindex="0"><code>na na 「Luma」 famo ni lofi ni bali na na 「Toma」 famo ni biye
 ◇[KnowledgeOf(famo°(Text(&quot;Luma&quot;)))](biye°(famo°(Text(&quot;Toma&quot;))))</code></pre>
-<h3 id="s115">152　主语和宾语的作用域</h3>
+<h3 id="s116">152　主语和宾语的作用域</h3>
 <pre tabindex="0"><code>gatuikayo lufu fisaifagi
 (card({x1 | (gatu°(x1) ∧ (card({x2 | (fisa°(x2) ∧ lufu°(x1, x2))}) = 2))}) = 3)</code></pre>
-<h3 id="s116">156　露玛吃寿司，借用性质 Sushi</h3>
+<h3 id="s117">156　露玛吃寿司，借用性质 Sushi</h3>
 <pre tabindex="0"><code>oLuma lufu na aSushi tomi ni
 ∃x1:e.((借[&quot;Sushi&quot;]°(x1) ∧ lufu°(famo°(Text(&quot;Luma&quot;)), x1)))</code></pre>
-<h3 id="s117">158　两项紧缩和普通谓述</h3>
+<h3 id="s118">158　两项紧缩和普通谓述</h3>
 <pre tabindex="0"><code>gatuitomi biye
 ∃x1:e.((gatu°(x1) ∧ biye°(x1)))</code></pre>
-<h3 id="s118">159　有猫吃鱼</h3>
+<h3 id="s119">159　有猫吃鱼</h3>
 <pre tabindex="0"><code>gatu lufu fisa
 ∃x1:e.((gatu°(x1) ∧ ∃x2:e.((fisa°(x2) ∧ lufu°(x1, x2)))))</code></pre>
-<h3 id="s119">160　猫以鱼为食，类指容许例外</h3>
+<h3 id="s120">160　猫以鱼为食，类指容许例外</h3>
 <pre tabindex="0"><code>gatuigefa lufu fisa
 gefa°(λx1:e.(⟨gatu°(x1)⟩), λx2:e.(⟨∃x3:e.((fisa°(x3) ∧ lufu°(x2, x3)))⟩))</code></pre>
-<h3 id="s120">162　我看见两只蝴蝶</h3>
+<h3 id="s121">162　我看见两只蝴蝶</h3>
 <pre tabindex="0"><code>wi poda habiufagi
 (card({x1 | (habi°(x1) ∧ poda°(wi°, x1))}) = 2)</code></pre>
-<h3 id="s121">163　我画了两只蝴蝶，画面计数</h3>
+<h3 id="s122">163　我画了两只蝴蝶，画面计数</h3>
 <pre tabindex="0"><code>wi hiso habiufagi
 ∃r1:e.((miso(r1, wi°) ∧ sehe°(r1, hefa°(λH1:N.(⟨(card({x1 | (habi°(x1) ∧ H1(x1))}) = 2)⟩)))))</code></pre>
-<h3 id="s122">164　我以两只实际的蝴蝶为原型</h3>
+<h3 id="s123">164　我以两只实际的蝴蝶为原型</h3>
 <pre tabindex="0"><code>habi fagi na wi hiso
 (card({x1 | (habi°(x1) ∧ ∃r2:e.((miso(r2, wi°) ∧ sehe°(r2, x1))))}) = 2)</code></pre>
-<h3 id="s123">178　跨时回指 · 昨天见到一只猫，今天它在睡觉</h3>
+<h3 id="s124">178　跨时回指 · 昨天见到一只猫，今天它在睡觉</h3>
 <pre tabindex="0"><code>na wi poda na gatu liyu hoti ni ni malo. na hoti biye ni luhe.
 ∃x1:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1]((gatu°(x1) ∧ poda°(wi°, x1))))) ∧ ∃t2:e.(((IsTime(t2) ∧ In(t2, SameDay(S))) ∧ @[t2](biye°(x1))))))
 Γ = {&quot;hoti&quot;:&quot;x1&quot;}</code></pre>
-<h3 id="s124">180　否定问 · 肯定整个否定命题</h3>
+<h3 id="s125">180　否定问 · 肯定整个否定命题</h3>
 <pre tabindex="0"><code>na na yu biye ni goko ni pepu. lewe.
 u1 Ask(A, B, ¬(biye°(B)))
 u2 Affirm→u1(B, A)
 u2 → u1
 u2 commitment = ¬(biye°(B))</code></pre>
-<h3 id="s125">181　特指问 · 谁在睡觉</h3>
+<h3 id="s126">181　特指问 · 谁在睡觉</h3>
 <pre tabindex="0"><code>na ye fupe biye ni pahe. na 「Luma」 famo ni dola.
 u1 Ask(A, B, λx1:e.(⟨(ye°(x1) ∧ biye°(x1))⟩))
 u2 Answer→u1(B, A, famo°(Text(&quot;Luma&quot;)))
 u2 → u1
 u2 commitment = (ye°(famo°(Text(&quot;Luma&quot;))) ∧ biye°(famo°(Text(&quot;Luma&quot;))))</code></pre>
-<h3 id="s126">186　发出指令 · 托玛，睡觉！</h3>
+<h3 id="s127">186　发出指令 · 托玛，睡觉！</h3>
 <pre tabindex="0"><code>na 「Toma」 famo ni sufe na biye duwo
 Command(A, famo°(Text(&quot;Toma&quot;)), biye°(famo°(Text(&quot;Toma&quot;))))</code></pre>
-<h3 id="s127">187　报告指令 · 露玛叫托玛睡觉</h3>
+<h3 id="s128">187　报告指令 · 露玛叫托玛睡觉</h3>
 <pre tabindex="0"><code>na 「Luma」 famo ni bumi na na 「Toma」 famo ni sufe na biye duwo
 Perform°(Command(famo°(Text(&quot;Luma&quot;)), famo°(Text(&quot;Toma&quot;)), biye°(famo°(Text(&quot;Toma&quot;)))))</code></pre>
-<h3 id="s128">188　引用原话 · 只保留文字</h3>
+<h3 id="s129">188　引用原话 · 只保留文字</h3>
 <pre tabindex="0"><code>na 「Luma」 famo ni lume 「biye duwo」
 lume°(famo°(Text(&quot;Luma&quot;)), Text(&quot;biye duwo&quot;))</code></pre>
-<h3 id="s129">197　跨句 · 猫来自断言，问句读取它</h3>
+<h3 id="s130">197　跨句 · 猫来自断言，问句读取它</h3>
 <pre tabindex="0"><code>wi poda na gatu liyu hoti. na hoti biye ni pepu. gihu.
 ⟦x1⟧ u1 Assert(A, B, (gatu°(x1) ∧ poda°(A, x1)))
 u2 Ask(B, A, biye°(x1))
@@ -2671,29 +2680,29 @@ u3 Deny→u2(A, B)
 u3 → u2
 u3 commitment = ¬(biye°(x1))
 Γ = {&quot;hoti&quot;:&quot;x1&quot;}</code></pre>
-<h3 id="s130">200　命题回指 · 对方相信刚才的断言</h3>
+<h3 id="s131">200　命题回指 · 对方相信刚才的断言</h3>
 <pre tabindex="0"><code>mawo. wi luda na foka fasu.
 u1 Assert(A, B, mawo°())
 u2 Assert(B, A, luda°(B, ⟨ContentOf(u1)⟩))</code></pre>
-<h3 id="s131">201　排除式与第二人称复数 · 轮换后重新取指</h3>
+<h3 id="s132">201　排除式与第二人称复数 · 轮换后重新取指</h3>
 <pre tabindex="0"><code>hiwi poda huyu. hiwi poda huyu.
 u1 Assert(A, B, poda°(Exclusive(A, B), YouPlural(B)))
 u2 Assert(B, A, poda°(Exclusive(B, A), YouPlural(A)))</code></pre>
-<h3 id="s132">202　包含式与排除式 · 同一说者、同一听者</h3>
+<h3 id="s133">202　包含式与排除式 · 同一说者、同一听者</h3>
 <pre tabindex="0"><code>na hiyu mamo ni sala na hiwi biye
 (mamo°(Inclusive(A, B)) ∧ biye°(Exclusive(A, B)))</code></pre>
-<h3 id="s133">203　指定受话者 · 你们以这位受话者为中心</h3>
+<h3 id="s134">203　指定受话者 · 你们以这位受话者为中心</h3>
 <pre tabindex="0"><code>na 「Toma」 famo ni sufe na na huyu mamo ni pepu
 Ask(A, famo°(Text(&quot;Toma&quot;)), mamo°(YouPlural(famo°(Text(&quot;Toma&quot;)))))</code></pre>
-<h3 id="s134">204　重名 · 引入一位名叫 Luma 的人，再回指</h3>
+<h3 id="s135">204　重名 · 引入一位名叫 Luma 的人，再回指</h3>
 <pre tabindex="0"><code>na na ye fupe na 「Luma」 na fusa tife ni ni ni liyu hoti ni pifi. hoti biye.
 ⟦x1⟧ u1 Assert(A, B, ((ye°(x1) ∧ fusa°(x1, Text(&quot;Luma&quot;))) ∧ pifi°(x1)))
 u2 Assert(B, A, biye°(x1))
 Γ = {&quot;hoti&quot;:&quot;x1&quot;}</code></pre>
-<h3 id="s135">205　指定语言 · 这个对象在素理语里叫 Luma</h3>
+<h3 id="s136">205　指定语言 · 这个对象在素理语里叫 Luma</h3>
 <pre tabindex="0"><code>bobe defo 「Luma」 na 「Suli」 famo
 defo°(bobe°, Text(&quot;Luma&quot;), famo°(Text(&quot;Suli&quot;)))</code></pre>
-<h3 id="s136">一般模式与诊断</h3>
+<h3 id="s137">一般模式与诊断</h3>
 <pre tabindex="0"><code>wi kupo yu bobe
 M={}   general   p   kupo°(wi°, yu°, bobe°)
 
@@ -2715,12 +2724,12 @@ u2 affirm 没有可匹配的先行话语，回应保留待定
 na wi poda na gatu liyu hoti ni ni pepu. hoti biye.
 M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu°(x1)⟩), hoti°, λx2:e.(⟨poda°(wi°, x2)⟩))⟩). biye°(hoti°)
 代词 hoti 没有绑定者，或先行词已超出可及范围</code></pre>
-<h2 id="s137">附录 D　可选词包与定义样本</h2>
+<h2 id="s138">附录 D　可选词包与定义样本</h2>
 <p>下列文件各自可叠加到内置词典。每个代码块是完整 JSON，独立可用。模板词不计入内置词表。选包时避免全局同名。</p>
 <p>• kupo 在 extra.json、operators.json 中重名，须选一或改名并同步引用。</p>
 <p>• lupo 在 extra.json、operators.json 中重名，须选一或改名并同步引用。</p>
 <p>• pape 在 linear.json、math-demo.json 中重名，须选一或改名并同步引用。</p>
-<h3 id="s138">extra.json</h3>
+<h3 id="s139">extra.json</h3>
 <pre tabindex="0"><code>[
   {
     &quot;word&quot;: &quot;kupo&quot;,
@@ -2733,7 +2742,7 @@ M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu
     &quot;gloss&quot;: &quot;旅行者&quot;
   }
 ]</code></pre>
-<h3 id="s139">operators.json</h3>
+<h3 id="s140">operators.json</h3>
 <pre tabindex="0"><code>[
   {
     &quot;word&quot;: &quot;kupo&quot;,
@@ -2765,7 +2774,7 @@ M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu
     &quot;style&quot;: &quot;call&quot;
   }
 ]</code></pre>
-<h3 id="s140">linear.json</h3>
+<h3 id="s141">linear.json</h3>
 <pre tabindex="0"><code>[
   {
     &quot;word&quot;: &quot;pape&quot;,
@@ -2775,7 +2784,7 @@ M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu
     &quot;expand&quot;: &quot;eq(mul(add($1,d1),d3),$2)&quot;
   }
 ]</code></pre>
-<h3 id="s141">template.json</h3>
+<h3 id="s142">template.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;demo&quot;,
@@ -2820,7 +2829,7 @@ M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu
     }
   ]
 }</code></pre>
-<h3 id="s142">math-demo.json</h3>
+<h3 id="s143">math-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;math&quot;,
@@ -2857,7 +2866,7 @@ M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu
     }
   ]
 }</code></pre>
-<h3 id="s143">meta-demo.json</h3>
+<h3 id="s144">meta-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;view&quot;,
@@ -2906,7 +2915,7 @@ M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu
     }
   ]
 }</code></pre>
-<h3 id="s144">spell-demo.json</h3>
+<h3 id="s145">spell-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;glyph&quot;,
@@ -2931,7 +2940,7 @@ M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu
     }
   ]
 }</code></pre>
-<h3 id="s145">tam-demo.json</h3>
+<h3 id="s146">tam-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;tamdemo&quot;,
@@ -2980,7 +2989,7 @@ M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu
     }
   ]
 }</code></pre>
-<h3 id="s146">speech-demo.json</h3>
+<h3 id="s147">speech-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;speech&quot;,

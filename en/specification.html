@@ -14,8 +14,8 @@
 <a href="#s33">8　Parser and Data Interface</a>
 <a href="#s37">Appendix A　Operator codes</a>
 <a href="#s41">Appendix B　All built-in words</a>
-<a href="#s99">Appendix C　Diagnostic examples</a>
-<a href="#s138">Appendix D　Optional word packs and definitions</a></div></details>
+<a href="#s100">Appendix C　Diagnostic examples</a>
+<a href="#s139">Appendix D　Optional word packs and definitions</a></div></details>
 <p><strong>Simple in Use, Logical in Interpretation</strong></p>
 <p>Suli is an a priori loglang designed for everyday conversation and unambiguous logical expression. A phrase and a full sentence follow the same rule. One item can form a group on its own. In any larger group, item two is the head. All the other items supply its arguments in their original order.</p>
 <pre tabindex="0"><code>wi poda yu                       I see you.
@@ -35,7 +35,7 @@ hoti biye.                       It is sleeping.</code></pre>
 <tr><td>Interpretation</td><td>Logical tree and model → Reference or truth value</td><td>The parser is responsible for constructing expressions. World knowledge, context selection, and evaluation are provided by the model</td></tr>
 </table></div>
 <p><strong>Notation</strong>　w is a word form, id an operator code or metalanguage identifier. φ and ψ denote propositions, A and B usually properties, H the head and D an instance description. ≔ introduces a definition, ≡ an equivalence of interpretation and ⇒ a construction step. Use §7 input syntax to register the formulas shown here. X, Y and Z stand for the first three arguments after flattening. Bound variables are equivalent up to α-renaming.</p>
-<p>Built-in words 1553, ordinary 1220, special 333, operator codes 334, examples and discourses 288. Optional packages are excluded.</p>
+<p>Built-in words 1560, ordinary 1227, special 333, operator codes 334, examples and discourses 312. Optional packages are excluded.</p>
 <h2 id="s2">1　Sounds and word forms</h2>
 <h3 id="s3">1.1　Phonemes and Pronunciation</h3>
 <p>Suli /ˈsu.li/. The native inventory has five vowels a e i o u, fourteen consonants p b t d k g m n s f h l w y. There is no lexical tone or vowel length opposition. In native words each vowel takes one beat. The first vowel of a content word is stressed. Group boundary particles are usually lightly pronounced. Unstressed vowels retain their quality.</p>
@@ -390,7 +390,7 @@ na biye duwo ni goko                  type mismatch, not requires p</code></pre>
 <h2 id="s26">7　Semantic metalanguage and lexical registration</h2>
 <h3 id="s27">7.1　Words and Interpretations</h3>
 <p>Ordinary words provide properties, relations, or output values, while special words change bindings, scopes, contexts, or representations by definition. The basis for discrimination is compositional semantics. Taking pronouns as an example, bobe and belo take context-near and context-far objects from the model, and are processed as ordinary e words. wi and yu read the turn role in communication, and hoti et al. read local bindings or discourse anaphors, each with specific definitions. Even if they are all e, they do not require the same value derivation process.</p>
-<p>The dictionary is organized by semantic domain, and the learning index divides ordinary words into basic, extended, and technical interface. There are 600 basic items, 618 extended items, and 2 technical interface items. All layers can independently enter the same group and instance construction. Legal forms that are not registered do not automatically acquire any semantic entries.</p>
+<p>The dictionary is organized by semantic domain, and the learning index divides ordinary words into basic, extended, and technical interface. There are 600 basic items, 625 extended items, and 2 technical interface items. All layers can independently enter the same group and instance construction. Legal forms that are not registered do not automatically acquire any semantic entries.</p>
 <p><strong>Data Contract</strong></p>
 <p>External input is an array of entries, or one of the following single module packages. UTF-8 JSON. Multiple <code>--dict</code> in the CLI append to the same namespace and cannot overwrite existing word forms.</p>
 <pre tabindex="0"><code>{
@@ -949,7 +949,8 @@ hubanhuhi hubanlusi hubansuso sigenkewi lusinwa lusinloyo bowonmeki hubanbowo ma
 pofanye mabankila paganmowi pawanmowi kalanya paganpawa mekanmowi mekanwa pihundoye pagandoye
 kakindoye gidenlowe doyenpihu doyensape mamonwa mamonyo mamonfufi lelinmamo luhinsofo lomunmeki
 gulankala kalangula mamonguyo luhinguyo pagansatanwa lolanyo mamonkala mohankala kalanfolo kalansefu
-femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi</code></pre>
+femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi gahi topo pewe dipe
+feta mebu dele</code></pre>
 <p>Term interfaces</p>
 <pre tabindex="0"><code>mule loto</code></pre>
 <h3 id="s42">B.1　Personal pronouns（5）</h3>
@@ -1187,8 +1188,8 @@ feli	e	integers	Sets and number systems	integers						—
 keso	e	rationals	Sets and number systems	rational numbers						—
 sefo	e	reals	Sets and number systems	real numbers						—
 tido	e	complex	Sets and number systems	complex numbers						—
-teha	e&gt;e&gt;p	member	Sets and number systems	is a member of						—
-toho	e&gt;e&gt;p	subset	Sets and number systems	subset of, including equality						—
+teha	e&gt;e&gt;p	member	Sets and number systems	Set membership (element / set). The reverse says that a set contains an element. Use mebu for membership in a group.						—
+toho	e&gt;e&gt;p	subset	Sets and number systems	Subset (subset / superset). Equality is allowed. Use pose for a proper subset.						—
 pose	e&gt;e&gt;p	proper	Sets and number systems	proper subset of						—
 mewe	e&gt;e&gt;e	union	Sets and number systems	set union				true		—
 kimu	e&gt;e&gt;e	intersection	Sets and number systems	set intersection				true		—
@@ -1354,7 +1355,7 @@ ya	N	-	Objects, tools and buildings	tool (implement made or specially modified f
 we	N	-	Objects, tools and buildings	machine (device where components work together to convert motion, energy, or process signals, no electricity required)						Related · mapunwe computer, kusunwe washing machine
 mapunwe	N	-	Objects, tools and buildings	computer (programmable information processing device, counted as an independent device)						mapu calculate + we machine
 dowensemanwe	N	-	Objects, tools and buildings	telephone (device for two-way voice communication over a distance)						dowe far from + sema speak + we machine
-suwi	R	-	Objects, tools and buildings	part of (part / whole). There is a composition relationship between objects. Use mode for event parts.						Related · fulansuwi wing, suwinloyo piece
+suwi	R	-	Objects, tools and buildings	Part of (component / whole). Covers structural parts and parts of a work at the relevant level. No exhaustive list is implied. Use mode for parts of events and kamu for spatial containment.						Related · fulansuwi wing, suwinloyo piece
 mayo	N	-	Objects, tools and buildings	container (vessel designed to hold and constrain contents, allowing an opening)						Containers, first vowel a
 gumi	N	-	Objects, tools and buildings	bridge (structure for crossing an obstacle)						Dargwa gumi
 bawe	N	-	Objects, tools and buildings	bottle (container usually with a narrowed mouth)						Containers, first vowel a
@@ -1387,7 +1388,7 @@ pihe	N	-	Objects, tools and buildings	tower, tower-shaped structure						—
 lomu	N	-	Objects, tools and buildings	clock, distinct from moment or duration						Related · lomunya wristwatch, lomunseda hour</code></pre>
 <h3 id="s67">B.26　Actions, trade and social interaction（23）</h3>
 <pre tabindex="0"><code>koti	R	-	Actions, trade and social interaction	cut (cutter / object). Separation need not be complete. Use fubu for the implement and medo for the product.						Tuamotuan koti
-dofi	R	-	Actions, trade and social interaction	own (owner / possession). Distinguish ownership from temporary control.						—
+dofi	R	-	Actions, trade and social interaction	Own (owner / possession). Holding or borrowing an item does not establish ownership. Reverse with dofi tife to say who an item belongs to.						—
 kimi	R	-	Actions, trade and social interaction	look for (seeker / target). Interpret a quantified target within the search. A known target can be specified directly. Success remains open.			hefa			Maori kimi
 topa	R	-	Actions, trade and social interaction	find (finder / object). Successful discovery, with or without a prior search.						Guaraní topa
 gula	R	-	Actions, trade and social interaction	use (User / Object used). Does not guarantee effectiveness. Separate from the tool role of an event, fubu.						Related · hemongula run a model, gulankala rent payment
@@ -1414,7 +1415,7 @@ pafa	e&gt;p&gt;p	-	Actions, trade and social interaction	allow (authorizer / per
 sago	R	-	Event roles	cause (cause / result instance). Actual causal relationship. Distinct from enable.						—
 duhu	R	-	Event roles	agent (instance / active implementer). Has an active implementation relationship. Not all first item.						—
 lelo	R	-	Event roles	patient (instance / affected person). Directly affected. Not all second item.						—
-sehe	R	-	Event roles	theme (instance / topic object). Object involved or moved. Does not require damage.						—
+sehe	R	-	Event roles	Theme role (instance / theme). The entity involved or moved in this event. It need not be harmed. Use topo for what a work or utterance is about.						—
 mohu	R	-	Event roles	experiencer (instance / experiencer). Subject having the experience. No requirement for active participation.						—
 sali	R	-	Event roles	stimulus (instance / stimulus source). Causing perception or experience. Distinguishes the content perceived.						—
 koka	R	-	Event roles	intended recipient (instance / recipient). Receiving role. The actual acquisition is determined by the specific verb.						—
@@ -1491,7 +1492,7 @@ sudi	N	-	People, family and social relations	court (judicial institution for han
 bebi	N	-	People, family and social relations	baby (person in the infant stage)						English baby (eɪ→e, ɪ→i)
 buhe	N	-	People, family and social relations	peace (specified group or situation) (State of peace. Requires specification of the scope of the relationship.)						—
 lilo	N	-	People, family and social relations	army (counted as a military organization, distinct from soldier bila)						—
-lodu	R	-	People, family and social relations	join (joiner / organization) (Acquire member status. Does not indicate collection.)						—
+lodu	R	-	People, family and social relations	Join (new member / group). The event of becoming a member. Use mebu for membership at the reference time.						—
 damu	N	-	People, family and social relations	guest (person appearing as a guest at a related occasion)						Indonesian tamu (t→d)
 fufi	R	-	People, family and social relations	meet (participant A / participant B) (Meet at the same occasion. Does not require acquaintance.)						Related · peyonfufi concert, hubanfufi online meeting
 bila	N	-	People, family and social relations	soldier (individual soldier in the army)						—
@@ -1914,7 +1915,7 @@ fudo	R	-	Motion, routes and position	be located at (object or instance / locatio
 buyo	R	-	Motion, routes and position	above (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.						—
 gide	R	-	Motion, routes and position	below (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.						Related · tumungide plant root, gidenlowe subway
 luwa	R	-	Motion, routes and position	near (object A / object B). Distance is below the context standard. Not a logical negation of far.						Related · lelinluwa neighbor
-kamu	R	-	Motion, routes and position	inside (object / container). Has internal location. Distinguishes from set member.						—
+kamu	R	-	Motion, routes and position	Inside (item / container). Spatial containment. Use suwi for a component and teha for set membership.						—
 lela	e&gt;e&gt;e&gt;p	-	Motion, routes and position	move (agent / object / destination). Involves displacement, arrival not guaranteed. Use separate path for destination.						Chechen lela
 haye	R	-	Motion, routes and position	leave (mover / source). Has departed. Does not specify destination.						Cofán haye
 bogi	R	-	Motion, routes and position	approach (mover / destination). Has a perspective towards a reference point, arrival not guaranteed. Does not automatically take speaker's position.						—
@@ -2092,7 +2093,7 @@ semu	R	-	Actions and changes	count (counter / object set to be counted). Perform
 sama	e&gt;e&gt;e&gt;p	-	Actions and changes	compare (comparator / object A / object B). Performs comparison. Does not deduce any size or order.						English same
 muso	R	-	Actions and changes	control (manipulator / controlled object). Has an operation behavior. Does not guarantee expected result. Differs from mere use.						—
 hama	R	-	Actions and changes	damage (damager / object). Integrity or function is damaged. Does not necessarily break.						English harm (ɑː→a, add a)
-lebe	R	-	Actions and changes	mean (expression / meaning object). Has this meaning in context. Does not deduce that what is stated is true.						—
+lebe	R	-	Actions and changes	Mean or stand for (expression or sign / meaning). Makes no claim of truth. Use dele for acting on someone’s behalf.						—
 fiha	e&gt;e&gt;e&gt;p	-	Actions and changes	explain (explainer / explanation content / audience). Explanation is established. Does not guarantee understanding. Proposition restatement uses somo.						Related · fihanya example, heyanfiha prove
 paga	e&gt;e&gt;e&gt;p	-	Actions and changes	pay (payer / paid amount / recipient). Payment is established. Does not guarantee full settlement. Price is described elsewhere.						Yavitero paga · Recall English pay
 fidu	R	-	Actions and changes	decide (decider / matter). A decision is reached. Does not guarantee execution.						—
@@ -2562,111 +2563,119 @@ hadanwa	N	-	Travel and shopping	factory, a site for organized production of prod
 <pre tabindex="0"><code>dela	N&gt;e&gt;Q	-	Groups and distribution	select a subset with exactly the specified number of members	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))				—
 kitu	N&gt;N	-	Groups and distribution	each member of the group satisfies the property	logic	all(members($2),$1)				—
 guwa	N&gt;Q	-	Groups and distribution	select a subset of at least two members, with no exact size specified	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))				—</code></pre>
-<h2 id="s99">Appendix C　Diagnostic examples</h2>
+<h3 id="s99">B.58　Abstract relations（7）</h3>
+<pre tabindex="0"><code>gahi	R	-	Abstract relations	Related to (one item / another). A relevant connection in context. Symmetric in the same context. It need not be transitive or causal.						Cue · Mandarin guānxi (connection)
+topo	R	-	Abstract relations	About (work, utterance or discussion / topic). The second item is one of its subjects. Use sila for a kind or kahe for propositional content.						Cue · English topic
+pewe	R	-	Abstract relations	Correspond to (item / counterpart). Paired under a given scheme or key. The pairing need not be unique, and the items need not be similar or equal.						Cue · English pair
+dipe	R	-	Abstract relations	Depend on (dependent / condition, resource or support). The first relies on the second for its operation, viability or value. Other factors may also matter.						Cue · English depend
+feta	R	-	Abstract relations	Affect (factor / affected entity). Makes a difference to the state, behavior or outcome of the second item. Other causes may contribute.						Cue · English affect
+mebu	R	-	Abstract relations	Belong to (member / group or organization). Membership holds at the reference time. Use lodu for joining and teha for set membership.						Cue · English member
+dele	R	-	Abstract relations	Represent (representative / person or group represented). Speaks or acts on their behalf in the matter at hand. Membership is optional. For a sign conveying meaning use lebe.						Cue · English delegate</code></pre>
+<h2 id="s100">Appendix C　Diagnostic examples</h2>
 <p>Strict mode, with logic and math. Conversations add speech and alternate. Numbers match the web interface. See data/examples.jsonl for raw trees and parameters.</p>
-<h3 id="s100">1　Everyone reads at least one book, possibly different books</h3>
+<h3 id="s101">1　Everyone reads at least one book, possibly different books</h3>
 <pre tabindex="0"><code>na ye tehu ni soma na buku tomi
 ∀x1:e.((ye°(x1) → ∃x2:e.((buku°(x2) ∧ soma°(x1, x2)))))</code></pre>
-<h3 id="s101">2　There is a book everyone reads</h3>
+<h3 id="s102">2　There is a book everyone reads</h3>
 <pre tabindex="0"><code>na buku tomi ni na soma tife ni na ye tehu
 ∃x1:e.((buku°(x1) ∧ ∀x2:e.((ye°(x2) → soma°(x2, x1)))))</code></pre>
-<h3 id="s102">3　One book everyone reads, with explicit binding</h3>
+<h3 id="s103">3　One book everyone reads, with explicit binding</h3>
 <pre tabindex="0"><code>buku tomi na hoti tete na na ye tehu ni soma hoti
 ∃x1:e.((buku°(x1) ∧ ∀x2:e.((ye°(x2) → soma°(x2, x1)))))</code></pre>
-<h3 id="s103">13　I have seen you before</h3>
+<h3 id="s104">13　I have seen you before</h3>
 <pre tabindex="0"><code>wi poda yu ni febi
 Restored groups · na wi poda yu ni febi
 ∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](poda°(wi°, yu°))))</code></pre>
-<h3 id="s104">14　I have never seen you</h3>
+<h3 id="s105">14　I have never seen you</h3>
 <pre tabindex="0"><code>wi poda yu ni febi ni goko
 Restored groups · na na wi poda yu ni febi ni goko
 ¬(∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](poda°(wi°, yu°)))))</code></pre>
-<h3 id="s105">15　There was a time when I did not see you</h3>
+<h3 id="s106">15　There was a time when I did not see you</h3>
 <pre tabindex="0"><code>wi poda yu ni goko ni febi
 Restored groups · na na wi poda yu ni goko ni febi
 ∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](¬(poda°(wi°, yu°)))))</code></pre>
-<h3 id="s106">42　Every farmer feeds every donkey they own</h3>
+<h3 id="s107">42　Every farmer feeds every donkey they own</h3>
 <pre tabindex="0"><code>na fama fike dofi na dagi liyu hofu ni ni tehu na hofu na fibo tife
 ∀x1:e.(∀x2:e.(((fama°(x1) ∧ (dagi°(x2) ∧ dofi°(x1, x2))) → fibo°(x1, x2))))</code></pre>
-<h3 id="s107">43　Each donkey owner who farms feeds at least one of their donkeys</h3>
+<h3 id="s108">43　Each donkey owner who farms feeds at least one of their donkeys</h3>
 <pre tabindex="0"><code>na fama fike dofi na dagi liyu hofu ni ni mufo na hofu na fibo tife
 ∀x1:e.((∃x2:e.((fama°(x1) ∧ (dagi°(x2) ∧ dofi°(x1, x2)))) → ∃x2:e.(((fama°(x1) ∧ (dagi°(x2) ∧ dofi°(x1, x2))) ∧ fibo°(x1, x2)))))</code></pre>
-<h3 id="s108">44　If a farmer owns a donkey, the farmer feeds it</h3>
+<h3 id="s109">44　If a farmer owns a donkey, the farmer feeds it</h3>
 <pre tabindex="0"><code>na na fama liyu hoti ni dofi na dagi liyu hofu ni ni tufa na hoti fibo hofu
 ∀x1:e.(∀x2:e.(((fama°(x1) ∧ (dagi°(x2) ∧ dofi°(x1, x2))) → fibo°(x1, x2))))</code></pre>
-<h3 id="s109">98　The sum of squares from one to three is fourteen</h3>
+<h3 id="s110">98　The sum of squares from one to three is fourteen</h3>
 <pre tabindex="0"><code>na tame lubi kayo na hoti sefi na hoti fofo fagi ni ni ni losa na tame lali sahu
 (Σ(1, 3, λx1:e.((x1 ^ 2))) = 14)</code></pre>
-<h3 id="s110">107　Nested quotation preserves internal punctuation</h3>
+<h3 id="s111">107　Nested quotation preserves internal punctuation</h3>
 <pre tabindex="0"><code>oLuma lume 「oToma lume 「wi biye.」」
 lume°(famo°(Text(&quot;Luma&quot;)), Text(&quot;oToma lume 「wi biye.」&quot;))</code></pre>
-<h3 id="s111">124　Nested report · Toma says he saw Luma</h3>
+<h3 id="s112">124　Nested report · Toma says he saw Luma</h3>
 <pre tabindex="0"><code>na 「Luma」 famo ni somo na 「Toma」 famo ni na fahu sewi na fami poda na fami beho
 somo°(famo°(Text(&quot;Luma&quot;)), famo°(Text(&quot;Toma&quot;)), ⟨sewi°(famo°(Text(&quot;Toma&quot;)), ⟨poda°(famo°(Text(&quot;Toma&quot;)), famo°(Text(&quot;Luma&quot;)))⟩)⟩)</code></pre>
-<h3 id="s112">128　Each was once ill, with time inside the quantifier</h3>
+<h3 id="s113">128　Each was once ill, with time inside the quantifier</h3>
 <pre tabindex="0"><code>ye tehu na hoti tete na na hoti bimu ni febi
 ∀x1:e.((ye°(x1) → ∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](bimu°(x1))))))</code></pre>
-<h3 id="s113">129　At some time everyone was ill, with time outermost</h3>
+<h3 id="s114">129　At some time everyone was ill, with time outermost</h3>
 <pre tabindex="0"><code>ye tehu bimu ni febi
 Restored groups · na ye tehu bimu ni febi
 ∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](∀x1:e.((ye°(x1) → bimu°(x1))))))</code></pre>
-<h3 id="s114">138　Asleep now, previously awake</h3>
+<h3 id="s115">138　Asleep now, previously awake</h3>
 <pre tabindex="0"><code>wi biye ni mage
 Restored groups · na wi biye ni mage
 PRE[@[Prior(S)](¬(biye°(wi°)))](@[S](biye°(wi°)))</code></pre>
-<h3 id="s115">145　For all Luma knows, Toma may be asleep</h3>
+<h3 id="s116">145　For all Luma knows, Toma may be asleep</h3>
 <pre tabindex="0"><code>na na 「Luma」 famo ni lofi ni bali na na 「Toma」 famo ni biye
 ◇[KnowledgeOf(famo°(Text(&quot;Luma&quot;)))](biye°(famo°(Text(&quot;Toma&quot;))))</code></pre>
-<h3 id="s116">152　Subject and object scope</h3>
+<h3 id="s117">152　Subject and object scope</h3>
 <pre tabindex="0"><code>gatuikayo lufu fisaifagi
 (card({x1 | (gatu°(x1) ∧ (card({x2 | (fisa°(x2) ∧ lufu°(x1, x2))}) = 2))}) = 3)</code></pre>
-<h3 id="s117">156　Luma eats sushi, borrowing Sushi as a property</h3>
+<h3 id="s118">156　Luma eats sushi, borrowing Sushi as a property</h3>
 <pre tabindex="0"><code>oLuma lufu na aSushi tomi ni
 ∃x1:e.((loan[&quot;Sushi&quot;]°(x1) ∧ lufu°(famo°(Text(&quot;Luma&quot;)), x1)))</code></pre>
-<h3 id="s118">158　A contracted pair and an ordinary predication</h3>
+<h3 id="s119">158　A contracted pair and an ordinary predication</h3>
 <pre tabindex="0"><code>gatuitomi biye
 ∃x1:e.((gatu°(x1) ∧ biye°(x1)))</code></pre>
-<h3 id="s119">159　A cat eats a fish</h3>
+<h3 id="s120">159　A cat eats a fish</h3>
 <pre tabindex="0"><code>gatu lufu fisa
 ∃x1:e.((gatu°(x1) ∧ ∃x2:e.((fisa°(x2) ∧ lufu°(x1, x2)))))</code></pre>
-<h3 id="s120">160　Cats eat fish, allowing exceptions</h3>
+<h3 id="s121">160　Cats eat fish, allowing exceptions</h3>
 <pre tabindex="0"><code>gatuigefa lufu fisa
 gefa°(λx1:e.(⟨gatu°(x1)⟩), λx2:e.(⟨∃x3:e.((fisa°(x3) ∧ lufu°(x2, x3)))⟩))</code></pre>
-<h3 id="s121">162　I see two butterflies</h3>
+<h3 id="s122">162　I see two butterflies</h3>
 <pre tabindex="0"><code>wi poda habiufagi
 (card({x1 | (habi°(x1) ∧ poda°(wi°, x1))}) = 2)</code></pre>
-<h3 id="s122">163　I drew two butterflies, counted in the image</h3>
+<h3 id="s123">163　I drew two butterflies, counted in the image</h3>
 <pre tabindex="0"><code>wi hiso habiufagi
 ∃r1:e.((miso(r1, wi°) ∧ sehe°(r1, hefa°(λH1:N.(⟨(card({x1 | (habi°(x1) ∧ H1(x1))}) = 2)⟩)))))</code></pre>
-<h3 id="s123">164　Two actual butterflies were my models</h3>
+<h3 id="s124">164　Two actual butterflies were my models</h3>
 <pre tabindex="0"><code>habi fagi na wi hiso
 (card({x1 | (habi°(x1) ∧ ∃r2:e.((miso(r2, wi°) ∧ sehe°(r2, x1))))}) = 2)</code></pre>
-<h3 id="s124">178　A cat seen yesterday is asleep today</h3>
+<h3 id="s125">178　A cat seen yesterday is asleep today</h3>
 <pre tabindex="0"><code>na wi poda na gatu liyu hoti ni ni malo. na hoti biye ni luhe.
 ∃x1:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1]((gatu°(x1) ∧ poda°(wi°, x1))))) ∧ ∃t2:e.(((IsTime(t2) ∧ In(t2, SameDay(S))) ∧ @[t2](biye°(x1))))))
 Γ = {&quot;hoti&quot;:&quot;x1&quot;}</code></pre>
-<h3 id="s125">180　Affirm an entire negative proposition</h3>
+<h3 id="s126">180　Affirm an entire negative proposition</h3>
 <pre tabindex="0"><code>na na yu biye ni goko ni pepu. lewe.
 u1 Ask(A, B, ¬(biye°(B)))
 u2 Affirm→u1(B, A)
 u2 → u1
 u2 commitment = ¬(biye°(B))</code></pre>
-<h3 id="s126">181　Who is asleep?</h3>
+<h3 id="s127">181　Who is asleep?</h3>
 <pre tabindex="0"><code>na ye fupe biye ni pahe. na 「Luma」 famo ni dola.
 u1 Ask(A, B, λx1:e.(⟨(ye°(x1) ∧ biye°(x1))⟩))
 u2 Answer→u1(B, A, famo°(Text(&quot;Luma&quot;)))
 u2 → u1
 u2 commitment = (ye°(famo°(Text(&quot;Luma&quot;))) ∧ biye°(famo°(Text(&quot;Luma&quot;))))</code></pre>
-<h3 id="s127">186　Toma, go to sleep!</h3>
+<h3 id="s128">186　Toma, go to sleep!</h3>
 <pre tabindex="0"><code>na 「Toma」 famo ni sufe na biye duwo
 Command(A, famo°(Text(&quot;Toma&quot;)), biye°(famo°(Text(&quot;Toma&quot;))))</code></pre>
-<h3 id="s128">187　Luma told Toma to sleep</h3>
+<h3 id="s129">187　Luma told Toma to sleep</h3>
 <pre tabindex="0"><code>na 「Luma」 famo ni bumi na na 「Toma」 famo ni sufe na biye duwo
 Perform°(Command(famo°(Text(&quot;Luma&quot;)), famo°(Text(&quot;Toma&quot;)), biye°(famo°(Text(&quot;Toma&quot;)))))</code></pre>
-<h3 id="s129">188　Preserve just the words</h3>
+<h3 id="s130">188　Preserve just the words</h3>
 <pre tabindex="0"><code>na 「Luma」 famo ni lume 「biye duwo」
 lume°(famo°(Text(&quot;Luma&quot;)), Text(&quot;biye duwo&quot;))</code></pre>
-<h3 id="s130">197　A question refers back to a cat from an assertion</h3>
+<h3 id="s131">197　A question refers back to a cat from an assertion</h3>
 <pre tabindex="0"><code>wi poda na gatu liyu hoti. na hoti biye ni pepu. gihu.
 ⟦x1⟧ u1 Assert(A, B, (gatu°(x1) ∧ poda°(A, x1)))
 u2 Ask(B, A, biye°(x1))
@@ -2674,29 +2683,29 @@ u3 Deny→u2(A, B)
 u3 → u2
 u3 commitment = ¬(biye°(x1))
 Γ = {&quot;hoti&quot;:&quot;x1&quot;}</code></pre>
-<h3 id="s131">200　The other person believes the previous assertion</h3>
+<h3 id="s132">200　The other person believes the previous assertion</h3>
 <pre tabindex="0"><code>mawo. wi luda na foka fasu.
 u1 Assert(A, B, mawo°())
 u2 Assert(B, A, luda°(B, ⟨ContentOf(u1)⟩))</code></pre>
-<h3 id="s132">201　Exclusive we and plural you after a turn change</h3>
+<h3 id="s133">201　Exclusive we and plural you after a turn change</h3>
 <pre tabindex="0"><code>hiwi poda huyu. hiwi poda huyu.
 u1 Assert(A, B, poda°(Exclusive(A, B), YouPlural(B)))
 u2 Assert(B, A, poda°(Exclusive(B, A), YouPlural(A)))</code></pre>
-<h3 id="s133">202　Inclusive and exclusive we with the same participants</h3>
+<h3 id="s134">202　Inclusive and exclusive we with the same participants</h3>
 <pre tabindex="0"><code>na hiyu mamo ni sala na hiwi biye
 (mamo°(Inclusive(A, B)) ∧ biye°(Exclusive(A, B)))</code></pre>
-<h3 id="s134">203　Plural you centered on a specified addressee</h3>
+<h3 id="s135">203　Plural you centered on a specified addressee</h3>
 <pre tabindex="0"><code>na 「Toma」 famo ni sufe na na huyu mamo ni pepu
 Ask(A, famo°(Text(&quot;Toma&quot;)), mamo°(YouPlural(famo°(Text(&quot;Toma&quot;)))))</code></pre>
-<h3 id="s135">204　Introduce someone named Luma and refer back</h3>
+<h3 id="s136">204　Introduce someone named Luma and refer back</h3>
 <pre tabindex="0"><code>na na ye fupe na 「Luma」 na fusa tife ni ni ni liyu hoti ni pifi. hoti biye.
 ⟦x1⟧ u1 Assert(A, B, ((ye°(x1) ∧ fusa°(x1, Text(&quot;Luma&quot;))) ∧ pifi°(x1)))
 u2 Assert(B, A, biye°(x1))
 Γ = {&quot;hoti&quot;:&quot;x1&quot;}</code></pre>
-<h3 id="s136">205　This is called Luma in Suli</h3>
+<h3 id="s137">205　This is called Luma in Suli</h3>
 <pre tabindex="0"><code>bobe defo 「Luma」 na 「Suli」 famo
 defo°(bobe°, Text(&quot;Luma&quot;), famo°(Text(&quot;Suli&quot;)))</code></pre>
-<h3 id="s137">General mode and diagnostics</h3>
+<h3 id="s138">General mode and diagnostics</h3>
 <pre tabindex="0"><code>wi kupo yu bobe
 M={}   general   p   kupo°(wi°, yu°, bobe°)
 
@@ -2718,12 +2727,12 @@ u2 affirm has no matching prior turn. Response pending
 na wi poda na gatu liyu hoti ni ni pepu. hoti biye.
 M={logic,math,speech}   unresolved   sequence   pepu°(⟨liyu°(λx1:e.(⟨gatu°(x1)⟩), hoti°, λx2:e.(⟨poda°(wi°, x2)⟩))⟩). biye°(hoti°)
 Pronoun hoti has no accessible binder or antecedent</code></pre>
-<h2 id="s138">Appendix D　Optional word packs and definitions</h2>
+<h2 id="s139">Appendix D　Optional word packs and definitions</h2>
 <p>Load each package separately on top of the built-in dictionary. Each block is a complete JSON file. Template entries do not count as built-ins. Avoid name collisions across packages.</p>
 <p>• kupo occurs in extra.json, operators.json. Choose one definition or rename the others along with their references.</p>
 <p>• lupo occurs in extra.json, operators.json. Choose one definition or rename the others along with their references.</p>
 <p>• pape occurs in linear.json, math-demo.json. Choose one definition or rename the others along with their references.</p>
-<h3 id="s139">extra.json</h3>
+<h3 id="s140">extra.json</h3>
 <pre tabindex="0"><code>[
   {
     &quot;word&quot;: &quot;kupo&quot;,
@@ -2736,7 +2745,7 @@ Pronoun hoti has no accessible binder or antecedent</code></pre>
     &quot;gloss&quot;: &quot;traveler&quot;
   }
 ]</code></pre>
-<h3 id="s140">operators.json</h3>
+<h3 id="s141">operators.json</h3>
 <pre tabindex="0"><code>[
   {
     &quot;word&quot;: &quot;kupo&quot;,
@@ -2768,7 +2777,7 @@ Pronoun hoti has no accessible binder or antecedent</code></pre>
     &quot;style&quot;: &quot;call&quot;
   }
 ]</code></pre>
-<h3 id="s141">linear.json</h3>
+<h3 id="s142">linear.json</h3>
 <pre tabindex="0"><code>[
   {
     &quot;word&quot;: &quot;pape&quot;,
@@ -2778,7 +2787,7 @@ Pronoun hoti has no accessible binder or antecedent</code></pre>
     &quot;expand&quot;: &quot;eq(mul(add($1,d1),d3),$2)&quot;
   }
 ]</code></pre>
-<h3 id="s142">template.json</h3>
+<h3 id="s143">template.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;demo&quot;,
@@ -2823,7 +2832,7 @@ Pronoun hoti has no accessible binder or antecedent</code></pre>
     }
   ]
 }</code></pre>
-<h3 id="s143">math-demo.json</h3>
+<h3 id="s144">math-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;math&quot;,
@@ -2860,7 +2869,7 @@ Pronoun hoti has no accessible binder or antecedent</code></pre>
     }
   ]
 }</code></pre>
-<h3 id="s144">meta-demo.json</h3>
+<h3 id="s145">meta-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;view&quot;,
@@ -2909,7 +2918,7 @@ Pronoun hoti has no accessible binder or antecedent</code></pre>
     }
   ]
 }</code></pre>
-<h3 id="s145">spell-demo.json</h3>
+<h3 id="s146">spell-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;glyph&quot;,
@@ -2934,7 +2943,7 @@ Pronoun hoti has no accessible binder or antecedent</code></pre>
     }
   ]
 }</code></pre>
-<h3 id="s146">tam-demo.json</h3>
+<h3 id="s147">tam-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;tamdemo&quot;,
@@ -2983,7 +2992,7 @@ Pronoun hoti has no accessible binder or antecedent</code></pre>
     }
   ]
 }</code></pre>
-<h3 id="s147">speech-demo.json</h3>
+<h3 id="s148">speech-demo.json</h3>
 <pre tabindex="0"><code>{
   &quot;format&quot;: &quot;suli-mod/1&quot;,
   &quot;mod&quot;: &quot;speech&quot;,

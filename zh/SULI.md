@@ -28,7 +28,7 @@ hoti biye.                       它在睡觉。
 
 **记法**　w 为词形，id 为解释码或元语言标识符。φ、ψ 为命题，A、B 常为性质，H 为中心项，D 为实例描述。≔ 给出定义，≡ 表示释义等价，⇒ 表示构造步骤。逻辑式供阅读，登记时使用 §7 的输入语法。模板中的 X、Y、Z 对应展平后的前三项。绑定变量按 α 改名等价。
 
-内置实词 1553，普通 1220，特殊 333，解释码 334，例句与语篇 288。 可选词包不计入内置词表。
+内置实词 1560，普通 1227，特殊 333，解释码 334，例句与语篇 312。 可选词包不计入内置词表。
 
 ## 1　音系与词形
 
@@ -554,7 +554,7 @@ na biye duwo ni goko                  类型不合，not 需要 p
 
 普通词提供性质、关系或输出值，特殊词由定义改变绑定、作用域、语境或表示方式。判别依据是组合语义。以代词为例，bobe 和 belo 由模型给出语境近指和远指对象，按普通 e 词处理。wi 和 yu 在交际中读取话轮角色，hoti 等读取局部绑定或语篇先行词，分别有专门定义。同为 e 并不要求相同的取值过程。
 
-词典按语义领域编排，学习索引将普通词分为基础、扩展与术语接口。基础 600 项、扩展 618 项、术语接口 2 项。所有层都能独立进入相同的组和实例构造。未登记的合法形不自动取得任何义项。
+词典按语义领域编排，学习索引将普通词分为基础、扩展与术语接口。基础 600 项、扩展 625 项、术语接口 2 项。所有层都能独立进入相同的组和实例构造。未登记的合法形不自动取得任何义项。
 
 **数据合同**
 
@@ -1193,7 +1193,8 @@ hubanhuhi hubanlusi hubansuso sigenkewi lusinwa lusinloyo bowonmeki hubanbowo ma
 pofanye mabankila paganmowi pawanmowi kalanya paganpawa mekanmowi mekanwa pihundoye pagandoye
 kakindoye gidenlowe doyenpihu doyensape mamonwa mamonyo mamonfufi lelinmamo luhinsofo lomunmeki
 gulankala kalangula mamonguyo luhinguyo pagansatanwa lolanyo mamonkala mohankala kalanfolo kalansefu
-femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi
+femansefu mamonhada hadanwa kado degi duba kipo boga piba titu fobi kosanpehi gahi topo pewe dipe
+feta mebu dele
 ~~~
 
 术语接口
@@ -1495,8 +1496,8 @@ feli	e	integers	集合与数域	整数集						—
 keso	e	rationals	集合与数域	有理数集						—
 sefo	e	reals	集合与数域	实数集						—
 tido	e	complex	集合与数域	复数集						—
-teha	e>e>p	member	集合与数域	属于						—
-toho	e>e>p	subset	集合与数域	子集，允许相等						—
+teha	e>e>p	member	集合与数域	属于集合（元素／集合）。反向表示集合含有该元素。团体成员用 mebu。						—
+toho	e>e>p	subset	集合与数域	子集（子集／包含它的集合）。允许相等。真子集用 pose。						—
 pose	e>e>p	proper	集合与数域	真子集						—
 mewe	e>e>e	union	集合与数域	并集				true		—
 kimu	e>e>e	intersection	集合与数域	交集				true		—
@@ -1702,7 +1703,7 @@ ya	N	-	实物、工具与建筑	工具，为执行任务制成或特意改造的
 we	N	-	实物、工具与建筑	机器，部件配合运行，转换运动、能量或处理信号的装置，不要求用电						同根 · mapunwe 电脑，kusunwe 洗衣机
 mapunwe	N	-	实物、工具与建筑	电脑，可编程的信息处理设备，按独立设备计						mapu计算＋we机器
 dowensemanwe	N	-	实物、工具与建筑	电话，供远距离双向语音通话的设备						dowe远＋sema说话＋we机器
-suwi	R	-	实物、工具与建筑	是组成部分（部件／整体）。对象之间有组成关系。事件部分用mode。						同根 · fulansuwi 翅膀，suwinloyo 一块
+suwi	R	-	实物、工具与建筑	是组成部分（部分／整体）。按当前划分计部件或内容部分，不要求列尽。事件部分用 mode，空间位置用 kamu。						同根 · fulansuwi 翅膀，suwinloyo 一块
 mayo	N	-	实物、工具与建筑	容器，设计成可在内部盛放并约束内容物的器物，允许开口						容纳组，首元音 a
 gumi	N	-	实物、工具与建筑	桥，跨越障碍的通行构筑物						Dargwa gumi
 bawe	N	-	实物、工具与建筑	瓶子，通常有收窄瓶口的容器						容纳组，首元音 a
@@ -1739,7 +1740,7 @@ lomu	N	-	实物、工具与建筑	钟，指示时间的器具，区别时刻或�
 
 ~~~text
 koti	R	-	操作、交易与人际行为	切（切割者／被切物）。发生切割，不保证完全分开。刀具用fubu，切出物用medo。						Tuamotuan koti
-dofi	R	-	操作、交易与人际行为	拥有（所有者／所有物）。所有关系成立。不等于持有或借入。						—
+dofi	R	-	操作、交易与人际行为	拥有（所有者／所有物）。持有或借来不保证拥有。用 dofi tife 表示物品属于谁。						—
 kimi	R	-	操作、交易与人际行为	寻找（搜寻者／目标）。量化目标在搜寻条件内解释，给定对象可直接指明。不保证找到。			hefa			Maori kimi
 topa	R	-	操作、交易与人际行为	找到（发现者／对象）。定位或发现成功。不要求此前有意找。						Guaraní topa
 gula	R	-	操作、交易与人际行为	使用（使用者／所用物）。不保证奏效。和事件的工具角色fubu分开。						同根 · hemongula 运行模型，gulankala 租金
@@ -1770,7 +1771,7 @@ fubu	R	-	事件角色	工具（实例／实用工具）。本次实际用到。�
 sago	R	-	事件角色	导致（致因／结果实例）。实际因果关系。区别使能。						—
 duhu	R	-	事件角色	施事（实例／主动实施者）。有主动实施关系。非所有第一项。						—
 lelo	R	-	事件角色	受事（实例／受影响者）。直接受到影响。非所有第二项。						—
-sehe	R	-	事件角色	主题（实例／主题物）。所涉及或移动的对象。不要求受损。						—
+sehe	R	-	事件角色	主题角色（实例／主题物）。该次事件涉及或移动的对象，不要求受损。作品或话语的题材用 topo。						—
 mohu	R	-	事件角色	经历者（实例／经历者）。主体具有该体验。不要求主动。						—
 sali	R	-	事件角色	刺激（实例／刺激源）。引发感知或体验。区别具体感知到的内容。						—
 koka	R	-	事件角色	接收角色（实例／接收者）。接收端角色。实际取得由具体动词决定。						—
@@ -1855,7 +1856,7 @@ sudi	N	-	人物、亲属与社会关系	法庭，审理案件的司法机构，�
 bebi	N	-	人物、亲属与社会关系	婴儿，处于婴儿期的人						英语 baby（eɪ→e，ɪ→i）
 buhe	N	-	人物、亲属与社会关系	和平（指定群体或局势）。和平状态。需限定关系范围。						—
 lilo	N	-	人物、亲属与社会关系	军队，以军事组织计，区别士兵 bila						—
-lodu	R	-	人物、亲属与社会关系	加入（加入者／组织）。获得成员身份。不表示集合并。						—
+lodu	R	-	人物、亲属与社会关系	加入（加入者／团体）。表示取得成员身份的事件。当前成员身份用 mebu。						—
 damu	N	-	人物、亲属与社会关系	宾客，在相关场合以客人身份出现的人						印尼语 tamu（t→d）
 fufi	R	-	人物、亲属与社会关系	相遇（参与者甲／参与者乙）。在同一场合相遇。不要求相识。						同根 · peyonfufi 音乐会，hubanfufi 线上会议
 bila	N	-	人物、亲属与社会关系	士兵，军队中的士兵个体						—
@@ -2314,7 +2315,7 @@ fudo	R	-	运动、路径与位置	位于（对象或实例／地点）。只断�
 buyo	R	-	运动、路径与位置	在上方（定位物／参照物）。沿约定的上下轴定位，不保证接触。						—
 gide	R	-	运动、路径与位置	在下方（定位物／参照物）。沿约定的上下轴定位，不保证接触。						同根 · tumungide 树根，gidenlowe 地铁
 luwa	R	-	运动、路径与位置	近（对象甲／对象乙）。距离低于语境标准。不与远互为逻辑否定。						同根 · lelinluwa 邻居
-kamu	R	-	运动、路径与位置	在里面（定位物／容纳物）。有内含位置。区别集合成员。						—
+kamu	R	-	运动、路径与位置	在里面（定位物／容纳物）。表示空间位置。部件用 suwi，集合成员用 teha。						—
 lela	e>e>e>p	-	运动、路径与位置	移动（使动者／移动物／目标地）。发生位移，不保证抵达。无目标用路径另述。						车臣语 lela
 haye	R	-	运动、路径与位置	离开（移动者／来源地）。已离开。不指定目的地。						Cofán haye
 bogi	R	-	运动、路径与位置	向目标靠来（移动者／目标地点）。具有朝向参照点的视角，不保证抵达。不自动取说者位置。						—
@@ -2504,7 +2505,7 @@ semu	R	-	动作与变化	点数（计数者／待点对象总体）。进行清�
 sama	e>e>e>p	-	动作与变化	比较（比较者／对象甲／对象乙）。进行对照。不推出任何大小次序。						联想 · 英语 same，比较是否相同
 muso	R	-	动作与变化	操控（操作者／受控物）。有操作行为，不保证预期结果。区别单纯使用。						—
 hama	R	-	动作与变化	损坏（致损者／物件）。完整性或功能受损。未必破裂。						英语 harm（ɑː→a，补 a）
-lebe	R	-	动作与变化	表达意义（表达式／意义对象）。语境下具该义。不推出所述为真。						—
+lebe	R	-	动作与变化	表示、意指（表达式或符号／所表达的意义）。不承诺所述为真。代表他人用 dele。						—
 fiha	e>e>e>p	-	动作与变化	解释（解释者／说明内容／受众）。说明成立。不保证听懂，命题转述另用somo。						同根 · fihanya 例子，heyanfiha 证明
 paga	e>e>e>p	-	动作与变化	支付（付款人／支付款项／收款人）。付款成立，不保证全额结清。价格另述。						Yavitero paga · 联想 英语 pay
 fidu	R	-	动作与变化	决定（决策者／事项）。达成决定。不保证执行。						—
@@ -3038,6 +3039,18 @@ hadanwa	N	-	出行与消费	工厂，组织化生产产品的场地。						hada
 dela	N>e>Q	-	群体与分配	选出一个恰有指定数量成员的子集	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))				—
 kitu	N>N	-	群体与分配	群体中每一成员均满足给定性质	logic	all(members($2),$1)				—
 guwa	N>Q	-	群体与分配	选出一个至少有两名成员的子集，数量未指定	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))				—
+~~~
+
+### B.58　抽象关系（7）
+
+~~~text
+gahi	R	-	抽象关系	有关（对象甲／对象乙）。在当前话题下有实质联系。同一语境下对称，不保证传递，也不说明因果。						联想 · 汉语“关系”
+topo	R	-	抽象关系	关于（作品、话语或议论／话题）。以第二项为话题之一。谈一类事物时可用 sila，谈命题内容用 kahe。						联想 · 英语 topic
+pewe	R	-	抽象关系	对应（待配项／对应项）。按给定规则或对照表配到一起。可多对一或一对多，不要求相似或相等。						联想 · 英语 pair
+dipe	R	-	抽象关系	依赖（依赖方／所依条件、资源或对象）。前项的运作、成立或取值有赖于后项，后项未必是唯一条件。						联想 · 英语 depend
+feta	R	-	抽象关系	影响（影响源／受影响者）。对后者的状态、行为或结果产生实际作用，不要求独自决定结果。						联想 · 英语 affect
+mebu	R	-	抽象关系	是成员（成员／团体或组织）。在参照时刻具有成员身份。加入用 lodu，集合成员用 teha。						联想 · 英语 member
+dele	R	-	抽象关系	代表（代表者／所代表的人或团体）。在相关事务中代其发言或行事，不要求具有成员身份。符号表示意义用 lebe。						联想 · 英语 delegate
 ~~~
 
 ## 附录 C　判别用例

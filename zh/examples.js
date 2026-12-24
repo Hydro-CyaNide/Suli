@@ -429,7 +429,31 @@
     ["这人是疑似凶手","bobe na kosanpehi duba","修饰与比较"],
     ["我看见一把不是真枪的仿制枪","wi poda na na gike kipo ni bewi gike","修饰与比较"],
     ["这个故事里有猫睡觉","bobe fobi na gatu biye","修饰与比较"],
-    ["在这个故事里我是医生","wi na mopa na bobe fobi","修饰与比较"]
+    ["在这个故事里我是医生","wi na mopa na bobe fobi","修饰与比较"],
+    ["有封信与你有关","duhe gahi yu","抽象关系"],
+    ["有封信谈到你这个人","duhe topo yu","抽象关系"],
+    ["有一本关于猫的书","buku topo na gatu sila","抽象关系"],
+    ["我读一本关于某只猫的书","wi soma na buku fike topo na gatu tomi","抽象关系"],
+    ["我读一本与你有关的书","wi soma na buku beke na yu gahi","抽象关系"],
+    ["这项对应那项","bobe pewe belo","抽象关系"],
+    ["有把钥匙对应一把锁","lokanya pewe loka","抽象关系"],
+    ["有盏灯依赖电池","lilu dipe kube","抽象关系"],
+    ["天气影响我","dimo feta wi","抽象关系"],
+    ["我是某个团体的成员","wi mebu pihu","抽象关系"],
+    ["我代表你","wi dele yu","抽象关系"],
+    ["词形 gatu 表示猫这个概念","egatu lebe na gatu sila","抽象关系"],
+    ["这个属于我","bobe na dofi tife ni wi","抽象关系"],
+    ["这个属于猫这一类","bobe gatu","抽象关系"],
+    ["猫的集合是动物集合的子集","gatu huko ni toho na luwo huko","抽象关系"],
+    ["集合 {1, 2} 含有元素 2","tame sayo fagi ni na teha tife ni fagi","抽象关系"],
+    ["这个集合包含那个集合，允许相等","bobe na toho tife ni belo","抽象关系"],
+    ["这里面有一本书","bobe na kamu tife ni buku","抽象关系"],
+    ["这个整体包含那个部件","bobe na suwi tife ni belo","抽象关系"],
+    ["这个主要由木材制成","bobe na lida mahi","抽象关系"],
+    ["这个团体恰由我和你组成","bobe na mebu tife ni ni huko ni losa na wi sayo yu","抽象关系"],
+    ["按当前划分，这个装置恰由那盏灯和那块电池组成","bobe na suwi tife ni ni huko ni losa na na lilu gaya ni sayo na kube gaya","抽象关系"],
+    ["我读一本关于你的书","wi soma na buku beke na yu na topo tife","抽象关系"],
+    ["这谈的是我睡觉这件事，不断言其真假","bobe topo na na wi biye ni kahe","抽象关系"]
   ];
   if(typeof module==='object') module.exports=examples;
   else root.SuliExamples=examples;

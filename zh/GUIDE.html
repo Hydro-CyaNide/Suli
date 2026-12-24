@@ -7,12 +7,12 @@
 <details><summary>本页目录</summary><div><a href="#s2">1　谁看见谁</a>
 <a href="#s3">2　把一组放到一个位置上</a>
 <a href="#s7">3　看懂量词的范围</a>
-<a href="#s10">4　在同一次动作上添加细节</a>
-<a href="#s11">5　让听者知道下一句指谁</a>
-<a href="#s12">6　名字、原话与转述</a>
-<a href="#s15">7　问一句，接一句</a>
-<a href="#s16">8　把同一规则用于数学</a>
-<a href="#s17">笑声和感叹</a></div></details>
+<a href="#s11">4　在同一次动作上添加细节</a>
+<a href="#s12">5　让听者知道下一句指谁</a>
+<a href="#s13">6　名字、原话与转述</a>
+<a href="#s16">7　问一句，接一句</a>
+<a href="#s17">8　把同一规则用于数学</a>
+<a href="#s18">笑声和感叹</a></div></details>
 <p>打开 <a href="Suli.html">解析器</a>，在“解析设置”中保留逻辑和数学两个模组。下列每个灰框都可以复制到输入区。多句时选择“语篇”，对话时再到“解析设置”选“双人轮换”。</p>
 <h2 id="s2">1　谁看见谁</h2>
 <pre tabindex="0"><code>wi poda yu</code></pre>
@@ -65,10 +65,40 @@ habi fagi na wi hiso          有两只蝴蝶是我描绘的原型。</code></pr
 <pre tabindex="0"><code>Wi bupu lufu mela puse wo soma buku.
 Wi na poda bigu hufi ni yu.</code></pre>
 <p>第一句说“我吃苹果、喝水、读书”。读到 bupu，就把后面分成三对，分别是吃什么、喝什么、读什么。第二句说“我看见你，也拥抱你”。两件事的双方都相同，用 bigu。把 bigu 换成 bife，至少一件成立就够了。说同一个对象至少有一种性质用 befu，例如 bobe na gatu befu fisa。</p>
-<h2 id="s10">4　在同一次动作上添加细节</h2>
+<h3 id="s10">关联、归属与组成</h3>
+<p>先看两端各是什么，再选关系。下表中 A、B 各占一个对象位置。</p>
+<div class="wide" tabindex="0"><table>
+<tr><th>写法</th><th>读法</th><th>注意</th></tr>
+<tr><td>A gahi B</td><td>A 与 B 有关</td><td>同一语境下可对调，不推出因果</td></tr>
+<tr><td>A topo B</td><td>A 以 B 为话题</td><td>A 是作品、话语或讨论。事件角色用 sehe</td></tr>
+<tr><td>A pewe B</td><td>A 对应 B</td><td>看配对规则，不保证一一对应</td></tr>
+<tr><td>A dipe B</td><td>A 依赖 B</td><td>依赖方在前。信赖用 ludanfolo，需要用 puha</td></tr>
+<tr><td>A feta B</td><td>A 影响 B</td><td>影响源在前。直接指定导致的结果实例用 sago</td></tr>
+<tr><td>A mebu B</td><td>A 是 B 的成员</td><td>团体可有成员。加入的事件用 lodu</td></tr>
+<tr><td>A dele B</td><td>A 代表 B 行事</td><td>表达式或符号表示的意义用 lebe</td></tr>
+</table></div>
+<pre tabindex="0"><code>Duhe gahi yu.
+Duhe topo yu.
+Buku topo na gatu sila.
+Wi soma na buku fike topo na gatu tomi.</code></pre>
+<p>第一封信可以只写你要修的灯，第二句把你列为话题。第三句用 sila 谈猫这一类，第四句是我读一本关于某只猫的书。谈命题内容可用 kahe。</p>
+<p><strong>“属于”和“包含”</strong>　bobe gatu 直接分类。物品属于我说 bobe na dofi tife ni wi。tife 调换关系的两端，所以下列关系都可以反过来说。</p>
+<div class="wide" tabindex="0"><table>
+<tr><th>从部分或成员说起</th><th>从另一端说起</th></tr>
+<tr><td>A suwi B　A 是 B 的部件或内容部分</td><td>B na suwi tife ni A　B 包含 A 这一部分</td></tr>
+<tr><td>A kamu B　A 在 B 里面</td><td>B na kamu tife ni A　B 里面有 A</td></tr>
+<tr><td>A mebu B　A 是 B 的成员</td><td>B na mebu tife ni A　B 有成员 A</td></tr>
+<tr><td>A teha B　元素 A 属于集合 B</td><td>B na teha tife ni A　集合 B 含元素 A</td></tr>
+<tr><td>A toho B　集合 A 是 B 的子集</td><td>B na toho tife ni A　集合 B 包含子集 A</td></tr>
+</table></div>
+<p>集合运算启用 math，换位和等同启用 logic。toho 允许相等，真子集用 pose。事件的部分用 mode。bobe na lida mahi 说主要材质为木材。材料、容器里装的东西和构件是三种关系。</p>
+<p><strong>完整组成</strong>　要明确列尽，把全部成员的集合与列举集合相等同。</p>
+<pre tabindex="0"><code>Bobe na mebu tife ni ni huko ni losa na wi sayo yu.</code></pre>
+<p>左边是这个团体的全体成员，右边是我和你。列出全部部件时把 mebu 换为 suwi，并保持相同的划分层次。集合不保存次序和重复次数。见教材选修 13–15。</p>
+<h2 id="s11">4　在同一次动作上添加细节</h2>
 <pre tabindex="0"><code>na wi koti bobe ni meba fubu belo</code></pre>
 <p>把人和物简写成 I、b。koti°(I,b) 展开为 ∃r koti(r,I,b)，表示至少有一次我切这个物件。r 指这次切割。meba 把工具关系接到同一个 r 上。取消“简写”可看到 fubu(s,r,工具)，其中 s 是工具关系自身的实例。继续加 meba fudo kowa，地点也限定这次切割。要数切了几次，用 gami 取出实例。</p>
-<h2 id="s11">5　让听者知道下一句指谁</h2>
+<h2 id="s12">5　让听者知道下一句指谁</h2>
 <pre tabindex="0"><code>wi poda na gatu liyu hoti ne hoti biye.</code></pre>
 <p>ne 标明句界，效果与句号相同。口语也可以用长停顿结束一句。这里 ne 同时补齐上一组省去的 ni。</p>
 <p>liyu 引入满足条件的个体，并用 hoti 标记它。下一句的 hoti 取回同一只猫。若第一句改用 gatu tomi，存在量化仍然成立，但没有给第二句留下这个标记。严格模式会指出找不到绑定者。更多作用域边界见规范 §4。</p>
@@ -81,13 +111,13 @@ Wi na poda bigu hufi ni yu.</code></pre>
 wi poda na fisa liyu hofu.    我看见一条鱼。
 hoti lufu hofu.               那只猫吃那条鱼。</code></pre>
 <p>说到交谈双方，单数用 wi、yu。打开交际模组后，hiwi 指我方，不含你。hiyu 把你也算进来。huyu 指你们。例如 hiwi poda huyu 表示“我们看见你们”。这些人称词随话轮取值，不需要先用 liyu 引入。</p>
-<h2 id="s12">6　名字、原话与转述</h2>
-<h3 id="s13">名字、借词与原文</h3>
+<h2 id="s13">6　名字、原话与转述</h2>
+<h3 id="s14">名字、借词与原文</h3>
 <pre tabindex="0"><code>oAnna poda noMalikao.
 oAnna lufu na aSushi tomi.
 oAnna lume eShanhai.</code></pre>
 <p>安娜看见玛莉卡，吃寿司，说出“Shanhai”。两拍的词体把用途写在前面，o 取所指，a 借作实词，e 取文字。oAnna 的 o 和 A 之间读一个喉塞音。Shanhai 中的 ai 合一拍。任意长度都可用 no 开头，末尾标用途。长式里的分读空格不计入名字，保留原拼写可用 nuo「Anna Lee」。</p>
-<h3 id="s14">区别原话和转述</h3>
+<h3 id="s15">区别原话和转述</h3>
 <pre tabindex="0"><code>oLuma lume 「wi biye」</code></pre>
 <p>露玛说出了“wi biye”这段原话。引文里的人称保留在文本中。</p>
 <pre tabindex="0"><code>oLuma sewi na fami biye</code></pre>
@@ -96,14 +126,14 @@ oAnna lume eShanhai.</code></pre>
 <pre tabindex="0"><code>na na oLuma lume 「hi」 ni gami ni liyu hoti pabi.
 na hoti hemi ni losa oLuma.</code></pre>
 <p>转述的内容也可以包含推测。oLuma somo oToma na na fami poda fahu ni tafi 意为露玛告诉托玛，据已知信息，自己可能看见了对方。把 tafi 改成 kafu，就变成根据同样的信息判断自己一定看见了对方。</p>
-<h2 id="s15">7　问一句，接一句</h2>
+<h2 id="s16">7　问一句，接一句</h2>
 <pre tabindex="0"><code>na ye fupe biye ni pahe. oLuma dola.</code></pre>
 <p>开启“双人轮换”。第一人问谁在睡觉，另一人回答露玛。fupe 要求同一个对象既是人又在睡觉。pahe 用这一性质提问，dola 提供一个对象作答。展开“话语记录”，检查第二轮回应了哪一轮，以及答话人承诺的命题。</p>
-<h2 id="s16">8　把同一规则用于数学</h2>
+<h2 id="s17">8　把同一规则用于数学</h2>
 <p>同一种运算可以连说。tame sado fagi kayo 表示 1 + 2 + 3，tame sayo fagi kayo 表示集合 {1,2,3}。tame dasi fagi kayo 读作 1 &lt; 2 &lt; 3，换成 teyo 则要求三个数两两不同。</p>
 <pre tabindex="0"><code>na fagi sado kayo ni losa musa</code></pre>
 <p>左组是二加三，losa 表示相等，musa 表示五。仍旧由第二项决定如何组合，括号决定运算顺序。解析器打印等式，不计算或证明等式。关闭数学模组，再观察数词和加法怎样回到一般解释。</p>
 <p>进一步阅读可从 <a href="specification.html">规范</a> §3 的类型与实例入手，或在 <a href="EXAMPLES.html">例句集</a> 中选择对应主题。</p>
-<h2 id="s17">笑声和感叹</h2>
+<h2 id="s18">笑声和感叹</h2>
 <p><code>Haha!</code> 表示笑声，<code>Wi lafi.</code> 表示我笑。独立感叹也可写成 <code>Ha!</code>（笑）、<code>A!</code>（惊讶）、<code>Ya!</code>（恍然）和 <code>Wa!</code>（赞叹）。短式后紧接句号或叹号。比较 <code>Wa!</code> 和 <code>Bobe wa.</code>，后一句说这是一个地方。</p>
 <a href="#top" class="up" aria-label="回到开头">↑</a></body></html>
