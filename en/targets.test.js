@@ -20,8 +20,8 @@ test('Existential insertion in complete clauses',()=>{
  A.match(run('gatuitehu lufu fisa').compact,/^∀.*∃/);
  A.match(run('gatu lufu fisaitehu').compact,/^∃.*∀/);
  A.match(run('na gatu lufu fisa ni goko').compact,/^¬\(∃.*∃/);
- A.notDeepEqual(run('wi poda aSusi').logic,run('wi poda na aSusi tomi').logic);
- A.equal(run('wi poda aSusi').inferred[0].type,'e');
+ A.notDeepEqual(run('wi poda aSushi').logic,run('wi poda na aSushi tomi').logic);
+ A.equal(run('wi poda aSushi').inferred[0].type,'e');
 });
 test('Generic versus quantified readings',()=>{
  const gen=run('gatuigefa lufu fisa');

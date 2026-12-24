@@ -2,7 +2,7 @@ const fs=require('fs'), path=require('path'), base=path.resolve(__dirname,'../..
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/^\uFEFF/,'').replace(/\r/g,'')
 const S=require(base+'/syntax'),L=require(base+'/semantics'), W=require(base+'/lexicon'), D=new Map(W.map(w=>[w.word,w])), d=L.dictionary(W,{strict:true,mods:['logic','math','speech']})
 let lessons=[], exs=[],vocab=new Map(),fails=0
-function voc(l){return l.split(' ').map(k=>{let [a,w,z]=k.match(/^([a-z]+)(.+)$/);if(!D.has(w)&&!['na','ni','ne','nu'].includes(w))throw Error(w);if(!vocab.has(w))vocab.set(w,z);return [w,z]})}
+function voc(l){return l.split(' ').map(k=>{let [a,w,z]=k.match(/^([a-z]+)(.+)$/);if(!D.has(w)&&!['na','ni','ne','no','nu'].includes(w))throw Error(w);if(!vocab.has(w))vocab.set(w,z);return [w,z]})}
 function ex(lab,text,gloss,zh,n){
  const toks=text.match(/(?:[^ 「]|「[^」]*」)+/g),gs=gloss.split(' '),i=exs.length, alt=lab==='对话'||(lab==='参考'&&n===18),frag=lab==='片段'
  let mode='single',result

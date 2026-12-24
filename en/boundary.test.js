@@ -14,7 +14,7 @@ test('ne and sentence termination',()=>{
  for(const w of W) A.deepEqual(S.sentences(w.word+'newi'),[w.word,'wi']);
 });
 test('ne inside content and compound boundaries',()=>{
- for(const s of ['oNene','aNone','eNene','nuNeneiNeneo','「ne. NE」','nue wa ne. ne wa','peyanye','peyanwe','peyanwo'])
+ for(const s of ['oNene','aNone','eNene','noNene Neneo','「ne. NE」','nue wa ne. ne wa','peyanye','peyanwe','peyanwo'])
    A.deepEqual(S.sentences(s+' ne wi'),[s,'wi']);
  A.throws(()=>S.sentences('nue wa ne wane wi'));
  const str='wi poda na gatu liyu hoti. hoti biye.';

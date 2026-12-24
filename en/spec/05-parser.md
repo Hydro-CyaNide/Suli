@@ -39,7 +39,7 @@ Independent exclamation short forms retain terminal punctuation in S.sentences, 
 
 `S.parseDetails(source)` returns {ast,brackets}. ast is the same as `S.parse(source)`. brackets.prefix lists the starting positions of the ni brackets triggering sentence-initial brackets in order, and brackets.suffix lists the ending positions of the na brackets needing closing in reverse order from inside to outside. Positions are relative to the input segment, counted from zero using UTF-16. brackets.restored only fills in the grouping markers at both ends, preserving existing contractions, names, and citations. Filled na do not occupy original offsets. A bracket group starts from the first marker and ends at the triggering ni. For web, CLI, JSON, and word-by-word example data, the brackets array contains brackets arranged by sentence when there are omissions.
 
-**Text Transformation** S.spell's mode takes written or oral. S.frameOf(value,role,oral=true) accepts text, name, loan. In written mode, names are expanded to famo, and standardized spellings/loanwords can use nua「…」. In oral mode, the short form or common form is preferred. If the boundary markers for direct quotes are insufficient, the written quote is retained.
+**Text Transformation** S.spell's mode takes written or oral. S.frameOf(value,role,oral=true) accepts text, name, loan. In written mode, names are expanded to famo, and standardized spellings/loanwords can use nua「…」. Oral mode uses a short form for two nuclei and a no form for other adapted lengths if the value can be recovered exactly. A value containing spaces uses verbatim quotation. If the boundary markers for direct quotes are insufficient, the written quote is retained.
 
 ### 8.2　Machine-Readable Structure
 

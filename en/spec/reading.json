@@ -78,10 +78,10 @@
   },
   {
     "label": "multi-part name",
-    "source": "nuLumaiTomao pifi",
+    "source": "noLumaTomao pifi",
     "fragment": false,
     "type": "p",
-    "formula": "∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"Luma Toma\"), v1)))))"
+    "formula": "∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"LumaToma\"), v1)))))"
   },
   {
     "label": "bare numeral gives exact count",
@@ -176,17 +176,17 @@
   },
   {
     "label": "polysyllabic name",
-    "source": "nuMalikao pifi",
+    "source": "noMalikao pifi",
     "fragment": false,
     "type": "p",
     "formula": "∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"Malika\"), v1)))))"
   },
   {
     "label": "multi-part loan",
-    "source": "wi nuLumaiMalikaa yu",
+    "source": "wi noLumaMalikaa yu",
     "fragment": false,
     "type": "p",
-    "formula": "∃r1:e.(loan[\"Luma Malika\"](r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))"
+    "formula": "∃r1:e.(loan[\"LumaMalika\"](r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))"
   },
   {
     "label": "verbatim foreign text",
@@ -204,16 +204,16 @@
   },
   {
     "label": "Luma eats sushi",
-    "source": "oLuma lufu na aSusi tomi ni",
+    "source": "oLuma lufu na aSushi tomi ni",
     "fragment": false,
     "type": "p",
-    "formula": "∃x1:e.((∃r1:e.(loan[\"Susi\"](r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1))))"
+    "formula": "∃x1:e.((∃r1:e.(loan[\"Sushi\"](r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1))))"
   },
   {
     "label": "two loans",
-    "source": "oLuma aSuki na aSusi fagi ni",
+    "source": "oLuma aSuki na aSushi fagi ni",
     "fragment": false,
     "type": "p",
-    "formula": "(card({x1 | (∃r1:e.(loan[\"Susi\"](r1, x1)) ∧ ∃r2:e.(loan[\"Suki\"](r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1)))}) = 2)"
+    "formula": "(card({x1 | (∃r1:e.(loan[\"Sushi\"](r1, x1)) ∧ ∃r2:e.(loan[\"Suki\"](r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1)))}) = 2)"
   }
 ]

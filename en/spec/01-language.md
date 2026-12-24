@@ -32,18 +32,18 @@ Starting from the first sentence. wi and yu provide two objects, and poda means 
 
 ### 1.1　Phonemes and Pronunciation
 
-Suli /ˈsu.li/. Five vowels a e i o u, fourteen consonants p b t d k g m n s f h l w y. There is no lexical tone or vowel length opposition. Each vowel takes its own beat. The first vowel of a content word is stressed. Group boundary particles are usually lightly pronounced. Unstressed vowels retain their quality.
+Suli /ˈsu.li/. The native inventory has five vowels a e i o u, fourteen consonants p b t d k g m n s f h l w y. There is no lexical tone or vowel length opposition. In native words each vowel takes one beat. The first vowel of a content word is stressed. Group boundary particles are usually lightly pronounced. Unstressed vowels retain their quality.
 
 | Part or Category | Letter | Pronunciation |
 |---|---|---|
 | Plosive | p b · t d · k g | Three groups distinguish voiced/voiceless. Aspiration strength of voiceless sounds is variable |
 | Nasal | m n | Bilabial and alveolar nasal sounds |
 | Fricative | s f h | s can be slightly palatalized before i. H retains discernible airflow |
-| Flowing sound | l | Realization of the alveolar flap [ɾ], without a separate /r/ phoneme |
+| Liquid | l | A tap [ɾ] is possible. Native roots have no separate r. |
 | Near sound | w y | [w], [j], not taking *wu*, *yi* |
 | Vowel | a e i o u | e, o can optionally be realized as [ɛ], [ɔ], maintaining distinction from i, u |
 
-A single root is composed of an open syllable. Compound boundaries allow n to precede any consonant. Adjacent vowels are counted separately for syllables. In speech, boundaries can be marked by a brief pause or a slight glottal stop. Tone does not determine grouping. Sentence endings can be marked by a pause, a sentence boundary marker *ne*, or punctuation. Standard spelling only uses the letters above. Pronunciation variations do not automatically become separate spellings.
+Native roots consist of open syllables. In compounds and adapted forms, n before a consonant can be [n], [ŋ] or [ɲ]. Always write n, as in oShanhai. Keep nm distinct from mm. In native words adjacent vowels take separate beats. In speech, boundaries can be marked by a brief pause or a slight glottal stop. Tone does not determine grouping. Sentence endings can be marked by a pause, a sentence boundary marker *ne*, or punctuation. Native words use only the letters above. Pronunciation variations do not automatically become separate spellings.
 
 ### 1.2　Roots, Structure Markers, and Combination
 
@@ -62,7 +62,7 @@ Boundary ::= ne
 Pair    ::= Word Link Word
 ~~~
 
-There are 68 CV combinations. Long roots allow for 55 × 63 = 3,465 combinations, plus 8 short roots, totaling 3,473 phonologically valid root forms. The available forms may differ from the number of registered words. The form itself does not determine the word class, type, or module. Commonly used short roots are prioritized for high-frequency references and various compound constructions. The eight short roots are *wi* (I), *yu* (you), *ye* (person), *wa* (place), *yo* (room), *ya* (tool), *we* (machine), and *wo* (water). Besides structural position, n does not function as the initial consonant of a regular root. *ne* marks a sentence boundary; *no* has not been assigned an independent function.
+There are 68 CV combinations. Long roots allow for 55 × 63 = 3,465 combinations, plus 8 short roots, totaling 3,473 phonologically valid root forms. The available forms may differ from the number of registered words. The form itself does not determine the word class, type, or module. Commonly used short roots are prioritized for high-frequency references and various compound constructions. The eight short roots are *wi* (I), *yu* (you), *ye* (person), *wa* (place), *yo* (room), *ya* (tool), *we* (machine), and *wo* (water). Besides structural position, n does not function as the initial consonant of a regular root. *ne* marks a sentence boundary. *no* introduces an adapted long form and *nu* introduces verbatim material.
 
 Laughter exclamations use *haha*. Stating that someone is laughing uses *lafi*. Other forms following the vowel pattern hVhV, such as *hehe*, *hihi*, *hoho*, *huhu*, are retained, but the dictionary temporarily does not accept registration of these independent word forms. Names, quotations, and explicitly borrowed words are unaffected.
 
@@ -82,7 +82,7 @@ Fixed compound meanings can be registered as a Word. The interpretation derived 
 
 ### 2.1　From Sound to Word
 
-Registered forms use lowercase. Ordinary words and markers allow mixed case, retaining the original spelling for text, names, and loanwords. Spaces can be inserted between complete word items. Do not split writing within content words or specialized short forms.
+Registered forms use lowercase. Ordinary words and markers allow mixed case, preserving the case of text, names and loans (see §2.3 for reading spaces). Spaces can be inserted between complete word items. Do not split writing within content words or specialized short forms.
 
 1. First, identify written citations and the marker strings of §2.3 at the word boundary. Their content does not trigger recursive tokenization.
 2. na, ni, and ne each take one beat. Encountering w or y reads a single root. Other legal ordinary initial sounds read two beats. If the root is followed by n plus a consonant, continue reading the next root. If it is n plus a vowel, return to a new word boundary.
@@ -139,15 +139,17 @@ The tree in parentheses displays the head at the beginning. The head itself can 
 
 | Content | Name Indexing | Borrowed as Content Word | Quoted Text |
 |---|---|---|---|
-| Two CVs in one segment | oLuma | aLuma | eLuma |
-| Arbitrary valid length | nuMalikao | nuMalikaa | nuMalikae |
-| Multiple segments | nuLumaiTomao | nuLumaiTomaa | nuLumaiTomae |
+| Two-beat short form | oAnna | aSushi | eShanhai |
+| One or more beats | noMalikao | noMalikaa | noMalikae |
+| Long form with a reading space | noHali Potao | noHali Potaa | noHali Potae |
 | Direct quotation | nuo wa New York wa | nua wa New York wa | nue wa New York wa |
 | Written quotation | nuo「New York」 | nua「New York」 | 「New York」 |
 
-- The short form reads exactly two CVs after the functional vowel, and does not require it to be a registered word, allowing n to start. The general form starts with nu, with each segment having 1 to 32 CVs, separated by an independent i, and ends with o, a, or e. A space is restored between segments. nuLumao is synonymous with oLuma. oLumaoToma is two items.
-- When nu is immediately followed by a functional vowel, the content is read literally. Written "..." is segmented by matching depth, and inner quotes are retained. The backslash only escapes backslashes and the two types of quotes. nue「...」 is synonymous with 「...」. Text can be empty, but names and borrowed words must have content.
-- Quotation marks use paired independent roots D. Remove one separating space before and after the starting D, and before and after the ending D. Keep the rest of the original text. The right side of the ending D must be a space, period, exclamation mark, or input end. A space must still be left when connecting with ne. Case does not participate in boundary matching. Automatic transcription selects one from the eight roots, avoiding the main text. If all are occupied, retain the written form. Direct quotation requires a pause and cannot reproduce all details such as sound to text or case.
+- An adapted form may start with a vowel or a consonant and must end in a nucleus. A nucleus takes one beat. Use a single vowel or a falling diphthong (ai, au, ei, eu, iu, oi, ou, ui). Separate nuclei with one or more consonants. Place y and w only directly before a nucleus, excluding yi and wu. Distinguish iu from yu and ui from wi. A final consonant can take e, as in aSporte.
+- Adapted forms also allow z [z], r (a trill, tap or approximant distinct from l), v [v], ts [ts], ch [tʃ], sh [ʃ] and j [dʒ]. Scan left to right, taking digraphs first. Write t-s or s-h to separate sounds, as in t-sh. The letter c occurs only in ch. Neither a hyphen nor a faint transition between consonants adds a beat. Keep nn distinct from n.
+- Read two full nuclei after a short-form marker. Thus oLumaibiye splits into oLumai biye. After no read one or more nuclei, ending at a bare o, a or e. Use a glottal stop after the prefix before an initial vowel, as in oAnna. Give the role vowel its own beat. A glottal stop helps separate identical vowels or a marker after i or u. In long forms a reading space may separate a nucleus from the next consonant group. Both noHali Potao and noHaliPotao give HaliPota. Use nuo「Hali Pota」 to keep the space.
+- When nu is immediately followed by a functional vowel, the content is read literally. Written 「…」 is delimited by matching pairs, with inner quotation marks preserved. The backslash only escapes backslashes and the two types of quotes. nue「...」 is synonymous with 「...」. Text can be empty, but names and borrowed words must have content.
+- In speech, choose a short root D absent from the content and repeat it as an independent delimiter. Remove one space after the first D and one before the last. Keep everything between them. The closing D requires whitespace, sentence punctuation or end of input on its right. Leave a space before ne. Delimiters ignore case. If all eight are taken, automatic transcription keeps the written quotation. Pause at the delimiters. Speech alone cannot convey every detail of spelling or case.
 - Text itself has type e. oLuma expands to na 「Luma」 famo ni and picks the unique referent in context under §3.4. bobe fusa eLuma asserts that this object is called Luma. bobe defo eLuma oSuli also specifies the language. lume quotes the exact words, pima is the property of being text and saba counts code points.
 - Borrowed words infer type by position within an independent symbol space. wi aLuma gets a unary property, wi aLuma yu gets a binary relation. Use mule or loto when explicitly taking a property or relation using a term key. The interpreter does not automatically translate, execute, or register citations.
 - mela is a property of apple, emela is its spelling. mela gaya takes the unique satisfier, mela huko constructs a set, and mela sila takes the property concept. moyu and kahe respectively objectify binary relations and propositional content.

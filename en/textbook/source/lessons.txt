@@ -3,7 +3,7 @@ On the day the post office opened, a cat hired Luma. The trainee mail carrier fo
 >Luma|Hola!|hello|Hello!
 >Luma|Wi poda yu.|I see you|I see you.
 >Cat’s thoughts|Yu poda wi.|you see I|You see me.
-Start with two beats|Tap the table once for each vowel. Give ho·la two taps, wi one, po·da two and yu one. The second sentence takes four taps. Stress the first beat of a content word. Keep the other vowels clear. Say Suli /ˈsu.li/.
+Start with two beats|Tap once per vowel in these native words. Give ho·la two taps, wi one, po·da two and yu one. The second sentence takes four taps. Stress the first beat of a content word. Keep the other vowels clear. Say Suli /ˈsu.li/.
 Who is speaking?|wi goes with the speaker, yu with the listener. Play Luma and say the second line to the cat. Now be the cat and read the third. Both describe Luma seeing the cat. Keep Luma as the speaker for the next exercise.
 = A paw print on the back|Put a finger on item two, poda. Look left. Who sees? Look right. What do they see? Replace one item and leave everything else alone. Luma is speaking throughout.
 >Luma|Wi poda gatu.|I see cat|I see a cat.
@@ -17,8 +17,8 @@ Toma, the young mechanic, came in with an old book. “His name’s Mito. He ste
 >Toma|Bobe fusa eMito.|this called text·Mito|This is called "Mito".
 >Luma|Bumo.|thanks|Thank you.
 Four words, three roles.|The dictionary gives the roles of dati in order. Giver, gift, recipient. Reserve position two for dati and fill the rest from left to right. Copying “give you a book” would make you the gift! The handover takes place. Whether the book comes back is a separate question.
-Read the sounds clearly.|Give a e i o u one beat each. You can open e and o slightly. Keep them distinct from i and u. In p/b, t/d and k/g, the first is voiceless and the second voiced. Feel the vibration for b d g. Use nasal m n, steady airflow for s f h and a light tap if you like for l. Say w and y as in we and yes [w], [j]. There is no wu or yi. Tone never changes the word.
-= For the cat, or for the word "cat"?|Adding 'o' to two consonant-vowel syllables refers to the person or thing the name points to. Adding 'e' with the same two beats refers to the name itself. oMito can carry mail, but eMito (this string of letters) cannot. bobe refers to what is nearby, and belo refers to what is far away.
+Read the sounds clearly.|In native words give a e i o u one beat each. You can open e and o slightly. Keep them distinct from i and u. In p/b, t/d and k/g, the first is voiceless and the second voiced. Feel the vibration for b d g. Use nasal m n, steady airflow for s f h and a light tap if you like for l. Say w and y as in we and yes [w], [j]. There is no wu or yi. Tone never changes the word.
+= For the cat, or for the word "cat"?|Putting o before a two-beat name refers to the person or thing the name points to. Adding 'e' with the same two beats refers to the name itself. oMito can carry mail, but eMito (this string of letters) cannot. bobe refers to what is nearby, and belo refers to what is far away.
 >Luma|Wi dati bobe oToma.|I give this name·Toma|I hand this to Toma.
 >Toma|oMito poda belo.|name·Mito see that|Mito saw that one.
 !dati(giver, gift, recipient)|In logic, every slot that needs to be filled is called an "argument slot." The relationship between the three slots is called a ternary relationship. A name counts as a complete item. The initial 'o' does not take a separate slot.
@@ -70,7 +70,7 @@ There is a faded sign under the binoculars. There are neither spaces nor picture
 >Unfused|Wi poda katanbuku.|I see dictionary|I see a dictionary.
 >Toma|Bobe ya.|this tool|This is a tool.
 You can tell the word boundary by listening.|Ordinary roots are formed by pairing consonants and vowels. Roots starting with w or y are pronounced in one beat: wa, we, wi, wo, ya, ye, yo, yu. Other ordinary roots are pronounced in two beats, and no 'n' is used as a consonant within the root. If 'n' is followed by a consonant, read the next root immediately. 'n' itself does not take up a beat.
-Look up the whole word.|kata is 'word', and buku is 'book'. Adding 'n' in the middle gives katanbuku, which the dictionary has registered with a fixed meaning. You cannot just see two roots and decide the exact meaning of the whole word. When 'n' is followed by a vowel, pay attention to na, ni, ne, and the nu we will learn later.
+Look up the whole word.|kata is 'word', and buku is 'book'. Adding 'n' in the middle gives katanbuku, which the dictionary has registered with a fixed meaning. You cannot just see two roots and decide the exact meaning of the whole word. When 'n' is followed by a vowel, pay attention to na, ni, ne, and later no and nu.
 = The parentheses can also be read as a vowel.|This only shortens a small group formed by two complete content words. If the first word ends in a, o, or u, add i in the middle. If it ends in e or i, add u. Adjacent vowels are read separately. In the contracted form, the second word is still the head, and it cannot be followed by a third word for further contraction, nor can it directly connect a name and a quotation.
 >Toma|Gatuitomi biye.|cat·link·some sleep|There is a cat sleeping.
 >Luma|Fuliutomi fula.|bird·link·some fly|There is a bird flying.
@@ -144,17 +144,17 @@ Six tags are enough for rotation|The six labels A to F are hoti, hofu, hoki, hos
 +After seeing a lamp, use 'A' to refer to it and say it is red.|Wi poda na lilu liyu hoti. Hoti pame.|I see open lamp introduce A A red|Keep both sentences in the same discourse. When changing to hofu, change both instances together.
 # The ship name read in reverse|Distinguishing names, texts, loanwords, and direct quotations|lume:quote_aloud pima:text saba:code_points bote:boat fafu:write powa:name
 The lost bookmark fell from Mito's mouth, and the back had reversed writing. Luma held it up to the mirror and read Mela. Toma brought an apple. Luma pointed to the harbor registry. The old mail ship, "Mela," also has this name.
->Roster|oMela bote.|name·Mela boat|Mela is a ship.
+>Roster|noMelao bote.|name·Mela boat|Mela is a ship.
 >Bookmark|Bobe fusa eMela.|this called text·Mela|This is called "Mela".
 >Luma|Wi lume 「Mela」.|I utter quote·Mela|I said "Mela".
-First, decide what you want.|mela is the property of an apple. oMela takes the object determined by the name in context, eMela takes four letters, aMela borrows this string of sounds as a content word, and the specific meaning must be agreed upon. The short form has exactly two beats. A name is not a profession or a species.
-Long names only take up one slot.|Longer or segmented names start with nu, with each segment having 1–32 valid syllables, and i represents a space between segments, while the ending o, e, or a determines the usage. For example, nuMelaiTomao refers to the referent of the name Mela Toma. If the spelling doesn't match the phonology, keep the original text directly.
-= Spaces in ship names|For verbatim writing, use paired "". Text can be written directly, or preceded by nue. Names and loanwords use nuo and nua respectively, followed by the quotation. For spoken quotes that don't use the same short root, use it as boundary markers at both ends. In the example, it is wa, with a space before and after.
+What does Mela mean here?|mela means “apple”. Both oMela and the longer noMelao on the register point to the ship. eMela gives the four letters, and aMela borrows the word with a meaning you agree on. The short form takes two beats after its marker.
+One ship, one slot|The next entry reads noHali Potao. Start at no and listen for the final o that marks a name. The space helps you read. The name is still HaliPota. Try oAnna with a brief catch in your throat between o and A. In oShanhai, ai takes one beat.
+= Spaces in ship names|To keep every space, put the original text inside 「 」. Use nuo for a name, nua for a loan, and nue or no prefix for text. In speech, choose a short root absent from the quote. Say it on both sides with a pause, as with wa below.
 >Register|nuo「Blue Star」 bote.|raw-name·Blue_Star boat|The one named Blue Star is a ship.
 >Spoken quote|Wi lume nue wa Mela wa.|I utter raw-start delimiter text delimiter|I said "Mela".
 !name → referent · quotation → text itself|If you throw a piece of paper with a ship's name into the water, what sinks might be the paper. You must separately determine the ship name, the object carrying the text, and the ship referred to by the name. Quotations retain their original form, and the words inside do not issue commands to the outer layer.
 ?Write the four letters “Mela” on paper. What should fill in for fafu?|eMela|oMela|1|What needs to be written is the text. oMela here refers to the boat itself.
-+Say “I see the Mela” in Luma's voice.|Wi poda oMela.|I see name·Mela|Prefix two syllables with o to pick out the boat. Try the full written name nuo「Mela」 instead.
++Say “I see the Mela” in Luma's voice.|Wi poda oMela.|I see name·Mela|Try noMelao or nuo「Mela」 for the same ship.
 # Which lamp is being fixed?|Describing the tool, location, and result in the same action.|sofo:repair meba:same_event fubu:using lokanya:key mumu:open gafi:box
 There are two identical copper boxes in the dry dock. Toma takes a key from his tool bag and asks Luma if it is the one from yesterday. She says it is the one from yesterday, but the one opened yesterday was the box on the right. Toma quietly moves the key to the left.
 >Toma|Wi mumu bobe.|I open this|I open this.

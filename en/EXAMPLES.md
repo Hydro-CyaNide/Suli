@@ -994,7 +994,7 @@ oLuma lume 「wi biye」
 lume°(famo°(Text("Luma")), Text("wi biye"))
 ∃r1:e.(lume(r1, ιv1:e.(∃r2:e.(famo(r2, Text("Luma"), v1))), Text("wi biye")))
 Written · na 「Luma」 famo ni lume 「wi biye」
-Spoken · oLuma lume nuwiibiyee
+Spoken · oLuma lume nue wa wi biye wa
 ~~~
 
 ### 106　The same passage with spoken delimiters
@@ -1005,7 +1005,7 @@ oLuma lume nue wa wi biye wa
 lume°(famo°(Text("Luma")), Text("wi biye"))
 ∃r1:e.(lume(r1, ιv1:e.(∃r2:e.(famo(r2, Text("Luma"), v1))), Text("wi biye")))
 Written · na 「Luma」 famo ni lume 「wi biye」
-Spoken · oLuma lume nuwiibiyee
+Spoken · oLuma lume nue wa wi biye wa
 ~~~
 
 ### 107　Nested quotation preserves internal punctuation
@@ -1611,26 +1611,26 @@ faga°(wi°, hefa°(λH1:N.(⟨(card({x1 | (gumi°(x1) ∧ H1(x1))}) = 1)⟩)))
 
 ## Words and combinations
 
-### 156　Luma eats sushi, borrowing Susi as a property
+### 156　Luma eats sushi, borrowing Sushi as a property
 
 ~~~text
-oLuma lufu na aSusi tomi ni
-(lufu (famo Text("Luma")) (tomi loan["Susi"]))
-∃x1:e.((loan["Susi"]°(x1) ∧ lufu°(famo°(Text("Luma")), x1)))
-∃x1:e.((∃r1:e.(loan["Susi"](r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(famo(r3, Text("Luma"), v1))), x1))))
-Written · na 「Luma」 famo ni lufu na nua「Susi」 tomi ni
-Spoken · oLuma lufu na aSusi tomi ni
+oLuma lufu na aSushi tomi ni
+(lufu (famo Text("Luma")) (tomi loan["Sushi"]))
+∃x1:e.((loan["Sushi"]°(x1) ∧ lufu°(famo°(Text("Luma")), x1)))
+∃x1:e.((∃r1:e.(loan["Sushi"](r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(famo(r3, Text("Luma"), v1))), x1))))
+Written · na 「Luma」 famo ni lufu na nua「Sushi」 tomi ni
+Spoken · oLuma lufu na aSushi tomi ni
 ~~~
 
 ### 157　Referent of a multi-part name
 
 ~~~text
-nuLumaiTomao pifi
-(pifi (famo Text("Luma Toma")))
-pifi°(famo°(Text("Luma Toma")))
-∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text("Luma Toma"), v1)))))
-Written · na 「Luma Toma」 famo ni pifi
-Spoken · nuLumaiTomao pifi
+noLuma Tomao pifi
+(pifi (famo Text("LumaToma")))
+pifi°(famo°(Text("LumaToma")))
+∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text("LumaToma"), v1)))))
+Written · na 「LumaToma」 famo ni pifi
+Spoken · noLumaTomao pifi
 ~~~
 
 ### 158　A contracted pair and an ordinary predication
@@ -1875,7 +1875,7 @@ na 「Luma」 famo ni lume 「biye duwo」
 lume°(famo°(Text("Luma")), Text("biye duwo"))
 ∃r1:e.(lume(r1, ιv1:e.(∃r2:e.(famo(r2, Text("Luma"), v1))), Text("biye duwo")))
 Written · na 「Luma」 famo ni lume 「biye duwo」
-Spoken · oLuma lume nubiyeiduwoe
+Spoken · oLuma lume nue wa biye duwo wa
 ~~~
 
 ### 189　Luma asks who is asleep

@@ -123,7 +123,19 @@ hoti lufu hofu.               那只猫吃那条鱼。
 
 说到交谈双方，单数用 wi、yu。打开交际模组后，hiwi 指我方，不含你。hiyu 把你也算进来。huyu 指你们。例如 hiwi poda huyu 表示“我们看见你们”。这些人称词随话轮取值，不需要先用 liyu 引入。
 
-## 6　区别原话和转述
+## 6　名字、原话与转述
+
+### 名字、借词与原文
+
+~~~text
+oAnna poda noMalikao.
+oAnna lufu na aSushi tomi.
+oAnna lume eShanhai.
+~~~
+
+安娜看见玛莉卡，吃寿司，说出“Shanhai”。两拍的词体把用途写在前面，o 取所指，a 借作实词，e 取文字。oAnna 的 o 和 A 之间读一个喉塞音。Shanhai 中的 ai 合一拍。任意长度都可用 no 开头，末尾标用途。长式里的分读空格不计入名字，保留原拼写可用 nuo「Anna Lee」。
+
+### 区别原话和转述
 
 ~~~text
 oLuma lume 「wi biye」

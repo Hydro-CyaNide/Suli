@@ -123,7 +123,19 @@ hoti lufu hofu. The cat eats the fish.
 
 Regarding the two parties in conversation, single number uses wi, yu. After opening the communication module, hiwi refers to me, excluding you. hiyu includes you. huyu refers to you (plural). For example, hiwi poda huyu means "We see you all". These personal pronouns take their value from the conversation turn and do not require prior introduction with liyu.
 
-## 6　Distinguishing direct speech and reported speech
+## 6　Names, quotations and reported speech
+
+### Names, loans and exact wording
+
+~~~text
+oAnna poda noMalikao.
+oAnna lufu na aSushi tomi.
+oAnna lume eShanhai.
+~~~
+
+Anna sees Malika, eats sushi and says “Shanhai”. With two beats, put the marker first. Use o for the referent, a to borrow a word and e for the text. In oAnna, put a glottal stop between o and A. In Shanhai, ai takes one beat. For any length, put no first and the marker last. Reading spaces in the long form do not enter the name. Use nuo「Anna Lee」 for the exact spelling.
+
+### Distinguishing direct speech and reported speech
 
 ~~~text
 oLuma lume 「wi biye」

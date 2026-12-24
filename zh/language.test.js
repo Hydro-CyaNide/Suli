@@ -9,16 +9,16 @@ test('短式、通式、相邻词与连续书写',()=>{
   for(const a of cv)for(const b of cv){
    const v=a+b,t=S.frameOf(v,role);
    A.equal(t,tag+v);
-   A.equal(S.tree(S.parse(t)),S.tree(S.parse('nu'+v+tag)));
-   const tokens=S.tokenize('na'+t+'nu'+a+'i'+b+tag+'winwoni');
+   A.equal(S.tree(S.parse(t)),S.tree(S.parse('no'+v+tag)));
+   const tokens=S.tokenize('na'+t+'no'+a+' '+b+tag+'winwoni');
    A.deepEqual(tokens.map(x=>x.kind),['particle',role,role,'word','particle']);
-   A.equal(tokens[2].value,a+' '+b);
+   A.equal(tokens[2].value,a+b);
   }
  }
  A.equal(S.tokenize('oLumaoToma').length,2);
- A.equal(S.tokenize('nuLumaiTomao')[0].value,'Luma Toma');
+ A.equal(S.tokenize('noLuma Tomao')[0].value,'LumaToma');
  A.equal(S.tree(S.parse('WIPODAYU。')),'(poda wi yu)');
- for(const v of ['oLu','nuMalika','nuLumaio','nuWuo','nuYio','nuo「」','nua「bad','nu','nu'+'la'.repeat(33)+'a'])
+ for(const v of ['oLu','noMalika','noWuo','noYio','nuo「」','nua「bad','nu','nuMalikao'])
   A.throws(()=>S.parse(v),SyntaxError);
 });
 test('引文边界、转义和不透明语篇',()=>{
@@ -36,7 +36,7 @@ test('词根复合与二项紧缩各自确定',()=>{
  A.deepEqual(S.tokenize('yanwe').map(x=>x.text),['yanwe']);
  A.equal(S.tree(S.parse('yeutehu')),'(tehu ye)');
  A.equal(S.tree(S.parse('gatuikayo')),S.tree(S.parse('na gatu kayo ni')));
- for(const x of ['gatuukayo','yeitehu','gatuikayoibiye','gatuioLuma','oLumaibiye','gatu n wi','nanini']) A.throws(()=>S.parse(x));
+ for(const x of ['gatuukayo','yeitehu','gatuikayoibiye','gatuioLuma','oLuma ibiye','gatu n wi','nanini']) A.throws(()=>S.parse(x));
  const local=L.dictionary([...words,{word:'yanwe',type:'N'}],{strict:true});
  A.equal(L.translate(S.parse('bobe yanwe'),local).compact,'yanwe°(bobe°)');
  for(const w of ['wiwi','na','ni','oLuma','eLuma','aLuma','nue','gatuikayo','yi','wu']) A.throws(()=>L.dictionary([{word:w,type:'e'}]));
@@ -60,4 +60,47 @@ test('话语、作用域与词义固定参照',()=>{
   A.equal(run(x.source,x.fragment??true).formula,x.formula,x.source);
  const levels=Object.values(require('./spec/levels.json'));
  A.deepEqual(Object.fromEntries(Object.entries(Object.groupBy(levels,x=>x)).map(([k,v])=>[k,v.length])),{基础:600,扩展:609,术语接口:2,特殊:326});
+});
+
+test('扩展音节核与连续词界',()=>{
+ const nuclei='a e i o u ai au ei eu iu oi ou ui'.split(' ');
+ for(const [role,tag] of Object.entries({name:'o',loan:'a',text:'e'})){
+  for(const a of nuclei)for(const b of nuclei){
+   for(const group of ['k','v','r','z','j','ts','sh','ch','t-s','s-h','t-sh','ts-h','str','nn','nm','nh','ng','ky','nw']){
+    if(group.endsWith('y')&&b.startsWith('i')||group.endsWith('w')&&b.startsWith('u'))continue;
+    const value=a+group+b, brief=tag+value, long='no'+value+tag;
+    A.equal(S.frameOf(value,role),brief);
+    A.equal(S.tree(S.parse(brief)),S.tree(S.parse(long)));
+    const ts=S.tokenize('winwo'+brief+long+'oAnna'+'yu');
+    A.deepEqual(ts.map(x=>x.value??x.text),['winwo',value,value,'Anna','yu']);
+   }
+   A.equal(S.frameOf(a,role),'no'+a+tag);
+  }
+ }
+ for(const v of ['Anna','Hanna','Ima','Ainu','Eva','Shanhai','Manga','Tokyo','Kyoto','Taipei','Sporte','Banke','Sushi','Kiuta','Kyuta','Kuita','Kwita','At-s-ha','Chaiya','Wawe','Zora']){
+  A.equal(S.frameOf(v,'name'),'o'+v);
+  A.equal(S.tokenize('o'+v)[0].value,v);
+ }
+ for(const v of ['Ai','Osaka','Kiyuta','Kuwita','Internete','la'.repeat(40)])
+   A.equal(S.frameOf(v,'name'),'no'+v+'o');
+ A.deepEqual(S.sentences('oAinuoEvanenoNene Neneonewi'),['oAinuoEva','noNene Neneo','wi']);
+ A.deepEqual(S.tokenize('oAinuoEva').map(t=>t.value),['Ainu','Eva']);
+ A.equal(S.tree(S.parse('oLumaibiye')),S.tree(S.parse('oLumai biye')));
+ A.equal(S.tokenize('noLumaio')[0].value,'Lumai');
+ for(const v of ['shai','chao','tsai','zora','krai','anna','s-hu','noAiO','japa'])A.ok(!S.isWord(v));
+});
+test('长式分段、原样空格和转写',()=>{
+ for(const [role,tag] of Object.entries({name:'o',loan:'a',text:'e'})){
+   const s='noHali Pota'+tag,t=S.tokenize(s)[0];
+   A.deepEqual([t.kind,t.text,t.value,t.end],[role,s,'HaliPota',s.length]);
+   A.equal(S.tree(S.parse(s)),S.tree(S.parse(s.replace(' ',''))));
+   for(const v of ['Hali Pota','HaliPota','Eva','A','S-hara','T-shai','New York','t-s','wa we wi wo ya ye yo yu','X','💡']){
+     const raw='nu'+tag+S.quoted(v),ast=S.parse(raw);
+     for(const mode of ['written','oral'])A.equal(S.tree(S.parse(S.spell(ast,false,mode))),S.tree(ast));
+     A.equal(S.tokenize(S.frameOf(v,role))[0].value,v);
+   }
+ }
+ A.deepEqual(S.records('noAnna\nTomaowine'),['noAnna','Tomaowine']);
+ for(const v of ['no','noo','noLuma','noLuma o','noLuma Io','noLuma\nTomao','oLu ma','oKia','oYiha','oWuha','oKyiha','oKwuhu','oYtra','oWyta','oYwa','oCana','oQana','oXana','oT-oma','oA--tsu','oA-tsu','oAtsu-','oShiia','oKuuwa','oKauita','nuLumaio','nuWoa','noAnnak','noKiiro','noMa-iho','noK-yao'])
+   A.throws(()=>S.parse(v),SyntaxError,v);
 });

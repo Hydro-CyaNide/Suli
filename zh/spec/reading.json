@@ -78,10 +78,10 @@
   },
   {
     "label": "多段专名",
-    "source": "nuLumaiTomao pifi",
+    "source": "noLumaTomao pifi",
     "fragment": false,
     "type": "p",
-    "formula": "∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"Luma Toma\"), v1)))))"
+    "formula": "∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"LumaToma\"), v1)))))"
   },
   {
     "label": "裸数恰好",
@@ -176,17 +176,17 @@
   },
   {
     "label": "多音节名字",
-    "source": "nuMalikao pifi",
+    "source": "noMalikao pifi",
     "fragment": false,
     "type": "p",
     "formula": "∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text(\"Malika\"), v1)))))"
   },
   {
     "label": "多段借词",
-    "source": "wi nuLumaiMalikaa yu",
+    "source": "wi noLumaMalikaa yu",
     "fragment": false,
     "type": "p",
-    "formula": "∃r1:e.(借[\"Luma Malika\"](r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))"
+    "formula": "∃r1:e.(借[\"LumaMalika\"](r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))"
   },
   {
     "label": "纯外语",
@@ -204,16 +204,16 @@
   },
   {
     "label": "露玛吃寿司",
-    "source": "oLuma lufu na aSusi tomi ni",
+    "source": "oLuma lufu na aSushi tomi ni",
     "fragment": false,
     "type": "p",
-    "formula": "∃x1:e.((∃r1:e.(借[\"Susi\"](r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1))))"
+    "formula": "∃x1:e.((∃r1:e.(借[\"Sushi\"](r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1))))"
   },
   {
     "label": "两个借词",
-    "source": "oLuma aSuki na aSusi fagi ni",
+    "source": "oLuma aSuki na aSushi fagi ni",
     "fragment": false,
     "type": "p",
-    "formula": "(card({x1 | (∃r1:e.(借[\"Susi\"](r1, x1)) ∧ ∃r2:e.(借[\"Suki\"](r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1)))}) = 2)"
+    "formula": "(card({x1 | (∃r1:e.(借[\"Sushi\"](r1, x1)) ∧ ∃r2:e.(借[\"Suki\"](r2, ιv1:e.(∃r3:e.(famo(r3, Text(\"Luma\"), v1))), x1)))}) = 2)"
   }
 ]

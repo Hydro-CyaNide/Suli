@@ -205,7 +205,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 <section id="guide" hidden>
   <div class="headline"><h1>Grammar</h1></div>
   <div class="grid">
-<details><summary>01　Sounds and boundaries</summary><p>Five vowels a e i o u. Fourteen consonants p b t d k g m n s f h l w y. Read w as [w] and y as [j]. Roots starting in w or y have one beat. Other roots have two. Within a compound, n joins roots.</p><code>wi poda yu　I see you</code></details>
+<details><summary>01　Sounds and boundaries</summary><p>Native words use five vowels a e i o u and fourteen consonants p b t d k g m n s f h l w y. Read w as [w] and y as [j]. Roots starting in w or y have one beat. Other roots have two. Within a compound, n joins roots.</p><code>wi poda yu　I see you</code></details>
     <details><summary>02　The second item is the head</summary><p>na opens a group and ni closes one. A lone item stands on its own. A B means B(A), and A B C means B(A,C). Apply the same rule inside each group. An unmatched ni collects all preceding top-level items of this sentence. It needs at least two, with another item to come. Final closing markers are optional.</p><code>wi poda yu ni febi　I have seen you before</code></details>
     <details><summary>03　Entities and relation instances</summary><p>e includes objects and relation instances. A saturated ordinary predicate describes an instance. fohi adds a property, meba attaches a relation, and gami exposes the instance for reference or counting.</p><code>na bobe mela ni fohi pabi　This was an apple yesterday</code></details>
     <details><summary>04　Propositional scope</summary><p>p is a proposition. goko negates it. migi marks possibility, lohu necessity. febi and gegu select a past or future time. Put instance modifiers inside these operators.</p><code>na yu biye ni migi　You may be asleep</code></details>
@@ -217,7 +217,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     <details><summary>10　Mathematics</summary><p>The second item remains the head. Add with sado, subtract with tayu, multiply with guge and divide with sidi. Group to specify order. U stands for e → e. sefi builds a function and mobe applies it.</p><code>na fagi sado kayo ni losa musa</code></details>
     <details><summary>Type inference</summary><p>An unregistered word gets a type at each occurrence. Every ordinary word has an implicit instance. Here kupo takes three entities to form a proposition. Clear Compact to see r.</p><code>wi kupo yu bobe</code></details>
     <details><summary>Quotation and names</summary><p>Text inside 「 」 is one entity. Line breaks and nesting are allowed. lume quotes, famo picks out a referent, fusa gives a name and defo also specifies a language. This works for people, places and languages.</p><code>oLuma pifi</code></details>
-<details><summary>Text and loans</summary><p>eLuma denotes text, oLuma its referent, and aLuma a loanword. Other lengths and multiple segments begin with nu and end with a role vowel. Use matching delimiters for verbatim speech.</p><code>oLuma lume 「wi biye」</code></details>
+<details><summary>Text and loans</summary><p>For two beats, put the marker first. oLuma picks out a referent, eLuma gives text and aLuma borrows a word. For any length use no and put the marker last. Adapted forms also allow z, r, v, ts, ch, sh and j. Quote verbatim to keep spaces and punctuation.</p><code>oAnna poda noMalikao.</code></details>
     <details><summary>Laughter and exclamations</summary><p>Haha! expresses laughter. Wi lafi. says “I laugh.” Short ha (amusement), a (surprise), ya (realization) and wa (admiration) need an immediate period or exclamation mark. Inside a sentence ya means tool and wa means place.</p><code>Ha! Wi lafi. Wa!</code></details>
     <details><summary>Possibility and necessity</summary><p>Use migi and lohu generally, bali and paku with an explicit basis, tafi and kafu for available information. The first of each pair expresses possibility, the second necessity.</p><code>na oLuma lofi ni bali na oToma biye</code></details>
     <details><summary>Indirect speech</summary><p>sewi takes a speaker and a proposition. somo adds an addressee. With speech enabled, wi and yu stay anchored to the root turn. fami and fahu refer to the reported speaker and listener.</p><code>na 「Luma」 famo ni somo na 「Toma」 famo ni na fami poda fahu</code></details>
@@ -262,7 +262,6 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   const C='ptkmnslbdgwyfh', V='aeiou', short=['wa','we','wi','wo','ya','ye','yo','yu'];
   const tags={o:'name',a:'loan',e:'text'};
   const cv=x=>x.length===2&&C.includes(x[0])&&V.includes(x[1])&&x!=='yi'&&x!=='wu';
-  const part=x=>x.length>0&&x.length<=64&&x.length%2===0&&/^[a-z]+$/i.test(x)&&x.toLowerCase().match(/../g).every(cv);
   function rootEnd(s,i) {
     const a=s.slice(i,i+2).toLowerCase(),b=s.slice(i+2,i+4).toLowerCase();
     if(short.includes(a))return i+2;
@@ -290,38 +289,74 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     }
     fail('Missing closing delimiter '+d,i);
   }
-  function literal(s,start,lines){
-    let i=start,tag,value;
-    if(s[start]==='「')return {kind:'text',...written(s,start)};
-    if(s.slice(start,start+2).toLowerCase()==='nu'){
-      i+=2;
-      if(tags[s[i]?.toLowerCase()]){
-        tag=s[i++].toLowerCase();
-        const q=opaque(s,i,lines);i=q.end;value=q.value;
-      }else{
-        const parts=[];
-        for(;;){
-          const a=i;
-          while(cv(s.slice(i,i+2).toLowerCase()))i+=2;
-          const p=s.slice(a,i);if(!part(p))fail('Each segment needs 1 to 32 legal CV units',a);
-          parts.push(p);
-          if(s[i]?.toLowerCase()!=='i')break;
-          i++;
-        }
-        value=parts.join(' ');tag=s[i++]?.toLowerCase();
-        if(!tags[tag])fail('Missing role vowel o, a or e',i-1);
+  // Scan only inside an adapted form. Native roots still use cv() and rootEnd().
+  const base='ptkmnslbdgfhzrvj', glides='yw', digraphs=['ts','sh','ch'];
+  const lower=(s,i)=>s[i]?.toLowerCase();
+  function clusterEnd(s,i){
+    for(;;){
+      const pair=s.slice(i,i+2).toLowerCase();
+      if(digraphs.includes(pair))i+=2;
+      else if(base.includes(lower(s,i)))i++;
+      else break;
+      // t-s and s-h block a digraph. In t-sh the next scan still reads sh.
+      if(s[i]==='-'){
+        const across=lower(s,i-1)+lower(s,i+1);
+        if(across!=='ts'&&across!=='sh')fail('Use a hyphen only between t and s or s and h',i);
+        i++;
       }
-    }else{
-      tag=s[i++].toLowerCase();value=s.slice(i,i+4);
-      if(value.length!==4||!part(value))fail('Short forms require exactly two complete syllables',i);
-      i+=4;
     }
-    if(tag!=='e'&&!value)fail('A name or loan cannot be empty',start);
-    return {kind:tags[tag],value,end:i};
+    if(glides.includes(lower(s,i))){
+      if(['yi','wu'].includes(s.slice(i,i+2).toLowerCase()))
+        fail('Use i or u in place of yi or wu',i);
+      i++;
+    }
+    return i;
+  }
+  function adapted(s,start,shortForm){
+    let i=start,count=0;
+    for(;;){
+      const nucleus=clusterEnd(s,i);
+      if(count&&nucleus===i)fail('A later syllable must start with a consonant',i);
+      const v=lower(s,nucleus);
+      if(!V.includes(v))fail('Expected a vowel nucleus. Put y or w directly before a vowel',nucleus);
+      i=nucleus+1;
+      const tail=lower(s,i);
+      if((tail==='i'||tail==='u')&&tail!==v)i++;
+      count++;
+      if(shortForm){
+        if(count===2)break;
+      }else{
+        // A bare role vowel after a nucleus closes the long form.
+        if(tags[lower(s,i)])break;
+        while(s[i]===' '||s[i]==='\t')i++;
+        if(i>=s.length||/[.。!！\r\n]/.test(s[i]))
+          fail('End the long form with o, a or e',i);
+      }
+    }
+    return {value:s.slice(start,i).replace(/[ \t]/g,''),end:i,count};
+  }
+  function literal(s,start,lines){
+    if(s[start]==='「')return {kind:'text',...written(s,start)};
+    const prefix=s.slice(start,start+2).toLowerCase();
+    let tag,body;
+    if(prefix==='nu'){
+      tag=lower(s,start+2);
+      if(!tags[tag])fail('Use nuo, nua or nue for verbatim material and no for adapted long forms',start);
+      body=opaque(s,start+3,lines);
+    }else if(prefix==='no'){
+      body=adapted(s,start+2,false);
+      tag=lower(s,body.end);
+      body.end++;
+    }else{
+      tag=lower(s,start);
+      body=adapted(s,start+1,true);
+    }
+    if(tag!=='e'&&!body.value)fail('A name or loan cannot be empty',start);
+    return {kind:tags[tag],value:body.value,end:body.end};
   }
   function token(s,start,lines){
     const a=s.slice(start,start+2).toLowerCase(),v=a[0];
-    if(v==='「'||tags[v]||a==='nu'){
+    if(v==='「'||tags[v]||a==='no'||a==='nu'){
       const q=literal(s,start,lines);
       return {...q,text:s.slice(start,q.end),start};
     }
@@ -429,8 +464,13 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   function frameOf(value,role='text',oral=true){
     const tag={text:'e',name:'o',loan:'a'}[role];
     if(!['text','name','loan'].includes(role)||!value&&role!=='text')throw Error('Invalid content or role');
-    const parts=value.split(' ');
-    if(oral&&parts.every(part))return value.length===4?tag+value:'nu'+parts.join('i')+tag;
+    // Select a compact form only if it round-trips the exact input.
+    if(oral&&/^[a-z-]+$/i.test(value)){
+      try{
+        const body=adapted(value+tag,0,false);
+        if(body.end===value.length)return body.count===2?tag+value:'no'+value+tag;
+      }catch(e){if(!(e instanceof SyntaxError))throw e;}
+    }
     if(oral){
       const taken=new Set(value.toLowerCase().split(/[\s.。!！]+/u)),d=short.find(x=>!taken.has(x));
       if(d)return 'nu'+tag+' '+d+' '+value+' '+d;
@@ -4749,8 +4789,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   ["A given number of members each meet a condition","gatu dela kayo na biye kitu ni","Quantification"],
   ["Participant totals for a relation","gatu dumo kayo lufu fisa fagi","Quantification"],
   ["Participants in one instance","gatu sosu kayo lufu fisa fagi","Quantification"],
-  ["Luma eats sushi, borrowing Susi as a property","oLuma lufu na aSusi tomi ni","Words and combinations"],
-  ["Referent of a multi-part name","nuLumaiTomao pifi","Words and combinations"],
+  ["Luma eats sushi, borrowing Sushi as a property","oLuma lufu na aSushi tomi ni","Words and combinations"],
+  ["Referent of a multi-part name","noLuma Tomao pifi","Words and combinations"],
   ["A contracted pair and an ordinary predication","gatuitomi biye","Words and combinations"],
   ["A cat eats a fish","gatu lufu fisa","Basics"],
   ["Cats eat fish, allowing exceptions","gatuigefa lufu fisa","Quantification"],

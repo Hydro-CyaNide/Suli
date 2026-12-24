@@ -994,7 +994,7 @@ oLuma lume 「wi biye」
 lume°(famo°(Text("Luma")), Text("wi biye"))
 ∃r1:e.(lume(r1, ιv1:e.(∃r2:e.(famo(r2, Text("Luma"), v1))), Text("wi biye")))
 书面　na 「Luma」 famo ni lume 「wi biye」
-口语　oLuma lume nuwiibiyee
+口语　oLuma lume nue wa wi biye wa
 ~~~
 
 ### 106　口语长引文 · 与上例相同
@@ -1005,7 +1005,7 @@ oLuma lume nue wa wi biye wa
 lume°(famo°(Text("Luma")), Text("wi biye"))
 ∃r1:e.(lume(r1, ιv1:e.(∃r2:e.(famo(r2, Text("Luma"), v1))), Text("wi biye")))
 书面　na 「Luma」 famo ni lume 「wi biye」
-口语　oLuma lume nuwiibiyee
+口语　oLuma lume nue wa wi biye wa
 ~~~
 
 ### 107　嵌套原话 · 保留内层引号与句号
@@ -1611,26 +1611,26 @@ faga°(wi°, hefa°(λH1:N.(⟨(card({x1 | (gumi°(x1) ∧ H1(x1))}) = 1)⟩)))
 
 ## 词汇与组合
 
-### 156　露玛吃寿司，借用性质 Susi
+### 156　露玛吃寿司，借用性质 Sushi
 
 ~~~text
-oLuma lufu na aSusi tomi ni
-(lufu (famo Text("Luma")) (tomi 借["Susi"]))
-∃x1:e.((借["Susi"]°(x1) ∧ lufu°(famo°(Text("Luma")), x1)))
-∃x1:e.((∃r1:e.(借["Susi"](r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(famo(r3, Text("Luma"), v1))), x1))))
-书面　na 「Luma」 famo ni lufu na nua「Susi」 tomi ni
-口语　oLuma lufu na aSusi tomi ni
+oLuma lufu na aSushi tomi ni
+(lufu (famo Text("Luma")) (tomi 借["Sushi"]))
+∃x1:e.((借["Sushi"]°(x1) ∧ lufu°(famo°(Text("Luma")), x1)))
+∃x1:e.((∃r1:e.(借["Sushi"](r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(famo(r3, Text("Luma"), v1))), x1))))
+书面　na 「Luma」 famo ni lufu na nua「Sushi」 tomi ni
+口语　oLuma lufu na aSushi tomi ni
 ~~~
 
 ### 157　多段名称的所指
 
 ~~~text
-nuLumaiTomao pifi
-(pifi (famo Text("Luma Toma")))
-pifi°(famo°(Text("Luma Toma")))
-∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text("Luma Toma"), v1)))))
-书面　na 「Luma Toma」 famo ni pifi
-口语　nuLumaiTomao pifi
+noLuma Tomao pifi
+(pifi (famo Text("LumaToma")))
+pifi°(famo°(Text("LumaToma")))
+∃r1:e.(pifi(r1, ιv1:e.(∃r2:e.(famo(r2, Text("LumaToma"), v1)))))
+书面　na 「LumaToma」 famo ni pifi
+口语　noLumaTomao pifi
 ~~~
 
 ### 158　两项紧缩和普通谓述
@@ -1875,7 +1875,7 @@ na 「Luma」 famo ni lume 「biye duwo」
 lume°(famo°(Text("Luma")), Text("biye duwo"))
 ∃r1:e.(lume(r1, ιv1:e.(∃r2:e.(famo(r2, Text("Luma"), v1))), Text("biye duwo")))
 书面　na 「Luma」 famo ni lume 「biye duwo」
-口语　oLuma lume nubiyeiduwoe
+口语　oLuma lume nue wa biye duwo wa
 ~~~
 
 ### 189　报告疑问 · 露玛问谁在睡觉

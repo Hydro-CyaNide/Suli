@@ -27,7 +27,6 @@
   const C='ptkmnslbdgwyfh', V='aeiou', short=['wa','we','wi','wo','ya','ye','yo','yu'];
   const tags={o:'name',a:'loan',e:'text'};
   const cv=x=>x.length===2&&C.includes(x[0])&&V.includes(x[1])&&x!=='yi'&&x!=='wu';
-  const part=x=>x.length>0&&x.length<=64&&x.length%2===0&&/^[a-z]+$/i.test(x)&&x.toLowerCase().match(/../g).every(cv);
   function rootEnd(s,i) {
     const a=s.slice(i,i+2).toLowerCase(),b=s.slice(i+2,i+4).toLowerCase();
     if(short.includes(a))return i+2;
@@ -55,38 +54,74 @@
     }
     fail('Missing closing delimiter '+d,i);
   }
-  function literal(s,start,lines){
-    let i=start,tag,value;
-    if(s[start]==='「')return {kind:'text',...written(s,start)};
-    if(s.slice(start,start+2).toLowerCase()==='nu'){
-      i+=2;
-      if(tags[s[i]?.toLowerCase()]){
-        tag=s[i++].toLowerCase();
-        const q=opaque(s,i,lines);i=q.end;value=q.value;
-      }else{
-        const parts=[];
-        for(;;){
-          const a=i;
-          while(cv(s.slice(i,i+2).toLowerCase()))i+=2;
-          const p=s.slice(a,i);if(!part(p))fail('Each segment needs 1 to 32 legal CV units',a);
-          parts.push(p);
-          if(s[i]?.toLowerCase()!=='i')break;
-          i++;
-        }
-        value=parts.join(' ');tag=s[i++]?.toLowerCase();
-        if(!tags[tag])fail('Missing role vowel o, a or e',i-1);
+  // Scan only inside an adapted form. Native roots still use cv() and rootEnd().
+  const base='ptkmnslbdgfhzrvj', glides='yw', digraphs=['ts','sh','ch'];
+  const lower=(s,i)=>s[i]?.toLowerCase();
+  function clusterEnd(s,i){
+    for(;;){
+      const pair=s.slice(i,i+2).toLowerCase();
+      if(digraphs.includes(pair))i+=2;
+      else if(base.includes(lower(s,i)))i++;
+      else break;
+      // t-s and s-h block a digraph. In t-sh the next scan still reads sh.
+      if(s[i]==='-'){
+        const across=lower(s,i-1)+lower(s,i+1);
+        if(across!=='ts'&&across!=='sh')fail('Use a hyphen only between t and s or s and h',i);
+        i++;
       }
-    }else{
-      tag=s[i++].toLowerCase();value=s.slice(i,i+4);
-      if(value.length!==4||!part(value))fail('Short forms require exactly two complete syllables',i);
-      i+=4;
     }
-    if(tag!=='e'&&!value)fail('A name or loan cannot be empty',start);
-    return {kind:tags[tag],value,end:i};
+    if(glides.includes(lower(s,i))){
+      if(['yi','wu'].includes(s.slice(i,i+2).toLowerCase()))
+        fail('Use i or u in place of yi or wu',i);
+      i++;
+    }
+    return i;
+  }
+  function adapted(s,start,shortForm){
+    let i=start,count=0;
+    for(;;){
+      const nucleus=clusterEnd(s,i);
+      if(count&&nucleus===i)fail('A later syllable must start with a consonant',i);
+      const v=lower(s,nucleus);
+      if(!V.includes(v))fail('Expected a vowel nucleus. Put y or w directly before a vowel',nucleus);
+      i=nucleus+1;
+      const tail=lower(s,i);
+      if((tail==='i'||tail==='u')&&tail!==v)i++;
+      count++;
+      if(shortForm){
+        if(count===2)break;
+      }else{
+        // A bare role vowel after a nucleus closes the long form.
+        if(tags[lower(s,i)])break;
+        while(s[i]===' '||s[i]==='\t')i++;
+        if(i>=s.length||/[.。!！\r\n]/.test(s[i]))
+          fail('End the long form with o, a or e',i);
+      }
+    }
+    return {value:s.slice(start,i).replace(/[ \t]/g,''),end:i,count};
+  }
+  function literal(s,start,lines){
+    if(s[start]==='「')return {kind:'text',...written(s,start)};
+    const prefix=s.slice(start,start+2).toLowerCase();
+    let tag,body;
+    if(prefix==='nu'){
+      tag=lower(s,start+2);
+      if(!tags[tag])fail('Use nuo, nua or nue for verbatim material and no for adapted long forms',start);
+      body=opaque(s,start+3,lines);
+    }else if(prefix==='no'){
+      body=adapted(s,start+2,false);
+      tag=lower(s,body.end);
+      body.end++;
+    }else{
+      tag=lower(s,start);
+      body=adapted(s,start+1,true);
+    }
+    if(tag!=='e'&&!body.value)fail('A name or loan cannot be empty',start);
+    return {kind:tags[tag],value:body.value,end:body.end};
   }
   function token(s,start,lines){
     const a=s.slice(start,start+2).toLowerCase(),v=a[0];
-    if(v==='「'||tags[v]||a==='nu'){
+    if(v==='「'||tags[v]||a==='no'||a==='nu'){
       const q=literal(s,start,lines);
       return {...q,text:s.slice(start,q.end),start};
     }
@@ -194,8 +229,13 @@
   function frameOf(value,role='text',oral=true){
     const tag={text:'e',name:'o',loan:'a'}[role];
     if(!['text','name','loan'].includes(role)||!value&&role!=='text')throw Error('Invalid content or role');
-    const parts=value.split(' ');
-    if(oral&&parts.every(part))return value.length===4?tag+value:'nu'+parts.join('i')+tag;
+    // Select a compact form only if it round-trips the exact input.
+    if(oral&&/^[a-z-]+$/i.test(value)){
+      try{
+        const body=adapted(value+tag,0,false);
+        if(body.end===value.length)return body.count===2?tag+value:'no'+value+tag;
+      }catch(e){if(!(e instanceof SyntaxError))throw e;}
+    }
     if(oral){
       const taken=new Set(value.toLowerCase().split(/[\s.。!！]+/u)),d=short.find(x=>!taken.has(x));
       if(d)return 'nu'+tag+' '+d+' '+value+' '+d;

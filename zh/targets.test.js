@@ -20,8 +20,8 @@ test('完整命题按槽补存在量词，性质片段和高阶参数不变',()=
  A.match(run('gatuitehu lufu fisa').compact,/^∀.*∃/);
  A.match(run('gatu lufu fisaitehu').compact,/^∃.*∀/);
  A.match(run('na gatu lufu fisa ni goko').compact,/^¬\(∃.*∃/);
- A.notDeepEqual(run('wi poda aSusi').logic,run('wi poda na aSusi tomi').logic);
- A.equal(run('wi poda aSusi').inferred[0].type,'e');
+ A.notDeepEqual(run('wi poda aSushi').logic,run('wi poda na aSushi tomi').logic);
+ A.equal(run('wi poda aSushi').inferred[0].type,'e');
 });
 test('类指与存在、全称、过半和整句习惯的结构均不同',()=>{
  const gen=run('gatuigefa lufu fisa');

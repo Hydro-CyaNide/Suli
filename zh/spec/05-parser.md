@@ -38,7 +38,7 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 
 `S.parseDetails(source)` 返回 {ast,brackets}。ast 与 `S.parse(source)` 相同。brackets.prefix 依次列出触发句首回括的 ni 起点，brackets.suffix 按从内向外的闭合次序列出在句末补闭的 na 起点。位置均相对于输入分句，按 UTF-16 从零计。brackets.restored 只补两端的分组标记，保留原有的紧缩、名字和引文。补出的 na 不占用原文偏移。回括组从首个记号开始，到触发的 ni 结束。网页、CLI 的 JSON 和逐词用例数据在有省略时包含按句排列的 brackets 数组。
 
-**文本转换**　S.spell 的 mode 取 written 或 oral。S.frameOf(value,role,oral=true) 接受 text、name、loan。书写模式把名称展开为 famo，规范拼写借词可用 nua「…」。口语模式优先选择短式或通式。原样引文界标不足时保留书面引文。
+**文本转换**　S.spell 的 mode 取 written 或 oral。S.frameOf(value,role,oral=true) 接受 text、name、loan。书写模式把名称展开为 famo，规范拼写借词可用 nua「…」。口语模式在能逐字还原时优先使用两拍短式，其余合音系的词体用 no 长式。值中实际含有空格时走原样引用。原样引文界标不足时保留书面引文。
 
 ### 8.2　可机读结构
 
