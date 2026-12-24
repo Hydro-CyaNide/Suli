@@ -2503,3 +2503,60 @@ wi poda hulu
 ∃x1:e.((hulu°(x1) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃r1:e.(hulu(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))
 ~~~
+
+## 多项性质
+
+### 247　漂亮的黑猫吃黄色的小鱼
+
+~~~text
+gatu beke kuma desu ni lufu na fisa beke gelo tila
+补全分组　na gatu beke kuma desu ni lufu na fisa beke gelo tila ni
+(lufu (beke gatu kuma desu) (beke fisa gelo tila))
+语义输入　(lufu (tomi (beke (beke gatu kuma) desu)) (tomi (beke (beke fisa gelo) tila)))
+∃x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) ∧ ∃x2:e.((((fisa°(x2) ∧ gelo°(x2)) ∧ tila°(x2)) ∧ lufu°(x1, x2)))))
+∃x1:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) ∧ ∃x2:e.((((∃r4:e.(fisa(r4, x2)) ∧ ∃r5:e.(gelo(r5, x2))) ∧ ∃r6:e.(tila(r6, x2))) ∧ ∃r7:e.(lufu(r7, x1, x2))))))
+~~~
+
+### 248　有只黑猫在睡觉，二项用 beke
+
+~~~text
+gatu beke kuma ni biye
+补全分组　na gatu beke kuma ni biye
+(biye (beke gatu kuma))
+语义输入　(biye (tomi (beke gatu kuma)))
+∃x1:e.(((gatu°(x1) ∧ kuma°(x1)) ∧ biye°(x1)))
+∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(biye(r3, x1))))
+~~~
+
+### 249　有只黑猫在睡觉，二项用 fupe
+
+~~~text
+gatu fupe kuma ni biye
+补全分组　na gatu fupe kuma ni biye
+(biye (fupe gatu kuma))
+语义输入　(biye (tomi (fupe gatu kuma)))
+∃x1:e.(((gatu°(x1) ∧ kuma°(x1)) ∧ biye°(x1)))
+∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(biye(r3, x1))))
+~~~
+
+### 250　我看见的漂亮黑猫中有一只在睡觉
+
+~~~text
+gatu beke kuma desu na wi poda ni ni biye
+补全分组　na gatu beke kuma desu na wi poda ni ni biye
+(biye (beke gatu kuma desu (poda wi)))
+语义输入　(biye (tomi (beke (beke (beke gatu kuma) desu) (poda wi))))
+∃x1:e.(((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) ∧ poda°(wi°, x1)) ∧ biye°(x1)))
+∃x1:e.(((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) ∧ ∃r4:e.(poda(r4, ιv1:e.(∃r5:e.(wi(r5, v1))), x1))) ∧ ∃r6:e.(biye(r6, x1))))
+~~~
+
+### 251　每只漂亮的黑猫都在睡觉
+
+~~~text
+gatu beke kuma desu ni tehu biye
+补全分组　na gatu beke kuma desu ni tehu biye
+(tehu (beke gatu kuma desu) biye)
+语义输入　(tehu (beke (beke gatu kuma) desu) biye)
+∀x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) → biye°(x1)))
+∀x1:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) → ∃r4:e.(biye(r4, x1))))
+~~~

@@ -1,13 +1,15 @@
-@ Can a cat represent all cats?|Class reference, universal quantification, and counting|gefa:generic dumo:count_both sosu:one_instance
-Writing “cat eats fish” in an encyclopedia and writing it in a witness report are talking about two different things. First, find out from the context whether what is needed is a single instance of a fact, a typical characteristic of a class of things, or a universal assertion without exception.
->Witness|Gatu lufu fisa.|cat eat fish|There is a cat eating a fish.
->Encyclopedia|Gatuigefa lufu fisa.|cat·link·generic eat fish|Cats generally eat fish.
+@ Can one cat stand for all cats?|Properties, generalizations and counts|gefa:generic dumo:count_both sosu:one_instance beke:all_properties kuma:black desu:beautiful gelo:yellow tila:small
+Mito is eating on the pier. Luma adds details to her log.
+>Witness|Gatu lufu fisa.|cat eat fish|A cat eats a fish.
+>Details|Gatu beke kuma desu ni lufu na fisa beke gelo tila.|cat all black beautiful close eat open fish all yellow small|A beautiful black cat eats a small yellow fish.
+~Use beke to join two or more properties of one thing. Both gatu fupe kuma and gatu beke kuma describe a black cat. Use beke to add desu. The ni closes the cat group and na opens the fish group.
+>Habit|Gatuigefa lufu fisa.|cat·link·generic eat fish|Cats generally eat fish.
 >Universal|Gatuitehu lufu fisa.|cat·link·all eat fish|Every cat in the relevant group eats fish.
-~gefa allows exceptions, and is not equivalent to the strict majority of fuyu. tehu needs to check each one individually. Let's change the question: how many cats and how many fish are there, respectively?
->Per cat|Gatuikayo lufu fisaifagi.|cat·link·3 eat fish·link·2|Exactly three cats each ate exactly two fish. Fish can overlap.
->Distinct totals|Gatu dumo kayo lufu fisa fagi.|cat count-both three eat fish two|There are a total of three cats involved in the eating relationship, and two fish in total.
-~The second way of saying it does not require every cat to eat two fish. If we change dumo to sosu, it requires counting both ends within the same relationship instance. The model must allow for such common instances.
-!Try drawing three cats and two fish. A eats the first one, B eats the second one, and C eats both. Which counting method is valid?|Counting distinct participants on each side works. Only C meets the condition for each cat separately, so there are fewer than three qualifying cats.
+~gefa allows exceptions. With tehu, check each cat. Now count the cats and fish.
+>Per cat|Gatuikayo lufu fisaifagi.|cat·link·3 eat fish·link·2|Exactly three cats each eat exactly two fish. They may share fish.
+>Totals|Gatu dumo kayo lufu fisa fagi.|cat count-both three eat fish two|Three cats and two fish take part in total.
+~dumo counts distinct participants on each side. With sosu, count both sides within one eating event.
+!A eats the first fish, B the second, and C both. Which count holds?|The totals hold. Only C eats exactly two fish.
 @ Who saw himself|Binding, scope, and position are interchangeable|puti:love fuge:student dofi:own
 Replace names with labels that can vary under a quantifier. Both occurrences of A below get their referent from one binder. To use B instead, first supply a binder for B.
 >Same person|Ye tehu na hoti tete na hoti puti hoti.|person every open A bind open A love A|Everyone loves himself.

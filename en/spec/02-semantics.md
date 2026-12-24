@@ -54,6 +54,18 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    expected e, received Q, grou
 
 Check each slot in order. A match gives ordinary application. Missing arguments leave a partial application. Lift a quantifier in an e slot only if the remaining signature of the group is exactly [p]. Nest quantifiers in argument order, with the first outermost. Lifting never crosses an already formed inner proposition. Use `tife` or `tete` to reorder explicitly. The metalanguage requires exact declared types with no automatic lifting. See §3.4 for the separate instance-slot conversion.
 
+**Combining properties with beke**　In a group headed by beke, the first item and every item after the head must be properties of type N. Supply at least two properties. The result is itself an N. Close the group before applying it to an entity or quantifying over it.
+
+~~~text
+P₁ beke P₂ … Pₙ     n ≥ 2
+λx:e. (P₁(x) ∧ P₂(x) ∧ … ∧ Pₙ(x))
+gatu beke kuma desu  ≡  na gatu fupe kuma ni fupe desu
+~~~
+
+The dictionary records the binary step `intersectMany` (N>N>N). The parser folds the arguments of this group from left to right before processing outer entity slots. With logic enabled each step means the same as fupe. With logic disabled the grouping and types remain, with an ordinary lexical interpretation. A property may itself be a group. In `gatu beke kuma na wi poda`, the black cat is one I see. Bare `poda` is a binary relation R and still needs one argument to become an N.
+
+Compare the property `gatu beke kuma desu` with the proposition `gatu fupe kuma desu`. In the latter, desu occupies the entity slot and triggers existential quantification. To attribute several properties to a particular object, write `bobe na gatu beke kuma desu`.
+
 **Property on Entity Position** When the signature of the head word or phrase is known, and this group yields exactly p, if the position of e is actually given N, first fill the original position with `tomi`. It has the same scope as an explicit existence quantifier. Only quantification is filled here, not empty arguments. This conversion is not performed for positions that are themselves N or Q. Borrowed words of unspecified type are still inferred based on their appearance position. Compare `wi poda aSushi` (borrowed entity) and `wi poda na aSushi tomi` (using the borrowed word as a property). Check by semantic type. This does not exclude adjectives or complex properties. For example, `biga lufu fisa` means some big thing eats fish, without providing a restriction on the cat.
 
 **Target Position** A binary relation can be registered in the dictionary as `target`. For example, `hiso` draws a subject, `kimi` searches for, `puha` needs, `faga` designs, `hawi` wants, `kobuntuha` imagines, and `hubankimi` searches online. The second item can provide the target description. The same quantified phrase is used in the ordinary entity position to count objects in the current evaluation domain. When used in the target position, it counts objects in the description. The given `e` is passed directly, so it can specify a physical object, a prototype, or an already encapsulated description.
@@ -125,7 +137,7 @@ na na wi koti bobe ni meba fubu belo ni meba fudo kowa
 fubu°(r,z) ≡ ∃s fubu(s,r,z)
 ~~~
 
-The same r can attach any relation repeatedly. The property intersection fupe only shares the core object. Ordinary conjunction, negation, modality, equality, and already closed complex propositions do not have a single instance. modify can pass through quantifiers that implement mapBody into the main predicate, and the restriction domain remains unchanged. expose requires a directly describable, and when counting events, it extracts first inside the quantifier. with and outer retain describe, asInstance, and mapBody when possible, and the explanatory context modified by addition is still the outer one. To talk about propositions, properties, or relations themselves, use the corresponding concept word. To talk about an occurrence, use the reporting relation in §6.
+The same r can attach any relation repeatedly. Properties joined by fupe or beke share only the entity. Ordinary conjunction, negation, modality, equality, and already closed complex propositions do not have a single instance. modify can pass through quantifiers that implement mapBody into the main predicate, and the restriction domain remains unchanged. expose requires a directly describable, and when counting events, it extracts first inside the quantifier. with and outer retain describe, asInstance, and mapBody when possible, and the explanatory context modified by addition is still the outer one. To talk about propositions, properties, or relations themselves, use the corresponding concept word. To talk about an occurrence, use the reporting relation in §6.
 
 ## 4　Logic, Quantification, Binding, and Dynamic Semantics
 

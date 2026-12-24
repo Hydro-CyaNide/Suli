@@ -332,6 +332,13 @@
     "gloss": "satisfy both properties"
   },
   {
+    "word": "beke",
+    "type": "N>N>N",
+    "op": "intersectMany",
+    "group": "Operations on properties and relations",
+    "gloss": "Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe."
+  },
+  {
     "word": "tife",
     "type": "R>R",
     "op": "flip",

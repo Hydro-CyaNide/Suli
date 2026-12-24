@@ -121,7 +121,7 @@ h1,.plate h1{font-size:27px}.plate .hero{margin:0 -5vw 17px}.plate .lead{font-si
  :is(#b21,#b24) .rule{height:25px}
  :is(#b21,#b24) .strip{margin-bottom:8px}
  .extra p{margin:4px 0}
- #x3 .ex{padding-top:4px;padding-bottom:4px}
+ #x1 .ex,#x3 .ex{padding-top:4px;padding-bottom:4px}
  #x3 .note{margin-top:7px}
  #case h3{margin-top:7px}
 }

@@ -49,6 +49,17 @@ wi poda yu ni sala na yu poda wi
 
 长句也可以保留开头的 na 来提示听者。想检查分组，可展开“解析细节”对照补全形式。要把输入改写为完整的规范形式，选择“书写工具”里的“规范书写”。
 
+### 同一只猫，几个性质
+
+`gatu fupe kuma` 和 `gatu beke kuma` 都表示黑猫。要再加一个条件，把 beke 留在第二项，直接接上 desu（美）。
+
+~~~text
+gatu beke kuma desu ni biye
+gatu beke kuma desu ni lufu na fisa beke gelo tila
+~~~
+
+第一句说有只漂亮的黑猫在睡觉。第二句说有只漂亮的黑猫吃黄色的小鱼。ni 收起对猫的描述，na 开始对鱼的描述。gelo 和 tila 说明这条鱼又黄又小。把第一句的 biye 换成 tehu biye，就成了“每只漂亮的黑猫都在睡觉”。
+
 ## 3　看懂量词的范围
 
 ~~~text

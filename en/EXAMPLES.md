@@ -2503,3 +2503,60 @@ Semantic input · (poda wi (tomi hulu))
 ∃x1:e.((hulu°(x1) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃r1:e.(hulu(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))
 ~~~
+
+## Combining properties
+
+### 247　A beautiful black cat eats a small yellow fish
+
+~~~text
+gatu beke kuma desu ni lufu na fisa beke gelo tila
+Restored groups · na gatu beke kuma desu ni lufu na fisa beke gelo tila ni
+(lufu (beke gatu kuma desu) (beke fisa gelo tila))
+Semantic input · (lufu (tomi (beke (beke gatu kuma) desu)) (tomi (beke (beke fisa gelo) tila)))
+∃x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) ∧ ∃x2:e.((((fisa°(x2) ∧ gelo°(x2)) ∧ tila°(x2)) ∧ lufu°(x1, x2)))))
+∃x1:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) ∧ ∃x2:e.((((∃r4:e.(fisa(r4, x2)) ∧ ∃r5:e.(gelo(r5, x2))) ∧ ∃r6:e.(tila(r6, x2))) ∧ ∃r7:e.(lufu(r7, x1, x2))))))
+~~~
+
+### 248　A black cat is asleep with two properties joined by beke
+
+~~~text
+gatu beke kuma ni biye
+Restored groups · na gatu beke kuma ni biye
+(biye (beke gatu kuma))
+Semantic input · (biye (tomi (beke gatu kuma)))
+∃x1:e.(((gatu°(x1) ∧ kuma°(x1)) ∧ biye°(x1)))
+∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(biye(r3, x1))))
+~~~
+
+### 249　A black cat is asleep with the same properties joined by fupe
+
+~~~text
+gatu fupe kuma ni biye
+Restored groups · na gatu fupe kuma ni biye
+(biye (fupe gatu kuma))
+Semantic input · (biye (tomi (fupe gatu kuma)))
+∃x1:e.(((gatu°(x1) ∧ kuma°(x1)) ∧ biye°(x1)))
+∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(biye(r3, x1))))
+~~~
+
+### 250　A beautiful black cat I see is asleep
+
+~~~text
+gatu beke kuma desu na wi poda ni ni biye
+Restored groups · na gatu beke kuma desu na wi poda ni ni biye
+(biye (beke gatu kuma desu (poda wi)))
+Semantic input · (biye (tomi (beke (beke (beke gatu kuma) desu) (poda wi))))
+∃x1:e.(((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) ∧ poda°(wi°, x1)) ∧ biye°(x1)))
+∃x1:e.(((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) ∧ ∃r4:e.(poda(r4, ιv1:e.(∃r5:e.(wi(r5, v1))), x1))) ∧ ∃r6:e.(biye(r6, x1))))
+~~~
+
+### 251　Every beautiful black cat is asleep
+
+~~~text
+gatu beke kuma desu ni tehu biye
+Restored groups · na gatu beke kuma desu ni tehu biye
+(tehu (beke gatu kuma desu) biye)
+Semantic input · (tehu (beke (beke gatu kuma) desu) biye)
+∀x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) → biye°(x1)))
+∀x1:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) → ∃r4:e.(biye(r4, x1))))
+~~~

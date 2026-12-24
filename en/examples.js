@@ -251,7 +251,12 @@
   ["I see a wall","wi poda kabe","Everyday phrases"],
   ["A book is heavy","buku hebi","Everyday phrases"],
   ["I hear the wind","wi gumo huwa","Everyday phrases"],
-  ["I see a leaf","wi poda hulu","Everyday phrases"]
+  ["I see a leaf","wi poda hulu","Everyday phrases"],
+  ["A beautiful black cat eats a small yellow fish","gatu beke kuma desu ni lufu na fisa beke gelo tila","Combining properties"],
+  ["A black cat is asleep with two properties joined by beke","gatu beke kuma ni biye","Combining properties"],
+  ["A black cat is asleep with the same properties joined by fupe","gatu fupe kuma ni biye","Combining properties"],
+  ["A beautiful black cat I see is asleep","gatu beke kuma desu na wi poda ni ni biye","Combining properties"],
+  ["Every beautiful black cat is asleep","gatu beke kuma desu ni tehu biye","Combining properties"]
  ];
  if(typeof module==='object') module.exports=examples;
  else root.SuliExamples=examples;

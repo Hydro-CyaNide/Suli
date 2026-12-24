@@ -133,3 +133,9 @@ h1,.plate h1{font-size:27px}.plate .hero{margin:0 -5vw 17px}.plate .lead{font-si
 #dialogTitle{font-size:14px;max-width:85%}
 @media print{.page{break-inside:avoid}}
 
+@media print,screen and (min-width:717px){
+ #use .block p{line-height:1.51}
+ #x1 .ex{padding-block:3px}
+ #x1 p{line-height:1.45;margin-block:2px}
+ #x1 .note{padding-block:8px}
+}

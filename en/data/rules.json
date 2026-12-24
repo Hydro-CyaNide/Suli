@@ -338,6 +338,25 @@
     "definition": "and($1($3),$2($3))"
   },
   {
+    "id": "intersectMany",
+    "type": "N>N>N",
+    "flat": [
+      "N",
+      "N",
+      "e",
+      "p"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "beke"
+    ],
+    "kind": "expand",
+    "definition": "intersect($1,$2,$3)"
+  },
+  {
     "id": "flip",
     "type": "R>R",
     "flat": [

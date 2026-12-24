@@ -215,6 +215,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     <details><summary>08　Tense, aspect and modality</summary><p>Build the event first, then add dofu for ongoing action, febi for the past or luma for hearsay, from the inside out. meba seda attaches a duration to one instance.</p><code>na na wi mamo ni dofu ni febi</code></details>
     <details><summary>09　Numerals</summary><p>Read 0–9 as lata, tame, fagi, kayo, sahu, musa, buwe, sumi, lugo, dulu. lali joins digits. bepa inserts a decimal point. Turn on math for numeric display.</p><code>kayo bepa na lata lali musa　3.05</code></details>
     <details><summary>10　Mathematics</summary><p>The second item remains the head. Add with sado, subtract with tayu, multiply with guge and divide with sidi. Group to specify order. U stands for e → e. sefi builds a function and mobe applies it.</p><code>na fagi sado kayo ni losa musa</code></details>
+    <details><summary>Several properties of one entity</summary><p>Put beke second. In gatu beke kuma desu, one cat is both black and beautiful. Close the group with ni to use it as the subject. With two properties you can also use fupe.</p><code>gatu beke kuma desu ni lufu na fisa beke gelo tila</code></details>
     <details><summary>Type inference</summary><p>An unregistered word gets a type at each occurrence. Every ordinary word has an implicit instance. Here kupo takes three entities to form a proposition. Clear Compact to see r.</p><code>wi kupo yu bobe</code></details>
     <details><summary>Quotation and names</summary><p>Text inside 「 」 is one entity. Line breaks and nesting are allowed. lume quotes, famo picks out a referent, fusa gives a name and defo also specifies a language. This works for people, places and languages.</p><code>oLuma pifi</code></details>
 <details><summary>Text and loans</summary><p>For two beats, put the marker first. oLuma picks out a referent, eLuma gives text and aLuma borrows a word. For any length use no and put the marker last. Adapted forms also allow z, r, v, ts, ch, sh and j. Quote verbatim to keep spaces and punctuation.</p><code>oAnna poda noMalikao.</code></details>
@@ -1664,6 +1665,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     expose:['p>N',expose],
     complement:['N>N','not($1($2))'],
     intersect:['N>N>N','and($1($3),$2($3))'],
+    intersectMany:['N>N>N','intersect($1,$2,$3)'],
     flip:['R>R','$1($3,$2)'],
     var:['e',null],
     bind:['e>p>N','with($1,$3,$2)']
@@ -1723,6 +1725,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const head=compose(ast.head,dict,slots,base);
     const args=ast.args.map(x=>compose(x,dict,slots,base));
     const label = syntax.tree(ast.head);
+    if(head.entry?.op==='intersectMany' && args.length<2)
+      throw Error(label+' requires at least two properties (N) in the same group');
     if (args.length >= head.sig.length)
       throw Error(label+' can take '+(head.sig.length-1)+' more arguments, received '+args.length+' arguments');
     const rest = head.sig.slice(args.length);
@@ -1883,6 +1887,14 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
       const head=walk(a.head),args=a.args.map(walk);
+      // Fold only the properties in this group. An enclosing application
+      // can still supply the entity, and only the complete N can be raised.
+      if(head.op==='intersectMany' && args.length>=2) {
+        const ast=args.map(x=>x.ast).reduce((left,right)=>({
+          ...a,head:head.ast,args:[left,right],end:right.end
+        }));
+        return {ast:{...ast,end:a.end},sig:head.sig.slice(2)};
+      }
       const sig=head.sig?.length>args.length?head.sig.slice(args.length):undefined;
       let target=head.target;
       // flip(R) changes both participant order and the target's index.
@@ -1984,6 +1996,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "sude": "¬Y → X",
   "muli": "□→",
   "fupe": "A(x) ∧ B(x)",
+  "beke": "P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2)",
   "tife": "R(y,x)",
   "sise": "¬A(x)",
   "fike": "A(x) ∧ Q(R(x))",
@@ -3135,6 +3148,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"sude","type":"p>p>p","op":"unless","group":"Truth and identity","gloss":"A unless B"},
     {"word":"muli","type":"p>p>p","op":"counter","group":"Truth and identity","gloss":"counterfactual conditional"},
     {"word":"fupe","type":"N>N>N","op":"intersect","group":"Operations on properties and relations","gloss":"satisfy both properties"},
+    {"word":"beke","type":"N>N>N","op":"intersectMany","group":"Operations on properties and relations","gloss":"Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe."},
     {"word":"tife","type":"R>R","op":"flip","group":"Operations on properties and relations","gloss":"reverse the two arguments of a binary relation"},
     {"word":"sise","type":"N>N","op":"complement","group":"Operations on properties and relations","gloss":"complement of a property"},
     {"word":"fike","type":"N>R>Q>N","op":"restrictRel","group":"Operations on properties and relations","gloss":"restrict A to those bearing the given relation to quantified objects"},
@@ -4885,7 +4899,12 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   ["I see a wall","wi poda kabe","Everyday phrases"],
   ["A book is heavy","buku hebi","Everyday phrases"],
   ["I hear the wind","wi gumo huwa","Everyday phrases"],
-  ["I see a leaf","wi poda hulu","Everyday phrases"]
+  ["I see a leaf","wi poda hulu","Everyday phrases"],
+  ["A beautiful black cat eats a small yellow fish","gatu beke kuma desu ni lufu na fisa beke gelo tila","Combining properties"],
+  ["A black cat is asleep with two properties joined by beke","gatu beke kuma ni biye","Combining properties"],
+  ["A black cat is asleep with the same properties joined by fupe","gatu fupe kuma ni biye","Combining properties"],
+  ["A beautiful black cat I see is asleep","gatu beke kuma desu na wi poda ni ni biye","Combining properties"],
+  ["Every beautiful black cat is asleep","gatu beke kuma desu ni tehu biye","Combining properties"]
  ];
  if(typeof module==='object') module.exports=examples;
  else root.SuliExamples=examples;
@@ -5139,7 +5158,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     tehu:'every',fuyu:'over half',tomi:'at least one',sole:'none',fako:'exactly one',mufo:'weak universal',gaya:'the unique',
     leye:'exactly n',fida:'at least n',sowa:'at most n',gile:'more than n',foke:'fewer than n',
     dumo:'count both sides',sosu:'count in one instance',losa:'identical to',tufa:'if … then …',sude:'unless',
-    fupe:'both properties',tife:'swap arguments',fike:'restrict by relation',taso:'either property',bewi:'property difference',kahu:'both relations',
+    beke:'all properties',fupe:'both properties',tife:'swap arguments',fike:'restrict by relation',taso:'either property',bewi:'property difference',kahu:'both relations',
     lule:'reflexive',fohi:'instance property',meba:'instance relation',gami:'expose instance',
     beho:'outer report',hemi:'speaker',hehu:'addressee',heta:'speech time',hewa:'speech location',
     telo:'time span',kawo:'half-open interval',meha:'calendar day',doga:'shift back',miyo:'shift forward',

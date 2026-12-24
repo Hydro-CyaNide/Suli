@@ -141,6 +141,7 @@
     expose:['p>N',expose],
     complement:['N>N','not($1($2))'],
     intersect:['N>N>N','and($1($3),$2($3))'],
+    intersectMany:['N>N>N','intersect($1,$2,$3)'],
     flip:['R>R','$1($3,$2)'],
     var:['e',null],
     bind:['e>p>N','with($1,$3,$2)']
@@ -200,6 +201,8 @@
     const head=compose(ast.head,dict,slots,base);
     const args=ast.args.map(x=>compose(x,dict,slots,base));
     const label = syntax.tree(ast.head);
+    if(head.entry?.op==='intersectMany' && args.length<2)
+      throw Error(label+' 在同一组中至少需要两个性质 N');
     if (args.length >= head.sig.length)
       throw Error(label+' 还能接 '+(head.sig.length-1)+' 项，收到 '+args.length+' 项');
     const rest = head.sig.slice(args.length);
@@ -360,6 +363,14 @@
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
       const head=walk(a.head),args=a.args.map(walk);
+      // Fold only the properties in this group. An enclosing application
+      // can still supply the entity, and only the complete N can be raised.
+      if(head.op==='intersectMany' && args.length>=2) {
+        const ast=args.map(x=>x.ast).reduce((left,right)=>({
+          ...a,head:head.ast,args:[left,right],end:right.end
+        }));
+        return {ast:{...ast,end:a.end},sig:head.sig.slice(2)};
+      }
       const sig=head.sig?.length>args.length?head.sig.slice(args.length):undefined;
       let target=head.target;
       // flip(R) changes both participant order and the target's index.

@@ -50,7 +50,7 @@ let subset='all',backwards=false,deck=[],idx=0
 function flash(){
  let {vs}=DATA
  let [w,z,h,def]=deck[idx]||[]
- let scopes=[['all','全部 170 项'],['forgot','待复习'],['fresh','还没掌握'],...Array.from({length:6},(_,i)=>['a'+i,'第 '+(i+1)+' 幕']),['extra','选修']]
+ let scopes=[['all','全部 '+vs.length+' 项'],['forgot','待复习'],['fresh','还没掌握'],...Array.from({length:6},(_,i)=>['a'+i,'第 '+(i+1)+' 幕']),['extra','选修']]
  openBox('词袋　·　已掌握 '+memorized.size+' / '+vs.length)
  panel.innerHTML=`<select aria-label="复习范围">${scopes.map(([k,a])=>`<option ${k===subset?'selected':''} value="${k}">${a}</option>`).join('')}</select><button id="flip">换方向　${backwards?'中 → 素':'素 → 中'}</button><button id="shuffle">洗牌</button>`+
  (w?`<div class="card"><small>${idx+1} / ${deck.length}</small><h1>${backwards?z:w}</h1><button id="reveal" class="primary">想好了，看答案</button><div id="behind" hidden><h3>${backwards?w:z}</h3><p id="def"></p><a href="#${h}">回到课文 ↗</a><button id="again">还要练</button><button class="primary" id="known">记住了</button></div></div>`:`<p>这一组已经练完了。换一幕，或选“全部”再来一轮。</p>`)

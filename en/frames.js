@@ -162,6 +162,7 @@ const samples={
   "sude": "mawo sude mifu",
   "muli": "mawo muli mifu",
   "fupe": "wi na ye fupe pifi",
+  "beke": "gatu beke kuma desu ni biye",
   "tife": "wi na poda tife ni yu",
   "sise": "bobe na mela sise",
   "fike": "na fama fike dofi na dagi tomi ni ni tehu mamo",

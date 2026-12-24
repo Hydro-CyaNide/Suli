@@ -53,7 +53,7 @@
  const vs=[...vocab].sort((a,b)=>a[0].localeCompare(b[0])).map(([w,z])=>{let l=lessons.find(it=>it.words.some(a=>a[0]===w)),q=extras.findIndex(it=>it.words.some(a=>a[0]===w)),id=l?'l'+l.n:q>=0?'x'+(q+1):({kolo:'l7',molo:'x4',sawo:'x4',piwi:'x4',lewe:'l18',fimo:'l18',lagu:'l18',gihu:'l18'})[w];return [w,z,id,D.get(w)?.gloss||z]})
  nav.push(['词汇索引与自测','v1'])
  for(let k=0;k<4;k++){
- let sub=vs.slice(43*k,43*k+43)
+ let sub=vs.slice(44*k,44*k+44)
  page('v'+(k+1),'随身词袋　/　0'+(k+1),'词汇索引',heading('词汇索引　　'+vs.length+' 项　 /　 课号 X 代表选修',sub[0][0]+'   —   '+sub.at(-1)[0])+`<div class="lexgrid">${sub.map(([w,z,id])=>`<div><button data-word="${w}"><b>${w}</b> ${z}</button><a href="#${id}">${id.replace('l','').toUpperCase()}</a></div>`).join('')}</div><p class="sub">遮住一边来认词，再用它说一句。答错的词明天先练。短释只帮助回忆，论元顺序和适用条件请看词典。</p>`,'index')
  }
  if(pages.join('').includes('undefined'))throw Error('Undefined text');if(process.exitCode)throw Error('invalid')

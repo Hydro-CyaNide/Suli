@@ -1,6 +1,6 @@
 # The Fourth Light in Fog Harbor
 
-A story course in Suli for complete beginners. Six acts of four lessons each, six optional labs, a final case and a 170-item word index.
+A story course in Suli for complete beginners. Six acts of four lessons each, six optional labs, a final case and a 175-item word index.
 
 - The [interactive book](index.html) is a standalone web page. Open it locally or on a static site. Its parser works offline.
 - The [print edition](Suli-Story.pdf) has 76 pages in A4 format. The contents, answers and index include internal links.

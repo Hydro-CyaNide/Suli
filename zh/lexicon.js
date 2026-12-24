@@ -46,6 +46,7 @@
     {"word":"sude","type":"p>p>p","op":"unless","group":"真值与同一性","gloss":"A 除非 B，若非 B 则 A"},
     {"word":"muli","type":"p>p>p","op":"counter","group":"真值与同一性","gloss":"反事实条件，若 A 本会 B"},
     {"word":"fupe","type":"N>N>N","op":"intersect","group":"性质与关系操作","gloss":"同时具有两种性质"},
+    {"word":"beke","type":"N>N>N","op":"intersectMany","group":"性质与关系操作","gloss":"同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。"},
     {"word":"tife","type":"R>R","op":"flip","group":"性质与关系操作","gloss":"互换二元关系的两个论元"},
     {"word":"sise","type":"N>N","op":"complement","group":"性质与关系操作","gloss":"性质的补集"},
     {"word":"fike","type":"N>R>Q>N","op":"restrictRel","group":"性质与关系操作","gloss":"限定 A，A 与量化对象存在指定关系"},

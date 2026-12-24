@@ -215,6 +215,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     <details><summary>08　时体情态</summary><p>先形成动作，再从内到外叠加进行体 dofu、曾经 febi、据说 luma 等。持续时长用 meba seda 指向一次实例。</p><code>na na wi mamo ni dofu ni febi</code></details>
     <details><summary>09　数字</summary><p>0 至 9 依次读 lata、tame、fagi、kayo、sahu、musa、buwe、sumi、lugo、dulu。lali 拼接数字，bepa 放小数点。开启 math 可显示数值。</p><code>kayo bepa na lata lali musa　3.05</code></details>
     <details><summary>10　数学</summary><p>所有运算仍以第二项为中心。sado 加，tayu 减，guge 乘，sidi 除。用组明确先后。U 是 e → e，sefi 构造函数，mobe 应用函数。</p><code>na fagi sado kayo ni losa musa</code></details>
+    <details><summary>同一对象的多项性质</summary><p>把 beke 放在第二项。gatu beke kuma desu 把猫、黑、漂亮合成一个性质，ni 把它收作主语。两项时也可用 fupe。</p><code>gatu beke kuma desu ni lufu na fisa beke gelo tila</code></details>
     <details><summary>类型推断</summary><p>未登录词按本次出现的位置推断。每个普通实词都有隐含实例。下例的中心词 kupo 接三个实体，生成命题。取消简写可查看 r。</p><code>wi kupo yu bobe</code></details>
     <details><summary>原话与名称</summary><p>「 」内的文字作为一个实体，允许换行和嵌套。lume 报告原话。famo 取得名字所指，fusa 表示具有某名称，defo 另接语言。人名、地名和语言名都可这样处理。</p><code>oLuma pifi</code></details>
 <details><summary>文本和借用</summary><p>两拍用前标记。oLuma 指人或物，eLuma 指文字，aLuma 借作实词。任意长度用 no 开头，末尾标用途。音译可用 z、r、v、ts、ch、sh、j。要保留空格和标点用原样引文。</p><code>oAnna poda noMalikao.</code></details>
@@ -1664,6 +1665,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     expose:['p>N',expose],
     complement:['N>N','not($1($2))'],
     intersect:['N>N>N','and($1($3),$2($3))'],
+    intersectMany:['N>N>N','intersect($1,$2,$3)'],
     flip:['R>R','$1($3,$2)'],
     var:['e',null],
     bind:['e>p>N','with($1,$3,$2)']
@@ -1723,6 +1725,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const head=compose(ast.head,dict,slots,base);
     const args=ast.args.map(x=>compose(x,dict,slots,base));
     const label = syntax.tree(ast.head);
+    if(head.entry?.op==='intersectMany' && args.length<2)
+      throw Error(label+' 在同一组中至少需要两个性质 N');
     if (args.length >= head.sig.length)
       throw Error(label+' 还能接 '+(head.sig.length-1)+' 项，收到 '+args.length+' 项');
     const rest = head.sig.slice(args.length);
@@ -1883,6 +1887,14 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
       const head=walk(a.head),args=a.args.map(walk);
+      // Fold only the properties in this group. An enclosing application
+      // can still supply the entity, and only the complete N can be raised.
+      if(head.op==='intersectMany' && args.length>=2) {
+        const ast=args.map(x=>x.ast).reduce((left,right)=>({
+          ...a,head:head.ast,args:[left,right],end:right.end
+        }));
+        return {ast:{...ast,end:a.end},sig:head.sig.slice(2)};
+      }
       const sig=head.sig?.length>args.length?head.sig.slice(args.length):undefined;
       let target=head.target;
       // flip(R) changes both participant order and the target's index.
@@ -1984,6 +1996,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "sude": "¬Y → X",
   "muli": "□→",
   "fupe": "A(x) ∧ B(x)",
+  "beke": "P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2)",
   "tife": "R(y,x)",
   "sise": "¬A(x)",
   "fike": "A(x) ∧ Q(R(x))",
@@ -3136,6 +3149,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"sude","type":"p>p>p","op":"unless","group":"真值与同一性","gloss":"A 除非 B，若非 B 则 A"},
     {"word":"muli","type":"p>p>p","op":"counter","group":"真值与同一性","gloss":"反事实条件，若 A 本会 B"},
     {"word":"fupe","type":"N>N>N","op":"intersect","group":"性质与关系操作","gloss":"同时具有两种性质"},
+    {"word":"beke","type":"N>N>N","op":"intersectMany","group":"性质与关系操作","gloss":"同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。"},
     {"word":"tife","type":"R>R","op":"flip","group":"性质与关系操作","gloss":"互换二元关系的两个论元"},
     {"word":"sise","type":"N>N","op":"complement","group":"性质与关系操作","gloss":"性质的补集"},
     {"word":"fike","type":"N>R>Q>N","op":"restrictRel","group":"性质与关系操作","gloss":"限定 A，A 与量化对象存在指定关系"},
@@ -5022,7 +5036,12 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     ["我看见墙","wi poda kabe","日常短句"],
     ["有书很重","buku hebi","日常短句"],
     ["我听见风声","wi gumo huwa","日常短句"],
-    ["我看见叶子","wi poda hulu","日常短句"]
+    ["我看见叶子","wi poda hulu","日常短句"],
+    ["漂亮的黑猫吃黄色的小鱼","gatu beke kuma desu ni lufu na fisa beke gelo tila","多项性质"],
+    ["有只黑猫在睡觉，二项用 beke","gatu beke kuma ni biye","多项性质"],
+    ["有只黑猫在睡觉，二项用 fupe","gatu fupe kuma ni biye","多项性质"],
+    ["我看见的漂亮黑猫中有一只在睡觉","gatu beke kuma desu na wi poda ni ni biye","多项性质"],
+    ["每只漂亮的黑猫都在睡觉","gatu beke kuma desu ni tehu biye","多项性质"]
   ];
   if(typeof module==='object') module.exports=examples;
   else root.SuliExamples=examples;
@@ -5275,7 +5294,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     tehu:'每个都',fuyu:'过半',tomi:'至少一个',sole:'没有一个',fako:'恰有一个',mufo:'全称弱读',gaya:'唯一的',
     leye:'恰好 n 个',fida:'至少 n 个',sowa:'至多 n 个',gile:'多于 n 个',foke:'少于 n 个',
     dumo:'两端分别计数',sosu:'同一实例两端计数',losa:'同一对象',tufa:'如果…就…',sude:'除非',
-    fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
+    beke:'多项性质合取',fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
     lule:'自身关系',fohi:'实例性质限定',meba:'实例关系限定',gami:'实例化为对象',
     beho:'上层转述语境',hemi:'发话者',hehu:'受话者',heta:'发话时刻',hewa:'发话地点',
     telo:'实例时间范围',kawo:'左闭右开区间',meha:'所在日',doga:'往前推',miyo:'往后推',

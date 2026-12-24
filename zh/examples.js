@@ -387,7 +387,12 @@
     ["我看见墙","wi poda kabe","日常短句"],
     ["有书很重","buku hebi","日常短句"],
     ["我听见风声","wi gumo huwa","日常短句"],
-    ["我看见叶子","wi poda hulu","日常短句"]
+    ["我看见叶子","wi poda hulu","日常短句"],
+    ["漂亮的黑猫吃黄色的小鱼","gatu beke kuma desu ni lufu na fisa beke gelo tila","多项性质"],
+    ["有只黑猫在睡觉，二项用 beke","gatu beke kuma ni biye","多项性质"],
+    ["有只黑猫在睡觉，二项用 fupe","gatu fupe kuma ni biye","多项性质"],
+    ["我看见的漂亮黑猫中有一只在睡觉","gatu beke kuma desu na wi poda ni ni biye","多项性质"],
+    ["每只漂亮的黑猫都在睡觉","gatu beke kuma desu ni tehu biye","多项性质"]
   ];
   if(typeof module==='object') module.exports=examples;
   else root.SuliExamples=examples;

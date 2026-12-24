@@ -46,6 +46,7 @@
     {"word":"sude","type":"p>p>p","op":"unless","group":"Truth and identity","gloss":"A unless B"},
     {"word":"muli","type":"p>p>p","op":"counter","group":"Truth and identity","gloss":"counterfactual conditional"},
     {"word":"fupe","type":"N>N>N","op":"intersect","group":"Operations on properties and relations","gloss":"satisfy both properties"},
+    {"word":"beke","type":"N>N>N","op":"intersectMany","group":"Operations on properties and relations","gloss":"Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe."},
     {"word":"tife","type":"R>R","op":"flip","group":"Operations on properties and relations","gloss":"reverse the two arguments of a binary relation"},
     {"word":"sise","type":"N>N","op":"complement","group":"Operations on properties and relations","gloss":"complement of a property"},
     {"word":"fike","type":"N>R>Q>N","op":"restrictRel","group":"Operations on properties and relations","gloss":"restrict A to those bearing the given relation to quantified objects"},

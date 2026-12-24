@@ -45,6 +45,7 @@ dose	特殊	真值与同一性	p>p>p	↓	或非，两项都不成立	logic	nor	m
 sude	特殊	真值与同一性	p>p>p	¬Y → X	A 除非 B，若非 B 则 A	logic	unless	mawo sude mifu	条件组 u–e
 muli	特殊	真值与同一性	p>p>p	□→	反事实条件，若 A 本会 B	logic	counter	mawo muli mifu	条件组 u–i
 fupe	特殊	性质与关系操作	N>N>N	A(x) ∧ B(x)	同时具有两种性质	logic	intersect	wi na ye fupe pifi	—
+beke	特殊	性质与关系操作	N>N>N	P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2)	同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。	logic	intersectMany	gatu beke kuma desu ni biye	—
 tife	特殊	性质与关系操作	R>R	R(y,x)	互换二元关系的两个论元	logic	flip	wi na poda tife ni yu	—
 sise	特殊	性质与关系操作	N>N	¬A(x)	性质的补集	logic	complement	bobe na mela sise	—
 fike	特殊	性质与关系操作	N>R>Q>N	A(x) ∧ Q(R(x))	限定 A，A 与量化对象存在指定关系	logic	restrictRel	na fama fike dofi na dagi tomi ni ni tehu mamo	—

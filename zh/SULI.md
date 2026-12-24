@@ -28,7 +28,7 @@ hoti biye.                       它在睡觉。
 
 **记法**　w 为词形，id 为解释码或元语言标识符。φ、ψ 为命题，A、B 常为性质，H 为中心项，D 为实例描述。≔ 给出定义，≡ 表示释义等价，⇒ 表示构造步骤。逻辑式供阅读，登记时使用 §7 的输入语法。模板中的 X、Y、Z 对应展平后的前三项。绑定变量按 α 改名等价。
 
-内置实词 1537，普通 1211，特殊 326，解释码 331，例句与语篇 246。 可选词包不计入内置词表。
+内置实词 1538，普通 1211，特殊 327，解释码 332，例句与语篇 251。 可选词包不计入内置词表。
 
 ## 1　音系与词形
 
@@ -212,6 +212,18 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    槽 e，实际 Q，本组填
 
 依次检查每个槽。匹配则用普通应用，缺参数形成部分应用。e 槽量词提升仅在本组剩余签名恰为 [p] 时允许，按参数序号由小到大套在外层，第一个量词辖域最大。提升不越过已组成的内层命题。显式换序用 `tife` 或 `tete`。元语言内部直接按声明精确匹配，不自动提升。另一个受限转换是 §3.4 的实例槽。
 
+**多项性质合取 beke**　同一组以 beke 为中心时，第一项和中心之后的各项都须为性质 N，至少两项。结果仍为 N。整组结束后才能把所得性质应用于对象，或由外层量化。
+
+~~~text
+P₁ beke P₂ … Pₙ     n ≥ 2
+λx:e. (P₁(x) ∧ P₂(x) ∧ … ∧ Pₙ(x))
+gatu beke kuma desu  ≡  na gatu fupe kuma ni fupe desu
+~~~
+
+词典登记的是二项步骤 `intersectMany`（N>N>N）。解析器按本组的实参次序从左向右反复应用这一步，再处理外层的实体位置。开启 logic 时，每一步与 fupe 等义。关闭时保留分组和类型，按普通词解释。每个性质可以是一个组，如 `gatu beke kuma na wi poda` 表示我看见的黑猫。裸的 `poda` 是二元关系 R，须先补足一项。
+
+注意 `gatu beke kuma desu` 是性质，而 `gatu fupe kuma desu` 是命题，后者的 desu 占实体位置并触发存在量化。要说某个对象兼具多项性质，可写 `bobe na gatu beke kuma desu`。
+
 **实体位置上的性质**　在作为中心的词或词组签名已知、本组恰好得到 p 时，要求 e 的位置若实际给出 N，先在原位置补 `tomi`。它和显式存在量词有相同辖域。此处只补量化，不补空缺论元。需要 N 或 Q 的位置本身不作此转换。未给类型的借词仍按出现位置推断。比较 `wi poda aSushi`（借入实体）和 `wi poda na aSushi tomi`（把借词用作性质）。按语义类型检查，形容性质和复杂性质不例外。例如 `biga lufu fisa` 说某个大的东西吃鱼，没有提供猫的限制。
 
 **目标位置**　二元关系可在词典登记 `target`。例如 hiso 画出题材、kimi 寻找、puha 需要、faga 设计、hawi 想要、kobuntuha 想象和 hubankimi 网络搜索，第二项都可给出目标描述。同一条量化短语用在普通实体位置，数当前评价域中的对象。用在目标位置，数描述中的对象。已给出的 e 直接传入，因而可以指定实物、原型或已封装的描述。
@@ -283,7 +295,7 @@ na na wi koti bobe ni meba fubu belo ni meba fudo kowa
 fubu°(r,z) ≡ ∃s fubu(s,r,z)
 ~~~
 
-同一 r 可重复附加任意关系。性质交集 fupe 只共享核心对象。普通合取、否定、模态、等式、已经闭合的复杂命题没有单一实例。modify 可穿过实现了 mapBody 的量词进入主述，限制域不变。expose 需要直接可取的 describe，计数事件时在量词内部先提取。with、outer 在可能时保留 describe、asInstance 与 mapBody，外加修饰的解释语境仍是外层。要谈命题、性质或关系本身，用相应概念词。要谈一次施为发生，用 §6 的报告关系。
+同一 r 可重复附加任意关系。fupe 和 beke 合取的性质只共享核心对象。普通合取、否定、模态、等式、已经闭合的复杂命题没有单一实例。modify 可穿过实现了 mapBody 的量词进入主述，限制域不变。expose 需要直接可取的 describe，计数事件时在量词内部先提取。with、outer 在可能时保留 describe、asInstance 与 mapBody，外加修饰的解释语境仍是外层。要谈命题、性质或关系本身，用相应概念词。要谈一次施为发生，用 §6 的报告关系。
 
 ## 4　逻辑、量化、绑定与动态语义
 
@@ -684,7 +696,7 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 
 `S.tokenize(source)`、`S.parse(source)`、`S.tree(ast)`、`S.spell(ast,nested=false,mode='written')`、`S.quoted(value)`、`S.spoken(value)`、`S.sentences(text)`、`S.records(text)`。独立感叹短式在 S.sentences 中保留末标点，在 S.tokenize 中还原为对应的长式。AST 的 start、end 是相对当前输入的 UTF-16 半开区间 [start,end)，起点从零计。单项组折叠后取子项范围。错误 offset 从零计，报错位置显示为 offset+1。规范写回按参数一、中心、其余参数排序，嵌套 apply 显式包 na…ni。比较改写前后的树时忽略偏移和原空白。
 
-`L.signature(s)` 返回 flat 数组。`L.codes` 提供解释码及可用模板。`L.unpack(pack)` 展开词包。`L.dictionary(entries,{mods,strict})` 产生 Map，含 mods、strict、available，各记录有 entry、sig、enabled、instances、template、value。value 是可调用值，交换数据用词条本身。`L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` 用法如上。`L.counting(ast,d)` 只规整数词中心。`L.elaborate(ast,d)` 进一步根据登记签名补入存在量词和目标描述。网页与 CLI JSON 在分组变化时另列 semanticTree，展示该树的前缀表示。补入词取原参数末端的零宽位置，原文、口语和句法树不变。运行参数不改变原 AST。API 的 alternate 只分配角色，模组另由 d 明确启用。
+`L.signature(s)` 返回 flat 数组。`L.codes` 提供解释码及可用模板。`L.unpack(pack)` 展开词包。`L.dictionary(entries,{mods,strict})` 产生 Map，含 mods、strict、available，各记录有 entry、sig、enabled、instances、template、value。value 是可调用值，交换数据用词条本身。`L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` 用法如上。`L.counting(ast,d)` 只规整数词中心。`L.elaborate(ast,d)` 自底向上处理各组，将 intersectMany 的多项应用左结合为二项应用，并根据登记签名补入存在量词和目标描述。网页与 CLI JSON 在分组变化时另列 semanticTree，展示该树的前缀表示。补入词取原参数末端的零宽位置，原文、口语和句法树不变。运行参数不改变原 AST。API 的 alternate 只分配角色，模组另由 d 明确启用。
 
 `S.parseDetails(source)` 返回 {ast,brackets}。ast 与 `S.parse(source)` 相同。brackets.prefix 依次列出触发句首回括的 ni 起点，brackets.suffix 按从内向外的闭合次序列出在句末补闭的 na 起点。位置均相对于输入分句，按 UTF-16 从零计。brackets.restored 只补两端的分组标记，保留原有的紧缩、名字和引文。补出的 na 不占用原文偏移。回括组从首个记号开始，到触发的 ni 结束。网页、CLI 的 JSON 和逐词用例数据在有省略时包含按句排列的 brackets 数组。
 
@@ -953,7 +965,7 @@ xor	p>p>p	logic	(X ⊕ Y)
 yearUnit	e>e	math	years(X)
 ~~~
 
-### A.3　展开式，右侧是可直接登记的模板（133）
+### A.3　展开式，右侧是可直接登记的模板（134）
 
 ~~~text
 abstract	e>e>U	math	with($1,$3,$2)
@@ -1017,6 +1029,7 @@ hesitation	a	speech	act(hesitation)
 hundred	e	math	spell(base10,"100")
 inInterval	p>e>p	logic	modify($1,lambda(r,timeIn(spanOf(r),$2)))
 intersect	N>N>N	logic	and($1($3),$2($3))
+intersectMany	N>N>N	logic	intersect($1,$2,$3)
 joking	a>a	speech	manner(joking,$1)
 listener	e	logic	get(listener)
 million	e	math	spell(base10,"1000000")
@@ -1222,10 +1235,11 @@ sude	p>p>p	unless	真值与同一性	A 除非 B，若非 B 则 A				条件组 u�
 muli	p>p>p	counter	真值与同一性	反事实条件，若 A 本会 B				条件组 u–i
 ~~~
 
-### B.5　性质与关系操作（9）
+### B.5　性质与关系操作（10）
 
 ~~~text
 fupe	N>N>N	intersect	性质与关系操作	同时具有两种性质				—
+beke	N>N>N	intersectMany	性质与关系操作	同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。				—
 tife	R>R	flip	性质与关系操作	互换二元关系的两个论元				—
 sise	N>N	complement	性质与关系操作	性质的补集				—
 fike	N>R>Q>N	restrictRel	性质与关系操作	限定 A，A 与量化对象存在指定关系				—

@@ -74,6 +74,7 @@
 | 词形 | 解释码或模板 | 输入 | 输出 |
 |---|---|---|---|
 | fupe | intersect | wi na ye fupe pifi | (ye°(wi°) ∧ pifi°(wi°)) |
+| beke | intersectMany | gatu beke kuma desu ni biye | ∃x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) ∧ biye°(x1))) |
 | tife | flip | wi na poda tife ni yu | poda°(yu°, wi°) |
 | sise | complement | bobe na mela sise | ¬(mela°(bobe°)) |
 | fike | restrictRel | na fama fike dofi na dagi tomi ni ni tehu mamo | ∀x1:e.(((fama°(x1) ∧ ∃x2:e.((dagi°(x2) ∧ dofi°(x1, x2)))) → mamo°(x1))) |

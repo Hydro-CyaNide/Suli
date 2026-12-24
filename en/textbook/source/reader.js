@@ -50,7 +50,7 @@ let subset='all',backwards=false,deck=[],idx=0
 function flash(){
  let {vs}=DATA
  let [w,z,h,def]=deck[idx]||[]
- let scopes=[['all','All 170 items'],['forgot','Review'],['fresh','Still learning'],...Array.from({length:6},(_,i)=>['a'+i,'Act '+(i+1)+'']),['extra','Lab']]
+ let scopes=[['all','All '+vs.length+' items'],['forgot','Review'],['fresh','Still learning'],...Array.from({length:6},(_,i)=>['a'+i,'Act '+(i+1)+'']),['extra','Lab']]
  openBox('Word bank　·　Learned '+memorized.size+' / '+vs.length)
  panel.innerHTML=`<select aria-label="Deck">${scopes.map(([k,a])=>`<option ${k===subset?'selected':''} value="${k}">${a}</option>`).join('')}</select><button id="flip">Reverse　${backwards?'EN → Suli':'Suli → EN'}</button><button id="shuffle">Shuffle</button>`+
  (w?`<div class="card"><small>${idx+1} / ${deck.length}</small><h1>${backwards?z:w}</h1><button id="reveal" class="primary">Reveal answer</button><div id="behind" hidden><h3>${backwards?w:z}</h3><p id="def"></p><a href="#${h}">Back to lesson ↗</a><button id="again">Again</button><button class="primary" id="known">Got it</button></div></div>`:`<p>Deck complete. Choose another act or select “All” for another round.</p>`)

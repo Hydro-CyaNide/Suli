@@ -63,7 +63,7 @@ const abbreviations={
   all:'∀',some:'∃',none:'¬∃',one:'∃!',the:'ι',weakAll:'weakEvery',universe:'x = x',
   exact:'card(…) = n',atLeast:'card(…) ≥ n',atMost:'card(…) ≤ n',more:'card(…) > n',fewer:'card(…) < n',most:'card(A∩B) > card(A∖B)',
   eq:'=',and:'∧',or:'∨',not:'¬',if:'→',iff:'↔',unless:'¬Y → X',
-  complement:'¬A(x)',intersect:'A(x) ∧ B(x)',unionProp:'A(x) ∨ B(x)',diffProp:'A(x) ∧ ¬B(x)',
+  complement:'¬A(x)',intersect:'A(x) ∧ B(x)',intersectMany:'P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2)',unionProp:'A(x) ∨ B(x)',diffProp:'A(x) ∧ ¬B(x)',
   flip:'R(y,x)',restrictRel:'A(x) ∧ Q(R(x))',relAnd:'R(x,y) ∧ T(x,y)',relThen:'∃z (R(x,z) ∧ T(z,y))',self:'R(x,x)',
   modify:'D(r) ∧ B(r)',relate:'D(r) ∧ H(r,z)',expose:'λr.D(r)',mark:'intro',bind:'with',var:'ref',
   possible:'◇',necessary:'□',mayOn:'◇[X]',mustOn:'□[X]',epistemic:'◇ᴱ',certain:'□ᴱ',permit:'◇ᴰ',oblige:'□ᴰ',

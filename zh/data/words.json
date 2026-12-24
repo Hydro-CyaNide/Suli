@@ -332,6 +332,13 @@
     "gloss": "同时具有两种性质"
   },
   {
+    "word": "beke",
+    "type": "N>N>N",
+    "op": "intersectMany",
+    "group": "性质与关系操作",
+    "gloss": "同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。"
+  },
+  {
     "word": "tife",
     "type": "R>R",
     "op": "flip",

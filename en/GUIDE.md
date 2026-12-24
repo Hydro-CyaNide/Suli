@@ -49,6 +49,17 @@ This sentence omits one marker at each end. It means “I see you and you see me
 
 Long sentences can also retain the initial na to prompt the listener. To check grouping, you can expand "Parsing Details" to compare with the complement form. To rewrite the input into a complete canonical form, select "Canonical Writing" in the "Writing Tools".
 
+### Several properties of one cat
+
+Both `gatu fupe kuma` and `gatu beke kuma` describe a black cat. To add another property, keep beke in second position and append desu (beautiful).
+
+~~~text
+gatu beke kuma desu ni biye
+gatu beke kuma desu ni lufu na fisa beke gelo tila
+~~~
+
+A beautiful black cat is asleep in the first sentence. In the second, a beautiful black cat eats a small yellow fish. The ni closes the description of the cat. The na opens the description of the fish, which is both yellow (gelo) and small (tila). Replace biye in the first sentence with tehu biye to say that every beautiful black cat is asleep.
+
 ## 3　Understanding quantifier scope
 
 ~~~text

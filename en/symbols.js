@@ -41,6 +41,7 @@
   "sude": "¬Y → X",
   "muli": "□→",
   "fupe": "A(x) ∧ B(x)",
+  "beke": "P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2)",
   "tife": "R(y,x)",
   "sise": "¬A(x)",
   "fike": "A(x) ∧ Q(R(x))",

@@ -2,7 +2,7 @@
 
 [Specification](SULI.md) · [Examples](EXAMPLES.md) · [Importable dictionary](data/words.json)
 
-Built-in words 1537, ordinary 1211, special 326, operator codes 331, examples and discourses 246. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
+Built-in words 1538, ordinary 1211, special 327, operator codes 332, examples and discourses 251. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
 
 ## Overview by use
 
@@ -14,7 +14,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | Variables, binding and anaphora | 8 | 0 | 1 | 7 | 0 | 0 | 0 | 8 | 0 |
 | Quantification and definiteness | 19 | 1 | 18 | 0 | 0 | 0 | 0 | 19 | 0 |
 | Truth and identity | 13 | 0 | 12 | 1 | 0 | 0 | 0 | 13 | 0 |
-| Operations on properties and relations | 9 | 0 | 9 | 0 | 0 | 0 | 0 | 9 | 0 |
+| Operations on properties and relations | 10 | 0 | 10 | 0 | 0 | 0 | 0 | 10 | 0 |
 | Instance operations | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
 | Propositional reports | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 6 | 0 |
 | Reference in reported speech | 13 | 0 | 13 | 0 | 0 | 0 | 0 | 13 | 0 |
@@ -67,7 +67,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | Accounts and communication | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 35 |
 | Travel and shopping | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 39 |
 | Groups and distribution | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
-| Total | 1537 | 1211 | 137 | 8 | 121 | 60 | 8 | 1175 | 354 |
+| Total | 1538 | 1211 | 138 | 8 | 121 | 60 | 8 | 1176 | 354 |
 
 ## Browse by topic
 
@@ -136,11 +136,12 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **sude** | Special · logic | p>p>p | ¬Y → X | A unless B | Conditionals u–e |
 | **muli** | Special · logic | p>p>p | □→ | counterfactual conditional | Conditionals u–i |
 
-### Operations on properties and relations（9）
+### Operations on properties and relations（10）
 
 | Word | Level | Type | Symbol | Definition and arguments | Mnemonic |
 |---|---|---|---|---|---|
 | **fupe** | Special · logic | N>N>N | A(x) ∧ B(x) | satisfy both properties | — |
+| **beke** | Special · logic | N>N>N | P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2) | Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe. | — |
 | **tife** | Special · logic | R>R | R(y,x) | reverse the two arguments of a binary relation | — |
 | **sise** | Special · logic | N>N | ¬A(x) | complement of a property | — |
 | **fike** | Special · logic | N>R>Q>N | A(x) ∧ Q(R(x)) | restrict A to those bearing the given relation to quantified objects | — |

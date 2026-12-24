@@ -28,7 +28,7 @@ Starting from the first sentence. wi and yu provide two objects, and poda means 
 
 **Notation**　w is a word form, id an operator code or metalanguage identifier. φ and ψ denote propositions, A and B usually properties, H the head and D an instance description. ≔ introduces a definition, ≡ an equivalence of interpretation and ⇒ a construction step. Use §7 input syntax to register the formulas shown here. X, Y and Z stand for the first three arguments after flattening. Bound variables are equivalent up to α-renaming.
 
-Built-in words 1537, ordinary 1211, special 326, operator codes 331, examples and discourses 246. Optional packages are excluded.
+Built-in words 1538, ordinary 1211, special 327, operator codes 332, examples and discourses 251. Optional packages are excluded.
 
 ## 1　Sounds and word forms
 
@@ -212,6 +212,18 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    expected e, received Q, grou
 
 Check each slot in order. A match gives ordinary application. Missing arguments leave a partial application. Lift a quantifier in an e slot only if the remaining signature of the group is exactly [p]. Nest quantifiers in argument order, with the first outermost. Lifting never crosses an already formed inner proposition. Use `tife` or `tete` to reorder explicitly. The metalanguage requires exact declared types with no automatic lifting. See §3.4 for the separate instance-slot conversion.
 
+**Combining properties with beke**　In a group headed by beke, the first item and every item after the head must be properties of type N. Supply at least two properties. The result is itself an N. Close the group before applying it to an entity or quantifying over it.
+
+~~~text
+P₁ beke P₂ … Pₙ     n ≥ 2
+λx:e. (P₁(x) ∧ P₂(x) ∧ … ∧ Pₙ(x))
+gatu beke kuma desu  ≡  na gatu fupe kuma ni fupe desu
+~~~
+
+The dictionary records the binary step `intersectMany` (N>N>N). The parser folds the arguments of this group from left to right before processing outer entity slots. With logic enabled each step means the same as fupe. With logic disabled the grouping and types remain, with an ordinary lexical interpretation. A property may itself be a group. In `gatu beke kuma na wi poda`, the black cat is one I see. Bare `poda` is a binary relation R and still needs one argument to become an N.
+
+Compare the property `gatu beke kuma desu` with the proposition `gatu fupe kuma desu`. In the latter, desu occupies the entity slot and triggers existential quantification. To attribute several properties to a particular object, write `bobe na gatu beke kuma desu`.
+
 **Property on Entity Position** When the signature of the head word or phrase is known, and this group yields exactly p, if the position of e is actually given N, first fill the original position with `tomi`. It has the same scope as an explicit existence quantifier. Only quantification is filled here, not empty arguments. This conversion is not performed for positions that are themselves N or Q. Borrowed words of unspecified type are still inferred based on their appearance position. Compare `wi poda aSushi` (borrowed entity) and `wi poda na aSushi tomi` (using the borrowed word as a property). Check by semantic type. This does not exclude adjectives or complex properties. For example, `biga lufu fisa` means some big thing eats fish, without providing a restriction on the cat.
 
 **Target Position** A binary relation can be registered in the dictionary as `target`. For example, `hiso` draws a subject, `kimi` searches for, `puha` needs, `faga` designs, `hawi` wants, `kobuntuha` imagines, and `hubankimi` searches online. The second item can provide the target description. The same quantified phrase is used in the ordinary entity position to count objects in the current evaluation domain. When used in the target position, it counts objects in the description. The given `e` is passed directly, so it can specify a physical object, a prototype, or an already encapsulated description.
@@ -283,7 +295,7 @@ na na wi koti bobe ni meba fubu belo ni meba fudo kowa
 fubu°(r,z) ≡ ∃s fubu(s,r,z)
 ~~~
 
-The same r can attach any relation repeatedly. The property intersection fupe only shares the core object. Ordinary conjunction, negation, modality, equality, and already closed complex propositions do not have a single instance. modify can pass through quantifiers that implement mapBody into the main predicate, and the restriction domain remains unchanged. expose requires a directly describable, and when counting events, it extracts first inside the quantifier. with and outer retain describe, asInstance, and mapBody when possible, and the explanatory context modified by addition is still the outer one. To talk about propositions, properties, or relations themselves, use the corresponding concept word. To talk about an occurrence, use the reporting relation in §6.
+The same r can attach any relation repeatedly. Properties joined by fupe or beke share only the entity. Ordinary conjunction, negation, modality, equality, and already closed complex propositions do not have a single instance. modify can pass through quantifiers that implement mapBody into the main predicate, and the restriction domain remains unchanged. expose requires a directly describable, and when counting events, it extracts first inside the quantifier. with and outer retain describe, asInstance, and mapBody when possible, and the explanatory context modified by addition is still the outer one. To talk about propositions, properties, or relations themselves, use the corresponding concept word. To talk about an occurrence, use the reporting relation in §6.
 
 ## 4　Logic, Quantification, Binding, and Dynamic Semantics
 
@@ -688,7 +700,7 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 `S.tokenize(source)`、`S.parse(source)`、`S.tree(ast)`、`S.spell(ast,nested=false,mode='written')`、`S.quoted(value)`、`S.spoken(value)`、`S.sentences(text)`、`S.records(text)`.
 Independent exclamation short forms retain terminal punctuation in S.sentences, which is restored to the corresponding long form in S.tokenize. The start and end of the AST are relative to the current input's UTF-16 half-open interval [start,end), with the start counted from zero. For a group of single items, the range of sub-items is taken after folding. The error offset is counted from zero, and the reported error position is displayed as offset+1. Standard rewriting sorts by parameter one, head, and other parameters. Nested apply explicitly wraps na…ni. When comparing trees before and after modification, offsets and original whitespace are ignored.
 
-`L.signature(s)` returns a flat array. `L.codes` provides operator codes and available templates. `L.unpack(pack)` expands a word package. `L.dictionary(entries,{mods,strict})` generates a Map containing mods, strict, and available. Each record has an entry, sig, enabled, instances, template, and value. The value is a callable value, and the entry itself is used for data exchange. `L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` are used as described above. `L.counting(ast,d)` only counts integer word heads. `L.elaborate(ast,d)` further fills in the existence quantifier and target description based on the register signature. For web and CLI JSON, a separate semanticTree is listed when grouping changes, displaying the prefix representation of this tree. Filled-in words take the zero-width position at the end of the original parameters. The original text, spoken form, and syntactic tree remain unchanged. Running parameters do not change the original AST. The API's alternate only assigns roles. The module is explicitly enabled by d.
+`L.signature(s)` returns a flat array. `L.codes` provides operator codes and available templates. `L.unpack(pack)` expands a word package. `L.dictionary(entries,{mods,strict})` generates a Map containing mods, strict, and available. Each record has an entry, sig, enabled, instances, template, and value. The value is a callable value, and the entry itself is used for data exchange. `L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` are used as described above. `L.counting(ast,d)` only counts integer word heads. `L.elaborate(ast,d)` processes groups from the inside out, folding each intersectMany group into left-associated binary applications and inserting existential quantifiers and target descriptions according to declared signatures. For web and CLI JSON, a separate semanticTree is listed when grouping changes, displaying the prefix representation of this tree. Filled-in words take the zero-width position at the end of the original parameters. The original text, spoken form, and syntactic tree remain unchanged. Running parameters do not change the original AST. The API's alternate only assigns roles. The module is explicitly enabled by d.
 
 `S.parseDetails(source)` returns {ast,brackets}. ast is the same as `S.parse(source)`. brackets.prefix lists the starting positions of the ni brackets triggering sentence-initial brackets in order, and brackets.suffix lists the ending positions of the na brackets needing closing in reverse order from inside to outside. Positions are relative to the input segment, counted from zero using UTF-16. brackets.restored only fills in the grouping markers at both ends, preserving existing contractions, names, and citations. Filled na do not occupy original offsets. A bracket group starts from the first marker and ends at the triggering ni. For web, CLI, JSON, and word-by-word example data, the brackets array contains brackets arranged by sentence when there are omissions.
 
@@ -957,7 +969,7 @@ xor	p>p>p	logic	(X ⊕ Y)
 yearUnit	e>e	math	years(X)
 ~~~
 
-### A.3　Expansions. The right column gives a reusable template.（133）
+### A.3　Expansions. The right column gives a reusable template.（134）
 
 ~~~text
 abstract	e>e>U	math	with($1,$3,$2)
@@ -1021,6 +1033,7 @@ hesitation	a	speech	act(hesitation)
 hundred	e	math	spell(base10,"100")
 inInterval	p>e>p	logic	modify($1,lambda(r,timeIn(spanOf(r),$2)))
 intersect	N>N>N	logic	and($1($3),$2($3))
+intersectMany	N>N>N	logic	intersect($1,$2,$3)
 joking	a>a	speech	manner(joking,$1)
 listener	e	logic	get(listener)
 million	e	math	spell(base10,"1000000")
@@ -1226,10 +1239,11 @@ sude	p>p>p	unless	Truth and identity	A unless B				Conditionals u–e
 muli	p>p>p	counter	Truth and identity	counterfactual conditional				Conditionals u–i
 ~~~
 
-### B.5　Operations on properties and relations（9）
+### B.5　Operations on properties and relations（10）
 
 ~~~text
 fupe	N>N>N	intersect	Operations on properties and relations	satisfy both properties				—
+beke	N>N>N	intersectMany	Operations on properties and relations	Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe.				—
 tife	R>R	flip	Operations on properties and relations	reverse the two arguments of a binary relation				—
 sise	N>N	complement	Operations on properties and relations	complement of a property				—
 fike	N>R>Q>N	restrictRel	Operations on properties and relations	restrict A to those bearing the given relation to quantified objects				—
