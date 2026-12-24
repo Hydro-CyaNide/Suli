@@ -64,7 +64,7 @@
       if(defs.has(word)) throw Error('Duplicate word '+word);
       if(gloss!==undefined && typeof gloss!=='string') fail(word,'Gloss must be text');
       if(raw.group!==undefined && typeof raw.group!=='string') fail(word,'Group must be text');
-      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target'].includes(k)))
+      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target','fold','chain'].includes(k)))
         fail(word,'Unknown entry field');
       const special=Number(op!=='-')+Number(expand!==undefined)+Number(formula!==undefined)+Number(symbol!==undefined);
       if(special>1) fail(word,'Choose just one of op, expand, formula and symbol');
@@ -81,6 +81,26 @@
       const tree=formula!==undefined?parse(infix(formula)):expand===undefined?null:parse(expand);
       const entry={...raw,...(sig?{type:normalized}:{}),...(mod?{mod}:{}),...(expand!==undefined?{expand:format(tree)}:{})};
       defs.set(word,{sig,entry,tree,special,op,mod});
+    }
+    // Fold metadata belongs to a surface head, not its interpretation code.
+    for (const [word,def] of defs) {
+      const {entry:{fold,chain},sig,mod,special}=def;
+      if(chain!==undefined && (!special||fold!==undefined||!['adjacent','pairwise'].includes(chain)||
+          !same(sig,['e','e','p'])||def.entry.target!==undefined))
+        fail(word,'chain requires a special R without a target, using adjacent or pairwise');
+      if(fold===undefined)continue;
+      const cfg=fold===true?{}:fold;
+      if(!special||!sig||!cfg||typeof cfg!=='object'||Array.isArray(cfg)||
+         Object.keys(cfg).some(k=>!['min','by'].includes(k)))fail(word,'Invalid fold configuration');
+      if(cfg.by!==undefined){
+        const step=defs.get(cfg.by);
+        if(cfg.min!==undefined||!step?.special||!step.sig||mod!==step.mod||step.entry.fold?.by!==undefined)
+          fail(word,'by requires a binary step in the same module');
+        const T=step.sig[0];
+        if(!same(step.sig,[T,T,...signature(T)])||!same(sig.slice(1),signature(T)))
+          fail(word,'by requires A→T and T→T→T');
+      }else if((cfg.min!==undefined&&![1,2].includes(cfg.min))||!same(sig,[sig[0],sig[0],...signature(sig[0])]))
+        fail(word,'fold requires T→T→T with min 1 or 2');
     }
     for(const [word,{sig,entry}] of defs){
       if(entry.target===undefined)continue;

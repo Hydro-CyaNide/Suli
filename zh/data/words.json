@@ -238,7 +238,8 @@
     "type": "e>e>p",
     "op": "eq",
     "group": "真值与同一性",
-    "gloss": "与…是同一个体"
+    "gloss": "与…是同一个体",
+    "chain": "adjacent"
   },
   {
     "word": "goko",
@@ -252,14 +253,16 @@
     "type": "p>p>p",
     "op": "and",
     "group": "真值与同一性",
-    "gloss": "且"
+    "gloss": "所列命题全部成立",
+    "fold": true
   },
   {
     "word": "boma",
     "type": "p>p>p",
     "op": "or",
     "group": "真值与同一性",
-    "gloss": "或，允许两者都真"
+    "gloss": "所列命题至少一项成立",
+    "fold": true
   },
   {
     "word": "tufa",
@@ -334,9 +337,49 @@
   {
     "word": "beke",
     "type": "N>N>N",
-    "op": "intersectMany",
+    "op": "intersect",
     "group": "性质与关系操作",
-    "gloss": "同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。"
+    "gloss": "同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。",
+    "fold": {
+      "min": 2
+    }
+  },
+  {
+    "word": "befu",
+    "type": "N>N>N",
+    "op": "unionProp",
+    "fold": {
+      "min": 2
+    },
+    "group": "性质与关系操作",
+    "gloss": "同一对象至少满足所列性质之一"
+  },
+  {
+    "word": "bigu",
+    "type": "R>R>R",
+    "op": "relAnd",
+    "fold": {
+      "min": 2
+    },
+    "group": "性质与关系操作",
+    "gloss": "同一对对象满足所列全部关系"
+  },
+  {
+    "word": "bife",
+    "type": "R>R>R",
+    "op": "relOr",
+    "fold": {
+      "min": 2
+    },
+    "group": "性质与关系操作",
+    "gloss": "同一对对象至少满足所列关系之一"
+  },
+  {
+    "word": "bupu",
+    "type": "e>R>e>p",
+    "op": "share",
+    "group": "性质与关系操作",
+    "gloss": "同一主项分别满足各组关系和宾语。主项后依次给出关系、宾语，可重复"
   },
   {
     "word": "tife",
@@ -1253,7 +1296,8 @@
     "type": "e>e>e",
     "op": "add",
     "group": "算术与比较",
-    "gloss": "加"
+    "gloss": "加",
+    "fold": true
   },
   {
     "word": "tayu",
@@ -1267,7 +1311,8 @@
     "type": "e>e>e",
     "op": "mul",
     "group": "算术与比较",
-    "gloss": "乘"
+    "gloss": "乘",
+    "fold": true
   },
   {
     "word": "sidi",
@@ -1393,35 +1438,40 @@
     "type": "e>e>p",
     "op": "neq",
     "group": "算术与比较",
-    "gloss": "不等于"
+    "gloss": "不等于，多项时两两不同",
+    "chain": "pairwise"
   },
   {
     "word": "dasi",
     "type": "e>e>p",
     "op": "lt",
     "group": "算术与比较",
-    "gloss": "严格小于"
+    "gloss": "严格小于",
+    "chain": "adjacent"
   },
   {
     "word": "paso",
     "type": "e>e>p",
     "op": "gt",
     "group": "算术与比较",
-    "gloss": "数学比较，前项严格大于后项"
+    "gloss": "数学比较，前项严格大于后项",
+    "chain": "adjacent"
   },
   {
     "word": "seyu",
     "type": "e>e>p",
     "op": "le",
     "group": "算术与比较",
-    "gloss": "小于或等于"
+    "gloss": "小于或等于",
+    "chain": "adjacent"
   },
   {
     "word": "piyo",
     "type": "e>e>p",
     "op": "ge",
     "group": "算术与比较",
-    "gloss": "大于或等于"
+    "gloss": "大于或等于",
+    "chain": "adjacent"
   },
   {
     "word": "kuhi",
@@ -1533,14 +1583,16 @@
     "type": "e>e>e",
     "op": "union",
     "group": "集合与数域",
-    "gloss": "并集"
+    "gloss": "并集",
+    "fold": true
   },
   {
     "word": "kimu",
     "type": "e>e>e",
     "op": "intersection",
     "group": "集合与数域",
-    "gloss": "交集"
+    "gloss": "交集",
+    "fold": true
   },
   {
     "word": "lolu",
@@ -1568,7 +1620,10 @@
     "type": "e>e",
     "op": "singleton",
     "group": "集合与数域",
-    "gloss": "单元素集"
+    "gloss": "列举一个或多个元素构成集合",
+    "fold": {
+      "by": "mewe"
+    }
   },
   {
     "word": "sulo",

@@ -1,5 +1,9 @@
 (function(root){
   const hints={
+  "beke": "be for properties, k or g for all",
+  "befu": "be for properties, f for at least one",
+  "bigu": "bi for relations, k or g for all",
+  "bife": "bi for relations, f for at least one",
   "gohi": "Manange 1gohi",
   "dali": "Takia -dali",
   "muka": "Lower Sorbian muka",

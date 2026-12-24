@@ -256,8 +256,22 @@
   ["A black cat is asleep with two properties joined by beke","gatu beke kuma ni biye","Combining properties"],
   ["A black cat is asleep with the same properties joined by fupe","gatu fupe kuma ni biye","Combining properties"],
   ["A beautiful black cat I see is asleep","gatu beke kuma desu na wi poda ni ni biye","Combining properties"],
-  ["Every beautiful black cat is asleep","gatu beke kuma desu ni tehu biye","Combining properties"]
- ];
+  ["Every beautiful black cat is asleep","gatu beke kuma desu ni tehu biye","Combining properties"],
+    ["One subject with three objects","wi bupu lufu mela puse wo soma buku","Multiple arguments"],
+    ["Exactly one person both reads a book and drinks water","yeufako bupu soma buku puse wo","Multiple arguments"],
+    ["Three relations between the same two people","wi na poda bigu hufi mofa ni yu","Multiple arguments"],
+    ["I see or hug you","wi na poda bife hufi ni yu","Multiple arguments"],
+    ["This is a cat, fish or bird","bobe na gatu befu fisa fuli","Multiple arguments"],
+    ["Three propositions hold together","wi biye ni sala na yu lafi ni na bobe mamo","Multiple arguments"],
+    ["At least one proposition holds","wi biye ni boma na yu lafi ni na bobe mamo","Multiple arguments"],
+    ["Adding three numbers","tame sado fagi kayo ni losa na fagi guge kayo","Multiple arguments"],
+    ["Multiplying three numbers","fagi guge kayo sahu ni losa na fagi lali sahu","Multiple arguments"],
+    ["Three numbers in increasing order","tame dasi fagi kayo","Multiple arguments"],
+    ["Mixed adjacent comparisons","tame seyu fagi dasi kayo","Multiple arguments"],
+    ["Three pairwise distinct values","tame teyo fagi kayo","Multiple arguments"],
+    ["Enumerate a set and count its elements","tame sayo fagi kayo ni sulo ni losa kayo","Multiple arguments"],
+    ["Three equal values","fagi losa na tame sado tame ni na sahu tayu fagi","Multiple arguments"]
+  ];
  if(typeof module==='object') module.exports=examples;
  else root.SuliExamples=examples;
 })(globalThis);

@@ -2560,3 +2560,138 @@ gatu beke kuma desu ni tehu biye
 ∀x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) → biye°(x1)))
 ∀x1:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) → ∃r4:e.(biye(r4, x1))))
 ~~~
+
+## 多项组合
+
+### 252　主体相同，宾语各异
+
+~~~text
+wi bupu lufu mela puse wo soma buku
+(bupu wi lufu mela puse wo soma buku)
+语义输入　(bupu wi lufu (tomi mela) puse (tomi wo) soma (tomi buku))
+((∃x1:e.((mela°(x1) ∧ lufu°(wi°, x1))) ∧ ∃x2:e.((wo°(x2) ∧ puse°(wi°, x2)))) ∧ ∃x3:e.((buku°(x3) ∧ soma°(wi°, x3))))
+((∃x1:e.((∃r1:e.(mela(r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1)))) ∧ ∃x2:e.((∃r4:e.(wo(r4, x2)) ∧ ∃r5:e.(puse(r5, ιv2:e.(∃r6:e.(wi(r6, v2))), x2))))) ∧ ∃x3:e.((∃r7:e.(buku(r7, x3)) ∧ ∃r8:e.(soma(r8, ιv3:e.(∃r9:e.(wi(r9, v3))), x3)))))
+~~~
+
+### 253　恰好一人既读书又喝水
+
+~~~text
+yeufako bupu soma buku puse wo
+(bupu (fako ye) soma buku puse wo)
+语义输入　(bupu (fako ye) soma (tomi buku) puse (tomi wo))
+∃!x1:e.((ye°(x1) ∧ (∃x2:e.((buku°(x2) ∧ soma°(x1, x2))) ∧ ∃x3:e.((wo°(x3) ∧ puse°(x1, x3))))))
+∃!x1:e.((∃r1:e.(ye(r1, x1)) ∧ (∃x2:e.((∃r2:e.(buku(r2, x2)) ∧ ∃r3:e.(soma(r3, x1, x2)))) ∧ ∃x3:e.((∃r4:e.(wo(r4, x3)) ∧ ∃r5:e.(puse(r5, x1, x3)))))))
+~~~
+
+### 254　两人之间的三个关系
+
+~~~text
+wi na poda bigu hufi mofa ni yu
+((bigu poda hufi mofa) wi yu)
+语义输入　((bigu (bigu poda hufi) mofa) wi yu)
+((poda°(wi°, yu°) ∧ hufi°(wi°, yu°)) ∧ mofa°(wi°, yu°))
+((∃r1:e.(poda(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2))))) ∧ ∃r4:e.(hufi(r4, ιv3:e.(∃r5:e.(wi(r5, v3))), ιv4:e.(∃r6:e.(yu(r6, v4)))))) ∧ ∃r7:e.(mofa(r7, ιv5:e.(∃r8:e.(wi(r8, v5))), ιv6:e.(∃r9:e.(yu(r9, v6))))))
+~~~
+
+### 255　我看见或拥抱了你
+
+~~~text
+wi na poda bife hufi ni yu
+((bife poda hufi) wi yu)
+(poda°(wi°, yu°) ∨ hufi°(wi°, yu°))
+(∃r1:e.(poda(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2))))) ∨ ∃r4:e.(hufi(r4, ιv3:e.(∃r5:e.(wi(r5, v3))), ιv4:e.(∃r6:e.(yu(r6, v4))))))
+~~~
+
+### 256　这是猫、鱼或鸟
+
+~~~text
+bobe na gatu befu fisa fuli
+((befu gatu fisa fuli) bobe)
+语义输入　((befu (befu gatu fisa) fuli) bobe)
+((gatu°(bobe°) ∨ fisa°(bobe°)) ∨ fuli°(bobe°))
+((∃r1:e.(gatu(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))))) ∨ ∃r3:e.(fisa(r3, ιv2:e.(∃r4:e.(bobe(r4, v2)))))) ∨ ∃r5:e.(fuli(r5, ιv3:e.(∃r6:e.(bobe(r6, v3))))))
+~~~
+
+### 257　三个命题同时成立
+
+~~~text
+wi biye ni sala na yu lafi ni na bobe mamo
+补全分组　na wi biye ni sala na yu lafi ni na bobe mamo ni
+(sala (biye wi) (lafi yu) (mamo bobe))
+语义输入　(sala (sala (biye wi) (lafi yu)) (mamo bobe))
+((biye°(wi°) ∧ lafi°(yu°)) ∧ mamo°(bobe°))
+((∃r1:e.(biye(r1, ιv1:e.(∃r2:e.(wi(r2, v1))))) ∧ ∃r3:e.(lafi(r3, ιv2:e.(∃r4:e.(yu(r4, v2)))))) ∧ ∃r5:e.(mamo(r5, ιv3:e.(∃r6:e.(bobe(r6, v3))))))
+~~~
+
+### 258　至少一个命题为真
+
+~~~text
+wi biye ni boma na yu lafi ni na bobe mamo
+补全分组　na wi biye ni boma na yu lafi ni na bobe mamo ni
+(boma (biye wi) (lafi yu) (mamo bobe))
+语义输入　(boma (boma (biye wi) (lafi yu)) (mamo bobe))
+((biye°(wi°) ∨ lafi°(yu°)) ∨ mamo°(bobe°))
+((∃r1:e.(biye(r1, ιv1:e.(∃r2:e.(wi(r2, v1))))) ∨ ∃r3:e.(lafi(r3, ιv2:e.(∃r4:e.(yu(r4, v2)))))) ∨ ∃r5:e.(mamo(r5, ιv3:e.(∃r6:e.(bobe(r6, v3))))))
+~~~
+
+### 259　连续加法
+
+~~~text
+tame sado fagi kayo ni losa na fagi guge kayo
+补全分组　na tame sado fagi kayo ni losa na fagi guge kayo ni
+(losa (sado tame fagi kayo) (guge fagi kayo))
+语义输入　(losa (sado (sado tame fagi) kayo) (guge fagi kayo))
+(((1 + 2) + 3) = (2 × 3))
+~~~
+
+### 260　连续乘法
+
+~~~text
+fagi guge kayo sahu ni losa na fagi lali sahu
+补全分组　na fagi guge kayo sahu ni losa na fagi lali sahu ni
+(losa (guge fagi kayo sahu) (lali fagi sahu))
+语义输入　(losa (guge (guge fagi kayo) sahu) (lali fagi sahu))
+(((2 × 3) × 4) = 24)
+~~~
+
+### 261　三个数从小到大
+
+~~~text
+tame dasi fagi kayo
+(dasi tame fagi kayo)
+((1 < 2) ∧ (2 < 3))
+~~~
+
+### 262　相邻比较，先小于等于再小于
+
+~~~text
+tame seyu fagi dasi kayo
+(seyu tame fagi dasi kayo)
+((1 ≤ 2) ∧ (2 < 3))
+~~~
+
+### 263　三项两两不同
+
+~~~text
+tame teyo fagi kayo
+(teyo tame fagi kayo)
+(((1 ≠ 2) ∧ (1 ≠ 3)) ∧ (2 ≠ 3))
+~~~
+
+### 264　列举集合并数元素
+
+~~~text
+tame sayo fagi kayo ni sulo ni losa kayo
+补全分组　na na tame sayo fagi kayo ni sulo ni losa kayo
+(losa (sulo (sayo tame fagi kayo)) kayo)
+语义输入　(losa (sulo (mewe (mewe (sayo tame) (sayo fagi)) (sayo kayo))) kayo)
+(card(((singleton(1) ∪ singleton(2)) ∪ singleton(3))) = 3)
+~~~
+
+### 265　三项相等
+
+~~~text
+fagi losa na tame sado tame ni na sahu tayu fagi
+(losa fagi (sado tame tame) (tayu sahu fagi))
+((2 = (1 + 1)) ∧ ((1 + 1) = (4 − 2)))
+~~~

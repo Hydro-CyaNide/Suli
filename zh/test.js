@@ -246,7 +246,7 @@ test('十进制构词不舍入，算术只翻译，无隐式优先级',()=>{
   assert.equal(result('dulu'+ ' lali na dulu'.repeat(30),dict,true).formula,'9'.repeat(31));
   assert.throws(()=>result('wi lali kayo',dict,true),/数字串/);
   assert.throws(()=>result('na tame bepa kayo ni bepa fagi',dict,true),/数字串/);
-  assert.throws(()=>result('tame sado kayo guge fagi',dict,true),/还能接/);
+  assert.throws(()=>result('tame sado kayo guge fagi',dict,true),/sado 的第 2 项需要 e，实际为 e>e>e/);
 });
 test('集合、函数、变量遮蔽、极限和积分',()=>{
   assert.equal(short(sample(90)),'∀x1:e.(((x1 ∈ ℝ) → ((x1 ^ 2) ≥ 0)))');

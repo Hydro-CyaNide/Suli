@@ -31,6 +31,7 @@
   op('unionProp','N>N>N','or($1($3),$2($3))');
   op('diffProp','N>N>N','and($1($3),not($2($3)))');
   op('relAnd','R>R>R','and($1($3,$4),$2($3,$4))');
+  op('relOr','R>R>R','or($1($3,$4),$2($3,$4))');
   op('relThen','R>R>R','exists(z,and($1($3,z),$2(z,$4)))');
   op('self','R>N','$1($2,$2)');
   op('mark','N>e>Q',restrict=>label=>{

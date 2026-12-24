@@ -2,13 +2,14 @@
 米托在码头吃鱼。露玛先记下发生的事，再补上猫和鱼的样子。
 >目击|Gatu lufu fisa.|猫 吃 鱼|有猫吃鱼。
 >细看|Gatu beke kuma desu ni lufu na fisa beke gelo tila.|猫 兼具 黑 美 回括 吃 开组 鱼 兼具 黄 小|一只漂亮的黑猫吃黄色的小鱼。
-~beke 把两项或更多性质合在同一个对象上。gatu fupe kuma 和 gatu beke kuma 都指黑猫。加上 desu 时用 beke。ni 收起猫这一组，na 开始鱼这一组。
+~beke 表示全部满足，befu 表示至少一项。下句 bupu 让两个动作共用主语。
+>午饭|oMito bupu lufu fisa puse wo.|名·Mito 共享 吃 鱼 喝 水|米托吃鱼、喝水。
 >百科|Gatuigefa lufu fisa.|猫·连·类指 吃 鱼|猫这一类有吃鱼的习性。
 >全称|Gatuitehu lufu fisa.|猫·连·每个 吃 鱼|每只相关的猫都吃鱼。
-~gefa 容许例外，tehu 要逐只检查。换成数字，又该数哪些猫和鱼？
+~gefa 容许例外，tehu 要逐只检查。
 >逐猫计算|Gatuikayo lufu fisaifagi.|猫·连·三 吃 鱼·连·二|恰有三只猫各吃恰好两条鱼。鱼可重合。
 >两端去重|Gatu dumo kayo lufu fisa fagi.|猫 两端计数 三 吃 鱼 二|参与吃鱼的猫共三只，鱼共两条。
-~dumo 分别数两端。换成 sosu，要求在同一个进食实例里数两端。
+~dumo 分别数两端，sosu 还要求是同一次进食。
 !甲吃第一条，乙吃第二条，丙两条都吃。哪种计数成立？|两端去重成立。逐猫的条件只有丙满足。
 @ 谁看见了自己|绑定、作用域与位置互换|puti爱 fuge学生 dofi拥有
 把人名暂时换成可以随量词变化的标签。注意下列甲出现两次时，都由同一次绑定提供对象。若换成乙，须先给乙安排自己的绑定者。

@@ -81,6 +81,8 @@ const templateSigns={silo:'∃',mayu:'biga°(card(…))',lisi:'∃ … ∧ tila�
 for(const k of Object.keys(abbreviations)) assert(ruleMap.has(k),'未知解释码 '+k);
 for(const k of Object.keys(templateSigns)) assert(words.find(w=>w.word===k)?.expand,'模板缺失 '+k);
 function sign(w){
+  const multi={beke:'P₁(x) ∧ … ∧ Pₙ(x)',befu:'P₁(x) ∨ … ∨ Pₙ(x)',bigu:'R₁(x,y) ∧ … ∧ Rₙ(x,y)',bife:'R₁(x,y) ∨ … ∨ Rₙ(x,y)',bupu:'R₁(x,y₁) ∧ … ∧ Rₙ(x,yₙ)',sayo:'{x₁, …, xₙ}'};
+  if(multi[w.word])return multi[w.word];
   if(w.expand)return templateSigns[w.word]||'';
   const rule=ruleMap.get(w.op);
   if(!rule||rule.mod==='speech')return '';
@@ -103,10 +105,10 @@ for(const [i,k] of ['native','notation','expand'].entries()){
 const levels=require('./spec/levels.json'),hints=require('./mnemonics');
 for(const w of Object.keys(hints))assert(main.has(w)&&hints[w].trim(),w);
 const hint=w=>hints[w.word]||'—';
-const lexHeader='## 附录 B　全部内置实词\n\n按主题列出，同一系列相邻排列。各行依次为 word、type、op、group、gloss、mod、expand、target、助记来源，以制表符分隔。助记来源仅供学习，— 表示未记录。语言名与源形表示音义比对，系列标记提示词形规律，联想不主张历史词源。op 为 - 且无模板的词按 §3.4 解释。其他词通过附录 A 的解释码或本行定义展开。词义中的斜线按论元顺序排列。';
+const lexHeader='## 附录 B　全部内置实词\n\n按主题列出，同一系列相邻排列。各行依次为 word、type、op、group、gloss、mod、expand、target、fold（JSON）、chain、助记来源，以制表符分隔。助记来源仅供学习，— 表示未记录。语言名与源形表示音义比对，系列标记提示词形规律，联想不主张历史词源。op 为 - 且无模板的词按 §3.4 解释。其他词通过附录 A 的解释码或本行定义展开。词义中的斜线按论元顺序排列。';
 const owner=w=>w.mod||ruleMap.get(w.op)?.enabledBy.join('+')||'-';
 body.push(lexHeader+'\n\n普通词的学习分层不参与语义解释。基础表包括下列两组以外的全部普通词。\n\n扩展层\n\n'+block('text',Object.keys(levels).filter(k=>levels[k]==='扩展').join(' ').match(/.{1,100}(?: |$)/g).map(x=>x.trim()).join('\n'))+'\n\n术语接口\n\n'+block('text',Object.keys(levels).filter(k=>levels[k]==='术语接口').join(' ')));
-const lexLines=list=>block('text',list.map(w=>[w.word,w.type,w.op,w.group,w.gloss,w.mod||'',w.expand||'',w.target||'',hint(w)].join('\t')).join('\n'));
+const lexLines=list=>block('text',list.map(w=>[w.word,w.type,w.op,w.group,w.gloss,w.mod||'',w.expand||'',w.target||'',JSON.stringify(w.fold),w.chain||'',hint(w)].join('\t')).join('\n'));
 const topics=by(words,w=>w.group);
 for(const [i,[title,rows]] of [...topics].entries())
   body.push('### B.'+(i+1)+'　'+title+'（'+rows.length+'）\n\n'+lexLines(rows));
@@ -148,7 +150,7 @@ const cases=allExamples.map(([label,source,group],i)=>{
 emit('data/usage.jsonl',lines(usage));
 emit('data/examples.jsonl',lines(cases));
 assert.deepEqual(Object.keys(levels).sort(),words.map(x=>x.word).sort());
-emit('LEXICON.tsv','\ufeff词形\t分层\t领域\t类型\t符号或简式\t释义\t模组\t解释码或模板\t用例\t助记来源\n'+usage.map((r,i)=>{const w=words[i];return [w.word,levels[w.word],w.group,w.type,sign(w),w.gloss,owner(w),w.expand||w.op,r.source,hint(w)].join('\t')}).join('\n'));
+emit('LEXICON.tsv','\ufeff词形\t分层\t领域\t类型\t符号或简式\t释义\t模组\t解释码或模板\t用例\tfold\tchain\t助记来源\n'+usage.map((r,i)=>{const w=words[i];return [w.word,levels[w.word],w.group,w.type,sign(w),w.gloss,owner(w),w.expand||w.op,r.source,JSON.stringify(w.fold),w.chain||'',hint(w)].join('\t')}).join('\n'));
 assert.ok([...topics.keys()].every(Boolean));
 emit('spec/topics.json',pretty(Object.fromEntries([...topics].map(([g,rows])=>[g,rows.map(w=>w.word).join(' ')]))));
 const usageDoc=['# Suli｜逐词用例','[返回词典](LEXICON.md) · [解析器](Suli.html)','严格检查，单项允许片段。默认启用 logic、math，交际组另启用 speech 和双人轮换。° 隐去普通实例。'];

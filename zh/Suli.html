@@ -179,6 +179,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         <label>模组<input id="mod" list="moduleNames" placeholder="logic、math、speech 或自定名称"></label><datalist id="moduleNames"></datalist>
         <label><span id="rulelabel">展开式</span><input id="rule" spellcheck="false" placeholder="mul($1,$1)"></label>
         <p class="hint" id="rulehint"></p>
+        <label>多项用法<select id="multi"><option value="">普通应用</option><option value="fold">依次合并</option><option value="min">至少两项</option><option value="by">逐项转换后合并</option><option value="adjacent">相邻比较</option><option value="pairwise">两两比较</option></select></label><input id="combiner" hidden placeholder="合并词（如 mewe）" aria-label="合并词（如 mewe）">
         <details><summary>查可复用的解释码</summary><select id="codes" aria-label="可用解释码"></select><button type="button" id="fill">填入所选解释码</button></details>
       </div>
       <div class="actions"><button id="preview" type="button">试解析</button><button class="primary">保存</button><button id="remove" type="button" disabled>删除</button></div>
@@ -214,8 +215,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     <details><summary>07　回指与驴句</summary><p>liyu 为先行词指定代词。语篇用句号、叹号、ne 或换行分句。条件句前件引入的对象可在后件使用，整句结束后不可再用。tehu 取每一头，mufo 取至少一头。</p><code>wi poda na gatu liyu hoti ne hoti biye.</code></details>
     <details><summary>08　时体情态</summary><p>先形成动作，再从内到外叠加进行体 dofu、曾经 febi、据说 luma 等。持续时长用 meba seda 指向一次实例。</p><code>na na wi mamo ni dofu ni febi</code></details>
     <details><summary>09　数字</summary><p>0 至 9 依次读 lata、tame、fagi、kayo、sahu、musa、buwe、sumi、lugo、dulu。lali 拼接数字，bepa 放小数点。开启 math 可显示数值。</p><code>kayo bepa na lata lali musa　3.05</code></details>
-    <details><summary>10　数学</summary><p>所有运算仍以第二项为中心。sado 加，tayu 减，guge 乘，sidi 除。用组明确先后。U 是 e → e，sefi 构造函数，mobe 应用函数。</p><code>na fagi sado kayo ni losa musa</code></details>
+    <details><summary>10　数学</summary><p>所有运算仍以第二项为中心。sado 加，tayu 减，guge 乘，sidi 除。sado、guge 可连续使用。tame seyu fagi dasi kayo 表示 1 ≤ 2 < 3。用组明确先后。U 是 e → e，sefi 构造函数，mobe 应用函数。</p><code>na fagi sado kayo ni losa musa</code></details>
     <details><summary>同一对象的多项性质</summary><p>把 beke 放在第二项。gatu beke kuma desu 把猫、黑、漂亮合成一个性质，ni 把它收作主语。两项时也可用 fupe。</p><code>gatu beke kuma desu ni lufu na fisa beke gelo tila</code></details>
+    <details><summary>多个动作</summary><p>bigu 让多个关系共用两端。若只有主语相同，用 bupu 后接一对对动词和宾语。下句说我吃苹果、喝水、读书。</p><code>wi bupu lufu mela puse wo soma buku</code></details>
     <details><summary>类型推断</summary><p>未登录词按本次出现的位置推断。每个普通实词都有隐含实例。下例的中心词 kupo 接三个实体，生成命题。取消简写可查看 r。</p><code>wi kupo yu bobe</code></details>
     <details><summary>原话与名称</summary><p>「 」内的文字作为一个实体，允许换行和嵌套。lume 报告原话。famo 取得名字所指，fusa 表示具有某名称，defo 另接语言。人名、地名和语言名都可这样处理。</p><code>oLuma pifi</code></details>
 <details><summary>文本和借用</summary><p>两拍用前标记。oLuma 指人或物，eLuma 指文字，aLuma 借作实词。任意长度用 no 开头，末尾标用途。音译可用 z、r、v、ts、ch、sh、j。要保留空格和标点用原样引文。</p><code>oAnna poda noMalikao.</code></details>
@@ -569,6 +571,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   op('unionProp','N>N>N','or($1($3),$2($3))');
   op('diffProp','N>N>N','and($1($3),not($2($3)))');
   op('relAnd','R>R>R','and($1($3,$4),$2($3,$4))');
+  op('relOr','R>R>R','or($1($3,$4),$2($3,$4))');
   op('relThen','R>R>R','exists(z,and($1($3,z),$2(z,$4)))');
   op('self','R>N','$1($2,$2)');
   op('mark','N>e>Q',restrict=>label=>{
@@ -1043,7 +1046,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       if(defs.has(word)) throw Error('重复词 '+word);
       if(gloss!==undefined && typeof gloss!=='string') fail(word,'释义应为文本');
       if(raw.group!==undefined && typeof raw.group!=='string') fail(word,'分类应为文本');
-      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target'].includes(k)))
+      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target','fold','chain'].includes(k)))
         fail(word,'词条中有未知字段');
       const special=Number(op!=='-')+Number(expand!==undefined)+Number(formula!==undefined)+Number(symbol!==undefined);
       if(special>1) fail(word,'op、expand、formula 和 symbol 只能选一种');
@@ -1060,6 +1063,26 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       const tree=formula!==undefined?parse(infix(formula)):expand===undefined?null:parse(expand);
       const entry={...raw,...(sig?{type:normalized}:{}),...(mod?{mod}:{}),...(expand!==undefined?{expand:format(tree)}:{})};
       defs.set(word,{sig,entry,tree,special,op,mod});
+    }
+    // Fold metadata belongs to a surface head, not its interpretation code.
+    for (const [word,def] of defs) {
+      const {entry:{fold,chain},sig,mod,special}=def;
+      if(chain!==undefined && (!special||fold!==undefined||!['adjacent','pairwise'].includes(chain)||
+          !same(sig,['e','e','p'])||def.entry.target!==undefined))
+        fail(word,'chain 只用于无目标标注的特殊关系 R，取 adjacent 或 pairwise');
+      if(fold===undefined)continue;
+      const cfg=fold===true?{}:fold;
+      if(!special||!sig||!cfg||typeof cfg!=='object'||Array.isArray(cfg)||
+         Object.keys(cfg).some(k=>!['min','by'].includes(k)))fail(word,'fold 配置无效');
+      if(cfg.by!==undefined){
+        const step=defs.get(cfg.by);
+        if(cfg.min!==undefined||!step?.special||!step.sig||mod!==step.mod||step.entry.fold?.by!==undefined)
+          fail(word,'by 需同模组的二项合并词');
+        const T=step.sig[0];
+        if(!same(step.sig,[T,T,...signature(T)])||!same(sig.slice(1),signature(T)))
+          fail(word,'by 需要 A→T 与 T→T→T');
+      }else if((cfg.min!==undefined&&![1,2].includes(cfg.min))||!same(sig,[sig[0],sig[0],...signature(sig[0])]))
+        fail(word,'直接合并需要 T→T→T 且 min 为 1 或 2');
     }
     for(const [word,{sig,entry}] of defs){
       if(entry.target===undefined)continue;
@@ -1666,6 +1689,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     complement:['N>N','not($1($2))'],
     intersect:['N>N>N','and($1($3),$2($3))'],
     intersectMany:['N>N>N','intersect($1,$2,$3)'],
+    share:['e>R>e>p','$2($1,$3)'],
     flip:['R>R','$1($3,$2)'],
     var:['e',null],
     bind:['e>p>N','with($1,$3,$2)']
@@ -1698,7 +1722,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       }
       const entry=head.kind==='text'?{sig:['e']}:dict.get(head.text);
       if(entry?.enabled) expanded.add(head.text);
-      const known=entry?.sig;
+      const known=head.series?.sig||entry?.sig;
       if(!known && dict.strict && head.loan===undefined) throw Error('第 '+(head.start+1)+' 位，未登录实词 '+head.text+' 或未声明类型');
       const inputs=args.map((arg,i)=>{
         const actual=visit(arg,known?.[i],sentence);
@@ -1725,8 +1749,52 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const head=compose(ast.head,dict,slots,base);
     const args=ast.args.map(x=>compose(x,dict,slots,base));
     const label = syntax.tree(ast.head);
-    if(head.entry?.op==='intersectMany' && args.length<2)
-      throw Error(label+' 在同一组中至少需要两个性质 N');
+    if((head.entry?.fold?.min===2 || head.entry?.op==='intersectMany') && args.length<2)
+      throw Error(label+' 在同一组中至少需要两项');
+    const series=ast.head.series;
+    if(!series)return combine(head,args,label);
+    const {mode,sig,malformed}=series;
+    if(malformed)throw Error(label+' 混合比较须交替写对象和相邻比较词');
+    if(mode==='share'&&(args.length<3||args.length%2===0))
+      throw Error(label+' 共享项后须有完整的关系和宾语对');
+    if(base||!head.enabled)return combine({sig,value:ordinary(label,sig)},args,label);
+    if(mode==='share'){
+      // Lift the subject once. Every object has scope only in its own clause.
+      const clauses=[];
+      for(let i=1;i<args.length;i+=2){
+        if(typeName(args[i].sig)!=='R')throw Error(label+' 第 '+(i+1)+' 项须为 R');
+        const obj=args[i+1];
+        if(!['e','Q'].includes(typeName(obj.sig)))throw Error(label+' 宾语应为实体或量化短语');
+        clauses.push(x=>typeName(obj.sig)==='Q'?obj.value(args[i].value(x)):args[i].value(x)(obj.value));
+      }
+      const value=x=>c=>clauses.map(f=>f(x)(c)).reduce((a,b)=>node('and',a,b));
+      return combine({sig:['e','p'],value},[args[0]],label);
+    }
+    if(mode==='pairwise' && args.length*(args.length-1)/2>4096)
+      throw Error(label+' 两两比较超过 4096 对');
+    // One slot per operand. A quantified middle term binds just one witness.
+    const value=curry(args.length,(...xs)=>c=>{
+      const tests=[];
+      const test=(rel,x,y)=>tests.push(rel(x)(y)(c));
+      if(mode==='pairwise'){
+        for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++)test(head.value,xs[i],xs[j]);
+      }else{
+        test(head.value,xs[0],xs[1]);
+        if(mode==='mixed'){
+          for(let i=2;i<xs.length;i+=2)test(xs[i],xs[i-1],xs[i+1]);
+        }else for(let i=2;i<xs.length;i++)test(head.value,xs[i-1],xs[i]);
+      }
+      // Bound depth for quadratic expansions without changing pair order.
+      function join(lo,hi){
+        if(hi-lo<=32)return tests.slice(lo,hi).reduce((a,b)=>node('and',a,b));
+        const mid=(lo+hi)>>>1;
+        return node('and',join(lo,mid),join(mid,hi));
+      }
+      return join(0,tests.length);
+    });
+    return combine({sig,value},args,label);
+  }
+  function combine(head,args,label){
     if (args.length >= head.sig.length)
       throw Error(label+' 还能接 '+(head.sig.length-1)+' 项，收到 '+args.length+' 项');
     const rest = head.sig.slice(args.length);
@@ -1883,17 +1951,28 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       if(a.kind==='text')return {ast:a,sig:['e']};
       if(a.kind==='word'){
         const item=dict.get(a.text);
-        return {ast:a,sig:item?.sig,op:item?.entry.op,
+        return {ast:a,sig:item?.sig,op:item?.entry.op,chain:item?.entry.chain,
+          fold:item?.entry.fold??(item?.entry.op==='intersectMany'?{min:2}:undefined),
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
       const head=walk(a.head),args=a.args.map(walk);
-      // Fold only the properties in this group. An enclosing application
-      // can still supply the entity, and only the complete N can be raised.
-      if(head.op==='intersectMany' && args.length>=2) {
-        const ast=args.map(x=>x.ast).reduce((left,right)=>({
-          ...a,head:head.ast,args:[left,right],end:right.end
-        }));
-        return {ast:{...ast,end:a.end},sig:head.sig.slice(2)};
+      // A lexical fold ends at its own group. Its result can still be applied.
+      if(head.fold && args.length>=2){
+        const by=head.fold.by;
+        const step=by?{...head.ast,text:by}:head.ast;
+        const terms=args.map(({ast})=>by?{...a,start:ast.start,end:ast.end,head:head.ast,args:[ast]}:ast);
+        const folded=terms.reduce((left,right)=>({...a,head:step,args:[left,right],end:right.end}));
+        return {ast:{...folded,end:a.end},sig:head.sig.slice(by?1:2)};
+      }
+      // Mark positions once, before type inference. Bare adjacent comparators
+      // alternate with operands in mixed chains. A pairwise test stands alone.
+      if((head.chain && args.length>2) || head.op==='share'){
+        const mode=head.chain==='adjacent'&&args.slice(2).some(x=>x.chain==='adjacent')?'mixed':head.chain||'share';
+        const slots=args.map((_,i)=>((mode==='share'&&i%2===1)||
+          (mode==='mixed'&&i>=2&&i%2===0))?'R':'e');
+        const malformed=mode==='mixed'&&(args.length%2!==0||args.some((x,i)=>slots[i]==='R'&&x.chain!=='adjacent'));
+        head.sig=[...slots,'p'];
+        head.ast={...head.ast,series:{mode,malformed,sig:head.sig}};
       }
       const sig=head.sig?.length>args.length?head.sig.slice(args.length):undefined;
       let target=head.target;
@@ -1904,7 +1983,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         if(!got||head.sig?.[i]!=='e'||sig?.join('>')!=='p')return ast;
         let value=ast,type=typeName(got);
         if(type==='N'&&some){value=h('tomi',value);type='Q'}
-        if(type==='Q'&&target?.slot===i)value=h(target.word,value);
+        const box=head.op==='share'&&i>=2&&i%2===0&&args[i-1].target?.slot===1
+          ?args[i-1].target.word:target?.slot===i?target.word:null;
+        if(type==='Q'&&box)value=h(box,value);
         return value;
       });
       return {ast:{...a,head:head.ast,args:terms},sig,
@@ -1996,7 +2077,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "sude": "¬Y → X",
   "muli": "□→",
   "fupe": "A(x) ∧ B(x)",
-  "beke": "P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2)",
+  "beke": "P₁(x) ∧ … ∧ Pₙ(x)",
+  "befu": "P₁(x) ∨ … ∨ Pₙ(x)",
+  "bigu": "R₁(x,y) ∧ … ∧ Rₙ(x,y)",
+  "bife": "R₁(x,y) ∨ … ∨ Rₙ(x,y)",
+  "bupu": "R₁(x,y₁) ∧ … ∧ Rₙ(x,yₙ)",
   "tife": "R(y,x)",
   "sise": "¬A(x)",
   "fike": "A(x) ∧ Q(R(x))",
@@ -2126,7 +2211,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "lolu": "∖",
   "seya": "×ₛ",
   "laha": "𝒫",
-  "sayo": "{X}",
+  "sayo": "{x₁, …, xₙ}",
   "sulo": "card",
   "huko": "{x | A(x)}",
   "bohu": "x ∈ X",
@@ -2195,6 +2280,10 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 'use strict';
 (function(root){
   const hints={
+  "beke": "be 提示性质，k 或 g 提示全部",
+  "befu": "be 提示性质，f 提示至少一项",
+  "bigu": "bi 提示关系，k 或 g 提示全部",
+  "bife": "bi 提示关系，f 提示至少一项",
   "gohi": "Manange 1gohi",
   "dali": "Takia -dali",
   "muka": "下索布语 muka",
@@ -3135,10 +3224,10 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"lisi","type":"N>Q","op":"-","group":"量化与定指","gloss":"有少量，非空且数量小","mod":"logic","expand":"and(some($1,$2),@tila(sizeOf(lambda(x,and($1(x),$2(x))))))"},
     {"word":"dumo","type":"N>e>R>N>e>p","op":"-","group":"量化与定指","gloss":"参与指定关系的两端分别计数","mod":"logic","expand":"and(exact($1,$2,lambda(x,some($4,lambda(y,$3(x,y))))),exact($4,$5,lambda(y,some($1,lambda(x,$3(x,y))))))"},
     {"word":"sosu","type":"N>e>R>N>e>p","op":"-","group":"量化与定指","gloss":"同一实例内按指定关系的两端分别计数","mod":"logic","expand":"exists(r,and(exact($1,$2,lambda(x,some($4,lambda(y,expose($3(x,y),r))))),exact($4,$5,lambda(y,some($1,lambda(x,expose($3(x,y),r)))))))"},
-    {"word":"losa","type":"e>e>p","op":"eq","group":"真值与同一性","gloss":"与…是同一个体"},
+    {"word":"losa","type":"e>e>p","op":"eq","group":"真值与同一性","gloss":"与…是同一个体","chain":"adjacent"},
     {"word":"goko","type":"p>p","op":"not","group":"真值与同一性","gloss":"并非"},
-    {"word":"sala","type":"p>p>p","op":"and","group":"真值与同一性","gloss":"且"},
-    {"word":"boma","type":"p>p>p","op":"or","group":"真值与同一性","gloss":"或，允许两者都真"},
+    {"word":"sala","type":"p>p>p","op":"and","group":"真值与同一性","gloss":"所列命题全部成立","fold":true},
+    {"word":"boma","type":"p>p>p","op":"or","group":"真值与同一性","gloss":"所列命题至少一项成立","fold":true},
     {"word":"tufa","type":"p>p>p","op":"if","group":"真值与同一性","gloss":"若前项则后项"},
     {"word":"mipe","type":"p>p>p","op":"iff","group":"真值与同一性","gloss":"当且仅当"},
     {"word":"komi","type":"p","op":"truth","group":"真值与同一性","gloss":"恒真"},
@@ -3149,7 +3238,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"sude","type":"p>p>p","op":"unless","group":"真值与同一性","gloss":"A 除非 B，若非 B 则 A"},
     {"word":"muli","type":"p>p>p","op":"counter","group":"真值与同一性","gloss":"反事实条件，若 A 本会 B"},
     {"word":"fupe","type":"N>N>N","op":"intersect","group":"性质与关系操作","gloss":"同时具有两种性质"},
-    {"word":"beke","type":"N>N>N","op":"intersectMany","group":"性质与关系操作","gloss":"同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。"},
+    {"word":"beke","type":"N>N>N","op":"intersect","group":"性质与关系操作","gloss":"同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。","fold":{"min":2}},
+    {"word":"befu","type":"N>N>N","op":"unionProp","fold":{"min":2},"group":"性质与关系操作","gloss":"同一对象至少满足所列性质之一"},
+    {"word":"bigu","type":"R>R>R","op":"relAnd","fold":{"min":2},"group":"性质与关系操作","gloss":"同一对对象满足所列全部关系"},
+    {"word":"bife","type":"R>R>R","op":"relOr","fold":{"min":2},"group":"性质与关系操作","gloss":"同一对对象至少满足所列关系之一"},
+    {"word":"bupu","type":"e>R>e>p","op":"share","group":"性质与关系操作","gloss":"同一主项分别满足各组关系和宾语。主项后依次给出关系、宾语，可重复"},
     {"word":"tife","type":"R>R","op":"flip","group":"性质与关系操作","gloss":"互换二元关系的两个论元"},
     {"word":"sise","type":"N>N","op":"complement","group":"性质与关系操作","gloss":"性质的补集"},
     {"word":"fike","type":"N>R>Q>N","op":"restrictRel","group":"性质与关系操作","gloss":"限定 A，A 与量化对象存在指定关系"},
@@ -3280,9 +3373,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"gema","type":"e","op":"million","group":"数字与数制","gloss":"一百万"},
     {"word":"kolo","type":"e>e","op":"ordinal","group":"数字与数制","gloss":"序数，第 n"},
     {"word":"todo","type":"e>e","op":"percent","group":"数字与数制","gloss":"百分数，n 除以一百"},
-    {"word":"sado","type":"e>e>e","op":"add","group":"算术与比较","gloss":"加"},
+    {"word":"sado","type":"e>e>e","op":"add","group":"算术与比较","gloss":"加","fold":true},
     {"word":"tayu","type":"e>e>e","op":"sub","group":"算术与比较","gloss":"减"},
-    {"word":"guge","type":"e>e>e","op":"mul","group":"算术与比较","gloss":"乘"},
+    {"word":"guge","type":"e>e>e","op":"mul","group":"算术与比较","gloss":"乘","fold":true},
     {"word":"sidi","type":"e>e>e","op":"div","group":"算术与比较","gloss":"除，亦作分数线"},
     {"word":"fofo","type":"e>e>e","op":"pow","group":"算术与比较","gloss":"幂，底数／指数"},
     {"word":"fiyu","type":"e>e","op":"neg","group":"算术与比较","gloss":"取相反数"},
@@ -3300,11 +3393,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"maku","type":"e>e>e","op":"gcd","group":"算术与比较","gloss":"最大公因数"},
     {"word":"luka","type":"e>e>e","op":"lcm","group":"算术与比较","gloss":"最小公倍数"},
     {"word":"tiya","type":"e>e>e","op":"choose","group":"算术与比较","gloss":"组合数，从 n 中选 k"},
-    {"word":"teyo","type":"e>e>p","op":"neq","group":"算术与比较","gloss":"不等于"},
-    {"word":"dasi","type":"e>e>p","op":"lt","group":"算术与比较","gloss":"严格小于"},
-    {"word":"paso","type":"e>e>p","op":"gt","group":"算术与比较","gloss":"数学比较，前项严格大于后项"},
-    {"word":"seyu","type":"e>e>p","op":"le","group":"算术与比较","gloss":"小于或等于"},
-    {"word":"piyo","type":"e>e>p","op":"ge","group":"算术与比较","gloss":"大于或等于"},
+    {"word":"teyo","type":"e>e>p","op":"neq","group":"算术与比较","gloss":"不等于，多项时两两不同","chain":"pairwise"},
+    {"word":"dasi","type":"e>e>p","op":"lt","group":"算术与比较","gloss":"严格小于","chain":"adjacent"},
+    {"word":"paso","type":"e>e>p","op":"gt","group":"算术与比较","gloss":"数学比较，前项严格大于后项","chain":"adjacent"},
+    {"word":"seyu","type":"e>e>p","op":"le","group":"算术与比较","gloss":"小于或等于","chain":"adjacent"},
+    {"word":"piyo","type":"e>e>p","op":"ge","group":"算术与比较","gloss":"大于或等于","chain":"adjacent"},
     {"word":"kuhi","type":"e>e>p","op":"approx","group":"算术与比较","gloss":"约等于，容差依语境"},
     {"word":"sake","type":"e>e>p","op":"divides","group":"算术与比较","gloss":"前项整除后项"},
     {"word":"kipe","type":"N","op":"even","group":"算术与比较","gloss":"偶整数"},
@@ -3320,12 +3413,12 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"teha","type":"e>e>p","op":"member","group":"集合与数域","gloss":"属于"},
     {"word":"toho","type":"e>e>p","op":"subset","group":"集合与数域","gloss":"子集，允许相等"},
     {"word":"pose","type":"e>e>p","op":"proper","group":"集合与数域","gloss":"真子集"},
-    {"word":"mewe","type":"e>e>e","op":"union","group":"集合与数域","gloss":"并集"},
-    {"word":"kimu","type":"e>e>e","op":"intersection","group":"集合与数域","gloss":"交集"},
+    {"word":"mewe","type":"e>e>e","op":"union","group":"集合与数域","gloss":"并集","fold":true},
+    {"word":"kimu","type":"e>e>e","op":"intersection","group":"集合与数域","gloss":"交集","fold":true},
     {"word":"lolu","type":"e>e>e","op":"difference","group":"集合与数域","gloss":"集合差"},
     {"word":"seya","type":"e>e>e","op":"cartesian","group":"集合与数域","gloss":"笛卡尔积"},
     {"word":"laha","type":"e>e","op":"powerSet","group":"集合与数域","gloss":"幂集"},
-    {"word":"sayo","type":"e>e","op":"singleton","group":"集合与数域","gloss":"单元素集"},
+    {"word":"sayo","type":"e>e","op":"singleton","group":"集合与数域","gloss":"列举一个或多个元素构成集合","fold":{"by":"mewe"}},
     {"word":"sulo","type":"e>e","op":"card","group":"集合与数域","gloss":"集合基数"},
     {"word":"huko","type":"N>e","op":"setOf","group":"集合与数域","gloss":"用性质构造集合"},
     {"word":"bohu","type":"e>N","op":"members","group":"集合与数域","gloss":"集合变为成员性质"},
@@ -5041,7 +5134,21 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     ["有只黑猫在睡觉，二项用 beke","gatu beke kuma ni biye","多项性质"],
     ["有只黑猫在睡觉，二项用 fupe","gatu fupe kuma ni biye","多项性质"],
     ["我看见的漂亮黑猫中有一只在睡觉","gatu beke kuma desu na wi poda ni ni biye","多项性质"],
-    ["每只漂亮的黑猫都在睡觉","gatu beke kuma desu ni tehu biye","多项性质"]
+    ["每只漂亮的黑猫都在睡觉","gatu beke kuma desu ni tehu biye","多项性质"],
+    ["主体相同，宾语各异","wi bupu lufu mela puse wo soma buku","多项组合"],
+    ["恰好一人既读书又喝水","yeufako bupu soma buku puse wo","多项组合"],
+    ["两人之间的三个关系","wi na poda bigu hufi mofa ni yu","多项组合"],
+    ["我看见或拥抱了你","wi na poda bife hufi ni yu","多项组合"],
+    ["这是猫、鱼或鸟","bobe na gatu befu fisa fuli","多项组合"],
+    ["三个命题同时成立","wi biye ni sala na yu lafi ni na bobe mamo","多项组合"],
+    ["至少一个命题为真","wi biye ni boma na yu lafi ni na bobe mamo","多项组合"],
+    ["连续加法","tame sado fagi kayo ni losa na fagi guge kayo","多项组合"],
+    ["连续乘法","fagi guge kayo sahu ni losa na fagi lali sahu","多项组合"],
+    ["三个数从小到大","tame dasi fagi kayo","多项组合"],
+    ["相邻比较，先小于等于再小于","tame seyu fagi dasi kayo","多项组合"],
+    ["三项两两不同","tame teyo fagi kayo","多项组合"],
+    ["列举集合并数元素","tame sayo fagi kayo ni sulo ni losa kayo","多项组合"],
+    ["三项相等","fagi losa na tame sado tame ni na sahu tayu fagi","多项组合"]
   ];
   if(typeof module==='object') module.exports=examples;
   else root.SuliExamples=examples;
@@ -5096,6 +5203,8 @@ function SuliEditor({$,L,S,refresh,example}) {
       } catch { message('当前浏览器禁止持久保存。已在本页生效，请导出 JSON 备份。',true); }
     }
   }
+  const showCombiner=()=>{ $('combiner').hidden=$('multi').value!=='by'; };
+  $('multi').onchange=showCombiner;
   function fields() {
     const kind=$('kind').value;
     $('special').hidden=kind==='plain';
@@ -5110,6 +5219,9 @@ function SuliEditor({$,L,S,refresh,example}) {
     $('remove').disabled=!id;
     $('word').readOnly=!!id;
     for(const f of ['word','type','gloss','mod','target']) $(f).value=row[f]||'';
+    $('multi').value=row.chain||(row.fold?.by?'by':row.fold?.min===2?'min':row.fold?'fold':'');
+    $('combiner').value=row.fold?.by||'';
+    showCombiner();
     const op=row.op==='-'?'':row.op;
     $('kind').value=row.formula?'formula':row.expand?'expand':op?'op':row.symbol?(row.style||'call'):'plain';
     $('rule').value=row.formula||row.expand||op||row.symbol||'';
@@ -5122,6 +5234,11 @@ function SuliEditor({$,L,S,refresh,example}) {
     if(read('type')) row.type=read('type');
     if(read('target')) row.target=read('target').toLowerCase();
     if(kind!=='plain') {
+      const multi=read('multi');
+      if(multi==='by')row.fold={by:read('combiner').toLowerCase()};
+      if(multi==='fold')row.fold=true;
+      if(multi==='min')row.fold={min:2};
+      if(multi==='adjacent'||multi==='pairwise')row.chain=multi;
       row.mod=read('mod');
       if(kind==='expand'||kind==='op'||kind==='formula') row[kind]=read('rule');
       else Object.assign(row,{symbol:read('rule'),style:kind});
@@ -5294,7 +5411,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     tehu:'每个都',fuyu:'过半',tomi:'至少一个',sole:'没有一个',fako:'恰有一个',mufo:'全称弱读',gaya:'唯一的',
     leye:'恰好 n 个',fida:'至少 n 个',sowa:'至多 n 个',gile:'多于 n 个',foke:'少于 n 个',
     dumo:'两端分别计数',sosu:'同一实例两端计数',losa:'同一对象',tufa:'如果…就…',sude:'除非',
-    beke:'多项性质合取',fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
+    sala:'且',boma:'或',sayo:'列举成集',befu:'多项性质析取',bigu:'多项关系合取',bife:'多项关系析取',bupu:'共享主项',beke:'多项性质合取',fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
     lule:'自身关系',fohi:'实例性质限定',meba:'实例关系限定',gami:'实例化为对象',
     beho:'上层转述语境',hemi:'发话者',hehu:'受话者',heta:'发话时刻',hewa:'发话地点',
     telo:'实例时间范围',kawo:'左闭右开区间',meha:'所在日',doga:'往前推',miyo:'往后推',

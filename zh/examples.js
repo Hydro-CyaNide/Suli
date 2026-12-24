@@ -392,7 +392,21 @@
     ["有只黑猫在睡觉，二项用 beke","gatu beke kuma ni biye","多项性质"],
     ["有只黑猫在睡觉，二项用 fupe","gatu fupe kuma ni biye","多项性质"],
     ["我看见的漂亮黑猫中有一只在睡觉","gatu beke kuma desu na wi poda ni ni biye","多项性质"],
-    ["每只漂亮的黑猫都在睡觉","gatu beke kuma desu ni tehu biye","多项性质"]
+    ["每只漂亮的黑猫都在睡觉","gatu beke kuma desu ni tehu biye","多项性质"],
+    ["主体相同，宾语各异","wi bupu lufu mela puse wo soma buku","多项组合"],
+    ["恰好一人既读书又喝水","yeufako bupu soma buku puse wo","多项组合"],
+    ["两人之间的三个关系","wi na poda bigu hufi mofa ni yu","多项组合"],
+    ["我看见或拥抱了你","wi na poda bife hufi ni yu","多项组合"],
+    ["这是猫、鱼或鸟","bobe na gatu befu fisa fuli","多项组合"],
+    ["三个命题同时成立","wi biye ni sala na yu lafi ni na bobe mamo","多项组合"],
+    ["至少一个命题为真","wi biye ni boma na yu lafi ni na bobe mamo","多项组合"],
+    ["连续加法","tame sado fagi kayo ni losa na fagi guge kayo","多项组合"],
+    ["连续乘法","fagi guge kayo sahu ni losa na fagi lali sahu","多项组合"],
+    ["三个数从小到大","tame dasi fagi kayo","多项组合"],
+    ["相邻比较，先小于等于再小于","tame seyu fagi dasi kayo","多项组合"],
+    ["三项两两不同","tame teyo fagi kayo","多项组合"],
+    ["列举集合并数元素","tame sayo fagi kayo ni sulo ni losa kayo","多项组合"],
+    ["三项相等","fagi losa na tame sado tame ni na sahu tayu fagi","多项组合"]
   ];
   if(typeof module==='object') module.exports=examples;
   else root.SuliExamples=examples;

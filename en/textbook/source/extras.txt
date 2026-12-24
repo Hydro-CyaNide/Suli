@@ -2,7 +2,8 @@
 Mito is eating on the pier. Luma adds details to her log.
 >Witness|Gatu lufu fisa.|cat eat fish|A cat eats a fish.
 >Details|Gatu beke kuma desu ni lufu na fisa beke gelo tila.|cat all black beautiful close eat open fish all yellow small|A beautiful black cat eats a small yellow fish.
-~Use beke to join two or more properties of one thing. Both gatu fupe kuma and gatu beke kuma describe a black cat. Use beke to add desu. The ni closes the cat group and na opens the fish group.
+~Use beke for all properties and befu for any. Below, bupu lets two actions share a subject.
+>Lunch|oMito bupu lufu fisa puse wo.|name·Mito share eat fish drink water|Mito eats fish and drinks water.
 >Habit|Gatuigefa lufu fisa.|cat·link·generic eat fish|Cats generally eat fish.
 >Universal|Gatuitehu lufu fisa.|cat·link·all eat fish|Every cat in the relevant group eats fish.
 ~gefa allows exceptions. With tehu, check each cat. Now count the cats and fish.

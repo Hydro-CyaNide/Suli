@@ -46,6 +46,8 @@ function SuliEditor({$,L,S,refresh,example}) {
       } catch { message('当前浏览器禁止持久保存。已在本页生效，请导出 JSON 备份。',true); }
     }
   }
+  const showCombiner=()=>{ $('combiner').hidden=$('multi').value!=='by'; };
+  $('multi').onchange=showCombiner;
   function fields() {
     const kind=$('kind').value;
     $('special').hidden=kind==='plain';
@@ -60,6 +62,9 @@ function SuliEditor({$,L,S,refresh,example}) {
     $('remove').disabled=!id;
     $('word').readOnly=!!id;
     for(const f of ['word','type','gloss','mod','target']) $(f).value=row[f]||'';
+    $('multi').value=row.chain||(row.fold?.by?'by':row.fold?.min===2?'min':row.fold?'fold':'');
+    $('combiner').value=row.fold?.by||'';
+    showCombiner();
     const op=row.op==='-'?'':row.op;
     $('kind').value=row.formula?'formula':row.expand?'expand':op?'op':row.symbol?(row.style||'call'):'plain';
     $('rule').value=row.formula||row.expand||op||row.symbol||'';
@@ -72,6 +77,11 @@ function SuliEditor({$,L,S,refresh,example}) {
     if(read('type')) row.type=read('type');
     if(read('target')) row.target=read('target').toLowerCase();
     if(kind!=='plain') {
+      const multi=read('multi');
+      if(multi==='by')row.fold={by:read('combiner').toLowerCase()};
+      if(multi==='fold')row.fold=true;
+      if(multi==='min')row.fold={min:2};
+      if(multi==='adjacent'||multi==='pairwise')row.chain=multi;
       row.mod=read('mod');
       if(kind==='expand'||kind==='op'||kind==='formula') row[kind]=read('rule');
       else Object.assign(row,{symbol:read('rule'),style:kind});

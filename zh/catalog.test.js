@@ -8,12 +8,14 @@ test('词典的最后一栏与逐词数据、附录和资料记录一致',()=>{
  A.doesNotMatch(header,/读音|发音/); A.equal(lines.length,W.length);
  const rows=read('data/usage.jsonl').split(/\r?\n/).map(JSON.parse);
  const appendix=read('SULI.md').split('## 附录 B　')[1].split('## 附录 C　')[0].split(/\r?\n/).filter(l=>l.includes('\t')).map(l=>l.split('\t'));
- const map=new Map(appendix.map(c=>[c[0],c[8]]));
+ const map=new Map(appendix.map(c=>[c[0],c.at(-1)]));
  A.equal(map.size,W.length);
  const book=read('LEXICON.md');
  for(const [i,row] of lines.entries()){
    const cols=row.split('\t'),w=W[i].word;
-   A.equal(cols.length,10,w);A.equal(cols[0],w);
+   A.equal(cols.length,12,w);
+   A.deepEqual(cols[9]?JSON.parse(cols[9]):undefined,W[i].fold,w);
+   A.equal(cols[10]||undefined,W[i].chain,w);A.equal(cols[0],w);
    A.equal(cols.at(-1),H[w]||'—');A.equal(map.get(w),cols.at(-1));
    A.equal(rows[i].mnemonic,H[w]||null);A.ok(!('pronunciation'in rows[i]));
    A.ok(book.includes('**'+w+'**'));

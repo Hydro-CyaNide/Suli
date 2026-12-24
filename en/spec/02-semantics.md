@@ -54,17 +54,26 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    expected e, received Q, grou
 
 Check each slot in order. A match gives ordinary application. Missing arguments leave a partial application. Lift a quantifier in an e slot only if the remaining signature of the group is exactly [p]. Nest quantifiers in argument order, with the first outermost. Lifting never crosses an already formed inner proposition. Use `tife` or `tete` to reorder explicitly. The metalanguage requires exact declared types with no automatic lifting. See §3.4 for the separate instance-slot conversion.
 
-**Combining properties with beke**　In a group headed by beke, the first item and every item after the head must be properties of type N. Supply at least two properties. The result is itself an N. Close the group before applying it to an entity or quantifying over it.
+**Multiple arguments in one group.** A V B C combines A, B and C in that order only when V directly heads this group. The outer group may apply the resulting property or relation. With sala all propositions must hold. With boma at least one must hold. Conjunction passes referents from left to right. Disjuncts have separate scopes.
+
+| Shared arguments | All hold | At least one holds | Result |
+|---|---|---|---|
+| One x | beke | befu | N |
+| One ordered pair x, y | bigu | bife | R |
 
 ~~~text
-P₁ beke P₂ … Pₙ     n ≥ 2
-λx:e. (P₁(x) ∧ P₂(x) ∧ … ∧ Pₙ(x))
-gatu beke kuma desu  ≡  na gatu fupe kuma ni fupe desu
+gatu beke kuma desu        λx.(cat(x) ∧ black(x) ∧ beautiful(x))
+gatu befu fisa fuli        λx.(cat(x) ∨ fish(x) ∨ bird(x))
+wi na poda bigu hufi ni yu I see you and hug you.
 ~~~
 
-The dictionary records the binary step `intersectMany` (N>N>N). The parser folds the arguments of this group from left to right before processing outer entity slots. With logic enabled each step means the same as fupe. With logic disabled the grouping and types remain, with an ordinary lexical interpretation. A property may itself be a group. In `gatu beke kuma na wi poda`, the black cat is one I see. Bare `poda` is a binary relation R and still needs one argument to become an N.
+All four words require at least two inputs. Each can itself be a group, as in gatu beke kuma na wi poda. Sharing arguments leaves the instances independent. After combining two inputs, fupe, taso and kahu can take entity arguments directly. Compare the property gatu beke kuma desu with the proposition gatu fupe kuma desu, where desu triggers existential quantification in an entity slot.
 
-Compare the property `gatu beke kuma desu` with the proposition `gatu fupe kuma desu`. In the latter, desu occupies the entity slot and triggers existential quantification. To attribute several properties to a particular object, write `bobe na gatu beke kuma desu`.
+**One subject, separate objects.** In X bupu R₁ Y₁ R₂ Y₂ … supply one or more complete pairs of a binary relation and its object. For a given x the result is R₁(x,Y₁) ∧ R₂(x,Y₂) ∧ … . A subject quantifier scopes over the whole conjunction once. Each object has its own local quantification and target interpretation. Thus yeufako bupu soma buku puse wo says exactly one person both reads a book and drinks water. The actions have separate instances. For different argument positions, use an explicit flip or bind a variable with tete.
+
+**Operations and sets.** Combine the arguments in order with sado for addition, guge for multiplication, mewe for union and kimu for intersection. Read tame sado fagi kayo as (1+2)+3. The word sayo takes the union of the singleton sets of its arguments. Thus tame sayo fagi kayo gives {1,2,3}. A set counts as one element in na tame sayo ni sayo fagi, giving {{1},2}. Use lase for the empty set.
+
+**Comparison chains.** Use losa, dasi, paso, seyu or piyo to compare adjacent terms. Give a repeated comparison once, as in tame dasi fagi kayo for 1 < 2 < 3. When mixing comparisons, spell out every link, as in tame seyu fagi dasi kayo for 1 ≤ 2 < 3. Use teyo on its own to compare every pair of positions i < j. This makes tame teyo fagi tame false. Each quantifier takes scope once in argument order. A middle operand denotes the same object in both comparisons. The parser builds the formula and the model determines truth.
 
 **Property on Entity Position** When the signature of the head word or phrase is known, and this group yields exactly p, if the position of e is actually given N, first fill the original position with `tomi`. It has the same scope as an explicit existence quantifier. Only quantification is filled here, not empty arguments. This conversion is not performed for positions that are themselves N or Q. Borrowed words of unspecified type are still inferred based on their appearance position. Compare `wi poda aSushi` (borrowed entity) and `wi poda na aSushi tomi` (using the borrowed word as a property). Check by semantic type. This does not exclude adjectives or complex properties. For example, `biga lufu fisa` means some big thing eats fish, without providing a restriction on the cat.
 

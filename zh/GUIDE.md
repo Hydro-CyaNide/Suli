@@ -102,6 +102,15 @@ habi fagi na wi hiso          有两只蝴蝶是我描绘的原型。
 
 在解析细节中展开“组合定义”可以查看补入的 tomi 和 hefa。前者表示至少有一个，后者把数量放进描述。未登记的借词如要用作性质，要保留明确给出类型的词。
 
+### 一个主语，几个动作
+
+~~~text
+Wi bupu lufu mela puse wo soma buku.
+Wi na poda bigu hufi ni yu.
+~~~
+
+第一句说“我吃苹果、喝水、读书”。读到 bupu，就把后面分成三对，分别是吃什么、喝什么、读什么。第二句说“我看见你，也拥抱你”。两件事的双方都相同，用 bigu。把 bigu 换成 bife，至少一件成立就够了。说同一个对象至少有一种性质用 befu，例如 bobe na gatu befu fisa。
+
 ## 4　在同一次动作上添加细节
 
 ~~~text
@@ -178,6 +187,8 @@ na ye fupe biye ni pahe. oLuma dola.
 开启“双人轮换”。第一人问谁在睡觉，另一人回答露玛。fupe 要求同一个对象既是人又在睡觉。pahe 用这一性质提问，dola 提供一个对象作答。展开“话语记录”，检查第二轮回应了哪一轮，以及答话人承诺的命题。
 
 ## 8　把同一规则用于数学
+
+同一种运算可以连说。tame sado fagi kayo 表示 1 + 2 + 3，tame sayo fagi kayo 表示集合 {1,2,3}。tame dasi fagi kayo 读作 1 < 2 < 3，换成 teyo 则要求三个数两两不同。
 
 ~~~text
 na fagi sado kayo ni losa musa

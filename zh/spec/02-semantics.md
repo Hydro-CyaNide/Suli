@@ -54,17 +54,26 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    槽 e，实际 Q，本组填
 
 依次检查每个槽。匹配则用普通应用，缺参数形成部分应用。e 槽量词提升仅在本组剩余签名恰为 [p] 时允许，按参数序号由小到大套在外层，第一个量词辖域最大。提升不越过已组成的内层命题。显式换序用 `tife` 或 `tete`。元语言内部直接按声明精确匹配，不自动提升。另一个受限转换是 §3.4 的实例槽。
 
-**多项性质合取 beke**　同一组以 beke 为中心时，第一项和中心之后的各项都须为性质 N，至少两项。结果仍为 N。整组结束后才能把所得性质应用于对象，或由外层量化。
+**同组多项。** 只合并本组直接中心收到的参数。A V B C 按 A、B、C 的次序处理。外组可以继续应用所得的性质或关系。sala 要求所有命题成立，boma 要求至少一个成立。合取按语序传递回指，析取的分支互相隔离。
+
+| 共享的参数 | 全部成立 | 至少一项成立 | 结果 |
+|---|---|---|---|
+| 同一个 x | beke | befu | N |
+| 同一对 x、y | bigu | bife | R |
 
 ~~~text
-P₁ beke P₂ … Pₙ     n ≥ 2
-λx:e. (P₁(x) ∧ P₂(x) ∧ … ∧ Pₙ(x))
-gatu beke kuma desu  ≡  na gatu fupe kuma ni fupe desu
+gatu beke kuma desu        λx.(猫(x) ∧ 黑(x) ∧ 美(x))
+gatu befu fisa fuli        λx.(猫(x) ∨ 鱼(x) ∨ 鸟(x))
+wi na poda bigu hufi ni yu 我看见你，也拥抱你
 ~~~
 
-词典登记的是二项步骤 `intersectMany`（N>N>N）。解析器按本组的实参次序从左向右反复应用这一步，再处理外层的实体位置。开启 logic 时，每一步与 fupe 等义。关闭时保留分组和类型，按普通词解释。每个性质可以是一个组，如 `gatu beke kuma na wi poda` 表示我看见的黑猫。裸的 `poda` 是二元关系 R，须先补足一项。
+四词均需至少两项。每项可为组，如 gatu beke kuma na wi poda。共享对象不要求各谓述指向同一个实例。fupe、taso 和 kahu 在组合两项后可以直接接受对象。比较性质 gatu beke kuma desu 和命题 gatu fupe kuma desu，后者的 desu 在实体位置触发存在量化。
 
-注意 `gatu beke kuma desu` 是性质，而 `gatu fupe kuma desu` 是命题，后者的 desu 占实体位置并触发存在量化。要说某个对象兼具多项性质，可写 `bobe na gatu beke kuma desu`。
+**主项相同，宾语各异。** X bupu R₁ Y₁ R₂ Y₂ … 依次接一对或多对二元关系和宾语。对给定 x 形成 R₁(x,Y₁) ∧ R₂(x,Y₂) ∧ …。主项量词只作用一次，辖域覆盖整个合取。每个宾语的量化和目标描述只由自己的关系决定。yeufako bupu soma buku puse wo 表示恰有一个人既读书又喝水。各动作的实例独立。关系和宾语不能缺项。要在不同项中更换论元位置，可显式换位或用 tete 绑定。
+
+**运算与集合。** sado、guge、mewe、kimu 依次合并同组各项，分别表示加、乘、并集、交集。tame sado fagi kayo 表示 (1+2)+3。sayo 对每项先取单元素集再求并，tame sayo fagi kayo 表示 {1,2,3}。集合参数仍作一个元素，na tame sayo ni sayo fagi 表示 {{1},2}。空集用 lase。
+
+**连续比较。** losa、dasi、paso、seyu、piyo 依次比较相邻项。同一比较词只写一次，如 tame dasi fagi kayo 表示 1 < 2 < 3。混用时每一段都写出比较词，如 tame seyu fagi dasi kayo 表示 1 ≤ 2 < 3。teyo 单独使用，比较所有 i < j 的位置对，因此 tame teyo fagi tame 为假。每个量化项按出现顺序提升一次，中间项在两次比较中取同一对象。解析器构造逻辑式，真值由模型决定。
 
 **实体位置上的性质**　在作为中心的词或词组签名已知、本组恰好得到 p 时，要求 e 的位置若实际给出 N，先在原位置补 `tomi`。它和显式存在量词有相同辖域。此处只补量化，不补空缺论元。需要 N 或 Q 的位置本身不作此转换。未给类型的借词仍按出现位置推断。比较 `wi poda aSushi`（借入实体）和 `wi poda na aSushi tomi`（把借词用作性质）。按语义类型检查，形容性质和复杂性质不例外。例如 `biga lufu fisa` 说某个大的东西吃鱼，没有提供猫的限制。
 
@@ -137,7 +146,7 @@ na na wi koti bobe ni meba fubu belo ni meba fudo kowa
 fubu°(r,z) ≡ ∃s fubu(s,r,z)
 ~~~
 
-同一 r 可重复附加任意关系。fupe 和 beke 合取的性质只共享核心对象。普通合取、否定、模态、等式、已经闭合的复杂命题没有单一实例。modify 可穿过实现了 mapBody 的量词进入主述，限制域不变。expose 需要直接可取的 describe，计数事件时在量词内部先提取。with、outer 在可能时保留 describe、asInstance 与 mapBody，外加修饰的解释语境仍是外层。要谈命题、性质或关系本身，用相应概念词。要谈一次施为发生，用 §6 的报告关系。
+同一 r 可重复附加任意关系。fupe、beke 合取的性质只共享核心对象。普通合取、否定、模态、等式、已经闭合的复杂命题没有单一实例。modify 可穿过实现了 mapBody 的量词进入主述，限制域不变。expose 需要直接可取的 describe，计数事件时在量词内部先提取。with、outer 在可能时保留 describe、asInstance 与 mapBody，外加修饰的解释语境仍是外层。要谈命题、性质或关系本身，用相应概念词。要谈一次施为发生，用 §6 的报告关系。
 
 ## 4　逻辑、量化、绑定与动态语义
 

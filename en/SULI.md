@@ -28,7 +28,7 @@ Starting from the first sentence. wi and yu provide two objects, and poda means 
 
 **Notation**　w is a word form, id an operator code or metalanguage identifier. φ and ψ denote propositions, A and B usually properties, H the head and D an instance description. ≔ introduces a definition, ≡ an equivalence of interpretation and ⇒ a construction step. Use §7 input syntax to register the formulas shown here. X, Y and Z stand for the first three arguments after flattening. Bound variables are equivalent up to α-renaming.
 
-Built-in words 1538, ordinary 1211, special 327, operator codes 332, examples and discourses 251. Optional packages are excluded.
+Built-in words 1542, ordinary 1211, special 331, operator codes 334, examples and discourses 265. Optional packages are excluded.
 
 ## 1　Sounds and word forms
 
@@ -212,17 +212,26 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    expected e, received Q, grou
 
 Check each slot in order. A match gives ordinary application. Missing arguments leave a partial application. Lift a quantifier in an e slot only if the remaining signature of the group is exactly [p]. Nest quantifiers in argument order, with the first outermost. Lifting never crosses an already formed inner proposition. Use `tife` or `tete` to reorder explicitly. The metalanguage requires exact declared types with no automatic lifting. See §3.4 for the separate instance-slot conversion.
 
-**Combining properties with beke**　In a group headed by beke, the first item and every item after the head must be properties of type N. Supply at least two properties. The result is itself an N. Close the group before applying it to an entity or quantifying over it.
+**Multiple arguments in one group.** A V B C combines A, B and C in that order only when V directly heads this group. The outer group may apply the resulting property or relation. With sala all propositions must hold. With boma at least one must hold. Conjunction passes referents from left to right. Disjuncts have separate scopes.
+
+| Shared arguments | All hold | At least one holds | Result |
+|---|---|---|---|
+| One x | beke | befu | N |
+| One ordered pair x, y | bigu | bife | R |
 
 ~~~text
-P₁ beke P₂ … Pₙ     n ≥ 2
-λx:e. (P₁(x) ∧ P₂(x) ∧ … ∧ Pₙ(x))
-gatu beke kuma desu  ≡  na gatu fupe kuma ni fupe desu
+gatu beke kuma desu        λx.(cat(x) ∧ black(x) ∧ beautiful(x))
+gatu befu fisa fuli        λx.(cat(x) ∨ fish(x) ∨ bird(x))
+wi na poda bigu hufi ni yu I see you and hug you.
 ~~~
 
-The dictionary records the binary step `intersectMany` (N>N>N). The parser folds the arguments of this group from left to right before processing outer entity slots. With logic enabled each step means the same as fupe. With logic disabled the grouping and types remain, with an ordinary lexical interpretation. A property may itself be a group. In `gatu beke kuma na wi poda`, the black cat is one I see. Bare `poda` is a binary relation R and still needs one argument to become an N.
+All four words require at least two inputs. Each can itself be a group, as in gatu beke kuma na wi poda. Sharing arguments leaves the instances independent. After combining two inputs, fupe, taso and kahu can take entity arguments directly. Compare the property gatu beke kuma desu with the proposition gatu fupe kuma desu, where desu triggers existential quantification in an entity slot.
 
-Compare the property `gatu beke kuma desu` with the proposition `gatu fupe kuma desu`. In the latter, desu occupies the entity slot and triggers existential quantification. To attribute several properties to a particular object, write `bobe na gatu beke kuma desu`.
+**One subject, separate objects.** In X bupu R₁ Y₁ R₂ Y₂ … supply one or more complete pairs of a binary relation and its object. For a given x the result is R₁(x,Y₁) ∧ R₂(x,Y₂) ∧ … . A subject quantifier scopes over the whole conjunction once. Each object has its own local quantification and target interpretation. Thus yeufako bupu soma buku puse wo says exactly one person both reads a book and drinks water. The actions have separate instances. For different argument positions, use an explicit flip or bind a variable with tete.
+
+**Operations and sets.** Combine the arguments in order with sado for addition, guge for multiplication, mewe for union and kimu for intersection. Read tame sado fagi kayo as (1+2)+3. The word sayo takes the union of the singleton sets of its arguments. Thus tame sayo fagi kayo gives {1,2,3}. A set counts as one element in na tame sayo ni sayo fagi, giving {{1},2}. Use lase for the empty set.
+
+**Comparison chains.** Use losa, dasi, paso, seyu or piyo to compare adjacent terms. Give a repeated comparison once, as in tame dasi fagi kayo for 1 < 2 < 3. When mixing comparisons, spell out every link, as in tame seyu fagi dasi kayo for 1 ≤ 2 < 3. Use teyo on its own to compare every pair of positions i < j. This makes tame teyo fagi tame false. Each quantifier takes scope once in argument order. A middle operand denotes the same object in both comparisons. The parser builds the formula and the model determines truth.
 
 **Property on Entity Position** When the signature of the head word or phrase is known, and this group yields exactly p, if the position of e is actually given N, first fill the original position with `tomi`. It has the same scope as an explicit existence quantifier. Only quantification is filled here, not empty arguments. This conversion is not performed for positions that are themselves N or Q. Borrowed words of unspecified type are still inferred based on their appearance position. Compare `wi poda aSushi` (borrowed entity) and `wi poda na aSushi tomi` (using the borrowed word as a property). Check by semantic type. This does not exclude adjectives or complex properties. For example, `biga lufu fisa` means some big thing eats fish, without providing a restriction on the cat.
 
@@ -560,6 +569,10 @@ Packages accept only format, mod and entries. The entries array must be nonempty
 | expand | Prefix expression, combined according to §7.3 |
 | formula | Infix expression, first lowered to expand, and then subjected to the same validation |
 | symbol, style | Uninterpreted symbol. symbol is a nonempty string of length 1…64 excluding U+0000…001F. style defaults to call. constant requires zero arguments, infix two and call any declared arity. |
+| fold | Optional for special words. true folds left in one group. {"min":2} requires at least two inputs. {"by":"mewe"} applies this word to each item and joins the results with mewe |
+| chain | Optional for special relations R. adjacent compares neighbors and pairwise compares all position pairs. Incompatible with fold and target |
+
+Direct fold requires T>T>T, checked after expanding the final type as in §3.1. One argument gives partial application unless min is 2. With by the word takes A>T and the named special word takes T>T>T in the same module. The latter cannot itself specify by. These settings govern surface groups. Templates still use the declared signature. Disabled modules preserve argument structure with ordinary lexical readings. The first step of share takes e>R>e>p and further pairs repeat R and e. Mixed chains accept only direct adjacent entries as links. The parser permits up to 4096 pairwise comparisons in a group. See §3.3.
 
 The dictionary allows forward declaration of target encapsulated words, and refuses registration if not declared or if the signature is incorrect. The built-in operator code for `tomi` is `some`, and this word is automatically filled only when the corresponding registration exists. All filled words and explicitly written words follow the same module switch. Parameters in the metalanguage template are not automatically inserted.
 
@@ -700,7 +713,7 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 `S.tokenize(source)`、`S.parse(source)`、`S.tree(ast)`、`S.spell(ast,nested=false,mode='written')`、`S.quoted(value)`、`S.spoken(value)`、`S.sentences(text)`、`S.records(text)`.
 Independent exclamation short forms retain terminal punctuation in S.sentences, which is restored to the corresponding long form in S.tokenize. The start and end of the AST are relative to the current input's UTF-16 half-open interval [start,end), with the start counted from zero. For a group of single items, the range of sub-items is taken after folding. The error offset is counted from zero, and the reported error position is displayed as offset+1. Standard rewriting sorts by parameter one, head, and other parameters. Nested apply explicitly wraps na…ni. When comparing trees before and after modification, offsets and original whitespace are ignored.
 
-`L.signature(s)` returns a flat array. `L.codes` provides operator codes and available templates. `L.unpack(pack)` expands a word package. `L.dictionary(entries,{mods,strict})` generates a Map containing mods, strict, and available. Each record has an entry, sig, enabled, instances, template, and value. The value is a callable value, and the entry itself is used for data exchange. `L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` are used as described above. `L.counting(ast,d)` only counts integer word heads. `L.elaborate(ast,d)` processes groups from the inside out, folding each intersectMany group into left-associated binary applications and inserting existential quantifiers and target descriptions according to declared signatures. For web and CLI JSON, a separate semanticTree is listed when grouping changes, displaying the prefix representation of this tree. Filled-in words take the zero-width position at the end of the original parameters. The original text, spoken form, and syntactic tree remain unchanged. Running parameters do not change the original AST. The API's alternate only assigns roles. The module is explicitly enabled by d.
+`L.signature(s)` returns a flat array. `L.codes` provides operator codes and available templates. `L.unpack(pack)` expands a word package. `L.dictionary(entries,{mods,strict})` generates a Map containing mods, strict, and available. Each record has an entry, sig, enabled, instances, template, and value. The value is a callable value, and the entry itself is used for data exchange. `L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` are used as described above. `L.counting(ast,d)` only counts integer word heads. `L.elaborate(ast,d)` processes groups from the inside out, folding registered groups and assigning slots for comparisons and shared subjects and inserting existential quantifiers and target descriptions according to declared signatures. For web and CLI JSON, a separate semanticTree is listed when grouping changes, displaying the prefix representation of this tree. Filled-in words take the zero-width position at the end of the original parameters. The original text, spoken form, and syntactic tree remain unchanged. Running parameters do not change the original AST. The API's alternate only assigns roles. The module is explicitly enabled by d.
 
 `S.parseDetails(source)` returns {ast,brackets}. ast is the same as `S.parse(source)`. brackets.prefix lists the starting positions of the ni brackets triggering sentence-initial brackets in order, and brackets.suffix lists the ending positions of the na brackets needing closing in reverse order from inside to outside. Positions are relative to the input segment, counted from zero using UTF-16. brackets.restored only fills in the grouping markers at both ends, preserving existing contractions, names, and citations. Filled na do not occupy original offsets. A bracket group starts from the first marker and ends at the triggering ni. For web, CLI, JSON, and word-by-word example data, the brackets array contains brackets arranged by sentence when there are omissions.
 
@@ -755,10 +768,10 @@ The generation step is `node build.js`, and verification uses `node --test` and 
 
 ## Appendix A　Operator codes
 
-Tab-separated fields give code, signature, default module and definition. logic+math means either module enables the code, with logic as its default registration. See Appendix B for words. Internal operators without a dedicated word can also be used in templates. Count 23.
+Tab-separated fields give code, signature, default module and definition. logic+math means either module enables the code, with logic as its default registration. See Appendix B for words. Internal operators without a dedicated word can also be used in templates. Count 24.
 
 ~~~text
-dayBefore dayAfter isTime timeBefore timeIn nearTime farTime otherOccasion priorStage negativeDuration someTime everyTime elapsedAt closeTo presuppose previously highRate lowPositiveRate generalBase epistemicBase normBase circumstanceBase joint
+intersectMany dayBefore dayAfter isTime timeBefore timeIn nearTime farTime otherOccasion priorStage negativeDuration someTime everyTime elapsedAt closeTo presuppose previously highRate lowPositiveRate generalBase epistemicBase normBase circumstanceBase joint
 ~~~
 
 ### A.1　Native definitions. The right column describes their interpretation, with w denoting the current word.（52）
@@ -969,7 +982,7 @@ xor	p>p>p	logic	(X ⊕ Y)
 yearUnit	e>e	math	years(X)
 ~~~
 
-### A.3　Expansions. The right column gives a reusable template.（134）
+### A.3　Expansions. The right column gives a reusable template.（136）
 
 ~~~text
 abstract	e>e>U	math	with($1,$3,$2)
@@ -1067,6 +1080,7 @@ reassure	a	speech	act(reassure)
 recent	p>p	logic	someTime(lambda(t,and(timeBefore(t,refTime),nearTime(t,refTime))),$1)
 refTime	e	logic	get(time)
 relAnd	R>R>R	logic	and($1($3,$4),$2($3,$4))
+relOr	R>R>R	logic	or($1($3,$4),$2($3,$4))
 relThen	R>R>R	logic	exists(z,and($1($3,z),$2(z,$4)))
 relate	p>R>e>p	logic	modify($1,lambda(r,$2(r,$3)))
 relief	a	speech	act(relief)
@@ -1079,6 +1093,7 @@ respondTo	e>a>a	speech	with(target,$1,$2)
 restrictRel	N>R>Q>N	logic	and($1($4),$3($2($4)))
 secondChoice	a	speech	reply(secondChoice)
 self	R>N	logic	$1($2,$2)
+share	e>R>e>p	logic	$2($1,$3)
 shiftBack	e>e>e	logic	shift($1,negativeDuration($2))
 since	p>p>p	logic	exists(t,and(and(isTime(t),not(timeBefore(refTime,t))),and(at(t,$2),everyTime(lambda(u,and(timeBefore(t,u),not(timeBefore(refTime,u)))),$1))))
 soon	p>p	logic	scope(someTime(lambda(t,and(timeBefore(refTime,t),nearTime(t,refTime))),$1))
@@ -1110,7 +1125,7 @@ yesterday	p>p	logic	during(dayBefore(origin),$1)
 
 ## Appendix B　All built-in words
 
-Entries are grouped by topic, with related forms together. Fields are word, type, op, group, gloss, mod, expand, target and mnemonic, separated by tabs. A dash marks a missing mnemonic. Hints record similarities of sound and meaning, form patterns or associations without asserting historical origins. Interpret words with op - and no expansion by §3.4. Others expand via Appendix A or their definitions here. Slashes in glosses follow argument order.
+Entries are grouped by topic, with related forms together. Fields are word, type, op, group, gloss, mod, expand, target, fold (JSON), chain and mnemonic, separated by tabs. A dash marks a missing mnemonic. Hints record similarities of sound and meaning, form patterns or associations without asserting historical origins. Interpret words with op - and no expansion by §3.4. Others expand via Appendix A or their definitions here. Slashes in glosses follow argument order.
 
 Learning levels do not affect interpretation. The core comprises all ordinary entries except the following two groups.
 
@@ -1177,1824 +1192,1828 @@ mule loto
 ### B.1　Personal pronouns（5）
 
 ~~~text
-wi	e	hereI	Personal pronouns	I, speaker of the root turn				Mandarin wǒ 我
-yu	e	hereYou	Personal pronouns	you, addressee of the root turn even inside a report				English you
-hiyu	e	hereWe	Personal pronouns	we, including the addressee				i + yu · our side including you
-hiwi	e	hereExclusive	Personal pronouns	we, excluding the addressee				i + wi · our side excluding you
-huyu	e	hereYouPlural	Personal pronouns	you, plural group centered on the addressee				u + yu · your side, centered on the addressee
+wi	e	hereI	Personal pronouns	I, speaker of the root turn						Mandarin wǒ 我
+yu	e	hereYou	Personal pronouns	you, addressee of the root turn even inside a report						English you
+hiyu	e	hereWe	Personal pronouns	we, including the addressee						i + yu · our side including you
+hiwi	e	hereExclusive	Personal pronouns	we, excluding the addressee						i + wi · our side excluding you
+huyu	e	hereYouPlural	Personal pronouns	you, plural group centered on the addressee						u + yu · your side, centered on the addressee
 ~~~
 
 ### B.2　Variables, binding and anaphora（8）
 
 ~~~text
-hoti	e	var	Variables, binding and anaphora	bound or anaphoric pronoun A				Pronoun A. ho + initial of tame (1) + i for odd
-hofu	e	var	Variables, binding and anaphora	bound or anaphoric pronoun B				Pronoun B. ho + initial of fagi (2) + u for even
-hoki	e	var	Variables, binding and anaphora	bound or anaphoric pronoun C				Pronoun C. ho + initial of kayo (3) + i for odd
-hosu	e	var	Variables, binding and anaphora	bound or anaphoric pronoun D				Pronoun D. ho + initial of sahu (4) + u for even
-homi	e	var	Variables, binding and anaphora	bound or anaphoric pronoun E				Pronoun E. ho + initial of musa (5) + i for odd
-hobu	e	var	Variables, binding and anaphora	bound or anaphoric pronoun F				Pronoun F. ho + initial of buwe (6) + u for even
-tete	e>p>N	bind	Variables, binding and anaphora	bind the first pronoun in the following proposition to form a property				Property abstraction. Pronoun then proposition. Compare sefi
-liyu	N>e>Q	mark	Variables, binding and anaphora	introduce an entity satisfying the property and label it with the second argument				Introduce an entity, property before pronoun. Compare tete
+hoti	e	var	Variables, binding and anaphora	bound or anaphoric pronoun A						Pronoun A. ho + initial of tame (1) + i for odd
+hofu	e	var	Variables, binding and anaphora	bound or anaphoric pronoun B						Pronoun B. ho + initial of fagi (2) + u for even
+hoki	e	var	Variables, binding and anaphora	bound or anaphoric pronoun C						Pronoun C. ho + initial of kayo (3) + i for odd
+hosu	e	var	Variables, binding and anaphora	bound or anaphoric pronoun D						Pronoun D. ho + initial of sahu (4) + u for even
+homi	e	var	Variables, binding and anaphora	bound or anaphoric pronoun E						Pronoun E. ho + initial of musa (5) + i for odd
+hobu	e	var	Variables, binding and anaphora	bound or anaphoric pronoun F						Pronoun F. ho + initial of buwe (6) + u for even
+tete	e>p>N	bind	Variables, binding and anaphora	bind the first pronoun in the following proposition to form a property						Property abstraction. Pronoun then proposition. Compare sefi
+liyu	N>e>Q	mark	Variables, binding and anaphora	introduce an entity satisfying the property and label it with the second argument						Introduce an entity, property before pronoun. Compare tete
 ~~~
 
 ### B.3　Quantification and definiteness（19）
 
 ~~~text
-tehu	N>Q	all	Quantification and definiteness	every A satisfies B				—
-gefa	N>Q	-	Quantification and definiteness	generic. The second property is typical of the first class. Exceptions are allowed and no fixed proportion is required.				English generic
-fuyu	N>Q	most	Quantification and definiteness	strictly more than half the A satisfy B, for a finite domain				—
-tomi	N>Q	some	Quantification and definiteness	at least one A satisfies B				—
-sole	N>Q	none	Quantification and definiteness	no A satisfies B				—
-fako	N>Q	one	Quantification and definiteness	exactly one A satisfies B				—
-mufo	N>Q	weakAll	Quantification and definiteness	for every entity meeting the restriction, some assignment of witnesses satisfies the main predicate				—
-gaya	N>e	the	Quantification and definiteness	the unique A (presupposes uniqueness)				—
-mahe	N	universe	Quantification and definiteness	every entity, without a restriction				—
-silo	Q	-	Quantification and definiteness	some entity, of unspecified kind	logic	some(universe,$1)		—
-leye	N>e>Q	exact	Quantification and definiteness	exactly n of the A satisfy B				Exactly e–e
-fida	N>e>Q	atLeast	Quantification and definiteness	at least n of the A satisfy B				Lower bound i, inclusive a
-sowa	N>e>Q	atMost	Quantification and definiteness	at most n of the A satisfy B				Upper bound o, inclusive a
-gile	N>e>Q	more	Quantification and definiteness	more than n of the A satisfy B				Lower bound i, exclusive e
-foke	N>e>Q	fewer	Quantification and definiteness	fewer than n of the A satisfy B				Upper bound o, exclusive e
-mayu	N>Q	-	Quantification and definiteness	many, relative to a contextual standard	logic	@biga(sizeOf(lambda(x,and($1(x),$2(x)))))		—
-lisi	N>Q	-	Quantification and definiteness	a few, a small nonzero number	logic	and(some($1,$2),@tila(sizeOf(lambda(x,and($1(x),$2(x))))))		—
-dumo	N>e>R>N>e>p	-	Quantification and definiteness	count distinct participants on each side of a relation separately	logic	and(exact($1,$2,lambda(x,some($4,lambda(y,$3(x,y))))),exact($4,$5,lambda(y,some($1,lambda(x,$3(x,y))))))		—
-sosu	N>e>R>N>e>p	-	Quantification and definiteness	count both sides of a relation within the same instance	logic	exists(r,and(exact($1,$2,lambda(x,some($4,lambda(y,expose($3(x,y),r))))),exact($4,$5,lambda(y,some($1,lambda(x,expose($3(x,y),r)))))))		—
+tehu	N>Q	all	Quantification and definiteness	every A satisfies B						—
+gefa	N>Q	-	Quantification and definiteness	generic. The second property is typical of the first class. Exceptions are allowed and no fixed proportion is required.						English generic
+fuyu	N>Q	most	Quantification and definiteness	strictly more than half the A satisfy B, for a finite domain						—
+tomi	N>Q	some	Quantification and definiteness	at least one A satisfies B						—
+sole	N>Q	none	Quantification and definiteness	no A satisfies B						—
+fako	N>Q	one	Quantification and definiteness	exactly one A satisfies B						—
+mufo	N>Q	weakAll	Quantification and definiteness	for every entity meeting the restriction, some assignment of witnesses satisfies the main predicate						—
+gaya	N>e	the	Quantification and definiteness	the unique A (presupposes uniqueness)						—
+mahe	N	universe	Quantification and definiteness	every entity, without a restriction						—
+silo	Q	-	Quantification and definiteness	some entity, of unspecified kind	logic	some(universe,$1)				—
+leye	N>e>Q	exact	Quantification and definiteness	exactly n of the A satisfy B						Exactly e–e
+fida	N>e>Q	atLeast	Quantification and definiteness	at least n of the A satisfy B						Lower bound i, inclusive a
+sowa	N>e>Q	atMost	Quantification and definiteness	at most n of the A satisfy B						Upper bound o, inclusive a
+gile	N>e>Q	more	Quantification and definiteness	more than n of the A satisfy B						Lower bound i, exclusive e
+foke	N>e>Q	fewer	Quantification and definiteness	fewer than n of the A satisfy B						Upper bound o, exclusive e
+mayu	N>Q	-	Quantification and definiteness	many, relative to a contextual standard	logic	@biga(sizeOf(lambda(x,and($1(x),$2(x)))))				—
+lisi	N>Q	-	Quantification and definiteness	a few, a small nonzero number	logic	and(some($1,$2),@tila(sizeOf(lambda(x,and($1(x),$2(x))))))				—
+dumo	N>e>R>N>e>p	-	Quantification and definiteness	count distinct participants on each side of a relation separately	logic	and(exact($1,$2,lambda(x,some($4,lambda(y,$3(x,y))))),exact($4,$5,lambda(y,some($1,lambda(x,$3(x,y))))))				—
+sosu	N>e>R>N>e>p	-	Quantification and definiteness	count both sides of a relation within the same instance	logic	exists(r,and(exact($1,$2,lambda(x,some($4,lambda(y,expose($3(x,y),r))))),exact($4,$5,lambda(y,some($1,lambda(x,expose($3(x,y),r)))))))				—
 ~~~
 
 ### B.4　Truth and identity（13）
 
 ~~~text
-losa	e>e>p	eq	Truth and identity	identical to, equal to				—
-goko	p>p	not	Truth and identity	it is not the case that				—
-sala	p>p>p	and	Truth and identity	and				AND a–a, paired with faye
-boma	p>p>p	or	Truth and identity	or, inclusive				OR o–a, paired with dose
-tufa	p>p>p	if	Truth and identity	if the first then the second				Conditionals u–a
-mipe	p>p>p	iff	Truth and identity	if and only if				Equivalence i–e, paired with liwa
-komi	p	truth	Truth and identity	always true				—
-sewa	p	falsehood	Truth and identity	always false				—
-liwa	p>p>p	xor	Truth and identity	exclusive or, exactly one				XOR i–a, paired with mipe
-faye	p>p>p	nand	Truth and identity	not both				NAND a–e, paired with sala
-dose	p>p>p	nor	Truth and identity	neither … nor				NOR o–e, paired with boma
-sude	p>p>p	unless	Truth and identity	A unless B				Conditionals u–e
-muli	p>p>p	counter	Truth and identity	counterfactual conditional				Conditionals u–i
+losa	e>e>p	eq	Truth and identity	identical to, equal to					adjacent	—
+goko	p>p	not	Truth and identity	it is not the case that						—
+sala	p>p>p	and	Truth and identity	all listed propositions hold				true		AND a–a, paired with faye
+boma	p>p>p	or	Truth and identity	at least one listed proposition holds				true		OR o–a, paired with dose
+tufa	p>p>p	if	Truth and identity	if the first then the second						Conditionals u–a
+mipe	p>p>p	iff	Truth and identity	if and only if						Equivalence i–e, paired with liwa
+komi	p	truth	Truth and identity	always true						—
+sewa	p	falsehood	Truth and identity	always false						—
+liwa	p>p>p	xor	Truth and identity	exclusive or, exactly one						XOR i–a, paired with mipe
+faye	p>p>p	nand	Truth and identity	not both						NAND a–e, paired with sala
+dose	p>p>p	nor	Truth and identity	neither … nor						NOR o–e, paired with boma
+sude	p>p>p	unless	Truth and identity	A unless B						Conditionals u–e
+muli	p>p>p	counter	Truth and identity	counterfactual conditional						Conditionals u–i
 ~~~
 
-### B.5　Operations on properties and relations（10）
+### B.5　Operations on properties and relations（14）
 
 ~~~text
-fupe	N>N>N	intersect	Operations on properties and relations	satisfy both properties				—
-beke	N>N>N	intersectMany	Operations on properties and relations	Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe.				—
-tife	R>R	flip	Operations on properties and relations	reverse the two arguments of a binary relation				—
-sise	N>N	complement	Operations on properties and relations	complement of a property				—
-fike	N>R>Q>N	restrictRel	Operations on properties and relations	restrict A to those bearing the given relation to quantified objects				—
-taso	N>N>N	unionProp	Operations on properties and relations	satisfy either property or both				—
-bewi	N>N>N	diffProp	Operations on properties and relations	have the first property but lack the second				—
-kahu	R>R>R	relAnd	Operations on properties and relations	same pair satisfies both relations				—
-mudu	R>R>R	relThen	Operations on properties and relations	relational composition via an intermediate object, first relation then second				—
-lule	R>N	self	Operations on properties and relations	stand in the relation to oneself				—
+fupe	N>N>N	intersect	Operations on properties and relations	satisfy both properties						—
+beke	N>N>N	intersect	Operations on properties and relations	Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe.				{"min":2}		be for properties, k or g for all
+befu	N>N>N	unionProp	Operations on properties and relations	at least one of the listed properties holds of the same entity				{"min":2}		be for properties, f for at least one
+bigu	R>R>R	relAnd	Operations on properties and relations	the same ordered pair satisfies all listed relations				{"min":2}		bi for relations, k or g for all
+bife	R>R>R	relOr	Operations on properties and relations	the same ordered pair satisfies at least one listed relation				{"min":2}		bi for relations, f for at least one
+bupu	e>R>e>p	share	Operations on properties and relations	one subject with one or more pairs of a relation and its object						—
+tife	R>R	flip	Operations on properties and relations	reverse the two arguments of a binary relation						—
+sise	N>N	complement	Operations on properties and relations	complement of a property						—
+fike	N>R>Q>N	restrictRel	Operations on properties and relations	restrict A to those bearing the given relation to quantified objects						—
+taso	N>N>N	unionProp	Operations on properties and relations	satisfy either property or both						—
+bewi	N>N>N	diffProp	Operations on properties and relations	have the first property but lack the second						—
+kahu	R>R>R	relAnd	Operations on properties and relations	same pair satisfies both relations						—
+mudu	R>R>R	relThen	Operations on properties and relations	relational composition via an intermediate object, first relation then second						—
+lule	R>N	self	Operations on properties and relations	stand in the relation to oneself						—
 ~~~
 
 ### B.6　Instance operations（3）
 
 ~~~text
-fohi	p>N>p	modify	Instance operations	require an additional property of the same instance				—
-meba	p>R>e>p	relate	Instance operations	apply a relation to the same instance and another entity				—
-gami	p>N	expose	Instance operations	form a property of the instances of a predication				—
+fohi	p>N>p	modify	Instance operations	require an additional property of the same instance						—
+meba	p>R>e>p	relate	Instance operations	apply a relation to the same instance and another entity						—
+gami	p>N	expose	Instance operations	form a property of the instances of a predication						—
 ~~~
 
 ### B.7　Propositional reports（6）
 
 ~~~text
-sewi	e>p>p	report	Propositional reports	report (speaker / proposition)				—
-somo	e>e>p>p	tell	Propositional reports	tell (speaker / addressee / proposition)				—
-mema	e>p>p	report	Propositional reports	ask whether (speaker / proposition)				—
-tawo	e>p>p	report	Propositional reports	request that something be the case (speaker / proposition)				—
-godu	e>p>p	report	Propositional reports	promise (speaker / proposition)				Reported commitment shares god with direct goda
-sugu	e>e>p>p	tell	Propositional reports	order (speaker / addressee / proposition)				—
+sewi	e>p>p	report	Propositional reports	report (speaker / proposition)						—
+somo	e>e>p>p	tell	Propositional reports	tell (speaker / addressee / proposition)						—
+mema	e>p>p	report	Propositional reports	ask whether (speaker / proposition)						—
+tawo	e>p>p	report	Propositional reports	request that something be the case (speaker / proposition)						—
+godu	e>p>p	report	Propositional reports	promise (speaker / proposition)						Reported commitment shares god with direct goda
+sugu	e>e>p>p	tell	Propositional reports	order (speaker / addressee / proposition)						—
 ~~~
 
 ### B.8　Reference in reported speech（13）
 
 ~~~text
-fami	e	speaker	Reference in reported speech	speaker of the reported utterance				fa current report, mi speaker as in wi
-fahu	e	listener	Reference in reported speech	addressee of the reported utterance				fa current report, hu listener as in yu
-fata	e	speechTime	Reference in reported speech	time of the reported utterance				fa current report, ta time as in T
-fawa	e	speechPlace	Reference in reported speech	place of the reported utterance				fa current report, wa place
-keki	e	speechEvent	Reference in reported speech	reported speech event				—
-beho	e>e	outerSpeech	Reference in reported speech	evaluate one report frame outward				—
-kali	p>p	onDayBefore	Reference in reported speech	sometime on the day before the reported utterance				Medial l for previous day in a report. Pair with malo
-lihi	p>p	onSameDay	Reference in reported speech	sometime on the day of the reported utterance				Medial h for same day in a report. Pair with luhe
-feso	p>p	onDayAfter	Reference in reported speech	sometime on the day after the reported utterance				Medial s for next day in a report. Pair with sasi
-hemi	e>e	ofSpeaker	Reference in reported speech	speaker of a specified speech event				he specified utterance, mi speaker as in wi
-hehu	e>e	ofAddressee	Reference in reported speech	addressee of a specified speech event				he specified utterance, hu listener as in yu
-heta	e>e	ofTime	Reference in reported speech	time of a specified speech event				he specified utterance, ta time as in T
-hewa	e>e	ofPlace	Reference in reported speech	place of a specified speech event				he specified utterance, wa place
+fami	e	speaker	Reference in reported speech	speaker of the reported utterance						fa current report, mi speaker as in wi
+fahu	e	listener	Reference in reported speech	addressee of the reported utterance						fa current report, hu listener as in yu
+fata	e	speechTime	Reference in reported speech	time of the reported utterance						fa current report, ta time as in T
+fawa	e	speechPlace	Reference in reported speech	place of the reported utterance						fa current report, wa place
+keki	e	speechEvent	Reference in reported speech	reported speech event						—
+beho	e>e	outerSpeech	Reference in reported speech	evaluate one report frame outward						—
+kali	p>p	onDayBefore	Reference in reported speech	sometime on the day before the reported utterance						Medial l for previous day in a report. Pair with malo
+lihi	p>p	onSameDay	Reference in reported speech	sometime on the day of the reported utterance						Medial h for same day in a report. Pair with luhe
+feso	p>p	onDayAfter	Reference in reported speech	sometime on the day after the reported utterance						Medial s for next day in a report. Pair with sasi
+hemi	e>e	ofSpeaker	Reference in reported speech	speaker of a specified speech event						he specified utterance, mi speaker as in wi
+hehu	e>e	ofAddressee	Reference in reported speech	addressee of a specified speech event						he specified utterance, hu listener as in yu
+heta	e>e	ofTime	Reference in reported speech	time of a specified speech event						he specified utterance, ta time as in T
+hewa	e>e	ofPlace	Reference in reported speech	place of a specified speech event						he specified utterance, wa place
 ~~~
 
 ### B.9　Time objects and instances（18）
 
 ~~~text
-telo	e>e	spanOf	Time objects and instances	temporal extent of a relation instance				—
-kawo	e>e>e	interval	Time objects and instances	interval including its start and excluding its end				—
-meha	e>e	sameDay	Time objects and instances	on the same calendar day				—
-doga	e>e>e	shiftBack	Time objects and instances	move a time back by a duration				—
-miyo	e>e>e	shift	Time objects and instances	move a time forward by a duration				—
-kuga	p>e>p	inInterval	Time objects and instances	the whole instance lies within this interval				—
-bule	p>e>p	elapsed	Time objects and instances	this instance has lasted the specified duration by the reference time				—
-fiwa	e	-	Time objects and instances	a time yesterday, an instant fixed by context				—
-lifa	e	-	Time objects and instances	a time tomorrow, an instant fixed by context				—
-mowa	R	-	Time objects and instances	earlier than (time A / time B). Compare ordering of instances.				—
-pabi	N	-	Time objects and instances	yesterday, the instance occurs or holds on that day				—
-milu	N	-	Time objects and instances	today, the instance occurs or holds on that day				—
-luye	N	-	Time objects and instances	tomorrow, the instance occurs or holds on that day				—
-sawa	N	-	Time objects and instances	two days ago, the instance occurs or holds on that day				—
-gale	N	-	Time objects and instances	the day after tomorrow, the instance occurs or holds on that day				—
-masa	N	-	Time objects and instances	instant, a point without duration				Indonesian masa · here a point in time
-sahe	N	-	Time objects and instances	time interval, distinguished by endpoints and whether they are included				—
-diha	N	-	Time objects and instances	reference time, which need not be the utterance time				—
+telo	e>e	spanOf	Time objects and instances	temporal extent of a relation instance						—
+kawo	e>e>e	interval	Time objects and instances	interval including its start and excluding its end						—
+meha	e>e	sameDay	Time objects and instances	on the same calendar day						—
+doga	e>e>e	shiftBack	Time objects and instances	move a time back by a duration						—
+miyo	e>e>e	shift	Time objects and instances	move a time forward by a duration						—
+kuga	p>e>p	inInterval	Time objects and instances	the whole instance lies within this interval						—
+bule	p>e>p	elapsed	Time objects and instances	this instance has lasted the specified duration by the reference time						—
+fiwa	e	-	Time objects and instances	a time yesterday, an instant fixed by context						—
+lifa	e	-	Time objects and instances	a time tomorrow, an instant fixed by context						—
+mowa	R	-	Time objects and instances	earlier than (time A / time B). Compare ordering of instances.						—
+pabi	N	-	Time objects and instances	yesterday, the instance occurs or holds on that day						—
+milu	N	-	Time objects and instances	today, the instance occurs or holds on that day						—
+luye	N	-	Time objects and instances	tomorrow, the instance occurs or holds on that day						—
+sawa	N	-	Time objects and instances	two days ago, the instance occurs or holds on that day						—
+gale	N	-	Time objects and instances	the day after tomorrow, the instance occurs or holds on that day						—
+masa	N	-	Time objects and instances	instant, a point without duration						Indonesian masa · here a point in time
+sahe	N	-	Time objects and instances	time interval, distinguished by endpoints and whether they are included						—
+diha	N	-	Time objects and instances	reference time, which need not be the utterance time						—
 ~~~
 
 ### B.10　Tense and temporal order（21）
 
 ~~~text
-febi	p>p	past	Tense and temporal order	sometime before the reference time				f for the past as in fabe, paired with gegu
-gegu	p>p	future	Tense and temporal order	sometime after the reference time				—
-moti	p>p	now	Tense and temporal order	evaluate at the narrator’s utterance time				—
-pele	e>p>p	at	Tense and temporal order	evaluate the proposition at a specified time				—
-mufe	e	origin	Tense and temporal order	narrator’s speech time S				—
-saka	e	refTime	Tense and temporal order	current reference time T				—
-pufi	p>p	alwaysPast	Tense and temporal order	at every past time				Keep pu, with f as in febi, a past time
-luso	p>p	alwaysFuture	Tense and temporal order	at every future time				—
-mugo	p>p	recent	Tense and temporal order	in the recent past				—
-padu	p>p	soon	Tense and temporal order	in the near future				—
-tisa	p>p	remotePast	Tense and temporal order	in the distant past				—
-kiye	p>p	remoteFuture	Tense and temporal order	in the distant future				—
-malo	p>p	yesterday	Tense and temporal order	sometime yesterday				Medial l for previous day relative to now. Pair with kali
-luhe	p>p	today	Tense and temporal order	sometime today				Medial h for same day relative to now. Pair with lihi
-sasi	p>p	tomorrow	Tense and temporal order	sometime tomorrow				Medial s for next day relative to now. Pair with feso
-fabe	e>p>p	ago	Tense and temporal order	a given duration before the reference time				f for the past as in febi, paired with tala
-tala	e>p>p	hence	Tense and temporal order	a given duration after the reference time				—
-tuya	e>p>p	during	Tense and temporal order	sometime in the interval				—
-mepo	e>p>p	throughout	Tense and temporal order	throughout the interval				—
-sibo	p>p>p	until	Tense and temporal order	the first holds until the second becomes true				—
-laho	p>p>p	since	Tense and temporal order	the first has held since the second held				—
+febi	p>p	past	Tense and temporal order	sometime before the reference time						f for the past as in fabe, paired with gegu
+gegu	p>p	future	Tense and temporal order	sometime after the reference time						—
+moti	p>p	now	Tense and temporal order	evaluate at the narrator’s utterance time						—
+pele	e>p>p	at	Tense and temporal order	evaluate the proposition at a specified time						—
+mufe	e	origin	Tense and temporal order	narrator’s speech time S						—
+saka	e	refTime	Tense and temporal order	current reference time T						—
+pufi	p>p	alwaysPast	Tense and temporal order	at every past time						Keep pu, with f as in febi, a past time
+luso	p>p	alwaysFuture	Tense and temporal order	at every future time						—
+mugo	p>p	recent	Tense and temporal order	in the recent past						—
+padu	p>p	soon	Tense and temporal order	in the near future						—
+tisa	p>p	remotePast	Tense and temporal order	in the distant past						—
+kiye	p>p	remoteFuture	Tense and temporal order	in the distant future						—
+malo	p>p	yesterday	Tense and temporal order	sometime yesterday						Medial l for previous day relative to now. Pair with kali
+luhe	p>p	today	Tense and temporal order	sometime today						Medial h for same day relative to now. Pair with lihi
+sasi	p>p	tomorrow	Tense and temporal order	sometime tomorrow						Medial s for next day relative to now. Pair with feso
+fabe	e>p>p	ago	Tense and temporal order	a given duration before the reference time						f for the past as in febi, paired with tala
+tala	e>p>p	hence	Tense and temporal order	a given duration after the reference time						—
+tuya	e>p>p	during	Tense and temporal order	sometime in the interval						—
+mepo	e>p>p	throughout	Tense and temporal order	throughout the interval						—
+sibo	p>p>p	until	Tense and temporal order	the first holds until the second becomes true						—
+laho	p>p>p	since	Tense and temporal order	the first has held since the second held						—
 ~~~
 
 ### B.11　Aspect and phases（23）
 
 ~~~text
-sohe	p>p	perfective	Aspect and phases	perfective, viewed as a whole				—
-diwe	p>p	imperfective	Aspect and phases	imperfective, viewed from within				—
-dofu	p>p	progressive	Aspect and phases	progressive, in progress				—
-fawi	p>p	perfect	Aspect and phases	perfect, a prior situation relevant at the reference time				—
-gubo	p>p	experiential	Aspect and phases	experiential, has occurred before				—
-lape	p>p	resultative	Aspect and phases	resultative, the resulting state persists				—
-lopo	p>p	habitual	Aspect and phases	habitual				—
-lesa	p>p	iterative	Aspect and phases	iterative, repeated occurrences				—
-lise	p>p	prospective	Aspect and phases	prospective, about to				—
-soki	p>p	onset	Aspect and phases	begin				—
-mome	p>p	continue	Aspect and phases	continue				—
-gaka	p>p	cease	Aspect and phases	stop, without necessarily reaching the endpoint				—
-fomu	p>p	complete	Aspect and phases	finish				—
-guwi	p>p	resume	Aspect and phases	resume after an interruption				—
-seko	p>p	still	Aspect and phases	still, true before and now				—
-gewo	p>p	notYet	Aspect and phases	not yet, false before and now				—
-mage	p>p	already	Aspect and phases	already, false before and true now				—
-mese	p>p	noLonger	Aspect and phases	no longer, true before and false now				—
-maya	p>p	again	Aspect and phases	again, on a distinct later occasion				—
-fimi	p>p	almost	Aspect and phases	almost, close to realization but false				—
-deme	p>p	often	Aspect and phases	often				—
-soto	p>p	rarely	Aspect and phases	rarely, with a low nonzero rate				—
-liho	p>e	occasionRate	Aspect and phases	proportion of relevant occasions on which a proposition holds				—
+sohe	p>p	perfective	Aspect and phases	perfective, viewed as a whole						—
+diwe	p>p	imperfective	Aspect and phases	imperfective, viewed from within						—
+dofu	p>p	progressive	Aspect and phases	progressive, in progress						—
+fawi	p>p	perfect	Aspect and phases	perfect, a prior situation relevant at the reference time						—
+gubo	p>p	experiential	Aspect and phases	experiential, has occurred before						—
+lape	p>p	resultative	Aspect and phases	resultative, the resulting state persists						—
+lopo	p>p	habitual	Aspect and phases	habitual						—
+lesa	p>p	iterative	Aspect and phases	iterative, repeated occurrences						—
+lise	p>p	prospective	Aspect and phases	prospective, about to						—
+soki	p>p	onset	Aspect and phases	begin						—
+mome	p>p	continue	Aspect and phases	continue						—
+gaka	p>p	cease	Aspect and phases	stop, without necessarily reaching the endpoint						—
+fomu	p>p	complete	Aspect and phases	finish						—
+guwi	p>p	resume	Aspect and phases	resume after an interruption						—
+seko	p>p	still	Aspect and phases	still, true before and now						—
+gewo	p>p	notYet	Aspect and phases	not yet, false before and now						—
+mage	p>p	already	Aspect and phases	already, false before and true now						—
+mese	p>p	noLonger	Aspect and phases	no longer, true before and false now						—
+maya	p>p	again	Aspect and phases	again, on a distinct later occasion						—
+fimi	p>p	almost	Aspect and phases	almost, close to realization but false						—
+deme	p>p	often	Aspect and phases	often						—
+soto	p>p	rarely	Aspect and phases	rarely, with a low nonzero rate						—
+liho	p>e	occasionRate	Aspect and phases	proportion of relevant occasions on which a proposition holds						—
 ~~~
 
 ### B.12　Modality and evidence（20）
 
 ~~~text
-migi	p>p	possible	Modality and evidence	possible				General, final i for possibility. Pair with lohu
-lohu	p>p	necessary	Modality and evidence	necessary				General, final u for necessity. Pair with migi
-bali	e>p>p	mayOn	Modality and evidence	possible on the given basis				Explicit basis, final i for possibility. Pair with paku
-paku	e>p>p	mustOn	Modality and evidence	necessary on the given basis				Explicit basis, final u for necessity. Pair with bali
-lofi	e>e	knowledgeOf	Modality and evidence	what a specified individual knows, as a modal basis				—
-dake	p>e	goalBase	Modality and evidence	modal basis for achieving a stated goal				—
-tafi	p>p	epistemic	Modality and evidence	possible given the available information				Known information, shared af, final i for possibility. Pair with kafu
-kafu	p>p	certain	Modality and evidence	certain given the available information				Known information, shared af, final u for necessity. Pair with tafi
-koyu	p>p	probable	Modality and evidence	probable				—
-lutu	p>p	oblige	Modality and evidence	required by a norm				—
-sawe	p>p	permit	Modality and evidence	permitted by a norm				—
-mito	p>p	forbid	Modality and evidence	forbidden by a norm				—
-liwo	p>p	recommend	Modality and evidence	ought to				—
-tuye	p>p	circumstantial	Modality and evidence	circumstances allow it				—
-geya	p>p	unavoidable	Modality and evidence	circumstances make it unavoidable				—
-pide	p>p	optional	Modality and evidence	optional, both doing and refraining are permitted				—
-fuwa	e>p>p	evidenceFrom	Modality and evidence	according to a specified source				—
-luma	p>p	reported	Modality and evidence	reportedly				—
-tudi	p>p	inferred	Modality and evidence	inferred from signs				—
-suwo	p>p	witnessed	Modality and evidence	directly observed				—
+migi	p>p	possible	Modality and evidence	possible						General, final i for possibility. Pair with lohu
+lohu	p>p	necessary	Modality and evidence	necessary						General, final u for necessity. Pair with migi
+bali	e>p>p	mayOn	Modality and evidence	possible on the given basis						Explicit basis, final i for possibility. Pair with paku
+paku	e>p>p	mustOn	Modality and evidence	necessary on the given basis						Explicit basis, final u for necessity. Pair with bali
+lofi	e>e	knowledgeOf	Modality and evidence	what a specified individual knows, as a modal basis						—
+dake	p>e	goalBase	Modality and evidence	modal basis for achieving a stated goal						—
+tafi	p>p	epistemic	Modality and evidence	possible given the available information						Known information, shared af, final i for possibility. Pair with kafu
+kafu	p>p	certain	Modality and evidence	certain given the available information						Known information, shared af, final u for necessity. Pair with tafi
+koyu	p>p	probable	Modality and evidence	probable						—
+lutu	p>p	oblige	Modality and evidence	required by a norm						—
+sawe	p>p	permit	Modality and evidence	permitted by a norm						—
+mito	p>p	forbid	Modality and evidence	forbidden by a norm						—
+liwo	p>p	recommend	Modality and evidence	ought to						—
+tuye	p>p	circumstantial	Modality and evidence	circumstances allow it						—
+geya	p>p	unavoidable	Modality and evidence	circumstances make it unavoidable						—
+pide	p>p	optional	Modality and evidence	optional, both doing and refraining are permitted						—
+fuwa	e>p>p	evidenceFrom	Modality and evidence	according to a specified source						—
+luma	p>p	reported	Modality and evidence	reportedly						—
+tudi	p>p	inferred	Modality and evidence	inferred from signs						—
+suwo	p>p	witnessed	Modality and evidence	directly observed						—
 ~~~
 
 ### B.13　Digits and number formation（18）
 
 ~~~text
-lata	e	d0	Digits and number formation	zero				Digit series a, position 1
-tame	e	d1	Digits and number formation	one				Digit series a, position 2
-fagi	e	d2	Digits and number formation	two				Digit series a, position 3
-kayo	e	d3	Digits and number formation	three				Digit series a, position 4
-sahu	e	d4	Digits and number formation	four				Digit series a, position 5
-musa	e	d5	Digits and number formation	five				Digit series u, position 1
-buwe	e	d6	Digits and number formation	six				Digit series u, position 2
-sumi	e	d7	Digits and number formation	seven				Digit series u, position 3
-lugo	e	d8	Digits and number formation	eight				Digit series u, position 4
-dulu	e	d9	Digits and number formation	nine				Digit series u, position 5
-lali	e>e>e	concat	Digits and number formation	concatenate two strings of digits in written order				—
-bepa	e>e>e	decimal	Digits and number formation	decimal point				—
-sihi	e	ten	Digits and number formation	ten				—
-gobi	e	hundred	Digits and number formation	one hundred				—
-lemu	e	thousand	Digits and number formation	one thousand				—
-gema	e	million	Digits and number formation	one million				—
-kolo	e>e	ordinal	Digits and number formation	ordinal, nth				—
-todo	e>e	percent	Digits and number formation	percent				—
+lata	e	d0	Digits and number formation	zero						Digit series a, position 1
+tame	e	d1	Digits and number formation	one						Digit series a, position 2
+fagi	e	d2	Digits and number formation	two						Digit series a, position 3
+kayo	e	d3	Digits and number formation	three						Digit series a, position 4
+sahu	e	d4	Digits and number formation	four						Digit series a, position 5
+musa	e	d5	Digits and number formation	five						Digit series u, position 1
+buwe	e	d6	Digits and number formation	six						Digit series u, position 2
+sumi	e	d7	Digits and number formation	seven						Digit series u, position 3
+lugo	e	d8	Digits and number formation	eight						Digit series u, position 4
+dulu	e	d9	Digits and number formation	nine						Digit series u, position 5
+lali	e>e>e	concat	Digits and number formation	concatenate two strings of digits in written order						—
+bepa	e>e>e	decimal	Digits and number formation	decimal point						—
+sihi	e	ten	Digits and number formation	ten						—
+gobi	e	hundred	Digits and number formation	one hundred						—
+lemu	e	thousand	Digits and number formation	one thousand						—
+gema	e	million	Digits and number formation	one million						—
+kolo	e>e	ordinal	Digits and number formation	ordinal, nth						—
+todo	e>e	percent	Digits and number formation	percent						—
 ~~~
 
 ### B.14　Arithmetic and comparison（31）
 
 ~~~text
-sado	e>e>e	add	Arithmetic and comparison	add				—
-tayu	e>e>e	sub	Arithmetic and comparison	subtract				—
-guge	e>e>e	mul	Arithmetic and comparison	multiply				—
-sidi	e>e>e	div	Arithmetic and comparison	divide				—
-fofo	e>e>e	pow	Arithmetic and comparison	raise to a power				—
-fiyu	e>e	neg	Arithmetic and comparison	additive inverse				—
-labu	e>e	recip	Arithmetic and comparison	reciprocal				—
-feme	e>e	sqrt	Arithmetic and comparison	square root				—
-keha	e>e>e	root	Arithmetic and comparison	nth root (index / radicand)				—
-sopu	e>e	abs	Arithmetic and comparison	absolute value				—
-pesa	e>e	factorial	Arithmetic and comparison	factorial				—
-male	e>e	floor	Arithmetic and comparison	floor				—
-mowo	e>e	ceil	Arithmetic and comparison	ceiling				—
-moya	e>e>e	mod	Arithmetic and comparison	remainder modulo				—
-tiku	e>e>e	ratio	Arithmetic and comparison	ratio				—
-loye	e>e>e	min	Arithmetic and comparison	smaller value				—
-mili	e>e>e	max	Arithmetic and comparison	larger value				—
-maku	e>e>e	gcd	Arithmetic and comparison	greatest common divisor				—
-luka	e>e>e	lcm	Arithmetic and comparison	least common multiple				—
-tiya	e>e>e	choose	Arithmetic and comparison	binomial coefficient, n choose k				—
-teyo	e>e>p	neq	Arithmetic and comparison	not equal to				—
-dasi	e>e>p	lt	Arithmetic and comparison	strictly less than				Strict s, smaller i. Pair with paso
-paso	e>e>p	gt	Arithmetic and comparison	strictly greater than				Strict s, larger o. Pair with dasi
-seyu	e>e>p	le	Arithmetic and comparison	less than or equal to				Inclusive y. Pair with piyo, with p for the greater side
-piyo	e>e>p	ge	Arithmetic and comparison	greater than or equal to				Inclusive y. Shares p and o with paso
-kuhi	e>e>p	approx	Arithmetic and comparison	approximately equal to				—
-sake	e>e>p	divides	Arithmetic and comparison	the first divides the second				—
-kipe	N	even	Arithmetic and comparison	even integer				—
-gomo	N	odd	Arithmetic and comparison	odd integer				—
-lige	N	prime	Arithmetic and comparison	prime number				—
-sawi	N	finite	Arithmetic and comparison	finite set				—
+sado	e>e>e	add	Arithmetic and comparison	add				true		—
+tayu	e>e>e	sub	Arithmetic and comparison	subtract						—
+guge	e>e>e	mul	Arithmetic and comparison	multiply				true		—
+sidi	e>e>e	div	Arithmetic and comparison	divide						—
+fofo	e>e>e	pow	Arithmetic and comparison	raise to a power						—
+fiyu	e>e	neg	Arithmetic and comparison	additive inverse						—
+labu	e>e	recip	Arithmetic and comparison	reciprocal						—
+feme	e>e	sqrt	Arithmetic and comparison	square root						—
+keha	e>e>e	root	Arithmetic and comparison	nth root (index / radicand)						—
+sopu	e>e	abs	Arithmetic and comparison	absolute value						—
+pesa	e>e	factorial	Arithmetic and comparison	factorial						—
+male	e>e	floor	Arithmetic and comparison	floor						—
+mowo	e>e	ceil	Arithmetic and comparison	ceiling						—
+moya	e>e>e	mod	Arithmetic and comparison	remainder modulo						—
+tiku	e>e>e	ratio	Arithmetic and comparison	ratio						—
+loye	e>e>e	min	Arithmetic and comparison	smaller value						—
+mili	e>e>e	max	Arithmetic and comparison	larger value						—
+maku	e>e>e	gcd	Arithmetic and comparison	greatest common divisor						—
+luka	e>e>e	lcm	Arithmetic and comparison	least common multiple						—
+tiya	e>e>e	choose	Arithmetic and comparison	binomial coefficient, n choose k						—
+teyo	e>e>p	neq	Arithmetic and comparison	unequal, pairwise distinct for multiple terms					pairwise	—
+dasi	e>e>p	lt	Arithmetic and comparison	strictly less than					adjacent	Strict s, smaller i. Pair with paso
+paso	e>e>p	gt	Arithmetic and comparison	strictly greater than					adjacent	Strict s, larger o. Pair with dasi
+seyu	e>e>p	le	Arithmetic and comparison	less than or equal to					adjacent	Inclusive y. Pair with piyo, with p for the greater side
+piyo	e>e>p	ge	Arithmetic and comparison	greater than or equal to					adjacent	Inclusive y. Shares p and o with paso
+kuhi	e>e>p	approx	Arithmetic and comparison	approximately equal to						—
+sake	e>e>p	divides	Arithmetic and comparison	the first divides the second						—
+kipe	N	even	Arithmetic and comparison	even integer						—
+gomo	N	odd	Arithmetic and comparison	odd integer						—
+lige	N	prime	Arithmetic and comparison	prime number						—
+sawi	N	finite	Arithmetic and comparison	finite set						—
 ~~~
 
 ### B.15　Sets and number systems（25）
 
 ~~~text
-lase	e	empty	Sets and number systems	empty set				—
-depi	e	naturals	Sets and number systems	natural numbers				—
-feli	e	integers	Sets and number systems	integers				—
-keso	e	rationals	Sets and number systems	rational numbers				—
-sefo	e	reals	Sets and number systems	real numbers				—
-tido	e	complex	Sets and number systems	complex numbers				—
-teha	e>e>p	member	Sets and number systems	is a member of				—
-toho	e>e>p	subset	Sets and number systems	subset of, including equality				—
-pose	e>e>p	proper	Sets and number systems	proper subset of				—
-mewe	e>e>e	union	Sets and number systems	set union				—
-kimu	e>e>e	intersection	Sets and number systems	set intersection				—
-lolu	e>e>e	difference	Sets and number systems	set difference				—
-seya	e>e>e	cartesian	Sets and number systems	Cartesian product				—
-laha	e>e	powerSet	Sets and number systems	power set				—
-sayo	e>e	singleton	Sets and number systems	singleton				—
-sulo	e>e	card	Sets and number systems	cardinality				—
-huko	N>e	setOf	Sets and number systems	build a set from a property				Pair with bohu, the membership property of a set
-bohu	e>N	members	Sets and number systems	membership property of a set				—
-loma	N>e	sizeOf	Sets and number systems	count entities satisfying a property				—
-fusu	e>e>e	pair	Sets and number systems	ordered pair				—
-dipa	e>e	first	Sets and number systems	first coordinate				—
-kuto	e>e	second	Sets and number systems	second coordinate				—
-logi	e>e>e	closedInterval	Sets and number systems	closed interval				—
-keyu	e>e>e	openInterval	Sets and number systems	open interval				—
-maso	e>e>e	range	Sets and number systems	inclusive integer interval				—
+lase	e	empty	Sets and number systems	empty set						—
+depi	e	naturals	Sets and number systems	natural numbers						—
+feli	e	integers	Sets and number systems	integers						—
+keso	e	rationals	Sets and number systems	rational numbers						—
+sefo	e	reals	Sets and number systems	real numbers						—
+tido	e	complex	Sets and number systems	complex numbers						—
+teha	e>e>p	member	Sets and number systems	is a member of						—
+toho	e>e>p	subset	Sets and number systems	subset of, including equality						—
+pose	e>e>p	proper	Sets and number systems	proper subset of						—
+mewe	e>e>e	union	Sets and number systems	set union				true		—
+kimu	e>e>e	intersection	Sets and number systems	set intersection				true		—
+lolu	e>e>e	difference	Sets and number systems	set difference						—
+seya	e>e>e	cartesian	Sets and number systems	Cartesian product						—
+laha	e>e	powerSet	Sets and number systems	power set						—
+sayo	e>e	singleton	Sets and number systems	set of one or more listed elements				{"by":"mewe"}		—
+sulo	e>e	card	Sets and number systems	cardinality						—
+huko	N>e	setOf	Sets and number systems	build a set from a property						Pair with bohu, the membership property of a set
+bohu	e>N	members	Sets and number systems	membership property of a set						—
+loma	N>e	sizeOf	Sets and number systems	count entities satisfying a property						—
+fusu	e>e>e	pair	Sets and number systems	ordered pair						—
+dipa	e>e	first	Sets and number systems	first coordinate						—
+kuto	e>e	second	Sets and number systems	second coordinate						—
+logi	e>e>e	closedInterval	Sets and number systems	closed interval						—
+keyu	e>e>e	openInterval	Sets and number systems	open interval						—
+maso	e>e>e	range	Sets and number systems	inclusive integer interval						—
 ~~~
 
 ### B.16　Functions and analysis（20）
 
 ~~~text
-sefi	e>e>U	abstract	Functions and analysis	abstract a function from a pronoun and an entity expression				Function abstraction. Pronoun then expression. Compare tete
-mobe	U>e>e	apply	Functions and analysis	apply a function to an argument				—
-pamu	U>U>U	compose	Functions and analysis	compose functions, right first				—
-same	p>e>e>e	ite	Functions and analysis	select a value (condition / true branch / false branch)				—
-lihe	e	pi	Functions and analysis	pi				—
-moku	e	euler	Functions and analysis	Euler’s number				—
-mehe	e	imag	Functions and analysis	imaginary unit				—
-mego	e	infinity	Functions and analysis	infinity				—
-bido	e>e	sin	Functions and analysis	sine				—
-semo	e>e	cos	Functions and analysis	cosine				—
-mume	e>e	tan	Functions and analysis	tangent				—
-lisu	e>e	ln	Functions and analysis	natural logarithm				—
-dadu	e>e	exp	Functions and analysis	exponential				—
-susi	e>e>e	log	Functions and analysis	logarithm (base / argument)				—
-lubi	e>e>U>e	sum	Functions and analysis	finite sum (lower integer / upper integer / function)				—
-leka	e>e>U>e	product	Functions and analysis	finite product (lower integer / upper integer / function)				—
-mita	e>e>U>e	integral	Functions and analysis	definite integral (lower bound / upper bound / function)				—
-lefo	U>e>e	limit	Functions and analysis	limit (function / point approached)				—
-salu	U>U	derivative	Functions and analysis	derivative function				—
-tesi	U>e>e	diffAt	Functions and analysis	derivative at a point (function / point)				—
+sefi	e>e>U	abstract	Functions and analysis	abstract a function from a pronoun and an entity expression						Function abstraction. Pronoun then expression. Compare tete
+mobe	U>e>e	apply	Functions and analysis	apply a function to an argument						—
+pamu	U>U>U	compose	Functions and analysis	compose functions, right first						—
+same	p>e>e>e	ite	Functions and analysis	select a value (condition / true branch / false branch)						—
+lihe	e	pi	Functions and analysis	pi						—
+moku	e	euler	Functions and analysis	Euler’s number						—
+mehe	e	imag	Functions and analysis	imaginary unit						—
+mego	e	infinity	Functions and analysis	infinity						—
+bido	e>e	sin	Functions and analysis	sine						—
+semo	e>e	cos	Functions and analysis	cosine						—
+mume	e>e	tan	Functions and analysis	tangent						—
+lisu	e>e	ln	Functions and analysis	natural logarithm						—
+dadu	e>e	exp	Functions and analysis	exponential						—
+susi	e>e>e	log	Functions and analysis	logarithm (base / argument)						—
+lubi	e>e>U>e	sum	Functions and analysis	finite sum (lower integer / upper integer / function)						—
+leka	e>e>U>e	product	Functions and analysis	finite product (lower integer / upper integer / function)						—
+mita	e>e>U>e	integral	Functions and analysis	definite integral (lower bound / upper bound / function)						—
+lefo	U>e>e	limit	Functions and analysis	limit (function / point approached)						—
+salu	U>U	derivative	Functions and analysis	derivative function						—
+tesi	U>e>e	diffAt	Functions and analysis	derivative at a point (function / point)						—
 ~~~
 
 ### B.17　Linear algebra and statistics（15）
 
 ~~~text
-soku	e>e>e	index	Linear algebra and statistics	index (sequence / one-based position)				—
-toli	e>e>e	dot	Linear algebra and statistics	dot product				—
-susa	e>e	norm	Linear algebra and statistics	norm				—
-melu	e>e>e	matrixMul	Linear algebra and statistics	matrix product				—
-muki	e>e	transpose	Linear algebra and statistics	transpose				—
-gipi	e>e	det	Linear algebra and statistics	determinant				—
-mawe	e>e>p	parallel	Linear algebra and statistics	parallel to				—
-sola	e>e>p	perpendicular	Linear algebra and statistics	perpendicular to				—
-muyu	e>e>e	distance	Linear algebra and statistics	distance				—
-giso	e>e	mean	Linear algebra and statistics	arithmetic mean				—
-liga	e>e	median	Linear algebra and statistics	median				—
-lemi	e>e	variance	Linear algebra and statistics	population variance				—
-lado	e>e	sd	Linear algebra and statistics	standard deviation				—
-gemu	p>e	probability	Linear algebra and statistics	probability				—
-mami	p>p>e	conditionalProb	Linear algebra and statistics	conditional probability (event / condition)				—
+soku	e>e>e	index	Linear algebra and statistics	index (sequence / one-based position)						—
+toli	e>e>e	dot	Linear algebra and statistics	dot product						—
+susa	e>e	norm	Linear algebra and statistics	norm						—
+melu	e>e>e	matrixMul	Linear algebra and statistics	matrix product						—
+muki	e>e	transpose	Linear algebra and statistics	transpose						—
+gipi	e>e	det	Linear algebra and statistics	determinant						—
+mawe	e>e>p	parallel	Linear algebra and statistics	parallel to						—
+sola	e>e>p	perpendicular	Linear algebra and statistics	perpendicular to						—
+muyu	e>e>e	distance	Linear algebra and statistics	distance						—
+giso	e>e	mean	Linear algebra and statistics	arithmetic mean						—
+liga	e>e	median	Linear algebra and statistics	median						—
+lemi	e>e	variance	Linear algebra and statistics	population variance						—
+lado	e>e	sd	Linear algebra and statistics	standard deviation						—
+gemu	p>e	probability	Linear algebra and statistics	probability						—
+mami	p>p>e	conditionalProb	Linear algebra and statistics	conditional probability (event / condition)						—
 ~~~
 
 ### B.18　Measures and units（12）
 
 ~~~text
-sifa	e>e	secondUnit	Measures and units	seconds				Short intervals i–a
-fise	e>e	minuteUnit	Measures and units	minutes				Short intervals i–e
-dili	e>e	hourUnit	Measures and units	hours				Short intervals i–i
-daya	e>e	dayUnit	Measures and units	days				Calendar a–a
-kade	e>e	weekUnit	Measures and units	weeks				Calendar a–e
-lawi	e>e	monthUnit	Measures and units	months				Calendar a–i
-mafo	e>e	yearUnit	Measures and units	years				Calendar a–o
-mula	e>e	meterUnit	Measures and units	meters				—
-limo	e>e	kilogramUnit	Measures and units	kilograms				—
-soso	e>e	degreeUnit	Measures and units	degrees of angle				—
-maga	e>e	radianUnit	Measures and units	radians				—
-suha	e>e>e	frequency	Measures and units	frequency (count / duration)				—
+sifa	e>e	secondUnit	Measures and units	seconds						Short intervals i–a
+fise	e>e	minuteUnit	Measures and units	minutes						Short intervals i–e
+dili	e>e	hourUnit	Measures and units	hours						Short intervals i–i
+daya	e>e	dayUnit	Measures and units	days						Calendar a–a
+kade	e>e	weekUnit	Measures and units	weeks						Calendar a–e
+lawi	e>e	monthUnit	Measures and units	months						Calendar a–i
+mafo	e>e	yearUnit	Measures and units	years						Calendar a–o
+mula	e>e	meterUnit	Measures and units	meters						—
+limo	e>e	kilogramUnit	Measures and units	kilograms						—
+soso	e>e	degreeUnit	Measures and units	degrees of angle						—
+maga	e>e	radianUnit	Measures and units	radians						—
+suha	e>e>e	frequency	Measures and units	frequency (count / duration)						—
 ~~~
 
 ### B.19　Questions and speech acts（11）
 
 ~~~text
-pepu	p>a	askWhether	Questions and speech acts	ask whether a proposition holds				p for questions. pepu asks whether, pahe asks who or what
-pahe	N>a	askWhich	Questions and speech acts	ask which entity satisfies a property				p for questions. pahe asks for one entity, miye for a pair
-miye	R>a	askPair	Questions and speech acts	ask which ordered pair satisfies a relation				—
-fuho	p>p>a	askChoice	Questions and speech acts	ask which of two propositions holds				—
-suya	N>a	request	Questions and speech acts	request that the listener do something				—
-duwo	N>a	command	Questions and speech acts	direct the listener to do something				—
-goda	N>a	promise	Questions and speech acts	commit the speaker to doing something				Direct commitment shares god with reported godu
-meti	N>a	propose	Questions and speech acts	propose that speaker and listener do something together				—
-feku	p>a	wish	Questions and speech acts	wish for a proposition to hold				—
-sufe	e>a>a	address	Questions and speech acts	specify the addressee (listener / act)				—
-bumi	e>a>p	reportAct	Questions and speech acts	report a speech act (speaker / act)				—
+pepu	p>a	askWhether	Questions and speech acts	ask whether a proposition holds						p for questions. pepu asks whether, pahe asks who or what
+pahe	N>a	askWhich	Questions and speech acts	ask which entity satisfies a property						p for questions. pahe asks for one entity, miye for a pair
+miye	R>a	askPair	Questions and speech acts	ask which ordered pair satisfies a relation						—
+fuho	p>p>a	askChoice	Questions and speech acts	ask which of two propositions holds						—
+suya	N>a	request	Questions and speech acts	request that the listener do something						—
+duwo	N>a	command	Questions and speech acts	direct the listener to do something						—
+goda	N>a	promise	Questions and speech acts	commit the speaker to doing something						Direct commitment shares god with reported godu
+meti	N>a	propose	Questions and speech acts	propose that speaker and listener do something together						—
+feku	p>a	wish	Questions and speech acts	wish for a proposition to hold						—
+sufe	e>a>a	address	Questions and speech acts	specify the addressee (listener / act)						—
+bumi	e>a>p	reportAct	Questions and speech acts	report a speech act (speaker / act)						—
 ~~~
 
 ### B.20　Conversation and responses（18）
 
 ~~~text
-hola	a	greet	Conversation and responses	hello				Spanish hola, with audible h in Suli
-bayo	a	farewell	Conversation and responses	goodbye				English bye, pronounced ba-yo
-bumo	a	thank	Conversation and responses	thank you				—
-molo	a	apologize	Conversation and responses	sorry				—
-giga	a	congratulate	Conversation and responses	congratulations				—
-dama	a	welcomeReply	Conversation and responses	you’re welcome				—
-sawo	a	reassure	Conversation and responses	no problem				—
-fimo	a	acknowledge	Conversation and responses	got it, acknowledgement without agreement or acceptance				—
-lewe	a	affirm	Conversation and responses	affirm the whole proposition at issue				—
-gihu	a	deny	Conversation and responses	deny the whole proposition at issue				—
-muwi	a	accept	Conversation and responses	accept a request, directive or proposal				—
-lagu	a	decline	Conversation and responses	decline a request, directive or proposal				—
-dola	e>a	answer	Conversation and responses	give an entity as an answer				—
-situ	e>e>a	answerPair	Conversation and responses	give an ordered pair as an answer				—
-guyu	a	firstChoice	Conversation and responses	choose the first option				—
-foso	a	secondChoice	Conversation and responses	choose the second option				—
-dube	a	unknown	Conversation and responses	I don’t know the answer				—
-piwi	a	repeatRequest	Conversation and responses	please repeat the previous utterance				—
+hola	a	greet	Conversation and responses	hello						Spanish hola, with audible h in Suli
+bayo	a	farewell	Conversation and responses	goodbye						English bye, pronounced ba-yo
+bumo	a	thank	Conversation and responses	thank you						—
+molo	a	apologize	Conversation and responses	sorry						—
+giga	a	congratulate	Conversation and responses	congratulations						—
+dama	a	welcomeReply	Conversation and responses	you’re welcome						—
+sawo	a	reassure	Conversation and responses	no problem						—
+fimo	a	acknowledge	Conversation and responses	got it, acknowledgement without agreement or acceptance						—
+lewe	a	affirm	Conversation and responses	affirm the whole proposition at issue						—
+gihu	a	deny	Conversation and responses	deny the whole proposition at issue						—
+muwi	a	accept	Conversation and responses	accept a request, directive or proposal						—
+lagu	a	decline	Conversation and responses	decline a request, directive or proposal						—
+dola	e>a	answer	Conversation and responses	give an entity as an answer						—
+situ	e>e>a	answerPair	Conversation and responses	give an ordered pair as an answer						—
+guyu	a	firstChoice	Conversation and responses	choose the first option						—
+foso	a	secondChoice	Conversation and responses	choose the second option						—
+dube	a	unknown	Conversation and responses	I don’t know the answer						—
+piwi	a	repeatRequest	Conversation and responses	please repeat the previous utterance						—
 ~~~
 
 ### B.21　Discourse and modifiers（16）
 
 ~~~text
-gasa	e>a>a	respondTo	Discourse and modifiers	identify the utterance being answered				—
-pada	e>e	turnNumber	Discourse and modifiers	turn with a given index in this discourse				—
-masi	e	previousTurn	Discourse and modifiers	previous utterance				—
-gume	e	previousQuestion	Discourse and modifiers	most recent question				—
-foka	e	previousAssertion	Discourse and modifiers	most recent assertion				—
-sati	e	previousRequest	Discourse and modifiers	most recent request				—
-fasu	e>p	contentOf	Discourse and modifiers	propositional content of an utterance				—
-dabo	p>a	state	Discourse and modifiers	make an explicit assertion				—
-puye	a>a	polite	Discourse and modifiers	politely				—
-loya	a>a	urgent	Discourse and modifiers	urgently				—
-lewo	a>a	formal	Discourse and modifiers	formally				—
-tiwi	a>a	respectful	Discourse and modifiers	respectfully				—
-miho	a>a	joking	Discourse and modifiers	in jest				—
-moma	e>e	topic	Discourse and modifiers	mark a topic				—
-letu	e>e	focus	Discourse and modifiers	mark focus				—
-maha	p>a>a	aside	Discourse and modifiers	as an aside				—
+gasa	e>a>a	respondTo	Discourse and modifiers	identify the utterance being answered						—
+pada	e>e	turnNumber	Discourse and modifiers	turn with a given index in this discourse						—
+masi	e	previousTurn	Discourse and modifiers	previous utterance						—
+gume	e	previousQuestion	Discourse and modifiers	most recent question						—
+foka	e	previousAssertion	Discourse and modifiers	most recent assertion						—
+sati	e	previousRequest	Discourse and modifiers	most recent request						—
+fasu	e>p	contentOf	Discourse and modifiers	propositional content of an utterance						—
+dabo	p>a	state	Discourse and modifiers	make an explicit assertion						—
+puye	a>a	polite	Discourse and modifiers	politely						—
+loya	a>a	urgent	Discourse and modifiers	urgently						—
+lewo	a>a	formal	Discourse and modifiers	formally						—
+tiwi	a>a	respectful	Discourse and modifiers	respectfully						—
+miho	a>a	joking	Discourse and modifiers	in jest						—
+moma	e>e	topic	Discourse and modifiers	mark a topic						—
+letu	e>e	focus	Discourse and modifiers	mark focus						—
+maha	p>a>a	aside	Discourse and modifiers	as an aside						—
 ~~~
 
 ### B.22　Exclamations（10）
 
 ~~~text
-felu	a	surprise	Exclamations	surprise				—
-biha	a	realization	Exclamations	sudden realization				—
-gesi	a	pain	Exclamations	pain				—
-kege	a	disgust	Exclamations	disgust				—
-haha	a	amusement	Exclamations	laughter				Sound of laughter
-lite	a	hesitation	Exclamations	hesitation				—
-saye	a	doubt	Exclamations	doubt				—
-lamo	a	relief	Exclamations	relief				—
-galu	a	admiration	Exclamations	admiration				—
-tiwo	p>a	expressSurprise	Exclamations	express surprise about a given proposition				—
+felu	a	surprise	Exclamations	surprise						—
+biha	a	realization	Exclamations	sudden realization						—
+gesi	a	pain	Exclamations	pain						—
+kege	a	disgust	Exclamations	disgust						—
+haha	a	amusement	Exclamations	laughter						Sound of laughter
+lite	a	hesitation	Exclamations	hesitation						—
+saye	a	doubt	Exclamations	doubt						—
+lamo	a	relief	Exclamations	relief						—
+galu	a	admiration	Exclamations	admiration						—
+tiwo	p>a	expressSurprise	Exclamations	express surprise about a given proposition						—
 ~~~
 
 ### B.23　Pointing to objects and places（4）
 
 ~~~text
-bobe	e	-	Pointing to objects and places	this, nearby person or thing indicated in context				Two b sounds for near, one in belo for far
-belo	e	-	Pointing to objects and places	that, distant referent with the same deictic center as bobe				belo far, bobe near, with vowels in reverse order
-kowa	e	-	Pointing to objects and places	here, the place indicated nearby, independent of speaker identity				This place ends in wa, place
-suho	e	-	Pointing to objects and places	there, the distant place indicated, independent of any motion				kowa here, suho there
+bobe	e	-	Pointing to objects and places	this, nearby person or thing indicated in context						Two b sounds for near, one in belo for far
+belo	e	-	Pointing to objects and places	that, distant referent with the same deictic center as bobe						belo far, bobe near, with vowels in reverse order
+kowa	e	-	Pointing to objects and places	here, the place indicated nearby, independent of speaker identity						This place ends in wa, place
+suho	e	-	Pointing to objects and places	there, the distant place indicated, independent of any motion						kowa here, suho there
 ~~~
 
 ### B.24　Quotation, names and concepts（13）
 
 ~~~text
-powa	N	-	Quotation, names and concepts	name, a symbolic form distinct from its referent				Related · hubanpowa account, powanheko username
-lume	R	-	Quotation, names and concepts	quote (speaker / text). Requires uttering the exact text, regardless of belief.				—
-pima	N	-	Quotation, names and concepts	text, a sequence of symbols identified by content independently of its medium				Related · katanpima article, pimanfafu edit
-saba	e>e	-	Quotation, names and concepts	code point count, text → number of Unicode code points, independent of glyph count				—
-famo	e>e	-	Quotation, names and concepts	referent of a name, name text → unique referent in context. Resolve any ambiguity first.				—
-fusa	R	-	Quotation, names and concepts	be called (entity / name text). Describes having a name, distinct from the act of naming.				—
-defo	e>e>e>p	-	Quotation, names and concepts	be called in a language (entity / name text / language). First two slots as in fusa.				—
-sila	N>e	-	Quotation, names and concepts	property concept, property → concept object. Supplies no instance.				—
-moyu	R>e	-	Quotation, names and concepts	relation concept, binary relation → concept object. Does not assert the relation.				—
-kahe	p>e	-	Quotation, names and concepts	propositional content, proposition → content object. Does not assert the proposition.				—
-hefa	Q>e	-	Quotation, names and concepts	quantified description, a quantifier retained as a condition on a goal or content. Its count is internal to the description and introduces no external object.				—
-mule	e>N	-	Quotation, names and concepts	term as property, term key and entity → proposition. The key leaves the entity slot free.				—
-loto	e>R	-	Quotation, names and concepts	term as relation, term key and two entities → proposition, in the order specified by the term.				—
+powa	N	-	Quotation, names and concepts	name, a symbolic form distinct from its referent						Related · hubanpowa account, powanheko username
+lume	R	-	Quotation, names and concepts	quote (speaker / text). Requires uttering the exact text, regardless of belief.						—
+pima	N	-	Quotation, names and concepts	text, a sequence of symbols identified by content independently of its medium						Related · katanpima article, pimanfafu edit
+saba	e>e	-	Quotation, names and concepts	code point count, text → number of Unicode code points, independent of glyph count						—
+famo	e>e	-	Quotation, names and concepts	referent of a name, name text → unique referent in context. Resolve any ambiguity first.						—
+fusa	R	-	Quotation, names and concepts	be called (entity / name text). Describes having a name, distinct from the act of naming.						—
+defo	e>e>e>p	-	Quotation, names and concepts	be called in a language (entity / name text / language). First two slots as in fusa.						—
+sila	N>e	-	Quotation, names and concepts	property concept, property → concept object. Supplies no instance.						—
+moyu	R>e	-	Quotation, names and concepts	relation concept, binary relation → concept object. Does not assert the relation.						—
+kahe	p>e	-	Quotation, names and concepts	propositional content, proposition → content object. Does not assert the proposition.						—
+hefa	Q>e	-	Quotation, names and concepts	quantified description, a quantifier retained as a condition on a goal or content. Its count is internal to the description and introduces no external object.						—
+mule	e>N	-	Quotation, names and concepts	term as property, term key and entity → proposition. The key leaves the entity slot free.						—
+loto	e>R	-	Quotation, names and concepts	term as relation, term key and two entities → proposition, in the order specified by the term.						—
 ~~~
 
 ### B.25　Objects, tools and buildings（49）
 
 ~~~text
-hele	N	-	Objects, tools and buildings	knife (cutting tool with blade, distinguish from blade itself bipu)				Tongan hele
-fetu	N	-	Objects, tools and buildings	school (educational institution, not based on school building)				Related · fetunyo classroom, fetunmupi school building
-fetunmupi	N	-	Objects, tools and buildings	school building (building used by school, distinguish from school institution)				fetu school + mupi building
-haka	N	-	Objects, tools and buildings	hospital (clinic / treatment institution, not based on patient room)				—
-buku	N	-	Objects, tools and buildings	book, a single work or volume as fixed by context. Distinguish the physical medium from the text.				Indonesian buku · Saramaccan búku · Related · katanbuku dictionary · Recall English book
-mowi	N	-	Objects, tools and buildings	paper				Related · somanmowi page, hubanmowi web page
-lapi	N	-	Objects, tools and buildings	pen (handheld writing or drawing tool)				Mapudungun lapi
-mesa	N	-	Objects, tools and buildings	table (furniture with a supporting surface)				Spanish mesa
-siya	N	-	Objects, tools and buildings	chair (seating furniture usually for one person)				Otomi siya
-kopo	N	-	Objects, tools and buildings	cup (drinking vessel, a cup does not need to contain liquid)				Macushi kopo
-gapu	N	-	Objects, tools and buildings	door (door for entry or exit, distinguish from the action of opening / closing)				Azerbaijani (Terekeme dialect) gapu
-mado	N	-	Objects, tools and buildings	window (window for admitting light, ventilation, or observation)				Japanese mado
-gafi	N	-	Objects, tools and buildings	box (box-shaped container with relatively fixed outer walls)				Containers, first vowel a
-loyo	N	-	Objects, tools and buildings	object (a specific thing recognizable as a whole, distinguish from arbitrary entity)				—
-ya	N	-	Objects, tools and buildings	tool (implement made or specially modified for performing a task, temporarily borrowing a stone does not change its category)				Related · lokanya key, tuhanya camera
-we	N	-	Objects, tools and buildings	machine (device where components work together to convert motion, energy, or process signals, no electricity required)				Related · mapunwe computer, kusunwe washing machine
-mapunwe	N	-	Objects, tools and buildings	computer (programmable information processing device, counted as an independent device)				mapu calculate + we machine
-dowensemanwe	N	-	Objects, tools and buildings	telephone (device for two-way voice communication over a distance)				dowe far from + sema speak + we machine
-suwi	R	-	Objects, tools and buildings	part of (part / whole). There is a composition relationship between objects. Use mode for event parts.				Related · fulansuwi wing, suwinloyo piece
-mayo	N	-	Objects, tools and buildings	container (vessel designed to hold and constrain contents, allowing an opening)				Containers, first vowel a
-gumi	N	-	Objects, tools and buildings	bridge (structure for crossing an obstacle)				Dargwa gumi
-bawe	N	-	Objects, tools and buildings	bottle (container usually with a narrowed mouth)				Containers, first vowel a
-kaye	N	-	Objects, tools and buildings	street (street in a settlement)				Otomi kaye
-koya	N	-	Objects, tools and buildings	ring (ring-shaped ornament worn on a finger)				Northern Selkup koja
-gike	N	-	Objects, tools and buildings	gun (gun type weapon, distinguish from superior sula)				—
-loka	N	-	Objects, tools and buildings	lock (device restricting opening, distinguish from the state of being locked)				Tongan loka · Hawaiian laka (a→o)
-tepa	N	-	Objects, tools and buildings	cloth				Hokkaido Ainu tepa · Spanish tela (l→p)
-kama	N	-	Objects, tools and buildings	bed, distinct from bedroom				Spanish kama
-bola	N	-	Objects, tools and buildings	ball, distinct from ball game				Indonesian bola · Recall English ball
-lopa	N	-	Objects, tools and buildings	clothing, garments worn on the body				Spanish ɾopa (ɾ→l)
-mupi	N	-	Objects, tools and buildings	building, including houses				Buildings, first vowel u
-buwo	N	-	Objects, tools and buildings	house, distinct from family and homestead				Buildings, first vowel u
-yo	N	-	Objects, tools and buildings	room, including cabin				Related · fetunyo classroom, pilonyo examination room
-tima	N	-	Objects, tools and buildings	roof, the structure covering the top of a building				Sanapaná (Angaité dialect) tima
-hosi	N	-	Objects, tools and buildings	hat or other headwear				Trinitario -hosi
-sewo	N	-	Objects, tools and buildings	belt, distinct from strap-like object and carrying				—
-sula	N	-	Objects, tools and buildings	weapon, not requiring prior use				—
-soye	N	-	Objects, tools and buildings	brush, an implement with bristles or similar parts				—
-kabe	N	-	Objects, tools and buildings	wall, enclosure wall is not necessarily a room				Japanese kabe
-palo	N	-	Objects, tools and buildings	floor, does not refer to floor number				Selice Romani paló
-kago	N	-	Objects, tools and buildings	basket, primarily a container				Japanese kago
-sagu	N	-	Objects, tools and buildings	bag, capable of holding things				containers, first vowel a · Portuguese saco, transcribed ˈsaku (k→g)
-tasa	N	-	Objects, tools and buildings	bowl, concave container for holding				Swahili tasa · containers, first vowel a
-lepu	N	-	Objects, tools and buildings	spoon, a utensil with a hollow end for scooping				Negerhollands lepu
-sihe	N	-	Objects, tools and buildings	sewing needle, long piercing implement for sewing, distinct from injection needle				—
-lasu	N	-	Objects, tools and buildings	rope, flexible material for pulling or tying				Páez lasu
-hilu	N	-	Objects, tools and buildings	thread, distinct from geometric line				Cayapa 'hilu
-pihe	N	-	Objects, tools and buildings	tower, tower-shaped structure				—
-lomu	N	-	Objects, tools and buildings	clock, distinct from moment or duration				Related · lomunya wristwatch, lomunseda hour
+hele	N	-	Objects, tools and buildings	knife (cutting tool with blade, distinguish from blade itself bipu)						Tongan hele
+fetu	N	-	Objects, tools and buildings	school (educational institution, not based on school building)						Related · fetunyo classroom, fetunmupi school building
+fetunmupi	N	-	Objects, tools and buildings	school building (building used by school, distinguish from school institution)						fetu school + mupi building
+haka	N	-	Objects, tools and buildings	hospital (clinic / treatment institution, not based on patient room)						—
+buku	N	-	Objects, tools and buildings	book, a single work or volume as fixed by context. Distinguish the physical medium from the text.						Indonesian buku · Saramaccan búku · Related · katanbuku dictionary · Recall English book
+mowi	N	-	Objects, tools and buildings	paper						Related · somanmowi page, hubanmowi web page
+lapi	N	-	Objects, tools and buildings	pen (handheld writing or drawing tool)						Mapudungun lapi
+mesa	N	-	Objects, tools and buildings	table (furniture with a supporting surface)						Spanish mesa
+siya	N	-	Objects, tools and buildings	chair (seating furniture usually for one person)						Otomi siya
+kopo	N	-	Objects, tools and buildings	cup (drinking vessel, a cup does not need to contain liquid)						Macushi kopo
+gapu	N	-	Objects, tools and buildings	door (door for entry or exit, distinguish from the action of opening / closing)						Azerbaijani (Terekeme dialect) gapu
+mado	N	-	Objects, tools and buildings	window (window for admitting light, ventilation, or observation)						Japanese mado
+gafi	N	-	Objects, tools and buildings	box (box-shaped container with relatively fixed outer walls)						Containers, first vowel a
+loyo	N	-	Objects, tools and buildings	object (a specific thing recognizable as a whole, distinguish from arbitrary entity)						—
+ya	N	-	Objects, tools and buildings	tool (implement made or specially modified for performing a task, temporarily borrowing a stone does not change its category)						Related · lokanya key, tuhanya camera
+we	N	-	Objects, tools and buildings	machine (device where components work together to convert motion, energy, or process signals, no electricity required)						Related · mapunwe computer, kusunwe washing machine
+mapunwe	N	-	Objects, tools and buildings	computer (programmable information processing device, counted as an independent device)						mapu calculate + we machine
+dowensemanwe	N	-	Objects, tools and buildings	telephone (device for two-way voice communication over a distance)						dowe far from + sema speak + we machine
+suwi	R	-	Objects, tools and buildings	part of (part / whole). There is a composition relationship between objects. Use mode for event parts.						Related · fulansuwi wing, suwinloyo piece
+mayo	N	-	Objects, tools and buildings	container (vessel designed to hold and constrain contents, allowing an opening)						Containers, first vowel a
+gumi	N	-	Objects, tools and buildings	bridge (structure for crossing an obstacle)						Dargwa gumi
+bawe	N	-	Objects, tools and buildings	bottle (container usually with a narrowed mouth)						Containers, first vowel a
+kaye	N	-	Objects, tools and buildings	street (street in a settlement)						Otomi kaye
+koya	N	-	Objects, tools and buildings	ring (ring-shaped ornament worn on a finger)						Northern Selkup koja
+gike	N	-	Objects, tools and buildings	gun (gun type weapon, distinguish from superior sula)						—
+loka	N	-	Objects, tools and buildings	lock (device restricting opening, distinguish from the state of being locked)						Tongan loka · Hawaiian laka (a→o)
+tepa	N	-	Objects, tools and buildings	cloth						Hokkaido Ainu tepa · Spanish tela (l→p)
+kama	N	-	Objects, tools and buildings	bed, distinct from bedroom						Spanish kama
+bola	N	-	Objects, tools and buildings	ball, distinct from ball game						Indonesian bola · Recall English ball
+lopa	N	-	Objects, tools and buildings	clothing, garments worn on the body						Spanish ɾopa (ɾ→l)
+mupi	N	-	Objects, tools and buildings	building, including houses						Buildings, first vowel u
+buwo	N	-	Objects, tools and buildings	house, distinct from family and homestead						Buildings, first vowel u
+yo	N	-	Objects, tools and buildings	room, including cabin						Related · fetunyo classroom, pilonyo examination room
+tima	N	-	Objects, tools and buildings	roof, the structure covering the top of a building						Sanapaná (Angaité dialect) tima
+hosi	N	-	Objects, tools and buildings	hat or other headwear						Trinitario -hosi
+sewo	N	-	Objects, tools and buildings	belt, distinct from strap-like object and carrying						—
+sula	N	-	Objects, tools and buildings	weapon, not requiring prior use						—
+soye	N	-	Objects, tools and buildings	brush, an implement with bristles or similar parts						—
+kabe	N	-	Objects, tools and buildings	wall, enclosure wall is not necessarily a room						Japanese kabe
+palo	N	-	Objects, tools and buildings	floor, does not refer to floor number						Selice Romani paló
+kago	N	-	Objects, tools and buildings	basket, primarily a container						Japanese kago
+sagu	N	-	Objects, tools and buildings	bag, capable of holding things						containers, first vowel a · Portuguese saco, transcribed ˈsaku (k→g)
+tasa	N	-	Objects, tools and buildings	bowl, concave container for holding						Swahili tasa · containers, first vowel a
+lepu	N	-	Objects, tools and buildings	spoon, a utensil with a hollow end for scooping						Negerhollands lepu
+sihe	N	-	Objects, tools and buildings	sewing needle, long piercing implement for sewing, distinct from injection needle						—
+lasu	N	-	Objects, tools and buildings	rope, flexible material for pulling or tying						Páez lasu
+hilu	N	-	Objects, tools and buildings	thread, distinct from geometric line						Cayapa 'hilu
+pihe	N	-	Objects, tools and buildings	tower, tower-shaped structure						—
+lomu	N	-	Objects, tools and buildings	clock, distinct from moment or duration						Related · lomunya wristwatch, lomunseda hour
 ~~~
 
 ### B.26　Actions, trade and social interaction（23）
 
 ~~~text
-koti	R	-	Actions, trade and social interaction	cut (cutter / object). Separation need not be complete. Use fubu for the implement and medo for the product.				Tuamotuan koti
-dofi	R	-	Actions, trade and social interaction	own (owner / possession). Distinguish ownership from temporary control.				—
-kimi	R	-	Actions, trade and social interaction	look for (seeker / target). Interpret a quantified target within the search. A known target can be specified directly. Success remains open.			hefa	Maori kimi
-topa	R	-	Actions, trade and social interaction	find (finder / object). Successful discovery, with or without a prior search.				Guaraní topa
-gula	R	-	Actions, trade and social interaction	use (User / Object used). Does not guarantee effectiveness. Separate from the tool role of an event, fubu.				Related · hemongula run a model, gulankala rent payment
-hada	R	-	Actions, trade and social interaction	make (maker / product). For an unfinished product, place the product quantifier within the progressive. Use medo for actual output.				Korean hada · Related · hadanwa factory · making sense only
-falo	R	-	Actions, trade and social interaction	fill (agent / container). Reach full capacity in context. Material filled is misu.				English full
-hide	R	-	Actions, trade and social interaction	hide (hider / hidden object). Perform hiding action. Does not guarantee no one finds it.				Spelling of English hide
-mumu	R	-	Actions, trade and social interaction	open (operator / object). Object enters open state, distinct from static hawa.				Two eyes, mù 目, opening at once
-hawa	N	-	Actions, trade and social interaction	be open (openable object). Open state, continuously implies opener or prior action.				Related · hubanhawa online
-loke	R	-	Actions, trade and social interaction	close (operator / object). Object enters closed state, distinct from static heto.				Seychelles Creole loke · Recall English lock
-heto	N	-	Actions, trade and social interaction	be closed (openable object). Closed state. Half-open allows for separate judgment.				Related · hubanheto offline
-bowo	R	-	Actions, trade and social interaction	buy (buyer / item). Establishes a buying relationship. Does not guarantee receipt of goods. Cannot become sell by mere transposition.				Related · bowonmeki order, hubanbowo shop online
-lusi	R	-	Actions, trade and social interaction	sell (seller / item). Establishes a selling relationship. Does not guarantee receipt of payment. Shares the item slot with buy.				Related · lusinwa shop, hubanlusi online store
-defa	R	-	Actions, trade and social interaction	have a listed price (good or service / amount object). Quotation given under specified currency and measurement conditions. Does not imply actual payment.				—
-dati	e>e>e>p	-	Actions, trade and social interaction	give (giver / gift / recipient). The handover takes place. A permanent transfer of ownership need not follow.				Serbo-Croatian dati
-paye	R	-	Actions, trade and social interaction	offer (provider / obtainable thing or service). Make available for use. Does not guarantee reception or transfer.				—
-hife	R	-	Actions, trade and social interaction	help (helper / beneficiary). The helper acts to help. Success is not guaranteed. The beneficiary need not suffer any harm.				German Hilfe (ɪ→i, ə→e, merge lf→f) · Related · wenhife intelligent assistant
-safa	R	-	Actions, trade and social interaction	serve (service provider / service receiver).				English serve
-hiki	R	-	Actions, trade and social interaction	carry (carrier / carried object). Move with the body. Does not specify destination. Lomo supplements destination.				Tongan hiki · Related · hikinwe laptop
-hoye	R	-	Actions, trade and social interaction	throw (thrower / thrown object). Object has been thrown. Target is optional, does not guarantee hit.				Dutch gooien (x→h, j→y, ə→e)
-huhi	e>e>e>p	-	Actions, trade and social interaction	teach (teacher / content / student). Implement teaching. Does not guarantee learning.				Related · hemonhuhi train a model, hubanhuhi online class
-pafa	e>p>p	-	Actions, trade and social interaction	allow (authorizer / permitted thing). Indicates granting permission. Does not imply actual occurrence.				English pass, let through
+koti	R	-	Actions, trade and social interaction	cut (cutter / object). Separation need not be complete. Use fubu for the implement and medo for the product.						Tuamotuan koti
+dofi	R	-	Actions, trade and social interaction	own (owner / possession). Distinguish ownership from temporary control.						—
+kimi	R	-	Actions, trade and social interaction	look for (seeker / target). Interpret a quantified target within the search. A known target can be specified directly. Success remains open.			hefa			Maori kimi
+topa	R	-	Actions, trade and social interaction	find (finder / object). Successful discovery, with or without a prior search.						Guaraní topa
+gula	R	-	Actions, trade and social interaction	use (User / Object used). Does not guarantee effectiveness. Separate from the tool role of an event, fubu.						Related · hemongula run a model, gulankala rent payment
+hada	R	-	Actions, trade and social interaction	make (maker / product). For an unfinished product, place the product quantifier within the progressive. Use medo for actual output.						Korean hada · Related · hadanwa factory · making sense only
+falo	R	-	Actions, trade and social interaction	fill (agent / container). Reach full capacity in context. Material filled is misu.						English full
+hide	R	-	Actions, trade and social interaction	hide (hider / hidden object). Perform hiding action. Does not guarantee no one finds it.						Spelling of English hide
+mumu	R	-	Actions, trade and social interaction	open (operator / object). Object enters open state, distinct from static hawa.						Two eyes, mù 目, opening at once
+hawa	N	-	Actions, trade and social interaction	be open (openable object). Open state, continuously implies opener or prior action.						Related · hubanhawa online
+loke	R	-	Actions, trade and social interaction	close (operator / object). Object enters closed state, distinct from static heto.						Seychelles Creole loke · Recall English lock
+heto	N	-	Actions, trade and social interaction	be closed (openable object). Closed state. Half-open allows for separate judgment.						Related · hubanheto offline
+bowo	R	-	Actions, trade and social interaction	buy (buyer / item). Establishes a buying relationship. Does not guarantee receipt of goods. Cannot become sell by mere transposition.						Related · bowonmeki order, hubanbowo shop online
+lusi	R	-	Actions, trade and social interaction	sell (seller / item). Establishes a selling relationship. Does not guarantee receipt of payment. Shares the item slot with buy.						Related · lusinwa shop, hubanlusi online store
+defa	R	-	Actions, trade and social interaction	have a listed price (good or service / amount object). Quotation given under specified currency and measurement conditions. Does not imply actual payment.						—
+dati	e>e>e>p	-	Actions, trade and social interaction	give (giver / gift / recipient). The handover takes place. A permanent transfer of ownership need not follow.						Serbo-Croatian dati
+paye	R	-	Actions, trade and social interaction	offer (provider / obtainable thing or service). Make available for use. Does not guarantee reception or transfer.						—
+hife	R	-	Actions, trade and social interaction	help (helper / beneficiary). The helper acts to help. Success is not guaranteed. The beneficiary need not suffer any harm.						German Hilfe (ɪ→i, ə→e, merge lf→f) · Related · wenhife intelligent assistant
+safa	R	-	Actions, trade and social interaction	serve (service provider / service receiver).						English serve
+hiki	R	-	Actions, trade and social interaction	carry (carrier / carried object). Move with the body. Does not specify destination. Lomo supplements destination.						Tongan hiki · Related · hikinwe laptop
+hoye	R	-	Actions, trade and social interaction	throw (thrower / thrown object). Object has been thrown. Target is optional, does not guarantee hit.						Dutch gooien (x→h, j→y, ə→e)
+huhi	e>e>e>p	-	Actions, trade and social interaction	teach (teacher / content / student). Implement teaching. Does not guarantee learning.						Related · hemonhuhi train a model, hubanhuhi online class
+pafa	e>p>p	-	Actions, trade and social interaction	allow (authorizer / permitted thing). Indicates granting permission. Does not imply actual occurrence.						English pass, let through
 ~~~
 
 ### B.27　Event roles（22）
 
 ~~~text
-fubu	R	-	Event roles	instrument (instance / implement). Actually used in this instance, regardless of design.				—
-sago	R	-	Event roles	cause (cause / result instance). Actual causal relationship. Distinct from enable.				—
-duhu	R	-	Event roles	agent (instance / active implementer). Has an active implementation relationship. Not all first item.				—
-lelo	R	-	Event roles	patient (instance / affected person). Directly affected. Not all second item.				—
-sehe	R	-	Event roles	theme (instance / topic object). Object involved or moved. Does not require damage.				—
-mohu	R	-	Event roles	experiencer (instance / experiencer). Subject having the experience. No requirement for active participation.				—
-sali	R	-	Event roles	stimulus (instance / stimulus source). Causing perception or experience. Distinguishes the content perceived.				—
-koka	R	-	Event roles	intended recipient (instance / recipient). Receiving role. The actual acquisition is determined by the specific verb.				—
-megu	R	-	Event roles	beneficiary (instance / beneficiary). Existence of a beneficiary relationship. Not necessarily the recipient.				megu benefits, tabi harms. Event first
-tabi	R	-	Event roles	harm (instance / party harmed). Actual harm, a narrower role than patient.				tabi harms, megu benefits. Event first
-fehu	R	-	Event roles	companion (instance / companion participant). Having a companion relationship. Does not indicate an opponent.				—
-misu	R	-	Event roles	material (instance / raw material). As the input for this instance. Distinguishes from the main material of the finished product, *mahi*.				—
-medo	R	-	Event roles	product (instance / output object). Having an object produced. Distinguishes from the resulting state.				medo for a product, miwi for a resulting state
-muke	R	-	Event roles	means (instance / method). Adopting this method. Not limited to physical objects.				—
-kisa	R	-	Event roles	medium (instance / medium). Through this medium. Distinguishes from motive force.				—
-maye	R	-	Event roles	driving force (instance / energy source). Supplying energy from this source. Distinguishes from the source location.				Related · mayenbama energy, tisenmaye electrical energy
-toyo	R	-	Event roles	observer (instance / observer). Observing this event. Not equal to the thing seen.				—
-kilu	R	-	Event roles	reason (instance / basis). As a reason. Does not automatically imply causality.				—
-tugi	R	-	Event roles	purpose (instance / purpose object). Having a purpose. Does not pre-assume achievement.				—
-miwi	R	-	Event roles	resulting state (instance / state instance). This state is the result. Cannot directly fill with a property N.				miwi for a resulting state, medo for a product
-sose	R	-	Event roles	enable (condition / goal instance). Providing possibility. Cannot directly use an already happened instance to represent an unrealized possibility.				—
-mode	R	-	Event roles	subevent (local instance / overall instance). Component of an event. Object part uses *suwi*.				—
+fubu	R	-	Event roles	instrument (instance / implement). Actually used in this instance, regardless of design.						—
+sago	R	-	Event roles	cause (cause / result instance). Actual causal relationship. Distinct from enable.						—
+duhu	R	-	Event roles	agent (instance / active implementer). Has an active implementation relationship. Not all first item.						—
+lelo	R	-	Event roles	patient (instance / affected person). Directly affected. Not all second item.						—
+sehe	R	-	Event roles	theme (instance / topic object). Object involved or moved. Does not require damage.						—
+mohu	R	-	Event roles	experiencer (instance / experiencer). Subject having the experience. No requirement for active participation.						—
+sali	R	-	Event roles	stimulus (instance / stimulus source). Causing perception or experience. Distinguishes the content perceived.						—
+koka	R	-	Event roles	intended recipient (instance / recipient). Receiving role. The actual acquisition is determined by the specific verb.						—
+megu	R	-	Event roles	beneficiary (instance / beneficiary). Existence of a beneficiary relationship. Not necessarily the recipient.						megu benefits, tabi harms. Event first
+tabi	R	-	Event roles	harm (instance / party harmed). Actual harm, a narrower role than patient.						tabi harms, megu benefits. Event first
+fehu	R	-	Event roles	companion (instance / companion participant). Having a companion relationship. Does not indicate an opponent.						—
+misu	R	-	Event roles	material (instance / raw material). As the input for this instance. Distinguishes from the main material of the finished product, *mahi*.						—
+medo	R	-	Event roles	product (instance / output object). Having an object produced. Distinguishes from the resulting state.						medo for a product, miwi for a resulting state
+muke	R	-	Event roles	means (instance / method). Adopting this method. Not limited to physical objects.						—
+kisa	R	-	Event roles	medium (instance / medium). Through this medium. Distinguishes from motive force.						—
+maye	R	-	Event roles	driving force (instance / energy source). Supplying energy from this source. Distinguishes from the source location.						Related · mayenbama energy, tisenmaye electrical energy
+toyo	R	-	Event roles	observer (instance / observer). Observing this event. Not equal to the thing seen.						—
+kilu	R	-	Event roles	reason (instance / basis). As a reason. Does not automatically imply causality.						—
+tugi	R	-	Event roles	purpose (instance / purpose object). Having a purpose. Does not pre-assume achievement.						—
+miwi	R	-	Event roles	resulting state (instance / state instance). This state is the result. Cannot directly fill with a property N.						miwi for a resulting state, medo for a product
+sose	R	-	Event roles	enable (condition / goal instance). Providing possibility. Cannot directly use an already happened instance to represent an unrealized possibility.						—
+mode	R	-	Event roles	subevent (local instance / overall instance). Component of an event. Object part uses *suwi*.						—
 ~~~
 
 ### B.28　Space, time and event structure（28）
 
 ~~~text
-feye	R	-	Space, time and event structure	occur at (instance / moment). Established at this moment. Does not change the reference time of the whole sentence.				—
-soyu	R	-	Space, time and event structure	origin (motion instance / source location). Beginning of a path. Not equal to the object's original location.				—
-lomo	R	-	Space, time and event structure	destination (motion instance / path end point). As the terminal of a path. Unachieved goals should not be directly equated with the actual end point.				—
-fika	R	-	Space, time and event structure	via (motion instance / passing place). Passing through this place. Distinguishes from the destination.				—
-tahe	R	-	Space, time and event structure	route (motion instance / route). The route traveled. Distinguishes from a single point.				—
-keba	R	-	Space, time and event structure	direction (motion instance / direction). Having this direction. Does not guarantee arrival.				—
-lama	R	-	Space, time and event structure	time interval (instance / interval). Within this interval. Distinguishes from the time limitation of the entire proposition.				—
-sulu	R	-	Space, time and event structure	start time (instance / moment). Gives the starting point. Different from soki.				s as in soki begin, for the starting time
-kewi	R	-	Space, time and event structure	end time (instance / moment). Gives the ending point. Completion is not guaranteed.				sulu start time, kewi end time
-seda	R	-	Space, time and event structure	duration (instance / duration). Continues for a given time. Not equal to a moment.				Related · lomunseda hour, tilanseda moment
-fayo	R	-	Space, time and event structure	frequency (instance / frequency). Has a corresponding frequency. Requires a range of repeated observation.				fayo frequency, seda duration
-bami	R	-	Space, time and event structure	overlap (instance A / instance B). Time has an intersection. Partial overlap is allowed.				—
-dude	R	-	Space, time and event structure	follow in time (instance A / instance B). B starts when A ends. A before B.				du then de, one event immediately after another
-gese	R	-	Space, time and event structure	start together (instance A / instance B). Starting points are the same. Ending points can differ.				gese start together, sasa end together. Both share medial s
-sasa	R	-	Space, time and event structure	end together (instance A / instance B). Ending points are the same. Starting points can differ.				One sa per event, both ending together
-siwo	R	-	Space, time and event structure	span the same interval (instance A / instance B). Time intervals are the same. Not equal to the same event.				Both gese and sasa, identical intervals
-daku	R	-	Space, time and event structure	later than (instance A / instance B). By the designated time, A is after B.				—
-goma	R	-	Space, time and event structure	immediately follow (instance A / instance B). A starts when B ends.				—
-molu	R	-	Space, time and event structure	strictly during (instance A / instance B). A is strictly contained within B. Identical endpoints are not allowed.				—
-gohu	N	-	Space, time and event structure	state, established for a period of time, no inherent change required.				Related · duwangohu situation, lakingohu become
-mugu	N	-	Space, time and event structure	activity, a process without an inherent end point, but can still stop.				—
-hade	N	-	Space, time and event structure	accomplishment, having inherent completion conditions, but not guaranteed to have been reached.				—
-giyu	N	-	Space, time and event structure	achievement, a change that reaches an end point instantly.				—
-mohe	N	-	Space, time and event structure	single punctual act, a brief action, no required resulting state.				—
-mumo	N	-	Space, time and event structure	intentional, the instance has the intention of a related agent.				—
-medu	N	-	Space, time and event structure	unintentional, not intentional for the related agent.				mumo intentional, medu unintentional
-bato	N	-	Space, time and event structure	joint action, collaborative participation in the same activity, different from separate actions.				—
-lowa	N	-	Space, time and event structure	endpoint reached, the same instance has actually reached its inherent end point.				—
+feye	R	-	Space, time and event structure	occur at (instance / moment). Established at this moment. Does not change the reference time of the whole sentence.						—
+soyu	R	-	Space, time and event structure	origin (motion instance / source location). Beginning of a path. Not equal to the object's original location.						—
+lomo	R	-	Space, time and event structure	destination (motion instance / path end point). As the terminal of a path. Unachieved goals should not be directly equated with the actual end point.						—
+fika	R	-	Space, time and event structure	via (motion instance / passing place). Passing through this place. Distinguishes from the destination.						—
+tahe	R	-	Space, time and event structure	route (motion instance / route). The route traveled. Distinguishes from a single point.						—
+keba	R	-	Space, time and event structure	direction (motion instance / direction). Having this direction. Does not guarantee arrival.						—
+lama	R	-	Space, time and event structure	time interval (instance / interval). Within this interval. Distinguishes from the time limitation of the entire proposition.						—
+sulu	R	-	Space, time and event structure	start time (instance / moment). Gives the starting point. Different from soki.						s as in soki begin, for the starting time
+kewi	R	-	Space, time and event structure	end time (instance / moment). Gives the ending point. Completion is not guaranteed.						sulu start time, kewi end time
+seda	R	-	Space, time and event structure	duration (instance / duration). Continues for a given time. Not equal to a moment.						Related · lomunseda hour, tilanseda moment
+fayo	R	-	Space, time and event structure	frequency (instance / frequency). Has a corresponding frequency. Requires a range of repeated observation.						fayo frequency, seda duration
+bami	R	-	Space, time and event structure	overlap (instance A / instance B). Time has an intersection. Partial overlap is allowed.						—
+dude	R	-	Space, time and event structure	follow in time (instance A / instance B). B starts when A ends. A before B.						du then de, one event immediately after another
+gese	R	-	Space, time and event structure	start together (instance A / instance B). Starting points are the same. Ending points can differ.						gese start together, sasa end together. Both share medial s
+sasa	R	-	Space, time and event structure	end together (instance A / instance B). Ending points are the same. Starting points can differ.						One sa per event, both ending together
+siwo	R	-	Space, time and event structure	span the same interval (instance A / instance B). Time intervals are the same. Not equal to the same event.						Both gese and sasa, identical intervals
+daku	R	-	Space, time and event structure	later than (instance A / instance B). By the designated time, A is after B.						—
+goma	R	-	Space, time and event structure	immediately follow (instance A / instance B). A starts when B ends.						—
+molu	R	-	Space, time and event structure	strictly during (instance A / instance B). A is strictly contained within B. Identical endpoints are not allowed.						—
+gohu	N	-	Space, time and event structure	state, established for a period of time, no inherent change required.						Related · duwangohu situation, lakingohu become
+mugu	N	-	Space, time and event structure	activity, a process without an inherent end point, but can still stop.						—
+hade	N	-	Space, time and event structure	accomplishment, having inherent completion conditions, but not guaranteed to have been reached.						—
+giyu	N	-	Space, time and event structure	achievement, a change that reaches an end point instantly.						—
+mohe	N	-	Space, time and event structure	single punctual act, a brief action, no required resulting state.						—
+mumo	N	-	Space, time and event structure	intentional, the instance has the intention of a related agent.						—
+medu	N	-	Space, time and event structure	unintentional, not intentional for the related agent.						mumo intentional, medu unintentional
+bato	N	-	Space, time and event structure	joint action, collaborative participation in the same activity, different from separate actions.						—
+lowa	N	-	Space, time and event structure	endpoint reached, the same instance has actually reached its inherent end point.						—
 ~~~
 
 ### B.29　People, family and social relations（41）
 
 ~~~text
-ye	N	-	People, family and social relations	person, counted by individual, different from group.				Related · lesenye family member, peyonye musician
-bala	N	-	People, family and social relations	child, classified by age or developmental stage, does not mean someone's offspring.				Azerbaijani bala · Related · fetunbala schoolchild
-sate	N	-	People, family and social relations	adult, a person who has reached a related standard of adulthood.				—
-mala	N	-	People, family and social relations	friend, a person with the status of a friend, interacting with the other party according to context.				Māori mara (r→l)
-papa	N	-	People, family and social relations	father, a person with the status of a father, not specifying a child.				Indonesian papa
-mama	N	-	People, family and social relations	mother, a person with the status of a mother, not specifying a child.				Swahili mama
-ladi	N	-	People, family and social relations	parent, a person with the status of a guardian, including those who bear the responsibility of raising.				Related · mudanladi grandparent
-fuge	N	-	People, family and social relations	student (learner)				—
-pifi	N	-	People, family and social relations	teacher (person responsible for teaching)				—
-mopa	N	-	People, family and social relations	doctor (person whose profession is diagnosis and treatment)				—
-kaho	N	-	People, family and social relations	worker (person engaged in related production labor)				—
-lese	N	-	People, family and social relations	family (a whole of members connected by family relations, distinct from individual family members)				Related · lesenye family member
-lesenye	N	-	People, family and social relations	family member (individual counted as a family member, distinct from the whole family)				lese family + ye person
-leli	N	-	People, family and social relations	home (a place of residence or life belonging, distinct from a physical building buwo)				Related · lelinluwa neighbor, lelinmamo work from home
-miya	N	-	People, family and social relations	woman (person with female identity, does not refer to the female sex of non-human animals)				miya female, lema male, simanmiya sister
-lema	N	-	People, family and social relations	man (person with male identity, does not refer to the male sex of non-human animals)				lema male, miya female, simanlema brother
-muda	R	-	People, family and social relations	parent of (parent / child) (Parent-child relationship established. Reverse indicates child, distinct from child age.)				Related · mudanlema son, mudanmiya daughter
-dilu	R	-	People, family and social relations	friend of (person / other) (Indicates the object of interaction, distinct from friend identity mala.)				—
-gowe	e>e	-	People, family and social relations	unique mother (child → mother uniquely determined by context)				—
-sahi	e>e	-	People, family and social relations	unique father (child → father uniquely determined by context)				—
-fama	N	-	People, family and social relations	farmer (person whose occupation is agricultural production)				Takia fama
-kala	N	-	People, family and social relations	money (amount or monetary resource, the denomination must be specified)				Hawaiian kālā
-pihu	N	-	People, family and social relations	group (entity with collective identity or organizational connection, not automatically a collection)				Related · katanpihu phrase, muwenpihu list
-sudi	N	-	People, family and social relations	court (judicial institution for handling cases, distinct from venue)				Andi sudi
-bebi	N	-	People, family and social relations	baby (person in the infant stage)				English baby (eɪ→e, ɪ→i)
-buhe	N	-	People, family and social relations	peace (specified group or situation) (State of peace. Requires specification of the scope of the relationship.)				—
-lilo	N	-	People, family and social relations	army (counted as a military organization, distinct from soldier bila)				—
-lodu	R	-	People, family and social relations	join (joiner / organization) (Acquire member status. Does not indicate collection.)				—
-damu	N	-	People, family and social relations	guest (person appearing as a guest at a related occasion)				Indonesian tamu (t→d)
-fufi	R	-	People, family and social relations	meet (participant A / participant B) (Meet at the same occasion. Does not require acquaintance.)				Related · peyonfufi concert, hubanfufi online meeting
-bila	N	-	People, family and social relations	soldier (individual soldier in the army)				—
-dalo	R	-	People, family and social relations	marry (spouse A / spouse B) (Occurs an event of establishing a relationship. Does not guarantee current spousal status.)				Chechen (Akkin dialect) dālo
-gufu	R	-	People, family and social relations	spouse of (spouse A / spouse B) (Symmetrical under the same system and time point. Does not presuppose uniqueness.)				Related · gufunlema husband, gufunmiya wife
-sima	R	-	People, family and social relations	sibling of (sibling A / sibling B) (Kinship or family recognition standard depends on context. Gender and seniority are stated separately.)				Related · simanlema brother, simanmiya sister
-simanlema	N	-	People, family and social relations	brother (male sibling of someone, regardless of seniority)				sima sibling of + lema man
-simanmiya	N	-	People, family and social relations	sister, a female sibling of a person, regardless of age difference.				sima sibling of + miya woman
-mudanlema	N	-	People, family and social relations	son, a male child in a parent-child relationship, no age limit.				muda parent of + lema man
-mudanmiya	N	-	People, family and social relations	daughter, a female child in a parent-child relationship, no age limit.				muda parent of + miya woman
-mudanladi	N	-	People, family and social relations	grandparent, one of the parents' parents.				muda parent of + ladi parent
-gufunlema	N	-	People, family and social relations	husband, a male spouse.				gufu spouse of + lema man
-gufunmiya	N	-	People, family and social relations	wife, a female spouse.				gufu spouse of + miya woman
+ye	N	-	People, family and social relations	person, counted by individual, different from group.						Related · lesenye family member, peyonye musician
+bala	N	-	People, family and social relations	child, classified by age or developmental stage, does not mean someone's offspring.						Azerbaijani bala · Related · fetunbala schoolchild
+sate	N	-	People, family and social relations	adult, a person who has reached a related standard of adulthood.						—
+mala	N	-	People, family and social relations	friend, a person with the status of a friend, interacting with the other party according to context.						Māori mara (r→l)
+papa	N	-	People, family and social relations	father, a person with the status of a father, not specifying a child.						Indonesian papa
+mama	N	-	People, family and social relations	mother, a person with the status of a mother, not specifying a child.						Swahili mama
+ladi	N	-	People, family and social relations	parent, a person with the status of a guardian, including those who bear the responsibility of raising.						Related · mudanladi grandparent
+fuge	N	-	People, family and social relations	student (learner)						—
+pifi	N	-	People, family and social relations	teacher (person responsible for teaching)						—
+mopa	N	-	People, family and social relations	doctor (person whose profession is diagnosis and treatment)						—
+kaho	N	-	People, family and social relations	worker (person engaged in related production labor)						—
+lese	N	-	People, family and social relations	family (a whole of members connected by family relations, distinct from individual family members)						Related · lesenye family member
+lesenye	N	-	People, family and social relations	family member (individual counted as a family member, distinct from the whole family)						lese family + ye person
+leli	N	-	People, family and social relations	home (a place of residence or life belonging, distinct from a physical building buwo)						Related · lelinluwa neighbor, lelinmamo work from home
+miya	N	-	People, family and social relations	woman (person with female identity, does not refer to the female sex of non-human animals)						miya female, lema male, simanmiya sister
+lema	N	-	People, family and social relations	man (person with male identity, does not refer to the male sex of non-human animals)						lema male, miya female, simanlema brother
+muda	R	-	People, family and social relations	parent of (parent / child) (Parent-child relationship established. Reverse indicates child, distinct from child age.)						Related · mudanlema son, mudanmiya daughter
+dilu	R	-	People, family and social relations	friend of (person / other) (Indicates the object of interaction, distinct from friend identity mala.)						—
+gowe	e>e	-	People, family and social relations	unique mother (child → mother uniquely determined by context)						—
+sahi	e>e	-	People, family and social relations	unique father (child → father uniquely determined by context)						—
+fama	N	-	People, family and social relations	farmer (person whose occupation is agricultural production)						Takia fama
+kala	N	-	People, family and social relations	money (amount or monetary resource, the denomination must be specified)						Hawaiian kālā
+pihu	N	-	People, family and social relations	group (entity with collective identity or organizational connection, not automatically a collection)						Related · katanpihu phrase, muwenpihu list
+sudi	N	-	People, family and social relations	court (judicial institution for handling cases, distinct from venue)						Andi sudi
+bebi	N	-	People, family and social relations	baby (person in the infant stage)						English baby (eɪ→e, ɪ→i)
+buhe	N	-	People, family and social relations	peace (specified group or situation) (State of peace. Requires specification of the scope of the relationship.)						—
+lilo	N	-	People, family and social relations	army (counted as a military organization, distinct from soldier bila)						—
+lodu	R	-	People, family and social relations	join (joiner / organization) (Acquire member status. Does not indicate collection.)						—
+damu	N	-	People, family and social relations	guest (person appearing as a guest at a related occasion)						Indonesian tamu (t→d)
+fufi	R	-	People, family and social relations	meet (participant A / participant B) (Meet at the same occasion. Does not require acquaintance.)						Related · peyonfufi concert, hubanfufi online meeting
+bila	N	-	People, family and social relations	soldier (individual soldier in the army)						—
+dalo	R	-	People, family and social relations	marry (spouse A / spouse B) (Occurs an event of establishing a relationship. Does not guarantee current spousal status.)						Chechen (Akkin dialect) dālo
+gufu	R	-	People, family and social relations	spouse of (spouse A / spouse B) (Symmetrical under the same system and time point. Does not presuppose uniqueness.)						Related · gufunlema husband, gufunmiya wife
+sima	R	-	People, family and social relations	sibling of (sibling A / sibling B) (Kinship or family recognition standard depends on context. Gender and seniority are stated separately.)						Related · simanlema brother, simanmiya sister
+simanlema	N	-	People, family and social relations	brother (male sibling of someone, regardless of seniority)						sima sibling of + lema man
+simanmiya	N	-	People, family and social relations	sister, a female sibling of a person, regardless of age difference.						sima sibling of + miya woman
+mudanlema	N	-	People, family and social relations	son, a male child in a parent-child relationship, no age limit.						muda parent of + lema man
+mudanmiya	N	-	People, family and social relations	daughter, a female child in a parent-child relationship, no age limit.						muda parent of + miya woman
+mudanladi	N	-	People, family and social relations	grandparent, one of the parents' parents.						muda parent of + ladi parent
+gufunlema	N	-	People, family and social relations	husband, a male spouse.						gufu spouse of + lema man
+gufunmiya	N	-	People, family and social relations	wife, a female spouse.						gufu spouse of + miya woman
 ~~~
 
 ### B.30　Animals and plants（57）
 
 ~~~text
-luwo	N	-	Animals and plants	animal, an individual animal, specific classification standard depends on context.				Tocharian B luwo
-gatu	N	-	Animals and plants	cat				Archi gatu · Spanish gato (o→u)
-foyo	N	-	Animals and plants	dog				—
-fuli	N	-	Animals and plants	bird				Danish fugl (uː→u, omit glottal stop, append i) · Compare fula fly
-fisa	N	-	Animals and plants	fish				English fish · German Fisch (ɪ→i, ʃ→s, append a)
-tumu	N	-	Animals and plants	tree				Rapa Nui tumu · Hawaiian kumu (k→t)
-lawo	N	-	Animals and plants	flower, counted by bloom, does not refer to the entire plant.				Chorote lawo
-luki	N	-	Animals and plants	seed, counted by grain, no limit on grain type.				—
-bime	N	-	Animals and plants	plant				Albanian (Tosk) 'bimə (ə→e) · Related · lawanbime onion
-dagi	N	-	Animals and plants	donkey				Aghul dagi
-hulu	N	-	Animals and plants	leaf, counted by leaf blade, no limit on trees.				Tongan hulu
-kuso	N	-	Animals and plants	rabbit				—
-sapi	N	-	Animals and plants	cattle				Indonesian sapi
-kesa	N	-	Animals and plants	tail				—
-hiha	N	-	Animals and plants	chicken				Khwarshi hiha
-dimi	N	-	Animals and plants	sheep				Kanuri dímì
-dasu	N	-	Animals and plants	goat				—
-tawe	N	-	Animals and plants	monkey				Mundurukú tawe
-sase	N	-	Animals and plants	mouse or rat				—
-tupu	N	-	Animals and plants	grow (biology). Undergo growth. Not equivalent to being cultivated by humans.				Tongan tupu · Hawaiian kupu (k→t)
-sisu	N	-	Animals and plants	grass				Rustling grass, Mandarin xī sū 窸窣
-kuda	N	-	Animals and plants	horse				Indonesian kuda
-filu	N	-	Animals and plants	snake				Mapudungun filu
-malu	N	-	Animals and plants	female animal, nonhuman. Compare luha.				—
-luha	N	-	Animals and plants	male animal, nonhuman. Compare malu.				—
-hase	N	-	Animals and plants	insect, an individual insect. Compare koto worm.				—
-habi	N	-	Animals and plants	butterfly				Puinave habi
-muha	N	-	Animals and plants	fly (insect)				Serbo-Croatian muha
-kemi	N	-	Animals and plants	bee				Embera ke'mi
-lewi	N	-	Animals and plants	ant				—
-hagu	N	-	Animals and plants	pig				Saramaccan hágu
-mewa	N	-	Animals and plants	lion				Lengua mewa
-halo	N	-	Animals and plants	elephant				—
-faha	N	-	Animals and plants	fox				—
-koto	N	-	Animals and plants	worm				—
-bole	N	-	Animals and plants	eagle				Yuwana bole
-moko	N	-	Animals and plants	lizard				Rapa Nui moko
-gohi	N	-	Animals and plants	crocodile				Manange 1gohi
-lose	N	-	Animals and plants	whale				—
-hoka	N	-	Animals and plants	unicorn, a legendary one-horned beast				—
-hobi	N	-	Animals and plants	dragon, form depends on relevant tradition.				—
-kebu	N	-	Animals and plants	shrub				—
-lehe	N	-	Animals and plants	wheat				—
-babo	N	-	Animals and plants	beans				Selice Romani babo
-dowi	N	-	Animals and plants	potato				—
-libe	N	-	Animals and plants	cotton				—
-luwonmoho	N	-	Animals and plants	bear, includes members that do not often climb trees.				luwo animal + moho strength
-tumunmiponluwo	N	-	Animals and plants	deer, form suggested by branch-like antlers, non-individual condition.				tumu tree + mipo head + luwo animal
-wonhiha	N	-	Animals and plants	duck, includes domestic and wild ducks.				wo water + hiha chicken
-tuwinmewa	N	-	Animals and plants	tiger, initial suggests stripes.				tuwi line + mewa lion
-tilangiwi	N	-	Animals and plants	microorganism, usually requiring magnification				tila small + giwi alive
-tilangiwinloyo	N	-	Animals and plants	bacterium, distinct from virus.				tila small + giwi alive + loyo object
-lawanbime	N	-	Animals and plants	onion, a vegetable with a layered bulb				lawa circle + bime plant
-tusindehi	N	-	Animals and plants	banana, including straight varieties				tusi bent + dehi fruit
-giwinteye	N	-	Animals and plants	species, a unit of biological classification				giwi alive + teye kind
-fulansuwi	N	-	Animals and plants	wing. Also includes vestigial wings.				fula fly + suwi part of
-tumungide	N	-	Animals and plants	tree root				tumu tree + gide below
+luwo	N	-	Animals and plants	animal, an individual animal, specific classification standard depends on context.						Tocharian B luwo
+gatu	N	-	Animals and plants	cat						Archi gatu · Spanish gato (o→u)
+foyo	N	-	Animals and plants	dog						—
+fuli	N	-	Animals and plants	bird						Danish fugl (uː→u, omit glottal stop, append i) · Compare fula fly
+fisa	N	-	Animals and plants	fish						English fish · German Fisch (ɪ→i, ʃ→s, append a)
+tumu	N	-	Animals and plants	tree						Rapa Nui tumu · Hawaiian kumu (k→t)
+lawo	N	-	Animals and plants	flower, counted by bloom, does not refer to the entire plant.						Chorote lawo
+luki	N	-	Animals and plants	seed, counted by grain, no limit on grain type.						—
+bime	N	-	Animals and plants	plant						Albanian (Tosk) 'bimə (ə→e) · Related · lawanbime onion
+dagi	N	-	Animals and plants	donkey						Aghul dagi
+hulu	N	-	Animals and plants	leaf, counted by leaf blade, no limit on trees.						Tongan hulu
+kuso	N	-	Animals and plants	rabbit						—
+sapi	N	-	Animals and plants	cattle						Indonesian sapi
+kesa	N	-	Animals and plants	tail						—
+hiha	N	-	Animals and plants	chicken						Khwarshi hiha
+dimi	N	-	Animals and plants	sheep						Kanuri dímì
+dasu	N	-	Animals and plants	goat						—
+tawe	N	-	Animals and plants	monkey						Mundurukú tawe
+sase	N	-	Animals and plants	mouse or rat						—
+tupu	N	-	Animals and plants	grow (biology). Undergo growth. Not equivalent to being cultivated by humans.						Tongan tupu · Hawaiian kupu (k→t)
+sisu	N	-	Animals and plants	grass						Rustling grass, Mandarin xī sū 窸窣
+kuda	N	-	Animals and plants	horse						Indonesian kuda
+filu	N	-	Animals and plants	snake						Mapudungun filu
+malu	N	-	Animals and plants	female animal, nonhuman. Compare luha.						—
+luha	N	-	Animals and plants	male animal, nonhuman. Compare malu.						—
+hase	N	-	Animals and plants	insect, an individual insect. Compare koto worm.						—
+habi	N	-	Animals and plants	butterfly						Puinave habi
+muha	N	-	Animals and plants	fly (insect)						Serbo-Croatian muha
+kemi	N	-	Animals and plants	bee						Embera ke'mi
+lewi	N	-	Animals and plants	ant						—
+hagu	N	-	Animals and plants	pig						Saramaccan hágu
+mewa	N	-	Animals and plants	lion						Lengua mewa
+halo	N	-	Animals and plants	elephant						—
+faha	N	-	Animals and plants	fox						—
+koto	N	-	Animals and plants	worm						—
+bole	N	-	Animals and plants	eagle						Yuwana bole
+moko	N	-	Animals and plants	lizard						Rapa Nui moko
+gohi	N	-	Animals and plants	crocodile						Manange 1gohi
+lose	N	-	Animals and plants	whale						—
+hoka	N	-	Animals and plants	unicorn, a legendary one-horned beast						—
+hobi	N	-	Animals and plants	dragon, form depends on relevant tradition.						—
+kebu	N	-	Animals and plants	shrub						—
+lehe	N	-	Animals and plants	wheat						—
+babo	N	-	Animals and plants	beans						Selice Romani babo
+dowi	N	-	Animals and plants	potato						—
+libe	N	-	Animals and plants	cotton						—
+luwonmoho	N	-	Animals and plants	bear, includes members that do not often climb trees.						luwo animal + moho strength
+tumunmiponluwo	N	-	Animals and plants	deer, form suggested by branch-like antlers, non-individual condition.						tumu tree + mipo head + luwo animal
+wonhiha	N	-	Animals and plants	duck, includes domestic and wild ducks.						wo water + hiha chicken
+tuwinmewa	N	-	Animals and plants	tiger, initial suggests stripes.						tuwi line + mewa lion
+tilangiwi	N	-	Animals and plants	microorganism, usually requiring magnification						tila small + giwi alive
+tilangiwinloyo	N	-	Animals and plants	bacterium, distinct from virus.						tila small + giwi alive + loyo object
+lawanbime	N	-	Animals and plants	onion, a vegetable with a layered bulb						lawa circle + bime plant
+tusindehi	N	-	Animals and plants	banana, including straight varieties						tusi bent + dehi fruit
+giwinteye	N	-	Animals and plants	species, a unit of biological classification						giwi alive + teye kind
+fulansuwi	N	-	Animals and plants	wing. Also includes vestigial wings.						fula fly + suwi part of
+tumungide	N	-	Animals and plants	tree root						tumu tree + gide below
 ~~~
 
 ### B.31　Food and drink（38）
 
 ~~~text
-dehi	N	-	Food and drink	fruit				Related · tusindehi banana, dehinmepe fruit wine
-mela	N	-	Food and drink	apple				Italian mela
-loti	N	-	Food and drink	bread				Indonesian roti (r→l)
-mifa	N	-	Food and drink	cooked rice				Mandarin 米饭 (drop final n)
-fude	N	-	Food and drink	food, not necessarily eaten.				English food (uː→u, append e) · Related · fudenfuhu raw food
-fawo	N	-	Food and drink	flavor, distinct from the source of the taste.				—
-muya	N	-	Food and drink	sour taste, distinguishing food with sour taste.				—
-sami	N	-	Food and drink	sweet (Taste source or taste quality) Has a sweet taste. Does not guarantee sugar content.				Related · kumansami chocolate, saminloti cake
-husa	N	-	Food and drink	sour (Sample) Has a sour taste, distinguishing taste quality object muya.				—
-kufa	N	-	Food and drink	bitter (Sample) Has a bitter taste, does not refer to situation.				Mandarin kǔ 苦
-hafi	N	-	Food and drink	salty (Sample) Has a salty taste, does not require specific formula.				sayu salt
-huma	N	-	Food and drink	savory (Sample) Umami taste, distinguishing fresh sesi.				Japanese umami
-soya	N	-	Food and drink	spicy (Taste source) Has a spicy sensation. Not equal to high temperature.				—
-sayu	N	-	Food and drink	salt				De'kwana sayu
-wo	N	-	Food and drink	water				Related · wondesa flood, wonhiha duck
-dite	N	-	Food and drink	tea				Malagasy dite
-gamo	N	-	Food and drink	milk				Tsimshian gamo
-supo	N	-	Food and drink	soup				Tongan supo · Swahili supu (u→o) · Recall English soup
-lufu	R	-	Food and drink	eat (eater / food) - To ingest. Does not guarantee finishing. Food type and object of one meal are separate.				—
-puse	R	-	Food and drink	drink (drinker / drink) - To consume by drinking. Does not guarantee finishing. Does not limit beverage category.				—
-fibo	R	-	Food and drink	feed (feeder / fed) - Does not guarantee finishing. The second item is the recipient of care. Food can include sehe.				—
-suwe	N	-	Food and drink	egg, counted individually, including eggs of species other than chickens				Chatino (Zacatepec variety) suwe
-lola	R	-	Food and drink	cook (cooker / ingredient). Perform cooking, no guarantee of doneness. Use medo for dish.				Khwarshi (Kwantlada dialect) lola
-kofe	N	-	Food and drink	coffee				Sakha kofe · Hawaiian kope (p→f) · Recall English coffee
-tapa	R	-	Food and drink	bite (biter / bitten object). Occur tooth contact. Swallowing not required.				Chong tap.A
-sowo	N	-	Food and drink	drunk (drunk person). Focus on the state of intoxication. Use separate variation for becoming drunk.				—
-hafa	N	-	Food and drink	fruit juice				—
-bahu	N	-	Food and drink	meal (one meal, distinguishing food from dish portion).				Related · paginbahu breakfast, fulonbahu lunch
-bahunlusinwa	N	-	Food and drink	restaurant (place that operates ready-made catering).				bahu meal + lusi sell + wa place
-fafe	N	-	Food and drink	maize				—
-kogi	N	-	Food and drink	meat				Korean koɡi
-meli	N	-	Food and drink	honey				Hawaiian meli
-suka	N	-	Food and drink	sugar				Tongan suka
-hatu	N	-	Food and drink	grain (seed of grain, distinguishing from ground powder).				Vietnamese hạt (add u)
-kumansami	N	-	Food and drink	chocolate (food made from cocoa, including sugar-free varieties).				kuma black + sami sweet
-lolanfato	N	-	Food and drink	cooking oil (fat used for cooking).				lola cook + fato fat
-fudenfuhu	N	-	Food and drink	raw food (food served uncooked).				fude food + fuhu new
-fudenlola	N	-	Food and drink	cooked food (food that has been processed and cooked).				fude food + lola cook
+dehi	N	-	Food and drink	fruit						Related · tusindehi banana, dehinmepe fruit wine
+mela	N	-	Food and drink	apple						Italian mela
+loti	N	-	Food and drink	bread						Indonesian roti (r→l)
+mifa	N	-	Food and drink	cooked rice						Mandarin 米饭 (drop final n)
+fude	N	-	Food and drink	food, not necessarily eaten.						English food (uː→u, append e) · Related · fudenfuhu raw food
+fawo	N	-	Food and drink	flavor, distinct from the source of the taste.						—
+muya	N	-	Food and drink	sour taste, distinguishing food with sour taste.						—
+sami	N	-	Food and drink	sweet (Taste source or taste quality) Has a sweet taste. Does not guarantee sugar content.						Related · kumansami chocolate, saminloti cake
+husa	N	-	Food and drink	sour (Sample) Has a sour taste, distinguishing taste quality object muya.						—
+kufa	N	-	Food and drink	bitter (Sample) Has a bitter taste, does not refer to situation.						Mandarin kǔ 苦
+hafi	N	-	Food and drink	salty (Sample) Has a salty taste, does not require specific formula.						sayu salt
+huma	N	-	Food and drink	savory (Sample) Umami taste, distinguishing fresh sesi.						Japanese umami
+soya	N	-	Food and drink	spicy (Taste source) Has a spicy sensation. Not equal to high temperature.						—
+sayu	N	-	Food and drink	salt						De'kwana sayu
+wo	N	-	Food and drink	water						Related · wondesa flood, wonhiha duck
+dite	N	-	Food and drink	tea						Malagasy dite
+gamo	N	-	Food and drink	milk						Tsimshian gamo
+supo	N	-	Food and drink	soup						Tongan supo · Swahili supu (u→o) · Recall English soup
+lufu	R	-	Food and drink	eat (eater / food) - To ingest. Does not guarantee finishing. Food type and object of one meal are separate.						—
+puse	R	-	Food and drink	drink (drinker / drink) - To consume by drinking. Does not guarantee finishing. Does not limit beverage category.						—
+fibo	R	-	Food and drink	feed (feeder / fed) - Does not guarantee finishing. The second item is the recipient of care. Food can include sehe.						—
+suwe	N	-	Food and drink	egg, counted individually, including eggs of species other than chickens						Chatino (Zacatepec variety) suwe
+lola	R	-	Food and drink	cook (cooker / ingredient). Perform cooking, no guarantee of doneness. Use medo for dish.						Khwarshi (Kwantlada dialect) lola
+kofe	N	-	Food and drink	coffee						Sakha kofe · Hawaiian kope (p→f) · Recall English coffee
+tapa	R	-	Food and drink	bite (biter / bitten object). Occur tooth contact. Swallowing not required.						Chong tap.A
+sowo	N	-	Food and drink	drunk (drunk person). Focus on the state of intoxication. Use separate variation for becoming drunk.						—
+hafa	N	-	Food and drink	fruit juice						—
+bahu	N	-	Food and drink	meal (one meal, distinguishing food from dish portion).						Related · paginbahu breakfast, fulonbahu lunch
+bahunlusinwa	N	-	Food and drink	restaurant (place that operates ready-made catering).						bahu meal + lusi sell + wa place
+fafe	N	-	Food and drink	maize						—
+kogi	N	-	Food and drink	meat						Korean koɡi
+meli	N	-	Food and drink	honey						Hawaiian meli
+suka	N	-	Food and drink	sugar						Tongan suka
+hatu	N	-	Food and drink	grain (seed of grain, distinguishing from ground powder).						Vietnamese hạt (add u)
+kumansami	N	-	Food and drink	chocolate (food made from cocoa, including sugar-free varieties).						kuma black + sami sweet
+lolanfato	N	-	Food and drink	cooking oil (fat used for cooking).						lola cook + fato fat
+fudenfuhu	N	-	Food and drink	raw food (food served uncooked).						fude food + fuhu new
+fudenlola	N	-	Food and drink	cooked food (food that has been processed and cooked).						fude food + lola cook
 ~~~
 
 ### B.32　Geography, nature and weather（57）
 
 ~~~text
-hala	N	-	Geography, nature and weather	road (physical structure for passage).				Tongan hala · Related · halankihi intersection
-wa	N	-	Geography, nature and weather	place (discernible spatial area, distinguishing from room or building).				bukunwa library. Compare yo room, ya tool
-hiwo	N	-	Geography, nature and weather	area (spatial scope demarcated by geographical or administrative standards).				Related · tumunhiwo forest
-site	N	-	Geography, nature and weather	town (counted by settlement, scale boundary according to local system).				French siˈte
-fewe	N	-	Geography, nature and weather	city (urban settlement, not necessarily mutually exclusive with town).				Related · lusunfewe capital city
-biso	N	-	Geography, nature and weather	mountain				Bezhta bizo (z→s)
-kawa	N	-	Geography, nature and weather	river				Japanese käwä
-tahi	N	-	Geography, nature and weather	sea				Tongan tahi
-fehe	N	-	Geography, nature and weather	sun (sun in context, not daytime).				—
-file	N	-	Geography, nature and weather	moon (celestial body, distinguishing from calendar month sipu).				—
-telu	N	-	Geography, nature and weather	star (celestial body, distinguishing from star shape)				Selknam telu
-huya	N	-	Geography, nature and weather	rain, rainfall phenomenon. Asserting rain uses mifu.				Goajiro huya · Related · huwanhuya storm
-huwo	N	-	Geography, nature and weather	fire				Mandarin 火 (x→h, ɔ→o, insert u)
-lala	N	-	Geography, nature and weather	sky, the visible area above the observation location.				Related · lalanposa lightning, lalantope thunder
-mifu	p	-	Geography, nature and weather	it rains (zero argument). Meteorological event. Location uses fudo, no need to add an expletive subject.				—
-mawo	p	-	Geography, nature and weather	dawn breaks (zero argument). Start of illumination period. Does not require visible sunrise.				Swahili mawio (omit glide i)
-siha	N	-	Geography, nature and weather	stone, counted as an independent block, must specify quantity when used as material.				Yavitero siha
-miwe	N	-	Geography, nature and weather	soil				—
-sule	N	-	Geography, nature and weather	air				—
-huwa	N	-	Geography, nature and weather	wind				Archi huwa
-tipi	N	-	Geography, nature and weather	cloud				Upper Chehalis ti'pi-
-geye	N	-	Geography, nature and weather	hole				—
-duli	N	-	Geography, nature and weather	dust				Indonesian duli
-tise	N	-	Geography, nature and weather	electricity, electrical phenomena, electric charge and energy (no scale and unit provided)				Related · tisenya charger, tisenmaye electrical energy
-tuho	N	-	Geography, nature and weather	glass				—
-lole	N	-	Geography, nature and weather	ice				—
-lago	N	-	Geography, nature and weather	lake				Italian laɡo
-posa	N	-	Geography, nature and weather	light				Ancient Greek phōs (pʰ→p, append a) · Related · posanwe television set
-gebo	N	-	Geography, nature and weather	sand				Khwarshi (Khwarshi dialect) gebo
-lumi	N	-	Geography, nature and weather	snow, snowy or snowfall phenomena (unit for accumulated snow provided separately)				Finnish lumi
-feya	N	-	Geography, nature and weather	world, the overall world in a context, non-modal operator				—
-sili	N	-	Geography, nature and weather	land, land relative to water, distinct from soil miwe				—
-dimo	N	-	Geography, nature and weather	weather, atmospheric condition in a place during a period of time				—
-sumu	N	-	Geography, nature and weather	fog, low visibility phenomenon caused by suspended water droplets near the ground				Finnish sumu
-moda	N	-	Geography, nature and weather	mud				Chechen moda
-motu	N	-	Geography, nature and weather	island				Tongan motu · Hawaiian moku (k→t)
-muwo	N	-	Geography, nature and weather	earthquake				—
-lefe	N	-	Geography, nature and weather	volcano				—
-hiye	N	-	Geography, nature and weather	shadow				Albanian (Tosk) 'hiye
-tuga	N	-	Geography, nature and weather	east				—
-sosi	N	-	Geography, nature and weather	west				—
-kudu	N	-	Geography, nature and weather	south				Hausa kudu
-kita	N	-	Geography, nature and weather	north				Japanese kita
-meda	N	-	Geography, nature and weather	valley				Akhvakh mēda
-busi	N	-	Geography, nature and weather	shore, area where land meets water body				—
-fowe	N	-	Geography, nature and weather	beach, coastal area, distinct from general shoreline				—
-mimu	N	-	Geography, nature and weather	wetland				—
-lumo	N	-	Geography, nature and weather	hill				—
-kuko	N	-	Geography, nature and weather	cliff				—
-lahi	N	-	Geography, nature and weather	stream				—
-tifo	N	-	Geography, nature and weather	desert				—
-laba	N	-	Geography, nature and weather	wave				Hinuq laba · Related · labanwe radio receiver
-gesu	N	-	Geography, nature and weather	temperature, temperature value, distinguishing cold/hot property				—
-silinloyo	N	-	Geography, nature and weather	ground, the surface supporting the feet or object, not limited to soil.				sili land + loyo object
-tumunhiwo	N	-	Geography, nature and weather	forest, an area where trees grow in clusters.				tumu tree + hiwo area
-wondesa	N	-	Geography, nature and weather	flood, inundation caused by water flowing beyond its normal range.				wo water + desa larger than
-huwanhuya	N	-	Geography, nature and weather	storm, severe weather caused by strong winds, etc., not necessarily involving rain.				huwa wind + huya rain
+hala	N	-	Geography, nature and weather	road (physical structure for passage).						Tongan hala · Related · halankihi intersection
+wa	N	-	Geography, nature and weather	place (discernible spatial area, distinguishing from room or building).						bukunwa library. Compare yo room, ya tool
+hiwo	N	-	Geography, nature and weather	area (spatial scope demarcated by geographical or administrative standards).						Related · tumunhiwo forest
+site	N	-	Geography, nature and weather	town (counted by settlement, scale boundary according to local system).						French siˈte
+fewe	N	-	Geography, nature and weather	city (urban settlement, not necessarily mutually exclusive with town).						Related · lusunfewe capital city
+biso	N	-	Geography, nature and weather	mountain						Bezhta bizo (z→s)
+kawa	N	-	Geography, nature and weather	river						Japanese käwä
+tahi	N	-	Geography, nature and weather	sea						Tongan tahi
+fehe	N	-	Geography, nature and weather	sun (sun in context, not daytime).						—
+file	N	-	Geography, nature and weather	moon (celestial body, distinguishing from calendar month sipu).						—
+telu	N	-	Geography, nature and weather	star (celestial body, distinguishing from star shape)						Selknam telu
+huya	N	-	Geography, nature and weather	rain, rainfall phenomenon. Asserting rain uses mifu.						Goajiro huya · Related · huwanhuya storm
+huwo	N	-	Geography, nature and weather	fire						Mandarin 火 (x→h, ɔ→o, insert u)
+lala	N	-	Geography, nature and weather	sky, the visible area above the observation location.						Related · lalanposa lightning, lalantope thunder
+mifu	p	-	Geography, nature and weather	it rains (zero argument). Meteorological event. Location uses fudo, no need to add an expletive subject.						—
+mawo	p	-	Geography, nature and weather	dawn breaks (zero argument). Start of illumination period. Does not require visible sunrise.						Swahili mawio (omit glide i)
+siha	N	-	Geography, nature and weather	stone, counted as an independent block, must specify quantity when used as material.						Yavitero siha
+miwe	N	-	Geography, nature and weather	soil						—
+sule	N	-	Geography, nature and weather	air						—
+huwa	N	-	Geography, nature and weather	wind						Archi huwa
+tipi	N	-	Geography, nature and weather	cloud						Upper Chehalis ti'pi-
+geye	N	-	Geography, nature and weather	hole						—
+duli	N	-	Geography, nature and weather	dust						Indonesian duli
+tise	N	-	Geography, nature and weather	electricity, electrical phenomena, electric charge and energy (no scale and unit provided)						Related · tisenya charger, tisenmaye electrical energy
+tuho	N	-	Geography, nature and weather	glass						—
+lole	N	-	Geography, nature and weather	ice						—
+lago	N	-	Geography, nature and weather	lake						Italian laɡo
+posa	N	-	Geography, nature and weather	light						Ancient Greek phōs (pʰ→p, append a) · Related · posanwe television set
+gebo	N	-	Geography, nature and weather	sand						Khwarshi (Khwarshi dialect) gebo
+lumi	N	-	Geography, nature and weather	snow, snowy or snowfall phenomena (unit for accumulated snow provided separately)						Finnish lumi
+feya	N	-	Geography, nature and weather	world, the overall world in a context, non-modal operator						—
+sili	N	-	Geography, nature and weather	land, land relative to water, distinct from soil miwe						—
+dimo	N	-	Geography, nature and weather	weather, atmospheric condition in a place during a period of time						—
+sumu	N	-	Geography, nature and weather	fog, low visibility phenomenon caused by suspended water droplets near the ground						Finnish sumu
+moda	N	-	Geography, nature and weather	mud						Chechen moda
+motu	N	-	Geography, nature and weather	island						Tongan motu · Hawaiian moku (k→t)
+muwo	N	-	Geography, nature and weather	earthquake						—
+lefe	N	-	Geography, nature and weather	volcano						—
+hiye	N	-	Geography, nature and weather	shadow						Albanian (Tosk) 'hiye
+tuga	N	-	Geography, nature and weather	east						—
+sosi	N	-	Geography, nature and weather	west						—
+kudu	N	-	Geography, nature and weather	south						Hausa kudu
+kita	N	-	Geography, nature and weather	north						Japanese kita
+meda	N	-	Geography, nature and weather	valley						Akhvakh mēda
+busi	N	-	Geography, nature and weather	shore, area where land meets water body						—
+fowe	N	-	Geography, nature and weather	beach, coastal area, distinct from general shoreline						—
+mimu	N	-	Geography, nature and weather	wetland						—
+lumo	N	-	Geography, nature and weather	hill						—
+kuko	N	-	Geography, nature and weather	cliff						—
+lahi	N	-	Geography, nature and weather	stream						—
+tifo	N	-	Geography, nature and weather	desert						—
+laba	N	-	Geography, nature and weather	wave						Hinuq laba · Related · labanwe radio receiver
+gesu	N	-	Geography, nature and weather	temperature, temperature value, distinguishing cold/hot property						—
+silinloyo	N	-	Geography, nature and weather	ground, the surface supporting the feet or object, not limited to soil.						sili land + loyo object
+tumunhiwo	N	-	Geography, nature and weather	forest, an area where trees grow in clusters.						tumu tree + hiwo area
+wondesa	N	-	Geography, nature and weather	flood, inundation caused by water flowing beyond its normal range.						wo water + desa larger than
+huwanhuya	N	-	Geography, nature and weather	storm, severe weather caused by strong winds, etc., not necessarily involving rain.						huwa wind + huya rain
 ~~~
 
 ### B.33　Language, signs and communication（45）
 
 ~~~text
-kata	N	-	Language, signs and communication	word, a lexical unit, distinguished from a single writing instance				Indonesian kata · Related · katanbuku dictionary
-fuma	N	-	Language, signs and communication	language, a linguistic system, not a single utterance				Related · fumanmiwo translate, fumanhemo language model
-tope	N	-	Language, signs and communication	sound, a discernible auditory phenomenon, distinguished from a sound source				Related · katantope be pronounced, topentila quiet
-hila	N	-	Language, signs and communication	song				Malagasy hìra (r→l)
-mihi	N	-	Language, signs and communication	question, a question to be answered, distinguished from the act of questioning				Related · dewonmihi problem, kilunmihi why-question
-dewonmihi	N	-	Language, signs and communication	problem, a difficult situation requiring handling, not requiring someone to raise a question.				dewo difficult + mihi question
-piki	N	-	Language, signs and communication	answer, a reply given to a question, not guaranteed to be correct				Saramaccan píki
-samo	N	-	Language, signs and communication	number, a countable object, distinguishing numeral, quantity limitation, and ordinal relationship				Selice Romani sámo
-soma	R	-	Language, signs and communication	read (reader / material). The act of reading. Does not require completion or understanding.				Swahili -soma · Related · muwensoma verify
-fafu	R	-	Language, signs and communication	write (writer / written content). Has a textual presentation, does not require completion of the whole piece. Paper does not occupy the second slot.				Related · fafunya keyboard, katanfafu spelling
-meki	N	-	Language, signs and communication	message				Related · hemonmeki prompt, hubanmeki post
-dawi	R	-	Language, signs and communication	thank (giver of thanks / recipient of thanks). Already thanked. Reason can add kilu.				—
-tubo	R	-	Language, signs and communication	greet (greeter / greeted). No response required from the other party. Independent greeting action check communication words.				—
-demi	R	-	Language, signs and communication	call out to (caller / called). Hearing is not guaranteed. Distinguish by saying the name.				—
-hahe	N	-	Language, signs and communication	map				—
-humu	N	-	Language, signs and communication	voice, sound produced by vocal organs, distinguish from any sound.				English hum
-folu	N	-	Language, signs and communication	noun, noun class unit in the described language.				—
-keho	N	-	Language, signs and communication	verb, verb class unit in the described language.				—
-heya	N	-	Language, signs and communication	be true (statement or content). Conforms to the fact stated. Proposition first use kahe to take content, distinguish constant truth.				Onset of English yes
-katanpihu	N	-	Language, signs and communication	phrase, a word group used as a unit.				kata word + pihu group
-katanbuku	N	-	Language, signs and communication	dictionary, a reference book providing definitions and other information by entry, including electronic versions.				kata word + buku book
-muwenpihu	N	-	Language, signs and communication	list, a record listed item by item, which may have an order, and is not an arbitrary pile of records.				muwe record + pihu group
-katandudo	N	-	Language, signs and communication	letter of the alphabet, basic writing symbol in the alphabet.				kata word + dudo marker
-katanmemo	N	-	Language, signs and communication	grammar, the rules for organizing words and sentences in a language.				kata word + memo social rule
-katantila	N	-	Language, signs and communication	abbreviation, a short symbol replacing a longer expression.				kata word + tila small
-katantope	R	-	Language, signs and communication	be pronounced (word or expression / pronunciation), distinguish from word form and writing.				kata word + tope sound
-fumanmiwo	e>e>e>p	-	Language, signs and communication	translate (translator / original text or speech / target language), use medo for translation, oral interpretation is allowed.				fuma language + miwo exchange
-fidunheya	e>p>p	-	Language, signs and communication	determine whether (judge / proposition to be determined), make a judgment on the truth or falsehood of a proposition, without specifying the result of the judgment.				fidu decide + heya be true
-kilunmihi	N	-	Language, signs and communication	why-question, a content to be answered regarding the reason for something.				kilu reason + mihi question
-katanlihu	N	-	Language, signs and communication	adjective, a word class mainly used to describe properties, for discussing languages that have this classification.				kata word + lihu shape
-katanfati	N	-	Language, signs and communication	adverb, a word class often modifying predicates, properties, or entire sentences.				kata word + fati do
-katanhumu	N	-	Language, signs and communication	vowel, a phonetic category that can independently form a syllable core.				kata word + humu voice
-katankihi	N	-	Language, signs and communication	consonant, a phonetic category relative to vowels, including approximants.				kata word + kihi connect
-katanfafu	R	-	Language, signs and communication	spelling (writer / word), writing out the word form using letters or other symbols.				kata word + fafu write
-katanteye	N	-	Language, signs and communication	term, a word or phrase agreed to refer to a concept within a specific field.				kata word + teye kind
-katanfusa	N	-	Language, signs and communication	title, a name placed before a work, chapter, or message.				kata word + fusa be called
-katanpima	N	-	Language, signs and communication	article, a text written around a certain theme.				kata word + pima text
-fihanya	N	-	Language, signs and communication	example, a specific case used to illustrate a concept or rule.				fiha explain + ya tool
-bifonheya	N	-	Language, signs and communication	fact (basis / subject) - A fact that has actual basis and is established, not based on belief.				bifo information + heya be true
-bifonmemo	N	-	Language, signs and communication	evidence (support / refute) - Material or things used to support or refute a judgment.				bifo information + memo social rule
-muwensoma	R	-	Language, signs and communication	verify (verifier / item or object to be verified) - To check against a basis, does not guarantee the result is correct.				muwe record + soma read
-heyanfiha	e>e>e>p	-	Language, signs and communication	prove (arguer / proposition / basis for argument) - To provide an argument sufficient to establish a conclusion.				heya be true + fiha explain
-kobunmoye	R	-	Language, signs and communication	suggest (proposer / suggested content) - To give a course of action for the other party to consider, without requiring adoption.				kobu think + moye persuade
-kobuntowa	R	-	Language, signs and communication	discuss (participants / topic) - To exchange opinions, without presupposing disagreement.				kobu think + towa argue
-kobunfahi	N	-	Language, signs and communication	disagreement, incompatible views of the same issue				kobu think + fahi separate
+kata	N	-	Language, signs and communication	word, a lexical unit, distinguished from a single writing instance						Indonesian kata · Related · katanbuku dictionary
+fuma	N	-	Language, signs and communication	language, a linguistic system, not a single utterance						Related · fumanmiwo translate, fumanhemo language model
+tope	N	-	Language, signs and communication	sound, a discernible auditory phenomenon, distinguished from a sound source						Related · katantope be pronounced, topentila quiet
+hila	N	-	Language, signs and communication	song						Malagasy hìra (r→l)
+mihi	N	-	Language, signs and communication	question, a question to be answered, distinguished from the act of questioning						Related · dewonmihi problem, kilunmihi why-question
+dewonmihi	N	-	Language, signs and communication	problem, a difficult situation requiring handling, not requiring someone to raise a question.						dewo difficult + mihi question
+piki	N	-	Language, signs and communication	answer, a reply given to a question, not guaranteed to be correct						Saramaccan píki
+samo	N	-	Language, signs and communication	number, a countable object, distinguishing numeral, quantity limitation, and ordinal relationship						Selice Romani sámo
+soma	R	-	Language, signs and communication	read (reader / material). The act of reading. Does not require completion or understanding.						Swahili -soma · Related · muwensoma verify
+fafu	R	-	Language, signs and communication	write (writer / written content). Has a textual presentation, does not require completion of the whole piece. Paper does not occupy the second slot.						Related · fafunya keyboard, katanfafu spelling
+meki	N	-	Language, signs and communication	message						Related · hemonmeki prompt, hubanmeki post
+dawi	R	-	Language, signs and communication	thank (giver of thanks / recipient of thanks). Already thanked. Reason can add kilu.						—
+tubo	R	-	Language, signs and communication	greet (greeter / greeted). No response required from the other party. Independent greeting action check communication words.						—
+demi	R	-	Language, signs and communication	call out to (caller / called). Hearing is not guaranteed. Distinguish by saying the name.						—
+hahe	N	-	Language, signs and communication	map						—
+humu	N	-	Language, signs and communication	voice, sound produced by vocal organs, distinguish from any sound.						English hum
+folu	N	-	Language, signs and communication	noun, noun class unit in the described language.						—
+keho	N	-	Language, signs and communication	verb, verb class unit in the described language.						—
+heya	N	-	Language, signs and communication	be true (statement or content). Conforms to the fact stated. Proposition first use kahe to take content, distinguish constant truth.						Onset of English yes
+katanpihu	N	-	Language, signs and communication	phrase, a word group used as a unit.						kata word + pihu group
+katanbuku	N	-	Language, signs and communication	dictionary, a reference book providing definitions and other information by entry, including electronic versions.						kata word + buku book
+muwenpihu	N	-	Language, signs and communication	list, a record listed item by item, which may have an order, and is not an arbitrary pile of records.						muwe record + pihu group
+katandudo	N	-	Language, signs and communication	letter of the alphabet, basic writing symbol in the alphabet.						kata word + dudo marker
+katanmemo	N	-	Language, signs and communication	grammar, the rules for organizing words and sentences in a language.						kata word + memo social rule
+katantila	N	-	Language, signs and communication	abbreviation, a short symbol replacing a longer expression.						kata word + tila small
+katantope	R	-	Language, signs and communication	be pronounced (word or expression / pronunciation), distinguish from word form and writing.						kata word + tope sound
+fumanmiwo	e>e>e>p	-	Language, signs and communication	translate (translator / original text or speech / target language), use medo for translation, oral interpretation is allowed.						fuma language + miwo exchange
+fidunheya	e>p>p	-	Language, signs and communication	determine whether (judge / proposition to be determined), make a judgment on the truth or falsehood of a proposition, without specifying the result of the judgment.						fidu decide + heya be true
+kilunmihi	N	-	Language, signs and communication	why-question, a content to be answered regarding the reason for something.						kilu reason + mihi question
+katanlihu	N	-	Language, signs and communication	adjective, a word class mainly used to describe properties, for discussing languages that have this classification.						kata word + lihu shape
+katanfati	N	-	Language, signs and communication	adverb, a word class often modifying predicates, properties, or entire sentences.						kata word + fati do
+katanhumu	N	-	Language, signs and communication	vowel, a phonetic category that can independently form a syllable core.						kata word + humu voice
+katankihi	N	-	Language, signs and communication	consonant, a phonetic category relative to vowels, including approximants.						kata word + kihi connect
+katanfafu	R	-	Language, signs and communication	spelling (writer / word), writing out the word form using letters or other symbols.						kata word + fafu write
+katanteye	N	-	Language, signs and communication	term, a word or phrase agreed to refer to a concept within a specific field.						kata word + teye kind
+katanfusa	N	-	Language, signs and communication	title, a name placed before a work, chapter, or message.						kata word + fusa be called
+katanpima	N	-	Language, signs and communication	article, a text written around a certain theme.						kata word + pima text
+fihanya	N	-	Language, signs and communication	example, a specific case used to illustrate a concept or rule.						fiha explain + ya tool
+bifonheya	N	-	Language, signs and communication	fact (basis / subject) - A fact that has actual basis and is established, not based on belief.						bifo information + heya be true
+bifonmemo	N	-	Language, signs and communication	evidence (support / refute) - Material or things used to support or refute a judgment.						bifo information + memo social rule
+muwensoma	R	-	Language, signs and communication	verify (verifier / item or object to be verified) - To check against a basis, does not guarantee the result is correct.						muwe record + soma read
+heyanfiha	e>e>e>p	-	Language, signs and communication	prove (arguer / proposition / basis for argument) - To provide an argument sufficient to establish a conclusion.						heya be true + fiha explain
+kobunmoye	R	-	Language, signs and communication	suggest (proposer / suggested content) - To give a course of action for the other party to consider, without requiring adoption.						kobu think + moye persuade
+kobuntowa	R	-	Language, signs and communication	discuss (participants / topic) - To exchange opinions, without presupposing disagreement.						kobu think + towa argue
+kobunfahi	N	-	Language, signs and communication	disagreement, incompatible views of the same issue						kobu think + fahi separate
 ~~~
 
 ### B.34　Attributes, scales and colors（114）
 
 ~~~text
-biga	N	-	Attributes, scales and colors	big (object) - Scale higher than the contextual standard. Does not directly indicate majority.				English big (ɪ→i, add a)
-tila	N	-	Attributes, scales and colors	small (object) - Scale lower than the contextual standard. Does not directly indicate minority.				Elamite tila
-meyu	N	-	Attributes, scales and colors	long (extended object) - Large spatial length.				Related · meyunya ruler, meyunbama has a length of
-poto	N	-	Attributes, scales and colors	short (extended object) - Small length. Not equal to not long.				Māori poto
-hamo	N	-	Attributes, scales and colors	high (object) - High height or stature. Requires a fixed reference plane.				Colorado ha'mo
-doso	N	-	Attributes, scales and colors	low (object) - Measured by a stipulated height or stature scale, includes short stature.				doso low, hamo high. Two o sounds down low
-kasu	N	-	Attributes, scales and colors	good (evaluatable object) - Positive evaluation. Requires stating the evaluation criteria.				Tocharian A kāsu · Related · kasundesa better than
-leso	N	-	Attributes, scales and colors	bad (evaluatable object) - Negative evaluation. Not equal to damaged.				Related · lesondesa worse than, lesontabi harmful to
-fuhu	N	-	Attributes, scales and colors	new (object) - Recently produced or put into use. Separate from newly acquired.				Related · fudenfuhu raw food, filanfuhu update
-saha	N	-	Attributes, scales and colors	old (object) - Long existing or in use. Elderly is set separately.				Basque 'sahar (drop final r)
-hoto	N	-	Attributes, scales and colors	hot (tested object) - High temperature. Feeling hot is stated separately by the experiencer.				English hot (ɒ→o, add o)
-sebe	N	-	Attributes, scales and colors	cold (tested object) - Low temperature.				Yaqui sebe
-mabi	N	-	Attributes, scales and colors	fast (moving object or process) - High speed. The event itself uses *fohi*.				Sirionó mabi̯
-dayo	N	-	Attributes, scales and colors	slow (moving object or process) - Low speed. Differentiates from late arrival.				—
-boso	N	-	Attributes, scales and colors	color				Andi boso
-pame	N	-	Attributes, scales and colors	red (object) - Having a red color. Color name concept uses *sila*.				—
-foya	N	-	Attributes, scales and colors	orange (object) - Having an orange color, different from citrus.				—
-gelo	N	-	Attributes, scales and colors	yellow (object) - Having a yellow color. Color name concept uses *sila*.				Old High German gelo
-saso	N	-	Attributes, scales and colors	green (object) - Having a green color. Color name concept uses *sila*.				—
-subi	N	-	Attributes, scales and colors	blue (object) - Having a blue color. Color name concept uses *sila*.				—
-pafu	N	-	Attributes, scales and colors	purple (object) - Having a purple color.				English purple
-pifa	N	-	Attributes, scales and colors	pink (object). Be pink.				English pink
-mahu	N	-	Attributes, scales and colors	brown (object). Be brown. From material group to color group.				—
-sogo	N	-	Attributes, scales and colors	white (object). Be white. Not equal to bright.				—
-huwe	N	-	Attributes, scales and colors	gray (object). Be gray.				Mandarin huī 灰
-kuma	N	-	Attributes, scales and colors	black (object). Be black. Not equal to dark.				Gawwada kuma
-desa	R	-	Attributes, scales and colors	larger than (larger thing / smaller thing). Strictly exceeds on the same scale. Both may or may not be high.				Related · wondesa flood, kasundesa better than
-dowe	R	-	Attributes, scales and colors	far from (object A / object B). Distance higher than context standard. Intermediate distance may be neither.				Related · dowenbama distance between, dowenhala mile
-siho	N	-	Attributes, scales and colors	dry (object). Low moisture content. Express drying as a change of state.				—
-miwa	N	-	Attributes, scales and colors	round (object). Outline nearly round. Does not require to be a mathematical circle.				—
-lisa	N	-	Attributes, scales and colors	young (organism). Relatively low age. Not equivalent to child.				—
-pawo	N	-	Attributes, scales and colors	old in age (organism). Relatively high age, distinguishing from old objects.				—
-hebi	N	-	Attributes, scales and colors	heavy (tested object). Large weight.				Saramaccan hébi · Recall English heavy
-lafa	N	-	Attributes, scales and colors	light in weight (tested object). Small weight.				lafa light, hebi heavy
-salo	N	-	Attributes, scales and colors	dirty (object). Has dirt. May have an intermediate state between dirty and clean.				Old High German salo
-leba	N	-	Attributes, scales and colors	wide (object). Large horizontal dimension. Separated from general large.				Indonesian lébar (r→l, drop final r)
-lede	N	-	Attributes, scales and colors	important (object). Has significant influence on the context goal. Not equivalent to large.				—
-moga	N	-	Attributes, scales and colors	clever (person or animal). Organic sensitivity performance. Not equivalent to having knowledge.				Related · wenmoga artificial intelligence, moganwe AI system
-hipa	N	-	Attributes, scales and colors	straight (line or object). Direction not curved. Not limited to vertical.				Embera hi'pa
-desu	N	-	Attributes, scales and colors	beautiful (object). Positive aesthetic evaluation. Not equivalent to generally good.				—
-leyo	N	-	Attributes, scales and colors	poor (person or group). Few disposable resources. Not equivalent to lacking a certain thing.				—
-faba	N	-	Attributes, scales and colors	rich (person or group). Abundant disposable resources.				—
-muye	N	-	Attributes, scales and colors	wet (object). Carrying water or liquid. Does not require complete saturation.				French muˈje
-mali	N	-	Attributes, scales and colors	dangerous (object). Risk reaches context threshold. Does not guarantee that harm has occurred.				—
-luya	N	-	Attributes, scales and colors	hard (material). High hardness. Distinguishes from difficult or stiff.				Finnish luya
-moho	N	-	Attributes, scales and colors	strength, power, or intensity, requires agreement on the comparison dimension.				Related · luwonmoho bear, toyanmoho magic
-dewo	N	-	Attributes, scales and colors	difficult (task). High completion difficulty. Does not imply impossible to complete.				—
-segi	N	-	Attributes, scales and colors	side, physical side, distinguishes from on the left or right side of something.				Indonesian segi
-kiku	N	-	Attributes, scales and colors	easy (task). Low completion difficulty. Does not guarantee completion.				Hunzib kiku
-mole	N	-	Attributes, scales and colors	bottom, distinction below something				Hawaiian mole
-safu	N	-	Attributes, scales and colors	clean (Object). Satisfy clean standard, distinction from washing action				Hindi sāf (aː→a, add u)
-kaha	N	-	Attributes, scales and colors	strong (Organism). Strong physical strength, not generalized to all strength				Māori kaha
-mafa	N	-	Attributes, scales and colors	weak (Organism). Weak physical strength, does not guarantee illness				—
-lihu	N	-	Attributes, scales and colors	shape				—
-teye	N	-	Attributes, scales and colors	kind, does not automatically perform set operation				Related · giwinteye species, katanteye term
-tuwi	N	-	Attributes, scales and colors	line, does not preset material or use				—
-lame	N	-	Attributes, scales and colors	flat (Surface). Overall approximately planar, does not require smooth				Estonian lame
-kafa	N	-	Attributes, scales and colors	thick (Tested object). Large thickness				—
-masu	N	-	Attributes, scales and colors	thin (Object). Small thickness, distinction from sparse				—
-saki	N	-	Attributes, scales and colors	narrow (Object). Small lateral dimension, separate from thin				saki narrow, leba wide. Compare kafa and masu for thickness
-duyu	N	-	Attributes, scales and colors	soft (Material). Easily deformed by pressure, distinction from bendable				Evenki duju
-deda	N	-	Attributes, scales and colors	smooth (Surface). Small local undulation, does not require overall to be planar				—
-muwa	N	-	Attributes, scales and colors	rough (Surface). Large local undulation, does not imply uneven				—
-siwe	N	-	Attributes, scales and colors	sharp (Edge or tip). Easily cut into, pairs with sale				—
-dale	N	-	Attributes, scales and colors	loud (Sound). High sound intensity, subject is sound, not speaker				—
-hesi	N	-	Attributes, scales and colors	quiet in volume (Sound). Low but audible sound intensity				—
-kifo	R	-	Attributes, scales and colors	similar to (Object A / Object B). Share context-related features, not identical				—
-leha	N	-	Attributes, scales and colors	deep (Object). Large depth, distinction from high				leha deep, hema shallow, lehanbama depth
-hema	N	-	Attributes, scales and colors	shallow (Tested object). Small depth				From deep to shallow, leha and hema share e and a
-dudo	N	-	Attributes, scales and colors	marker				Related · katandudo letter of the alphabet, guyondudo date
-halu	N	-	Attributes, scales and colors	size, a value along the relevant dimension				—
-foye	N	-	Attributes, scales and colors	age at the reference time				foye age, lisa young, pawo old
-lawa	N	-	Attributes, scales and colors	circle (Geometric shape). Limited to geometric circle, does not generalize to round object				—
-sota	N	-	Attributes, scales and colors	square (Geometric shape). Satisfies square condition, separate from roughly square				—
-tihu	N	-	Attributes, scales and colors	sexual (Object). Related to sex, does not specify concrete gender				—
-bili	N	-	Attributes, scales and colors	cheap (Commodity or service). Relatively low price, numerical price stated separately				Danish ˈbili
-baha	N	-	Attributes, scales and colors	expensive (Commodity or service). Relatively high price, does not imply already paid				Azerbaijani baha
-mopu	N	-	Attributes, scales and colors	proud (experiencer). Feel proud. Reason stated elsewhere.				—
-meho	N	-	Attributes, scales and colors	shy (experiencer). Feel timid. Distinguishes long-term personality.				—
-dade	N	-	Attributes, scales and colors	lazy (person). Tendency to avoid effort. Not equal to current rest.				Tuyuca da'de
-gihe	N	-	Attributes, scales and colors	honest (person). Tendency to express truthfully. Does not guarantee never making mistakes.				—
-mitu	N	-	Attributes, scales and colors	busy (busy person). Occupies energy with affairs. Does not guarantee results.				—
-sesi	N	-	Attributes, scales and colors	fresh (object). Maintains a fresh state. Distinguishes from new products.				—
-hati	N	-	Attributes, scales and colors	flexible (material). Has a tendency to bend. Does not mean it has already bent.				—
-tusi	N	-	Attributes, scales and colors	bent (object). Shape is curved. Does not mean it is easily deformed.				—
-tuyo	N	-	Attributes, scales and colors	sticky (object). Surface has adhesive property. Does not mean it has stuck to a specific thing.				—
-fime	N	-	Attributes, scales and colors	loose (joint or object). Connection is not tight. Already loose and the action of loosening are separate.				—
-somu	N	-	Attributes, scales and colors	stiff (object). Difficult to move or bend. Different from hardness.				—
-sope	N	-	Attributes, scales and colors	dense (distributed object). High density within a unit area. Does not pair with sparse.				—
-lofa	N	-	Attributes, scales and colors	sparse (distributed object). Low distribution density within a unit area, does not mean rare.				—
-hefo	N	-	Attributes, scales and colors	rare (category or phenomenon). Low rate of occurrence. Does not pair with dense.				—
-popa	N	-	Attributes, scales and colors	common (category or phenomenon). High rate of occurrence within a related scope.				English popular
-feyu	N	-	Attributes, scales and colors	pure (substance). Few impurities. Not equal to outwardly clean.				—
-sale	N	-	Attributes, scales and colors	blunt (edge or tip). Not easy to cut into. Does not mean dull personality.				—
-seme	N	-	Attributes, scales and colors	polite (person). Tendency to be polite. Politeness is shown by action.				—
-suse	N	-	Attributes, scales and colors	rude (person). Tendency to be rude. Not equal to not using honorifics.				—
-melo	N	-	Attributes, scales and colors	stubborn (person). Not easy to change one's position. Separate from insisting on a decision.				—
-kase	N	-	Attributes, scales and colors	generous (person). Tendency to give readily. Does not limit the recipient.				—
-layo	N	-	Attributes, scales and colors	cruel (person). Tendency to inflict pain. Does not require currently harming.				—
-biwo	N	-	Attributes, scales and colors	lonely (experiencer). Feel lonely. Does not require solitude.				—
-fefe	N>e>p	-	Attributes, scales and colors	very (divisible property / object). Object possesses the property and the degree significantly exceeds the context standard.				Repeated onset of Mandarin fēicháng 非常
-bama	R	-	Attributes, scales and colors	has a magnitude of (measured object / value or quantity with unit). Scale specified by context or dimension, number of members preferably use loma.				Mandarin mǎ 码, a unit of measure
-safe	R	-	Attributes, scales and colors	measure (measurer / measured object). Measured according to scale, does not guarantee accuracy, value stated separately.				Initials of Mandarin suàn 算 and fēn 分
-meyunbama	R	-	Attributes, scales and colors	has a length of (object / length unit). Measures spatial extension, distinguishes time duration.				meyu long + bama has a magnitude of
-dowenbama	e>e>e>p	-	Attributes, scales and colors	distance between (location A / location B / distance unit). Uses the same agreed path or measure.				dowe far from + bama has a magnitude of
-hebinbama	R	-	Attributes, scales and colors	has a weight of (object / value). Counted by mass in daily life. Must distinguish mass and force in scientific contexts.				hebi heavy + bama has a magnitude of
-lehanbama	R	-	Attributes, scales and colors	has a depth of (object / depth unit), calculated based on a specified reference plane.				leha deep + bama has a magnitude of
-lebanbama	R	-	Attributes, scales and colors	has a width of (object / width unit), distinguishes from length or thickness.				leba wide + bama has a magnitude of
-hamonbama	R	-	Attributes, scales and colors	has a height of (object / height unit), requires a common reference.				hamo high + bama has a magnitude of
-mabinbama	R	-	Attributes, scales and colors	has a speed of (mover / rate), excludes direction.				mabi fast + bama has a magnitude of
-kasundesa	R	-	Attributes, scales and colors	better than (better one / comparison object), according to current evaluation standards, does not presuppose the qualification of either side.				kasu good + desa larger than
-lesondesa	R	-	Attributes, scales and colors	worse than (worse one / comparison object), according to current evaluation standards.				leso bad + desa larger than
-kasunmegu	R	-	Attributes, scales and colors	beneficial to (condition or thing / beneficiary), has a improving effect, does not require prior benefit.				kasu good + megu beneficiary
-lesontabi	R	-	Attributes, scales and colors	harmful to (condition or thing / victim), has a damaging effect, does not require prior injury.				leso bad + tabi affected party
+biga	N	-	Attributes, scales and colors	big (object) - Scale higher than the contextual standard. Does not directly indicate majority.						English big (ɪ→i, add a)
+tila	N	-	Attributes, scales and colors	small (object) - Scale lower than the contextual standard. Does not directly indicate minority.						Elamite tila
+meyu	N	-	Attributes, scales and colors	long (extended object) - Large spatial length.						Related · meyunya ruler, meyunbama has a length of
+poto	N	-	Attributes, scales and colors	short (extended object) - Small length. Not equal to not long.						Māori poto
+hamo	N	-	Attributes, scales and colors	high (object) - High height or stature. Requires a fixed reference plane.						Colorado ha'mo
+doso	N	-	Attributes, scales and colors	low (object) - Measured by a stipulated height or stature scale, includes short stature.						doso low, hamo high. Two o sounds down low
+kasu	N	-	Attributes, scales and colors	good (evaluatable object) - Positive evaluation. Requires stating the evaluation criteria.						Tocharian A kāsu · Related · kasundesa better than
+leso	N	-	Attributes, scales and colors	bad (evaluatable object) - Negative evaluation. Not equal to damaged.						Related · lesondesa worse than, lesontabi harmful to
+fuhu	N	-	Attributes, scales and colors	new (object) - Recently produced or put into use. Separate from newly acquired.						Related · fudenfuhu raw food, filanfuhu update
+saha	N	-	Attributes, scales and colors	old (object) - Long existing or in use. Elderly is set separately.						Basque 'sahar (drop final r)
+hoto	N	-	Attributes, scales and colors	hot (tested object) - High temperature. Feeling hot is stated separately by the experiencer.						English hot (ɒ→o, add o)
+sebe	N	-	Attributes, scales and colors	cold (tested object) - Low temperature.						Yaqui sebe
+mabi	N	-	Attributes, scales and colors	fast (moving object or process) - High speed. The event itself uses *fohi*.						Sirionó mabi̯
+dayo	N	-	Attributes, scales and colors	slow (moving object or process) - Low speed. Differentiates from late arrival.						—
+boso	N	-	Attributes, scales and colors	color						Andi boso
+pame	N	-	Attributes, scales and colors	red (object) - Having a red color. Color name concept uses *sila*.						—
+foya	N	-	Attributes, scales and colors	orange (object) - Having an orange color, different from citrus.						—
+gelo	N	-	Attributes, scales and colors	yellow (object) - Having a yellow color. Color name concept uses *sila*.						Old High German gelo
+saso	N	-	Attributes, scales and colors	green (object) - Having a green color. Color name concept uses *sila*.						—
+subi	N	-	Attributes, scales and colors	blue (object) - Having a blue color. Color name concept uses *sila*.						—
+pafu	N	-	Attributes, scales and colors	purple (object) - Having a purple color.						English purple
+pifa	N	-	Attributes, scales and colors	pink (object). Be pink.						English pink
+mahu	N	-	Attributes, scales and colors	brown (object). Be brown. From material group to color group.						—
+sogo	N	-	Attributes, scales and colors	white (object). Be white. Not equal to bright.						—
+huwe	N	-	Attributes, scales and colors	gray (object). Be gray.						Mandarin huī 灰
+kuma	N	-	Attributes, scales and colors	black (object). Be black. Not equal to dark.						Gawwada kuma
+desa	R	-	Attributes, scales and colors	larger than (larger thing / smaller thing). Strictly exceeds on the same scale. Both may or may not be high.						Related · wondesa flood, kasundesa better than
+dowe	R	-	Attributes, scales and colors	far from (object A / object B). Distance higher than context standard. Intermediate distance may be neither.						Related · dowenbama distance between, dowenhala mile
+siho	N	-	Attributes, scales and colors	dry (object). Low moisture content. Express drying as a change of state.						—
+miwa	N	-	Attributes, scales and colors	round (object). Outline nearly round. Does not require to be a mathematical circle.						—
+lisa	N	-	Attributes, scales and colors	young (organism). Relatively low age. Not equivalent to child.						—
+pawo	N	-	Attributes, scales and colors	old in age (organism). Relatively high age, distinguishing from old objects.						—
+hebi	N	-	Attributes, scales and colors	heavy (tested object). Large weight.						Saramaccan hébi · Recall English heavy
+lafa	N	-	Attributes, scales and colors	light in weight (tested object). Small weight.						lafa light, hebi heavy
+salo	N	-	Attributes, scales and colors	dirty (object). Has dirt. May have an intermediate state between dirty and clean.						Old High German salo
+leba	N	-	Attributes, scales and colors	wide (object). Large horizontal dimension. Separated from general large.						Indonesian lébar (r→l, drop final r)
+lede	N	-	Attributes, scales and colors	important (object). Has significant influence on the context goal. Not equivalent to large.						—
+moga	N	-	Attributes, scales and colors	clever (person or animal). Organic sensitivity performance. Not equivalent to having knowledge.						Related · wenmoga artificial intelligence, moganwe AI system
+hipa	N	-	Attributes, scales and colors	straight (line or object). Direction not curved. Not limited to vertical.						Embera hi'pa
+desu	N	-	Attributes, scales and colors	beautiful (object). Positive aesthetic evaluation. Not equivalent to generally good.						—
+leyo	N	-	Attributes, scales and colors	poor (person or group). Few disposable resources. Not equivalent to lacking a certain thing.						—
+faba	N	-	Attributes, scales and colors	rich (person or group). Abundant disposable resources.						—
+muye	N	-	Attributes, scales and colors	wet (object). Carrying water or liquid. Does not require complete saturation.						French muˈje
+mali	N	-	Attributes, scales and colors	dangerous (object). Risk reaches context threshold. Does not guarantee that harm has occurred.						—
+luya	N	-	Attributes, scales and colors	hard (material). High hardness. Distinguishes from difficult or stiff.						Finnish luya
+moho	N	-	Attributes, scales and colors	strength, power, or intensity, requires agreement on the comparison dimension.						Related · luwonmoho bear, toyanmoho magic
+dewo	N	-	Attributes, scales and colors	difficult (task). High completion difficulty. Does not imply impossible to complete.						—
+segi	N	-	Attributes, scales and colors	side, physical side, distinguishes from on the left or right side of something.						Indonesian segi
+kiku	N	-	Attributes, scales and colors	easy (task). Low completion difficulty. Does not guarantee completion.						Hunzib kiku
+mole	N	-	Attributes, scales and colors	bottom, distinction below something						Hawaiian mole
+safu	N	-	Attributes, scales and colors	clean (Object). Satisfy clean standard, distinction from washing action						Hindi sāf (aː→a, add u)
+kaha	N	-	Attributes, scales and colors	strong (Organism). Strong physical strength, not generalized to all strength						Māori kaha
+mafa	N	-	Attributes, scales and colors	weak (Organism). Weak physical strength, does not guarantee illness						—
+lihu	N	-	Attributes, scales and colors	shape						—
+teye	N	-	Attributes, scales and colors	kind, does not automatically perform set operation						Related · giwinteye species, katanteye term
+tuwi	N	-	Attributes, scales and colors	line, does not preset material or use						—
+lame	N	-	Attributes, scales and colors	flat (Surface). Overall approximately planar, does not require smooth						Estonian lame
+kafa	N	-	Attributes, scales and colors	thick (Tested object). Large thickness						—
+masu	N	-	Attributes, scales and colors	thin (Object). Small thickness, distinction from sparse						—
+saki	N	-	Attributes, scales and colors	narrow (Object). Small lateral dimension, separate from thin						saki narrow, leba wide. Compare kafa and masu for thickness
+duyu	N	-	Attributes, scales and colors	soft (Material). Easily deformed by pressure, distinction from bendable						Evenki duju
+deda	N	-	Attributes, scales and colors	smooth (Surface). Small local undulation, does not require overall to be planar						—
+muwa	N	-	Attributes, scales and colors	rough (Surface). Large local undulation, does not imply uneven						—
+siwe	N	-	Attributes, scales and colors	sharp (Edge or tip). Easily cut into, pairs with sale						—
+dale	N	-	Attributes, scales and colors	loud (Sound). High sound intensity, subject is sound, not speaker						—
+hesi	N	-	Attributes, scales and colors	quiet in volume (Sound). Low but audible sound intensity						—
+kifo	R	-	Attributes, scales and colors	similar to (Object A / Object B). Share context-related features, not identical						—
+leha	N	-	Attributes, scales and colors	deep (Object). Large depth, distinction from high						leha deep, hema shallow, lehanbama depth
+hema	N	-	Attributes, scales and colors	shallow (Tested object). Small depth						From deep to shallow, leha and hema share e and a
+dudo	N	-	Attributes, scales and colors	marker						Related · katandudo letter of the alphabet, guyondudo date
+halu	N	-	Attributes, scales and colors	size, a value along the relevant dimension						—
+foye	N	-	Attributes, scales and colors	age at the reference time						foye age, lisa young, pawo old
+lawa	N	-	Attributes, scales and colors	circle (Geometric shape). Limited to geometric circle, does not generalize to round object						—
+sota	N	-	Attributes, scales and colors	square (Geometric shape). Satisfies square condition, separate from roughly square						—
+tihu	N	-	Attributes, scales and colors	sexual (Object). Related to sex, does not specify concrete gender						—
+bili	N	-	Attributes, scales and colors	cheap (Commodity or service). Relatively low price, numerical price stated separately						Danish ˈbili
+baha	N	-	Attributes, scales and colors	expensive (Commodity or service). Relatively high price, does not imply already paid						Azerbaijani baha
+mopu	N	-	Attributes, scales and colors	proud (experiencer). Feel proud. Reason stated elsewhere.						—
+meho	N	-	Attributes, scales and colors	shy (experiencer). Feel timid. Distinguishes long-term personality.						—
+dade	N	-	Attributes, scales and colors	lazy (person). Tendency to avoid effort. Not equal to current rest.						Tuyuca da'de
+gihe	N	-	Attributes, scales and colors	honest (person). Tendency to express truthfully. Does not guarantee never making mistakes.						—
+mitu	N	-	Attributes, scales and colors	busy (busy person). Occupies energy with affairs. Does not guarantee results.						—
+sesi	N	-	Attributes, scales and colors	fresh (object). Maintains a fresh state. Distinguishes from new products.						—
+hati	N	-	Attributes, scales and colors	flexible (material). Has a tendency to bend. Does not mean it has already bent.						—
+tusi	N	-	Attributes, scales and colors	bent (object). Shape is curved. Does not mean it is easily deformed.						—
+tuyo	N	-	Attributes, scales and colors	sticky (object). Surface has adhesive property. Does not mean it has stuck to a specific thing.						—
+fime	N	-	Attributes, scales and colors	loose (joint or object). Connection is not tight. Already loose and the action of loosening are separate.						—
+somu	N	-	Attributes, scales and colors	stiff (object). Difficult to move or bend. Different from hardness.						—
+sope	N	-	Attributes, scales and colors	dense (distributed object). High density within a unit area. Does not pair with sparse.						—
+lofa	N	-	Attributes, scales and colors	sparse (distributed object). Low distribution density within a unit area, does not mean rare.						—
+hefo	N	-	Attributes, scales and colors	rare (category or phenomenon). Low rate of occurrence. Does not pair with dense.						—
+popa	N	-	Attributes, scales and colors	common (category or phenomenon). High rate of occurrence within a related scope.						English popular
+feyu	N	-	Attributes, scales and colors	pure (substance). Few impurities. Not equal to outwardly clean.						—
+sale	N	-	Attributes, scales and colors	blunt (edge or tip). Not easy to cut into. Does not mean dull personality.						—
+seme	N	-	Attributes, scales and colors	polite (person). Tendency to be polite. Politeness is shown by action.						—
+suse	N	-	Attributes, scales and colors	rude (person). Tendency to be rude. Not equal to not using honorifics.						—
+melo	N	-	Attributes, scales and colors	stubborn (person). Not easy to change one's position. Separate from insisting on a decision.						—
+kase	N	-	Attributes, scales and colors	generous (person). Tendency to give readily. Does not limit the recipient.						—
+layo	N	-	Attributes, scales and colors	cruel (person). Tendency to inflict pain. Does not require currently harming.						—
+biwo	N	-	Attributes, scales and colors	lonely (experiencer). Feel lonely. Does not require solitude.						—
+fefe	N>e>p	-	Attributes, scales and colors	very (divisible property / object). Object possesses the property and the degree significantly exceeds the context standard.						Repeated onset of Mandarin fēicháng 非常
+bama	R	-	Attributes, scales and colors	has a magnitude of (measured object / value or quantity with unit). Scale specified by context or dimension, number of members preferably use loma.						Mandarin mǎ 码, a unit of measure
+safe	R	-	Attributes, scales and colors	measure (measurer / measured object). Measured according to scale, does not guarantee accuracy, value stated separately.						Initials of Mandarin suàn 算 and fēn 分
+meyunbama	R	-	Attributes, scales and colors	has a length of (object / length unit). Measures spatial extension, distinguishes time duration.						meyu long + bama has a magnitude of
+dowenbama	e>e>e>p	-	Attributes, scales and colors	distance between (location A / location B / distance unit). Uses the same agreed path or measure.						dowe far from + bama has a magnitude of
+hebinbama	R	-	Attributes, scales and colors	has a weight of (object / value). Counted by mass in daily life. Must distinguish mass and force in scientific contexts.						hebi heavy + bama has a magnitude of
+lehanbama	R	-	Attributes, scales and colors	has a depth of (object / depth unit), calculated based on a specified reference plane.						leha deep + bama has a magnitude of
+lebanbama	R	-	Attributes, scales and colors	has a width of (object / width unit), distinguishes from length or thickness.						leba wide + bama has a magnitude of
+hamonbama	R	-	Attributes, scales and colors	has a height of (object / height unit), requires a common reference.						hamo high + bama has a magnitude of
+mabinbama	R	-	Attributes, scales and colors	has a speed of (mover / rate), excludes direction.						mabi fast + bama has a magnitude of
+kasundesa	R	-	Attributes, scales and colors	better than (better one / comparison object), according to current evaluation standards, does not presuppose the qualification of either side.						kasu good + desa larger than
+lesondesa	R	-	Attributes, scales and colors	worse than (worse one / comparison object), according to current evaluation standards.						leso bad + desa larger than
+kasunmegu	R	-	Attributes, scales and colors	beneficial to (condition or thing / beneficiary), has a improving effect, does not require prior benefit.						kasu good + megu beneficiary
+lesontabi	R	-	Attributes, scales and colors	harmful to (condition or thing / victim), has a damaging effect, does not require prior injury.						leso bad + tabi affected party
 ~~~
 
 ### B.35　Feelings, life and health（39）
 
 ~~~text
-huho	N	-	Feelings, life and health	happy (experiencer). State of joy. Stimulus source can add sali.				A joyful shout of hu-ho
-gima	N	-	Feelings, life and health	sad (experiencer). State of sadness. Does not guarantee crying.				Related · gimangoha disappointed
-luhi	N	-	Feelings, life and health	tired (fatigued person). Has a feeling of fatigue. Does not directly imply sleep.				Hawaiian luhi
-lake	N	-	Feelings, life and health	hungry (hungry person). Has a feeling of hunger. Does not directly imply starvation.				—
-gusa	N	-	Feelings, life and health	thirsty (thirsty person). Has a feeling of thirst. Does not directly imply dehydration.				—
-togu	N	-	Feelings, life and health	healthy (organism). State of health. Not equivalent to negating a specific disease.				—
-biye	N	-	Feelings, life and health	sleep (sleeper). Is currently sleeping. Can use soki for falling asleep.				Close both eyes to sleep. bi echoes Mandarin bì 闭
-simu	N	-	Feelings, life and health	awake (awake person). Is in an awake state. Can use soki for waking up.				Wake up and meet someone’s eyes, sì mù 四目. Pair with biye
-giwi	N	-	Feelings, life and health	alive (organism). Is in a state of existence. Does not imply residence.				Related · tilangiwi microorganism, giwinteye species
-mati	N	-	Feelings, life and health	die (organism). Event of life termination, not limited by cause of death. Post-mortem state and process are separate.				Indonesian mati
-bimu	N	-	Feelings, life and health	ill (sick person). Is in a state of illness. Does not require diagnosis.				Mandarin 病 (p→b, ŋ→m, append u)
-dodi	N	-	Feelings, life and health	safe (object). Low risk context. Does not require absolute absence of danger.				—
-kobu	R	-	Feelings, life and health	think (thinker / topic). Is currently thinking. Does not require holding a specific stance.				Related · kobunmoye suggest, kobuntowa discuss
-fafa	R	-	Feelings, life and health	feel (experiencer / felt object). Experience is established. Does not indicate evidential modality.				Tuamotuan fāfā
-hapa	R	-	Feelings, life and health	fear (experiencer / feared object). Fear is established. Can use poka for causing fear. The stimulus object and cause may differ.				Mandarin 害怕 (x→h, ai→a, pʰ→p)
-tule	R	-	Feelings, life and health	worry (worrier / object of worry). Feel anxious. To constantly speak of bad things happening.				—
-dogo	R	-	Feelings, life and health	forget (forgetter / content). Lose extractability after once knowing. Different from not knowing.				—
-dita	R	-	Feelings, life and health	forgive (forgiver / forgiven). Forgiveness is established. Does not guarantee restoration of relationship.				Chechen dita
-diso	R	-	Feelings, life and health	dislike (experiencer / object of dislike). A feeling of aversion is established. Not equal to not liking.				—
-toya	N	-	Feelings, life and health	idea				Related · toyanye magician, toyanmoho magic
-gito	N	-	Feelings, life and health	physical pain, the state of experiencing it				Yaruro gito
-mawi	N	-	Feelings, life and health	angry (experiencer). State of anger. Object stated separately.				—
-mose	N	-	Feelings, life and health	dream (dreamer). Constantly speak of dreams coming true. Dream content can be encapsulated by kahe.				Rotuman mose
-seyo	R	-	Feelings, life and health	remember (rememberer / content). Content can be recalled. Does not guarantee content is true.				seyo remember and dogo forget both end in o
-laye	N	-	Feelings, life and health	have a fever (feverer). Be in a state of fever. Not equivalent to environmental heat.				Chorote -laye
-golunhasa	N	-	Feelings, life and health	cough (cougher), triggered by respiratory reflex or voluntary action.				golu throat + hasa breathe
-tulenmawi	N	-	Feelings, life and health	jealous (jealous person), unhappiness arising from another's advantage or fear of losing a relationship.				tule worry + mawi angry
-kobunmuhi	N	-	Feelings, life and health	lose reason (experiencer), temporarily unable to judge rationally, not a clinical diagnosis.				kobu think + muhi lose
-moganmafa	N	-	Feelings, life and health	foolish, lacking judgment in related matters.				moga clever + mafa weak
-gimangoha	N	-	Feelings, life and health	disappointed (disappointed person), to feel sad because expectations were unmet.				gima sad + goha expect
-fasanlafi	N	-	Feelings, life and health	smile (smiler), does not require vocalization.				fasa face + lafi laugh
-topentila	N	-	Feelings, life and health	quiet, very little sound or no obvious sound.				tope sound + tila small
-labonhehi	N	-	Feelings, life and health	infected (organism), pathogen has invaded and started to multiply, not necessarily resulting in illness.				labo disease category + hehi enter
-labonmeka	R	-	Feelings, life and health	transmit an infection (source of infection / infected person), has caused another party to become infected.				labo disease category + meka go to
-giwinsulu	N	-	Feelings, life and health	be born (newborn), to start independent life by delivery from mother or hatching.				giwi alive + sulu start time
-giwinguyo	N	-	Feelings, life and health	birthday, the day corresponding to the birth date every year.				giwi alive + guyo day
-fudenfalo	N	-	Feelings, life and health	full after eating (eater), has eaten enough, no longer needs to continue eating.				fude food + falo fill
-kamanfudo	N	-	Feelings, life and health	lie down (body subject), lying horizontally on the torso, not limited by location or sleep state.				kama bed + fudo be located at
-famanwa	N	-	Feelings, life and health	farm, a place used for planting or raising livestock for production.				fama farmer + wa place
+huho	N	-	Feelings, life and health	happy (experiencer). State of joy. Stimulus source can add sali.						A joyful shout of hu-ho
+gima	N	-	Feelings, life and health	sad (experiencer). State of sadness. Does not guarantee crying.						Related · gimangoha disappointed
+luhi	N	-	Feelings, life and health	tired (fatigued person). Has a feeling of fatigue. Does not directly imply sleep.						Hawaiian luhi
+lake	N	-	Feelings, life and health	hungry (hungry person). Has a feeling of hunger. Does not directly imply starvation.						—
+gusa	N	-	Feelings, life and health	thirsty (thirsty person). Has a feeling of thirst. Does not directly imply dehydration.						—
+togu	N	-	Feelings, life and health	healthy (organism). State of health. Not equivalent to negating a specific disease.						—
+biye	N	-	Feelings, life and health	sleep (sleeper). Is currently sleeping. Can use soki for falling asleep.						Close both eyes to sleep. bi echoes Mandarin bì 闭
+simu	N	-	Feelings, life and health	awake (awake person). Is in an awake state. Can use soki for waking up.						Wake up and meet someone’s eyes, sì mù 四目. Pair with biye
+giwi	N	-	Feelings, life and health	alive (organism). Is in a state of existence. Does not imply residence.						Related · tilangiwi microorganism, giwinteye species
+mati	N	-	Feelings, life and health	die (organism). Event of life termination, not limited by cause of death. Post-mortem state and process are separate.						Indonesian mati
+bimu	N	-	Feelings, life and health	ill (sick person). Is in a state of illness. Does not require diagnosis.						Mandarin 病 (p→b, ŋ→m, append u)
+dodi	N	-	Feelings, life and health	safe (object). Low risk context. Does not require absolute absence of danger.						—
+kobu	R	-	Feelings, life and health	think (thinker / topic). Is currently thinking. Does not require holding a specific stance.						Related · kobunmoye suggest, kobuntowa discuss
+fafa	R	-	Feelings, life and health	feel (experiencer / felt object). Experience is established. Does not indicate evidential modality.						Tuamotuan fāfā
+hapa	R	-	Feelings, life and health	fear (experiencer / feared object). Fear is established. Can use poka for causing fear. The stimulus object and cause may differ.						Mandarin 害怕 (x→h, ai→a, pʰ→p)
+tule	R	-	Feelings, life and health	worry (worrier / object of worry). Feel anxious. To constantly speak of bad things happening.						—
+dogo	R	-	Feelings, life and health	forget (forgetter / content). Lose extractability after once knowing. Different from not knowing.						—
+dita	R	-	Feelings, life and health	forgive (forgiver / forgiven). Forgiveness is established. Does not guarantee restoration of relationship.						Chechen dita
+diso	R	-	Feelings, life and health	dislike (experiencer / object of dislike). A feeling of aversion is established. Not equal to not liking.						—
+toya	N	-	Feelings, life and health	idea						Related · toyanye magician, toyanmoho magic
+gito	N	-	Feelings, life and health	physical pain, the state of experiencing it						Yaruro gito
+mawi	N	-	Feelings, life and health	angry (experiencer). State of anger. Object stated separately.						—
+mose	N	-	Feelings, life and health	dream (dreamer). Constantly speak of dreams coming true. Dream content can be encapsulated by kahe.						Rotuman mose
+seyo	R	-	Feelings, life and health	remember (rememberer / content). Content can be recalled. Does not guarantee content is true.						seyo remember and dogo forget both end in o
+laye	N	-	Feelings, life and health	have a fever (feverer). Be in a state of fever. Not equivalent to environmental heat.						Chorote -laye
+golunhasa	N	-	Feelings, life and health	cough (cougher), triggered by respiratory reflex or voluntary action.						golu throat + hasa breathe
+tulenmawi	N	-	Feelings, life and health	jealous (jealous person), unhappiness arising from another's advantage or fear of losing a relationship.						tule worry + mawi angry
+kobunmuhi	N	-	Feelings, life and health	lose reason (experiencer), temporarily unable to judge rationally, not a clinical diagnosis.						kobu think + muhi lose
+moganmafa	N	-	Feelings, life and health	foolish, lacking judgment in related matters.						moga clever + mafa weak
+gimangoha	N	-	Feelings, life and health	disappointed (disappointed person), to feel sad because expectations were unmet.						gima sad + goha expect
+fasanlafi	N	-	Feelings, life and health	smile (smiler), does not require vocalization.						fasa face + lafi laugh
+topentila	N	-	Feelings, life and health	quiet, very little sound or no obvious sound.						tope sound + tila small
+labonhehi	N	-	Feelings, life and health	infected (organism), pathogen has invaded and started to multiply, not necessarily resulting in illness.						labo disease category + hehi enter
+labonmeka	R	-	Feelings, life and health	transmit an infection (source of infection / infected person), has caused another party to become infected.						labo disease category + meka go to
+giwinsulu	N	-	Feelings, life and health	be born (newborn), to start independent life by delivery from mother or hatching.						giwi alive + sulu start time
+giwinguyo	N	-	Feelings, life and health	birthday, the day corresponding to the birth date every year.						giwi alive + guyo day
+fudenfalo	N	-	Feelings, life and health	full after eating (eater), has eaten enough, no longer needs to continue eating.						fude food + falo fill
+kamanfudo	N	-	Feelings, life and health	lie down (body subject), lying horizontally on the torso, not limited by location or sleep state.						kama bed + fudo be located at
+famanwa	N	-	Feelings, life and health	farm, a place used for planting or raising livestock for production.						fama farmer + wa place
 ~~~
 
 ### B.36　Activities and posture（15）
 
 ~~~text
-fiti	N	-	Activities and posture	walk (walker). Does not require arrival. Requires path or destination.				English feet
-taye	N	-	Activities and posture	run (runner). Does not require running towards a goal. Separate from fast movement.				Seychelles Creole taye
-lafi	N	-	Activities and posture	laugh (laugher). Exhibit laughing behavior, not necessarily feeling amused. Different from directly emitted exclamation.				English laugh (ɑː→a, add i) · act of laughing
-haya	N	-	Activities and posture	cry (crier). Not limited by cause. Can cry from joy.				Yavitero haya
-kode	N	-	Activities and posture	sit (sitter). The posture is established. Sitting down can use soki.				—
-hami	N	-	Activities and posture	stand (person standing). A posture. Express standing up by marking its onset.				Related · haminpihu queue
-taha	N	-	Activities and posture	swim (swimmer). Reaching shore is optional. Derive a swimmer or a designated swimming area.				Gawwada taaha (aː→a)
-peya	N	-	Activities and posture	sing (singer). No need to finish the song. Use gupa for a professional and sehe for the song.				Bulgarian péja
-mamo	N	-	Activities and posture	work (worker). Completion is open. Specify employer, place and product separately.				Nuu-chah-nulth mamo- · Related · mamonye employee
-diki	R	-	Activities and posture	dig (digger / ground or material). A hole need not result. Use medo for the hole.				Saramaccan díki · Recall English dig
-pilo	R	-	Activities and posture	treat (caregiver / patient). No guarantee of a cure. Specify the illness separately.				Related · pilonyo examination room
-kefe	R	-	Activities and posture	cultivate (grower / plant). Survival is open. Use tupu for the plant’s growth.				—
-sofo	R	-	Activities and posture	repair (repairer / item). Work has been done. Add restoration to specify success.				—
-liya	R	-	Activities and posture	build (builder / structure). In the progressive the product can be quantified within the process before completion. Specify materials separately.				Khwarshi (Inkhokvari dialect) liya
-giwa	R	-	Activities and posture	borrow (borrower / item). Temporary possession with an obligation to return.				—
+fiti	N	-	Activities and posture	walk (walker). Does not require arrival. Requires path or destination.						English feet
+taye	N	-	Activities and posture	run (runner). Does not require running towards a goal. Separate from fast movement.						Seychelles Creole taye
+lafi	N	-	Activities and posture	laugh (laugher). Exhibit laughing behavior, not necessarily feeling amused. Different from directly emitted exclamation.						English laugh (ɑː→a, add i) · act of laughing
+haya	N	-	Activities and posture	cry (crier). Not limited by cause. Can cry from joy.						Yavitero haya
+kode	N	-	Activities and posture	sit (sitter). The posture is established. Sitting down can use soki.						—
+hami	N	-	Activities and posture	stand (person standing). A posture. Express standing up by marking its onset.						Related · haminpihu queue
+taha	N	-	Activities and posture	swim (swimmer). Reaching shore is optional. Derive a swimmer or a designated swimming area.						Gawwada taaha (aː→a)
+peya	N	-	Activities and posture	sing (singer). No need to finish the song. Use gupa for a professional and sehe for the song.						Bulgarian péja
+mamo	N	-	Activities and posture	work (worker). Completion is open. Specify employer, place and product separately.						Nuu-chah-nulth mamo- · Related · mamonye employee
+diki	R	-	Activities and posture	dig (digger / ground or material). A hole need not result. Use medo for the hole.						Saramaccan díki · Recall English dig
+pilo	R	-	Activities and posture	treat (caregiver / patient). No guarantee of a cure. Specify the illness separately.						Related · pilonyo examination room
+kefe	R	-	Activities and posture	cultivate (grower / plant). Survival is open. Use tupu for the plant’s growth.						—
+sofo	R	-	Activities and posture	repair (repairer / item). Work has been done. Add restoration to specify success.						—
+liya	R	-	Activities and posture	build (builder / structure). In the progressive the product can be quantified within the process before completion. Specify materials separately.						Khwarshi (Inkhokvari dialect) liya
+giwa	R	-	Activities and posture	borrow (borrower / item). Temporary possession with an obligation to return.						—
 ~~~
 
 ### B.37　Perception, cognition and attitudes（25）
 
 ~~~text
-lowi	R	-	Perception, cognition and attitudes	look at (observer / target). Deliberate orientation. The target may be invisible and seeing is not entailed.				lo in English look, directing your gaze
-poda	R	-	Perception, cognition and attitudes	see (perceiver / thing seen). Successful perception with or without deliberate looking.				Korean poda · Compare lowi look toward
-lile	R	-	Perception, cognition and attitudes	listen to (listener / sound or source). Deliberate. Hearing and understanding remain open.				li in English listen, the deliberate action
-gumo	R	-	Perception, cognition and attitudes	hear (perceiver / sound or source). Successful perception without any requirement of understanding.				Mandarin gǔmó 鼓膜, eardrum
-kasi	R	-	Perception, cognition and attitudes	sniff (person sniffing / object). Deliberate, with no guarantee of smelling anything.				kasi sniff, fasi smell
-fasi	R	-	Perception, cognition and attitudes	smell (perceiver / odor source). Successful perception with or without deliberate sniffing.				Shares its last syllable with kasi
-fapo	R	-	Perception, cognition and attitudes	sample (taster / food or sample). Deliberate, with no guarantee of discerning a flavor.				Shares its last syllable with gapo
-gapo	R	-	Perception, cognition and attitudes	taste (taster / flavor perceived). Successful perception. Keep the flavor distinct from its source.				fapo sample, gapo taste
-puti	R	-	Perception, cognition and attitudes	love (lover / beloved). The feeling need not be mutual.				—
-balu	R	-	Perception, cognition and attitudes	like (person / object). A preference, possibly one of many.				Related · hubanbalu like a post
-puha	R	-	Perception, cognition and attitudes	need (person in need / object needed). Interpret a quantified target within the need. A given object can be named directly. Neither possession nor acquisition follows.			hefa	—
-kupi	R	-	Perception, cognition and attitudes	learn (learner / content). Learning takes place. Mastery remains open.				Related · wenkupi machine learning, kupinhemo learned model
-guhe	R	-	Perception, cognition and attitudes	be acquainted with (knower / person). Has interpersonal familiarity. Not equal to knowing a proposition about this person.				Related · hekonguhe recognize, guhenheko verification code
-tosu	R	-	Perception, cognition and attitudes	wait for (waiter / object waited for). Does not guarantee appearance. Separated from waiting duration.				Kazakh tosu
-luda	e>p>p	-	Perception, cognition and attitudes	believe (believer / proposition believed). Does not guarantee the proposition is true. Not equal to having evidence.				—
-ludanfolo	R	-	Perception, cognition and attitudes	trust (trustor / person or system relied on), expects the other party to be reliable, not equal to believing a sentence.				luda believe + folo keep safe
-tahu	e>p>p	-	Perception, cognition and attitudes	know (knower / proposition known). Truth value required by semantics, not enforced by parser. Distinguishes from knowing a person.				Indonesian tahu
-temo	e>p>p	-	Perception, cognition and attitudes	hope (hoper / content hoped for). Does not guarantee intention to realize. Distinguishes from expectation.				—
-mefi	R	-	Perception, cognition and attitudes	understand (understander / content). Understanding is established. Does not guarantee agreement.				—
-libi	e>p>p	-	Perception, cognition and attitudes	be able (capability subject / proposition achievable). Does not guarantee actual realization. Distinguishes from environment allowing.				—
-tigo	e>p>p	-	Perception, cognition and attitudes	be willing (willing subject / content desired). Does not imply having started. Distinguishes from committed action.				—
-pedo	e>p>p	-	Perception, cognition and attitudes	intend (planner / content planned). Has intention, does not guarantee implementation. Does not imply having tried.				—
-seye	e>p>p	-	Perception, cognition and attitudes	try (tryer / proposition intended to be realized). Has made an attempt, does not guarantee success. Does not extract results based on established fact.				Seychelles Creole seye
-goha	e>p>p	-	Perception, cognition and attitudes	expect (expecter / content expected). Does not guarantee truth or satisfaction. Distinguishes from hope.				Related · gimangoha disappointed
-hawi	R	-	Perception, cognition and attitudes	want (wisher / goal). Quantified goals are explained within the desire, do not require physical existence. For wanting to do something, use tigo with a proposition.			hefa	Mandarin hǎo xiǎng 好想 and wi I
+lowi	R	-	Perception, cognition and attitudes	look at (observer / target). Deliberate orientation. The target may be invisible and seeing is not entailed.						lo in English look, directing your gaze
+poda	R	-	Perception, cognition and attitudes	see (perceiver / thing seen). Successful perception with or without deliberate looking.						Korean poda · Compare lowi look toward
+lile	R	-	Perception, cognition and attitudes	listen to (listener / sound or source). Deliberate. Hearing and understanding remain open.						li in English listen, the deliberate action
+gumo	R	-	Perception, cognition and attitudes	hear (perceiver / sound or source). Successful perception without any requirement of understanding.						Mandarin gǔmó 鼓膜, eardrum
+kasi	R	-	Perception, cognition and attitudes	sniff (person sniffing / object). Deliberate, with no guarantee of smelling anything.						kasi sniff, fasi smell
+fasi	R	-	Perception, cognition and attitudes	smell (perceiver / odor source). Successful perception with or without deliberate sniffing.						Shares its last syllable with kasi
+fapo	R	-	Perception, cognition and attitudes	sample (taster / food or sample). Deliberate, with no guarantee of discerning a flavor.						Shares its last syllable with gapo
+gapo	R	-	Perception, cognition and attitudes	taste (taster / flavor perceived). Successful perception. Keep the flavor distinct from its source.						fapo sample, gapo taste
+puti	R	-	Perception, cognition and attitudes	love (lover / beloved). The feeling need not be mutual.						—
+balu	R	-	Perception, cognition and attitudes	like (person / object). A preference, possibly one of many.						Related · hubanbalu like a post
+puha	R	-	Perception, cognition and attitudes	need (person in need / object needed). Interpret a quantified target within the need. A given object can be named directly. Neither possession nor acquisition follows.			hefa			—
+kupi	R	-	Perception, cognition and attitudes	learn (learner / content). Learning takes place. Mastery remains open.						Related · wenkupi machine learning, kupinhemo learned model
+guhe	R	-	Perception, cognition and attitudes	be acquainted with (knower / person). Has interpersonal familiarity. Not equal to knowing a proposition about this person.						Related · hekonguhe recognize, guhenheko verification code
+tosu	R	-	Perception, cognition and attitudes	wait for (waiter / object waited for). Does not guarantee appearance. Separated from waiting duration.						Kazakh tosu
+luda	e>p>p	-	Perception, cognition and attitudes	believe (believer / proposition believed). Does not guarantee the proposition is true. Not equal to having evidence.						—
+ludanfolo	R	-	Perception, cognition and attitudes	trust (trustor / person or system relied on), expects the other party to be reliable, not equal to believing a sentence.						luda believe + folo keep safe
+tahu	e>p>p	-	Perception, cognition and attitudes	know (knower / proposition known). Truth value required by semantics, not enforced by parser. Distinguishes from knowing a person.						Indonesian tahu
+temo	e>p>p	-	Perception, cognition and attitudes	hope (hoper / content hoped for). Does not guarantee intention to realize. Distinguishes from expectation.						—
+mefi	R	-	Perception, cognition and attitudes	understand (understander / content). Understanding is established. Does not guarantee agreement.						—
+libi	e>p>p	-	Perception, cognition and attitudes	be able (capability subject / proposition achievable). Does not guarantee actual realization. Distinguishes from environment allowing.						—
+tigo	e>p>p	-	Perception, cognition and attitudes	be willing (willing subject / content desired). Does not imply having started. Distinguishes from committed action.						—
+pedo	e>p>p	-	Perception, cognition and attitudes	intend (planner / content planned). Has intention, does not guarantee implementation. Does not imply having tried.						—
+seye	e>p>p	-	Perception, cognition and attitudes	try (tryer / proposition intended to be realized). Has made an attempt, does not guarantee success. Does not extract results based on established fact.						Seychelles Creole seye
+goha	e>p>p	-	Perception, cognition and attitudes	expect (expecter / content expected). Does not guarantee truth or satisfaction. Distinguishes from hope.						Related · gimangoha disappointed
+hawi	R	-	Perception, cognition and attitudes	want (wisher / goal). Quantified goals are explained within the desire, do not require physical existence. For wanting to do something, use tigo with a proposition.			hefa			Mandarin hǎo xiǎng 好想 and wi I
 ~~~
 
 ### B.38　Motion, routes and position（54）
 
 ~~~text
-diye	R	-	Motion, routes and position	visit (visitor / place visited). Actually visits. Does not substitute for planning to go.				—
-meka	R	-	Motion, routes and position	go to (mover / destination). Does not guarantee arrival. Destination is already in the slot.				Khwarshi (Kwantlada dialect) mek'a · Related · mekanwa station
-kuwo	R	-	Motion, routes and position	come from (object / source location). Marks the source. Does not require current movement.				—
-fudo	R	-	Motion, routes and position	be located at (object or instance / location). Only asserts position. Also used for event location.				Related · kamanfudo lie down, feganfudo on the surface of
-buyo	R	-	Motion, routes and position	above (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.				—
-gide	R	-	Motion, routes and position	below (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.				Related · tumungide plant root, gidenlowe subway
-luwa	R	-	Motion, routes and position	near (object A / object B). Distance is below the context standard. Not a logical negation of far.				Related · lelinluwa neighbor
-kamu	R	-	Motion, routes and position	inside (object / container). Has internal location. Distinguishes from set member.				—
-lela	e>e>e>p	-	Motion, routes and position	move (agent / object / destination). Involves displacement, arrival not guaranteed. Use separate path for destination.				Chechen lela
-haye	R	-	Motion, routes and position	leave (mover / source). Has departed. Does not specify destination.				Cofán haye
-bogi	R	-	Motion, routes and position	approach (mover / destination). Has a perspective towards a reference point, arrival not guaranteed. Does not automatically take speaker's position.				—
-fula	N	-	Motion, routes and position	fly (flyer). Arrival not guaranteed. Aircraft type specified separately.				English fly (aɪ→a, insert u) · Related · fulanye pilot · Compare fuli bird
-satu	R	-	Motion, routes and position	climb (climber / object climbed). Summit not guaranteed. Target apex specified separately.				Related · satunya ladder
-taka	N	-	Motion, routes and position	fall (falling object). Involves non-supportive descent. Does not require touching ground.				Maori taka
-kila	N	-	Motion, routes and position	arrive (arriver). Endpoint in the context of arrival. Lomo supplements explicit destination.				Chatino (Zacatepec variety) kila
-baya	N	-	Motion, routes and position	travel (traveler). Round trip not required. Separated from professional guide.				—
-hehi	R	-	Motion, routes and position	enter (mover / target area). Crosses into an interior. Not necessarily staying there permanently.				Siona hehi · Related · labonhehi infected
-dape	N	-	Motion, routes and position	path. A small path that can be walked along, distinguished from abstract path role.				—
-deyu	R	-	Motion, routes and position	in front of (object / reference). According to the designated direction.				—
-laso	R	-	Motion, routes and position	behind (object / reference). According to the designated direction.				—
-late	e>e>e>p	-	Motion, routes and position	between (object / endpoint A / endpoint B). The two endpoints can be swapped under the same reference. Not necessarily the midpoint.				—
-kehu	N	-	Motion, routes and position	center. The central area determined by a conventional standard.				—
-fega	N	-	Motion, routes and position	surface. The outer area of an object.				—
-piko	N	-	Motion, routes and position	top. The upper part of an object, distinguished from above an object.				Hawaiian piko
-kapa	N	-	Motion, routes and position	boundary. The border of a separating area.				Hawaiian kapa
-suye	R	-	Motion, routes and position	to the left of (object / reference). According to the designated observation viewpoint.				—
-mele	R	-	Motion, routes and position	to the right of (object / reference). According to the designated observation viewpoint.				—
-legi	R	-	Motion, routes and position	outside (object / reference). Located outside the boundary. The boundary point is not necessarily outside.				—
-fofa	R	-	Motion, routes and position	surround (surrounder / central object). Forms a surrounding layout. Indicates position, does not require movement.				Two f sounds around a round o
-tewi	N	-	Motion, routes and position	direction. A category of spatial direction, distinguished from position and movement.				Related · tewinbopo face up, tewinpati face down
-pasa	N	-	Motion, routes and position	float (floating object). Remains suspended in a medium. Medium specified separately.				Tuyuca pa'sa
-liki	N	-	Motion, routes and position	wander (roamer). Does not require a definite endpoint. Distinguished from traveling by route.				—
-hake	N	-	Motion, routes and position	crawl (crawler). Does not require climbing onto an object. Distinguished from climbing.				—
-mile	N	-	Motion, routes and position	jump (jumper). Spring up. Does not require overcoming an obstacle.				—
-dema	N	-	Motion, routes and position	slide (slider). Not guaranteeing loss of control. Different from tripping.				—
-sepa	N	-	Motion, routes and position	trip (experiencer). Fall due to imbalance from obstruction. Different from a simple trip.				—
-puhi	N	-	Motion, routes and position	drown (experiencer). Have breathing obstructed due to immersion, does not imply death. Different from falling into water.				—
-fesi	N	-	Motion, routes and position	choke (experiencer). State of obstruction. Does not imply death.				The hiss of obstructed breathing, Mandarin sī 嘶
-sosa	N	-	Motion, routes and position	tremble (experiencer). Body shaking. Not limited to cold.				Teeth chattering, Mandarin duōsuo 哆嗦
-musu	N	-	Motion, routes and position	speak softly (speaker). For the content of the same utterance use fohi with lume.				Rotuman musu
-loyu	N	-	Motion, routes and position	scream (vocalizer). Emit a shrill cry, not specifying object.				—
-piwa	N	-	Motion, routes and position	whistle (whistler). Does not require transmitting a signal. Separate from making sound with a whistle.				Thai phǐw (2) (pʰ→p, append a)
-mete	N	-	Motion, routes and position	sneeze (experiencer). Have a sneeze. Does not require illness.				—
-gilo	N	-	Motion, routes and position	vomit (experiencer). Actual vomiting. Distinguishing from feeling nauseous.				—
-duse	N	-	Motion, routes and position	yawn (experiencer). Have a yawn. Does not guarantee drowsiness.				—
-tewinbopo	N	-	Motion, routes and position	face up (direction). Facing a higher direction, does not require movement.				tewi direction + bopo rise
-tewinpati	N	-	Motion, routes and position	face down (direction). Facing a lower direction, does not require movement.				tewi direction + pati descend
-tewinmeka	R	-	Motion, routes and position	face toward (directional object / goal). Does not require arrival or movement.				tewi direction + meka go to
-kapansegi	N	-	Motion, routes and position	end (terminus). The end of a linear or extended object.				kapa boundary + segi side
-lasonsegi	N	-	Motion, routes and position	back side (surface). The side of an object facing backward, different from the back of a body.				laso behind + segi side
-suwinloyo	N	-	Motion, routes and position	piece (part). A separable or discernible part from a whole, does not require being a functional component.				suwi part of + loyo object
-feganfudo	R	-	Motion, routes and position	on the surface of (object / support). Touching its surface, does not require being located above it.				fega surface + fudo be located at
-pikonfudo	R	-	Motion, routes and position	on top of (object / support). Located on the top and touching, different from just above.				piko top + fudo be located at
-seginfudo	R	-	Motion, routes and position	to one side of (object / reference). Along one side of it, does not require contact.				segi side + fudo be located at
+diye	R	-	Motion, routes and position	visit (visitor / place visited). Actually visits. Does not substitute for planning to go.						—
+meka	R	-	Motion, routes and position	go to (mover / destination). Does not guarantee arrival. Destination is already in the slot.						Khwarshi (Kwantlada dialect) mek'a · Related · mekanwa station
+kuwo	R	-	Motion, routes and position	come from (object / source location). Marks the source. Does not require current movement.						—
+fudo	R	-	Motion, routes and position	be located at (object or instance / location). Only asserts position. Also used for event location.						Related · kamanfudo lie down, feganfudo on the surface of
+buyo	R	-	Motion, routes and position	above (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.						—
+gide	R	-	Motion, routes and position	below (located object / reference object). Positions along the designated vertical axis, does not guarantee contact.						Related · tumungide plant root, gidenlowe subway
+luwa	R	-	Motion, routes and position	near (object A / object B). Distance is below the context standard. Not a logical negation of far.						Related · lelinluwa neighbor
+kamu	R	-	Motion, routes and position	inside (object / container). Has internal location. Distinguishes from set member.						—
+lela	e>e>e>p	-	Motion, routes and position	move (agent / object / destination). Involves displacement, arrival not guaranteed. Use separate path for destination.						Chechen lela
+haye	R	-	Motion, routes and position	leave (mover / source). Has departed. Does not specify destination.						Cofán haye
+bogi	R	-	Motion, routes and position	approach (mover / destination). Has a perspective towards a reference point, arrival not guaranteed. Does not automatically take speaker's position.						—
+fula	N	-	Motion, routes and position	fly (flyer). Arrival not guaranteed. Aircraft type specified separately.						English fly (aɪ→a, insert u) · Related · fulanye pilot · Compare fuli bird
+satu	R	-	Motion, routes and position	climb (climber / object climbed). Summit not guaranteed. Target apex specified separately.						Related · satunya ladder
+taka	N	-	Motion, routes and position	fall (falling object). Involves non-supportive descent. Does not require touching ground.						Maori taka
+kila	N	-	Motion, routes and position	arrive (arriver). Endpoint in the context of arrival. Lomo supplements explicit destination.						Chatino (Zacatepec variety) kila
+baya	N	-	Motion, routes and position	travel (traveler). Round trip not required. Separated from professional guide.						—
+hehi	R	-	Motion, routes and position	enter (mover / target area). Crosses into an interior. Not necessarily staying there permanently.						Siona hehi · Related · labonhehi infected
+dape	N	-	Motion, routes and position	path. A small path that can be walked along, distinguished from abstract path role.						—
+deyu	R	-	Motion, routes and position	in front of (object / reference). According to the designated direction.						—
+laso	R	-	Motion, routes and position	behind (object / reference). According to the designated direction.						—
+late	e>e>e>p	-	Motion, routes and position	between (object / endpoint A / endpoint B). The two endpoints can be swapped under the same reference. Not necessarily the midpoint.						—
+kehu	N	-	Motion, routes and position	center. The central area determined by a conventional standard.						—
+fega	N	-	Motion, routes and position	surface. The outer area of an object.						—
+piko	N	-	Motion, routes and position	top. The upper part of an object, distinguished from above an object.						Hawaiian piko
+kapa	N	-	Motion, routes and position	boundary. The border of a separating area.						Hawaiian kapa
+suye	R	-	Motion, routes and position	to the left of (object / reference). According to the designated observation viewpoint.						—
+mele	R	-	Motion, routes and position	to the right of (object / reference). According to the designated observation viewpoint.						—
+legi	R	-	Motion, routes and position	outside (object / reference). Located outside the boundary. The boundary point is not necessarily outside.						—
+fofa	R	-	Motion, routes and position	surround (surrounder / central object). Forms a surrounding layout. Indicates position, does not require movement.						Two f sounds around a round o
+tewi	N	-	Motion, routes and position	direction. A category of spatial direction, distinguished from position and movement.						Related · tewinbopo face up, tewinpati face down
+pasa	N	-	Motion, routes and position	float (floating object). Remains suspended in a medium. Medium specified separately.						Tuyuca pa'sa
+liki	N	-	Motion, routes and position	wander (roamer). Does not require a definite endpoint. Distinguished from traveling by route.						—
+hake	N	-	Motion, routes and position	crawl (crawler). Does not require climbing onto an object. Distinguished from climbing.						—
+mile	N	-	Motion, routes and position	jump (jumper). Spring up. Does not require overcoming an obstacle.						—
+dema	N	-	Motion, routes and position	slide (slider). Not guaranteeing loss of control. Different from tripping.						—
+sepa	N	-	Motion, routes and position	trip (experiencer). Fall due to imbalance from obstruction. Different from a simple trip.						—
+puhi	N	-	Motion, routes and position	drown (experiencer). Have breathing obstructed due to immersion, does not imply death. Different from falling into water.						—
+fesi	N	-	Motion, routes and position	choke (experiencer). State of obstruction. Does not imply death.						The hiss of obstructed breathing, Mandarin sī 嘶
+sosa	N	-	Motion, routes and position	tremble (experiencer). Body shaking. Not limited to cold.						Teeth chattering, Mandarin duōsuo 哆嗦
+musu	N	-	Motion, routes and position	speak softly (speaker). For the content of the same utterance use fohi with lume.						Rotuman musu
+loyu	N	-	Motion, routes and position	scream (vocalizer). Emit a shrill cry, not specifying object.						—
+piwa	N	-	Motion, routes and position	whistle (whistler). Does not require transmitting a signal. Separate from making sound with a whistle.						Thai phǐw (2) (pʰ→p, append a)
+mete	N	-	Motion, routes and position	sneeze (experiencer). Have a sneeze. Does not require illness.						—
+gilo	N	-	Motion, routes and position	vomit (experiencer). Actual vomiting. Distinguishing from feeling nauseous.						—
+duse	N	-	Motion, routes and position	yawn (experiencer). Have a yawn. Does not guarantee drowsiness.						—
+tewinbopo	N	-	Motion, routes and position	face up (direction). Facing a higher direction, does not require movement.						tewi direction + bopo rise
+tewinpati	N	-	Motion, routes and position	face down (direction). Facing a lower direction, does not require movement.						tewi direction + pati descend
+tewinmeka	R	-	Motion, routes and position	face toward (directional object / goal). Does not require arrival or movement.						tewi direction + meka go to
+kapansegi	N	-	Motion, routes and position	end (terminus). The end of a linear or extended object.						kapa boundary + segi side
+lasonsegi	N	-	Motion, routes and position	back side (surface). The side of an object facing backward, different from the back of a body.						laso behind + segi side
+suwinloyo	N	-	Motion, routes and position	piece (part). A separable or discernible part from a whole, does not require being a functional component.						suwi part of + loyo object
+feganfudo	R	-	Motion, routes and position	on the surface of (object / support). Touching its surface, does not require being located above it.						fega surface + fudo be located at
+pikonfudo	R	-	Motion, routes and position	on top of (object / support). Located on the top and touching, different from just above.						piko top + fudo be located at
+seginfudo	R	-	Motion, routes and position	to one side of (object / reference). Along one side of it, does not require contact.						segi side + fudo be located at
 ~~~
 
 ### B.39　The body（52）
 
 ~~~text
-laga	N	-	The body	body (body). The entire biological body, not including text or organ meaning.				Hinuq laga
-poli	N	-	The body	hand (hand). The distal end of the upper limb, not including the forearm.				Related · polinwe mobile phone, polinya computer mouse
-kaki	N	-	The body	foot				Indonesian kaki · Related · kakinmubu toe
-mipo	N	-	The body	head				—
-fasa	N	-	The body	face (face). The facial area of the head, different from cheek.				English face
-kaku	N	-	The body	cheek				Yavitero kaku
-mata	N	-	The body	eye				Tongan mata · Hawaiian maka (k→t)
-mimi	N	-	The body	ear				Japanese mimi
-midi	N	-	The body	nose				—
-buka	N	-	The body	mouth				Saramaccan búka · Spanish boca, transcribed boka (o→u)
-buya	N	-	The body	blood				Forest Enets buja
-buyandisi	N	-	The body	blood vessel, a channel for blood in the body				buya blood + disi tube
-lafo	N	-	The body	artery, a vessel carrying blood away from the heart				Compare lufo vein
-lufo	N	-	The body	vein, a vessel returning blood to the heart regardless of color				—
-fala	N	-	The body	bone				Iraqw fara (ɾ→l)
-lasi	N	-	The body	tongue				Kunza lasi
-moyo	N	-	The body	heart				Swahili moyo
-kimo	N	-	The body	liver				Japanese kimo
-hota	N	-	The body	stomach, the digestive organ. Compare toma abdomen.				—
-teko	N	-	The body	lung				—
-mape	N	-	The body	kidney				Rapa Nui māpē
-talu	N	-	The body	leg				—
-kuwe	N	-	The body	neck				—
-golu	N	-	The body	throat				Persian golu · Italian gola (a→u)
-hisa	N	-	The body	knee				Japanese hiza (z→s)
-keme	N	-	The body	tooth				Tocharian B keme
-meye	N	-	The body	brain				Bashkir meje
-dada	N	-	The body	chest				Indonesian dada
-dosa	N	-	The body	back, the rear of the torso, distinct from the direction behind				Romanian dos (append a)
-toma	N	-	The body	abdomen				Yaqui toma
-lalu	N	-	The body	waist				Lak laˁlu
-soke	N	-	The body	arm				Kunza soke
-peha	N	-	The body	skin				Maori peha
-goba	N	-	The body	wrist				—
-mubu	N	-	The body	digit, one finger or toe				Related · polinmubu finger, kakinmubu toe
-polinmubu	N	-	The body	finger (thumb / included)				poli hand + mubu digit of a limb
-kakinmubu	N	-	The body	toe (big toe / included)				kaki foot + mubu digit of a limb
-lula	N	-	The body	thumb (hand's big finger, distinct from big toe)				—
-moge	N	-	The body	ankle				—
-laya	N	-	The body	shoulder				Gurindji laja
-hayo	N	-	The body	elbow				Bezhta hāyo
-simi	N	-	The body	lip				Karata (Tokitin dialect) simi
-kawi	N	-	The body	tears				—
-limu	N	-	The body	sweat				—
-lale	N	-	The body	wound (area of damage, distinct from injury event)				—
-dafo	N	-	The body	palm				—
-suwa	N	-	The body	muscle				—
-hipu	N	-	The body	hip				English hip (ɪ→i, add u)
-tume	N	-	The body	spine				—
-kiba	N	-	The body	jaw				—
-komu	N	-	The body	nerve				—
-bugi	N	-	The body	fur				Chamalal bugi
+laga	N	-	The body	body (body). The entire biological body, not including text or organ meaning.						Hinuq laga
+poli	N	-	The body	hand (hand). The distal end of the upper limb, not including the forearm.						Related · polinwe mobile phone, polinya computer mouse
+kaki	N	-	The body	foot						Indonesian kaki · Related · kakinmubu toe
+mipo	N	-	The body	head						—
+fasa	N	-	The body	face (face). The facial area of the head, different from cheek.						English face
+kaku	N	-	The body	cheek						Yavitero kaku
+mata	N	-	The body	eye						Tongan mata · Hawaiian maka (k→t)
+mimi	N	-	The body	ear						Japanese mimi
+midi	N	-	The body	nose						—
+buka	N	-	The body	mouth						Saramaccan búka · Spanish boca, transcribed boka (o→u)
+buya	N	-	The body	blood						Forest Enets buja
+buyandisi	N	-	The body	blood vessel, a channel for blood in the body						buya blood + disi tube
+lafo	N	-	The body	artery, a vessel carrying blood away from the heart						Compare lufo vein
+lufo	N	-	The body	vein, a vessel returning blood to the heart regardless of color						—
+fala	N	-	The body	bone						Iraqw fara (ɾ→l)
+lasi	N	-	The body	tongue						Kunza lasi
+moyo	N	-	The body	heart						Swahili moyo
+kimo	N	-	The body	liver						Japanese kimo
+hota	N	-	The body	stomach, the digestive organ. Compare toma abdomen.						—
+teko	N	-	The body	lung						—
+mape	N	-	The body	kidney						Rapa Nui māpē
+talu	N	-	The body	leg						—
+kuwe	N	-	The body	neck						—
+golu	N	-	The body	throat						Persian golu · Italian gola (a→u)
+hisa	N	-	The body	knee						Japanese hiza (z→s)
+keme	N	-	The body	tooth						Tocharian B keme
+meye	N	-	The body	brain						Bashkir meje
+dada	N	-	The body	chest						Indonesian dada
+dosa	N	-	The body	back, the rear of the torso, distinct from the direction behind						Romanian dos (append a)
+toma	N	-	The body	abdomen						Yaqui toma
+lalu	N	-	The body	waist						Lak laˁlu
+soke	N	-	The body	arm						Kunza soke
+peha	N	-	The body	skin						Maori peha
+goba	N	-	The body	wrist						—
+mubu	N	-	The body	digit, one finger or toe						Related · polinmubu finger, kakinmubu toe
+polinmubu	N	-	The body	finger (thumb / included)						poli hand + mubu digit of a limb
+kakinmubu	N	-	The body	toe (big toe / included)						kaki foot + mubu digit of a limb
+lula	N	-	The body	thumb (hand's big finger, distinct from big toe)						—
+moge	N	-	The body	ankle						—
+laya	N	-	The body	shoulder						Gurindji laja
+hayo	N	-	The body	elbow						Bezhta hāyo
+simi	N	-	The body	lip						Karata (Tokitin dialect) simi
+kawi	N	-	The body	tears						—
+limu	N	-	The body	sweat						—
+lale	N	-	The body	wound (area of damage, distinct from injury event)						—
+dafo	N	-	The body	palm						—
+suwa	N	-	The body	muscle						—
+hipu	N	-	The body	hip						English hip (ɪ→i, add u)
+tume	N	-	The body	spine						—
+kiba	N	-	The body	jaw						—
+komu	N	-	The body	nerve						—
+bugi	N	-	The body	fur						Chamalal bugi
 ~~~
 
 ### B.40　Time and cycles（21）
 
 ~~~text
-guyo	N	-	Time and cycles	day (day / night cycle or calendar day object, boundary set by model convention)				Related · giwinguyo birthday, guyondudo date
-hali	N	-	Time and cycles	daytime (local daytime period, not including the entire day / night cycle)				Indonesian hari (r→l) · Compare kose night
-kose	N	-	Time and cycles	night (local nighttime period)				Cofán kose
-pagi	N	-	Time and cycles	morning (period earlier in the day)				Indonesian pagi
-fulo	N	-	Time and cycles	noon (noon determined by local convention)				Related · fulonmesi afternoon, fulonbahu lunch
-mesi	N	-	Time and cycles	evening (period between day and night)				Related · fulonmesi afternoon, mesinbahu dinner
-liwi	N	-	Time and cycles	week (calendar week, distinct from any continuous seven days)				li in Mandarin lǐbài and w in English week
-sipu	N	-	Time and cycles	month (calendar month, distinct from moon file)				sipu month, pulu year. Both end in u
-pulu	N	-	Time and cycles	year (year object in calendar, does not represent an arbitrary year duration)				The last beat of sipu month starts pulu year
-towo	N	-	Time and cycles	season (discernible period in local annual cycle, does not require four seasons system)				—
-faya	N	-	Time and cycles	spring (spring in local seasonal system, does not predetermine months)				Mandarin fāyá 发芽, sprout in spring
-leto	N	-	Time and cycles	summer, / Local seasonal system's summer, no preset month				Serbo-Croatian leto
-fowo	N	-	Time and cycles	autumn, / Local seasonal system's autumn, no preset month				faya spring and fowo autumn start with f
-dibu	N	-	Time and cycles	winter, / Local seasonal system's winter, no preset snow				—
-lomunseda	N	-	Time and cycles	hour, / A period of time lasting one hour. Duration value uses dili.				lomu clock + seda duration
-fulonmesi	N	-	Time and cycles	afternoon, / A period of time from noon until before evening.				fulo noon + mesi evening
-guyondudo	N	-	Time and cycles	date, / Value identifying a day in a calendar.				guyo day + dudo marker
-tilanseda	N	-	Time and cycles	moment, / A very short period of time.				tila small + seda duration
-meyunseda	N	-	Time and cycles	last a long time (example), / Measured by the usual time for this type of event.				meyu long + seda duration
-potonseda	N	-	Time and cycles	last a short time (example), / Relative to the time scale in the context.				poto short + seda duration
-sedanlama	N	-	Time and cycles	period, / A period of time between a start and end, not referring to a specific point within it.				seda duration + lama time interval
+guyo	N	-	Time and cycles	day (day / night cycle or calendar day object, boundary set by model convention)						Related · giwinguyo birthday, guyondudo date
+hali	N	-	Time and cycles	daytime (local daytime period, not including the entire day / night cycle)						Indonesian hari (r→l) · Compare kose night
+kose	N	-	Time and cycles	night (local nighttime period)						Cofán kose
+pagi	N	-	Time and cycles	morning (period earlier in the day)						Indonesian pagi
+fulo	N	-	Time and cycles	noon (noon determined by local convention)						Related · fulonmesi afternoon, fulonbahu lunch
+mesi	N	-	Time and cycles	evening (period between day and night)						Related · fulonmesi afternoon, mesinbahu dinner
+liwi	N	-	Time and cycles	week (calendar week, distinct from any continuous seven days)						li in Mandarin lǐbài and w in English week
+sipu	N	-	Time and cycles	month (calendar month, distinct from moon file)						sipu month, pulu year. Both end in u
+pulu	N	-	Time and cycles	year (year object in calendar, does not represent an arbitrary year duration)						The last beat of sipu month starts pulu year
+towo	N	-	Time and cycles	season (discernible period in local annual cycle, does not require four seasons system)						—
+faya	N	-	Time and cycles	spring (spring in local seasonal system, does not predetermine months)						Mandarin fāyá 发芽, sprout in spring
+leto	N	-	Time and cycles	summer, / Local seasonal system's summer, no preset month						Serbo-Croatian leto
+fowo	N	-	Time and cycles	autumn, / Local seasonal system's autumn, no preset month						faya spring and fowo autumn start with f
+dibu	N	-	Time and cycles	winter, / Local seasonal system's winter, no preset snow						—
+lomunseda	N	-	Time and cycles	hour, / A period of time lasting one hour. Duration value uses dili.						lomu clock + seda duration
+fulonmesi	N	-	Time and cycles	afternoon, / A period of time from noon until before evening.						fulo noon + mesi evening
+guyondudo	N	-	Time and cycles	date, / Value identifying a day in a calendar.						guyo day + dudo marker
+tilanseda	N	-	Time and cycles	moment, / A very short period of time.						tila small + seda duration
+meyunseda	N	-	Time and cycles	last a long time (example), / Measured by the usual time for this type of event.						meyu long + seda duration
+potonseda	N	-	Time and cycles	last a short time (example), / Relative to the time scale in the context.						poto short + seda duration
+sedanlama	N	-	Time and cycles	period, / A period of time between a start and end, not referring to a specific point within it.						seda duration + lama time interval
 ~~~
 
 ### B.41　Actions and changes（92）
 
 ~~~text
-paho	R	-	Actions and changes	touch (contactee / object contacted). Contact has occurred. Does not require intention or perception.				—
-sika	R	-	Actions and changes	hold (gripper / object held). Sustained control. Does not guarantee ownership.				Swahili -shika (ʃ→s)
-tuku	e>e>e>p	-	Actions and changes	put (placer / object placed / target location). Placed in position. Does not require permanent staying in place.				Tongan tuku
-tawa	R	-	Actions and changes	take (taker / item). Actively gaining control. Does not guarantee ownership.				Swahili -twaa (insert a)
-maba	e>e>e>p	-	Actions and changes	bring (bringer / object brought / destination). Arriving at the destination. Different from hiki with direction.				Related · mabanbahu delivered meal, mabankila deliver
-duwa	N	-	Actions and changes	change (thing changed). Undergoing change, direction unspecified. Target nature must be specified separately.				Aché duwa
-laki	R	-	Actions and changes	acquire a status (subject / new identity or state object). Obtaining a referable identity or state. Nature change uses lakingohu, acquiring object uses lasa.				Acquire a new state, lakingohu become
-koho	R	-	Actions and changes	select (selector / option selected). Making an actual choice. The set of alternatives is stated separately.				Hawaiian koho
-pela	R	-	Actions and changes	release (releaser / originally controlled object). Actively ceasing control. Not equal to losing ownership.				—
-tebu	R	-	Actions and changes	kick (kicker / object kicked). Requiring foot contact with an object. Kicking towards a target but not touching is stated separately.				Kazakh tebu
-hasa	N	-	Actions and changes	breathe (breather). Does not require one complete cycle. One inhalation or exhalation must be stated separately.				An open-mouthed ha and a hiss of indrawn breath
-fedi	R	-	Actions and changes	play (participant / game). Does not guarantee ending. If the game is not specified, silo can be filled.				—
-pehi	R	-	Actions and changes	kill (killer / deceased). Death is established. Cause of death does not automatically equal intentional killing.				Marquesan pehi
-kewa	N	-	Actions and changes	fight (combatant). Does not guarantee winning. Opponent is different from companion.				Mapudungun kewa
-hika	R	-	Actions and changes	hit (striker or object hit / target). Must hit. Does not require intention.				Modern Hebrew hika
-layu	R	-	Actions and changes	hunt (hunter / prey target). Does not guarantee capture. Concept item usable for species not yet found.				—
-mobo	R	-	Actions and changes	push (pusher / pushed object). Does not guarantee displacement. Direction can add keba.				Aché mobo
-kusu	R	-	Actions and changes	wash (washer / object to be washed). Does not guarantee cleanliness. Result can add safu.				Wayampi -kusu
-futa	R	-	Actions and changes	wipe (wiper / surface or object). Does not guarantee stain removal. Removed item does not occupy the second slot.				Swahili -futa
-tihi	R	-	Actions and changes	pull (puller / object to be pulled). Does not guarantee displacement. Tool is not preset.				—
-folo	R	-	Actions and changes	keep safe (keeper / object kept). Assumes custody. Does not imply all items.				Related · ludanfolo trust, filanfolo save
-liti	R	-	Actions and changes	pour (pourer / substance to be poured). Substance is poured out, no requirement for a full container. Target uses lomo.				Serbo-Croatian liti
-muhi	R	-	Actions and changes	lose (loser / original object). Original relationship terminates. No requirement to know the whereabouts.				—
-bita	R	-	Actions and changes	strike (striker / object struck). Active striking occurs, does not guarantee injury. Distinguishes hitting from the process of beating.				English biːt (iː→i, add a)
-lulu	N	-	Actions and changes	shake (shaker / object to be shaken). Reciprocating motion. To make shake can be used as causative.				Tongan lulu
-sele	R	-	Actions and changes	tie (tier / object to be tied). Forms restraint or connection. Rope tool adds fubu.				Seychelles Creole sele
-kuli	N	-	Actions and changes	flow (flow animal). Flow occurs. Does not guarantee reaching the end point.				Basque 'kuri (r→l)
-fifu	R	-	Actions and changes	rescue (rescuer / object to be rescued). Does not guarantee escape. Profession and single rescue are separate.				—
-kego	R	-	Actions and changes	mix (mixer / overall material). Mixing begins, no requirement for uniformity. Mixture uses medo.				Chechen kēgo
-mehu	N	-	Actions and changes	burn (burning object). Burning occurs. Does not guarantee complete burning.				—
-domu	R	-	Actions and changes	hurt (harmer / victim). Suffers damage. Scope is broader than object damage.				—
-fema	R	-	Actions and changes	protect (protector / object to be protected). Has defense, does not guarantee immunity from damage. General protection.				Related · femanhife care for, femansefu insurance
-mawa	R	-	Actions and changes	hang (hanger / object to be hung). Puts the object in a suspended state. Hanging location is stated separately.				—
-liko	R	-	Actions and changes	break (breaker / object to be broken). Structure fractures. Not limited to complete destruction.				—
-lasa	R	-	Actions and changes	obtain (obainer / object obtained). Acquisition is established, source is open. Includes non-transfer methods.				Khwarshi lasa
-kuya	R	-	Actions and changes	catch (catcher / object caught). Gains control. Does not guarantee long-term possession.				—
-lipu	R	-	Actions and changes	steal (thief / object stolen). Takes without permission. Original owner is stated separately.				—
-suba	R	-	Actions and changes	attack (attacker / attack target). Does not guarantee hitting. Distinguishes from causing harm.				—
-fiwe	R	-	Actions and changes	win (winner / competition). Victory established. Opponent does not occupy second place.				—
-lofe	R	-	Actions and changes	wear (wearer / clothing). In a state of wearing. Entering this state is described elsewhere.				—
-pohe	R	-	Actions and changes	create (creator / created thing). Requires beginning to exist. Differs from making process. Can create organizations.				Related · wenpohe generate, hubanpohe register
-bafi	N	-	Actions and changes	turn (rotating object). Undergoes rotation. Does not require rolling displacement.				—
-tega	R	-	Actions and changes	sew (sewer / sewn object). Processes clothing or parts. Does not guarantee completion.				Ingush tega
-meya	R	-	Actions and changes	lift (raiser / raised object). The raised object moves upwards, including supporting action. Differs from arbitrary upward movement.				—
-tamo	R	-	Actions and changes	press (presser / pressed object). Does not guarantee deformation. Differs from sliding.				—
-hasu	R	-	Actions and changes	cover (coverer / covered object). Forms a covering. Does not guarantee complete coverage.				Kannada haːsu (aː→a)
-kihi	e>e>e>p	-	Actions and changes	connect (connector / endpoint A / endpoint B). A connection has been formed. The two endpoints are parallel. Direction is described elsewhere.				Related · katankihi consonant, kihinbola tennis
-sape	R	-	Actions and changes	prevent (preventer / intended event). The intended event did not happen. Use the event description or kahe content. Do not extract the unhappened instance.				Related · hubansape block, doyensape traffic jam
-deto	R	-	Actions and changes	rub (rubber / rubbed object). Does not guarantee surface change. Add contact medium separately.				—
-sopi	R	-	Actions and changes	twist (operator / twisted object). Applies twisting. Does not guarantee breakage. Not limited by rotation angle.				—
-semu	R	-	Actions and changes	count (counter / object set to be counted). Performs counting. Does not directly return a cardinal number.				—
-sama	e>e>e>p	-	Actions and changes	compare (comparator / object A / object B). Performs comparison. Does not deduce any size or order.				English same
-muso	R	-	Actions and changes	control (manipulator / controlled object). Has an operation behavior. Does not guarantee expected result. Differs from mere use.				—
-hama	R	-	Actions and changes	damage (damager / object). Integrity or function is damaged. Does not necessarily break.				English harm (ɑː→a, add a)
-lebe	R	-	Actions and changes	mean (expression / meaning object). Has this meaning in context. Does not deduce that what is stated is true.				—
-fiha	e>e>e>p	-	Actions and changes	explain (explainer / explanation content / audience). Explanation is established. Does not guarantee understanding. Proposition restatement uses somo.				Related · fihanya example, heyanfiha prove
-paga	e>e>e>p	-	Actions and changes	pay (payer / paid amount / recipient). Payment is established. Does not guarantee full settlement. Price is described elsewhere.				Yavitero paga · Recall English pay
-fidu	R	-	Actions and changes	decide (decider / matter). A decision is reached. Does not guarantee execution.				—
-foba	R	-	Actions and changes	lead (leader / led object). Does not guarantee arrival. The destination is described elsewhere.				—
-sata	R	-	Actions and changes	reside (resident / residence). Having a living place, no requirement for current presence. Different from a temporary stay.				Romanian sta (insert a) · Related · satanyo apartment
-sige	R	-	Actions and changes	follow (follower / object followed). No guarantee of catching up. Route is stated separately.				Otomi sige
-fahi	R	-	Actions and changes	separate (separator / whole or group to be separated). At least partial separation. Output of each part is stated separately.				Tongan fahi
-bopo	N	-	Actions and changes	rise (ascending object). Increase in altitude. No requirement for a lifter.				English pop up
-pati	N	-	Actions and changes	descend (descending object). Decrease in altitude. Not limited to free fall.				Colorado paʰ'ti-
-fumu	N	-	Actions and changes	explode (exploding object). Explosion occurs. No guarantee of target damage.				—
-suki	R	-	Actions and changes	pick up (picker / picked object). Picking up from original location. Not equal to acquiring ownership.				—
-hufi	R	-	Actions and changes	hug (hugger / huggable object). No guarantee of reciprocal hug. Not automatically exchanged.				Otomi hu̲fi
-lahe	R	-	Actions and changes	refuse (refuser / offered object). Refusing this reception. Not acquired if not offered later.				—
-gela	R	-	Actions and changes	swallow (swallower / swallowed object). Swallowing is established. Not limited to food.				Bengali ɡela
-lehu	R	-	Actions and changes	squeeze (presser / squeezed object). No guarantee of something being squeezed out. Output object is stated separately.				—
-tudu	N	-	Actions and changes	hurry (actor). Has urgency, no guarantee of fast speed. Different from mabi.				Páez tudu-
-fusi	R	-	Actions and changes	flee (escapee / source location). Leaving the source, no guarantee of final safety. Compared to haye, includes motive of evasion.				Saramaccan fusí
-hole	R	-	Actions and changes	chase (chaser / chased object). No guarantee of catching up. Different from follow.				Yuwana hole
-mame	R	-	Actions and changes	defend (defender / object defended). Taking defensive action against a threat, no guarantee of holding.				—
-mofa	R	-	Actions and changes	imitate (imitator / prototype). No guarantee of realism. Copying finished product uses hafo.				Mandarin 模仿 (drop final ŋ)
-toki	N	-	Actions and changes	dive (diver). Entering underwater. No requirement for long stay.				—
-seso	R	-	Actions and changes	weave (weaver / fabric). Quantify unfinished fabric inside the progressive. Use misu for the yarn.				—
-dali	R	-	Actions and changes	bake (baker / heat-exposed ingredient). Implementing baking, no guarantee of being fully cooked. Different from general cooking.				Takia -dali
-tohe	N	-	Actions and changes	melt (melting object). Undergoing solid-liquid change. No requirement for complete melting.				—
-fuwi	N	-	Actions and changes	boil (boiling object). Undergoing boiling process. No requirement for drying out.				—
-sede	e>e>e>p	-	Actions and changes	lend (lender / lent object / borrower). Limited to successful handover and expected return. Permission to borrow does not necessarily mean delivery.				Seychelles Creole sede
-moha	R	-	Actions and changes	earn (earner / earned reward). Having acquired qualification for reward. No guarantee of account credit.				—
-muhu	e>e>e>p	-	Actions and changes	owe (debtor / debt / creditor). Unfulfilled obligation. Does not imply payment.				—
-miwo	e>e>e>p	-	Actions and changes	exchange (exchanger / other party / item given). This exchange is established, third item from first person perspective. The received item must be independently expressible.				—
-sasu	R	-	Actions and changes	employ (employer / employee). Employment relationship established. Does not guarantee paid wages.				Related · sasunye employer
-liha	R	-	Actions and changes	warn (warner / warned party). Does not guarantee compliance. Risk content stated separately.				—
-fati	R	-	Actions and changes	do (actor / object acted upon). Perform a certain action, without specifying method or result.				fa and t in English fact, something done
-fatinleso	N	-	Actions and changes	mistake. Action or result that does not meet the current goal or standard, does not imply malice.				fati do + leso bad
-pedonfati	R	-	Actions and changes	prepare (preparer / object prepared). Take action for subsequent use, does not require readiness.				pedo intend + fati do
-duwangohu	N	-	Actions and changes	situation. Something that actually happens or is established, including non-human events.				duwa change + gohu state
-lakingohu	N>e>p	-	Actions and changes	become (property / experiencer). Change from not having a property to having it, distinct from acquiring an object.				laki acquire a status + gohu state
-duwansehe	R	-	Actions and changes	happen to (event / subject). Does not presuppose damage or intent.				duwa change + sehe theme
+paho	R	-	Actions and changes	touch (contactee / object contacted). Contact has occurred. Does not require intention or perception.						—
+sika	R	-	Actions and changes	hold (gripper / object held). Sustained control. Does not guarantee ownership.						Swahili -shika (ʃ→s)
+tuku	e>e>e>p	-	Actions and changes	put (placer / object placed / target location). Placed in position. Does not require permanent staying in place.						Tongan tuku
+tawa	R	-	Actions and changes	take (taker / item). Actively gaining control. Does not guarantee ownership.						Swahili -twaa (insert a)
+maba	e>e>e>p	-	Actions and changes	bring (bringer / object brought / destination). Arriving at the destination. Different from hiki with direction.						Related · mabanbahu delivered meal, mabankila deliver
+duwa	N	-	Actions and changes	change (thing changed). Undergoing change, direction unspecified. Target nature must be specified separately.						Aché duwa
+laki	R	-	Actions and changes	acquire a status (subject / new identity or state object). Obtaining a referable identity or state. Nature change uses lakingohu, acquiring object uses lasa.						Acquire a new state, lakingohu become
+koho	R	-	Actions and changes	select (selector / option selected). Making an actual choice. The set of alternatives is stated separately.						Hawaiian koho
+pela	R	-	Actions and changes	release (releaser / originally controlled object). Actively ceasing control. Not equal to losing ownership.						—
+tebu	R	-	Actions and changes	kick (kicker / object kicked). Requiring foot contact with an object. Kicking towards a target but not touching is stated separately.						Kazakh tebu
+hasa	N	-	Actions and changes	breathe (breather). Does not require one complete cycle. One inhalation or exhalation must be stated separately.						An open-mouthed ha and a hiss of indrawn breath
+fedi	R	-	Actions and changes	play (participant / game). Does not guarantee ending. If the game is not specified, silo can be filled.						—
+pehi	R	-	Actions and changes	kill (killer / deceased). Death is established. Cause of death does not automatically equal intentional killing.						Marquesan pehi
+kewa	N	-	Actions and changes	fight (combatant). Does not guarantee winning. Opponent is different from companion.						Mapudungun kewa
+hika	R	-	Actions and changes	hit (striker or object hit / target). Must hit. Does not require intention.						Modern Hebrew hika
+layu	R	-	Actions and changes	hunt (hunter / prey target). Does not guarantee capture. Concept item usable for species not yet found.						—
+mobo	R	-	Actions and changes	push (pusher / pushed object). Does not guarantee displacement. Direction can add keba.						Aché mobo
+kusu	R	-	Actions and changes	wash (washer / object to be washed). Does not guarantee cleanliness. Result can add safu.						Wayampi -kusu
+futa	R	-	Actions and changes	wipe (wiper / surface or object). Does not guarantee stain removal. Removed item does not occupy the second slot.						Swahili -futa
+tihi	R	-	Actions and changes	pull (puller / object to be pulled). Does not guarantee displacement. Tool is not preset.						—
+folo	R	-	Actions and changes	keep safe (keeper / object kept). Assumes custody. Does not imply all items.						Related · ludanfolo trust, filanfolo save
+liti	R	-	Actions and changes	pour (pourer / substance to be poured). Substance is poured out, no requirement for a full container. Target uses lomo.						Serbo-Croatian liti
+muhi	R	-	Actions and changes	lose (loser / original object). Original relationship terminates. No requirement to know the whereabouts.						—
+bita	R	-	Actions and changes	strike (striker / object struck). Active striking occurs, does not guarantee injury. Distinguishes hitting from the process of beating.						English biːt (iː→i, add a)
+lulu	N	-	Actions and changes	shake (shaker / object to be shaken). Reciprocating motion. To make shake can be used as causative.						Tongan lulu
+sele	R	-	Actions and changes	tie (tier / object to be tied). Forms restraint or connection. Rope tool adds fubu.						Seychelles Creole sele
+kuli	N	-	Actions and changes	flow (flow animal). Flow occurs. Does not guarantee reaching the end point.						Basque 'kuri (r→l)
+fifu	R	-	Actions and changes	rescue (rescuer / object to be rescued). Does not guarantee escape. Profession and single rescue are separate.						—
+kego	R	-	Actions and changes	mix (mixer / overall material). Mixing begins, no requirement for uniformity. Mixture uses medo.						Chechen kēgo
+mehu	N	-	Actions and changes	burn (burning object). Burning occurs. Does not guarantee complete burning.						—
+domu	R	-	Actions and changes	hurt (harmer / victim). Suffers damage. Scope is broader than object damage.						—
+fema	R	-	Actions and changes	protect (protector / object to be protected). Has defense, does not guarantee immunity from damage. General protection.						Related · femanhife care for, femansefu insurance
+mawa	R	-	Actions and changes	hang (hanger / object to be hung). Puts the object in a suspended state. Hanging location is stated separately.						—
+liko	R	-	Actions and changes	break (breaker / object to be broken). Structure fractures. Not limited to complete destruction.						—
+lasa	R	-	Actions and changes	obtain (obainer / object obtained). Acquisition is established, source is open. Includes non-transfer methods.						Khwarshi lasa
+kuya	R	-	Actions and changes	catch (catcher / object caught). Gains control. Does not guarantee long-term possession.						—
+lipu	R	-	Actions and changes	steal (thief / object stolen). Takes without permission. Original owner is stated separately.						—
+suba	R	-	Actions and changes	attack (attacker / attack target). Does not guarantee hitting. Distinguishes from causing harm.						—
+fiwe	R	-	Actions and changes	win (winner / competition). Victory established. Opponent does not occupy second place.						—
+lofe	R	-	Actions and changes	wear (wearer / clothing). In a state of wearing. Entering this state is described elsewhere.						—
+pohe	R	-	Actions and changes	create (creator / created thing). Requires beginning to exist. Differs from making process. Can create organizations.						Related · wenpohe generate, hubanpohe register
+bafi	N	-	Actions and changes	turn (rotating object). Undergoes rotation. Does not require rolling displacement.						—
+tega	R	-	Actions and changes	sew (sewer / sewn object). Processes clothing or parts. Does not guarantee completion.						Ingush tega
+meya	R	-	Actions and changes	lift (raiser / raised object). The raised object moves upwards, including supporting action. Differs from arbitrary upward movement.						—
+tamo	R	-	Actions and changes	press (presser / pressed object). Does not guarantee deformation. Differs from sliding.						—
+hasu	R	-	Actions and changes	cover (coverer / covered object). Forms a covering. Does not guarantee complete coverage.						Kannada haːsu (aː→a)
+kihi	e>e>e>p	-	Actions and changes	connect (connector / endpoint A / endpoint B). A connection has been formed. The two endpoints are parallel. Direction is described elsewhere.						Related · katankihi consonant, kihinbola tennis
+sape	R	-	Actions and changes	prevent (preventer / intended event). The intended event did not happen. Use the event description or kahe content. Do not extract the unhappened instance.						Related · hubansape block, doyensape traffic jam
+deto	R	-	Actions and changes	rub (rubber / rubbed object). Does not guarantee surface change. Add contact medium separately.						—
+sopi	R	-	Actions and changes	twist (operator / twisted object). Applies twisting. Does not guarantee breakage. Not limited by rotation angle.						—
+semu	R	-	Actions and changes	count (counter / object set to be counted). Performs counting. Does not directly return a cardinal number.						—
+sama	e>e>e>p	-	Actions and changes	compare (comparator / object A / object B). Performs comparison. Does not deduce any size or order.						English same
+muso	R	-	Actions and changes	control (manipulator / controlled object). Has an operation behavior. Does not guarantee expected result. Differs from mere use.						—
+hama	R	-	Actions and changes	damage (damager / object). Integrity or function is damaged. Does not necessarily break.						English harm (ɑː→a, add a)
+lebe	R	-	Actions and changes	mean (expression / meaning object). Has this meaning in context. Does not deduce that what is stated is true.						—
+fiha	e>e>e>p	-	Actions and changes	explain (explainer / explanation content / audience). Explanation is established. Does not guarantee understanding. Proposition restatement uses somo.						Related · fihanya example, heyanfiha prove
+paga	e>e>e>p	-	Actions and changes	pay (payer / paid amount / recipient). Payment is established. Does not guarantee full settlement. Price is described elsewhere.						Yavitero paga · Recall English pay
+fidu	R	-	Actions and changes	decide (decider / matter). A decision is reached. Does not guarantee execution.						—
+foba	R	-	Actions and changes	lead (leader / led object). Does not guarantee arrival. The destination is described elsewhere.						—
+sata	R	-	Actions and changes	reside (resident / residence). Having a living place, no requirement for current presence. Different from a temporary stay.						Romanian sta (insert a) · Related · satanyo apartment
+sige	R	-	Actions and changes	follow (follower / object followed). No guarantee of catching up. Route is stated separately.						Otomi sige
+fahi	R	-	Actions and changes	separate (separator / whole or group to be separated). At least partial separation. Output of each part is stated separately.						Tongan fahi
+bopo	N	-	Actions and changes	rise (ascending object). Increase in altitude. No requirement for a lifter.						English pop up
+pati	N	-	Actions and changes	descend (descending object). Decrease in altitude. Not limited to free fall.						Colorado paʰ'ti-
+fumu	N	-	Actions and changes	explode (exploding object). Explosion occurs. No guarantee of target damage.						—
+suki	R	-	Actions and changes	pick up (picker / picked object). Picking up from original location. Not equal to acquiring ownership.						—
+hufi	R	-	Actions and changes	hug (hugger / huggable object). No guarantee of reciprocal hug. Not automatically exchanged.						Otomi hu̲fi
+lahe	R	-	Actions and changes	refuse (refuser / offered object). Refusing this reception. Not acquired if not offered later.						—
+gela	R	-	Actions and changes	swallow (swallower / swallowed object). Swallowing is established. Not limited to food.						Bengali ɡela
+lehu	R	-	Actions and changes	squeeze (presser / squeezed object). No guarantee of something being squeezed out. Output object is stated separately.						—
+tudu	N	-	Actions and changes	hurry (actor). Has urgency, no guarantee of fast speed. Different from mabi.						Páez tudu-
+fusi	R	-	Actions and changes	flee (escapee / source location). Leaving the source, no guarantee of final safety. Compared to haye, includes motive of evasion.						Saramaccan fusí
+hole	R	-	Actions and changes	chase (chaser / chased object). No guarantee of catching up. Different from follow.						Yuwana hole
+mame	R	-	Actions and changes	defend (defender / object defended). Taking defensive action against a threat, no guarantee of holding.						—
+mofa	R	-	Actions and changes	imitate (imitator / prototype). No guarantee of realism. Copying finished product uses hafo.						Mandarin 模仿 (drop final ŋ)
+toki	N	-	Actions and changes	dive (diver). Entering underwater. No requirement for long stay.						—
+seso	R	-	Actions and changes	weave (weaver / fabric). Quantify unfinished fabric inside the progressive. Use misu for the yarn.						—
+dali	R	-	Actions and changes	bake (baker / heat-exposed ingredient). Implementing baking, no guarantee of being fully cooked. Different from general cooking.						Takia -dali
+tohe	N	-	Actions and changes	melt (melting object). Undergoing solid-liquid change. No requirement for complete melting.						—
+fuwi	N	-	Actions and changes	boil (boiling object). Undergoing boiling process. No requirement for drying out.						—
+sede	e>e>e>p	-	Actions and changes	lend (lender / lent object / borrower). Limited to successful handover and expected return. Permission to borrow does not necessarily mean delivery.						Seychelles Creole sede
+moha	R	-	Actions and changes	earn (earner / earned reward). Having acquired qualification for reward. No guarantee of account credit.						—
+muhu	e>e>e>p	-	Actions and changes	owe (debtor / debt / creditor). Unfulfilled obligation. Does not imply payment.						—
+miwo	e>e>e>p	-	Actions and changes	exchange (exchanger / other party / item given). This exchange is established, third item from first person perspective. The received item must be independently expressible.						—
+sasu	R	-	Actions and changes	employ (employer / employee). Employment relationship established. Does not guarantee paid wages.						Related · sasunye employer
+liha	R	-	Actions and changes	warn (warner / warned party). Does not guarantee compliance. Risk content stated separately.						—
+fati	R	-	Actions and changes	do (actor / object acted upon). Perform a certain action, without specifying method or result.						fa and t in English fact, something done
+fatinleso	N	-	Actions and changes	mistake. Action or result that does not meet the current goal or standard, does not imply malice.						fati do + leso bad
+pedonfati	R	-	Actions and changes	prepare (preparer / object prepared). Take action for subsequent use, does not require readiness.						pedo intend + fati do
+duwangohu	N	-	Actions and changes	situation. Something that actually happens or is established, including non-human events.						duwa change + gohu state
+lakingohu	N>e>p	-	Actions and changes	become (property / experiencer). Change from not having a property to having it, distinct from acquiring an object.						laki acquire a status + gohu state
+duwansehe	R	-	Actions and changes	happen to (event / subject). Does not presuppose damage or intent.						duwa change + sehe theme
 ~~~
 
 ### B.42　Language, knowledge and culture（56）
 
 ~~~text
-pofu	e>e>e>p	-	Language, knowledge and culture	show (displayer / object displayed / audience). Make an object observable. Does not guarantee being seen.				Related · hubanpofu publish
-pofa	e>e>e>p	-	Language, knowledge and culture	send (sender / item sent / intended recipient). Sending is established, does not guarantee delivery. Does not automatically imply pawa.				Related · pofanye courier, mekinpofa send a message
-duhe	N	-	Language, knowledge and culture	letter				Related · hubanduhe email, duhenfudo email address
-sema	N	-	Language, knowledge and culture	speak (speaker). Does not specify content. Use lume for direct speech, sewi for reported speech.				Swahili -sema · Recall Mandarin「说嘛」
-miso	N	-	Language, knowledge and culture	draw (painter). Use hiso or add theme sehe to the original instance for what is painted, use medo for the actual act of painting.				—
-hiso	R	-	Language, knowledge and culture	depict (artist / subject). Count quantified subjects inside the depiction. An identified object can be a model. Shares a drawing instance with miso. Completion is not required.	logic	relate(@miso($1),@sehe,$2)	hefa	Shares its last syllable with miso draw
-tuha	N	-	Language, knowledge and culture	image				Mandarin 图画 (tʰ→t, x→h, ua→a) · Related · tuhanyo cinema
-guku	N	-	Language, knowledge and culture	statue. Counted as an independent sculpture, distinct from the object depicted.				—
-fisu	N	-	Language, knowledge and culture	story				—
-kisi	N	-	Language, knowledge and culture	pray (prayer). Does not guarantee fulfillment. Object and wish stated separately.				—
-suso	N	-	Language, knowledge and culture	game. Game activity, game rule system specified separately.				Related · lagansuso sport, susonfiwe competition
-lupe	N	-	Language, knowledge and culture	news				—
-mosu	N	-	Language, knowledge and culture	dance (dancer). Does not require performance. Dance work requires a separate concept.				—
-siko	N	-	Language, knowledge and culture	lie (speaker). Speaker has intent to mislead, does not guarantee belief from the other party. Unintentional mistake stated separately.				Rotuman siko
-peyo	N	-	Language, knowledge and culture	music				Related · peyonye musician, peyonmesa piano
-fifa	N	-	Language, knowledge and culture	science				—
-hufa	R	-	Language, knowledge and culture	study (researcher / subject of research). Systematic investigation, does not guarantee conclusion.				—
-pume	N	-	Language, knowledge and culture	theory				—
-mapu	R	-	Language, knowledge and culture	calculate (calculator / item). Perform calculation. Does not guarantee correctness, use the math module for numerical functions.				Related · mapunwe computer
-pawa	R	-	Language, knowledge and culture	receive (receiver / received object). Requires reception from a single transmission. Differentiates from planned reception role koka.				Related · pawanmowi receipt, paganpawa refund
-dewa	N	-	Language, knowledge and culture	deity, counted as an individual within relevant belief systems. Dictionary does not assert existence.				Indonesian déwa · Related · hulundewa fairy
-loho	N	-	Language, knowledge and culture	system				Related · hekonloho software, hubanloho platform
-sita	N	-	Language, knowledge and culture	poem				—
-mibi	N	-	Language, knowledge and culture	melody				—
-dobo	N	-	Language, knowledge and culture	drum				Selice Romani dobo
-diyo	N	-	Language, knowledge and culture	flute				Mandarin dí 笛, flute, and yōu 悠, lingering
-sowe	N	-	Language, knowledge and culture	violin				—
-fuso	N	-	Language, knowledge and culture	guitar				—
-habu	N	-	Language, knowledge and culture	joke				—
-degu	N	-	Language, knowledge and culture	chat (speaker). Does not require consensus on the topic. Does not limit message credibility.				Related · degunwe chatbot, hubandegu chat online
-ladu	N	-	Language, knowledge and culture	opinion				Related · mekinladu comment
-duta	N	-	Language, knowledge and culture	warning sign				—
-sabu	e>e>e>p	-	Language, knowledge and culture	accuse (accuser / accused / accused action). Does not guarantee accusation truth. Use kahe when the proposition content is the object.				—
-moye	e>e>e>p	-	Language, knowledge and culture	persuade (persuader / opponent / action content). Opponent has agreed, execution is not guaranteed. Cannot be used directly if persuasion fails.				—
-dase	R	-	Language, knowledge and culture	punish (punisher / punished). Punishment has been implemented. No presumption of guilt.				—
-soga	R	-	Language, knowledge and culture	deceive (deceiver / deception object). Takes misleading action, does not automatically imply belief. Can be non-verbal.				—
-miyu	R	-	Language, knowledge and culture	ignore (subject / matter). Did not give due attention. Not equal to not perceiving.				—
-mihe	R	-	Language, knowledge and culture	complain (complainant / object of complaint). Does not require the other party to handle. The listener states otherwise.				—
-towa	e>e>e>p	-	Language, knowledge and culture	argue (arguer / opponent / topic). Does not guarantee consensus. When limited to the same argument, participants can interchange perspectives.				—
-samonfifa	N	-	Language, knowledge and culture	mathematics, the discipline studying numbers, structures, space, etc.				samo number + fifa science
-sahanmuwe	N	-	Language, knowledge and culture	history, events that happened in the past and related accounts.				saha old + muwe record
-peyonmesa	N	-	Language, knowledge and culture	piano, an instrument that produces sound by striking strings via a keyboard, including electric pianos simulating this instrument.				peyo music + mesa table
-peyonye	N	-	Language, knowledge and culture	musician, a person who creates or performs music.				peyo music + ye person
-peyonfufi	N	-	Language, knowledge and culture	concert, an activity for the audience to appreciate live music.				peyo music + fufi meet
-sitanye	N	-	Language, knowledge and culture	poet, a person who creates poetry.				sita poem + ye person
-tuhanyo	N	-	Language, knowledge and culture	cinema, a place where films are projected to an audience.				tuha image + yo room
-kobuntuha	R	-	Language, knowledge and culture	imagine (imaginer / imagined content), the target may not exist in reality.			hefa	kobu think + tuha image
-toyanmoho	N	-	Language, knowledge and culture	magic, a power or art beyond ordinary natural laws in a story				toya idea + moho strength
-toyanye	N	-	Language, knowledge and culture	magician, a character who practices magic				toya idea + ye person
-hulundewa	N	-	Language, knowledge and culture	fairy, a spirit in tales often associated with nature				hulu leaf + dewa deity
-lesondewa	N	-	Language, knowledge and culture	demon, an evil supernatural being in religion or fiction				leso bad + dewa deity
-kakinbola	N	-	Language, knowledge and culture	football (soccer), a team sport played mainly by kicking a ball				kaki foot + bola ball
-kihinbola	N	-	Language, knowledge and culture	tennis, a racket sport played across a net				kihi connect + bola ball
-lidanbola	N	-	Language, knowledge and culture	cricket, a team sport involving batting and runs between wickets				lida wood + bola ball
-lagansuso	N	-	Language, knowledge and culture	sport, physical activity for exercise, competition or recreation				laga body + suso game
-susonfiwe	N	-	Language, knowledge and culture	contest under agreed rules				suso game + fiwe win
+pofu	e>e>e>p	-	Language, knowledge and culture	show (displayer / object displayed / audience). Make an object observable. Does not guarantee being seen.						Related · hubanpofu publish
+pofa	e>e>e>p	-	Language, knowledge and culture	send (sender / item sent / intended recipient). Sending is established, does not guarantee delivery. Does not automatically imply pawa.						Related · pofanye courier, mekinpofa send a message
+duhe	N	-	Language, knowledge and culture	letter						Related · hubanduhe email, duhenfudo email address
+sema	N	-	Language, knowledge and culture	speak (speaker). Does not specify content. Use lume for direct speech, sewi for reported speech.						Swahili -sema · Recall Mandarin「说嘛」
+miso	N	-	Language, knowledge and culture	draw (painter). Use hiso or add theme sehe to the original instance for what is painted, use medo for the actual act of painting.						—
+hiso	R	-	Language, knowledge and culture	depict (artist / subject). Count quantified subjects inside the depiction. An identified object can be a model. Shares a drawing instance with miso. Completion is not required.	logic	relate(@miso($1),@sehe,$2)	hefa			Shares its last syllable with miso draw
+tuha	N	-	Language, knowledge and culture	image						Mandarin 图画 (tʰ→t, x→h, ua→a) · Related · tuhanyo cinema
+guku	N	-	Language, knowledge and culture	statue. Counted as an independent sculpture, distinct from the object depicted.						—
+fisu	N	-	Language, knowledge and culture	story						—
+kisi	N	-	Language, knowledge and culture	pray (prayer). Does not guarantee fulfillment. Object and wish stated separately.						—
+suso	N	-	Language, knowledge and culture	game. Game activity, game rule system specified separately.						Related · lagansuso sport, susonfiwe competition
+lupe	N	-	Language, knowledge and culture	news						—
+mosu	N	-	Language, knowledge and culture	dance (dancer). Does not require performance. Dance work requires a separate concept.						—
+siko	N	-	Language, knowledge and culture	lie (speaker). Speaker has intent to mislead, does not guarantee belief from the other party. Unintentional mistake stated separately.						Rotuman siko
+peyo	N	-	Language, knowledge and culture	music						Related · peyonye musician, peyonmesa piano
+fifa	N	-	Language, knowledge and culture	science						—
+hufa	R	-	Language, knowledge and culture	study (researcher / subject of research). Systematic investigation, does not guarantee conclusion.						—
+pume	N	-	Language, knowledge and culture	theory						—
+mapu	R	-	Language, knowledge and culture	calculate (calculator / item). Perform calculation. Does not guarantee correctness, use the math module for numerical functions.						Related · mapunwe computer
+pawa	R	-	Language, knowledge and culture	receive (receiver / received object). Requires reception from a single transmission. Differentiates from planned reception role koka.						Related · pawanmowi receipt, paganpawa refund
+dewa	N	-	Language, knowledge and culture	deity, counted as an individual within relevant belief systems. Dictionary does not assert existence.						Indonesian déwa · Related · hulundewa fairy
+loho	N	-	Language, knowledge and culture	system						Related · hekonloho software, hubanloho platform
+sita	N	-	Language, knowledge and culture	poem						—
+mibi	N	-	Language, knowledge and culture	melody						—
+dobo	N	-	Language, knowledge and culture	drum						Selice Romani dobo
+diyo	N	-	Language, knowledge and culture	flute						Mandarin dí 笛, flute, and yōu 悠, lingering
+sowe	N	-	Language, knowledge and culture	violin						—
+fuso	N	-	Language, knowledge and culture	guitar						—
+habu	N	-	Language, knowledge and culture	joke						—
+degu	N	-	Language, knowledge and culture	chat (speaker). Does not require consensus on the topic. Does not limit message credibility.						Related · degunwe chatbot, hubandegu chat online
+ladu	N	-	Language, knowledge and culture	opinion						Related · mekinladu comment
+duta	N	-	Language, knowledge and culture	warning sign						—
+sabu	e>e>e>p	-	Language, knowledge and culture	accuse (accuser / accused / accused action). Does not guarantee accusation truth. Use kahe when the proposition content is the object.						—
+moye	e>e>e>p	-	Language, knowledge and culture	persuade (persuader / opponent / action content). Opponent has agreed, execution is not guaranteed. Cannot be used directly if persuasion fails.						—
+dase	R	-	Language, knowledge and culture	punish (punisher / punished). Punishment has been implemented. No presumption of guilt.						—
+soga	R	-	Language, knowledge and culture	deceive (deceiver / deception object). Takes misleading action, does not automatically imply belief. Can be non-verbal.						—
+miyu	R	-	Language, knowledge and culture	ignore (subject / matter). Did not give due attention. Not equal to not perceiving.						—
+mihe	R	-	Language, knowledge and culture	complain (complainant / object of complaint). Does not require the other party to handle. The listener states otherwise.						—
+towa	e>e>e>p	-	Language, knowledge and culture	argue (arguer / opponent / topic). Does not guarantee consensus. When limited to the same argument, participants can interchange perspectives.						—
+samonfifa	N	-	Language, knowledge and culture	mathematics, the discipline studying numbers, structures, space, etc.						samo number + fifa science
+sahanmuwe	N	-	Language, knowledge and culture	history, events that happened in the past and related accounts.						saha old + muwe record
+peyonmesa	N	-	Language, knowledge and culture	piano, an instrument that produces sound by striking strings via a keyboard, including electric pianos simulating this instrument.						peyo music + mesa table
+peyonye	N	-	Language, knowledge and culture	musician, a person who creates or performs music.						peyo music + ye person
+peyonfufi	N	-	Language, knowledge and culture	concert, an activity for the audience to appreciate live music.						peyo music + fufi meet
+sitanye	N	-	Language, knowledge and culture	poet, a person who creates poetry.						sita poem + ye person
+tuhanyo	N	-	Language, knowledge and culture	cinema, a place where films are projected to an audience.						tuha image + yo room
+kobuntuha	R	-	Language, knowledge and culture	imagine (imaginer / imagined content), the target may not exist in reality.			hefa			kobu think + tuha image
+toyanmoho	N	-	Language, knowledge and culture	magic, a power or art beyond ordinary natural laws in a story						toya idea + moho strength
+toyanye	N	-	Language, knowledge and culture	magician, a character who practices magic						toya idea + ye person
+hulundewa	N	-	Language, knowledge and culture	fairy, a spirit in tales often associated with nature						hulu leaf + dewa deity
+lesondewa	N	-	Language, knowledge and culture	demon, an evil supernatural being in religion or fiction						leso bad + dewa deity
+kakinbola	N	-	Language, knowledge and culture	football (soccer), a team sport played mainly by kicking a ball						kaki foot + bola ball
+kihinbola	N	-	Language, knowledge and culture	tennis, a racket sport played across a net						kihi connect + bola ball
+lidanbola	N	-	Language, knowledge and culture	cricket, a team sport involving batting and runs between wickets						lida wood + bola ball
+lagansuso	N	-	Language, knowledge and culture	sport, physical activity for exercise, competition or recreation						laga body + suso game
+susonfiwe	N	-	Language, knowledge and culture	contest under agreed rules						suso game + fiwe win
 ~~~
 
 ### B.43　Materials（29）
 
 ~~~text
-lida	N	-	Materials	wood, processed or unprocessed				Khwarshi (Khwarshi dialect) lida
-pasi	N	-	Materials	kind of material. Count kinds separately from portions.				—
-mafe	N	-	Materials	metal, distinguished from the general category pasi				Fe, the symbol for iron
-mute	N	-	Materials	gold				Dargwa (Kubachi dialect) mute
-besi	N	-	Materials	iron				Indonesian besi
-seke	N	-	Materials	steel				—
-deya	N	-	Materials	gas				Related · hasandeya oxygen, molandeya vapor
-gowo	N	-	Materials	solid				—
-mola	N	-	Materials	liquid				Related · molanmafe tin, molandeya vapor
-fato	N	-	Materials	fat				English fat (æ→a, append o) · Related · lolanfato cooking oil
-hoha	N	-	Materials	hair				Bagvalal hoha
-disi	N	-	Materials	tube, tubular object, distinguish tube contents				Related · buyandisi blood vessel
-mepe	N	-	Materials	alcohol				Related · dehinmepe fruit wine, hatunmepe grain liquor
-feki	N	-	Materials	coal				—
-hawo	N	-	Materials	atom, counted as particles, distinguish element type				—
-lusa	N	-	Materials	chemical substance, counted by substance type or sample				Related · lusanhusa acid, domunlusa poison
-suhi	N	-	Materials	clay				—
-hasandeya	N	-	Materials	oxygen, molecular oxygen usually supplied for respiration, not all of the air.				hasa breathe + deya gas
-hatinpasi	N	-	Materials	rubber, natural or synthetic material with rubber elasticity.				hati flexible + pasi material category
-luyansiha	N	-	Materials	diamond (gemstone). Not a general term for all hard stones.				luya hard + siha stone
-pamenmafe	N	-	Materials	copper (metal element). Cu.				pame red + mafe metal
-sogonmafe	N	-	Materials	silver (metal element). Ag.				sogo white + mafe metal
-gelonmafe	N	-	Materials	brass (alloy). Primarily an alloy of copper and zinc.				gelo yellow + mafe metal
-molanmafe	N	-	Materials	tin (metal element). Sn.				mola liquid + mafe metal
-molandeya	N	-	Materials	vapor (gas state of matter). e.g., water vapor.				mola liquid + deya gas
-lusanhusa	N	-	Materials	acid (substance with acidic properties). Does not require edibility or perceptible sour taste.				lusa chemical substance + husa sour
-domunlusa	N	-	Materials	poison (substance). Substance capable of poisoning a biological organism under certain doses and exposure conditions.				domu hurt + lusa chemical substance
-sulenduli	N	-	Materials	smoke (mixture of suspended particles). Mixture of suspended particles produced by processes like combustion.				sule air + duli dust
-mayenbama	N	-	Materials	energy (physical quantity). Not limited to the motive source for a certain movement.				maye driving force + bama has a magnitude of
+lida	N	-	Materials	wood, processed or unprocessed						Khwarshi (Khwarshi dialect) lida
+pasi	N	-	Materials	kind of material. Count kinds separately from portions.						—
+mafe	N	-	Materials	metal, distinguished from the general category pasi						Fe, the symbol for iron
+mute	N	-	Materials	gold						Dargwa (Kubachi dialect) mute
+besi	N	-	Materials	iron						Indonesian besi
+seke	N	-	Materials	steel						—
+deya	N	-	Materials	gas						Related · hasandeya oxygen, molandeya vapor
+gowo	N	-	Materials	solid						—
+mola	N	-	Materials	liquid						Related · molanmafe tin, molandeya vapor
+fato	N	-	Materials	fat						English fat (æ→a, append o) · Related · lolanfato cooking oil
+hoha	N	-	Materials	hair						Bagvalal hoha
+disi	N	-	Materials	tube, tubular object, distinguish tube contents						Related · buyandisi blood vessel
+mepe	N	-	Materials	alcohol						Related · dehinmepe fruit wine, hatunmepe grain liquor
+feki	N	-	Materials	coal						—
+hawo	N	-	Materials	atom, counted as particles, distinguish element type						—
+lusa	N	-	Materials	chemical substance, counted by substance type or sample						Related · lusanhusa acid, domunlusa poison
+suhi	N	-	Materials	clay						—
+hasandeya	N	-	Materials	oxygen, molecular oxygen usually supplied for respiration, not all of the air.						hasa breathe + deya gas
+hatinpasi	N	-	Materials	rubber, natural or synthetic material with rubber elasticity.						hati flexible + pasi material category
+luyansiha	N	-	Materials	diamond (gemstone). Not a general term for all hard stones.						luya hard + siha stone
+pamenmafe	N	-	Materials	copper (metal element). Cu.						pame red + mafe metal
+sogonmafe	N	-	Materials	silver (metal element). Ag.						sogo white + mafe metal
+gelonmafe	N	-	Materials	brass (alloy). Primarily an alloy of copper and zinc.						gelo yellow + mafe metal
+molanmafe	N	-	Materials	tin (metal element). Sn.						mola liquid + mafe metal
+molandeya	N	-	Materials	vapor (gas state of matter). e.g., water vapor.						mola liquid + deya gas
+lusanhusa	N	-	Materials	acid (substance with acidic properties). Does not require edibility or perceptible sour taste.						lusa chemical substance + husa sour
+domunlusa	N	-	Materials	poison (substance). Substance capable of poisoning a biological organism under certain doses and exposure conditions.						domu hurt + lusa chemical substance
+sulenduli	N	-	Materials	smoke (mixture of suspended particles). Mixture of suspended particles produced by processes like combustion.						sule air + duli dust
+mayenbama	N	-	Materials	energy (physical quantity). Not limited to the motive source for a certain movement.						maye driving force + bama has a magnitude of
 ~~~
 
 ### B.44　Transportation（12）
 
 ~~~text
-sodu	N	-	Transportation	vehicle (conveyance). Designed for transporting people and goods, accompanying the load during operation.				Transport, first vowel o
-doye	N	-	Transportation	land vehicle (land vehicle). Land vehicle, not limited to automobiles.				Transport, first vowel o
-tukendoye	N	-	Transportation	car (self-propelled road vehicle). Self-propelled vehicle for roads, distinct from general carts.				tuke engine + doye land vehicle
-lowe	N	-	Transportation	train (entire train). Counted as the whole train, distinct from carriages.				Related · gidenlowe subway
-bote	N	-	Transportation	boat (watercraft). Type of vessel for navigating on water, no engine required.				Spanish bote · transport, first vowel o · Recall English boat
-fulansodu	N	-	Transportation	aircraft (flying apparatus). Flying apparatus designed for aerial transport.				fula fly + sodu vehicle
-fulansodunwa	N	-	Transportation	airport (place). Place equipped for aircraft take-off and landing, with corresponding facilities.				fulansodu aircraft + wa place
-didu	N	-	Transportation	wheel (wheel-shaped component). Wheel-shaped component that can rotate around an axle.				Karata didu
-kedu	R	-	Transportation	drive or pilot (driver / vehicle). Arrival remains open. Use gupa for the occupation.				—
-sihu	R	-	Transportation	ride (rider / mount or vehicle). The rider need not control it.				—
-guha	N	-	Transportation	track (facility). Facility for guiding a vehicle along a line.				—
-tuke	N	-	Transportation	engine (device). Device that converts energy into mechanical power.				Related · tukendoye car
+sodu	N	-	Transportation	vehicle (conveyance). Designed for transporting people and goods, accompanying the load during operation.						Transport, first vowel o
+doye	N	-	Transportation	land vehicle (land vehicle). Land vehicle, not limited to automobiles.						Transport, first vowel o
+tukendoye	N	-	Transportation	car (self-propelled road vehicle). Self-propelled vehicle for roads, distinct from general carts.						tuke engine + doye land vehicle
+lowe	N	-	Transportation	train (entire train). Counted as the whole train, distinct from carriages.						Related · gidenlowe subway
+bote	N	-	Transportation	boat (watercraft). Type of vessel for navigating on water, no engine required.						Spanish bote · transport, first vowel o · Recall English boat
+fulansodu	N	-	Transportation	aircraft (flying apparatus). Flying apparatus designed for aerial transport.						fula fly + sodu vehicle
+fulansodunwa	N	-	Transportation	airport (place). Place equipped for aircraft take-off and landing, with corresponding facilities.						fulansodu aircraft + wa place
+didu	N	-	Transportation	wheel (wheel-shaped component). Wheel-shaped component that can rotate around an axle.						Karata didu
+kedu	R	-	Transportation	drive or pilot (driver / vehicle). Arrival remains open. Use gupa for the occupation.						—
+sihu	R	-	Transportation	ride (rider / mount or vehicle). The rider need not control it.						—
+guha	N	-	Transportation	track (facility). Facility for guiding a vehicle along a line.						—
+tuke	N	-	Transportation	engine (device). Device that converts energy into mechanical power.						Related · tukendoye car
 ~~~
 
 ### B.45　Care（2）
 
 ~~~text
-leku	N	-	Care	medicine (substance or preparation). Substance or preparation used for prevention or treatment, effectiveness not guaranteed.				Old Church Slavonic lěkŭ
-femanhife	R	-	Care	care for (caregiver / person cared for). Attend to everyday or health needs.				fema protect + hife help
+leku	N	-	Care	medicine (substance or preparation). Substance or preparation used for prevention or treatment, effectiveness not guaranteed.						Old Church Slavonic lěkŭ
+femanhife	R	-	Care	care for (caregiver / person cared for). Attend to everyday or health needs.						fema protect + hife help
 ~~~
 
 ### B.46　Uses, materials and occupations（4）
 
 ~~~text
-giyo	N>e>p	-	Uses, materials and occupations	designed for (activity property / implement or facility). Intended use, whether or not actually used.				giyo for what a tool does, suta for what a container holds
-suta	N>e>p	-	Uses, materials and occupations	designed to hold (content property / container). The container may be empty.				suta for what a container holds, giyo for what a tool does
-mahi	N>e>p	-	Uses, materials and occupations	main material (material property / product). The product is made primarily of this material. Origin is unspecified.				ma in material. Name the material before the product
-gupa	N>e>p	-	Uses, materials and occupations	practice professionally (activity property / practitioner). Describes a professional duty, independent of current activity.				—
+giyo	N>e>p	-	Uses, materials and occupations	designed for (activity property / implement or facility). Intended use, whether or not actually used.						giyo for what a tool does, suta for what a container holds
+suta	N>e>p	-	Uses, materials and occupations	designed to hold (content property / container). The container may be empty.						suta for what a container holds, giyo for what a tool does
+mahi	N>e>p	-	Uses, materials and occupations	main material (material property / product). The product is made primarily of this material. Origin is unspecified.						ma in material. Name the material before the product
+gupa	N>e>p	-	Uses, materials and occupations	practice professionally (activity property / practitioner). Describes a professional duty, independent of current activity.						—
 ~~~
 
 ### B.47　Society（39）
 
 ~~~text
-memo	N	-	Society	social rule				Related · katanmemo grammar, bifonmemo evidence
-fali	N	-	Society	law				Mandarin 法律 (y→i) · Related · falinye police officer
-lusu	N	-	Society	country, political community, distinct from territory or government (N)				Related · fofunlusu republic, lusunfewe capital city
-figo	N	-	Society	government, the entire institution exercising governance functions (N)				Related · figonpihu parliament
-gehi	N	-	Society	run a business (operator). Profit remains open. Specify the company separately.				—
-labo	N	-	Society	disease category, Counted by disease type, distinct from case and patient.				—
-mase	N	-	Society	sentence, Language unit, distinct from propositional content.				—
-losi	N	-	Society	lesson				—
-siwa	N	-	Society	toilet, Excremental facility or dedicated place, not requiring a private room.				—
-miku	N	-	Society	careful (actor). A tendency to exercise caution, without a guarantee of safety.				—
-sofa	N	-	Society	gift, Counted by gifted item, distinct from gifting event.				—
-kosa	N	-	Society	crime				Iraqw kosa
-lolo	N	-	Society	pay				—
-keyo	N	-	Society	tax				—
-dike	N	-	Society	tradition				—
-giya	N	-	Society	accident				—
-teli	N	-	Society	crowd, A group of people gathered in one place, not requiring organizational status.				Bezhta teli
-mofi	N	-	Society	battle, A single military operation in a war.				—
-poyu	N	-	Society	religion				Related · poyunwa place of worship, poyunye clergy member
-sedo	N	-	Society	society, The entire group of people with continuous social ties.				—
-falinye	N	-	Society	police officer, Person performing public security duties according to law, not general legal profession.				fali law + ye person
-falinpihu	N	-	Society	police force, Institution undertaking public security functions.				fali law + pihu group
-falinsudi	N	-	Society	legal proceedings, Procedure for handling cases according to law.				fali law + sudi court
-lelinluwa	N	-	Society	neighbor, Person living near one's residence.				leli home + luwa near
-fetunbala	N	-	Society	schoolchild, Child receiving school education.				fetu school + bala child
-mamonye	N	-	Society	employee, Person working for an employer.				mamo work + ye person
-sasunye	N	-	Society	employer, Party employing others to work.				sasu employ + ye person
-bimunhifenye	N	-	Society	nurse, Person whose duty is to care for patients, including nurses.				bimu ill + hife help + ye person
-pilonyo	N	-	Society	examination room, where medical staff see patients				pilo treat + yo room
-fetunyo	N	-	Society	classroom, a room for teaching				fetu school + yo room
-bukunwa	N	-	Society	library, an institution or place organizing books for reading or borrowing				buku book + wa place
-sodunye	N	-	Society	passenger, excluding the driver on duty				sodu vehicle + ye person
-fulanye	N	-	Society	pilot, a person who flies an aircraft				fula fly + ye person
-halankihi	N	-	Society	intersection, where two or more roads meet or cross				hala road + kihi connect
-halanposa	N	-	Society	traffic light, signaling whether to proceed or stop				hala road + posa light
-sodunwa	N	-	Society	parking lot, an area designated for parking				sodu vehicle + wa place
-satanyo	N	-	Society	apartment, a self-contained home within a building				sata reside + yo room
-mupanwa	N	-	Society	campsite, a place for temporary stays				mupa tent + wa place
-haminpihu	N	-	Society	queue, a line of people waiting for passage or service in turn				hami stand + pihu group
+memo	N	-	Society	social rule						Related · katanmemo grammar, bifonmemo evidence
+fali	N	-	Society	law						Mandarin 法律 (y→i) · Related · falinye police officer
+lusu	N	-	Society	country, political community, distinct from territory or government (N)						Related · fofunlusu republic, lusunfewe capital city
+figo	N	-	Society	government, the entire institution exercising governance functions (N)						Related · figonpihu parliament
+gehi	N	-	Society	run a business (operator). Profit remains open. Specify the company separately.						—
+labo	N	-	Society	disease category, Counted by disease type, distinct from case and patient.						—
+mase	N	-	Society	sentence, Language unit, distinct from propositional content.						—
+losi	N	-	Society	lesson						—
+siwa	N	-	Society	toilet, Excremental facility or dedicated place, not requiring a private room.						—
+miku	N	-	Society	careful (actor). A tendency to exercise caution, without a guarantee of safety.						—
+sofa	N	-	Society	gift, Counted by gifted item, distinct from gifting event.						—
+kosa	N	-	Society	crime						Iraqw kosa
+lolo	N	-	Society	pay						—
+keyo	N	-	Society	tax						—
+dike	N	-	Society	tradition						—
+giya	N	-	Society	accident						—
+teli	N	-	Society	crowd, A group of people gathered in one place, not requiring organizational status.						Bezhta teli
+mofi	N	-	Society	battle, A single military operation in a war.						—
+poyu	N	-	Society	religion						Related · poyunwa place of worship, poyunye clergy member
+sedo	N	-	Society	society, The entire group of people with continuous social ties.						—
+falinye	N	-	Society	police officer, Person performing public security duties according to law, not general legal profession.						fali law + ye person
+falinpihu	N	-	Society	police force, Institution undertaking public security functions.						fali law + pihu group
+falinsudi	N	-	Society	legal proceedings, Procedure for handling cases according to law.						fali law + sudi court
+lelinluwa	N	-	Society	neighbor, Person living near one's residence.						leli home + luwa near
+fetunbala	N	-	Society	schoolchild, Child receiving school education.						fetu school + bala child
+mamonye	N	-	Society	employee, Person working for an employer.						mamo work + ye person
+sasunye	N	-	Society	employer, Party employing others to work.						sasu employ + ye person
+bimunhifenye	N	-	Society	nurse, Person whose duty is to care for patients, including nurses.						bimu ill + hife help + ye person
+pilonyo	N	-	Society	examination room, where medical staff see patients						pilo treat + yo room
+fetunyo	N	-	Society	classroom, a room for teaching						fetu school + yo room
+bukunwa	N	-	Society	library, an institution or place organizing books for reading or borrowing						buku book + wa place
+sodunye	N	-	Society	passenger, excluding the driver on duty						sodu vehicle + ye person
+fulanye	N	-	Society	pilot, a person who flies an aircraft						fula fly + ye person
+halankihi	N	-	Society	intersection, where two or more roads meet or cross						hala road + kihi connect
+halanposa	N	-	Society	traffic light, signaling whether to proceed or stop						hala road + posa light
+sodunwa	N	-	Society	parking lot, an area designated for parking						sodu vehicle + wa place
+satanyo	N	-	Society	apartment, a self-contained home within a building						sata reside + yo room
+mupanwa	N	-	Society	campsite, a place for temporary stays						mupa tent + wa place
+haminpihu	N	-	Society	queue, a line of people waiting for passage or service in turn						hami stand + pihu group
 ~~~
 
 ### B.48　Institutions（27）
 
 ~~~text
-dafa	N	-	Institutions	university, an institution of higher education				Mandarin dà 大 in university and fǎ 法 in law
-foha	N	-	Institutions	bank, the financial institution as distinct from its branches				—
-fipa	N	-	Institutions	company, a formally organized business entity				—
-koso	N	-	Institutions	prison, the institution as distinct from a cell				Kanuri kósò
-fofu	N	-	Institutions	election				—
-bopi	N	-	Institutions	president, the person holding the office				—
-femo	N	-	Institutions	minister, the person in charge of a department				—
-fume	N	-	Institutions	emperor, the holder of imperial office				Related · fumenlema king, fumenmiya queen
-pete	N	-	Institutions	justice, an evaluative principle requiring explicit criteria for counting				—
-goye	N	-	Institutions	medal, the physical award as distinct from the honor				—
-lamu	N	-	Institutions	reward				—
-ludi	N	-	Institutions	theft				—
-liye	N	-	Institutions	fraud				—
-hapo	N	-	Institutions	war, the entire conflict as distinct from a single battle				—
-sefu	N	-	Institutions	treaty				Related · kalansefu contract, femansefu insurance
-fofunlusu	N	-	Institutions	republic, a polity whose head of state does not succeed by hereditary monarchy				fofu election + lusu country
-figonpihu	N	-	Institutions	parliament, a legally constituted legislative or deliberative body				figo government + pihu group
-fumenlema	N	-	Institutions	king, male monarch.				fume emperor + lema man
-fumenmiya	N	-	Institutions	queen, female monarch.				fume emperor + miya woman
-fumenbuwo	N	-	Institutions	palace, a palace where a monarch works or resides.				fume emperor + buwo house
-sudinye	N	-	Institutions	judge, a person who tries and rules on cases according to law.				sudi court + ye person
-falinhifenye	N	-	Institutions	lawyer, a person who provides legal services to parties according to law.				fali law + hife help + ye person
-poyunwa	N	-	Institutions	place of worship, a place used for collective worship, prayer, or religious ceremonies.				poyu religion + wa place
-poyunye	N	-	Institutions	clergy member, a person who holds a religious office.				poyu religion + ye person
-lusunfewe	N	-	Institutions	capital city, the legally or practically central government location of a country.				lusu country + fewe city
-satansite	N	-	Institutions	village, a rural settlement usually of a smaller scale.				sata reside + site town
-kosonye	N	-	Institutions	prisoner, a person confined in a prison.				koso prison + ye person
+dafa	N	-	Institutions	university, an institution of higher education						Mandarin dà 大 in university and fǎ 法 in law
+foha	N	-	Institutions	bank, the financial institution as distinct from its branches						—
+fipa	N	-	Institutions	company, a formally organized business entity						—
+koso	N	-	Institutions	prison, the institution as distinct from a cell						Kanuri kósò
+fofu	N	-	Institutions	election						—
+bopi	N	-	Institutions	president, the person holding the office						—
+femo	N	-	Institutions	minister, the person in charge of a department						—
+fume	N	-	Institutions	emperor, the holder of imperial office						Related · fumenlema king, fumenmiya queen
+pete	N	-	Institutions	justice, an evaluative principle requiring explicit criteria for counting						—
+goye	N	-	Institutions	medal, the physical award as distinct from the honor						—
+lamu	N	-	Institutions	reward						—
+ludi	N	-	Institutions	theft						—
+liye	N	-	Institutions	fraud						—
+hapo	N	-	Institutions	war, the entire conflict as distinct from a single battle						—
+sefu	N	-	Institutions	treaty						Related · kalansefu contract, femansefu insurance
+fofunlusu	N	-	Institutions	republic, a polity whose head of state does not succeed by hereditary monarchy						fofu election + lusu country
+figonpihu	N	-	Institutions	parliament, a legally constituted legislative or deliberative body						figo government + pihu group
+fumenlema	N	-	Institutions	king, male monarch.						fume emperor + lema man
+fumenmiya	N	-	Institutions	queen, female monarch.						fume emperor + miya woman
+fumenbuwo	N	-	Institutions	palace, a palace where a monarch works or resides.						fume emperor + buwo house
+sudinye	N	-	Institutions	judge, a person who tries and rules on cases according to law.						sudi court + ye person
+falinhifenye	N	-	Institutions	lawyer, a person who provides legal services to parties according to law.						fali law + hife help + ye person
+poyunwa	N	-	Institutions	place of worship, a place used for collective worship, prayer, or religious ceremonies.						poyu religion + wa place
+poyunye	N	-	Institutions	clergy member, a person who holds a religious office.						poyu religion + ye person
+lusunfewe	N	-	Institutions	capital city, the legally or practically central government location of a country.						lusu country + fewe city
+satansite	N	-	Institutions	village, a rural settlement usually of a smaller scale.						sata reside + site town
+kosonye	N	-	Institutions	prisoner, a person confined in a prison.						koso prison + ye person
 ~~~
 
 ### B.49　Household items（26）
 
 ~~~text
-kadi	N	-	Household items	bell, an object that can make a ringing sound, distinguish sound				Related · mekinkadi notification
-lilu	N	-	Household items	lamp, lighting fixture, distinguish light posa				—
-saya	N	-	Household items	skirt, skirt-type clothing				Negerhollands saya
-soti	N	-	Household items	shirt, shirt-type upper garment				Rotuman soti
-gute	N	-	Household items	coat, clothing worn over other clothes				—
-tefe	N	-	Household items	plate. A shallow and wide container for holding things.				—
-lota	N	-	Household items	blanket. Woven goods used for covering or keeping warm.				—
-migo	N	-	Household items	brick. A molded building block.				—
-kola	N	-	Household items	fence. A barrier or railing structure used to separate or enclose an area.				Guaraní kora (r→l)
-tula	N	-	Household items	mask. An item used to cover or decorate the face.				Related · bukantula face mask
-dubi	N	-	Household items	wire. A continuous piece of metal material.				—
-dotu	N	-	Household items	button. A component used to fasten clothing.				—
-boho	N	-	Household items	helmet. Equipment used to protect the head.				Otomi boho
-hame	N	-	Household items	coin. A unit counted by piece, regardless of face value.				—
-dilo	N	-	Household items	flag				—
-teso	N	-	Household items	calendar				—
-mupa	N	-	Household items	tent. A shelter that can be set up and taken down.				Related · mupanwa campsite
-somanmowi	N	-	Household items	page. A single sheet of a book.				soma read + mowi paper
-bukantula	N	-	Household items	face mask, covering mouth and nose for protection or hygiene.				buka mouth + tula mask
-lagangesu	N	-	Household items	body temperature, the temperature of the body.				laga body + gesu temperature
-sesingafi	N	-	Household items	refrigerator, equipment used to preserve food and other items using low temperature.				sesi fresh + gafi box
-kusunwe	N	-	Household items	washing machine, machine used for washing clothes.				kusu wash + we machine
-lomunya	N	-	Household items	wristwatch, timer worn on the wrist.				lomu clock + ya tool
-lokanya	N	-	Household items	key, object specifically used for opening locks.				loka lock + ya tool
-lalanposa	N	-	Household items	lightning, light produced by discharge during a thunderstorm.				lala sky + posa light
-lalantope	N	-	Household items	thunder, sound caused by discharge during a thunderstorm.				lala sky + tope sound
+kadi	N	-	Household items	bell, an object that can make a ringing sound, distinguish sound						Related · mekinkadi notification
+lilu	N	-	Household items	lamp, lighting fixture, distinguish light posa						—
+saya	N	-	Household items	skirt, skirt-type clothing						Negerhollands saya
+soti	N	-	Household items	shirt, shirt-type upper garment						Rotuman soti
+gute	N	-	Household items	coat, clothing worn over other clothes						—
+tefe	N	-	Household items	plate. A shallow and wide container for holding things.						—
+lota	N	-	Household items	blanket. Woven goods used for covering or keeping warm.						—
+migo	N	-	Household items	brick. A molded building block.						—
+kola	N	-	Household items	fence. A barrier or railing structure used to separate or enclose an area.						Guaraní kora (r→l)
+tula	N	-	Household items	mask. An item used to cover or decorate the face.						Related · bukantula face mask
+dubi	N	-	Household items	wire. A continuous piece of metal material.						—
+dotu	N	-	Household items	button. A component used to fasten clothing.						—
+boho	N	-	Household items	helmet. Equipment used to protect the head.						Otomi boho
+hame	N	-	Household items	coin. A unit counted by piece, regardless of face value.						—
+dilo	N	-	Household items	flag						—
+teso	N	-	Household items	calendar						—
+mupa	N	-	Household items	tent. A shelter that can be set up and taken down.						Related · mupanwa campsite
+somanmowi	N	-	Household items	page. A single sheet of a book.						soma read + mowi paper
+bukantula	N	-	Household items	face mask, covering mouth and nose for protection or hygiene.						buka mouth + tula mask
+lagangesu	N	-	Household items	body temperature, the temperature of the body.						laga body + gesu temperature
+sesingafi	N	-	Household items	refrigerator, equipment used to preserve food and other items using low temperature.						sesi fresh + gafi box
+kusunwe	N	-	Household items	washing machine, machine used for washing clothes.						kusu wash + we machine
+lomunya	N	-	Household items	wristwatch, timer worn on the wrist.						lomu clock + ya tool
+lokanya	N	-	Household items	key, object specifically used for opening locks.						loka lock + ya tool
+lalanposa	N	-	Household items	lightning, light produced by discharge during a thunderstorm.						lala sky + posa light
+lalantope	N	-	Household items	thunder, sound caused by discharge during a thunderstorm.						lala sky + tope sound
 ~~~
 
 ### B.50　Crafts and technology（38）
 
 ~~~text
-kube	N	-	Crafts and technology	battery, unit of power supply. Battery group has separate boundaries.				Related · kubenfalo charge
-fowi	N	-	Crafts and technology	screw, fastener with external threads.				—
-bipu	N	-	Crafts and technology	blade, cutting edge of a tool, not referring to the entire tool.				—
-fihi	N	-	Crafts and technology	sail, component used to propel a boat using wind power.				—
-gulu	N	-	Crafts and technology	hinge, connecting piece that allows rotation around an axis.				—
-goli	N	-	Crafts and technology	pump, mechanical device for transporting fluid.				—
-liso	N	-	Crafts and technology	cable, counted as an independent connection or load-bearing cable section.				Related · tisenliso power cord
-lawe	R	-	Crafts and technology	print (printer / original manuscript or content). Print. Does not guarantee completion. Printed sheets use medo.				—
-hafo	R	-	Crafts and technology	copy (copier / original document). Requires obtaining a duplicate. Duplicates use medo.				Related · filanhafo back up
-sote	R	-	Crafts and technology	scan (scanner / scanning source). Perform scanning. Does not guarantee file generation. Scanned items use medo.				—
-muwe	R	-	Crafts and technology	record (recorder / recorded content). Leave a record. Does not guarantee the truthfulness of the content. Saved records use medo.				Related · muwenpihu list, muwensoma verify
-sisa	e>e>e>p	-	Crafts and technology	inject (injector / injecting substance / target body). Content enters the target body. Does not guarantee complete injection.				—
-kome	R	-	Crafts and technology	polish (grinder / workpiece). Surface processing. Does not guarantee smoothness. Sand and stone use fubu.				—
-tewe	R	-	Crafts and technology	carve (sculptor / base material). Processing the base material. Does not guarantee the finished product. Statues use medo.				—
-sibi	R	-	Crafts and technology	grind (grinder / raw material). Undergoing pulverization. Does not limit particle size. Powders use medo.				—
-sudu	R	-	Crafts and technology	drill (driller / base material). Drilling process. Does not require penetration. Holes use medo.				—
-faga	R	-	Crafts and technology	design (designer / design goal). Quantifying the goal within the design plan. Does not require the physical object to exist or be completed.			hefa	—
-fodo	N	-	Crafts and technology	experiment				—
-labanwe	N	-	Crafts and technology	radio receiver, equipment that receives radio broadcasts and restores sound.				laba wave + we machine
-labantope	N	-	Crafts and technology	radio broadcast, audio program or activity transmitted to the public via radio waves.				laba wave + tope sound
-posantuha	N	-	Crafts and technology	photograph, including digital photos.				posa light + tuha image
-tuhanya	N	-	Crafts and technology	camera, a device for still or moving images				tuha image + ya tool
-tuhanfati	R	-	Crafts and technology	take a picture (Photographer / Subject). The resulting image using medo.				tuha image + fati do
-posanwe	N	-	Crafts and technology	television set, a device for receiving and playing programs				posa light + we machine
-lusanloyo	N	-	Crafts and technology	plastic, a moldable polymer material				lusa chemical substance + loyo object
-tisenya	N	-	Crafts and technology	charger, a device for supplying power to recharge a battery or device				tise electricity + ya tool
-kubenfalo	R	-	Crafts and technology	charge (Operator / Device or battery). Supplement electrical energy to it, not guaranteeing a full charge.				kube battery + falo fill
-tisenmaye	N	-	Crafts and technology	electrical energy, as supplied by a power source				tise electricity + maye driving force
-tisenlaba	N	-	Crafts and technology	electromagnetic wave, distinct from water waves.				tise electricity + laba wave
-dikinya	N	-	Crafts and technology	shovel, for digging or moving material				diki dig + ya tool
-kotinya	N	-	Crafts and technology	scissors, with two blades moving against each other				koti cut + ya tool
-bitanya	N	-	Crafts and technology	hammer, a tool for striking				bita strike + ya tool
-satunya	N	-	Crafts and technology	ladder, a climbing device with rungs				satu climb + ya tool
-meyunya	N	-	Crafts and technology	ruler, for measuring length or drawing straight lines				meyu long + ya tool
-tilanmatanya	N	-	Crafts and technology	microscope, optical or otherwise				tila small + mata eye + ya tool
-molanbama	R	-	Crafts and technology	has a capacity of (Container or space / Volume quantity). Expressed in a designated unit of volume.				mola liquid + bama has a magnitude of
-molanbamanloyo	N	-	Crafts and technology	liter, one liter equals one cubic decimeter. Counted as a unit object, not a numeral operator.				mola liquid + bama has a magnitude of + loyo object
-dowenhala	N	-	Crafts and technology	mile, the international mile, whose value can be converted to meters.				dowe far from + hala road
+kube	N	-	Crafts and technology	battery, unit of power supply. Battery group has separate boundaries.						Related · kubenfalo charge
+fowi	N	-	Crafts and technology	screw, fastener with external threads.						—
+bipu	N	-	Crafts and technology	blade, cutting edge of a tool, not referring to the entire tool.						—
+fihi	N	-	Crafts and technology	sail, component used to propel a boat using wind power.						—
+gulu	N	-	Crafts and technology	hinge, connecting piece that allows rotation around an axis.						—
+goli	N	-	Crafts and technology	pump, mechanical device for transporting fluid.						—
+liso	N	-	Crafts and technology	cable, counted as an independent connection or load-bearing cable section.						Related · tisenliso power cord
+lawe	R	-	Crafts and technology	print (printer / original manuscript or content). Print. Does not guarantee completion. Printed sheets use medo.						—
+hafo	R	-	Crafts and technology	copy (copier / original document). Requires obtaining a duplicate. Duplicates use medo.						Related · filanhafo back up
+sote	R	-	Crafts and technology	scan (scanner / scanning source). Perform scanning. Does not guarantee file generation. Scanned items use medo.						—
+muwe	R	-	Crafts and technology	record (recorder / recorded content). Leave a record. Does not guarantee the truthfulness of the content. Saved records use medo.						Related · muwenpihu list, muwensoma verify
+sisa	e>e>e>p	-	Crafts and technology	inject (injector / injecting substance / target body). Content enters the target body. Does not guarantee complete injection.						—
+kome	R	-	Crafts and technology	polish (grinder / workpiece). Surface processing. Does not guarantee smoothness. Sand and stone use fubu.						—
+tewe	R	-	Crafts and technology	carve (sculptor / base material). Processing the base material. Does not guarantee the finished product. Statues use medo.						—
+sibi	R	-	Crafts and technology	grind (grinder / raw material). Undergoing pulverization. Does not limit particle size. Powders use medo.						—
+sudu	R	-	Crafts and technology	drill (driller / base material). Drilling process. Does not require penetration. Holes use medo.						—
+faga	R	-	Crafts and technology	design (designer / design goal). Quantifying the goal within the design plan. Does not require the physical object to exist or be completed.			hefa			—
+fodo	N	-	Crafts and technology	experiment						—
+labanwe	N	-	Crafts and technology	radio receiver, equipment that receives radio broadcasts and restores sound.						laba wave + we machine
+labantope	N	-	Crafts and technology	radio broadcast, audio program or activity transmitted to the public via radio waves.						laba wave + tope sound
+posantuha	N	-	Crafts and technology	photograph, including digital photos.						posa light + tuha image
+tuhanya	N	-	Crafts and technology	camera, a device for still or moving images						tuha image + ya tool
+tuhanfati	R	-	Crafts and technology	take a picture (Photographer / Subject). The resulting image using medo.						tuha image + fati do
+posanwe	N	-	Crafts and technology	television set, a device for receiving and playing programs						posa light + we machine
+lusanloyo	N	-	Crafts and technology	plastic, a moldable polymer material						lusa chemical substance + loyo object
+tisenya	N	-	Crafts and technology	charger, a device for supplying power to recharge a battery or device						tise electricity + ya tool
+kubenfalo	R	-	Crafts and technology	charge (Operator / Device or battery). Supplement electrical energy to it, not guaranteeing a full charge.						kube battery + falo fill
+tisenmaye	N	-	Crafts and technology	electrical energy, as supplied by a power source						tise electricity + maye driving force
+tisenlaba	N	-	Crafts and technology	electromagnetic wave, distinct from water waves.						tise electricity + laba wave
+dikinya	N	-	Crafts and technology	shovel, for digging or moving material						diki dig + ya tool
+kotinya	N	-	Crafts and technology	scissors, with two blades moving against each other						koti cut + ya tool
+bitanya	N	-	Crafts and technology	hammer, a tool for striking						bita strike + ya tool
+satunya	N	-	Crafts and technology	ladder, a climbing device with rungs						satu climb + ya tool
+meyunya	N	-	Crafts and technology	ruler, for measuring length or drawing straight lines						meyu long + ya tool
+tilanmatanya	N	-	Crafts and technology	microscope, optical or otherwise						tila small + mata eye + ya tool
+molanbama	R	-	Crafts and technology	has a capacity of (Container or space / Volume quantity). Expressed in a designated unit of volume.						mola liquid + bama has a magnitude of
+molanbamanloyo	N	-	Crafts and technology	liter, one liter equals one cubic decimeter. Counted as a unit object, not a numeral operator.						mola liquid + bama has a magnitude of + loyo object
+dowenhala	N	-	Crafts and technology	mile, the international mile, whose value can be converted to meters.						dowe far from + hala road
 ~~~
 
 ### B.51　Meals and daily routines（35）
 
 ~~~text
-sisi	N	-	Meals and daily routines	butter				—
-muka	N	-	Meals and daily routines	flour				Lower Sorbian muka
-lomi	N	-	Meals and daily routines	sauce				—
-kisu	N	-	Meals and daily routines	cheese				Tarifiyt Berber kisu
-leya	N	-	Meals and daily routines	lemon				—
-sugo	N	-	Meals and daily routines	citrus fruit				—
-kigi	N	-	Meals and daily routines	vinegar				—
-sohu	N	-	Meals and daily routines	cherry				—
-lipo	N	-	Meals and daily routines	pineapple				—
-haho	N	-	Meals and daily routines	mushroom, not classified as a plant.				—
-tako	N	-	Meals and daily routines	tobacco				Colorado tako
-fewo	N	-	Meals and daily routines	candy, confection, distinct from sugar material suka				—
-fiho	N	-	Meals and daily routines	cooking pot, utensil for holding and heating ingredients during cooking				—
-gewe	N	-	Meals and daily routines	drawer, pull-out storage component, distinct from whole cabinet				—
-gepi	N	-	Meals and daily routines	curtain, curtain-like object covering a window				—
-hasi	N	-	Meals and daily routines	carpet, carpet-like product laid on the floor				—
-tedi	N	-	Meals and daily routines	bench, long seating furniture, without specified number of occupants				—
-lahu	N	-	Meals and daily routines	mirror, object that reflects images				—
-guho	N	-	Meals and daily routines	comb, utensil for arranging hair with teeth				—
-foku	N	-	Meals and daily routines	fork, utensil for picking up food with tines				Japanese フォーク · English fork (o̞ː→o, ɯ→u)
-paginbahu	N	-	Meals and daily routines	breakfast, meal usually eaten in the morning after waking up.				pagi morning + bahu meal
-fulonbahu	N	-	Meals and daily routines	lunch, meal around noon.				fulo noon + bahu meal
-mesinbahu	N	-	Meals and daily routines	dinner, meal eaten in the evening or at night.				mesi evening + bahu meal
-lolanbime	N	-	Meals and daily routines	vegetable, plant or part of a plant used as food.				lola cook + bime plant
-saminloti	N	-	Meals and daily routines	cake, pastry baked from batter, etc.				sami sweet + loti bread
-dehinmepe	N	-	Meals and daily routines	fruit wine, alcoholic beverage made from fermented fruit.				dehi fruit + mepe alcohol
-hatunmepe	N	-	Meals and daily routines	grain liquor, alcoholic beverage brewed from grains.				hatu grain + mepe alcohol
-lolengamo	N	-	Meals and daily routines	ice cream, frozen and churned sweet food, containing non-dairy products.				lole ice + gamo milk
-gamonfato	N	-	Meals and daily routines	cream, fatty part separated from milk.				gamo milk + fato fat
-lagankusu	N	-	Meals and daily routines	bathe, activity of washing the body.				laga body + kusu wash
-kakinlopa	N	-	Meals and daily routines	shoe, outer covering worn to protect the feet.				kaki foot + lopa clothing
-kakintepa	N	-	Meals and daily routines	sock, knitted or woven item worn on the feet.				kaki foot + tepa cloth
-talunlopa	N	-	Meals and daily routines	trousers, lower garment worn covering the legs.				talu leg + lopa clothing
-matanya	N	-	Meals and daily routines	eyeglasses, lens device worn in front of the eyes for correction or protection.				mata eye + ya tool
-kusunya	N	-	Meals and daily routines	soap, soap-like product used for cleaning.				kusu wash + ya tool
+sisi	N	-	Meals and daily routines	butter						—
+muka	N	-	Meals and daily routines	flour						Lower Sorbian muka
+lomi	N	-	Meals and daily routines	sauce						—
+kisu	N	-	Meals and daily routines	cheese						Tarifiyt Berber kisu
+leya	N	-	Meals and daily routines	lemon						—
+sugo	N	-	Meals and daily routines	citrus fruit						—
+kigi	N	-	Meals and daily routines	vinegar						—
+sohu	N	-	Meals and daily routines	cherry						—
+lipo	N	-	Meals and daily routines	pineapple						—
+haho	N	-	Meals and daily routines	mushroom, not classified as a plant.						—
+tako	N	-	Meals and daily routines	tobacco						Colorado tako
+fewo	N	-	Meals and daily routines	candy, confection, distinct from sugar material suka						—
+fiho	N	-	Meals and daily routines	cooking pot, utensil for holding and heating ingredients during cooking						—
+gewe	N	-	Meals and daily routines	drawer, pull-out storage component, distinct from whole cabinet						—
+gepi	N	-	Meals and daily routines	curtain, curtain-like object covering a window						—
+hasi	N	-	Meals and daily routines	carpet, carpet-like product laid on the floor						—
+tedi	N	-	Meals and daily routines	bench, long seating furniture, without specified number of occupants						—
+lahu	N	-	Meals and daily routines	mirror, object that reflects images						—
+guho	N	-	Meals and daily routines	comb, utensil for arranging hair with teeth						—
+foku	N	-	Meals and daily routines	fork, utensil for picking up food with tines						Japanese フォーク · English fork (o̞ː→o, ɯ→u)
+paginbahu	N	-	Meals and daily routines	breakfast, meal usually eaten in the morning after waking up.						pagi morning + bahu meal
+fulonbahu	N	-	Meals and daily routines	lunch, meal around noon.						fulo noon + bahu meal
+mesinbahu	N	-	Meals and daily routines	dinner, meal eaten in the evening or at night.						mesi evening + bahu meal
+lolanbime	N	-	Meals and daily routines	vegetable, plant or part of a plant used as food.						lola cook + bime plant
+saminloti	N	-	Meals and daily routines	cake, pastry baked from batter, etc.						sami sweet + loti bread
+dehinmepe	N	-	Meals and daily routines	fruit wine, alcoholic beverage made from fermented fruit.						dehi fruit + mepe alcohol
+hatunmepe	N	-	Meals and daily routines	grain liquor, alcoholic beverage brewed from grains.						hatu grain + mepe alcohol
+lolengamo	N	-	Meals and daily routines	ice cream, frozen and churned sweet food, containing non-dairy products.						lole ice + gamo milk
+gamonfato	N	-	Meals and daily routines	cream, fatty part separated from milk.						gamo milk + fato fat
+lagankusu	N	-	Meals and daily routines	bathe, activity of washing the body.						laga body + kusu wash
+kakinlopa	N	-	Meals and daily routines	shoe, outer covering worn to protect the feet.						kaki foot + lopa clothing
+kakintepa	N	-	Meals and daily routines	sock, knitted or woven item worn on the feet.						kaki foot + tepa cloth
+talunlopa	N	-	Meals and daily routines	trousers, lower garment worn covering the legs.						talu leg + lopa clothing
+matanya	N	-	Meals and daily routines	eyeglasses, lens device worn in front of the eyes for correction or protection.						mata eye + ya tool
+kusunya	N	-	Meals and daily routines	soap, soap-like product used for cleaning.						kusu wash + ya tool
 ~~~
 
 ### B.52　Information and computing（26）
 
 ~~~text
-bifo	N	-	Information and computing	information, content that can be transmitted or interpreted. Counted as one piece of information, not necessarily true.				End of English info
-heko	N	-	Information and computing	code, sequence of symbols representing agreed-upon encoding or instructions, can also refer to a segment of source code.				Onset of English code
-hemo	N	-	Information and computing	model, structure used to represent, infer, or generate, including physical models and computational models.				First syllable of Mandarin móxíng 模型
-fila	N	-	Information and computing	file. A unit of digital content saved, transmitted, or read.				English file
-bifonsamo	N	-	Information and computing	data, image, etc. A representation used for recording or processing, counted as one data item.				bifo information + samo number
-bifonpihu	N	-	Information and computing	dataset. A collection of data gathered and organized within a certain scope.				bifo information + pihu group
-bifongafi	N	-	Information and computing	database. A collection of data stored and retrieved according to a structure.				bifo information + gafi box
-hekonloho	N	-	Information and computing	software, resources. A set of programs and related resources for running a computing system.				heko code + loho system
-hekonya	N	-	Information and computing	application. Software oriented towards user tasks, abbreviated as App.				heko code + ya tool
-hekonmemo	N	-	Information and computing	algorithm. Executable steps specified for solving a class of problems.				heko code + memo social rule
-hekonfafu	R	-	Information and computing	program (author / program). Correct operation remains open.				heko code + fafu write
-hekonseye	R	-	Information and computing	test (tester / system or program). Check performance under specified conditions.				heko code + seye try
-hekonleso	N	-	Information and computing	software bug. An error that may cause actual behavior to deviate from expected behavior.				heko code + leso bad
-filanyo	N	-	Information and computing	folder, subdirectory. A logical container for organizing files and subdirectories.				fila file + yo room
-filanteye	N	-	Information and computing	file format. The encoding and organizational convention of data within a file.				fila file + teye kind
-filankihi	R	-	Information and computing	attach (sender / file). Include with a message. Delivery remains open.				fila file + kihi connect
-filanfolo	R	-	Information and computing	save (user / digital content). Write to storage for later retrieval.				fila file + folo keep safe
-filanhafo	R	-	Information and computing	back up (user / data). Save a separate copy for recovery.				fila file + hafo copy
-filanfahi	R	-	Information and computing	delete (user / content). Remove from current storage or list. Recovery may be possible.				fila file + fahi separate
-filanfuhu	R	-	Information and computing	update (user / content or software). Bring to a newer version.				fila file + fuhu new
-filantuku	R	-	Information and computing	install (user / software). Make runnable on the target device.				fila file + tuku put
-pimanfafu	R	-	Information and computing	edit (editor / text). Revise existing content.				pima text + fafu write
-hekonguhe	R	-	Information and computing	recognize (system or person / input). Determine class or identity, possibly in error.				heko code + guhe be acquainted with
-hekondudo	N	-	Information and computing	QR code. An identifier encoding information using a two-dimensional pattern, such as a QR code.				heko code + dudo marker
-hekonsoma	R	-	Information and computing	read a code (reader / encoded identifier). Scan and recognize a barcode or QR code.				heko code + soma read
-fatinmemo	N	-	Information and computing	procedure. A set of steps specifying how to perform a task.				fati do + memo social rule
+bifo	N	-	Information and computing	information, content that can be transmitted or interpreted. Counted as one piece of information, not necessarily true.						End of English info
+heko	N	-	Information and computing	code, sequence of symbols representing agreed-upon encoding or instructions, can also refer to a segment of source code.						Onset of English code
+hemo	N	-	Information and computing	model, structure used to represent, infer, or generate, including physical models and computational models.						First syllable of Mandarin móxíng 模型
+fila	N	-	Information and computing	file. A unit of digital content saved, transmitted, or read.						English file
+bifonsamo	N	-	Information and computing	data, image, etc. A representation used for recording or processing, counted as one data item.						bifo information + samo number
+bifonpihu	N	-	Information and computing	dataset. A collection of data gathered and organized within a certain scope.						bifo information + pihu group
+bifongafi	N	-	Information and computing	database. A collection of data stored and retrieved according to a structure.						bifo information + gafi box
+hekonloho	N	-	Information and computing	software, resources. A set of programs and related resources for running a computing system.						heko code + loho system
+hekonya	N	-	Information and computing	application. Software oriented towards user tasks, abbreviated as App.						heko code + ya tool
+hekonmemo	N	-	Information and computing	algorithm. Executable steps specified for solving a class of problems.						heko code + memo social rule
+hekonfafu	R	-	Information and computing	program (author / program). Correct operation remains open.						heko code + fafu write
+hekonseye	R	-	Information and computing	test (tester / system or program). Check performance under specified conditions.						heko code + seye try
+hekonleso	N	-	Information and computing	software bug. An error that may cause actual behavior to deviate from expected behavior.						heko code + leso bad
+filanyo	N	-	Information and computing	folder, subdirectory. A logical container for organizing files and subdirectories.						fila file + yo room
+filanteye	N	-	Information and computing	file format. The encoding and organizational convention of data within a file.						fila file + teye kind
+filankihi	R	-	Information and computing	attach (sender / file). Include with a message. Delivery remains open.						fila file + kihi connect
+filanfolo	R	-	Information and computing	save (user / digital content). Write to storage for later retrieval.						fila file + folo keep safe
+filanhafo	R	-	Information and computing	back up (user / data). Save a separate copy for recovery.						fila file + hafo copy
+filanfahi	R	-	Information and computing	delete (user / content). Remove from current storage or list. Recovery may be possible.						fila file + fahi separate
+filanfuhu	R	-	Information and computing	update (user / content or software). Bring to a newer version.						fila file + fuhu new
+filantuku	R	-	Information and computing	install (user / software). Make runnable on the target device.						fila file + tuku put
+pimanfafu	R	-	Information and computing	edit (editor / text). Revise existing content.						pima text + fafu write
+hekonguhe	R	-	Information and computing	recognize (system or person / input). Determine class or identity, possibly in error.						heko code + guhe be acquainted with
+hekondudo	N	-	Information and computing	QR code. An identifier encoding information using a two-dimensional pattern, such as a QR code.						heko code + dudo marker
+hekonsoma	R	-	Information and computing	read a code (reader / encoded identifier). Scan and recognize a barcode or QR code.						heko code + soma read
+fatinmemo	N	-	Information and computing	procedure. A set of steps specifying how to perform a task.						fati do + memo social rule
 ~~~
 
 ### B.53　Intelligence and automation（15）
 
 ~~~text
-wenmoga	N	-	Intelligence and automation	artificial intelligence. Technology enabling machines to achieve capabilities such as recognition, inference, generation, or decision-making, abbreviated as AI. Specific system uses moganwe.				we machine + moga clever
-moganwe	N	-	Intelligence and automation	AI system. A system or agent capable of performing intelligent tasks, can run only as software, and does not require consciousness.				moga clever + we machine
-wenkupi	N	-	Intelligence and automation	machine learning (method / process). Method or process of improving model performance using data.				we machine + kupi learn
-kupinhemo	N	-	Intelligence and automation	learned model, with parameters or rules obtained through training				kupi learn + hemo model
-fumanhemo	N	-	Intelligence and automation	language model, predicting, or generating language sequences.				fuma language + hemo model
-biganfumanhemo	N	-	Intelligence and automation	large language model, abbreviated as LLM.				biga big + fuma language + hemo model
-hemonhuhi	e>e>e>p	-	Intelligence and automation	train a model (trainer / model / training data). Does not guarantee achieving expected performance.				hemo model + huhi teach
-hemongula	e>e>e>p	-	Intelligence and automation	run a model (operator / model / input). Executes inference or generation on given input.				hemo model + gula use
-hemonmeki	N	-	Intelligence and automation	prompt, may include non-text content like images.				hemo model + meki message
-hemonmedo	N	-	Intelligence and automation	model output, not pre-set as correct.				hemo model + medo product
-wenpohe	R	-	Intelligence and automation	generate (system / generation). The said digital content has been produced, does not imply the existence of what is depicted in the content.				we machine + pohe create
-wenhife	N	-	Intelligence and automation	intelligent assistant, a software agent helping a user perform tasks				we machine + hife help
-degunwe	N	-	Intelligence and automation	chatbot, may be rule-based.				degu chat + we machine
-laganwe	N	-	Intelligence and automation	robot, does not require humanoid form.				laga body + we machine
-wenfati	N	-	Intelligence and automation	operate automatically (system). Operates without step-by-step manual operation under specified conditions.				we machine + fati do
+wenmoga	N	-	Intelligence and automation	artificial intelligence. Technology enabling machines to achieve capabilities such as recognition, inference, generation, or decision-making, abbreviated as AI. Specific system uses moganwe.						we machine + moga clever
+moganwe	N	-	Intelligence and automation	AI system. A system or agent capable of performing intelligent tasks, can run only as software, and does not require consciousness.						moga clever + we machine
+wenkupi	N	-	Intelligence and automation	machine learning (method / process). Method or process of improving model performance using data.						we machine + kupi learn
+kupinhemo	N	-	Intelligence and automation	learned model, with parameters or rules obtained through training						kupi learn + hemo model
+fumanhemo	N	-	Intelligence and automation	language model, predicting, or generating language sequences.						fuma language + hemo model
+biganfumanhemo	N	-	Intelligence and automation	large language model, abbreviated as LLM.						biga big + fuma language + hemo model
+hemonhuhi	e>e>e>p	-	Intelligence and automation	train a model (trainer / model / training data). Does not guarantee achieving expected performance.						hemo model + huhi teach
+hemongula	e>e>e>p	-	Intelligence and automation	run a model (operator / model / input). Executes inference or generation on given input.						hemo model + gula use
+hemonmeki	N	-	Intelligence and automation	prompt, may include non-text content like images.						hemo model + meki message
+hemonmedo	N	-	Intelligence and automation	model output, not pre-set as correct.						hemo model + medo product
+wenpohe	R	-	Intelligence and automation	generate (system / generation). The said digital content has been produced, does not imply the existence of what is depicted in the content.						we machine + pohe create
+wenhife	N	-	Intelligence and automation	intelligent assistant, a software agent helping a user perform tasks						we machine + hife help
+degunwe	N	-	Intelligence and automation	chatbot, may be rule-based.						degu chat + we machine
+laganwe	N	-	Intelligence and automation	robot, does not require humanoid form.						laga body + we machine
+wenfati	N	-	Intelligence and automation	operate automatically (system). Operates without step-by-step manual operation under specified conditions.						we machine + fati do
 ~~~
 
 ### B.54　Devices and networks（28）
 
 ~~~text
-huba	N	-	Devices and networks	network, including local area networks.				English hub
-feyanhuba	N	-	Devices and networks	internet, the global computer network connected by common protocols				feya world + huba network
-hubanwa	N	-	Devices and networks	website, a collection of pages under one service or publisher				huba network + wa place
-hubanmowi	N	-	Devices and networks	web page, individually viewable online				huba network + mowi paper
-hubankihi	N	-	Devices and networks	link, does not guarantee target accessibility.				huba network + kihi connect
-hubanfudo	N	-	Devices and networks	web address, distinct from a clickable link.				huba network + fudo be located at
-hubanwe	N	-	Devices and networks	server, a system supplying network services to other devices or programs				huba network + we machine
-hubanya	N	-	Devices and networks	browser, an application for accessing and displaying web pages				huba network + ya tool
-hubanloho	N	-	Devices and networks	platform, a network system for interactions among users or service providers				huba network + loho system
-hubanfolo	N	-	Devices and networks	cloud storage, a remote storage service accessed over a network				huba network + folo keep safe
-hubanlaba	N	-	Devices and networks	wireless network, such as Wi-Fi.				huba network + laba wave
-hubanhehi	R	-	Devices and networks	connect to a network (user or device / network). A usable connection has been established.				huba network + hehi enter
-hubanfahi	R	-	Devices and networks	disconnect (user or device / network). Connection has been interrupted, including accidental disconnection.				huba network + fahi separate
-hubanhawa	N	-	Devices and networks	online (user or device). Currently connected to the relevant network or service.				huba network + hawa be open
-hubanheto	N	-	Devices and networks	offline (user or device), currently not connected to relevant network or service.				huba network + heto be closed
-hubanbopo	R	-	Devices and networks	upload (sender / content transmitted), transmit from local to remote. Destination uses lomo.				huba network + bopo rise
-hubanpati	R	-	Devices and networks	download (receiver / content retrieved), transmit from remote to local. Source uses soyu.				huba network + pati descend
-hubankimi	R	-	Devices and networks	search online (user / target retrieved), search in network, target may not exist, no guarantee of hit.			hefa	huba network + kimi look for
-hubandiye	R	-	Devices and networks	visit a website (visitor / site or resource), request arrived, no guarantee of obtaining required content.				huba network + diye visit
-polinwe	N	-	Devices and networks	mobile phone, portable telephone that can be held, including smartphone.				poli hand + we machine
-hikinwe	N	-	Devices and networks	laptop, portable computer, usually with a foldable screen.				hiki carry + we machine
-tuhanwa	N	-	Devices and networks	screen, surface for device to display image or text.				tuha image + wa place
-fafunya	N	-	Devices and networks	keyboard, device for inputting characters or commands by pressing keys.				fafu write + ya tool
-polinya	N	-	Devices and networks	computer mouse, manual input device for controlling pointer, different from animal sase.				poli hand + ya tool
-miminya	N	-	Devices and networks	headphones, sound output device worn on the ears.				mimi ear + ya tool
-humunya	N	-	Devices and networks	microphone, device that converts sound into signal.				humu voice + ya tool
-matanwe	N	-	Devices and networks	video camera, component for system to acquire image.				mata eye + we machine
-tisenliso	N	-	Devices and networks	power cord, cable for supplying power to device.				tise electricity + liso cable
+huba	N	-	Devices and networks	network, including local area networks.						English hub
+feyanhuba	N	-	Devices and networks	internet, the global computer network connected by common protocols						feya world + huba network
+hubanwa	N	-	Devices and networks	website, a collection of pages under one service or publisher						huba network + wa place
+hubanmowi	N	-	Devices and networks	web page, individually viewable online						huba network + mowi paper
+hubankihi	N	-	Devices and networks	link, does not guarantee target accessibility.						huba network + kihi connect
+hubanfudo	N	-	Devices and networks	web address, distinct from a clickable link.						huba network + fudo be located at
+hubanwe	N	-	Devices and networks	server, a system supplying network services to other devices or programs						huba network + we machine
+hubanya	N	-	Devices and networks	browser, an application for accessing and displaying web pages						huba network + ya tool
+hubanloho	N	-	Devices and networks	platform, a network system for interactions among users or service providers						huba network + loho system
+hubanfolo	N	-	Devices and networks	cloud storage, a remote storage service accessed over a network						huba network + folo keep safe
+hubanlaba	N	-	Devices and networks	wireless network, such as Wi-Fi.						huba network + laba wave
+hubanhehi	R	-	Devices and networks	connect to a network (user or device / network). A usable connection has been established.						huba network + hehi enter
+hubanfahi	R	-	Devices and networks	disconnect (user or device / network). Connection has been interrupted, including accidental disconnection.						huba network + fahi separate
+hubanhawa	N	-	Devices and networks	online (user or device). Currently connected to the relevant network or service.						huba network + hawa be open
+hubanheto	N	-	Devices and networks	offline (user or device), currently not connected to relevant network or service.						huba network + heto be closed
+hubanbopo	R	-	Devices and networks	upload (sender / content transmitted), transmit from local to remote. Destination uses lomo.						huba network + bopo rise
+hubanpati	R	-	Devices and networks	download (receiver / content retrieved), transmit from remote to local. Source uses soyu.						huba network + pati descend
+hubankimi	R	-	Devices and networks	search online (user / target retrieved), search in network, target may not exist, no guarantee of hit.			hefa			huba network + kimi look for
+hubandiye	R	-	Devices and networks	visit a website (visitor / site or resource), request arrived, no guarantee of obtaining required content.						huba network + diye visit
+polinwe	N	-	Devices and networks	mobile phone, portable telephone that can be held, including smartphone.						poli hand + we machine
+hikinwe	N	-	Devices and networks	laptop, portable computer, usually with a foldable screen.						hiki carry + we machine
+tuhanwa	N	-	Devices and networks	screen, surface for device to display image or text.						tuha image + wa place
+fafunya	N	-	Devices and networks	keyboard, device for inputting characters or commands by pressing keys.						fafu write + ya tool
+polinya	N	-	Devices and networks	computer mouse, manual input device for controlling pointer, different from animal sase.						poli hand + ya tool
+miminya	N	-	Devices and networks	headphones, sound output device worn on the ears.						mimi ear + ya tool
+humunya	N	-	Devices and networks	microphone, device that converts sound into signal.						humu voice + ya tool
+matanwe	N	-	Devices and networks	video camera, component for system to acquire image.						mata eye + we machine
+tisenliso	N	-	Devices and networks	power cord, cable for supplying power to device.						tise electricity + liso cable
 ~~~
 
 ### B.55　Accounts and communication（35）
 
 ~~~text
-hubanpowa	N	-	Accounts and communication	account, identity record held by user in specific service, different from display name.				huba network + powa name
-hubanye	N	-	Accounts and communication	user, person who uses some network service.				huba network + ye person
-powanheko	N	-	Accounts and communication	username, name or string identifying account.				powa name + heko code
-lokanheko	N	-	Accounts and communication	password, secret string used for identity verification.				loka lock + heko code
-guhenheko	N	-	Accounts and communication	verification code, code used to complete a verification.				guhe be acquainted with + heko code
-hubanfasa	N	-	Accounts and communication	profile picture, image used by user to display identity.				huba network + fasa face
-hubanpohe	R	-	Accounts and communication	register (registrant / account), complete new account registration.				huba network + pohe create
-hubanmumu	R	-	Accounts and communication	log in (user / account), established login session, different from only connecting to network.				huba network + mumu open
-hubanloke	R	-	Accounts and communication	log out (user / account), end current session, does not delete account.				huba network + loke close
-bifonhide	N	-	Accounts and communication	privacy, information or life domain that an individual has the right to control the scope of disclosure.				bifo information + hide hide
-hubanduhe	N	-	Accounts and communication	email, counted as one message, abbreviation for mail.				huba network + duhe letter
-duhenfudo	N	-	Accounts and communication	email address, address identifier used for sending and receiving email.				duhe letter + fudo be located at
-hubandegu	R	-	Accounts and communication	chat online (converser / other party), two-way conversation conducted through network.				huba network + degu chat
-hubanpihu	N	-	Accounts and communication	online group, online group for communication among multiple members, abbreviation for group.				huba network + pihu group
-hubanmeki	N	-	Accounts and communication	post. Content published in a network space, not limited to text.				huba network + meki message
-hidenmeki	N	-	Accounts and communication	private message. A non-public message sent only to a specific recipient.				hide hide + meki message
-hubanpofu	R	-	Accounts and communication	publish (publisher / content). Make accessible to a target audience, without guaranteeing that anyone has seen it.				huba network + pofu show
-hubandati	e>e>e>p	-	Accounts and communication	share (sharer / resource / recipient). Provide a means of access or a copy, while the original remains available.				huba network + dati give
-mekinpiki	e>e>e>p	-	Accounts and communication	reply (replier / reply content / original message). Respond to an original message.				meki message + piki answer
-mekinladu	e>e>e>p	-	Accounts and communication	comment (commenter / comment content / object of comment). Express an opinion about an object.				meki message + ladu opinion
-hubanbalu	R	-	Accounts and communication	like a post (operator / object). Record a mark of approval, without guaranteeing inner liking.				huba network + balu like
-hubansige	R	-	Accounts and communication	follow an account (follower / account or channel). Establish a relationship for continuous updates.				huba network + sige follow
-hubansape	R	-	Accounts and communication	block (operator / source or object). Restrict its information or interaction, without deleting the other person's account.				huba network + sape prevent
-mekinkadi	N	-	Accounts and communication	notification. A reminder or prompt sent by the system to the user.				meki message + kadi bell
-tuhanduwa	N	-	Accounts and communication	video, continuous visual content that can be played, not requiring sound.				tuha image + duwa change
-topenmuwe	N	-	Accounts and communication	audio recording, recorded and playable audio content.				tope sound + muwe record
-hubansema	R	-	Accounts and communication	call (caller / recipient), real-time voice conversation conducted through a communication device.				huba network + sema speak
-hubanfufi	N	-	Accounts and communication	online meeting, a meeting conducted in real-time over a network.				huba network + fufi meet
-hubanposa	N	-	Accounts and communication	live stream, a network program whose creation and dissemination are nearly simultaneous.				huba network + posa light
-tuhanfafa	N	-	Accounts and communication	emoji, a symbol used to convey emotion or reaction through images, such as an emoji pack.				tuha image + fafa feel
-mekinpofa	R	-	Accounts and communication	send a message (sender / recipient), a message that has been sent. Use pofa when specifying message content.				meki message + pofa send
-hubanhuhi	N	-	Accounts and communication	online class, a course or class session conducted online.				huba network + huhi teach
-hubanlusi	N	-	Accounts and communication	online store, a merchant that provides goods or services over the network.				huba network + lusi sell
-hubansuso	N	-	Accounts and communication	online game, a game that requires interaction with a network and server or other players.				huba network + suso game
-sigenkewi	R	-	Accounts and communication	unfollow (follower / account or channel), to terminate the relationship of continuously receiving updates from it.				sige follow + kewi end time
+hubanpowa	N	-	Accounts and communication	account, identity record held by user in specific service, different from display name.						huba network + powa name
+hubanye	N	-	Accounts and communication	user, person who uses some network service.						huba network + ye person
+powanheko	N	-	Accounts and communication	username, name or string identifying account.						powa name + heko code
+lokanheko	N	-	Accounts and communication	password, secret string used for identity verification.						loka lock + heko code
+guhenheko	N	-	Accounts and communication	verification code, code used to complete a verification.						guhe be acquainted with + heko code
+hubanfasa	N	-	Accounts and communication	profile picture, image used by user to display identity.						huba network + fasa face
+hubanpohe	R	-	Accounts and communication	register (registrant / account), complete new account registration.						huba network + pohe create
+hubanmumu	R	-	Accounts and communication	log in (user / account), established login session, different from only connecting to network.						huba network + mumu open
+hubanloke	R	-	Accounts and communication	log out (user / account), end current session, does not delete account.						huba network + loke close
+bifonhide	N	-	Accounts and communication	privacy, information or life domain that an individual has the right to control the scope of disclosure.						bifo information + hide hide
+hubanduhe	N	-	Accounts and communication	email, counted as one message, abbreviation for mail.						huba network + duhe letter
+duhenfudo	N	-	Accounts and communication	email address, address identifier used for sending and receiving email.						duhe letter + fudo be located at
+hubandegu	R	-	Accounts and communication	chat online (converser / other party), two-way conversation conducted through network.						huba network + degu chat
+hubanpihu	N	-	Accounts and communication	online group, online group for communication among multiple members, abbreviation for group.						huba network + pihu group
+hubanmeki	N	-	Accounts and communication	post. Content published in a network space, not limited to text.						huba network + meki message
+hidenmeki	N	-	Accounts and communication	private message. A non-public message sent only to a specific recipient.						hide hide + meki message
+hubanpofu	R	-	Accounts and communication	publish (publisher / content). Make accessible to a target audience, without guaranteeing that anyone has seen it.						huba network + pofu show
+hubandati	e>e>e>p	-	Accounts and communication	share (sharer / resource / recipient). Provide a means of access or a copy, while the original remains available.						huba network + dati give
+mekinpiki	e>e>e>p	-	Accounts and communication	reply (replier / reply content / original message). Respond to an original message.						meki message + piki answer
+mekinladu	e>e>e>p	-	Accounts and communication	comment (commenter / comment content / object of comment). Express an opinion about an object.						meki message + ladu opinion
+hubanbalu	R	-	Accounts and communication	like a post (operator / object). Record a mark of approval, without guaranteeing inner liking.						huba network + balu like
+hubansige	R	-	Accounts and communication	follow an account (follower / account or channel). Establish a relationship for continuous updates.						huba network + sige follow
+hubansape	R	-	Accounts and communication	block (operator / source or object). Restrict its information or interaction, without deleting the other person's account.						huba network + sape prevent
+mekinkadi	N	-	Accounts and communication	notification. A reminder or prompt sent by the system to the user.						meki message + kadi bell
+tuhanduwa	N	-	Accounts and communication	video, continuous visual content that can be played, not requiring sound.						tuha image + duwa change
+topenmuwe	N	-	Accounts and communication	audio recording, recorded and playable audio content.						tope sound + muwe record
+hubansema	R	-	Accounts and communication	call (caller / recipient), real-time voice conversation conducted through a communication device.						huba network + sema speak
+hubanfufi	N	-	Accounts and communication	online meeting, a meeting conducted in real-time over a network.						huba network + fufi meet
+hubanposa	N	-	Accounts and communication	live stream, a network program whose creation and dissemination are nearly simultaneous.						huba network + posa light
+tuhanfafa	N	-	Accounts and communication	emoji, a symbol used to convey emotion or reaction through images, such as an emoji pack.						tuha image + fafa feel
+mekinpofa	R	-	Accounts and communication	send a message (sender / recipient), a message that has been sent. Use pofa when specifying message content.						meki message + pofa send
+hubanhuhi	N	-	Accounts and communication	online class, a course or class session conducted online.						huba network + huhi teach
+hubanlusi	N	-	Accounts and communication	online store, a merchant that provides goods or services over the network.						huba network + lusi sell
+hubansuso	N	-	Accounts and communication	online game, a game that requires interaction with a network and server or other players.						huba network + suso game
+sigenkewi	R	-	Accounts and communication	unfollow (follower / account or channel), to terminate the relationship of continuously receiving updates from it.						sige follow + kewi end time
 ~~~
 
 ### B.56　Travel and shopping（39）
 
 ~~~text
-lusinwa	N	-	Travel and shopping	shop, a shop that sells goods, including online stores.				lusi sell + wa place
-lusinloyo	N	-	Travel and shopping	product, an item that serves as the object of a transaction.				lusi sell + loyo object
-bowonmeki	N	-	Travel and shopping	order, a record of ordered goods or services and the agreed transaction.				bowo buy + meki message
-hubanbowo	R	-	Travel and shopping	shop online (buyer / commodity), making a purchase through the network, without guaranteeing receipt of goods.				huba network + bowo buy
-mabanbahu	N	-	Travel and shopping	delivered meal, a meal prepared by the store and available for pickup after ordering.				maba bring + bahu meal
-pofangafi	N	-	Travel and shopping	parcel, an item packed as a unit for mailing.				pofa send + gafi box
-pofanye	N	-	Travel and shopping	courier (person delivering goods to recipient)				pofa send + ye person
-mabankila	e>e>e>p	-	Travel and shopping	deliver (deliverer / item delivered / recipient), has been handed over to the recipient or their designated location.				maba bring + kila arrive
-paganmowi	N	-	Travel and shopping	bill (document or electronic record listing amounts payable)				paga pay + mowi paper
-pawanmowi	N	-	Travel and shopping	receipt (proof of receiving payment or goods)				pawa receive + mowi paper
-kalanya	N	-	Travel and shopping	payment card (card linked to a fund account for payment)				kala money + ya tool
-paganpawa	e>e>e>p	-	Travel and shopping	refund (refundee / refunded money / recipient), returning money that has already been paid.				paga pay + pawa receive
-mekanmowi	N	-	Travel and shopping	ticket (voucher allowing travel by public transport or entry)				meka go to + mowi paper
-mekanwa	N	-	Travel and shopping	station (boarding and alighting point for public land transport)				meka go to + wa place
-pihundoye	N	-	Travel and shopping	bus (vehicle carrying passengers along a public route)				pihu group + doye land vehicle
-pagandoye	N	-	Travel and shopping	taxi (vehicle carrying passengers for pay-per-ride, including ride-hailing cars)				paga pay + doye land vehicle
-kakindoye	N	-	Travel and shopping	bicycle (two-wheeled vehicle primarily powered by human pedaling)				kaki foot + doye land vehicle
-gidenlowe	N	-	Travel and shopping	subway (urban rapid rail transit system or train, not requiring full underground operation)				gide below + lowe train
-doyenpihu	N	-	Travel and shopping	traffic (collection of vehicles traveling in the same road area)				doye land vehicle + pihu group
-doyensape	N	-	Travel and shopping	traffic jam (state of road traffic obstructed due to congestion)				doye land vehicle + sape prevent
-mamonwa	N	-	Travel and shopping	workplace (place where professional work is carried out)				mamo work + wa place
-mamonyo	N	-	Travel and shopping	office (room used for office work)				mamo work + yo room
-mamonfufi	N	-	Travel and shopping	work meeting (meeting held to discuss or arrange matters)				mamo work + fufi meet
-lelinmamo	N	-	Travel and shopping	work from home (activity of performing professional work at home)				leli home + mamo work
-luhinsofo	N	-	Travel and shopping	rest (temporarily stopping activity to recover energy)				luhi tired + sofo repair
-lomunmeki	N	-	Travel and shopping	appointment (agreement to handle matters or meet at a specific time)				lomu clock + meki message
-gulankala	N	-	Travel and shopping	rent payment (payment for the right to use goods or housing according to agreement)				gula use + kala money
-kalangula	R	-	Travel and shopping	rent (renter / item rented), obtaining the right to use for a period of time for a fee, without transferring ownership.				kala money + gula use
-mamonguyo	N	-	Travel and shopping	workday (day usually worked according to local or personal arrangement)				mamo work + guyo day
-luhinguyo	N	-	Travel and shopping	holiday (day off or day of rest according to agreement)				luhi tired + guyo day
-pagansatanwa	N	-	Travel and shopping	hotel (place providing paid short-term accommodation)				paga pay + sata reside + wa place
-lolanyo	N	-	Travel and shopping	kitchen (space used for cooking)				lola cook + yo room
-mamonkala	N	-	Travel and shopping	income (money or property obtained within a period of time)				mamo work + kala money
-mohankala	N	-	Travel and shopping	profit (surplus after deducting relevant costs from income)				moha earn + kala money
-kalanfolo	R	-	Travel and shopping	save money (saver / deposited item), to keep money for future use.				kala money + folo keep safe
-kalansefu	N	-	Travel and shopping	contract, a binding agreement, not limited to monetary transactions.				kala money + sefu treaty
-femansefu	N	-	Travel and shopping	insurance, a system or service that provides loss compensation or payment for agreed risks.				fema protect + sefu treaty
-mamonhada	N	-	Travel and shopping	produce, the activity of manufacturing products according to a plan.				mamo work + hada make
-hadanwa	N	-	Travel and shopping	factory, a site for organized production of products.				hada make + wa place
+lusinwa	N	-	Travel and shopping	shop, a shop that sells goods, including online stores.						lusi sell + wa place
+lusinloyo	N	-	Travel and shopping	product, an item that serves as the object of a transaction.						lusi sell + loyo object
+bowonmeki	N	-	Travel and shopping	order, a record of ordered goods or services and the agreed transaction.						bowo buy + meki message
+hubanbowo	R	-	Travel and shopping	shop online (buyer / commodity), making a purchase through the network, without guaranteeing receipt of goods.						huba network + bowo buy
+mabanbahu	N	-	Travel and shopping	delivered meal, a meal prepared by the store and available for pickup after ordering.						maba bring + bahu meal
+pofangafi	N	-	Travel and shopping	parcel, an item packed as a unit for mailing.						pofa send + gafi box
+pofanye	N	-	Travel and shopping	courier (person delivering goods to recipient)						pofa send + ye person
+mabankila	e>e>e>p	-	Travel and shopping	deliver (deliverer / item delivered / recipient), has been handed over to the recipient or their designated location.						maba bring + kila arrive
+paganmowi	N	-	Travel and shopping	bill (document or electronic record listing amounts payable)						paga pay + mowi paper
+pawanmowi	N	-	Travel and shopping	receipt (proof of receiving payment or goods)						pawa receive + mowi paper
+kalanya	N	-	Travel and shopping	payment card (card linked to a fund account for payment)						kala money + ya tool
+paganpawa	e>e>e>p	-	Travel and shopping	refund (refundee / refunded money / recipient), returning money that has already been paid.						paga pay + pawa receive
+mekanmowi	N	-	Travel and shopping	ticket (voucher allowing travel by public transport or entry)						meka go to + mowi paper
+mekanwa	N	-	Travel and shopping	station (boarding and alighting point for public land transport)						meka go to + wa place
+pihundoye	N	-	Travel and shopping	bus (vehicle carrying passengers along a public route)						pihu group + doye land vehicle
+pagandoye	N	-	Travel and shopping	taxi (vehicle carrying passengers for pay-per-ride, including ride-hailing cars)						paga pay + doye land vehicle
+kakindoye	N	-	Travel and shopping	bicycle (two-wheeled vehicle primarily powered by human pedaling)						kaki foot + doye land vehicle
+gidenlowe	N	-	Travel and shopping	subway (urban rapid rail transit system or train, not requiring full underground operation)						gide below + lowe train
+doyenpihu	N	-	Travel and shopping	traffic (collection of vehicles traveling in the same road area)						doye land vehicle + pihu group
+doyensape	N	-	Travel and shopping	traffic jam (state of road traffic obstructed due to congestion)						doye land vehicle + sape prevent
+mamonwa	N	-	Travel and shopping	workplace (place where professional work is carried out)						mamo work + wa place
+mamonyo	N	-	Travel and shopping	office (room used for office work)						mamo work + yo room
+mamonfufi	N	-	Travel and shopping	work meeting (meeting held to discuss or arrange matters)						mamo work + fufi meet
+lelinmamo	N	-	Travel and shopping	work from home (activity of performing professional work at home)						leli home + mamo work
+luhinsofo	N	-	Travel and shopping	rest (temporarily stopping activity to recover energy)						luhi tired + sofo repair
+lomunmeki	N	-	Travel and shopping	appointment (agreement to handle matters or meet at a specific time)						lomu clock + meki message
+gulankala	N	-	Travel and shopping	rent payment (payment for the right to use goods or housing according to agreement)						gula use + kala money
+kalangula	R	-	Travel and shopping	rent (renter / item rented), obtaining the right to use for a period of time for a fee, without transferring ownership.						kala money + gula use
+mamonguyo	N	-	Travel and shopping	workday (day usually worked according to local or personal arrangement)						mamo work + guyo day
+luhinguyo	N	-	Travel and shopping	holiday (day off or day of rest according to agreement)						luhi tired + guyo day
+pagansatanwa	N	-	Travel and shopping	hotel (place providing paid short-term accommodation)						paga pay + sata reside + wa place
+lolanyo	N	-	Travel and shopping	kitchen (space used for cooking)						lola cook + yo room
+mamonkala	N	-	Travel and shopping	income (money or property obtained within a period of time)						mamo work + kala money
+mohankala	N	-	Travel and shopping	profit (surplus after deducting relevant costs from income)						moha earn + kala money
+kalanfolo	R	-	Travel and shopping	save money (saver / deposited item), to keep money for future use.						kala money + folo keep safe
+kalansefu	N	-	Travel and shopping	contract, a binding agreement, not limited to monetary transactions.						kala money + sefu treaty
+femansefu	N	-	Travel and shopping	insurance, a system or service that provides loss compensation or payment for agreed risks.						fema protect + sefu treaty
+mamonhada	N	-	Travel and shopping	produce, the activity of manufacturing products according to a plan.						mamo work + hada make
+hadanwa	N	-	Travel and shopping	factory, a site for organized production of products.						hada make + wa place
 ~~~
 
 ### B.57　Groups and distribution（3）
 
 ~~~text
-dela	N>e>Q	-	Groups and distribution	select a subset with exactly the specified number of members	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))		—
-kitu	N>N	-	Groups and distribution	each member of the group satisfies the property	logic	all(members($2),$1)		—
-guwa	N>Q	-	Groups and distribution	select a subset of at least two members, with no exact size specified	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))		—
+dela	N>e>Q	-	Groups and distribution	select a subset with exactly the specified number of members	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))				—
+kitu	N>N	-	Groups and distribution	each member of the group satisfies the property	logic	all(members($2),$1)				—
+guwa	N>Q	-	Groups and distribution	select a subset of at least two members, with no exact size specified	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))				—
 ~~~
 
 ## Appendix C　Diagnostic examples

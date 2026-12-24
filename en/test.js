@@ -246,7 +246,7 @@ test('Exact decimal spelling and symbolic arithmetic',()=>{
   assert.equal(result('dulu'+ ' lali na dulu'.repeat(30),dict,true).formula,'9'.repeat(31));
   assert.throws(()=>result('wi lali kayo',dict,true),/(digit|integer) string/);
   assert.throws(()=>result('na tame bepa kayo ni bepa fagi',dict,true),/(digit|integer) string/);
-  assert.throws(()=>result('tame sado kayo guge fagi',dict,true),/can take/);
+  assert.throws(()=>result('tame sado kayo guge fagi',dict,true),/sado argument 2 requires e, got e>e>e/);
 });
 test('Sets, functions, shadowing and limits',()=>{
   assert.equal(short(sample(90)),'∀x1:e.(((x1 ∈ ℝ) → ((x1 ^ 2) ≥ 0)))');

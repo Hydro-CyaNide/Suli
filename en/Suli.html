@@ -179,6 +179,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         <label>Module<input id="mod" list="moduleNames" placeholder="logic, math, speech or a custom name"></label><datalist id="moduleNames"></datalist>
         <label><span id="rulelabel">Expansion</span><input id="rule" spellcheck="false" placeholder="mul($1,$1)"></label>
         <p class="hint" id="rulehint"></p>
+        <label>Multiple arguments<select id="multi"><option value="">Ordinary application</option><option value="fold">Fold left</option><option value="min">Fold, minimum two</option><option value="by">Map then fold</option><option value="adjacent">Adjacent chain</option><option value="pairwise">All pairs</option></select></label><input id="combiner" hidden placeholder="Combiner (e.g. mewe)" aria-label="Combiner (e.g. mewe)">
         <details><summary>Find an operator code</summary><select id="codes" aria-label="Available codes"></select><button type="button" id="fill">Use selected code</button></details>
       </div>
       <div class="actions"><button id="preview" type="button">Preview</button><button class="primary">Save</button><button id="remove" type="button" disabled>Delete</button></div>
@@ -214,8 +215,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     <details><summary>07　Anaphora and donkey sentences</summary><p>liyu assigns a pronoun to a referent. Separate sentences with periods, exclamation marks, ne or line breaks. A referent introduced in a condition is available in its consequent but expires outside the conditional. In donkey readings, tehu covers every donkey and mufo at least one.</p><code>wi poda na gatu liyu hoti ne hoti biye.</code></details>
     <details><summary>08　Tense, aspect and modality</summary><p>Build the event first, then add dofu for ongoing action, febi for the past or luma for hearsay, from the inside out. meba seda attaches a duration to one instance.</p><code>na na wi mamo ni dofu ni febi</code></details>
     <details><summary>09　Numerals</summary><p>Read 0–9 as lata, tame, fagi, kayo, sahu, musa, buwe, sumi, lugo, dulu. lali joins digits. bepa inserts a decimal point. Turn on math for numeric display.</p><code>kayo bepa na lata lali musa　3.05</code></details>
-    <details><summary>10　Mathematics</summary><p>The second item remains the head. Add with sado, subtract with tayu, multiply with guge and divide with sidi. Group to specify order. U stands for e → e. sefi builds a function and mobe applies it.</p><code>na fagi sado kayo ni losa musa</code></details>
+    <details><summary>10　Mathematics</summary><p>The second item remains the head. Add with sado, subtract with tayu, multiply with guge and divide with sidi. Repeat operands after sado or guge. Read tame seyu fagi dasi kayo as 1 ≤ 2 < 3. Group mixed operations. U stands for e → e. sefi builds a function and mobe applies it.</p><code>na fagi sado kayo ni losa musa</code></details>
     <details><summary>Several properties of one entity</summary><p>Put beke second. In gatu beke kuma desu, one cat is both black and beautiful. Close the group with ni to use it as the subject. With two properties you can also use fupe.</p><code>gatu beke kuma desu ni lufu na fisa beke gelo tila</code></details>
+    <details><summary>Several actions</summary><p>Use bigu to share both arguments. To share only the subject, follow bupu with verb and object pairs. Here I eat an apple, drink water and read a book.</p><code>wi bupu lufu mela puse wo soma buku</code></details>
     <details><summary>Type inference</summary><p>An unregistered word gets a type at each occurrence. Every ordinary word has an implicit instance. Here kupo takes three entities to form a proposition. Clear Compact to see r.</p><code>wi kupo yu bobe</code></details>
     <details><summary>Quotation and names</summary><p>Text inside 「 」 is one entity. Line breaks and nesting are allowed. lume quotes, famo picks out a referent, fusa gives a name and defo also specifies a language. This works for people, places and languages.</p><code>oLuma pifi</code></details>
 <details><summary>Text and loans</summary><p>For two beats, put the marker first. oLuma picks out a referent, eLuma gives text and aLuma borrows a word. For any length use no and put the marker last. Adapted forms also allow z, r, v, ts, ch, sh and j. Quote verbatim to keep spaces and punctuation.</p><code>oAnna poda noMalikao.</code></details>
@@ -569,6 +571,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   op('unionProp','N>N>N','or($1($3),$2($3))');
   op('diffProp','N>N>N','and($1($3),not($2($3)))');
   op('relAnd','R>R>R','and($1($3,$4),$2($3,$4))');
+  op('relOr','R>R>R','or($1($3,$4),$2($3,$4))');
   op('relThen','R>R>R','exists(z,and($1($3,z),$2(z,$4)))');
   op('self','R>N','$1($2,$2)');
   op('mark','N>e>Q',restrict=>label=>{
@@ -1043,7 +1046,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       if(defs.has(word)) throw Error('Duplicate word '+word);
       if(gloss!==undefined && typeof gloss!=='string') fail(word,'Gloss must be text');
       if(raw.group!==undefined && typeof raw.group!=='string') fail(word,'Group must be text');
-      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target'].includes(k)))
+      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target','fold','chain'].includes(k)))
         fail(word,'Unknown entry field');
       const special=Number(op!=='-')+Number(expand!==undefined)+Number(formula!==undefined)+Number(symbol!==undefined);
       if(special>1) fail(word,'Choose just one of op, expand, formula and symbol');
@@ -1060,6 +1063,26 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       const tree=formula!==undefined?parse(infix(formula)):expand===undefined?null:parse(expand);
       const entry={...raw,...(sig?{type:normalized}:{}),...(mod?{mod}:{}),...(expand!==undefined?{expand:format(tree)}:{})};
       defs.set(word,{sig,entry,tree,special,op,mod});
+    }
+    // Fold metadata belongs to a surface head, not its interpretation code.
+    for (const [word,def] of defs) {
+      const {entry:{fold,chain},sig,mod,special}=def;
+      if(chain!==undefined && (!special||fold!==undefined||!['adjacent','pairwise'].includes(chain)||
+          !same(sig,['e','e','p'])||def.entry.target!==undefined))
+        fail(word,'chain requires a special R without a target, using adjacent or pairwise');
+      if(fold===undefined)continue;
+      const cfg=fold===true?{}:fold;
+      if(!special||!sig||!cfg||typeof cfg!=='object'||Array.isArray(cfg)||
+         Object.keys(cfg).some(k=>!['min','by'].includes(k)))fail(word,'Invalid fold configuration');
+      if(cfg.by!==undefined){
+        const step=defs.get(cfg.by);
+        if(cfg.min!==undefined||!step?.special||!step.sig||mod!==step.mod||step.entry.fold?.by!==undefined)
+          fail(word,'by requires a binary step in the same module');
+        const T=step.sig[0];
+        if(!same(step.sig,[T,T,...signature(T)])||!same(sig.slice(1),signature(T)))
+          fail(word,'by requires A→T and T→T→T');
+      }else if((cfg.min!==undefined&&![1,2].includes(cfg.min))||!same(sig,[sig[0],sig[0],...signature(sig[0])]))
+        fail(word,'fold requires T→T→T with min 1 or 2');
     }
     for(const [word,{sig,entry}] of defs){
       if(entry.target===undefined)continue;
@@ -1666,6 +1689,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     complement:['N>N','not($1($2))'],
     intersect:['N>N>N','and($1($3),$2($3))'],
     intersectMany:['N>N>N','intersect($1,$2,$3)'],
+    share:['e>R>e>p','$2($1,$3)'],
     flip:['R>R','$1($3,$2)'],
     var:['e',null],
     bind:['e>p>N','with($1,$3,$2)']
@@ -1698,7 +1722,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       }
       const entry=head.kind==='text'?{sig:['e']}:dict.get(head.text);
       if(entry?.enabled) expanded.add(head.text);
-      const known=entry?.sig;
+      const known=head.series?.sig||entry?.sig;
       if(!known && dict.strict && head.loan===undefined) throw Error('Position '+(head.start+1)+' — unregistered word '+head.text+' or missing type');
       const inputs=args.map((arg,i)=>{
         const actual=visit(arg,known?.[i],sentence);
@@ -1725,8 +1749,52 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const head=compose(ast.head,dict,slots,base);
     const args=ast.args.map(x=>compose(x,dict,slots,base));
     const label = syntax.tree(ast.head);
-    if(head.entry?.op==='intersectMany' && args.length<2)
-      throw Error(label+' requires at least two properties (N) in the same group');
+    if((head.entry?.fold?.min===2 || head.entry?.op==='intersectMany') && args.length<2)
+      throw Error(label+' requires two or more arguments in this group');
+    const series=ast.head.series;
+    if(!series)return combine(head,args,label);
+    const {mode,sig,malformed}=series;
+    if(malformed)throw Error(label+' a mixed chain must alternate operands and adjacent comparators');
+    if(mode==='share'&&(args.length<3||args.length%2===0))
+      throw Error(label+' supply complete relation and object pairs after the shared argument');
+    if(base||!head.enabled)return combine({sig,value:ordinary(label,sig)},args,label);
+    if(mode==='share'){
+      // Lift the subject once. Every object has scope only in its own clause.
+      const clauses=[];
+      for(let i=1;i<args.length;i+=2){
+        if(typeName(args[i].sig)!=='R')throw Error(label+' expects R at position '+(i+1)+'');
+        const obj=args[i+1];
+        if(!['e','Q'].includes(typeName(obj.sig)))throw Error(label+' expects an entity or quantified object');
+        clauses.push(x=>typeName(obj.sig)==='Q'?obj.value(args[i].value(x)):args[i].value(x)(obj.value));
+      }
+      const value=x=>c=>clauses.map(f=>f(x)(c)).reduce((a,b)=>node('and',a,b));
+      return combine({sig:['e','p'],value},[args[0]],label);
+    }
+    if(mode==='pairwise' && args.length*(args.length-1)/2>4096)
+      throw Error(label+' exceeds the limit of 4096 comparisons');
+    // One slot per operand. A quantified middle term binds just one witness.
+    const value=curry(args.length,(...xs)=>c=>{
+      const tests=[];
+      const test=(rel,x,y)=>tests.push(rel(x)(y)(c));
+      if(mode==='pairwise'){
+        for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++)test(head.value,xs[i],xs[j]);
+      }else{
+        test(head.value,xs[0],xs[1]);
+        if(mode==='mixed'){
+          for(let i=2;i<xs.length;i+=2)test(xs[i],xs[i-1],xs[i+1]);
+        }else for(let i=2;i<xs.length;i++)test(head.value,xs[i-1],xs[i]);
+      }
+      // Bound depth for quadratic expansions without changing pair order.
+      function join(lo,hi){
+        if(hi-lo<=32)return tests.slice(lo,hi).reduce((a,b)=>node('and',a,b));
+        const mid=(lo+hi)>>>1;
+        return node('and',join(lo,mid),join(mid,hi));
+      }
+      return join(0,tests.length);
+    });
+    return combine({sig,value},args,label);
+  }
+  function combine(head,args,label){
     if (args.length >= head.sig.length)
       throw Error(label+' can take '+(head.sig.length-1)+' more arguments, received '+args.length+' arguments');
     const rest = head.sig.slice(args.length);
@@ -1883,17 +1951,28 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       if(a.kind==='text')return {ast:a,sig:['e']};
       if(a.kind==='word'){
         const item=dict.get(a.text);
-        return {ast:a,sig:item?.sig,op:item?.entry.op,
+        return {ast:a,sig:item?.sig,op:item?.entry.op,chain:item?.entry.chain,
+          fold:item?.entry.fold??(item?.entry.op==='intersectMany'?{min:2}:undefined),
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
       const head=walk(a.head),args=a.args.map(walk);
-      // Fold only the properties in this group. An enclosing application
-      // can still supply the entity, and only the complete N can be raised.
-      if(head.op==='intersectMany' && args.length>=2) {
-        const ast=args.map(x=>x.ast).reduce((left,right)=>({
-          ...a,head:head.ast,args:[left,right],end:right.end
-        }));
-        return {ast:{...ast,end:a.end},sig:head.sig.slice(2)};
+      // A lexical fold ends at its own group. Its result can still be applied.
+      if(head.fold && args.length>=2){
+        const by=head.fold.by;
+        const step=by?{...head.ast,text:by}:head.ast;
+        const terms=args.map(({ast})=>by?{...a,start:ast.start,end:ast.end,head:head.ast,args:[ast]}:ast);
+        const folded=terms.reduce((left,right)=>({...a,head:step,args:[left,right],end:right.end}));
+        return {ast:{...folded,end:a.end},sig:head.sig.slice(by?1:2)};
+      }
+      // Mark positions once, before type inference. Bare adjacent comparators
+      // alternate with operands in mixed chains. A pairwise test stands alone.
+      if((head.chain && args.length>2) || head.op==='share'){
+        const mode=head.chain==='adjacent'&&args.slice(2).some(x=>x.chain==='adjacent')?'mixed':head.chain||'share';
+        const slots=args.map((_,i)=>((mode==='share'&&i%2===1)||
+          (mode==='mixed'&&i>=2&&i%2===0))?'R':'e');
+        const malformed=mode==='mixed'&&(args.length%2!==0||args.some((x,i)=>slots[i]==='R'&&x.chain!=='adjacent'));
+        head.sig=[...slots,'p'];
+        head.ast={...head.ast,series:{mode,malformed,sig:head.sig}};
       }
       const sig=head.sig?.length>args.length?head.sig.slice(args.length):undefined;
       let target=head.target;
@@ -1904,7 +1983,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         if(!got||head.sig?.[i]!=='e'||sig?.join('>')!=='p')return ast;
         let value=ast,type=typeName(got);
         if(type==='N'&&some){value=h('tomi',value);type='Q'}
-        if(type==='Q'&&target?.slot===i)value=h(target.word,value);
+        const box=head.op==='share'&&i>=2&&i%2===0&&args[i-1].target?.slot===1
+          ?args[i-1].target.word:target?.slot===i?target.word:null;
+        if(type==='Q'&&box)value=h(box,value);
         return value;
       });
       return {ast:{...a,head:head.ast,args:terms},sig,
@@ -1996,7 +2077,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "sude": "¬Y → X",
   "muli": "□→",
   "fupe": "A(x) ∧ B(x)",
-  "beke": "P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2)",
+  "beke": "P₁(x) ∧ … ∧ Pₙ(x)",
+  "befu": "P₁(x) ∨ … ∨ Pₙ(x)",
+  "bigu": "R₁(x,y) ∧ … ∧ Rₙ(x,y)",
+  "bife": "R₁(x,y) ∨ … ∨ Rₙ(x,y)",
+  "bupu": "R₁(x,y₁) ∧ … ∧ Rₙ(x,yₙ)",
   "tife": "R(y,x)",
   "sise": "¬A(x)",
   "fike": "A(x) ∧ Q(R(x))",
@@ -2126,7 +2211,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "lolu": "∖",
   "seya": "×ₛ",
   "laha": "𝒫",
-  "sayo": "{X}",
+  "sayo": "{x₁, …, xₙ}",
   "sulo": "card",
   "huko": "{x | A(x)}",
   "bohu": "x ∈ X",
@@ -2194,6 +2279,10 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 </script><script>
 (function(root){
   const hints={
+  "beke": "be for properties, k or g for all",
+  "befu": "be for properties, f for at least one",
+  "bigu": "bi for relations, k or g for all",
+  "bife": "bi for relations, f for at least one",
   "gohi": "Manange 1gohi",
   "dali": "Takia -dali",
   "muka": "Lower Sorbian muka",
@@ -3134,10 +3223,10 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"lisi","type":"N>Q","op":"-","group":"Quantification and definiteness","gloss":"a few, a small nonzero number","mod":"logic","expand":"and(some($1,$2),@tila(sizeOf(lambda(x,and($1(x),$2(x))))))"},
     {"word":"dumo","type":"N>e>R>N>e>p","op":"-","group":"Quantification and definiteness","gloss":"count distinct participants on each side of a relation separately","mod":"logic","expand":"and(exact($1,$2,lambda(x,some($4,lambda(y,$3(x,y))))),exact($4,$5,lambda(y,some($1,lambda(x,$3(x,y))))))"},
     {"word":"sosu","type":"N>e>R>N>e>p","op":"-","group":"Quantification and definiteness","gloss":"count both sides of a relation within the same instance","mod":"logic","expand":"exists(r,and(exact($1,$2,lambda(x,some($4,lambda(y,expose($3(x,y),r))))),exact($4,$5,lambda(y,some($1,lambda(x,expose($3(x,y),r)))))))"},
-    {"word":"losa","type":"e>e>p","op":"eq","group":"Truth and identity","gloss":"identical to, equal to"},
+    {"word":"losa","type":"e>e>p","op":"eq","group":"Truth and identity","gloss":"identical to, equal to","chain":"adjacent"},
     {"word":"goko","type":"p>p","op":"not","group":"Truth and identity","gloss":"it is not the case that"},
-    {"word":"sala","type":"p>p>p","op":"and","group":"Truth and identity","gloss":"and"},
-    {"word":"boma","type":"p>p>p","op":"or","group":"Truth and identity","gloss":"or, inclusive"},
+    {"word":"sala","type":"p>p>p","op":"and","group":"Truth and identity","gloss":"all listed propositions hold","fold":true},
+    {"word":"boma","type":"p>p>p","op":"or","group":"Truth and identity","gloss":"at least one listed proposition holds","fold":true},
     {"word":"tufa","type":"p>p>p","op":"if","group":"Truth and identity","gloss":"if the first then the second"},
     {"word":"mipe","type":"p>p>p","op":"iff","group":"Truth and identity","gloss":"if and only if"},
     {"word":"komi","type":"p","op":"truth","group":"Truth and identity","gloss":"always true"},
@@ -3148,7 +3237,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"sude","type":"p>p>p","op":"unless","group":"Truth and identity","gloss":"A unless B"},
     {"word":"muli","type":"p>p>p","op":"counter","group":"Truth and identity","gloss":"counterfactual conditional"},
     {"word":"fupe","type":"N>N>N","op":"intersect","group":"Operations on properties and relations","gloss":"satisfy both properties"},
-    {"word":"beke","type":"N>N>N","op":"intersectMany","group":"Operations on properties and relations","gloss":"Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe."},
+    {"word":"beke","type":"N>N>N","op":"intersect","group":"Operations on properties and relations","gloss":"Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe.","fold":{"min":2}},
+    {"word":"befu","type":"N>N>N","op":"unionProp","fold":{"min":2},"group":"Operations on properties and relations","gloss":"at least one of the listed properties holds of the same entity"},
+    {"word":"bigu","type":"R>R>R","op":"relAnd","fold":{"min":2},"group":"Operations on properties and relations","gloss":"the same ordered pair satisfies all listed relations"},
+    {"word":"bife","type":"R>R>R","op":"relOr","fold":{"min":2},"group":"Operations on properties and relations","gloss":"the same ordered pair satisfies at least one listed relation"},
+    {"word":"bupu","type":"e>R>e>p","op":"share","group":"Operations on properties and relations","gloss":"one subject with one or more pairs of a relation and its object"},
     {"word":"tife","type":"R>R","op":"flip","group":"Operations on properties and relations","gloss":"reverse the two arguments of a binary relation"},
     {"word":"sise","type":"N>N","op":"complement","group":"Operations on properties and relations","gloss":"complement of a property"},
     {"word":"fike","type":"N>R>Q>N","op":"restrictRel","group":"Operations on properties and relations","gloss":"restrict A to those bearing the given relation to quantified objects"},
@@ -3279,9 +3372,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"gema","type":"e","op":"million","group":"Digits and number formation","gloss":"one million"},
     {"word":"kolo","type":"e>e","op":"ordinal","group":"Digits and number formation","gloss":"ordinal, nth"},
     {"word":"todo","type":"e>e","op":"percent","group":"Digits and number formation","gloss":"percent"},
-    {"word":"sado","type":"e>e>e","op":"add","group":"Arithmetic and comparison","gloss":"add"},
+    {"word":"sado","type":"e>e>e","op":"add","group":"Arithmetic and comparison","gloss":"add","fold":true},
     {"word":"tayu","type":"e>e>e","op":"sub","group":"Arithmetic and comparison","gloss":"subtract"},
-    {"word":"guge","type":"e>e>e","op":"mul","group":"Arithmetic and comparison","gloss":"multiply"},
+    {"word":"guge","type":"e>e>e","op":"mul","group":"Arithmetic and comparison","gloss":"multiply","fold":true},
     {"word":"sidi","type":"e>e>e","op":"div","group":"Arithmetic and comparison","gloss":"divide"},
     {"word":"fofo","type":"e>e>e","op":"pow","group":"Arithmetic and comparison","gloss":"raise to a power"},
     {"word":"fiyu","type":"e>e","op":"neg","group":"Arithmetic and comparison","gloss":"additive inverse"},
@@ -3299,11 +3392,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"maku","type":"e>e>e","op":"gcd","group":"Arithmetic and comparison","gloss":"greatest common divisor"},
     {"word":"luka","type":"e>e>e","op":"lcm","group":"Arithmetic and comparison","gloss":"least common multiple"},
     {"word":"tiya","type":"e>e>e","op":"choose","group":"Arithmetic and comparison","gloss":"binomial coefficient, n choose k"},
-    {"word":"teyo","type":"e>e>p","op":"neq","group":"Arithmetic and comparison","gloss":"not equal to"},
-    {"word":"dasi","type":"e>e>p","op":"lt","group":"Arithmetic and comparison","gloss":"strictly less than"},
-    {"word":"paso","type":"e>e>p","op":"gt","group":"Arithmetic and comparison","gloss":"strictly greater than"},
-    {"word":"seyu","type":"e>e>p","op":"le","group":"Arithmetic and comparison","gloss":"less than or equal to"},
-    {"word":"piyo","type":"e>e>p","op":"ge","group":"Arithmetic and comparison","gloss":"greater than or equal to"},
+    {"word":"teyo","type":"e>e>p","op":"neq","group":"Arithmetic and comparison","gloss":"unequal, pairwise distinct for multiple terms","chain":"pairwise"},
+    {"word":"dasi","type":"e>e>p","op":"lt","group":"Arithmetic and comparison","gloss":"strictly less than","chain":"adjacent"},
+    {"word":"paso","type":"e>e>p","op":"gt","group":"Arithmetic and comparison","gloss":"strictly greater than","chain":"adjacent"},
+    {"word":"seyu","type":"e>e>p","op":"le","group":"Arithmetic and comparison","gloss":"less than or equal to","chain":"adjacent"},
+    {"word":"piyo","type":"e>e>p","op":"ge","group":"Arithmetic and comparison","gloss":"greater than or equal to","chain":"adjacent"},
     {"word":"kuhi","type":"e>e>p","op":"approx","group":"Arithmetic and comparison","gloss":"approximately equal to"},
     {"word":"sake","type":"e>e>p","op":"divides","group":"Arithmetic and comparison","gloss":"the first divides the second"},
     {"word":"kipe","type":"N","op":"even","group":"Arithmetic and comparison","gloss":"even integer"},
@@ -3319,12 +3412,12 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"teha","type":"e>e>p","op":"member","group":"Sets and number systems","gloss":"is a member of"},
     {"word":"toho","type":"e>e>p","op":"subset","group":"Sets and number systems","gloss":"subset of, including equality"},
     {"word":"pose","type":"e>e>p","op":"proper","group":"Sets and number systems","gloss":"proper subset of"},
-    {"word":"mewe","type":"e>e>e","op":"union","group":"Sets and number systems","gloss":"set union"},
-    {"word":"kimu","type":"e>e>e","op":"intersection","group":"Sets and number systems","gloss":"set intersection"},
+    {"word":"mewe","type":"e>e>e","op":"union","group":"Sets and number systems","gloss":"set union","fold":true},
+    {"word":"kimu","type":"e>e>e","op":"intersection","group":"Sets and number systems","gloss":"set intersection","fold":true},
     {"word":"lolu","type":"e>e>e","op":"difference","group":"Sets and number systems","gloss":"set difference"},
     {"word":"seya","type":"e>e>e","op":"cartesian","group":"Sets and number systems","gloss":"Cartesian product"},
     {"word":"laha","type":"e>e","op":"powerSet","group":"Sets and number systems","gloss":"power set"},
-    {"word":"sayo","type":"e>e","op":"singleton","group":"Sets and number systems","gloss":"singleton"},
+    {"word":"sayo","type":"e>e","op":"singleton","group":"Sets and number systems","gloss":"set of one or more listed elements","fold":{"by":"mewe"}},
     {"word":"sulo","type":"e>e","op":"card","group":"Sets and number systems","gloss":"cardinality"},
     {"word":"huko","type":"N>e","op":"setOf","group":"Sets and number systems","gloss":"build a set from a property"},
     {"word":"bohu","type":"e>N","op":"members","group":"Sets and number systems","gloss":"membership property of a set"},
@@ -4904,8 +4997,22 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   ["A black cat is asleep with two properties joined by beke","gatu beke kuma ni biye","Combining properties"],
   ["A black cat is asleep with the same properties joined by fupe","gatu fupe kuma ni biye","Combining properties"],
   ["A beautiful black cat I see is asleep","gatu beke kuma desu na wi poda ni ni biye","Combining properties"],
-  ["Every beautiful black cat is asleep","gatu beke kuma desu ni tehu biye","Combining properties"]
- ];
+  ["Every beautiful black cat is asleep","gatu beke kuma desu ni tehu biye","Combining properties"],
+    ["One subject with three objects","wi bupu lufu mela puse wo soma buku","Multiple arguments"],
+    ["Exactly one person both reads a book and drinks water","yeufako bupu soma buku puse wo","Multiple arguments"],
+    ["Three relations between the same two people","wi na poda bigu hufi mofa ni yu","Multiple arguments"],
+    ["I see or hug you","wi na poda bife hufi ni yu","Multiple arguments"],
+    ["This is a cat, fish or bird","bobe na gatu befu fisa fuli","Multiple arguments"],
+    ["Three propositions hold together","wi biye ni sala na yu lafi ni na bobe mamo","Multiple arguments"],
+    ["At least one proposition holds","wi biye ni boma na yu lafi ni na bobe mamo","Multiple arguments"],
+    ["Adding three numbers","tame sado fagi kayo ni losa na fagi guge kayo","Multiple arguments"],
+    ["Multiplying three numbers","fagi guge kayo sahu ni losa na fagi lali sahu","Multiple arguments"],
+    ["Three numbers in increasing order","tame dasi fagi kayo","Multiple arguments"],
+    ["Mixed adjacent comparisons","tame seyu fagi dasi kayo","Multiple arguments"],
+    ["Three pairwise distinct values","tame teyo fagi kayo","Multiple arguments"],
+    ["Enumerate a set and count its elements","tame sayo fagi kayo ni sulo ni losa kayo","Multiple arguments"],
+    ["Three equal values","fagi losa na tame sado tame ni na sahu tayu fagi","Multiple arguments"]
+  ];
  if(typeof module==='object') module.exports=examples;
  else root.SuliExamples=examples;
 })(globalThis);
@@ -4959,6 +5066,8 @@ function SuliEditor({$,L,S,refresh,example}) {
       } catch { message('Storage is disabled. Changes apply here. Export a JSON backup.',true); }
     }
   }
+  const showCombiner=()=>{ $('combiner').hidden=$('multi').value!=='by'; };
+  $('multi').onchange=showCombiner;
   function fields() {
     const kind=$('kind').value;
     $('special').hidden=kind==='plain';
@@ -4973,6 +5082,9 @@ function SuliEditor({$,L,S,refresh,example}) {
     $('remove').disabled=!id;
     $('word').readOnly=!!id;
     for(const f of ['word','type','gloss','mod','target']) $(f).value=row[f]||'';
+    $('multi').value=row.chain||(row.fold?.by?'by':row.fold?.min===2?'min':row.fold?'fold':'');
+    $('combiner').value=row.fold?.by||'';
+    showCombiner();
     const op=row.op==='-'?'':row.op;
     $('kind').value=row.formula?'formula':row.expand?'expand':op?'op':row.symbol?(row.style||'call'):'plain';
     $('rule').value=row.formula||row.expand||op||row.symbol||'';
@@ -4985,6 +5097,11 @@ function SuliEditor({$,L,S,refresh,example}) {
     if(read('type')) row.type=read('type');
     if(read('target')) row.target=read('target').toLowerCase();
     if(kind!=='plain') {
+      const multi=read('multi');
+      if(multi==='by')row.fold={by:read('combiner').toLowerCase()};
+      if(multi==='fold')row.fold=true;
+      if(multi==='min')row.fold={min:2};
+      if(multi==='adjacent'||multi==='pairwise')row.chain=multi;
       row.mod=read('mod');
       if(kind==='expand'||kind==='op'||kind==='formula') row[kind]=read('rule');
       else Object.assign(row,{symbol:read('rule'),style:kind});
@@ -5158,7 +5275,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     tehu:'every',fuyu:'over half',tomi:'at least one',sole:'none',fako:'exactly one',mufo:'weak universal',gaya:'the unique',
     leye:'exactly n',fida:'at least n',sowa:'at most n',gile:'more than n',foke:'fewer than n',
     dumo:'count both sides',sosu:'count in one instance',losa:'identical to',tufa:'if … then …',sude:'unless',
-    beke:'all properties',fupe:'both properties',tife:'swap arguments',fike:'restrict by relation',taso:'either property',bewi:'property difference',kahu:'both relations',
+    befu:'any property',bigu:'all relations',bife:'any relation',bupu:'shared subject',beke:'all properties',fupe:'both properties',tife:'swap arguments',fike:'restrict by relation',taso:'either property',bewi:'property difference',kahu:'both relations',
     lule:'reflexive',fohi:'instance property',meba:'instance relation',gami:'expose instance',
     beho:'outer report',hemi:'speaker',hehu:'addressee',heta:'speech time',hewa:'speech location',
     telo:'time span',kawo:'half-open interval',meha:'calendar day',doga:'shift back',miyo:'shift forward',

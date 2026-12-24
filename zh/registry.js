@@ -64,7 +64,7 @@
       if(defs.has(word)) throw Error('重复词 '+word);
       if(gloss!==undefined && typeof gloss!=='string') fail(word,'释义应为文本');
       if(raw.group!==undefined && typeof raw.group!=='string') fail(word,'分类应为文本');
-      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target'].includes(k)))
+      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target','fold','chain'].includes(k)))
         fail(word,'词条中有未知字段');
       const special=Number(op!=='-')+Number(expand!==undefined)+Number(formula!==undefined)+Number(symbol!==undefined);
       if(special>1) fail(word,'op、expand、formula 和 symbol 只能选一种');
@@ -81,6 +81,26 @@
       const tree=formula!==undefined?parse(infix(formula)):expand===undefined?null:parse(expand);
       const entry={...raw,...(sig?{type:normalized}:{}),...(mod?{mod}:{}),...(expand!==undefined?{expand:format(tree)}:{})};
       defs.set(word,{sig,entry,tree,special,op,mod});
+    }
+    // Fold metadata belongs to a surface head, not its interpretation code.
+    for (const [word,def] of defs) {
+      const {entry:{fold,chain},sig,mod,special}=def;
+      if(chain!==undefined && (!special||fold!==undefined||!['adjacent','pairwise'].includes(chain)||
+          !same(sig,['e','e','p'])||def.entry.target!==undefined))
+        fail(word,'chain 只用于无目标标注的特殊关系 R，取 adjacent 或 pairwise');
+      if(fold===undefined)continue;
+      const cfg=fold===true?{}:fold;
+      if(!special||!sig||!cfg||typeof cfg!=='object'||Array.isArray(cfg)||
+         Object.keys(cfg).some(k=>!['min','by'].includes(k)))fail(word,'fold 配置无效');
+      if(cfg.by!==undefined){
+        const step=defs.get(cfg.by);
+        if(cfg.min!==undefined||!step?.special||!step.sig||mod!==step.mod||step.entry.fold?.by!==undefined)
+          fail(word,'by 需同模组的二项合并词');
+        const T=step.sig[0];
+        if(!same(step.sig,[T,T,...signature(T)])||!same(sig.slice(1),signature(T)))
+          fail(word,'by 需要 A→T 与 T→T→T');
+      }else if((cfg.min!==undefined&&![1,2].includes(cfg.min))||!same(sig,[sig[0],sig[0],...signature(sig[0])]))
+        fail(word,'直接合并需要 T→T→T 且 min 为 1 或 2');
     }
     for(const [word,{sig,entry}] of defs){
       if(entry.target===undefined)continue;

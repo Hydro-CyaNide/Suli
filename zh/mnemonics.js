@@ -1,6 +1,10 @@
 'use strict';
 (function(root){
   const hints={
+  "beke": "be 提示性质，k 或 g 提示全部",
+  "befu": "be 提示性质，f 提示至少一项",
+  "bigu": "bi 提示关系，k 或 g 提示全部",
+  "bife": "bi 提示关系，f 提示至少一项",
   "gohi": "Manange 1gohi",
   "dali": "Takia -dali",
   "muka": "下索布语 muka",

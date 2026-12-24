@@ -2,7 +2,11 @@ let frame=document.querySelector('iframe'),sel=q=>document.querySelector(q), hit
 const examples=[...document.querySelectorAll('.ex')]
 if(document.body.innerText.includes('undefined'))throw Error('undefined');let ids=new Set(),bad=[],count=0
 await hit('.ex')
-for(let i=0;i<100 && !frame.contentDocument?.getElementById('parse');i++)await new Promise(r=>setTimeout(r,32))
+for(let i=0;i<150;i++){
+ const doc=frame.contentDocument
+ if(doc?.readyState==='complete'&&doc.getElementById('source')?.value===DATA.items[examples[0].dataset.e][0]&&doc.getElementById('json')?.textContent)break
+ await new Promise(r=>setTimeout(r,32))
+}
 for(let b of examples){
  b.click();await Promise.resolve();await Promise.resolve()
  let doc=frame.contentDocument,k=q=>doc.getElementById(q),e=JSON.parse(k('json').textContent)

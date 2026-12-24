@@ -81,6 +81,8 @@ const templateSigns={silo:'∃',mayu:'biga°(card(…))',lisi:'∃ … ∧ tila�
 for(const k of Object.keys(abbreviations)) assert(ruleMap.has(k),'Unknown operator code '+k);
 for(const k of Object.keys(templateSigns)) assert(words.find(w=>w.word===k)?.expand,'Missing template '+k);
 function sign(w){
+  const multi={beke:'P₁(x) ∧ … ∧ Pₙ(x)',befu:'P₁(x) ∨ … ∨ Pₙ(x)',bigu:'R₁(x,y) ∧ … ∧ Rₙ(x,y)',bife:'R₁(x,y) ∨ … ∨ Rₙ(x,y)',bupu:'R₁(x,y₁) ∧ … ∧ Rₙ(x,yₙ)',sayo:'{x₁, …, xₙ}'};
+  if(multi[w.word])return multi[w.word];
   if(w.expand)return templateSigns[w.word]||'';
   const rule=ruleMap.get(w.op);
   if(!rule||rule.mod==='speech')return '';
@@ -103,10 +105,10 @@ for(const [i,k] of ['native','notation','expand'].entries()){
 const levels=require('./spec/levels.json'),hints=require('./mnemonics');
 for(const w of Object.keys(hints))assert(main.has(w)&&hints[w].trim(),w);
 const hint=w=>hints[w.word]||'—';
-const lexHeader='## Appendix B　All built-in words\n\nEntries are grouped by topic, with related forms together. Fields are word, type, op, group, gloss, mod, expand, target and mnemonic, separated by tabs. A dash marks a missing mnemonic. Hints record similarities of sound and meaning, form patterns or associations without asserting historical origins. Interpret words with op - and no expansion by §3.4. Others expand via Appendix A or their definitions here. Slashes in glosses follow argument order.';
+const lexHeader='## Appendix B　All built-in words\n\nEntries are grouped by topic, with related forms together. Fields are word, type, op, group, gloss, mod, expand, target, fold (JSON), chain and mnemonic, separated by tabs. A dash marks a missing mnemonic. Hints record similarities of sound and meaning, form patterns or associations without asserting historical origins. Interpret words with op - and no expansion by §3.4. Others expand via Appendix A or their definitions here. Slashes in glosses follow argument order.';
 const owner=w=>w.mod||ruleMap.get(w.op)?.enabledBy.join('+')||'-';
 body.push(lexHeader+'\n\nLearning levels do not affect interpretation. The core comprises all ordinary entries except the following two groups.\n\nExtended vocabulary\n\n'+block('text',Object.keys(levels).filter(k=>levels[k]==='Extended').join(' ').match(/.{1,100}(?: |$)/g).map(x=>x.trim()).join('\n'))+'\n\nTerm interfaces\n\n'+block('text',Object.keys(levels).filter(k=>levels[k]==='Term interface').join(' ')));
-const lexLines=list=>block('text',list.map(w=>[w.word,w.type,w.op,w.group,w.gloss,w.mod||'',w.expand||'',w.target||'',hint(w)].join('\t')).join('\n'));
+const lexLines=list=>block('text',list.map(w=>[w.word,w.type,w.op,w.group,w.gloss,w.mod||'',w.expand||'',w.target||'',JSON.stringify(w.fold),w.chain||'',hint(w)].join('\t')).join('\n'));
 const topics=by(words,w=>w.group);
 for(const [i,[title,rows]] of [...topics].entries())
   body.push('### B.'+(i+1)+'　'+title+'（'+rows.length+'）\n\n'+lexLines(rows));
@@ -148,7 +150,7 @@ const cases=allExamples.map(([label,source,group],i)=>{
 emit('data/usage.jsonl',lines(usage));
 emit('data/examples.jsonl',lines(cases));
 assert.deepEqual(Object.keys(levels).sort(),words.map(x=>x.word).sort());
-emit('LEXICON.tsv','\ufeffWord\tLevel\tTopic\tType\tSymbol or shorthand\tDefinition\tModule\tCode or template\tExample\tMnemonic\n'+usage.map((r,i)=>{const w=words[i];return [w.word,levels[w.word],w.group,w.type,sign(w),w.gloss,owner(w),w.expand||w.op,r.source,hint(w)].join('\t')}).join('\n'));
+emit('LEXICON.tsv','\ufeffWord\tLevel\tTopic\tType\tSymbol or shorthand\tDefinition\tModule\tCode or template\tExample\tfold\tchain\tMnemonic\n'+usage.map((r,i)=>{const w=words[i];return [w.word,levels[w.word],w.group,w.type,sign(w),w.gloss,owner(w),w.expand||w.op,r.source,JSON.stringify(w.fold),w.chain||'',hint(w)].join('\t')}).join('\n'));
 assert.ok([...topics.keys()].every(Boolean));
 emit('spec/topics.json',pretty(Object.fromEntries([...topics].map(([g,rows])=>[g,rows.map(w=>w.word).join(' ')]))));
 const usageDoc=['# Suli · Usage by word','[Dictionary](LEXICON.md) · [Parser](Suli.html)','Strict checking with fragments allowed. Examples use logic and math. Conversations add speech and alternate speakers. ° suppresses a local instance.'];

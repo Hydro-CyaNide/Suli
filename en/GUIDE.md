@@ -102,6 +102,15 @@ Searching, needing, and designing can also directly take a quantity object. wi k
 
 When expanding the "compositional definition" in parsing details, you can view the inserted tomi and hefa. The former indicates at least one, while the latter places the quantity into the description. Loanwords that are not registered, if to be used as properties, must retain the word that explicitly gives the type.
 
+### One subject, several actions
+
+~~~text
+Wi bupu lufu mela puse wo soma buku.
+Wi na poda bigu hufi ni yu.
+~~~
+
+The first sentence says “I eat an apple, drink water and read a book.” After bupu read three pairs, each with its own object. The second says “I see you and hug you.” Both actions involve the same two people, so use bigu. With bife at least one action must hold. Use befu for alternatives describing one entity, as in bobe na gatu befu fisa.
+
 ## 4　Adding details to the same action
 
 ~~~text
@@ -178,6 +187,8 @@ na ye fupe biye ni pahe. oLuma dola.
 Activate "two-person turn-taking". The first person asks who is sleeping, and the other person answers Luma. fupe requires the same object to be both a person and sleeping. pahe asks with this property, and dola provides an object to answer. Expand the "discourse record" to check which turn the second response addressed, and the proposition promised by the respondent.
 
 ## 8　Applying the same rule to mathematics
+
+Try tame sado fagi kayo for 1 + 2 + 3 and tame sayo fagi kayo for the set {1,2,3}. Read tame dasi fagi kayo as 1 < 2 < 3. Change dasi to teyo to require all three numbers to be distinct.
 
 ~~~text
 na fagi sado kayo ni losa musa

@@ -7,12 +7,12 @@
 <details><summary>本页目录</summary><div><a href="#s2">1　谁看见谁</a>
 <a href="#s3">2　把一组放到一个位置上</a>
 <a href="#s6">3　看懂量词的范围</a>
-<a href="#s8">4　在同一次动作上添加细节</a>
-<a href="#s9">5　让听者知道下一句指谁</a>
-<a href="#s10">6　名字、原话与转述</a>
-<a href="#s13">7　问一句，接一句</a>
-<a href="#s14">8　把同一规则用于数学</a>
-<a href="#s15">笑声和感叹</a></div></details>
+<a href="#s9">4　在同一次动作上添加细节</a>
+<a href="#s10">5　让听者知道下一句指谁</a>
+<a href="#s11">6　名字、原话与转述</a>
+<a href="#s14">7　问一句，接一句</a>
+<a href="#s15">8　把同一规则用于数学</a>
+<a href="#s16">笑声和感叹</a></div></details>
 <p>打开 <a href="Suli.html">解析器</a>，在“解析设置”中保留逻辑和数学两个模组。下列每个灰框都可以复制到输入区。多句时选择“语篇”，对话时再到“解析设置”选“双人轮换”。</p>
 <h2 id="s2">1　谁看见谁</h2>
 <pre tabindex="0"><code>wi poda yu</code></pre>
@@ -55,10 +55,14 @@ habi fagi na wi hiso          有两只蝴蝶是我描绘的原型。</code></pr
 <p>同一只真实蝴蝶可以在画上出现两次。第二句数画面中的形象。第三句数实际对象。若想说画的就是眼前这只，用 wi hiso bobe。miso 仍可单独表示绘画活动。要明说画了两条龙，可以用 wi hiso hobiufagi。</p>
 <p>寻找、需要和设计也能直接接数量目标。wi kimi habiufagi 说目标是找到两只蝴蝶。habi fagi na wi kimi 则先指出实际有两只被我寻找的蝴蝶。前者不推出现实中真有，后者不保证找到。一般目标写在动词后，给定对象直接用名字或代词。要指定数量在外层算，把量词放在整个性质前面。</p>
 <p>在解析细节中展开“组合定义”可以查看补入的 tomi 和 hefa。前者表示至少有一个，后者把数量放进描述。未登记的借词如要用作性质，要保留明确给出类型的词。</p>
-<h2 id="s8">4　在同一次动作上添加细节</h2>
+<h3 id="s8">一个主语，几个动作</h3>
+<pre tabindex="0"><code>Wi bupu lufu mela puse wo soma buku.
+Wi na poda bigu hufi ni yu.</code></pre>
+<p>第一句说“我吃苹果、喝水、读书”。读到 bupu，就把后面分成三对，分别是吃什么、喝什么、读什么。第二句说“我看见你，也拥抱你”。两件事的双方都相同，用 bigu。把 bigu 换成 bife，至少一件成立就够了。说同一个对象至少有一种性质用 befu，例如 bobe na gatu befu fisa。</p>
+<h2 id="s9">4　在同一次动作上添加细节</h2>
 <pre tabindex="0"><code>na wi koti bobe ni meba fubu belo</code></pre>
 <p>先说“我切这个”。meba 把后面的关系和对象加在同一次切割上，fubu 是工具关系，belo 是那个东西。整句表示我用那个东西切这个。取消“简写”，找到切割和工具关系共同使用的实例变量 r。还可以再把整句括起来，用 meba fudo kowa 说明这次切割发生在这里。</p>
-<h2 id="s9">5　让听者知道下一句指谁</h2>
+<h2 id="s10">5　让听者知道下一句指谁</h2>
 <pre tabindex="0"><code>wi poda na gatu liyu hoti ne hoti biye.</code></pre>
 <p>ne 标明句界，效果与句号相同。口语也可以用长停顿结束一句。这里 ne 同时补齐上一组省去的 ni。</p>
 <p>liyu 引入满足条件的个体，并用 hoti 标记它。下一句的 hoti 取回同一只猫。若第一句改用 gatu tomi，存在量化仍然成立，但没有给第二句留下这个标记。严格模式会指出找不到绑定者。更多作用域边界见规范 §4。</p>
@@ -71,13 +75,13 @@ habi fagi na wi hiso          有两只蝴蝶是我描绘的原型。</code></pr
 wi poda na fisa liyu hofu.    我看见一条鱼。
 hoti lufu hofu.               那只猫吃那条鱼。</code></pre>
 <p>说到交谈双方，单数用 wi、yu。打开交际模组后，hiwi 指我方，不含你。hiyu 把你也算进来。huyu 指你们。例如 hiwi poda huyu 表示“我们看见你们”。这些人称词随话轮取值，不需要先用 liyu 引入。</p>
-<h2 id="s10">6　名字、原话与转述</h2>
-<h3 id="s11">名字、借词与原文</h3>
+<h2 id="s11">6　名字、原话与转述</h2>
+<h3 id="s12">名字、借词与原文</h3>
 <pre tabindex="0"><code>oAnna poda noMalikao.
 oAnna lufu na aSushi tomi.
 oAnna lume eShanhai.</code></pre>
 <p>安娜看见玛莉卡，吃寿司，说出“Shanhai”。两拍的词体把用途写在前面，o 取所指，a 借作实词，e 取文字。oAnna 的 o 和 A 之间读一个喉塞音。Shanhai 中的 ai 合一拍。任意长度都可用 no 开头，末尾标用途。长式里的分读空格不计入名字，保留原拼写可用 nuo「Anna Lee」。</p>
-<h3 id="s12">区别原话和转述</h3>
+<h3 id="s13">区别原话和转述</h3>
 <pre tabindex="0"><code>oLuma lume 「wi biye」</code></pre>
 <p>露玛说出了“wi biye”这段原话。引文里的人称保留在文本中。</p>
 <pre tabindex="0"><code>oLuma sewi na fami biye</code></pre>
@@ -86,13 +90,14 @@ oAnna lume eShanhai.</code></pre>
 <pre tabindex="0"><code>na na oLuma lume 「hi」 ni gami ni liyu hoti pabi.
 na hoti hemi ni losa oLuma.</code></pre>
 <p>转述的内容也可以包含推测。oLuma somo oToma na na fami poda fahu ni tafi 意为露玛告诉托玛，据已知信息，自己可能看见了对方。把 tafi 改成 kafu，就变成根据同样的信息判断自己一定看见了对方。</p>
-<h2 id="s13">7　问一句，接一句</h2>
+<h2 id="s14">7　问一句，接一句</h2>
 <pre tabindex="0"><code>na ye fupe biye ni pahe. oLuma dola.</code></pre>
 <p>开启“双人轮换”。第一人问谁在睡觉，另一人回答露玛。fupe 要求同一个对象既是人又在睡觉。pahe 用这一性质提问，dola 提供一个对象作答。展开“话语记录”，检查第二轮回应了哪一轮，以及答话人承诺的命题。</p>
-<h2 id="s14">8　把同一规则用于数学</h2>
+<h2 id="s15">8　把同一规则用于数学</h2>
+<p>同一种运算可以连说。tame sado fagi kayo 表示 1 + 2 + 3，tame sayo fagi kayo 表示集合 {1,2,3}。tame dasi fagi kayo 读作 1 &lt; 2 &lt; 3，换成 teyo 则要求三个数两两不同。</p>
 <pre tabindex="0"><code>na fagi sado kayo ni losa musa</code></pre>
 <p>左组是二加三，losa 表示相等，musa 表示五。仍旧由第二项决定如何组合，括号决定运算顺序。解析器打印等式，不计算或证明等式。关闭数学模组，再观察数词和加法怎样回到一般解释。</p>
 <p>进一步阅读可从 <a href="specification.html">规范</a> §3 的类型与实例入手，或在 <a href="EXAMPLES.html">例句集</a> 中选择对应主题。</p>
-<h2 id="s15">笑声和感叹</h2>
+<h2 id="s16">笑声和感叹</h2>
 <p><code>Haha!</code> 表示笑声，<code>Wi lafi.</code> 表示我笑。独立感叹也可写成 <code>Ha!</code>（笑）、<code>A!</code>（惊讶）、<code>Ya!</code>（恍然）和 <code>Wa!</code>（赞叹）。短式后紧接句号或叹号。比较 <code>Wa!</code> 和 <code>Bobe wa.</code>，后一句说这是一个地方。</p>
 <a href="#top" class="up" aria-label="回到开头">↑</a></body></html>

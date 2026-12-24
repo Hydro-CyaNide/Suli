@@ -2,7 +2,7 @@
 
 [Specification](SULI.md) · [Examples](EXAMPLES.md) · [Importable dictionary](data/words.json)
 
-Built-in words 1538, ordinary 1211, special 327, operator codes 332, examples and discourses 251. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
+Built-in words 1542, ordinary 1211, special 331, operator codes 334, examples and discourses 265. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
 
 ## Overview by use
 
@@ -14,7 +14,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | Variables, binding and anaphora | 8 | 0 | 1 | 7 | 0 | 0 | 0 | 8 | 0 |
 | Quantification and definiteness | 19 | 1 | 18 | 0 | 0 | 0 | 0 | 19 | 0 |
 | Truth and identity | 13 | 0 | 12 | 1 | 0 | 0 | 0 | 13 | 0 |
-| Operations on properties and relations | 10 | 0 | 10 | 0 | 0 | 0 | 0 | 10 | 0 |
+| Operations on properties and relations | 14 | 0 | 14 | 0 | 0 | 0 | 0 | 14 | 0 |
 | Instance operations | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
 | Propositional reports | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 6 | 0 |
 | Reference in reported speech | 13 | 0 | 13 | 0 | 0 | 0 | 0 | 13 | 0 |
@@ -67,7 +67,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | Accounts and communication | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 | 35 |
 | Travel and shopping | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 39 |
 | Groups and distribution | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
-| Total | 1538 | 1211 | 138 | 8 | 121 | 60 | 8 | 1176 | 354 |
+| Total | 1542 | 1211 | 142 | 8 | 121 | 60 | 8 | 1180 | 354 |
 
 ## Browse by topic
 
@@ -124,8 +124,8 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 |---|---|---|---|---|---|
 | **losa** | Special · logic+math | e>e>p | = | identical to, equal to | — |
 | **goko** | Special · logic | p>p | ¬ | it is not the case that | — |
-| **sala** | Special · logic | p>p>p | ∧ | and | AND a–a, paired with faye |
-| **boma** | Special · logic | p>p>p | ∨ | or, inclusive | OR o–a, paired with dose |
+| **sala** | Special · logic | p>p>p | ∧ | all listed propositions hold | AND a–a, paired with faye |
+| **boma** | Special · logic | p>p>p | ∨ | at least one listed proposition holds | OR o–a, paired with dose |
 | **tufa** | Special · logic | p>p>p | → | if the first then the second | Conditionals u–a |
 | **mipe** | Special · logic | p>p>p | ↔ | if and only if | Equivalence i–e, paired with liwa |
 | **komi** | Special · logic | p | ⊤ | always true | — |
@@ -136,12 +136,16 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **sude** | Special · logic | p>p>p | ¬Y → X | A unless B | Conditionals u–e |
 | **muli** | Special · logic | p>p>p | □→ | counterfactual conditional | Conditionals u–i |
 
-### Operations on properties and relations（10）
+### Operations on properties and relations（14）
 
 | Word | Level | Type | Symbol | Definition and arguments | Mnemonic |
 |---|---|---|---|---|---|
 | **fupe** | Special · logic | N>N>N | A(x) ∧ B(x) | satisfy both properties | — |
-| **beke** | Special · logic | N>N>N | P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2) | Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe. | — |
+| **beke** | Special · logic | N>N>N | P₁(x) ∧ … ∧ Pₙ(x) | Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe. | be for properties, k or g for all |
+| **befu** | Special · logic | N>N>N | P₁(x) ∨ … ∨ Pₙ(x) | at least one of the listed properties holds of the same entity | be for properties, f for at least one |
+| **bigu** | Special · logic | R>R>R | R₁(x,y) ∧ … ∧ Rₙ(x,y) | the same ordered pair satisfies all listed relations | bi for relations, k or g for all |
+| **bife** | Special · logic | R>R>R | R₁(x,y) ∨ … ∨ Rₙ(x,y) | the same ordered pair satisfies at least one listed relation | bi for relations, f for at least one |
+| **bupu** | Special · logic | e>R>e>p | R₁(x,y₁) ∧ … ∧ Rₙ(x,yₙ) | one subject with one or more pairs of a relation and its object | — |
 | **tife** | Special · logic | R>R | R(y,x) | reverse the two arguments of a binary relation | — |
 | **sise** | Special · logic | N>N | ¬A(x) | complement of a property | — |
 | **fike** | Special · logic | N>R>Q>N | A(x) ∧ Q(R(x)) | restrict A to those bearing the given relation to quantified objects | — |
@@ -337,7 +341,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **maku** | Special · math | e>e>e | gcd | greatest common divisor | — |
 | **luka** | Special · math | e>e>e | lcm | least common multiple | — |
 | **tiya** | Special · math | e>e>e | choose | binomial coefficient, n choose k | — |
-| **teyo** | Special · math | e>e>p | ≠ | not equal to | — |
+| **teyo** | Special · math | e>e>p | ≠ | unequal, pairwise distinct for multiple terms | — |
 | **dasi** | Special · math | e>e>p | &lt; | strictly less than | Strict s, smaller i. Pair with paso |
 | **paso** | Special · math | e>e>p | > | strictly greater than | Strict s, larger o. Pair with dasi |
 | **seyu** | Special · math | e>e>p | ≤ | less than or equal to | Inclusive y. Pair with piyo, with p for the greater side |
@@ -367,7 +371,7 @@ The ordinary lexicon has 600 core and 609 extended entries plus two term interfa
 | **lolu** | Special · math | e>e>e | ∖ | set difference | — |
 | **seya** | Special · math | e>e>e | ×ₛ | Cartesian product | — |
 | **laha** | Special · math | e>e | 𝒫 | power set | — |
-| **sayo** | Special · math | e>e | {X} | singleton | — |
+| **sayo** | Special · math | e>e | {x₁, …, xₙ} | set of one or more listed elements | — |
 | **sulo** | Special · math | e>e | card | cardinality | — |
 | **huko** | Special · math | N>e | {x &#124; A(x)} | build a set from a property | Pair with bohu, the membership property of a set |
 | **bohu** | Special · math | e>N | x ∈ X | membership property of a set | — |

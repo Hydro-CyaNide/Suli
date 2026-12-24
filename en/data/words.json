@@ -238,7 +238,8 @@
     "type": "e>e>p",
     "op": "eq",
     "group": "Truth and identity",
-    "gloss": "identical to, equal to"
+    "gloss": "identical to, equal to",
+    "chain": "adjacent"
   },
   {
     "word": "goko",
@@ -252,14 +253,16 @@
     "type": "p>p>p",
     "op": "and",
     "group": "Truth and identity",
-    "gloss": "and"
+    "gloss": "all listed propositions hold",
+    "fold": true
   },
   {
     "word": "boma",
     "type": "p>p>p",
     "op": "or",
     "group": "Truth and identity",
-    "gloss": "or, inclusive"
+    "gloss": "at least one listed proposition holds",
+    "fold": true
   },
   {
     "word": "tufa",
@@ -334,9 +337,49 @@
   {
     "word": "beke",
     "type": "N>N>N",
-    "op": "intersectMany",
+    "op": "intersect",
     "group": "Operations on properties and relations",
-    "gloss": "Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe."
+    "gloss": "Two or more properties of the same entity. A beke B C requires all three. With two properties it means the same as fupe.",
+    "fold": {
+      "min": 2
+    }
+  },
+  {
+    "word": "befu",
+    "type": "N>N>N",
+    "op": "unionProp",
+    "fold": {
+      "min": 2
+    },
+    "group": "Operations on properties and relations",
+    "gloss": "at least one of the listed properties holds of the same entity"
+  },
+  {
+    "word": "bigu",
+    "type": "R>R>R",
+    "op": "relAnd",
+    "fold": {
+      "min": 2
+    },
+    "group": "Operations on properties and relations",
+    "gloss": "the same ordered pair satisfies all listed relations"
+  },
+  {
+    "word": "bife",
+    "type": "R>R>R",
+    "op": "relOr",
+    "fold": {
+      "min": 2
+    },
+    "group": "Operations on properties and relations",
+    "gloss": "the same ordered pair satisfies at least one listed relation"
+  },
+  {
+    "word": "bupu",
+    "type": "e>R>e>p",
+    "op": "share",
+    "group": "Operations on properties and relations",
+    "gloss": "one subject with one or more pairs of a relation and its object"
   },
   {
     "word": "tife",
@@ -1253,7 +1296,8 @@
     "type": "e>e>e",
     "op": "add",
     "group": "Arithmetic and comparison",
-    "gloss": "add"
+    "gloss": "add",
+    "fold": true
   },
   {
     "word": "tayu",
@@ -1267,7 +1311,8 @@
     "type": "e>e>e",
     "op": "mul",
     "group": "Arithmetic and comparison",
-    "gloss": "multiply"
+    "gloss": "multiply",
+    "fold": true
   },
   {
     "word": "sidi",
@@ -1393,35 +1438,40 @@
     "type": "e>e>p",
     "op": "neq",
     "group": "Arithmetic and comparison",
-    "gloss": "not equal to"
+    "gloss": "unequal, pairwise distinct for multiple terms",
+    "chain": "pairwise"
   },
   {
     "word": "dasi",
     "type": "e>e>p",
     "op": "lt",
     "group": "Arithmetic and comparison",
-    "gloss": "strictly less than"
+    "gloss": "strictly less than",
+    "chain": "adjacent"
   },
   {
     "word": "paso",
     "type": "e>e>p",
     "op": "gt",
     "group": "Arithmetic and comparison",
-    "gloss": "strictly greater than"
+    "gloss": "strictly greater than",
+    "chain": "adjacent"
   },
   {
     "word": "seyu",
     "type": "e>e>p",
     "op": "le",
     "group": "Arithmetic and comparison",
-    "gloss": "less than or equal to"
+    "gloss": "less than or equal to",
+    "chain": "adjacent"
   },
   {
     "word": "piyo",
     "type": "e>e>p",
     "op": "ge",
     "group": "Arithmetic and comparison",
-    "gloss": "greater than or equal to"
+    "gloss": "greater than or equal to",
+    "chain": "adjacent"
   },
   {
     "word": "kuhi",
@@ -1533,14 +1583,16 @@
     "type": "e>e>e",
     "op": "union",
     "group": "Sets and number systems",
-    "gloss": "set union"
+    "gloss": "set union",
+    "fold": true
   },
   {
     "word": "kimu",
     "type": "e>e>e",
     "op": "intersection",
     "group": "Sets and number systems",
-    "gloss": "set intersection"
+    "gloss": "set intersection",
+    "fold": true
   },
   {
     "word": "lolu",
@@ -1568,7 +1620,10 @@
     "type": "e>e",
     "op": "singleton",
     "group": "Sets and number systems",
-    "gloss": "singleton"
+    "gloss": "set of one or more listed elements",
+    "fold": {
+      "by": "mewe"
+    }
   },
   {
     "word": "sulo",

@@ -74,7 +74,11 @@ Strict checking with fragments allowed. Examples use logic and math. Conversatio
 | Word | Code or template | Input | Output |
 |---|---|---|---|
 | fupe | intersect | wi na ye fupe pifi | (ye°(wi°) ∧ pifi°(wi°)) |
-| beke | intersectMany | gatu beke kuma desu ni biye | ∃x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) ∧ biye°(x1))) |
+| beke | intersect | gatu beke kuma desu ni biye | ∃x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) ∧ biye°(x1))) |
+| befu | unionProp | bobe na gatu befu fisa ye | ((gatu°(bobe°) ∨ fisa°(bobe°)) ∨ ye°(bobe°)) |
+| bigu | relAnd | wi na poda bigu hufi mofa ni yu | ((poda°(wi°, yu°) ∧ hufi°(wi°, yu°)) ∧ mofa°(wi°, yu°)) |
+| bife | relOr | wi na poda bife hufi mofa ni yu | ((poda°(wi°, yu°) ∨ hufi°(wi°, yu°)) ∨ mofa°(wi°, yu°)) |
+| bupu | share | wi bupu lufu mela puse wo soma buku | ((∃x1:e.((mela°(x1) ∧ lufu°(wi°, x1))) ∧ ∃x2:e.((wo°(x2) ∧ puse°(wi°, x2)))) ∧ ∃x3:e.((buku°(x3) ∧ soma°(wi°, x3)))) |
 | tife | flip | wi na poda tife ni yu | poda°(yu°, wi°) |
 | sise | complement | bobe na mela sise | ¬(mela°(bobe°)) |
 | fike | restrictRel | na fama fike dofi na dagi tomi ni ni tehu mamo | ∀x1:e.(((fama°(x1) ∧ ∃x2:e.((dagi°(x2) ∧ dofi°(x1, x2)))) → mamo°(x1))) |

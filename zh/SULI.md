@@ -28,7 +28,7 @@ hoti biye.                       它在睡觉。
 
 **记法**　w 为词形，id 为解释码或元语言标识符。φ、ψ 为命题，A、B 常为性质，H 为中心项，D 为实例描述。≔ 给出定义，≡ 表示释义等价，⇒ 表示构造步骤。逻辑式供阅读，登记时使用 §7 的输入语法。模板中的 X、Y、Z 对应展平后的前三项。绑定变量按 α 改名等价。
 
-内置实词 1538，普通 1211，特殊 327，解释码 332，例句与语篇 251。 可选词包不计入内置词表。
+内置实词 1542，普通 1211，特殊 331，解释码 334，例句与语篇 265。 可选词包不计入内置词表。
 
 ## 1　音系与词形
 
@@ -212,17 +212,26 @@ C(h,[…,Qᵢ,…]) = Qᵢ(λx.C(h,[…,x,…]))    槽 e，实际 Q，本组填
 
 依次检查每个槽。匹配则用普通应用，缺参数形成部分应用。e 槽量词提升仅在本组剩余签名恰为 [p] 时允许，按参数序号由小到大套在外层，第一个量词辖域最大。提升不越过已组成的内层命题。显式换序用 `tife` 或 `tete`。元语言内部直接按声明精确匹配，不自动提升。另一个受限转换是 §3.4 的实例槽。
 
-**多项性质合取 beke**　同一组以 beke 为中心时，第一项和中心之后的各项都须为性质 N，至少两项。结果仍为 N。整组结束后才能把所得性质应用于对象，或由外层量化。
+**同组多项。** 只合并本组直接中心收到的参数。A V B C 按 A、B、C 的次序处理。外组可以继续应用所得的性质或关系。sala 要求所有命题成立，boma 要求至少一个成立。合取按语序传递回指，析取的分支互相隔离。
+
+| 共享的参数 | 全部成立 | 至少一项成立 | 结果 |
+|---|---|---|---|
+| 同一个 x | beke | befu | N |
+| 同一对 x、y | bigu | bife | R |
 
 ~~~text
-P₁ beke P₂ … Pₙ     n ≥ 2
-λx:e. (P₁(x) ∧ P₂(x) ∧ … ∧ Pₙ(x))
-gatu beke kuma desu  ≡  na gatu fupe kuma ni fupe desu
+gatu beke kuma desu        λx.(猫(x) ∧ 黑(x) ∧ 美(x))
+gatu befu fisa fuli        λx.(猫(x) ∨ 鱼(x) ∨ 鸟(x))
+wi na poda bigu hufi ni yu 我看见你，也拥抱你
 ~~~
 
-词典登记的是二项步骤 `intersectMany`（N>N>N）。解析器按本组的实参次序从左向右反复应用这一步，再处理外层的实体位置。开启 logic 时，每一步与 fupe 等义。关闭时保留分组和类型，按普通词解释。每个性质可以是一个组，如 `gatu beke kuma na wi poda` 表示我看见的黑猫。裸的 `poda` 是二元关系 R，须先补足一项。
+四词均需至少两项。每项可为组，如 gatu beke kuma na wi poda。共享对象不要求各谓述指向同一个实例。fupe、taso 和 kahu 在组合两项后可以直接接受对象。比较性质 gatu beke kuma desu 和命题 gatu fupe kuma desu，后者的 desu 在实体位置触发存在量化。
 
-注意 `gatu beke kuma desu` 是性质，而 `gatu fupe kuma desu` 是命题，后者的 desu 占实体位置并触发存在量化。要说某个对象兼具多项性质，可写 `bobe na gatu beke kuma desu`。
+**主项相同，宾语各异。** X bupu R₁ Y₁ R₂ Y₂ … 依次接一对或多对二元关系和宾语。对给定 x 形成 R₁(x,Y₁) ∧ R₂(x,Y₂) ∧ …。主项量词只作用一次，辖域覆盖整个合取。每个宾语的量化和目标描述只由自己的关系决定。yeufako bupu soma buku puse wo 表示恰有一个人既读书又喝水。各动作的实例独立。关系和宾语不能缺项。要在不同项中更换论元位置，可显式换位或用 tete 绑定。
+
+**运算与集合。** sado、guge、mewe、kimu 依次合并同组各项，分别表示加、乘、并集、交集。tame sado fagi kayo 表示 (1+2)+3。sayo 对每项先取单元素集再求并，tame sayo fagi kayo 表示 {1,2,3}。集合参数仍作一个元素，na tame sayo ni sayo fagi 表示 {{1},2}。空集用 lase。
+
+**连续比较。** losa、dasi、paso、seyu、piyo 依次比较相邻项。同一比较词只写一次，如 tame dasi fagi kayo 表示 1 < 2 < 3。混用时每一段都写出比较词，如 tame seyu fagi dasi kayo 表示 1 ≤ 2 < 3。teyo 单独使用，比较所有 i < j 的位置对，因此 tame teyo fagi tame 为假。每个量化项按出现顺序提升一次，中间项在两次比较中取同一对象。解析器构造逻辑式，真值由模型决定。
 
 **实体位置上的性质**　在作为中心的词或词组签名已知、本组恰好得到 p 时，要求 e 的位置若实际给出 N，先在原位置补 `tomi`。它和显式存在量词有相同辖域。此处只补量化，不补空缺论元。需要 N 或 Q 的位置本身不作此转换。未给类型的借词仍按出现位置推断。比较 `wi poda aSushi`（借入实体）和 `wi poda na aSushi tomi`（把借词用作性质）。按语义类型检查，形容性质和复杂性质不例外。例如 `biga lufu fisa` 说某个大的东西吃鱼，没有提供猫的限制。
 
@@ -295,7 +304,7 @@ na na wi koti bobe ni meba fubu belo ni meba fudo kowa
 fubu°(r,z) ≡ ∃s fubu(s,r,z)
 ~~~
 
-同一 r 可重复附加任意关系。fupe 和 beke 合取的性质只共享核心对象。普通合取、否定、模态、等式、已经闭合的复杂命题没有单一实例。modify 可穿过实现了 mapBody 的量词进入主述，限制域不变。expose 需要直接可取的 describe，计数事件时在量词内部先提取。with、outer 在可能时保留 describe、asInstance 与 mapBody，外加修饰的解释语境仍是外层。要谈命题、性质或关系本身，用相应概念词。要谈一次施为发生，用 §6 的报告关系。
+同一 r 可重复附加任意关系。fupe、beke 合取的性质只共享核心对象。普通合取、否定、模态、等式、已经闭合的复杂命题没有单一实例。modify 可穿过实现了 mapBody 的量词进入主述，限制域不变。expose 需要直接可取的 describe，计数事件时在量词内部先提取。with、outer 在可能时保留 describe、asInstance 与 mapBody，外加修饰的解释语境仍是外层。要谈命题、性质或关系本身，用相应概念词。要谈一次施为发生，用 §6 的报告关系。
 
 ## 4　逻辑、量化、绑定与动态语义
 
@@ -560,6 +569,10 @@ na biye duwo ni goko                  类型不合，not 需要 p
 | expand | 前缀表达式，按 §7.3 组合 |
 | formula | 中缀表达式，先降为 expand，再作相同校验 |
 | symbol、style | 未解释符号，symbol 为非空白字符串，长度 1…64，无 U+0000…001F。style 缺省 call，constant 要求零元，infix 要求二元，call 接任意已声明元数 |
+| fold | 特殊词可选。true 表示同组内左结合，{"min":2} 要求至少两项。{"by":"mewe"} 表示先逐项应用本词再用 mewe 合并 |
+| chain | 特殊关系 R 可选。adjacent 比较相邻项，pairwise 比较所有位置对。不能与 fold 或 target 同用 |
+
+直接 fold 要求签名 T>T>T，按 §3.1 展开末项校验。只给一项时沿用部分应用，min 为 2 时拒绝。by 要求本词为 A>T，合并词为同模组的 T>T>T 特殊词，不能再次指定 by。配置作用于表层组，模板内部按声明签名调用。关闭模组保留参数结构，按普通词读。share 的单步为 e>R>e>p，后续重复 R、e。混合比较仅允许直接登记为 adjacent 的词。两两比较单组至多展开 4096 对。例见 §3.3。
 
 词典允许前向声明目标封装词，未声明或签名错误时拒绝登记。内置 tomi 的解释码为 some，只有相应登记存在时才自动补此词。所有补出的词和明写时遵循相同模组开关。元语言模板中的参数不自动插词。
 
@@ -696,7 +709,7 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 
 `S.tokenize(source)`、`S.parse(source)`、`S.tree(ast)`、`S.spell(ast,nested=false,mode='written')`、`S.quoted(value)`、`S.spoken(value)`、`S.sentences(text)`、`S.records(text)`。独立感叹短式在 S.sentences 中保留末标点，在 S.tokenize 中还原为对应的长式。AST 的 start、end 是相对当前输入的 UTF-16 半开区间 [start,end)，起点从零计。单项组折叠后取子项范围。错误 offset 从零计，报错位置显示为 offset+1。规范写回按参数一、中心、其余参数排序，嵌套 apply 显式包 na…ni。比较改写前后的树时忽略偏移和原空白。
 
-`L.signature(s)` 返回 flat 数组。`L.codes` 提供解释码及可用模板。`L.unpack(pack)` 展开词包。`L.dictionary(entries,{mods,strict})` 产生 Map，含 mods、strict、available，各记录有 entry、sig、enabled、instances、template、value。value 是可调用值，交换数据用词条本身。`L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` 用法如上。`L.counting(ast,d)` 只规整数词中心。`L.elaborate(ast,d)` 自底向上处理各组，将 intersectMany 的多项应用左结合为二项应用，并根据登记签名补入存在量词和目标描述。网页与 CLI JSON 在分组变化时另列 semanticTree，展示该树的前缀表示。补入词取原参数末端的零宽位置，原文、口语和句法树不变。运行参数不改变原 AST。API 的 alternate 只分配角色，模组另由 d 明确启用。
+`L.signature(s)` 返回 flat 数组。`L.codes` 提供解释码及可用模板。`L.unpack(pack)` 展开词包。`L.dictionary(entries,{mods,strict})` 产生 Map，含 mods、strict、available，各记录有 entry、sig、enabled、instances、template、value。value 是可调用值，交换数据用词条本身。`L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` 用法如上。`L.counting(ast,d)` 只规整数词中心。`L.elaborate(ast,d)` 自底向上处理各组，按 fold 归并同组实参，给连续比较和共享主项分配参数位置，并根据登记签名补入存在量词和目标描述。网页与 CLI JSON 在分组变化时另列 semanticTree，展示该树的前缀表示。补入词取原参数末端的零宽位置，原文、口语和句法树不变。运行参数不改变原 AST。API 的 alternate 只分配角色，模组另由 d 明确启用。
 
 `S.parseDetails(source)` 返回 {ast,brackets}。ast 与 `S.parse(source)` 相同。brackets.prefix 依次列出触发句首回括的 ni 起点，brackets.suffix 按从内向外的闭合次序列出在句末补闭的 na 起点。位置均相对于输入分句，按 UTF-16 从零计。brackets.restored 只补两端的分组标记，保留原有的紧缩、名字和引文。补出的 na 不占用原文偏移。回括组从首个记号开始，到触发的 ni 结束。网页、CLI 的 JSON 和逐词用例数据在有省略时包含按句排列的 brackets 数组。
 
@@ -751,10 +764,10 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 
 ## 附录 A　解释码全集
 
-每行依次为解释码、签名、默认模组、定义。字段以制表符分隔。logic+math 表示两个模组任开一个均激活，登记时默认所属为 logic。取词形见附录 B。无直属词形的内部操作同样可在模板中引用，共 23 个。
+每行依次为解释码、签名、默认模组、定义。字段以制表符分隔。logic+math 表示两个模组任开一个均激活，登记时默认所属为 logic。取词形见附录 B。无直属词形的内部操作同样可在模板中引用，共 24 个。
 
 ~~~text
-dayBefore dayAfter isTime timeBefore timeIn nearTime farTime otherOccasion priorStage negativeDuration someTime everyTime elapsedAt closeTo presuppose previously highRate lowPositiveRate generalBase epistemicBase normBase circumstanceBase joint
+intersectMany dayBefore dayAfter isTime timeBefore timeIn nearTime farTime otherOccasion priorStage negativeDuration someTime everyTime elapsedAt closeTo presuppose previously highRate lowPositiveRate generalBase epistemicBase normBase circumstanceBase joint
 ~~~
 
 ### A.1　引擎定义，右侧为形式释义，w 表示当前词形（52）
@@ -965,7 +978,7 @@ xor	p>p>p	logic	(X ⊕ Y)
 yearUnit	e>e	math	years(X)
 ~~~
 
-### A.3　展开式，右侧是可直接登记的模板（134）
+### A.3　展开式，右侧是可直接登记的模板（136）
 
 ~~~text
 abstract	e>e>U	math	with($1,$3,$2)
@@ -1063,6 +1076,7 @@ reassure	a	speech	act(reassure)
 recent	p>p	logic	someTime(lambda(t,and(timeBefore(t,refTime),nearTime(t,refTime))),$1)
 refTime	e	logic	get(time)
 relAnd	R>R>R	logic	and($1($3,$4),$2($3,$4))
+relOr	R>R>R	logic	or($1($3,$4),$2($3,$4))
 relThen	R>R>R	logic	exists(z,and($1($3,z),$2(z,$4)))
 relate	p>R>e>p	logic	modify($1,lambda(r,$2(r,$3)))
 relief	a	speech	act(relief)
@@ -1075,6 +1089,7 @@ respondTo	e>a>a	speech	with(target,$1,$2)
 restrictRel	N>R>Q>N	logic	and($1($4),$3($2($4)))
 secondChoice	a	speech	reply(secondChoice)
 self	R>N	logic	$1($2,$2)
+share	e>R>e>p	logic	$2($1,$3)
 shiftBack	e>e>e	logic	shift($1,negativeDuration($2))
 since	p>p>p	logic	exists(t,and(and(isTime(t),not(timeBefore(refTime,t))),and(at(t,$2),everyTime(lambda(u,and(timeBefore(t,u),not(timeBefore(refTime,u)))),$1))))
 soon	p>p	logic	scope(someTime(lambda(t,and(timeBefore(refTime,t),nearTime(t,refTime))),$1))
@@ -1106,7 +1121,7 @@ yesterday	p>p	logic	during(dayBefore(origin),$1)
 
 ## 附录 B　全部内置实词
 
-按主题列出，同一系列相邻排列。各行依次为 word、type、op、group、gloss、mod、expand、target、助记来源，以制表符分隔。助记来源仅供学习，— 表示未记录。语言名与源形表示音义比对，系列标记提示词形规律，联想不主张历史词源。op 为 - 且无模板的词按 §3.4 解释。其他词通过附录 A 的解释码或本行定义展开。词义中的斜线按论元顺序排列。
+按主题列出，同一系列相邻排列。各行依次为 word、type、op、group、gloss、mod、expand、target、fold（JSON）、chain、助记来源，以制表符分隔。助记来源仅供学习，— 表示未记录。语言名与源形表示音义比对，系列标记提示词形规律，联想不主张历史词源。op 为 - 且无模板的词按 §3.4 解释。其他词通过附录 A 的解释码或本行定义展开。词义中的斜线按论元顺序排列。
 
 普通词的学习分层不参与语义解释。基础表包括下列两组以外的全部普通词。
 
@@ -1173,1824 +1188,1828 @@ mule loto
 ### B.1　交际人称（5）
 
 ~~~text
-wi	e	hereI	交际人称	我，根话轮说者				联想 · 汉语「我」
-yu	e	hereYou	交际人称	你，直接行为的受话者，转述中取根听者				联想 · 英语 you
-hiyu	e	hereWe	交际人称	我们，包含说者和听者				i＋yu · 我方也有你，包含听者
-hiwi	e	hereExclusive	交际人称	我们，包含说者，排除听者				i＋wi · 我方，不含听者
-huyu	e	hereYouPlural	交际人称	你们，以听者为中心的复数群体				u＋yu · 你方，以听者为中心
+wi	e	hereI	交际人称	我，根话轮说者						联想 · 汉语「我」
+yu	e	hereYou	交际人称	你，直接行为的受话者，转述中取根听者						联想 · 英语 you
+hiyu	e	hereWe	交际人称	我们，包含说者和听者						i＋yu · 我方也有你，包含听者
+hiwi	e	hereExclusive	交际人称	我们，包含说者，排除听者						i＋wi · 我方，不含听者
+huyu	e	hereYouPlural	交际人称	你们，以听者为中心的复数群体						u＋yu · 你方，以听者为中心
 ~~~
 
 ### B.2　变量、绑定与回指（8）
 
 ~~~text
-hoti	e	var	变量、绑定与回指	绑定或回指代词甲				回指甲 · ho 加 tame（1）的首辅音 t，奇数收 i
-hofu	e	var	变量、绑定与回指	绑定或回指代词乙				回指乙 · ho 加 fagi（2）的首辅音 f，偶数收 u
-hoki	e	var	变量、绑定与回指	绑定或回指代词丙				回指丙 · ho 加 kayo（3）的首辅音 k，奇数收 i
-hosu	e	var	变量、绑定与回指	绑定或回指代词丁				回指丁 · ho 加 sahu（4）的首辅音 s，偶数收 u
-homi	e	var	变量、绑定与回指	绑定或回指代词戊				回指戊 · ho 加 musa（5）的首辅音 m，奇数收 i
-hobu	e	var	变量、绑定与回指	绑定或回指代词己				回指己 · ho 加 buwe（6）的首辅音 b，偶数收 u
-tete	e>p>N	bind	变量、绑定与回指	把第一项代词绑定到第二项命题，构成性质				性质抽象 · 与函数抽象 sefi 对照，代词在前，命题在后
-liyu	N>e>Q	mark	变量、绑定与回指	引入一个满足性质的对象，第二项给出回指标记				引入对象 · 先说性质，再放回指代词。与 tete 的代词位置不同
+hoti	e	var	变量、绑定与回指	绑定或回指代词甲						回指甲 · ho 加 tame（1）的首辅音 t，奇数收 i
+hofu	e	var	变量、绑定与回指	绑定或回指代词乙						回指乙 · ho 加 fagi（2）的首辅音 f，偶数收 u
+hoki	e	var	变量、绑定与回指	绑定或回指代词丙						回指丙 · ho 加 kayo（3）的首辅音 k，奇数收 i
+hosu	e	var	变量、绑定与回指	绑定或回指代词丁						回指丁 · ho 加 sahu（4）的首辅音 s，偶数收 u
+homi	e	var	变量、绑定与回指	绑定或回指代词戊						回指戊 · ho 加 musa（5）的首辅音 m，奇数收 i
+hobu	e	var	变量、绑定与回指	绑定或回指代词己						回指己 · ho 加 buwe（6）的首辅音 b，偶数收 u
+tete	e>p>N	bind	变量、绑定与回指	把第一项代词绑定到第二项命题，构成性质						性质抽象 · 与函数抽象 sefi 对照，代词在前，命题在后
+liyu	N>e>Q	mark	变量、绑定与回指	引入一个满足性质的对象，第二项给出回指标记						引入对象 · 先说性质，再放回指代词。与 tete 的代词位置不同
 ~~~
 
 ### B.3　量化与定指（19）
 
 ~~~text
-tehu	N>Q	all	量化与定指	每个…都…				—
-gefa	N>Q	-	量化与定指	类指。后一性质是前一类的典型特征，允许例外，不要求全称或固定比例。				联想 · generic 类指
-fuyu	N>Q	most	量化与定指	严格过半的 A 满足 B，限有限域				—
-tomi	N>Q	some	量化与定指	至少一个…满足…				—
-sole	N>Q	none	量化与定指	没有任何…满足…				—
-fako	N>Q	one	量化与定指	恰有一个…满足…				—
-mufo	N>Q	weakAll	量化与定指	每个满足限制的对象都有一组见证使主述成立				—
-gaya	N>e	the	量化与定指	唯一的…，有唯一性预设				—
-mahe	N	universe	量化与定指	任意实体，无限制域				—
-silo	Q	-	量化与定指	某个实体，不指定类别	logic	some(universe,$1)		—
-leye	N>e>Q	exact	量化与定指	恰好 n 个 A 满足 B				恰好 e–e
-fida	N>e>Q	atLeast	量化与定指	至少 n 个 A 满足 B				下限 i，含界 a
-sowa	N>e>Q	atMost	量化与定指	至多 n 个 A 满足 B				上限 o，含界 a
-gile	N>e>Q	more	量化与定指	多于 n 个 A 满足 B				下限 i，不含界 e
-foke	N>e>Q	fewer	量化与定指	少于 n 个 A 满足 B				上限 o，不含界 e
-mayu	N>Q	-	量化与定指	数量多，比较尺度由上下文给出	logic	@biga(sizeOf(lambda(x,and($1(x),$2(x)))))		—
-lisi	N>Q	-	量化与定指	有少量，非空且数量小	logic	and(some($1,$2),@tila(sizeOf(lambda(x,and($1(x),$2(x))))))		—
-dumo	N>e>R>N>e>p	-	量化与定指	参与指定关系的两端分别计数	logic	and(exact($1,$2,lambda(x,some($4,lambda(y,$3(x,y))))),exact($4,$5,lambda(y,some($1,lambda(x,$3(x,y))))))		—
-sosu	N>e>R>N>e>p	-	量化与定指	同一实例内按指定关系的两端分别计数	logic	exists(r,and(exact($1,$2,lambda(x,some($4,lambda(y,expose($3(x,y),r))))),exact($4,$5,lambda(y,some($1,lambda(x,expose($3(x,y),r)))))))		—
+tehu	N>Q	all	量化与定指	每个…都…						—
+gefa	N>Q	-	量化与定指	类指。后一性质是前一类的典型特征，允许例外，不要求全称或固定比例。						联想 · generic 类指
+fuyu	N>Q	most	量化与定指	严格过半的 A 满足 B，限有限域						—
+tomi	N>Q	some	量化与定指	至少一个…满足…						—
+sole	N>Q	none	量化与定指	没有任何…满足…						—
+fako	N>Q	one	量化与定指	恰有一个…满足…						—
+mufo	N>Q	weakAll	量化与定指	每个满足限制的对象都有一组见证使主述成立						—
+gaya	N>e	the	量化与定指	唯一的…，有唯一性预设						—
+mahe	N	universe	量化与定指	任意实体，无限制域						—
+silo	Q	-	量化与定指	某个实体，不指定类别	logic	some(universe,$1)				—
+leye	N>e>Q	exact	量化与定指	恰好 n 个 A 满足 B						恰好 e–e
+fida	N>e>Q	atLeast	量化与定指	至少 n 个 A 满足 B						下限 i，含界 a
+sowa	N>e>Q	atMost	量化与定指	至多 n 个 A 满足 B						上限 o，含界 a
+gile	N>e>Q	more	量化与定指	多于 n 个 A 满足 B						下限 i，不含界 e
+foke	N>e>Q	fewer	量化与定指	少于 n 个 A 满足 B						上限 o，不含界 e
+mayu	N>Q	-	量化与定指	数量多，比较尺度由上下文给出	logic	@biga(sizeOf(lambda(x,and($1(x),$2(x)))))				—
+lisi	N>Q	-	量化与定指	有少量，非空且数量小	logic	and(some($1,$2),@tila(sizeOf(lambda(x,and($1(x),$2(x))))))				—
+dumo	N>e>R>N>e>p	-	量化与定指	参与指定关系的两端分别计数	logic	and(exact($1,$2,lambda(x,some($4,lambda(y,$3(x,y))))),exact($4,$5,lambda(y,some($1,lambda(x,$3(x,y))))))				—
+sosu	N>e>R>N>e>p	-	量化与定指	同一实例内按指定关系的两端分别计数	logic	exists(r,and(exact($1,$2,lambda(x,some($4,lambda(y,expose($3(x,y),r))))),exact($4,$5,lambda(y,some($1,lambda(x,expose($3(x,y),r)))))))				—
 ~~~
 
 ### B.4　真值与同一性（13）
 
 ~~~text
-losa	e>e>p	eq	真值与同一性	与…是同一个体				—
-goko	p>p	not	真值与同一性	并非				—
-sala	p>p>p	and	真值与同一性	且				且 a–a，与 faye 配对
-boma	p>p>p	or	真值与同一性	或，允许两者都真				或 o–a，与 dose 配对
-tufa	p>p>p	if	真值与同一性	若前项则后项				条件组 u–a
-mipe	p>p>p	iff	真值与同一性	当且仅当				等价 i–e，与 liwa 配对
-komi	p	truth	真值与同一性	恒真				—
-sewa	p	falsehood	真值与同一性	恒假				—
-liwa	p>p>p	xor	真值与同一性	异或，恰好一项成立				异或 i–a，与 mipe 配对
-faye	p>p>p	nand	真值与同一性	与非，二者不全为真				与非 a–e，与 sala 配对
-dose	p>p>p	nor	真值与同一性	或非，两项都不成立				或非 o–e，与 boma 配对
-sude	p>p>p	unless	真值与同一性	A 除非 B，若非 B 则 A				条件组 u–e
-muli	p>p>p	counter	真值与同一性	反事实条件，若 A 本会 B				条件组 u–i
+losa	e>e>p	eq	真值与同一性	与…是同一个体					adjacent	—
+goko	p>p	not	真值与同一性	并非						—
+sala	p>p>p	and	真值与同一性	所列命题全部成立				true		且 a–a，与 faye 配对
+boma	p>p>p	or	真值与同一性	所列命题至少一项成立				true		或 o–a，与 dose 配对
+tufa	p>p>p	if	真值与同一性	若前项则后项						条件组 u–a
+mipe	p>p>p	iff	真值与同一性	当且仅当						等价 i–e，与 liwa 配对
+komi	p	truth	真值与同一性	恒真						—
+sewa	p	falsehood	真值与同一性	恒假						—
+liwa	p>p>p	xor	真值与同一性	异或，恰好一项成立						异或 i–a，与 mipe 配对
+faye	p>p>p	nand	真值与同一性	与非，二者不全为真						与非 a–e，与 sala 配对
+dose	p>p>p	nor	真值与同一性	或非，两项都不成立						或非 o–e，与 boma 配对
+sude	p>p>p	unless	真值与同一性	A 除非 B，若非 B 则 A						条件组 u–e
+muli	p>p>p	counter	真值与同一性	反事实条件，若 A 本会 B						条件组 u–i
 ~~~
 
-### B.5　性质与关系操作（10）
+### B.5　性质与关系操作（14）
 
 ~~~text
-fupe	N>N>N	intersect	性质与关系操作	同时具有两种性质				—
-beke	N>N>N	intersectMany	性质与关系操作	同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。				—
-tife	R>R	flip	性质与关系操作	互换二元关系的两个论元				—
-sise	N>N	complement	性质与关系操作	性质的补集				—
-fike	N>R>Q>N	restrictRel	性质与关系操作	限定 A，A 与量化对象存在指定关系				—
-taso	N>N>N	unionProp	性质与关系操作	两种性质至少满足一种				—
-bewi	N>N>N	diffProp	性质与关系操作	满足前一性质但不满足后一性质				—
-kahu	R>R>R	relAnd	性质与关系操作	同一对对象同时满足两个关系				—
-mudu	R>R>R	relThen	性质与关系操作	关系顺接，先满足前一关系再满足后一关系				—
-lule	R>N	self	性质与关系操作	关系作用于自身				—
+fupe	N>N>N	intersect	性质与关系操作	同时具有两种性质						—
+beke	N>N>N	intersect	性质与关系操作	同一对象兼具两项或更多性质。A beke B C 表示同时满足 A、B、C。二项时与 fupe 等义。				{"min":2}		be 提示性质，k 或 g 提示全部
+befu	N>N>N	unionProp	性质与关系操作	同一对象至少满足所列性质之一				{"min":2}		be 提示性质，f 提示至少一项
+bigu	R>R>R	relAnd	性质与关系操作	同一对对象满足所列全部关系				{"min":2}		bi 提示关系，k 或 g 提示全部
+bife	R>R>R	relOr	性质与关系操作	同一对对象至少满足所列关系之一				{"min":2}		bi 提示关系，f 提示至少一项
+bupu	e>R>e>p	share	性质与关系操作	同一主项分别满足各组关系和宾语。主项后依次给出关系、宾语，可重复						—
+tife	R>R	flip	性质与关系操作	互换二元关系的两个论元						—
+sise	N>N	complement	性质与关系操作	性质的补集						—
+fike	N>R>Q>N	restrictRel	性质与关系操作	限定 A，A 与量化对象存在指定关系						—
+taso	N>N>N	unionProp	性质与关系操作	两种性质至少满足一种						—
+bewi	N>N>N	diffProp	性质与关系操作	满足前一性质但不满足后一性质						—
+kahu	R>R>R	relAnd	性质与关系操作	同一对对象同时满足两个关系						—
+mudu	R>R>R	relThen	性质与关系操作	关系顺接，先满足前一关系再满足后一关系						—
+lule	R>N	self	性质与关系操作	关系作用于自身						—
 ~~~
 
 ### B.6　实例操作（3）
 
 ~~~text
-fohi	p>N>p	modify	实例操作	用一个性质限定同一实例				—
-meba	p>R>e>p	relate	实例操作	把同一实例作为关系的第一项				—
-gami	p>N	expose	实例操作	取原谓述的实例作为量化或指称对象				—
+fohi	p>N>p	modify	实例操作	用一个性质限定同一实例						—
+meba	p>R>e>p	relate	实例操作	把同一实例作为关系的第一项						—
+gami	p>N	expose	实例操作	取原谓述的实例作为量化或指称对象						—
 ~~~
 
 ### B.7　命题报告（6）
 
 ~~~text
-sewi	e>p>p	report	命题报告	转述，说者／命题				—
-somo	e>e>p>p	tell	命题报告	告诉，说者／听者／命题				—
-mema	e>p>p	report	命题报告	询问是否成立，说者／命题				—
-tawo	e>p>p	report	命题报告	请求使之成立，说者／命题				—
-godu	e>p>p	report	命题报告	承诺使之成立，说者／命题				转述承诺 · 与直接承诺 goda 同用 god 开头
-sugu	e>e>p>p	tell	命题报告	命令，命令者／受命者／命题				—
+sewi	e>p>p	report	命题报告	转述，说者／命题						—
+somo	e>e>p>p	tell	命题报告	告诉，说者／听者／命题						—
+mema	e>p>p	report	命题报告	询问是否成立，说者／命题						—
+tawo	e>p>p	report	命题报告	请求使之成立，说者／命题						—
+godu	e>p>p	report	命题报告	承诺使之成立，说者／命题						转述承诺 · 与直接承诺 goda 同用 god 开头
+sugu	e>e>p>p	tell	命题报告	命令，命令者／受命者／命题						—
 ~~~
 
 ### B.8　转述与指称（13）
 
 ~~~text
-fami	e	speaker	转述与指称	原说话者				转述 · fa 读本层原话，mi 取说者，i 呼应 wi
-fahu	e	listener	转述与指称	原听者，未明说时保留听者项				转述 · fa 读本层原话，hu 取听者，u 呼应 yu
-fata	e	speechTime	转述与指称	原发话时刻				转述 · fa 读本层原话，ta 取时刻，t 联想时间 T
-fawa	e	speechPlace	转述与指称	原发话地点				转述 · fa 读本层原话，wa 取地点，wa 地方
-keki	e	speechEvent	转述与指称	原发话实例				—
-beho	e>e	outerSpeech	转述与指称	在上一级转述语境中取该项				—
-kali	p>p	onDayBefore	转述与指称	原发话前一天某时				第二辅音 l 提示前一天，从原话看。与 malo 配对
-lihi	p>p	onSameDay	转述与指称	原发话当天某时				第二辅音 h 提示当天，从原话看。与 luhe 配对
-feso	p>p	onDayAfter	转述与指称	原发话后一天某时				第二辅音 s 提示后一天，从原话看。与 sasi 配对
-hemi	e>e	ofSpeaker	转述与指称	取指定发话实例的说者				转述 · he 查给定发话，mi 取说者，i 呼应 wi
-hehu	e>e	ofAddressee	转述与指称	取指定发话实例的听者				转述 · he 查给定发话，hu 取听者，u 呼应 yu
-heta	e>e	ofTime	转述与指称	取指定发话实例的时刻				转述 · he 查给定发话，ta 取时刻，t 联想时间 T
-hewa	e>e	ofPlace	转述与指称	取指定发话实例的地点				转述 · he 查给定发话，wa 取地点，wa 地方
+fami	e	speaker	转述与指称	原说话者						转述 · fa 读本层原话，mi 取说者，i 呼应 wi
+fahu	e	listener	转述与指称	原听者，未明说时保留听者项						转述 · fa 读本层原话，hu 取听者，u 呼应 yu
+fata	e	speechTime	转述与指称	原发话时刻						转述 · fa 读本层原话，ta 取时刻，t 联想时间 T
+fawa	e	speechPlace	转述与指称	原发话地点						转述 · fa 读本层原话，wa 取地点，wa 地方
+keki	e	speechEvent	转述与指称	原发话实例						—
+beho	e>e	outerSpeech	转述与指称	在上一级转述语境中取该项						—
+kali	p>p	onDayBefore	转述与指称	原发话前一天某时						第二辅音 l 提示前一天，从原话看。与 malo 配对
+lihi	p>p	onSameDay	转述与指称	原发话当天某时						第二辅音 h 提示当天，从原话看。与 luhe 配对
+feso	p>p	onDayAfter	转述与指称	原发话后一天某时						第二辅音 s 提示后一天，从原话看。与 sasi 配对
+hemi	e>e	ofSpeaker	转述与指称	取指定发话实例的说者						转述 · he 查给定发话，mi 取说者，i 呼应 wi
+hehu	e>e	ofAddressee	转述与指称	取指定发话实例的听者						转述 · he 查给定发话，hu 取听者，u 呼应 yu
+heta	e>e	ofTime	转述与指称	取指定发话实例的时刻						转述 · he 查给定发话，ta 取时刻，t 联想时间 T
+hewa	e>e	ofPlace	转述与指称	取指定发话实例的地点						转述 · he 查给定发话，wa 取地点，wa 地方
 ~~~
 
 ### B.9　时间对象与实例（18）
 
 ~~~text
-telo	e>e	spanOf	时间对象与实例	取给定关系实例的时间范围				—
-kawo	e>e>e	interval	时间对象与实例	由起点与终点构成左闭右开区间				—
-meha	e>e	sameDay	时间对象与实例	取给定时刻所在的日历日				—
-doga	e>e>e	shiftBack	时间对象与实例	从第一项时间向前回溯第二项时长				—
-miyo	e>e>e	shift	时间对象与实例	从第一项时间向后推移第二项时长				—
-kuga	p>e>p	inInterval	时间对象与实例	同一实例的整个时间范围在给定区间内				—
-bule	p>e>p	elapsed	时间对象与实例	同一实例截至参照时已持续给定时长				—
-fiwa	e	-	时间对象与实例	昨日某时，语境指定的昨日某一时刻				—
-lifa	e	-	时间对象与实例	明日某时，语境指定的明日某一时刻				—
-mowa	R	-	时间对象与实例	早于（时间参照甲／时间参照乙）。甲早于乙。区别实例次序。				—
-pabi	N	-	时间对象与实例	在昨天，实例发生或成立于昨天				—
-milu	N	-	时间对象与实例	在今天，实例发生或成立于今天				—
-luye	N	-	时间对象与实例	在明天，实例发生或成立于明天				—
-sawa	N	-	时间对象与实例	在前天，实例发生或成立于前天				—
-gale	N	-	时间对象与实例	在后天，实例发生或成立于后天				—
-masa	N	-	时间对象与实例	时间点，不带持续长度的时刻				印尼语 masa · 此处指时间点
-sahe	N	-	时间对象与实例	时间区间，按两端及开闭条件区分				—
-diha	N	-	时间对象与实例	参照时刻，用作参照的时间点，不必等于发话时				—
+telo	e>e	spanOf	时间对象与实例	取给定关系实例的时间范围						—
+kawo	e>e>e	interval	时间对象与实例	由起点与终点构成左闭右开区间						—
+meha	e>e	sameDay	时间对象与实例	取给定时刻所在的日历日						—
+doga	e>e>e	shiftBack	时间对象与实例	从第一项时间向前回溯第二项时长						—
+miyo	e>e>e	shift	时间对象与实例	从第一项时间向后推移第二项时长						—
+kuga	p>e>p	inInterval	时间对象与实例	同一实例的整个时间范围在给定区间内						—
+bule	p>e>p	elapsed	时间对象与实例	同一实例截至参照时已持续给定时长						—
+fiwa	e	-	时间对象与实例	昨日某时，语境指定的昨日某一时刻						—
+lifa	e	-	时间对象与实例	明日某时，语境指定的明日某一时刻						—
+mowa	R	-	时间对象与实例	早于（时间参照甲／时间参照乙）。甲早于乙。区别实例次序。						—
+pabi	N	-	时间对象与实例	在昨天，实例发生或成立于昨天						—
+milu	N	-	时间对象与实例	在今天，实例发生或成立于今天						—
+luye	N	-	时间对象与实例	在明天，实例发生或成立于明天						—
+sawa	N	-	时间对象与实例	在前天，实例发生或成立于前天						—
+gale	N	-	时间对象与实例	在后天，实例发生或成立于后天						—
+masa	N	-	时间对象与实例	时间点，不带持续长度的时刻						印尼语 masa · 此处指时间点
+sahe	N	-	时间对象与实例	时间区间，按两端及开闭条件区分						—
+diha	N	-	时间对象与实例	参照时刻，用作参照的时间点，不必等于发话时						—
 ~~~
 
 ### B.10　时态与时序（21）
 
 ~~~text
-febi	p>p	past	时态与时序	早于当前参照时间的某时				f 起头，和 fabe 一样向过去看。与 gegu 配对
-gegu	p>p	future	时态与时序	晚于当前参照时间的某时				—
-moti	p>p	now	时态与时序	在叙述者发话时刻判断命题				—
-pele	e>p>p	at	时态与时序	在指定时间判断整个命题，局部切换参照时间				—
-mufe	e	origin	时态与时序	叙述者发话时间 S				—
-saka	e	refTime	时态与时序	当前层的参照时间 T，最外层默认 S				—
-pufi	p>p	alwaysPast	时态与时序	过去一切时刻				保留 pu，f 呼应 febi 过去某时
-luso	p>p	alwaysFuture	时态与时序	未来一切时刻				—
-mugo	p>p	recent	时态与时序	最近的过去某时				—
-padu	p>p	soon	时态与时序	不久的将来某时				—
-tisa	p>p	remotePast	时态与时序	很久以前某时				—
-kiye	p>p	remoteFuture	时态与时序	遥远将来某时				—
-malo	p>p	yesterday	时态与时序	昨天某时，整句定位				第二辅音 l 提示前一天，从现在说。转述用 kali
-luhe	p>p	today	时态与时序	今天某时，整句定位				第二辅音 h 提示当天，从现在说。转述用 lihi
-sasi	p>p	tomorrow	时态与时序	明天某时，整句定位				第二辅音 s 提示后一天，从现在说。转述用 feso
-fabe	e>p>p	ago	时态与时序	给定时长之前，参照点取当前层				f 起头，和 febi 一样向过去看。与 tala 配对
-tala	e>p>p	hence	时态与时序	给定时长之后，参照点取当前层				—
-tuya	e>p>p	during	时态与时序	指定区间内某时				—
-mepo	e>p>p	throughout	时态与时序	指定区间内每一时刻				—
-sibo	p>p>p	until	时态与时序	前项持续到后项成立，强直到				—
-laho	p>p>p	since	时态与时序	自后项曾成立以来前项持续，强自从				—
+febi	p>p	past	时态与时序	早于当前参照时间的某时						f 起头，和 fabe 一样向过去看。与 gegu 配对
+gegu	p>p	future	时态与时序	晚于当前参照时间的某时						—
+moti	p>p	now	时态与时序	在叙述者发话时刻判断命题						—
+pele	e>p>p	at	时态与时序	在指定时间判断整个命题，局部切换参照时间						—
+mufe	e	origin	时态与时序	叙述者发话时间 S						—
+saka	e	refTime	时态与时序	当前层的参照时间 T，最外层默认 S						—
+pufi	p>p	alwaysPast	时态与时序	过去一切时刻						保留 pu，f 呼应 febi 过去某时
+luso	p>p	alwaysFuture	时态与时序	未来一切时刻						—
+mugo	p>p	recent	时态与时序	最近的过去某时						—
+padu	p>p	soon	时态与时序	不久的将来某时						—
+tisa	p>p	remotePast	时态与时序	很久以前某时						—
+kiye	p>p	remoteFuture	时态与时序	遥远将来某时						—
+malo	p>p	yesterday	时态与时序	昨天某时，整句定位						第二辅音 l 提示前一天，从现在说。转述用 kali
+luhe	p>p	today	时态与时序	今天某时，整句定位						第二辅音 h 提示当天，从现在说。转述用 lihi
+sasi	p>p	tomorrow	时态与时序	明天某时，整句定位						第二辅音 s 提示后一天，从现在说。转述用 feso
+fabe	e>p>p	ago	时态与时序	给定时长之前，参照点取当前层						f 起头，和 febi 一样向过去看。与 tala 配对
+tala	e>p>p	hence	时态与时序	给定时长之后，参照点取当前层						—
+tuya	e>p>p	during	时态与时序	指定区间内某时						—
+mepo	e>p>p	throughout	时态与时序	指定区间内每一时刻						—
+sibo	p>p>p	until	时态与时序	前项持续到后项成立，强直到						—
+laho	p>p>p	since	时态与时序	自后项曾成立以来前项持续，强自从						—
 ~~~
 
 ### B.11　体与阶段（23）
 
 ~~~text
-sohe	p>p	perfective	体与阶段	完整体，将情状整体呈现				—
-diwe	p>p	imperfective	体与阶段	未完整体，从内部看情状				—
-dofu	p>p	progressive	体与阶段	进行体，处在过程之中				—
-fawi	p>p	perfect	体与阶段	完成时，先前情状与参照时刻有关				—
-gubo	p>p	experiential	体与阶段	经历体，参照时刻之前曾有过				—
-lape	p>p	resultative	体与阶段	结果体，结果状态仍成立				—
-lopo	p>p	habitual	体与阶段	习惯体，常规倾向				—
-lesa	p>p	iterative	体与阶段	反复体，多次实现				—
-lise	p>p	prospective	体与阶段	将行体，处于事前准备或临近阶段				—
-soki	p>p	onset	体与阶段	开始				—
-mome	p>p	continue	体与阶段	继续				—
-gaka	p>p	cease	体与阶段	停止，不保证达到终点				—
-fomu	p>p	complete	体与阶段	完成，达到内在终点				—
-guwi	p>p	resume	体与阶段	中断后恢复				—
-seko	p>p	still	体与阶段	仍然，先前成立且当前成立				—
-gewo	p>p	notYet	体与阶段	尚未，先前不成立且当前不成立				—
-mage	p>p	already	体与阶段	已经，先前不成立而当前成立				—
-mese	p>p	noLonger	体与阶段	不再，先前成立而当前不成立				—
-maya	p>p	again	体与阶段	又、再次，预设有较早一次				—
-fimi	p>p	almost	体与阶段	差点，接近实现但没有实现				—
-deme	p>p	often	体与阶段	经常，在相关场合中占比高				—
-soto	p>p	rarely	体与阶段	很少，在相关场合中占比低但非零				—
-liho	p>e	occasionRate	体与阶段	相关场合中命题成立的比例				—
+sohe	p>p	perfective	体与阶段	完整体，将情状整体呈现						—
+diwe	p>p	imperfective	体与阶段	未完整体，从内部看情状						—
+dofu	p>p	progressive	体与阶段	进行体，处在过程之中						—
+fawi	p>p	perfect	体与阶段	完成时，先前情状与参照时刻有关						—
+gubo	p>p	experiential	体与阶段	经历体，参照时刻之前曾有过						—
+lape	p>p	resultative	体与阶段	结果体，结果状态仍成立						—
+lopo	p>p	habitual	体与阶段	习惯体，常规倾向						—
+lesa	p>p	iterative	体与阶段	反复体，多次实现						—
+lise	p>p	prospective	体与阶段	将行体，处于事前准备或临近阶段						—
+soki	p>p	onset	体与阶段	开始						—
+mome	p>p	continue	体与阶段	继续						—
+gaka	p>p	cease	体与阶段	停止，不保证达到终点						—
+fomu	p>p	complete	体与阶段	完成，达到内在终点						—
+guwi	p>p	resume	体与阶段	中断后恢复						—
+seko	p>p	still	体与阶段	仍然，先前成立且当前成立						—
+gewo	p>p	notYet	体与阶段	尚未，先前不成立且当前不成立						—
+mage	p>p	already	体与阶段	已经，先前不成立而当前成立						—
+mese	p>p	noLonger	体与阶段	不再，先前成立而当前不成立						—
+maya	p>p	again	体与阶段	又、再次，预设有较早一次						—
+fimi	p>p	almost	体与阶段	差点，接近实现但没有实现						—
+deme	p>p	often	体与阶段	经常，在相关场合中占比高						—
+soto	p>p	rarely	体与阶段	很少，在相关场合中占比低但非零						—
+liho	p>e	occasionRate	体与阶段	相关场合中命题成立的比例						—
 ~~~
 
 ### B.12　情态与证据（20）
 
 ~~~text
-migi	p>p	possible	情态与证据	一般可能				情态 · 一般。i 收尾表可能，与 lohu 配对
-lohu	p>p	necessary	情态与证据	一般必然				情态 · 一般。u 收尾表必然，与 migi 配对
-bali	e>p>p	mayOn	情态与证据	在给定依据下可能				情态 · 明说依据。i 收尾表可能，与 paku 配对
-paku	e>p>p	mustOn	情态与证据	在给定依据下必然				情态 · 明说依据。u 收尾表必然，与 bali 配对
-lofi	e>e	knowledgeOf	情态与证据	给定主体的知识所限定的情态依据				—
-dake	p>e	goalBase	情态与证据	以给定命题为目标的情态依据				—
-tafi	p>p	epistemic	情态与证据	据已知信息可能				情态 · 已知信息，中间共用 af。i 收尾表可能，与 kafu 配对
-kafu	p>p	certain	情态与证据	据已知信息必然				情态 · 已知信息，中间共用 af。u 收尾表必然，与 tafi 配对
-koyu	p>p	probable	情态与证据	很可能，依语境阈值				—
-lutu	p>p	oblige	情态与证据	依规范有义务				—
-sawe	p>p	permit	情态与证据	依规范获准				—
-mito	p>p	forbid	情态与证据	依规范禁止				—
-liwo	p>p	recommend	情态与证据	应当，建议				—
-tuye	p>p	circumstantial	情态与证据	条件允许				—
-geya	p>p	unavoidable	情态与证据	条件所迫、客观上不可避免				—
-pide	p>p	optional	情态与证据	做和不做都获准				—
-fuwa	e>p>p	evidenceFrom	情态与证据	据给定来源，来源／内容				—
-luma	p>p	reported	情态与证据	据转述				—
-tudi	p>p	inferred	情态与证据	据迹象推断				—
-suwo	p>p	witnessed	情态与证据	据直接观察				—
+migi	p>p	possible	情态与证据	一般可能						情态 · 一般。i 收尾表可能，与 lohu 配对
+lohu	p>p	necessary	情态与证据	一般必然						情态 · 一般。u 收尾表必然，与 migi 配对
+bali	e>p>p	mayOn	情态与证据	在给定依据下可能						情态 · 明说依据。i 收尾表可能，与 paku 配对
+paku	e>p>p	mustOn	情态与证据	在给定依据下必然						情态 · 明说依据。u 收尾表必然，与 bali 配对
+lofi	e>e	knowledgeOf	情态与证据	给定主体的知识所限定的情态依据						—
+dake	p>e	goalBase	情态与证据	以给定命题为目标的情态依据						—
+tafi	p>p	epistemic	情态与证据	据已知信息可能						情态 · 已知信息，中间共用 af。i 收尾表可能，与 kafu 配对
+kafu	p>p	certain	情态与证据	据已知信息必然						情态 · 已知信息，中间共用 af。u 收尾表必然，与 tafi 配对
+koyu	p>p	probable	情态与证据	很可能，依语境阈值						—
+lutu	p>p	oblige	情态与证据	依规范有义务						—
+sawe	p>p	permit	情态与证据	依规范获准						—
+mito	p>p	forbid	情态与证据	依规范禁止						—
+liwo	p>p	recommend	情态与证据	应当，建议						—
+tuye	p>p	circumstantial	情态与证据	条件允许						—
+geya	p>p	unavoidable	情态与证据	条件所迫、客观上不可避免						—
+pide	p>p	optional	情态与证据	做和不做都获准						—
+fuwa	e>p>p	evidenceFrom	情态与证据	据给定来源，来源／内容						—
+luma	p>p	reported	情态与证据	据转述						—
+tudi	p>p	inferred	情态与证据	据迹象推断						—
+suwo	p>p	witnessed	情态与证据	据直接观察						—
 ~~~
 
 ### B.13　数字与数制（18）
 
 ~~~text
-lata	e	d0	数字与数制	零				数字 a 组，第 1 位
-tame	e	d1	数字与数制	一				数字 a 组，第 2 位
-fagi	e	d2	数字与数制	二				数字 a 组，第 3 位
-kayo	e	d3	数字与数制	三				数字 a 组，第 4 位
-sahu	e	d4	数字与数制	四				数字 a 组，第 5 位
-musa	e	d5	数字与数制	五				数字 u 组，第 1 位
-buwe	e	d6	数字与数制	六				数字 u 组，第 2 位
-sumi	e	d7	数字与数制	七				数字 u 组，第 3 位
-lugo	e	d8	数字与数制	八				数字 u 组，第 4 位
-dulu	e	d9	数字与数制	九				数字 u 组，第 5 位
-lali	e>e>e	concat	数字与数制	按书写顺序拼接两个数字串				—
-bepa	e>e>e	decimal	数字与数制	小数点，整数部分／小数部分				—
-sihi	e	ten	数字与数制	十				—
-gobi	e	hundred	数字与数制	一百				—
-lemu	e	thousand	数字与数制	一千				—
-gema	e	million	数字与数制	一百万				—
-kolo	e>e	ordinal	数字与数制	序数，第 n				—
-todo	e>e	percent	数字与数制	百分数，n 除以一百				—
+lata	e	d0	数字与数制	零						数字 a 组，第 1 位
+tame	e	d1	数字与数制	一						数字 a 组，第 2 位
+fagi	e	d2	数字与数制	二						数字 a 组，第 3 位
+kayo	e	d3	数字与数制	三						数字 a 组，第 4 位
+sahu	e	d4	数字与数制	四						数字 a 组，第 5 位
+musa	e	d5	数字与数制	五						数字 u 组，第 1 位
+buwe	e	d6	数字与数制	六						数字 u 组，第 2 位
+sumi	e	d7	数字与数制	七						数字 u 组，第 3 位
+lugo	e	d8	数字与数制	八						数字 u 组，第 4 位
+dulu	e	d9	数字与数制	九						数字 u 组，第 5 位
+lali	e>e>e	concat	数字与数制	按书写顺序拼接两个数字串						—
+bepa	e>e>e	decimal	数字与数制	小数点，整数部分／小数部分						—
+sihi	e	ten	数字与数制	十						—
+gobi	e	hundred	数字与数制	一百						—
+lemu	e	thousand	数字与数制	一千						—
+gema	e	million	数字与数制	一百万						—
+kolo	e>e	ordinal	数字与数制	序数，第 n						—
+todo	e>e	percent	数字与数制	百分数，n 除以一百						—
 ~~~
 
 ### B.14　算术与比较（31）
 
 ~~~text
-sado	e>e>e	add	算术与比较	加				—
-tayu	e>e>e	sub	算术与比较	减				—
-guge	e>e>e	mul	算术与比较	乘				—
-sidi	e>e>e	div	算术与比较	除，亦作分数线				—
-fofo	e>e>e	pow	算术与比较	幂，底数／指数				—
-fiyu	e>e	neg	算术与比较	取相反数				—
-labu	e>e	recip	算术与比较	取倒数				—
-feme	e>e	sqrt	算术与比较	平方根，非负实主值				—
-keha	e>e>e	root	算术与比较	n 次根，次数／被开方数				—
-sopu	e>e	abs	算术与比较	绝对值				—
-pesa	e>e	factorial	算术与比较	阶乘				—
-male	e>e	floor	算术与比较	向下取整				—
-mowo	e>e	ceil	算术与比较	向上取整				—
-moya	e>e>e	mod	算术与比较	模，非负余数				—
-tiku	e>e>e	ratio	算术与比较	比				—
-loye	e>e>e	min	算术与比较	较小值				—
-mili	e>e>e	max	算术与比较	较大值				—
-maku	e>e>e	gcd	算术与比较	最大公因数				—
-luka	e>e>e	lcm	算术与比较	最小公倍数				—
-tiya	e>e>e	choose	算术与比较	组合数，从 n 中选 k				—
-teyo	e>e>p	neq	算术与比较	不等于				—
-dasi	e>e>p	lt	算术与比较	严格小于				比较组 · s 严格，末尾 i 对应较小，与 paso 配对
-paso	e>e>p	gt	算术与比较	数学比较，前项严格大于后项				比较组 · s 严格，末尾 o 对应较大，与 dasi 配对
-seyu	e>e>p	le	算术与比较	小于或等于				比较组 · y 含等号，和 piyo 配对。大于一侧用 p 起头
-piyo	e>e>p	ge	算术与比较	大于或等于				比较组 · y 含等号，和 paso 同为 p 起头、o 收尾
-kuhi	e>e>p	approx	算术与比较	约等于，容差依语境				—
-sake	e>e>p	divides	算术与比较	前项整除后项				—
-kipe	N	even	算术与比较	偶整数				—
-gomo	N	odd	算术与比较	奇整数				—
-lige	N	prime	算术与比较	素数				—
-sawi	N	finite	算术与比较	有限集				—
+sado	e>e>e	add	算术与比较	加				true		—
+tayu	e>e>e	sub	算术与比较	减						—
+guge	e>e>e	mul	算术与比较	乘				true		—
+sidi	e>e>e	div	算术与比较	除，亦作分数线						—
+fofo	e>e>e	pow	算术与比较	幂，底数／指数						—
+fiyu	e>e	neg	算术与比较	取相反数						—
+labu	e>e	recip	算术与比较	取倒数						—
+feme	e>e	sqrt	算术与比较	平方根，非负实主值						—
+keha	e>e>e	root	算术与比较	n 次根，次数／被开方数						—
+sopu	e>e	abs	算术与比较	绝对值						—
+pesa	e>e	factorial	算术与比较	阶乘						—
+male	e>e	floor	算术与比较	向下取整						—
+mowo	e>e	ceil	算术与比较	向上取整						—
+moya	e>e>e	mod	算术与比较	模，非负余数						—
+tiku	e>e>e	ratio	算术与比较	比						—
+loye	e>e>e	min	算术与比较	较小值						—
+mili	e>e>e	max	算术与比较	较大值						—
+maku	e>e>e	gcd	算术与比较	最大公因数						—
+luka	e>e>e	lcm	算术与比较	最小公倍数						—
+tiya	e>e>e	choose	算术与比较	组合数，从 n 中选 k						—
+teyo	e>e>p	neq	算术与比较	不等于，多项时两两不同					pairwise	—
+dasi	e>e>p	lt	算术与比较	严格小于					adjacent	比较组 · s 严格，末尾 i 对应较小，与 paso 配对
+paso	e>e>p	gt	算术与比较	数学比较，前项严格大于后项					adjacent	比较组 · s 严格，末尾 o 对应较大，与 dasi 配对
+seyu	e>e>p	le	算术与比较	小于或等于					adjacent	比较组 · y 含等号，和 piyo 配对。大于一侧用 p 起头
+piyo	e>e>p	ge	算术与比较	大于或等于					adjacent	比较组 · y 含等号，和 paso 同为 p 起头、o 收尾
+kuhi	e>e>p	approx	算术与比较	约等于，容差依语境						—
+sake	e>e>p	divides	算术与比较	前项整除后项						—
+kipe	N	even	算术与比较	偶整数						—
+gomo	N	odd	算术与比较	奇整数						—
+lige	N	prime	算术与比较	素数						—
+sawi	N	finite	算术与比较	有限集						—
 ~~~
 
 ### B.15　集合与数域（25）
 
 ~~~text
-lase	e	empty	集合与数域	空集				—
-depi	e	naturals	集合与数域	自然数集，含零				—
-feli	e	integers	集合与数域	整数集				—
-keso	e	rationals	集合与数域	有理数集				—
-sefo	e	reals	集合与数域	实数集				—
-tido	e	complex	集合与数域	复数集				—
-teha	e>e>p	member	集合与数域	属于				—
-toho	e>e>p	subset	集合与数域	子集，允许相等				—
-pose	e>e>p	proper	集合与数域	真子集				—
-mewe	e>e>e	union	集合与数域	并集				—
-kimu	e>e>e	intersection	集合与数域	交集				—
-lolu	e>e>e	difference	集合与数域	集合差				—
-seya	e>e>e	cartesian	集合与数域	笛卡尔积				—
-laha	e>e	powerSet	集合与数域	幂集				—
-sayo	e>e	singleton	集合与数域	单元素集				—
-sulo	e>e	card	集合与数域	集合基数				—
-huko	N>e	setOf	集合与数域	用性质构造集合				和 bohu 从集合取成员性质配对
-bohu	e>N	members	集合与数域	集合变为成员性质				—
-loma	N>e	sizeOf	集合与数域	满足性质的对象数				—
-fusu	e>e>e	pair	集合与数域	有序对				—
-dipa	e>e	first	集合与数域	有序对的第一项				—
-kuto	e>e	second	集合与数域	有序对的第二项				—
-logi	e>e>e	closedInterval	集合与数域	闭区间				—
-keyu	e>e>e	openInterval	集合与数域	开区间				—
-maso	e>e>e	range	集合与数域	整数闭区间				—
+lase	e	empty	集合与数域	空集						—
+depi	e	naturals	集合与数域	自然数集，含零						—
+feli	e	integers	集合与数域	整数集						—
+keso	e	rationals	集合与数域	有理数集						—
+sefo	e	reals	集合与数域	实数集						—
+tido	e	complex	集合与数域	复数集						—
+teha	e>e>p	member	集合与数域	属于						—
+toho	e>e>p	subset	集合与数域	子集，允许相等						—
+pose	e>e>p	proper	集合与数域	真子集						—
+mewe	e>e>e	union	集合与数域	并集				true		—
+kimu	e>e>e	intersection	集合与数域	交集				true		—
+lolu	e>e>e	difference	集合与数域	集合差						—
+seya	e>e>e	cartesian	集合与数域	笛卡尔积						—
+laha	e>e	powerSet	集合与数域	幂集						—
+sayo	e>e	singleton	集合与数域	列举一个或多个元素构成集合				{"by":"mewe"}		—
+sulo	e>e	card	集合与数域	集合基数						—
+huko	N>e	setOf	集合与数域	用性质构造集合						和 bohu 从集合取成员性质配对
+bohu	e>N	members	集合与数域	集合变为成员性质						—
+loma	N>e	sizeOf	集合与数域	满足性质的对象数						—
+fusu	e>e>e	pair	集合与数域	有序对						—
+dipa	e>e	first	集合与数域	有序对的第一项						—
+kuto	e>e	second	集合与数域	有序对的第二项						—
+logi	e>e>e	closedInterval	集合与数域	闭区间						—
+keyu	e>e>e	openInterval	集合与数域	开区间						—
+maso	e>e>e	range	集合与数域	整数闭区间						—
 ~~~
 
 ### B.16　函数与分析（20）
 
 ~~~text
-sefi	e>e>U	abstract	函数与分析	以首项代词对实体表达式作函数抽象				函数抽象 · 与性质抽象 tete 对照，代词在前，表达式在后
-mobe	U>e>e	apply	函数与分析	函数应用，函数／输入				—
-pamu	U>U>U	compose	函数与分析	函数复合，先右后左				—
-same	p>e>e>e	ite	函数与分析	条件选值，条件／真值分支／假值分支				—
-lihe	e	pi	函数与分析	圆周率				—
-moku	e	euler	函数与分析	自然对数的底				—
-mehe	e	imag	函数与分析	虚数单位				—
-mego	e	infinity	函数与分析	正无穷				—
-bido	e>e	sin	函数与分析	正弦，默认弧度				—
-semo	e>e	cos	函数与分析	余弦，默认弧度				—
-mume	e>e	tan	函数与分析	正切，默认弧度				—
-lisu	e>e	ln	函数与分析	自然对数				—
-dadu	e>e	exp	函数与分析	自然指数函数				—
-susi	e>e>e	log	函数与分析	对数，底数／真数				—
-lubi	e>e>U>e	sum	函数与分析	有限求和，整数下界／上界／函数				—
-leka	e>e>U>e	product	函数与分析	有限连乘，整数下界／上界／函数				—
-mita	e>e>U>e	integral	函数与分析	定积分，下界／上界／函数				—
-lefo	U>e>e	limit	函数与分析	极限，函数／趋近点				—
-salu	U>U	derivative	函数与分析	导函数				—
-tesi	U>e>e	diffAt	函数与分析	某点导数，函数／点				—
+sefi	e>e>U	abstract	函数与分析	以首项代词对实体表达式作函数抽象						函数抽象 · 与性质抽象 tete 对照，代词在前，表达式在后
+mobe	U>e>e	apply	函数与分析	函数应用，函数／输入						—
+pamu	U>U>U	compose	函数与分析	函数复合，先右后左						—
+same	p>e>e>e	ite	函数与分析	条件选值，条件／真值分支／假值分支						—
+lihe	e	pi	函数与分析	圆周率						—
+moku	e	euler	函数与分析	自然对数的底						—
+mehe	e	imag	函数与分析	虚数单位						—
+mego	e	infinity	函数与分析	正无穷						—
+bido	e>e	sin	函数与分析	正弦，默认弧度						—
+semo	e>e	cos	函数与分析	余弦，默认弧度						—
+mume	e>e	tan	函数与分析	正切，默认弧度						—
+lisu	e>e	ln	函数与分析	自然对数						—
+dadu	e>e	exp	函数与分析	自然指数函数						—
+susi	e>e>e	log	函数与分析	对数，底数／真数						—
+lubi	e>e>U>e	sum	函数与分析	有限求和，整数下界／上界／函数						—
+leka	e>e>U>e	product	函数与分析	有限连乘，整数下界／上界／函数						—
+mita	e>e>U>e	integral	函数与分析	定积分，下界／上界／函数						—
+lefo	U>e>e	limit	函数与分析	极限，函数／趋近点						—
+salu	U>U	derivative	函数与分析	导函数						—
+tesi	U>e>e	diffAt	函数与分析	某点导数，函数／点						—
 ~~~
 
 ### B.17　线性代数与统计（15）
 
 ~~~text
-soku	e>e>e	index	线性代数与统计	索引，序列／从一开始的位置				—
-toli	e>e>e	dot	线性代数与统计	向量内积				—
-susa	e>e	norm	线性代数与统计	范数				—
-melu	e>e>e	matrixMul	线性代数与统计	矩阵乘法				—
-muki	e>e	transpose	线性代数与统计	矩阵转置				—
-gipi	e>e	det	线性代数与统计	行列式				—
-mawe	e>e>p	parallel	线性代数与统计	平行				—
-sola	e>e>p	perpendicular	线性代数与统计	垂直				—
-muyu	e>e>e	distance	线性代数与统计	两点距离				—
-giso	e>e	mean	线性代数与统计	算术平均数				—
-liga	e>e	median	线性代数与统计	中位数				—
-lemi	e>e	variance	线性代数与统计	总体方差				—
-lado	e>e	sd	线性代数与统计	总体标准差				—
-gemu	p>e	probability	线性代数与统计	命题的概率				—
-mami	p>p>e	conditionalProb	线性代数与统计	条件概率，事件／条件				—
+soku	e>e>e	index	线性代数与统计	索引，序列／从一开始的位置						—
+toli	e>e>e	dot	线性代数与统计	向量内积						—
+susa	e>e	norm	线性代数与统计	范数						—
+melu	e>e>e	matrixMul	线性代数与统计	矩阵乘法						—
+muki	e>e	transpose	线性代数与统计	矩阵转置						—
+gipi	e>e	det	线性代数与统计	行列式						—
+mawe	e>e>p	parallel	线性代数与统计	平行						—
+sola	e>e>p	perpendicular	线性代数与统计	垂直						—
+muyu	e>e>e	distance	线性代数与统计	两点距离						—
+giso	e>e	mean	线性代数与统计	算术平均数						—
+liga	e>e	median	线性代数与统计	中位数						—
+lemi	e>e	variance	线性代数与统计	总体方差						—
+lado	e>e	sd	线性代数与统计	总体标准差						—
+gemu	p>e	probability	线性代数与统计	命题的概率						—
+mami	p>p>e	conditionalProb	线性代数与统计	条件概率，事件／条件						—
 ~~~
 
 ### B.18　量与单位（12）
 
 ~~~text
-sifa	e>e	secondUnit	量与单位	秒数转时长				短时长组 i–a
-fise	e>e	minuteUnit	量与单位	分钟数转时长				短时长组 i–e
-dili	e>e	hourUnit	量与单位	小时数转时长				短时长组 i–i
-daya	e>e	dayUnit	量与单位	日数转时长				日历组 a–a
-kade	e>e	weekUnit	量与单位	周数转时长				日历组 a–e
-lawi	e>e	monthUnit	量与单位	月数转日历时长				日历组 a–i
-mafo	e>e	yearUnit	量与单位	年数转日历时长				日历组 a–o
-mula	e>e	meterUnit	量与单位	米数转长度				—
-limo	e>e	kilogramUnit	量与单位	千克数转质量				—
-soso	e>e	degreeUnit	量与单位	度数转角度				—
-maga	e>e	radianUnit	量与单位	弧度数转角度				—
-suha	e>e>e	frequency	量与单位	频率，次数／时长				—
+sifa	e>e	secondUnit	量与单位	秒数转时长						短时长组 i–a
+fise	e>e	minuteUnit	量与单位	分钟数转时长						短时长组 i–e
+dili	e>e	hourUnit	量与单位	小时数转时长						短时长组 i–i
+daya	e>e	dayUnit	量与单位	日数转时长						日历组 a–a
+kade	e>e	weekUnit	量与单位	周数转时长						日历组 a–e
+lawi	e>e	monthUnit	量与单位	月数转日历时长						日历组 a–i
+mafo	e>e	yearUnit	量与单位	年数转日历时长						日历组 a–o
+mula	e>e	meterUnit	量与单位	米数转长度						—
+limo	e>e	kilogramUnit	量与单位	千克数转质量						—
+soso	e>e	degreeUnit	量与单位	度数转角度						—
+maga	e>e	radianUnit	量与单位	弧度数转角度						—
+suha	e>e>e	frequency	量与单位	频率，次数／时长						—
 ~~~
 
 ### B.19　询问与施为（11）
 
 ~~~text
-pepu	p>a	askWhether	询问与施为	询问命题是否成立				问句组 · 与 pahe 同用 p 起头。pepu 问真假，pahe 问是谁或是什么
-pahe	N>a	askWhich	询问与施为	询问满足性质的对象				问句组 · 与 pepu 同用 p 起头。pahe 问对象，miye 问对象对
-miye	R>a	askPair	询问与施为	询问满足关系的有序对				—
-fuho	p>p>a	askChoice	询问与施为	在两个命题间提问				—
-suya	N>a	request	询问与施为	请求听者做				—
-duwo	N>a	command	询问与施为	指令听者做				—
-goda	N>a	promise	询问与施为	说者承诺做				直接承诺 · 与转述承诺 godu 同用 god 开头
-meti	N>a	propose	询问与施为	提议说者和听者一起做				—
-feku	p>a	wish	询问与施为	祝愿命题成真				—
-sufe	e>a>a	address	询问与施为	指定受话者，听者／行为				—
-bumi	e>a>p	reportAct	询问与施为	报告某人实施言语行为，说者／行为				—
+pepu	p>a	askWhether	询问与施为	询问命题是否成立						问句组 · 与 pahe 同用 p 起头。pepu 问真假，pahe 问是谁或是什么
+pahe	N>a	askWhich	询问与施为	询问满足性质的对象						问句组 · 与 pepu 同用 p 起头。pahe 问对象，miye 问对象对
+miye	R>a	askPair	询问与施为	询问满足关系的有序对						—
+fuho	p>p>a	askChoice	询问与施为	在两个命题间提问						—
+suya	N>a	request	询问与施为	请求听者做						—
+duwo	N>a	command	询问与施为	指令听者做						—
+goda	N>a	promise	询问与施为	说者承诺做						直接承诺 · 与转述承诺 godu 同用 god 开头
+meti	N>a	propose	询问与施为	提议说者和听者一起做						—
+feku	p>a	wish	询问与施为	祝愿命题成真						—
+sufe	e>a>a	address	询问与施为	指定受话者，听者／行为						—
+bumi	e>a>p	reportAct	询问与施为	报告某人实施言语行为，说者／行为						—
 ~~~
 
 ### B.20　交际与回应（18）
 
 ~~~text
-hola	a	greet	交际与回应	你好				联想 · 西班牙语 hola 的拼写，素理语读出 h
-bayo	a	farewell	交际与回应	再见				联想 · 英语 bye，读作 ba-yo
-bumo	a	thank	交际与回应	谢谢				—
-molo	a	apologize	交际与回应	对不起				—
-giga	a	congratulate	交际与回应	恭喜				—
-dama	a	welcomeReply	交际与回应	不客气				—
-sawo	a	reassure	交际与回应	没关系				—
-fimo	a	acknowledge	交际与回应	嗯、收到，不判断真假也不接受安排				—
-lewe	a	affirm	交际与回应	肯定问题的完整命题或赞同断言				—
-gihu	a	deny	交际与回应	否定问题的完整命题或反驳断言				—
-muwi	a	accept	交际与回应	接受请求、指令或提议				—
-lagu	a	decline	交际与回应	拒绝请求、指令或提议				—
-dola	e>a	answer	交际与回应	回答特指问题				—
-situ	e>e>a	answerPair	交际与回应	回答双项问题，按关系论元顺序				—
-guyu	a	firstChoice	交际与回应	选择前项				—
-foso	a	secondChoice	交际与回应	选择后项				—
-dube	a	unknown	交际与回应	不知道答案				—
-piwi	a	repeatRequest	交际与回应	请重复上一句话				—
+hola	a	greet	交际与回应	你好						联想 · 西班牙语 hola 的拼写，素理语读出 h
+bayo	a	farewell	交际与回应	再见						联想 · 英语 bye，读作 ba-yo
+bumo	a	thank	交际与回应	谢谢						—
+molo	a	apologize	交际与回应	对不起						—
+giga	a	congratulate	交际与回应	恭喜						—
+dama	a	welcomeReply	交际与回应	不客气						—
+sawo	a	reassure	交际与回应	没关系						—
+fimo	a	acknowledge	交际与回应	嗯、收到，不判断真假也不接受安排						—
+lewe	a	affirm	交际与回应	肯定问题的完整命题或赞同断言						—
+gihu	a	deny	交际与回应	否定问题的完整命题或反驳断言						—
+muwi	a	accept	交际与回应	接受请求、指令或提议						—
+lagu	a	decline	交际与回应	拒绝请求、指令或提议						—
+dola	e>a	answer	交际与回应	回答特指问题						—
+situ	e>e>a	answerPair	交际与回应	回答双项问题，按关系论元顺序						—
+guyu	a	firstChoice	交际与回应	选择前项						—
+foso	a	secondChoice	交际与回应	选择后项						—
+dube	a	unknown	交际与回应	不知道答案						—
+piwi	a	repeatRequest	交际与回应	请重复上一句话						—
 ~~~
 
 ### B.21　话语与修饰（16）
 
 ~~~text
-gasa	e>a>a	respondTo	话语与修饰	指定所回应的话语				—
-pada	e>e	turnNumber	话语与修饰	取本段中给定序号的话语				—
-masi	e	previousTurn	话语与修饰	上一句话				—
-gume	e	previousQuestion	话语与修饰	最近的一次提问				—
-foka	e	previousAssertion	话语与修饰	最近的一次断言				—
-sati	e	previousRequest	话语与修饰	最近的一次请求				—
-fasu	e>p	contentOf	话语与修饰	取所指发话的命题内容				—
-dabo	p>a	state	话语与修饰	显式断言，供语力修饰和报告				—
-puye	a>a	polite	话语与修饰	礼貌地				—
-loya	a>a	urgent	话语与修饰	紧急地				—
-lewo	a>a	formal	话语与修饰	正式地				—
-tiwi	a>a	respectful	话语与修饰	恭敬地				—
-miho	a>a	joking	话语与修饰	开玩笑地				—
-moma	e>e	topic	话语与修饰	话题，保持原项指称				—
-letu	e>e	focus	话语与修饰	焦点，保持原项指称				—
-maha	p>a>a	aside	话语与修饰	顺带说明，旁注命题／主行为				—
+gasa	e>a>a	respondTo	话语与修饰	指定所回应的话语						—
+pada	e>e	turnNumber	话语与修饰	取本段中给定序号的话语						—
+masi	e	previousTurn	话语与修饰	上一句话						—
+gume	e	previousQuestion	话语与修饰	最近的一次提问						—
+foka	e	previousAssertion	话语与修饰	最近的一次断言						—
+sati	e	previousRequest	话语与修饰	最近的一次请求						—
+fasu	e>p	contentOf	话语与修饰	取所指发话的命题内容						—
+dabo	p>a	state	话语与修饰	显式断言，供语力修饰和报告						—
+puye	a>a	polite	话语与修饰	礼貌地						—
+loya	a>a	urgent	话语与修饰	紧急地						—
+lewo	a>a	formal	话语与修饰	正式地						—
+tiwi	a>a	respectful	话语与修饰	恭敬地						—
+miho	a>a	joking	话语与修饰	开玩笑地						—
+moma	e>e	topic	话语与修饰	话题，保持原项指称						—
+letu	e>e	focus	话语与修饰	焦点，保持原项指称						—
+maha	p>a>a	aside	话语与修饰	顺带说明，旁注命题／主行为						—
 ~~~
 
 ### B.22　感叹（10）
 
 ~~~text
-felu	a	surprise	感叹	惊讶				—
-biha	a	realization	感叹	恍然				—
-gesi	a	pain	感叹	痛苦				—
-kege	a	disgust	感叹	厌恶				—
-haha	a	amusement	感叹	发笑				拟声 · 哈哈笑
-lite	a	hesitation	感叹	迟疑				—
-saye	a	doubt	感叹	疑惑				—
-lamo	a	relief	感叹	松了一口气				—
-galu	a	admiration	感叹	赞叹				—
-tiwo	p>a	expressSurprise	感叹	对某内容表示惊讶				—
+felu	a	surprise	感叹	惊讶						—
+biha	a	realization	感叹	恍然						—
+gesi	a	pain	感叹	痛苦						—
+kege	a	disgust	感叹	厌恶						—
+haha	a	amusement	感叹	发笑						拟声 · 哈哈笑
+lite	a	hesitation	感叹	迟疑						—
+saye	a	doubt	感叹	疑惑						—
+lamo	a	relief	感叹	松了一口气						—
+galu	a	admiration	感叹	赞叹						—
+tiwo	p>a	expressSurprise	感叹	对某内容表示惊讶						—
 ~~~
 
 ### B.23　对象与处所指示（4）
 
 ~~~text
-bobe	e	-	对象与处所指示	近指对象，按当前指示确定，不限人或物				对照 · bobe 两个 b 指近处，belo 一个 b 指远处
-belo	e	-	对象与处所指示	远指对象，与 bobe 共用指示中心				对照 · belo 远指，bobe 近指。两词元音顺序相反
-kowa	e	-	对象与处所指示	此地，取当前近指地点，非说者身份				联想 · 此地就在眼前，末尾 wa 也是「地方」
-suho	e	-	对象与处所指示	彼地，取当前远指地点，非运动目标				对照 · kowa 这里，suho 那里
+bobe	e	-	对象与处所指示	近指对象，按当前指示确定，不限人或物						对照 · bobe 两个 b 指近处，belo 一个 b 指远处
+belo	e	-	对象与处所指示	远指对象，与 bobe 共用指示中心						对照 · belo 远指，bobe 近指。两词元音顺序相反
+kowa	e	-	对象与处所指示	此地，取当前近指地点，非说者身份						联想 · 此地就在眼前，末尾 wa 也是「地方」
+suho	e	-	对象与处所指示	彼地，取当前远指地点，非运动目标						对照 · kowa 这里，suho 那里
 ~~~
 
 ### B.24　引用、名称与概念（13）
 
 ~~~text
-powa	N	-	引用、名称与概念	名称，作为名称使用的符号形式，与所指分开				同根 · hubanpowa 账号，powanheko 用户名
-lume	R	-	引用、名称与概念	说出原话（说者／文本）。要求说出所给文本。不保证说者相信内容。				—
-pima	N	-	引用、名称与概念	文本，符号序列，按内容分辨，区别载体				同根 · katanpima 文章，pimanfafu 编辑
-saba	e>e	-	引用、名称与概念	文本码点数，文本 → Unicode 码点数，不按字形计				—
-famo	e>e	-	引用、名称与概念	名称所指，名称文本 → 语境唯一所指，重名须先消歧				—
-fusa	R	-	引用、名称与概念	名为（对象／名称文本）。具有名称。不表示命名事件。				—
-defo	e>e>e>p	-	引用、名称与概念	在某语言中名为（对象／名称文本／语言）。指定语言下成立。与fusa保持前两项一致。				—
-sila	N>e	-	引用、名称与概念	性质概念，性质 → 概念对象，不给出该性质的实例				—
-moyu	R>e	-	引用、名称与概念	关系概念，二元关系 → 概念对象，不断言关系成立				—
-kahe	p>e	-	引用、名称与概念	命题内容，命题 → 内容对象，不断言该命题				—
-hefa	Q>e	-	引用、名称与概念	量化描述，把量词保留为目标或内容的条件。数量在描述中解释，不引入外层实物。				—
-mule	e>N	-	引用、名称与概念	术语性质，术语键、对象 → 命题，键不占对象槽				—
-loto	e>R	-	引用、名称与概念	术语关系，术语键、第一项、第二项 → 命题，保持术语规定的方向				—
+powa	N	-	引用、名称与概念	名称，作为名称使用的符号形式，与所指分开						同根 · hubanpowa 账号，powanheko 用户名
+lume	R	-	引用、名称与概念	说出原话（说者／文本）。要求说出所给文本。不保证说者相信内容。						—
+pima	N	-	引用、名称与概念	文本，符号序列，按内容分辨，区别载体						同根 · katanpima 文章，pimanfafu 编辑
+saba	e>e	-	引用、名称与概念	文本码点数，文本 → Unicode 码点数，不按字形计						—
+famo	e>e	-	引用、名称与概念	名称所指，名称文本 → 语境唯一所指，重名须先消歧						—
+fusa	R	-	引用、名称与概念	名为（对象／名称文本）。具有名称。不表示命名事件。						—
+defo	e>e>e>p	-	引用、名称与概念	在某语言中名为（对象／名称文本／语言）。指定语言下成立。与fusa保持前两项一致。						—
+sila	N>e	-	引用、名称与概念	性质概念，性质 → 概念对象，不给出该性质的实例						—
+moyu	R>e	-	引用、名称与概念	关系概念，二元关系 → 概念对象，不断言关系成立						—
+kahe	p>e	-	引用、名称与概念	命题内容，命题 → 内容对象，不断言该命题						—
+hefa	Q>e	-	引用、名称与概念	量化描述，把量词保留为目标或内容的条件。数量在描述中解释，不引入外层实物。						—
+mule	e>N	-	引用、名称与概念	术语性质，术语键、对象 → 命题，键不占对象槽						—
+loto	e>R	-	引用、名称与概念	术语关系，术语键、第一项、第二项 → 命题，保持术语规定的方向						—
 ~~~
 
 ### B.25　实物、工具与建筑（49）
 
 ~~~text
-hele	N	-	实物、工具与建筑	刀，带刃的切削器具，区别刃本身 bipu				汤加语 hele
-fetu	N	-	实物、工具与建筑	学校，教育机构，不以校舍为单位				同根 · fetunyo 教室，fetunmupi 校舍
-fetunmupi	N	-	实物、工具与建筑	校舍，供学校使用的建筑，区别学校机构				fetu学校＋mupi建筑
-haka	N	-	实物、工具与建筑	医院，诊疗机构，不以病房为单位				—
-buku	N	-	实物、工具与建筑	书，一部书或一册书须依语境统一口径，载体不等于文本				印尼语 buku · Saramaccan búku · 同根 · katanbuku 词典 · 联想英语 book
-mowi	N	-	实物、工具与建筑	纸				同根 · somanmowi 书页，hubanmowi 网页
-lapi	N	-	实物、工具与建筑	笔，手持书写或绘图工具				Mapudungun lapi
-mesa	N	-	实物、工具与建筑	桌子，有支承台面的家具				西班牙语 mesa
-siya	N	-	实物、工具与建筑	椅子，通常供一人坐的座具				Otomi siya
-kopo	N	-	实物、工具与建筑	杯子，饮用器皿，一只杯不必盛有饮料				Macushi kopo
-gapu	N	-	实物、工具与建筑	门，供出入或启闭的门，区别开闭动作				Azerbaijani (Terekeme dialect) gapu
-mado	N	-	实物、工具与建筑	窗，供采光、通风或观察的窗				日语 mado
-gafi	N	-	实物、工具与建筑	箱子，具有相对定形外壁的箱状容器				容纳组，首元音 a
-loyo	N	-	实物、工具与建筑	物件，可作为一个整体辨认的具体物，区别任意实体				—
-ya	N	-	实物、工具与建筑	工具，为执行任务制成或特意改造的器具，临时借用石头不改变其类别				同根 · lokanya 钥匙，tuhanya 相机
-we	N	-	实物、工具与建筑	机器，部件配合运行，转换运动、能量或处理信号的装置，不要求用电				同根 · mapunwe 电脑，kusunwe 洗衣机
-mapunwe	N	-	实物、工具与建筑	电脑，可编程的信息处理设备，按独立设备计				mapu计算＋we机器
-dowensemanwe	N	-	实物、工具与建筑	电话，供远距离双向语音通话的设备				dowe远＋sema说话＋we机器
-suwi	R	-	实物、工具与建筑	是组成部分（部件／整体）。对象之间有组成关系。事件部分用mode。				同根 · fulansuwi 翅膀，suwinloyo 一块
-mayo	N	-	实物、工具与建筑	容器，设计成可在内部盛放并约束内容物的器物，允许开口				容纳组，首元音 a
-gumi	N	-	实物、工具与建筑	桥，跨越障碍的通行构筑物				Dargwa gumi
-bawe	N	-	实物、工具与建筑	瓶子，通常有收窄瓶口的容器				容纳组，首元音 a
-kaye	N	-	实物、工具与建筑	街道，聚落中的街路				Otomi kaye
-koya	N	-	实物、工具与建筑	戒指，戴在指上的环形饰物				Northern Selkup koja
-gike	N	-	实物、工具与建筑	枪，枪类武器，区别上位 sula				—
-loka	N	-	实物、工具与建筑	锁具，限制开启的装置，区别锁住的状态				汤加语 loka · 夏威夷语 laka（a→o）
-tepa	N	-	实物、工具与建筑	布料				Hokkaido Ainu tepa · 西班牙语 tela（l→p）
-kama	N	-	实物、工具与建筑	床，供躺卧的家具，区别卧室				西班牙语 kama
-bola	N	-	实物、工具与建筑	球，球状物或球类器具，区别球赛				印尼语 bola · 联想 英语 ball
-lopa	N	-	实物、工具与建筑	衣服，穿着用的衣物				西班牙语 ɾopa（ɾ→l）
-mupi	N	-	实物、工具与建筑	建筑物，人工建成且可供人进入利用的建筑实体，含房屋				建筑组，首元音 u
-buwo	N	-	实物、工具与建筑	房屋，以居住等为用途的房屋实体，区别家庭和家园				建筑组，首元音 u
-yo	N	-	实物、工具与建筑	房间，由相对持久边界分出的可进入使用的室内空间，包括舱室				同根 · fetunyo 教室，pilonyo 诊室
-tima	N	-	实物、工具与建筑	屋顶，覆盖建筑上部的结构				Sanapaná (Angaité dialect) tima
-hosi	N	-	实物、工具与建筑	帽子，头部穿戴物				Trinitario -hosi
-sewo	N	-	实物、工具与建筑	腰带，束腰用带，区别带状物和携带				—
-sula	N	-	实物、工具与建筑	武器，攻击或防御用器械，不要求已经使用				—
-soye	N	-	实物、工具与建筑	刷子，以刷毛等刷拭的器具				—
-kabe	N	-	实物、工具与建筑	墙，划界或支承的立面，围墙未必属于房间				日语 kabe
-palo	N	-	实物、工具与建筑	地板，室内供站立的底面，不指楼层序号				Selice Romani paló
-kago	N	-	实物、工具与建筑	篮子，以盛载为主的篮状器物				日语 kago
-sagu	N	-	实物、工具与建筑	袋子，由柔性材料制成，可装物的袋状容器				容纳组，首元音 a · 葡萄牙语 saco，转写 ˈsaku（k→g）
-tasa	N	-	实物、工具与建筑	碗，敞口凹形的盛放器皿				斯瓦希里语 tasa · 容纳组，首元音 a
-lepu	N	-	实物、工具与建筑	勺子，以凹形前端舀取的器具				Negerhollands lepu
-sihe	N	-	实物、工具与建筑	缝针，缝合用细长穿刺器具，区别注射针				—
-lasu	N	-	实物、工具与建筑	绳，可牵拉或捆绑的长条柔性物				Páez lasu
-hilu	N	-	实物、工具与建筑	线，缝织用细线，区别几何线条				Cayapa 'hilu
-pihe	N	-	实物、工具与建筑	塔，高耸的塔状构筑物				—
-lomu	N	-	实物、工具与建筑	钟，指示时间的器具，区别时刻或时长				同根 · lomunya 手表，lomunseda 小时
+hele	N	-	实物、工具与建筑	刀，带刃的切削器具，区别刃本身 bipu						汤加语 hele
+fetu	N	-	实物、工具与建筑	学校，教育机构，不以校舍为单位						同根 · fetunyo 教室，fetunmupi 校舍
+fetunmupi	N	-	实物、工具与建筑	校舍，供学校使用的建筑，区别学校机构						fetu学校＋mupi建筑
+haka	N	-	实物、工具与建筑	医院，诊疗机构，不以病房为单位						—
+buku	N	-	实物、工具与建筑	书，一部书或一册书须依语境统一口径，载体不等于文本						印尼语 buku · Saramaccan búku · 同根 · katanbuku 词典 · 联想英语 book
+mowi	N	-	实物、工具与建筑	纸						同根 · somanmowi 书页，hubanmowi 网页
+lapi	N	-	实物、工具与建筑	笔，手持书写或绘图工具						Mapudungun lapi
+mesa	N	-	实物、工具与建筑	桌子，有支承台面的家具						西班牙语 mesa
+siya	N	-	实物、工具与建筑	椅子，通常供一人坐的座具						Otomi siya
+kopo	N	-	实物、工具与建筑	杯子，饮用器皿，一只杯不必盛有饮料						Macushi kopo
+gapu	N	-	实物、工具与建筑	门，供出入或启闭的门，区别开闭动作						Azerbaijani (Terekeme dialect) gapu
+mado	N	-	实物、工具与建筑	窗，供采光、通风或观察的窗						日语 mado
+gafi	N	-	实物、工具与建筑	箱子，具有相对定形外壁的箱状容器						容纳组，首元音 a
+loyo	N	-	实物、工具与建筑	物件，可作为一个整体辨认的具体物，区别任意实体						—
+ya	N	-	实物、工具与建筑	工具，为执行任务制成或特意改造的器具，临时借用石头不改变其类别						同根 · lokanya 钥匙，tuhanya 相机
+we	N	-	实物、工具与建筑	机器，部件配合运行，转换运动、能量或处理信号的装置，不要求用电						同根 · mapunwe 电脑，kusunwe 洗衣机
+mapunwe	N	-	实物、工具与建筑	电脑，可编程的信息处理设备，按独立设备计						mapu计算＋we机器
+dowensemanwe	N	-	实物、工具与建筑	电话，供远距离双向语音通话的设备						dowe远＋sema说话＋we机器
+suwi	R	-	实物、工具与建筑	是组成部分（部件／整体）。对象之间有组成关系。事件部分用mode。						同根 · fulansuwi 翅膀，suwinloyo 一块
+mayo	N	-	实物、工具与建筑	容器，设计成可在内部盛放并约束内容物的器物，允许开口						容纳组，首元音 a
+gumi	N	-	实物、工具与建筑	桥，跨越障碍的通行构筑物						Dargwa gumi
+bawe	N	-	实物、工具与建筑	瓶子，通常有收窄瓶口的容器						容纳组，首元音 a
+kaye	N	-	实物、工具与建筑	街道，聚落中的街路						Otomi kaye
+koya	N	-	实物、工具与建筑	戒指，戴在指上的环形饰物						Northern Selkup koja
+gike	N	-	实物、工具与建筑	枪，枪类武器，区别上位 sula						—
+loka	N	-	实物、工具与建筑	锁具，限制开启的装置，区别锁住的状态						汤加语 loka · 夏威夷语 laka（a→o）
+tepa	N	-	实物、工具与建筑	布料						Hokkaido Ainu tepa · 西班牙语 tela（l→p）
+kama	N	-	实物、工具与建筑	床，供躺卧的家具，区别卧室						西班牙语 kama
+bola	N	-	实物、工具与建筑	球，球状物或球类器具，区别球赛						印尼语 bola · 联想 英语 ball
+lopa	N	-	实物、工具与建筑	衣服，穿着用的衣物						西班牙语 ɾopa（ɾ→l）
+mupi	N	-	实物、工具与建筑	建筑物，人工建成且可供人进入利用的建筑实体，含房屋						建筑组，首元音 u
+buwo	N	-	实物、工具与建筑	房屋，以居住等为用途的房屋实体，区别家庭和家园						建筑组，首元音 u
+yo	N	-	实物、工具与建筑	房间，由相对持久边界分出的可进入使用的室内空间，包括舱室						同根 · fetunyo 教室，pilonyo 诊室
+tima	N	-	实物、工具与建筑	屋顶，覆盖建筑上部的结构						Sanapaná (Angaité dialect) tima
+hosi	N	-	实物、工具与建筑	帽子，头部穿戴物						Trinitario -hosi
+sewo	N	-	实物、工具与建筑	腰带，束腰用带，区别带状物和携带						—
+sula	N	-	实物、工具与建筑	武器，攻击或防御用器械，不要求已经使用						—
+soye	N	-	实物、工具与建筑	刷子，以刷毛等刷拭的器具						—
+kabe	N	-	实物、工具与建筑	墙，划界或支承的立面，围墙未必属于房间						日语 kabe
+palo	N	-	实物、工具与建筑	地板，室内供站立的底面，不指楼层序号						Selice Romani paló
+kago	N	-	实物、工具与建筑	篮子，以盛载为主的篮状器物						日语 kago
+sagu	N	-	实物、工具与建筑	袋子，由柔性材料制成，可装物的袋状容器						容纳组，首元音 a · 葡萄牙语 saco，转写 ˈsaku（k→g）
+tasa	N	-	实物、工具与建筑	碗，敞口凹形的盛放器皿						斯瓦希里语 tasa · 容纳组，首元音 a
+lepu	N	-	实物、工具与建筑	勺子，以凹形前端舀取的器具						Negerhollands lepu
+sihe	N	-	实物、工具与建筑	缝针，缝合用细长穿刺器具，区别注射针						—
+lasu	N	-	实物、工具与建筑	绳，可牵拉或捆绑的长条柔性物						Páez lasu
+hilu	N	-	实物、工具与建筑	线，缝织用细线，区别几何线条						Cayapa 'hilu
+pihe	N	-	实物、工具与建筑	塔，高耸的塔状构筑物						—
+lomu	N	-	实物、工具与建筑	钟，指示时间的器具，区别时刻或时长						同根 · lomunya 手表，lomunseda 小时
 ~~~
 
 ### B.26　操作、交易与人际行为（23）
 
 ~~~text
-koti	R	-	操作、交易与人际行为	切（切割者／被切物）。发生切割，不保证完全分开。刀具用fubu，切出物用medo。				Tuamotuan koti
-dofi	R	-	操作、交易与人际行为	拥有（所有者／所有物）。所有关系成立。不等于持有或借入。				—
-kimi	R	-	操作、交易与人际行为	寻找（搜寻者／目标）。量化目标在搜寻条件内解释，给定对象可直接指明。不保证找到。			hefa	Maori kimi
-topa	R	-	操作、交易与人际行为	找到（发现者／对象）。定位或发现成功。不要求此前有意找。				Guaraní topa
-gula	R	-	操作、交易与人际行为	使用（使用者／所用物）。不保证奏效。和事件的工具角色fubu分开。				同根 · hemongula 运行模型，gulankala 租金
-hada	R	-	操作、交易与人际行为	制作（制作者／制品）。用进行体描述尚未成形的制品时，把制品量词放在进行体内。实际产出用 medo 明示。				韩语 hada · 同根 · hadanwa 工厂 · 仅取制作义
-falo	R	-	操作、交易与人际行为	填满（施事／容器）。达到语境中的满，所填材料用 misu				联想 · 英语full
-hide	R	-	操作、交易与人际行为	藏起（藏匿者／被藏物）。采取藏置行动，未承诺无人找到				联想 · 英语hide的拼写
-mumu	R	-	操作、交易与人际行为	打开（操作者／对象）。对象进入打开状态，区别静态 hawa。				联想 · 两个「目」一起睁开，记打开的动作
-hawa	N	-	操作、交易与人际行为	开着（可开闭的对象）。开启状态，不断言开启者或先前动作				同根 · hubanhawa 在线
-loke	R	-	操作、交易与人际行为	关闭（操作者／对象）。对象进入关闭状态，区别静态 heto。				Seychelles Creole loke · 联想 英语 lock
-heto	N	-	操作、交易与人际行为	关着（可开闭的对象）。关闭状态。半开容许另判				同根 · hubanheto 离线
-bowo	R	-	操作、交易与人际行为	买（买方／标的物）。成立购买关系，不保证已收货。不能只换位得到卖。				同根 · bowonmeki 订单，hubanbowo 网购
-lusi	R	-	操作、交易与人际行为	卖（卖方／标的物）。成立出售关系，不保证已收款。与买共用标的槽。				同根 · lusinwa 商店，hubanlusi 网店
-defa	R	-	操作、交易与人际行为	有标价（商品或服务／金额对象）。给定币种与计量条件下的报价，不表示实付				—
-dati	e>e>e>p	-	操作、交易与人际行为	给予（给予者／转交物／接收者）。交接成功。不自动推出所有权永久改变。				Serbo-Croatian dati
-paye	R	-	操作、交易与人际行为	提供（提供者／可得物或服务）。使之可供取用，不保证接收或转移				—
-hife	R	-	操作、交易与人际行为	帮助（帮助者／受助者）。有帮助行为，不保证任务成功。不把受助者当受损者。				德语 Hilfe（ɪ→i，ə→e，合并 lf→f） · 同根 · wenhife 智能助手
-safa	R	-	操作、交易与人际行为	服务，提供服务者／接受服务者				联想 · 英语serve
-hiki	R	-	操作、交易与人际行为	携带（携带者／携带物）。随身移动，不指定终点。lomo补目的地。				汤加语 hiki · 同根 · hikinwe 笔记本电脑
-hoye	R	-	操作、交易与人际行为	投掷（投掷者／被掷物）。物体已被抛出，目标非必填，不保证命中				荷兰语 gooien（x→h，j→y，ə→e）
-huhi	e>e>e>p	-	操作、交易与人际行为	教授（教师／内容／学生）。实施教学。不保证学会。				同根 · hemonhuhi 训练模型，hubanhuhi 网课
-pafa	e>p>p	-	操作、交易与人际行为	允许（授权者／获准的事）。表明给予许可，不推出实际发生。				联想 · 英语 pass 放行
+koti	R	-	操作、交易与人际行为	切（切割者／被切物）。发生切割，不保证完全分开。刀具用fubu，切出物用medo。						Tuamotuan koti
+dofi	R	-	操作、交易与人际行为	拥有（所有者／所有物）。所有关系成立。不等于持有或借入。						—
+kimi	R	-	操作、交易与人际行为	寻找（搜寻者／目标）。量化目标在搜寻条件内解释，给定对象可直接指明。不保证找到。			hefa			Maori kimi
+topa	R	-	操作、交易与人际行为	找到（发现者／对象）。定位或发现成功。不要求此前有意找。						Guaraní topa
+gula	R	-	操作、交易与人际行为	使用（使用者／所用物）。不保证奏效。和事件的工具角色fubu分开。						同根 · hemongula 运行模型，gulankala 租金
+hada	R	-	操作、交易与人际行为	制作（制作者／制品）。用进行体描述尚未成形的制品时，把制品量词放在进行体内。实际产出用 medo 明示。						韩语 hada · 同根 · hadanwa 工厂 · 仅取制作义
+falo	R	-	操作、交易与人际行为	填满（施事／容器）。达到语境中的满，所填材料用 misu						联想 · 英语full
+hide	R	-	操作、交易与人际行为	藏起（藏匿者／被藏物）。采取藏置行动，未承诺无人找到						联想 · 英语hide的拼写
+mumu	R	-	操作、交易与人际行为	打开（操作者／对象）。对象进入打开状态，区别静态 hawa。						联想 · 两个「目」一起睁开，记打开的动作
+hawa	N	-	操作、交易与人际行为	开着（可开闭的对象）。开启状态，不断言开启者或先前动作						同根 · hubanhawa 在线
+loke	R	-	操作、交易与人际行为	关闭（操作者／对象）。对象进入关闭状态，区别静态 heto。						Seychelles Creole loke · 联想 英语 lock
+heto	N	-	操作、交易与人际行为	关着（可开闭的对象）。关闭状态。半开容许另判						同根 · hubanheto 离线
+bowo	R	-	操作、交易与人际行为	买（买方／标的物）。成立购买关系，不保证已收货。不能只换位得到卖。						同根 · bowonmeki 订单，hubanbowo 网购
+lusi	R	-	操作、交易与人际行为	卖（卖方／标的物）。成立出售关系，不保证已收款。与买共用标的槽。						同根 · lusinwa 商店，hubanlusi 网店
+defa	R	-	操作、交易与人际行为	有标价（商品或服务／金额对象）。给定币种与计量条件下的报价，不表示实付						—
+dati	e>e>e>p	-	操作、交易与人际行为	给予（给予者／转交物／接收者）。交接成功。不自动推出所有权永久改变。						Serbo-Croatian dati
+paye	R	-	操作、交易与人际行为	提供（提供者／可得物或服务）。使之可供取用，不保证接收或转移						—
+hife	R	-	操作、交易与人际行为	帮助（帮助者／受助者）。有帮助行为，不保证任务成功。不把受助者当受损者。						德语 Hilfe（ɪ→i，ə→e，合并 lf→f） · 同根 · wenhife 智能助手
+safa	R	-	操作、交易与人际行为	服务，提供服务者／接受服务者						联想 · 英语serve
+hiki	R	-	操作、交易与人际行为	携带（携带者／携带物）。随身移动，不指定终点。lomo补目的地。						汤加语 hiki · 同根 · hikinwe 笔记本电脑
+hoye	R	-	操作、交易与人际行为	投掷（投掷者／被掷物）。物体已被抛出，目标非必填，不保证命中						荷兰语 gooien（x→h，j→y，ə→e）
+huhi	e>e>e>p	-	操作、交易与人际行为	教授（教师／内容／学生）。实施教学。不保证学会。						同根 · hemonhuhi 训练模型，hubanhuhi 网课
+pafa	e>p>p	-	操作、交易与人际行为	允许（授权者／获准的事）。表明给予许可，不推出实际发生。						联想 · 英语 pass 放行
 ~~~
 
 ### B.27　事件角色（22）
 
 ~~~text
-fubu	R	-	事件角色	工具（实例／实用工具）。本次实际用到。不要求专门设计。				—
-sago	R	-	事件角色	导致（致因／结果实例）。实际因果关系。区别使能。				—
-duhu	R	-	事件角色	施事（实例／主动实施者）。有主动实施关系。非所有第一项。				—
-lelo	R	-	事件角色	受事（实例／受影响者）。直接受到影响。非所有第二项。				—
-sehe	R	-	事件角色	主题（实例／主题物）。所涉及或移动的对象。不要求受损。				—
-mohu	R	-	事件角色	经历者（实例／经历者）。主体具有该体验。不要求主动。				—
-sali	R	-	事件角色	刺激（实例／刺激源）。引发感知或体验。区别具体感知到的内容。				—
-koka	R	-	事件角色	接收角色（实例／接收者）。接收端角色。实际取得由具体动词决定。				—
-megu	R	-	事件角色	受益（实例／受益者）。存在受益关系。不必是接收者。				对照 · megu 受益，tabi 受损，都先说事件
-tabi	R	-	事件角色	受损（实例／受损者）。受到损害。比受事更窄。				对照 · tabi 受损，megu 受益，都先说事件
-fehu	R	-	事件角色	伴随（实例／同行参与者）。有伴随关系。不表示对手。				—
-misu	R	-	事件角色	材料（实例／原料）。作为本次投入。区别成品主要材质mahi。				—
-medo	R	-	事件角色	产物（实例／输出物）。有对象产生。区别结果状态。				对照 · 做出的东西用 medo，造成的状态用 miwi
-muke	R	-	事件角色	手段（实例／方式）。采用该方法。不限实物。				—
-kisa	R	-	事件角色	媒介（实例／媒介）。通过该媒介。区别动力。				—
-maye	R	-	事件角色	动力（实例／能源）。由该来源供能。区别源地点。				同根 · mayenbama 能量，tisenmaye 电能
-toyo	R	-	事件角色	观察者（实例／观察者）。观察这次事件。不等于所见物。				—
-kilu	R	-	事件角色	理由（实例／依据）。作为理由。不自动推出因果。				—
-tugi	R	-	事件角色	目的（实例／目的对象）。有目的。不预设达成。				—
-miwi	R	-	事件角色	结果状态（实例／状态实例）。该状态是结果。不能直接填性质N。				对照 · 造成的状态用 miwi，做出的东西用 medo
-sose	R	-	事件角色	使能（条件／目标实例）。提供可能性。不能直接用已发生实例表示未实现的可能。				—
-mode	R	-	事件角色	事件部分（局部实例／整体实例）。事件组成。对象部分用suwi。				—
+fubu	R	-	事件角色	工具（实例／实用工具）。本次实际用到。不要求专门设计。						—
+sago	R	-	事件角色	导致（致因／结果实例）。实际因果关系。区别使能。						—
+duhu	R	-	事件角色	施事（实例／主动实施者）。有主动实施关系。非所有第一项。						—
+lelo	R	-	事件角色	受事（实例／受影响者）。直接受到影响。非所有第二项。						—
+sehe	R	-	事件角色	主题（实例／主题物）。所涉及或移动的对象。不要求受损。						—
+mohu	R	-	事件角色	经历者（实例／经历者）。主体具有该体验。不要求主动。						—
+sali	R	-	事件角色	刺激（实例／刺激源）。引发感知或体验。区别具体感知到的内容。						—
+koka	R	-	事件角色	接收角色（实例／接收者）。接收端角色。实际取得由具体动词决定。						—
+megu	R	-	事件角色	受益（实例／受益者）。存在受益关系。不必是接收者。						对照 · megu 受益，tabi 受损，都先说事件
+tabi	R	-	事件角色	受损（实例／受损者）。受到损害。比受事更窄。						对照 · tabi 受损，megu 受益，都先说事件
+fehu	R	-	事件角色	伴随（实例／同行参与者）。有伴随关系。不表示对手。						—
+misu	R	-	事件角色	材料（实例／原料）。作为本次投入。区别成品主要材质mahi。						—
+medo	R	-	事件角色	产物（实例／输出物）。有对象产生。区别结果状态。						对照 · 做出的东西用 medo，造成的状态用 miwi
+muke	R	-	事件角色	手段（实例／方式）。采用该方法。不限实物。						—
+kisa	R	-	事件角色	媒介（实例／媒介）。通过该媒介。区别动力。						—
+maye	R	-	事件角色	动力（实例／能源）。由该来源供能。区别源地点。						同根 · mayenbama 能量，tisenmaye 电能
+toyo	R	-	事件角色	观察者（实例／观察者）。观察这次事件。不等于所见物。						—
+kilu	R	-	事件角色	理由（实例／依据）。作为理由。不自动推出因果。						—
+tugi	R	-	事件角色	目的（实例／目的对象）。有目的。不预设达成。						—
+miwi	R	-	事件角色	结果状态（实例／状态实例）。该状态是结果。不能直接填性质N。						对照 · 造成的状态用 miwi，做出的东西用 medo
+sose	R	-	事件角色	使能（条件／目标实例）。提供可能性。不能直接用已发生实例表示未实现的可能。						—
+mode	R	-	事件角色	事件部分（局部实例／整体实例）。事件组成。对象部分用suwi。						—
 ~~~
 
 ### B.28　时间空间与事件结构（28）
 
 ~~~text
-feye	R	-	时间空间与事件结构	发生于（实例／时刻）。在该时刻成立。不改整句参照时间。				—
-soyu	R	-	时间空间与事件结构	起点（运动实例／来源地点）。路径起始。不等于对象原产地。				—
-lomo	R	-	时间空间与事件结构	终点（运动实例／路径终点）。作为路径终端。未实现目标不宜直接等同实际终点。				—
-fika	R	-	时间空间与事件结构	途经（运动实例／途经地）。经过此地。区别目的地。				—
-tahe	R	-	时间空间与事件结构	线路（运动实例／路线）。行经路线。区别单点。				—
-keba	R	-	时间空间与事件结构	方向（运动实例／方向）。具该方向。不保证抵达。				—
-lama	R	-	时间空间与事件结构	发生区间（实例／区间）。在该区间内。区别整个命题的时间限定。				—
-sulu	R	-	时间空间与事件结构	起始（实例／时刻）。给出起点。区别soki。				对照 · 和 soki 开始同用 s，sulu 给出起始时刻
-kewi	R	-	时间空间与事件结构	结束（实例／时刻）。给出终点。不保证完成。				对照 · sulu 给起点，kewi 给终点
-seda	R	-	时间空间与事件结构	时长（实例／时长）。持续给定时间。不等于时刻。				同根 · lomunseda 小时，tilanseda 片刻
-fayo	R	-	时间空间与事件结构	频率（实例／频率）。有相应频率。需给重复的观察范围。				对照 · fayo 记频率，seda 记时长
-bami	R	-	时间空间与事件结构	重叠（实例甲／实例乙）。时间有交集。允许部分重叠。				—
-dude	R	-	时间空间与事件结构	接续（实例甲／实例乙）。甲结束时乙开始。先甲后乙。				联想 · du 接 de，前事一结束，后事就开始
-gese	R	-	时间空间与事件结构	同起（实例甲／实例乙）。起点相同。终点可异。				对照 · gese 同起，sasa 同止，第二辅音均为 s
-sasa	R	-	时间空间与事件结构	同止（实例甲／实例乙）。终点相同。起点可异。				叠音 · 两个事件，各念一个 sa，记终点相同
-siwo	R	-	时间空间与事件结构	同区间（实例甲／实例乙）。时间区间相同。不等于同一事件。				对照 · 同起 gese 又同止 sasa，时间区间相同
-daku	R	-	时间空间与事件结构	晚于（实例甲／实例乙）。按约定的时间定位，甲在乙之后。				—
-goma	R	-	时间空间与事件结构	紧接（实例甲／实例乙）。甲在乙结束时开始。				—
-molu	R	-	时间空间与事件结构	严格期间（实例甲／实例乙）。甲时间严格内含于乙。不允许相同端点。				—
-gohu	N	-	时间空间与事件结构	状态，在一段时间成立，不要求内在变化				同根 · duwangohu 事态，lakingohu 变得
-mugu	N	-	时间空间与事件结构	活动，无内在终点的过程，仍可停止				—
-hade	N	-	时间空间与事件结构	有终点过程，具有内在完成条件，不保证已经达到				—
-giyu	N	-	时间空间与事件结构	瞬时达成，瞬时达到终点的变化				—
-mohe	N	-	时间空间与事件结构	单次瞬时动作，一次短促动作，不要求结果状态				—
-mumo	N	-	时间空间与事件结构	有意实施，实例具有相关行动者的意图				—
-medu	N	-	时间空间与事件结构	非故意发生，就相关行动者而言非故意				对照 · mumo 有意，medu 非故意
-bato	N	-	时间空间与事件结构	共同实施，同一活动中有协同参与，区别分别做				—
-lowa	N	-	时间空间与事件结构	终点已达，同一实例实际达到其内在终点				—
+feye	R	-	时间空间与事件结构	发生于（实例／时刻）。在该时刻成立。不改整句参照时间。						—
+soyu	R	-	时间空间与事件结构	起点（运动实例／来源地点）。路径起始。不等于对象原产地。						—
+lomo	R	-	时间空间与事件结构	终点（运动实例／路径终点）。作为路径终端。未实现目标不宜直接等同实际终点。						—
+fika	R	-	时间空间与事件结构	途经（运动实例／途经地）。经过此地。区别目的地。						—
+tahe	R	-	时间空间与事件结构	线路（运动实例／路线）。行经路线。区别单点。						—
+keba	R	-	时间空间与事件结构	方向（运动实例／方向）。具该方向。不保证抵达。						—
+lama	R	-	时间空间与事件结构	发生区间（实例／区间）。在该区间内。区别整个命题的时间限定。						—
+sulu	R	-	时间空间与事件结构	起始（实例／时刻）。给出起点。区别soki。						对照 · 和 soki 开始同用 s，sulu 给出起始时刻
+kewi	R	-	时间空间与事件结构	结束（实例／时刻）。给出终点。不保证完成。						对照 · sulu 给起点，kewi 给终点
+seda	R	-	时间空间与事件结构	时长（实例／时长）。持续给定时间。不等于时刻。						同根 · lomunseda 小时，tilanseda 片刻
+fayo	R	-	时间空间与事件结构	频率（实例／频率）。有相应频率。需给重复的观察范围。						对照 · fayo 记频率，seda 记时长
+bami	R	-	时间空间与事件结构	重叠（实例甲／实例乙）。时间有交集。允许部分重叠。						—
+dude	R	-	时间空间与事件结构	接续（实例甲／实例乙）。甲结束时乙开始。先甲后乙。						联想 · du 接 de，前事一结束，后事就开始
+gese	R	-	时间空间与事件结构	同起（实例甲／实例乙）。起点相同。终点可异。						对照 · gese 同起，sasa 同止，第二辅音均为 s
+sasa	R	-	时间空间与事件结构	同止（实例甲／实例乙）。终点相同。起点可异。						叠音 · 两个事件，各念一个 sa，记终点相同
+siwo	R	-	时间空间与事件结构	同区间（实例甲／实例乙）。时间区间相同。不等于同一事件。						对照 · 同起 gese 又同止 sasa，时间区间相同
+daku	R	-	时间空间与事件结构	晚于（实例甲／实例乙）。按约定的时间定位，甲在乙之后。						—
+goma	R	-	时间空间与事件结构	紧接（实例甲／实例乙）。甲在乙结束时开始。						—
+molu	R	-	时间空间与事件结构	严格期间（实例甲／实例乙）。甲时间严格内含于乙。不允许相同端点。						—
+gohu	N	-	时间空间与事件结构	状态，在一段时间成立，不要求内在变化						同根 · duwangohu 事态，lakingohu 变得
+mugu	N	-	时间空间与事件结构	活动，无内在终点的过程，仍可停止						—
+hade	N	-	时间空间与事件结构	有终点过程，具有内在完成条件，不保证已经达到						—
+giyu	N	-	时间空间与事件结构	瞬时达成，瞬时达到终点的变化						—
+mohe	N	-	时间空间与事件结构	单次瞬时动作，一次短促动作，不要求结果状态						—
+mumo	N	-	时间空间与事件结构	有意实施，实例具有相关行动者的意图						—
+medu	N	-	时间空间与事件结构	非故意发生，就相关行动者而言非故意						对照 · mumo 有意，medu 非故意
+bato	N	-	时间空间与事件结构	共同实施，同一活动中有协同参与，区别分别做						—
+lowa	N	-	时间空间与事件结构	终点已达，同一实例实际达到其内在终点						—
 ~~~
 
 ### B.29　人物、亲属与社会关系（41）
 
 ~~~text
-ye	N	-	人物、亲属与社会关系	人，按个体计，区别群体				同根 · lesenye 家人，peyonye 音乐家
-bala	N	-	人物、亲属与社会关系	儿童，按年龄或发展阶段分类，不表示某人的子女				阿塞拜疆语 bala · 同根 · fetunbala 学童
-sate	N	-	人物、亲属与社会关系	成人，达到相关成年标准的人				—
-mala	N	-	人物、亲属与社会关系	朋友，具朋友身份的人，交往另一方依语境				毛利语 mara（r→l）
-papa	N	-	人物、亲属与社会关系	父亲，具有父亲身份的人，未指定子女				印尼语 papa
-mama	N	-	人物、亲属与社会关系	母亲，具有母亲身份的人，未指定子女				斯瓦希里语 mama
-ladi	N	-	人物、亲属与社会关系	家长，有家长身份的人，含承担养育职责者				同根 · mudanladi 祖辈
-fuge	N	-	人物、亲属与社会关系	学生，具有学习者身份的人				—
-pifi	N	-	人物、亲属与社会关系	教师，以教学为职责的人				—
-mopa	N	-	人物、亲属与社会关系	医生，以诊疗为职业的人				—
-kaho	N	-	人物、亲属与社会关系	工人，从事相关生产劳动的人				—
-lese	N	-	人物、亲属与社会关系	家庭，由家庭关系联结的成员整体，区别单个家人				同根 · lesenye 家人
-lesenye	N	-	人物、亲属与社会关系	家人，按家庭成员个体计，区别家庭整体				lese家庭＋ye人
-leli	N	-	人物、亲属与社会关系	家，具有居住或生活归属的家，区别实体房屋 buwo				同根 · lelinluwa 邻居，lelinmamo 居家办公
-miya	N	-	人物、亲属与社会关系	女性，女性身份的人，不指非人动物的雌性				对照 · miya 女性，lema 男性。姐妹 simanmiya
-lema	N	-	人物、亲属与社会关系	男性，男性身份的人，不指非人动物的雄性				对照 · lema 男性，miya 女性。兄弟 simanlema
-muda	R	-	人物、亲属与社会关系	亲子（家长／子女）。亲子关系成立。反向表示子女，与儿童年龄义区分。				同根 · mudanlema 儿子，mudanmiya 女儿
-dilu	R	-	人物、亲属与社会关系	是朋友（关系人／对方）。指明交往对象，区别朋友身份 mala。				—
-gowe	e>e	-	人物、亲属与社会关系	唯一母亲，子女 → 语境唯一确定的母亲				—
-sahi	e>e	-	人物、亲属与社会关系	唯一父亲，子女 → 语境唯一确定的父亲				—
-fama	N	-	人物、亲属与社会关系	农夫，以农业生产为业的人				Takia fama
-kala	N	-	人物、亲属与社会关系	钱，金额或货币资源，数额须定币种				夏威夷语 kālā
-pihu	N	-	人物、亲属与社会关系	团体，具有集体身份或组织联系的实体，不自动作为集合				同根 · katanpihu 短语，muwenpihu 清单
-sudi	N	-	人物、亲属与社会关系	法庭，审理案件的司法机构，区别场地				Andi sudi
-bebi	N	-	人物、亲属与社会关系	婴儿，处于婴儿期的人				英语 baby（eɪ→e，ɪ→i）
-buhe	N	-	人物、亲属与社会关系	和平（指定群体或局势）。和平状态。需限定关系范围。				—
-lilo	N	-	人物、亲属与社会关系	军队，以军事组织计，区别士兵 bila				—
-lodu	R	-	人物、亲属与社会关系	加入（加入者／组织）。获得成员身份。不表示集合并。				—
-damu	N	-	人物、亲属与社会关系	宾客，在相关场合以客人身份出现的人				印尼语 tamu（t→d）
-fufi	R	-	人物、亲属与社会关系	相遇（参与者甲／参与者乙）。在同一场合相遇。不要求相识。				同根 · peyonfufi 音乐会，hubanfufi 线上会议
-bila	N	-	人物、亲属与社会关系	士兵，军队中的士兵个体				—
-dalo	R	-	人物、亲属与社会关系	结婚（配偶甲／配偶乙）。发生缔结关系事件。不保证现在仍为配偶。				Chechen (Akkin dialect) dālo
-gufu	R	-	人物、亲属与社会关系	是配偶（配偶甲／配偶乙）。同一制度与时点下对称。不预设唯一。				同根 · gufunlema 丈夫，gufunmiya 妻子
-sima	R	-	人物、亲属与社会关系	手足关系（手足甲／手足乙）。亲缘或家庭认定标准依语境，性别和长幼另述。				同根 · simanlema 兄弟，simanmiya 姐妹
-simanlema	N	-	人物、亲属与社会关系	兄弟，作为某人男性手足的人，不分长幼。				sima手足关系＋lema男性
-simanmiya	N	-	人物、亲属与社会关系	姐妹，作为某人女性手足的人，不分长幼。				sima手足关系＋miya女性
-mudanlema	N	-	人物、亲属与社会关系	儿子，亲子关系中的男性子女，不限年龄。				muda亲子＋lema男性
-mudanmiya	N	-	人物、亲属与社会关系	女儿，亲子关系中的女性子女，不限年龄。				muda亲子＋miya女性
-mudanladi	N	-	人物、亲属与社会关系	祖辈，父母的父母之一。				muda亲子＋ladi家长
-gufunlema	N	-	人物、亲属与社会关系	丈夫，男性配偶。				gufu是配偶＋lema男性
-gufunmiya	N	-	人物、亲属与社会关系	妻子，女性配偶。				gufu是配偶＋miya女性
+ye	N	-	人物、亲属与社会关系	人，按个体计，区别群体						同根 · lesenye 家人，peyonye 音乐家
+bala	N	-	人物、亲属与社会关系	儿童，按年龄或发展阶段分类，不表示某人的子女						阿塞拜疆语 bala · 同根 · fetunbala 学童
+sate	N	-	人物、亲属与社会关系	成人，达到相关成年标准的人						—
+mala	N	-	人物、亲属与社会关系	朋友，具朋友身份的人，交往另一方依语境						毛利语 mara（r→l）
+papa	N	-	人物、亲属与社会关系	父亲，具有父亲身份的人，未指定子女						印尼语 papa
+mama	N	-	人物、亲属与社会关系	母亲，具有母亲身份的人，未指定子女						斯瓦希里语 mama
+ladi	N	-	人物、亲属与社会关系	家长，有家长身份的人，含承担养育职责者						同根 · mudanladi 祖辈
+fuge	N	-	人物、亲属与社会关系	学生，具有学习者身份的人						—
+pifi	N	-	人物、亲属与社会关系	教师，以教学为职责的人						—
+mopa	N	-	人物、亲属与社会关系	医生，以诊疗为职业的人						—
+kaho	N	-	人物、亲属与社会关系	工人，从事相关生产劳动的人						—
+lese	N	-	人物、亲属与社会关系	家庭，由家庭关系联结的成员整体，区别单个家人						同根 · lesenye 家人
+lesenye	N	-	人物、亲属与社会关系	家人，按家庭成员个体计，区别家庭整体						lese家庭＋ye人
+leli	N	-	人物、亲属与社会关系	家，具有居住或生活归属的家，区别实体房屋 buwo						同根 · lelinluwa 邻居，lelinmamo 居家办公
+miya	N	-	人物、亲属与社会关系	女性，女性身份的人，不指非人动物的雌性						对照 · miya 女性，lema 男性。姐妹 simanmiya
+lema	N	-	人物、亲属与社会关系	男性，男性身份的人，不指非人动物的雄性						对照 · lema 男性，miya 女性。兄弟 simanlema
+muda	R	-	人物、亲属与社会关系	亲子（家长／子女）。亲子关系成立。反向表示子女，与儿童年龄义区分。						同根 · mudanlema 儿子，mudanmiya 女儿
+dilu	R	-	人物、亲属与社会关系	是朋友（关系人／对方）。指明交往对象，区别朋友身份 mala。						—
+gowe	e>e	-	人物、亲属与社会关系	唯一母亲，子女 → 语境唯一确定的母亲						—
+sahi	e>e	-	人物、亲属与社会关系	唯一父亲，子女 → 语境唯一确定的父亲						—
+fama	N	-	人物、亲属与社会关系	农夫，以农业生产为业的人						Takia fama
+kala	N	-	人物、亲属与社会关系	钱，金额或货币资源，数额须定币种						夏威夷语 kālā
+pihu	N	-	人物、亲属与社会关系	团体，具有集体身份或组织联系的实体，不自动作为集合						同根 · katanpihu 短语，muwenpihu 清单
+sudi	N	-	人物、亲属与社会关系	法庭，审理案件的司法机构，区别场地						Andi sudi
+bebi	N	-	人物、亲属与社会关系	婴儿，处于婴儿期的人						英语 baby（eɪ→e，ɪ→i）
+buhe	N	-	人物、亲属与社会关系	和平（指定群体或局势）。和平状态。需限定关系范围。						—
+lilo	N	-	人物、亲属与社会关系	军队，以军事组织计，区别士兵 bila						—
+lodu	R	-	人物、亲属与社会关系	加入（加入者／组织）。获得成员身份。不表示集合并。						—
+damu	N	-	人物、亲属与社会关系	宾客，在相关场合以客人身份出现的人						印尼语 tamu（t→d）
+fufi	R	-	人物、亲属与社会关系	相遇（参与者甲／参与者乙）。在同一场合相遇。不要求相识。						同根 · peyonfufi 音乐会，hubanfufi 线上会议
+bila	N	-	人物、亲属与社会关系	士兵，军队中的士兵个体						—
+dalo	R	-	人物、亲属与社会关系	结婚（配偶甲／配偶乙）。发生缔结关系事件。不保证现在仍为配偶。						Chechen (Akkin dialect) dālo
+gufu	R	-	人物、亲属与社会关系	是配偶（配偶甲／配偶乙）。同一制度与时点下对称。不预设唯一。						同根 · gufunlema 丈夫，gufunmiya 妻子
+sima	R	-	人物、亲属与社会关系	手足关系（手足甲／手足乙）。亲缘或家庭认定标准依语境，性别和长幼另述。						同根 · simanlema 兄弟，simanmiya 姐妹
+simanlema	N	-	人物、亲属与社会关系	兄弟，作为某人男性手足的人，不分长幼。						sima手足关系＋lema男性
+simanmiya	N	-	人物、亲属与社会关系	姐妹，作为某人女性手足的人，不分长幼。						sima手足关系＋miya女性
+mudanlema	N	-	人物、亲属与社会关系	儿子，亲子关系中的男性子女，不限年龄。						muda亲子＋lema男性
+mudanmiya	N	-	人物、亲属与社会关系	女儿，亲子关系中的女性子女，不限年龄。						muda亲子＋miya女性
+mudanladi	N	-	人物、亲属与社会关系	祖辈，父母的父母之一。						muda亲子＋ladi家长
+gufunlema	N	-	人物、亲属与社会关系	丈夫，男性配偶。						gufu是配偶＋lema男性
+gufunmiya	N	-	人物、亲属与社会关系	妻子，女性配偶。						gufu是配偶＋miya女性
 ~~~
 
 ### B.30　动物与植物（57）
 
 ~~~text
-luwo	N	-	动物与植物	动物，动物个体，具体分类标准依语境				Tocharian B luwo
-gatu	N	-	动物与植物	猫				阿尔奇语 gatu · 西班牙语 gato（o→u）
-foyo	N	-	动物与植物	狗				—
-fuli	N	-	动物与植物	鸟				丹麦语 fugl（uː→u，略喉塞，补尾 i） · 对照 fula 飞行
-fisa	N	-	动物与植物	鱼				英语 fish · 德语 Fisch（ɪ→i，ʃ→s，补尾 a）
-tumu	N	-	动物与植物	树				Rapa Nui tumu · 夏威夷语 kumu（k→t）
-lawo	N	-	动物与植物	花，按花朵计，不指整株				Chorote lawo
-luki	N	-	动物与植物	种子，按粒计，不限谷物				—
-bime	N	-	动物与植物	植物				阿尔巴尼亚语（托斯克） 'bimə（ə→e） · 同根 · lawanbime 洋葱
-dagi	N	-	动物与植物	驴				Aghul dagi
-hulu	N	-	动物与植物	叶，按叶片计，不限树木				汤加语 hulu
-kuso	N	-	动物与植物	兔				—
-sapi	N	-	动物与植物	家牛				印尼语 sapi
-kesa	N	-	动物与植物	尾巴				—
-hiha	N	-	动物与植物	鸡				Khwarshi hiha
-dimi	N	-	动物与植物	绵羊				Kanuri dímì
-dasu	N	-	动物与植物	山羊				—
-tawe	N	-	动物与植物	猴				Mundurukú tawe
-sase	N	-	动物与植物	鼠				—
-tupu	N	-	动物与植物	生长（生物）。发生生长。不等于有人栽培。				汤加语 tupu · 夏威夷语 kupu（k→t）
-sisu	N	-	动物与植物	草				拟声联想 · 草丛里传来「窸窣」声
-kuda	N	-	动物与植物	马				印尼语 kuda
-filu	N	-	动物与植物	蛇				Mapudungun filu
-malu	N	-	动物与植物	雌性动物，限非人动物，与 luha 对称				—
-luha	N	-	动物与植物	雄性动物，限非人动物，与 malu 对称				—
-hase	N	-	动物与植物	昆虫，昆虫个体，区别蠕虫 koto				—
-habi	N	-	动物与植物	蝴蝶				Puinave habi
-muha	N	-	动物与植物	苍蝇				Serbo-Croatian muha
-kemi	N	-	动物与植物	蜂				Embera ke'mi
-lewi	N	-	动物与植物	蚂蚁				—
-hagu	N	-	动物与植物	猪				Saramaccan hágu
-mewa	N	-	动物与植物	狮				Lengua mewa
-halo	N	-	动物与植物	象				—
-faha	N	-	动物与植物	狐				—
-koto	N	-	动物与植物	蠕虫				—
-bole	N	-	动物与植物	鹰				Yuwana bole
-moko	N	-	动物与植物	蜥蜴				拉帕努伊语 moko
-gohi	N	-	动物与植物	鳄鱼				Manange 1gohi
-lose	N	-	动物与植物	鲸				—
-hoka	N	-	动物与植物	独角兽，传说中具有独角的兽类。				—
-hobi	N	-	动物与植物	龙，神话或传说中的龙，形态依相关传统。				—
-kebu	N	-	动物与植物	灌木				—
-lehe	N	-	动物与植物	小麦				—
-babo	N	-	动物与植物	豆类				Selice Romani babo
-dowi	N	-	动物与植物	马铃薯				—
-libe	N	-	动物与植物	棉花				—
-luwonmoho	N	-	动物与植物	熊，熊科动物，包含不常爬树的成员。				luwo动物＋moho力量
-tumunmiponluwo	N	-	动物与植物	鹿，鹿科动物，词形以树枝状的角作提示，非个体条件。				tumu树＋mipo头＋luwo动物
-wonhiha	N	-	动物与植物	鸭，水禽中的鸭类，含家鸭及野鸭。				wo水＋hiha鸡
-tuwinmewa	N	-	动物与植物	虎，有条纹的大型猫科动物，词首以条纹提示。				tuwi线状物＋mewa狮
-tilangiwi	N	-	动物与植物	微生物，通常须借助放大设备才看得清的生物。				tila小＋giwi活着
-tilangiwinloyo	N	-	动物与植物	细菌，细菌域中的单细胞生物，区别病毒。				tila小＋giwi活着＋loyo物件
-lawanbime	N	-	动物与植物	洋葱，具多层鳞茎的蔬菜。				lawa圆形＋bime植物
-tusindehi	N	-	动物与植物	香蕉，包括果形较直的品种。				tusi弯曲＋dehi水果
-giwinteye	N	-	动物与植物	物种，生物分类中的一个种。				giwi活着＋teye类别
-fulansuwi	N	-	动物与植物	翅膀，动物的翼，退化的翼也算。				fula飞行＋suwi是组成部分
-tumungide	N	-	动物与植物	树根，树木的根部。				tumu树＋gide在下方
+luwo	N	-	动物与植物	动物，动物个体，具体分类标准依语境						Tocharian B luwo
+gatu	N	-	动物与植物	猫						阿尔奇语 gatu · 西班牙语 gato（o→u）
+foyo	N	-	动物与植物	狗						—
+fuli	N	-	动物与植物	鸟						丹麦语 fugl（uː→u，略喉塞，补尾 i） · 对照 fula 飞行
+fisa	N	-	动物与植物	鱼						英语 fish · 德语 Fisch（ɪ→i，ʃ→s，补尾 a）
+tumu	N	-	动物与植物	树						Rapa Nui tumu · 夏威夷语 kumu（k→t）
+lawo	N	-	动物与植物	花，按花朵计，不指整株						Chorote lawo
+luki	N	-	动物与植物	种子，按粒计，不限谷物						—
+bime	N	-	动物与植物	植物						阿尔巴尼亚语（托斯克） 'bimə（ə→e） · 同根 · lawanbime 洋葱
+dagi	N	-	动物与植物	驴						Aghul dagi
+hulu	N	-	动物与植物	叶，按叶片计，不限树木						汤加语 hulu
+kuso	N	-	动物与植物	兔						—
+sapi	N	-	动物与植物	家牛						印尼语 sapi
+kesa	N	-	动物与植物	尾巴						—
+hiha	N	-	动物与植物	鸡						Khwarshi hiha
+dimi	N	-	动物与植物	绵羊						Kanuri dímì
+dasu	N	-	动物与植物	山羊						—
+tawe	N	-	动物与植物	猴						Mundurukú tawe
+sase	N	-	动物与植物	鼠						—
+tupu	N	-	动物与植物	生长（生物）。发生生长。不等于有人栽培。						汤加语 tupu · 夏威夷语 kupu（k→t）
+sisu	N	-	动物与植物	草						拟声联想 · 草丛里传来「窸窣」声
+kuda	N	-	动物与植物	马						印尼语 kuda
+filu	N	-	动物与植物	蛇						Mapudungun filu
+malu	N	-	动物与植物	雌性动物，限非人动物，与 luha 对称						—
+luha	N	-	动物与植物	雄性动物，限非人动物，与 malu 对称						—
+hase	N	-	动物与植物	昆虫，昆虫个体，区别蠕虫 koto						—
+habi	N	-	动物与植物	蝴蝶						Puinave habi
+muha	N	-	动物与植物	苍蝇						Serbo-Croatian muha
+kemi	N	-	动物与植物	蜂						Embera ke'mi
+lewi	N	-	动物与植物	蚂蚁						—
+hagu	N	-	动物与植物	猪						Saramaccan hágu
+mewa	N	-	动物与植物	狮						Lengua mewa
+halo	N	-	动物与植物	象						—
+faha	N	-	动物与植物	狐						—
+koto	N	-	动物与植物	蠕虫						—
+bole	N	-	动物与植物	鹰						Yuwana bole
+moko	N	-	动物与植物	蜥蜴						拉帕努伊语 moko
+gohi	N	-	动物与植物	鳄鱼						Manange 1gohi
+lose	N	-	动物与植物	鲸						—
+hoka	N	-	动物与植物	独角兽，传说中具有独角的兽类。						—
+hobi	N	-	动物与植物	龙，神话或传说中的龙，形态依相关传统。						—
+kebu	N	-	动物与植物	灌木						—
+lehe	N	-	动物与植物	小麦						—
+babo	N	-	动物与植物	豆类						Selice Romani babo
+dowi	N	-	动物与植物	马铃薯						—
+libe	N	-	动物与植物	棉花						—
+luwonmoho	N	-	动物与植物	熊，熊科动物，包含不常爬树的成员。						luwo动物＋moho力量
+tumunmiponluwo	N	-	动物与植物	鹿，鹿科动物，词形以树枝状的角作提示，非个体条件。						tumu树＋mipo头＋luwo动物
+wonhiha	N	-	动物与植物	鸭，水禽中的鸭类，含家鸭及野鸭。						wo水＋hiha鸡
+tuwinmewa	N	-	动物与植物	虎，有条纹的大型猫科动物，词首以条纹提示。						tuwi线状物＋mewa狮
+tilangiwi	N	-	动物与植物	微生物，通常须借助放大设备才看得清的生物。						tila小＋giwi活着
+tilangiwinloyo	N	-	动物与植物	细菌，细菌域中的单细胞生物，区别病毒。						tila小＋giwi活着＋loyo物件
+lawanbime	N	-	动物与植物	洋葱，具多层鳞茎的蔬菜。						lawa圆形＋bime植物
+tusindehi	N	-	动物与植物	香蕉，包括果形较直的品种。						tusi弯曲＋dehi水果
+giwinteye	N	-	动物与植物	物种，生物分类中的一个种。						giwi活着＋teye类别
+fulansuwi	N	-	动物与植物	翅膀，动物的翼，退化的翼也算。						fula飞行＋suwi是组成部分
+tumungide	N	-	动物与植物	树根，树木的根部。						tumu树＋gide在下方
 ~~~
 
 ### B.31　饮食（38）
 
 ~~~text
-dehi	N	-	饮食	水果				同根 · tusindehi 香蕉，dehinmepe 果酒
-mela	N	-	饮食	苹果				意大利语 mela
-loti	N	-	饮食	面包				印尼语 roti（r→l）
-mifa	N	-	饮食	米饭				汉语 米饭（略尾 n）
-fude	N	-	饮食	食物，可作为食物的东西，不要求已吃				英语 food（uː→u，补尾 e） · 同根 · fudenfuhu 生食
-fawo	N	-	饮食	味道，味觉中可辨的味质，区别味道的来源				—
-muya	N	-	饮食	酸味，味质对象，区别有酸味的食物				—
-sami	N	-	饮食	甜（味源或味觉性质）。有甜味。不保证含糖。				同根 · kumansami 巧克力，saminloti 蛋糕
-husa	N	-	饮食	酸（样品）。有酸味，区别味质对象muya				—
-kufa	N	-	饮食	苦（样品）。有苦味，不指处境				联想 · 汉语苦
-hafi	N	-	饮食	咸（样品）。有咸味，不要求特定配方				联想 · sayu食盐
-huma	N	-	饮食	有鲜味（样品）。味觉上的鲜，区别新鲜sesi				联想 · 日语umami
-soya	N	-	饮食	辛辣（味源）。有辛辣感。不等于温度高。				—
-sayu	N	-	饮食	食盐				De'kwana sayu
-wo	N	-	饮食	水				同根 · wondesa 洪水，wonhiha 鸭
-dite	N	-	饮食	茶				Malagasy dite
-gamo	N	-	饮食	牛奶				Tsimshian gamo
-supo	N	-	饮食	汤				汤加语 supo · 斯瓦希里语 supu（u→o） · 联想 英语 soup
-lufu	R	-	饮食	吃（进食者／食物）。有摄入，不保证吃尽。食物种类和一次进食的对象分开。				—
-puse	R	-	饮食	喝（饮用者／饮用物）。有饮用，不保证喝完。不限定饮料类别。				—
-fibo	R	-	饮食	喂养（喂养者／被喂者）。不保证吃完。第二项是接受照料者，食物可加sehe。				—
-suwe	N	-	饮食	蛋，按枚计，不限鸡蛋				Chatino (Zacatepec variety) suwe
-lola	R	-	饮食	烹调（烹调者／食材）。实施烹调，不保证熟透。菜品用medo。				Khwarshi (Kwantlada dialect) lola
-kofe	N	-	饮食	咖啡				萨哈语 kofe · 夏威夷语 kope（p→f） · 联想 英语 coffee
-tapa	R	-	饮食	咬（咬者／被咬物）。发生牙齿接触。不要求吞咽。				Chong tap.A
-sowo	N	-	饮食	醉（酒醉者）。以醉态为核心。醉起来另取变化。				—
-hafa	N	-	饮食	果汁				—
-bahu	N	-	饮食	餐，一次用餐，区别食物和菜品份数				同根 · paginbahu 早餐，fulonbahu 午餐
-bahunlusinwa	N	-	饮食	餐馆，经营现制餐饮的场所				bahu餐＋lusi卖＋wa地方
-fafe	N	-	饮食	玉米				—
-kogi	N	-	饮食	肉				韩语 koɡi
-meli	N	-	饮食	蜂蜜				夏威夷语 meli
-suka	N	-	饮食	食用糖				汤加语 suka
-hatu	N	-	饮食	谷粒，谷物的籽粒，区别磨成的粉				越南语 hạt（补 u）
-kumansami	N	-	饮食	巧克力，以可可制成的食品，含无糖品种。				kuma黑＋sami甜
-lolanfato	N	-	饮食	食用油，用于烹调的油脂。				lola烹调＋fato脂肪
-fudenfuhu	N	-	饮食	生食，未烹熟即供食用的食品。				fude食物＋fuhu新
-fudenlola	N	-	饮食	熟食，已经加工熟制的食物。				fude食物＋lola烹调
+dehi	N	-	饮食	水果						同根 · tusindehi 香蕉，dehinmepe 果酒
+mela	N	-	饮食	苹果						意大利语 mela
+loti	N	-	饮食	面包						印尼语 roti（r→l）
+mifa	N	-	饮食	米饭						汉语 米饭（略尾 n）
+fude	N	-	饮食	食物，可作为食物的东西，不要求已吃						英语 food（uː→u，补尾 e） · 同根 · fudenfuhu 生食
+fawo	N	-	饮食	味道，味觉中可辨的味质，区别味道的来源						—
+muya	N	-	饮食	酸味，味质对象，区别有酸味的食物						—
+sami	N	-	饮食	甜（味源或味觉性质）。有甜味。不保证含糖。						同根 · kumansami 巧克力，saminloti 蛋糕
+husa	N	-	饮食	酸（样品）。有酸味，区别味质对象muya						—
+kufa	N	-	饮食	苦（样品）。有苦味，不指处境						联想 · 汉语苦
+hafi	N	-	饮食	咸（样品）。有咸味，不要求特定配方						联想 · sayu食盐
+huma	N	-	饮食	有鲜味（样品）。味觉上的鲜，区别新鲜sesi						联想 · 日语umami
+soya	N	-	饮食	辛辣（味源）。有辛辣感。不等于温度高。						—
+sayu	N	-	饮食	食盐						De'kwana sayu
+wo	N	-	饮食	水						同根 · wondesa 洪水，wonhiha 鸭
+dite	N	-	饮食	茶						Malagasy dite
+gamo	N	-	饮食	牛奶						Tsimshian gamo
+supo	N	-	饮食	汤						汤加语 supo · 斯瓦希里语 supu（u→o） · 联想 英语 soup
+lufu	R	-	饮食	吃（进食者／食物）。有摄入，不保证吃尽。食物种类和一次进食的对象分开。						—
+puse	R	-	饮食	喝（饮用者／饮用物）。有饮用，不保证喝完。不限定饮料类别。						—
+fibo	R	-	饮食	喂养（喂养者／被喂者）。不保证吃完。第二项是接受照料者，食物可加sehe。						—
+suwe	N	-	饮食	蛋，按枚计，不限鸡蛋						Chatino (Zacatepec variety) suwe
+lola	R	-	饮食	烹调（烹调者／食材）。实施烹调，不保证熟透。菜品用medo。						Khwarshi (Kwantlada dialect) lola
+kofe	N	-	饮食	咖啡						萨哈语 kofe · 夏威夷语 kope（p→f） · 联想 英语 coffee
+tapa	R	-	饮食	咬（咬者／被咬物）。发生牙齿接触。不要求吞咽。						Chong tap.A
+sowo	N	-	饮食	醉（酒醉者）。以醉态为核心。醉起来另取变化。						—
+hafa	N	-	饮食	果汁						—
+bahu	N	-	饮食	餐，一次用餐，区别食物和菜品份数						同根 · paginbahu 早餐，fulonbahu 午餐
+bahunlusinwa	N	-	饮食	餐馆，经营现制餐饮的场所						bahu餐＋lusi卖＋wa地方
+fafe	N	-	饮食	玉米						—
+kogi	N	-	饮食	肉						韩语 koɡi
+meli	N	-	饮食	蜂蜜						夏威夷语 meli
+suka	N	-	饮食	食用糖						汤加语 suka
+hatu	N	-	饮食	谷粒，谷物的籽粒，区别磨成的粉						越南语 hạt（补 u）
+kumansami	N	-	饮食	巧克力，以可可制成的食品，含无糖品种。						kuma黑＋sami甜
+lolanfato	N	-	饮食	食用油，用于烹调的油脂。						lola烹调＋fato脂肪
+fudenfuhu	N	-	饮食	生食，未烹熟即供食用的食品。						fude食物＋fuhu新
+fudenlola	N	-	饮食	熟食，已经加工熟制的食物。						fude食物＋lola烹调
 ~~~
 
 ### B.32　地理、自然与天气（57）
 
 ~~~text
-hala	N	-	地理、自然与天气	道路，供通行的道路实体				汤加语 hala · 同根 · halankihi 路口
-wa	N	-	地理、自然与天气	地方，可辨的空间区域，区别房间或建筑				同根 · bukunwa 图书馆。和 yo 房间、ya 工具分开记
-hiwo	N	-	地理、自然与天气	地区，依地理或行政等标准划出的空间范围				同根 · tumunhiwo 森林
-site	N	-	地理、自然与天气	城镇，按聚落计，规模界线依当地制度				法语 siˈte
-fewe	N	-	地理、自然与天气	城市，城市聚落，不强制和城镇互斥				同根 · lusunfewe 首都
-biso	N	-	地理、自然与天气	山				Bezhta bizo（z→s）
-kawa	N	-	地理、自然与天气	河				日语 käwä
-tahi	N	-	地理、自然与天气	海				汤加语 tahi
-fehe	N	-	地理、自然与天气	太阳，语境中的太阳，不是白天				—
-file	N	-	地理、自然与天气	月亮，天体，区别日历月 sipu				—
-telu	N	-	地理、自然与天气	星，天体，区别星形				Selknam telu
-huya	N	-	地理、自然与天气	雨，降雨现象，断言下雨用 mifu				Goajiro huya · 同根 · huwanhuya 风暴
-huwo	N	-	地理、自然与天气	火				汉语 火（x→h，ɔ→o，插 u）
-lala	N	-	地理、自然与天气	天空，观察位置上方可见的天空区域				同根 · lalanposa 闪电，lalantope 雷声
-mifu	p	-	地理、自然与天气	下雨（零元）。气象事件。地点用fudo，不增加虚主语。				—
-mawo	p	-	地理、自然与天气	天亮（零元）。光照阶段开始。不要求日出可见。				斯瓦希里语 mawio（略介音 i）
-siha	N	-	地理、自然与天气	石头，按独立石块计，作材料时须限定用量				Yavitero siha
-miwe	N	-	地理、自然与天气	土壤				—
-sule	N	-	地理、自然与天气	空气				—
-huwa	N	-	地理、自然与天气	风				阿尔奇语 huwa
-tipi	N	-	地理、自然与天气	云				Upper Chehalis ti'pi-
-geye	N	-	地理、自然与天气	洞				—
-duli	N	-	地理、自然与天气	灰尘				印尼语 duli
-tise	N	-	地理、自然与天气	电，电现象，电量和能量另给尺度及单位				同根 · tisenya 充电器，tisenmaye 电能
-tuho	N	-	地理、自然与天气	玻璃				—
-lole	N	-	地理、自然与天气	冰				—
-lago	N	-	地理、自然与天气	湖				意大利语 laɡo
-posa	N	-	地理、自然与天气	光				古希腊语 phōs（pʰ→p，补尾 a） · 同根 · posanwe 电视机
-gebo	N	-	地理、自然与天气	沙子				Khwarshi (Khwarshi dialect) gebo
-lumi	N	-	地理、自然与天气	雪，雪或降雪现象，积雪量另给单位				芬兰语 lumi
-feya	N	-	地理、自然与天气	世界，语境中的世界整体，非模态算子				—
-sili	N	-	地理、自然与天气	陆地，相对于水域的陆地，区别土壤 miwe				—
-dimo	N	-	地理、自然与天气	天气，一地某段时间的大气状况				—
-sumu	N	-	地理、自然与天气	雾，近地悬浮水滴等造成的低能见度现象				芬兰语 sumu
-moda	N	-	地理、自然与天气	泥				Chechen moda
-motu	N	-	地理、自然与天气	岛屿				汤加语 motu · 夏威夷语 moku（k→t）
-muwo	N	-	地理、自然与天气	地震				—
-lefe	N	-	地理、自然与天气	火山				—
-hiye	N	-	地理、自然与天气	阴影				阿尔巴尼亚语（托斯克） 'hiye
-tuga	N	-	地理、自然与天气	东方				—
-sosi	N	-	地理、自然与天气	西方				—
-kudu	N	-	地理、自然与天气	南方				豪萨语 kudu
-kita	N	-	地理、自然与天气	北方				日语 kita
-meda	N	-	地理、自然与天气	山谷				Akhvakh mēda
-busi	N	-	地理、自然与天气	岸，陆地与水体交接的地带				—
-fowe	N	-	地理、自然与天气	海滩，沿海滩地，区别一般岸边				—
-mimu	N	-	地理、自然与天气	湿地				—
-lumo	N	-	地理、自然与天气	小山				—
-kuko	N	-	地理、自然与天气	陡崖				—
-lahi	N	-	地理、自然与天气	小溪				—
-tifo	N	-	地理、自然与天气	沙漠				—
-laba	N	-	地理、自然与天气	波浪				Hinuq laba · 同根 · labanwe 收音机
-gesu	N	-	地理、自然与天气	温度，温度值，区别冷热性质				—
-silinloyo	N	-	地理、自然与天气	地面，脚下或物体承托处的地表，不限土壤。				sili陆地＋loyo物件
-tumunhiwo	N	-	地理、自然与天气	森林，树木连片生长的区域。				tumu树＋hiwo地区
-wondesa	N	-	地理、自然与天气	洪水，水流漫出常态范围造成的淹没。				wo水＋desa更大
-huwanhuya	N	-	地理、自然与天气	风暴，强风等造成的剧烈天气，未必降雨。				huwa风＋huya雨
+hala	N	-	地理、自然与天气	道路，供通行的道路实体						汤加语 hala · 同根 · halankihi 路口
+wa	N	-	地理、自然与天气	地方，可辨的空间区域，区别房间或建筑						同根 · bukunwa 图书馆。和 yo 房间、ya 工具分开记
+hiwo	N	-	地理、自然与天气	地区，依地理或行政等标准划出的空间范围						同根 · tumunhiwo 森林
+site	N	-	地理、自然与天气	城镇，按聚落计，规模界线依当地制度						法语 siˈte
+fewe	N	-	地理、自然与天气	城市，城市聚落，不强制和城镇互斥						同根 · lusunfewe 首都
+biso	N	-	地理、自然与天气	山						Bezhta bizo（z→s）
+kawa	N	-	地理、自然与天气	河						日语 käwä
+tahi	N	-	地理、自然与天气	海						汤加语 tahi
+fehe	N	-	地理、自然与天气	太阳，语境中的太阳，不是白天						—
+file	N	-	地理、自然与天气	月亮，天体，区别日历月 sipu						—
+telu	N	-	地理、自然与天气	星，天体，区别星形						Selknam telu
+huya	N	-	地理、自然与天气	雨，降雨现象，断言下雨用 mifu						Goajiro huya · 同根 · huwanhuya 风暴
+huwo	N	-	地理、自然与天气	火						汉语 火（x→h，ɔ→o，插 u）
+lala	N	-	地理、自然与天气	天空，观察位置上方可见的天空区域						同根 · lalanposa 闪电，lalantope 雷声
+mifu	p	-	地理、自然与天气	下雨（零元）。气象事件。地点用fudo，不增加虚主语。						—
+mawo	p	-	地理、自然与天气	天亮（零元）。光照阶段开始。不要求日出可见。						斯瓦希里语 mawio（略介音 i）
+siha	N	-	地理、自然与天气	石头，按独立石块计，作材料时须限定用量						Yavitero siha
+miwe	N	-	地理、自然与天气	土壤						—
+sule	N	-	地理、自然与天气	空气						—
+huwa	N	-	地理、自然与天气	风						阿尔奇语 huwa
+tipi	N	-	地理、自然与天气	云						Upper Chehalis ti'pi-
+geye	N	-	地理、自然与天气	洞						—
+duli	N	-	地理、自然与天气	灰尘						印尼语 duli
+tise	N	-	地理、自然与天气	电，电现象，电量和能量另给尺度及单位						同根 · tisenya 充电器，tisenmaye 电能
+tuho	N	-	地理、自然与天气	玻璃						—
+lole	N	-	地理、自然与天气	冰						—
+lago	N	-	地理、自然与天气	湖						意大利语 laɡo
+posa	N	-	地理、自然与天气	光						古希腊语 phōs（pʰ→p，补尾 a） · 同根 · posanwe 电视机
+gebo	N	-	地理、自然与天气	沙子						Khwarshi (Khwarshi dialect) gebo
+lumi	N	-	地理、自然与天气	雪，雪或降雪现象，积雪量另给单位						芬兰语 lumi
+feya	N	-	地理、自然与天气	世界，语境中的世界整体，非模态算子						—
+sili	N	-	地理、自然与天气	陆地，相对于水域的陆地，区别土壤 miwe						—
+dimo	N	-	地理、自然与天气	天气，一地某段时间的大气状况						—
+sumu	N	-	地理、自然与天气	雾，近地悬浮水滴等造成的低能见度现象						芬兰语 sumu
+moda	N	-	地理、自然与天气	泥						Chechen moda
+motu	N	-	地理、自然与天气	岛屿						汤加语 motu · 夏威夷语 moku（k→t）
+muwo	N	-	地理、自然与天气	地震						—
+lefe	N	-	地理、自然与天气	火山						—
+hiye	N	-	地理、自然与天气	阴影						阿尔巴尼亚语（托斯克） 'hiye
+tuga	N	-	地理、自然与天气	东方						—
+sosi	N	-	地理、自然与天气	西方						—
+kudu	N	-	地理、自然与天气	南方						豪萨语 kudu
+kita	N	-	地理、自然与天气	北方						日语 kita
+meda	N	-	地理、自然与天气	山谷						Akhvakh mēda
+busi	N	-	地理、自然与天气	岸，陆地与水体交接的地带						—
+fowe	N	-	地理、自然与天气	海滩，沿海滩地，区别一般岸边						—
+mimu	N	-	地理、自然与天气	湿地						—
+lumo	N	-	地理、自然与天气	小山						—
+kuko	N	-	地理、自然与天气	陡崖						—
+lahi	N	-	地理、自然与天气	小溪						—
+tifo	N	-	地理、自然与天气	沙漠						—
+laba	N	-	地理、自然与天气	波浪						Hinuq laba · 同根 · labanwe 收音机
+gesu	N	-	地理、自然与天气	温度，温度值，区别冷热性质						—
+silinloyo	N	-	地理、自然与天气	地面，脚下或物体承托处的地表，不限土壤。						sili陆地＋loyo物件
+tumunhiwo	N	-	地理、自然与天气	森林，树木连片生长的区域。						tumu树＋hiwo地区
+wondesa	N	-	地理、自然与天气	洪水，水流漫出常态范围造成的淹没。						wo水＋desa更大
+huwanhuya	N	-	地理、自然与天气	风暴，强风等造成的剧烈天气，未必降雨。						huwa风＋huya雨
 ~~~
 
 ### B.33　语言、符号与交流（45）
 
 ~~~text
-kata	N	-	语言、符号与交流	词，一个词汇单位，区别一次书写				印尼语 kata · 同根 · katanbuku 词典
-fuma	N	-	语言、符号与交流	语言，语言系统，不是单次发话				同根 · fumanmiwo 翻译，fumanhemo 语言模型
-tope	N	-	语言、符号与交流	声音，可辨听觉现象，区别声源				同根 · katantope 发音为，topentila 安静
-hila	N	-	语言、符号与交流	歌曲				马达加斯加语 hìra（r→l）
-mihi	N	-	语言、符号与交流	问题，有待回答的问题，区别发问动作				同根 · dewonmihi 难题，kilunmihi 原因问题
-dewonmihi	N	-	语言、符号与交流	难题，需要处理的困难情况，不要求有人提出疑问。				dewo困难＋mihi问题
-piki	N	-	语言、符号与交流	回答，针对问题给出的答复，不保证正确				Saramaccan píki
-samo	N	-	语言、符号与交流	数，数对象，区别数词、数量限定和序数关系				Selice Romani sámo
-soma	R	-	语言、符号与交流	阅读（阅读者／读物）。发生阅读。不要求读完或理解。				斯瓦希里语 -soma · 同根 · muwensoma 核查
-fafu	R	-	语言、符号与交流	写下（书写者／所写内容）。有文字呈现，不要求完成整篇。纸张不占第二项。				同根 · fafunya 键盘，katanfafu 拼写
-meki	N	-	语言、符号与交流	消息				同根 · hemonmeki 提示词，hubanmeki 帖子
-dawi	R	-	语言、符号与交流	感谢（致谢者／被感谢者）。已致谢。原因可加kilu。				—
-tubo	R	-	语言、符号与交流	问候（问候者／被问候者）。无须对方回应。独立问候行为另查交际词。				—
-demi	R	-	语言、符号与交流	呼叫（呼叫者／被呼叫者）。不保证听见。区别说出名称。				—
-hahe	N	-	语言、符号与交流	地图				—
-humu	N	-	语言、符号与交流	嗓音，发声器官产生的声音，区别任意声响				联想 · 英语 hum，哼出声音
-folu	N	-	语言、符号与交流	名词，被描述语言中的名词类单位				—
-keho	N	-	语言、符号与交流	动词，被描述语言中的动词类单位				—
-heya	N	-	语言、符号与交流	属实（陈述或内容）。所述与事实符合。命题先用 kahe 取内容，区别恒真。				联想 · 英语 yes 的起音
-katanpihu	N	-	语言、符号与交流	短语，作为一个单位使用的词组。				kata词＋pihu团体
-katanbuku	N	-	语言、符号与交流	词典，按词目提供释义等信息的工具书，包括电子版。				kata词＋buku书
-muwenpihu	N	-	语言、符号与交流	清单，逐项列出的记录，可有次序，并非任意一堆记录。				muwe记录＋pihu团体
-katandudo	N	-	语言、符号与交流	字母，字母文字中的基本书写符号。				kata词＋dudo标记物
-katanmemo	N	-	语言、符号与交流	语法，一种语言中词和句的组织规则。				kata词＋memo社会规则
-katantila	N	-	语言、符号与交流	缩写，替代较长表达的简短记号。				kata词＋tila小
-katantope	R	-	语言、符号与交流	发音为（词或表达／读音），区别词形和书写。				kata词＋tope声音
-fumanmiwo	e>e>e>p	-	语言、符号与交流	翻译（译者／原文或原话／目标语言），译文用 medo，允许口译。				fuma语言＋miwo交换
-fidunheya	e>p>p	-	语言、符号与交流	判定是否（判断者／待定命题），对命题真假作出判断，不指定判断结果。				fidu决定＋heya属实
-kilunmihi	N	-	语言、符号与交流	原因问题，以某件事的缘由为待答内容。				kilu理由＋mihi问题
-katanlihu	N	-	语言、符号与交流	形容词，主要用来描述性质的词类，供谈论有该分类的语言。				kata词＋lihu形状
-katanfati	N	-	语言、符号与交流	副词，常修饰谓词、性质或整句的词类。				kata词＋fati做
-katanhumu	N	-	语言、符号与交流	元音，可独立构成音节核心的语音类别。				kata词＋humu嗓音
-katankihi	N	-	语言、符号与交流	辅音，与元音相对的语音类别，含滑音。				kata词＋kihi连接
-katanfafu	R	-	语言、符号与交流	拼写（书写者／词），用字母或其他符号写出词形。				kata词＋fafu写下
-katanteye	N	-	语言、符号与交流	术语，在特定领域内约定指称概念的词或短语。				kata词＋teye类别
-katanfusa	N	-	语言、符号与交流	标题，置于作品、章节或消息前的名称。				kata词＋fusa名为
-katanpima	N	-	语言、符号与交流	文章，围绕某一主题写成的文本。				kata词＋pima文本
-fihanya	N	-	语言、符号与交流	例子，用以说明某个概念或规则的具体情形。				fiha解释＋ya工具
-bifonheya	N	-	语言、符号与交流	事实，有实际依据且成立的事，不以说者相信为准。				bifo信息＋heya属实
-bifonmemo	N	-	语言、符号与交流	证据，用来支持或反驳判断的资料或事物。				bifo信息＋memo社会规则
-muwensoma	R	-	语言、符号与交流	核查（核查者／待核事项或对象），对照依据核实，不保证结果正确。				muwe记录＋soma阅读
-heyanfiha	e>e>e>p	-	语言、符号与交流	证明（论证者／命题内容／论证依据），给出足以确立结论的论证。				heya属实＋fiha解释
-kobunmoye	R	-	语言、符号与交流	建议（提出者／建议内容），给出可供对方考虑的做法，不要求采纳。				kobu思考＋moye说服
-kobuntowa	R	-	语言、符号与交流	讨论（参与者／议题），交换意见，不预设意见相左。				kobu思考＋towa争论
-kobunfahi	N	-	语言、符号与交流	意见分歧，对同一问题持有不相容意见的情况。				kobu思考＋fahi分开
+kata	N	-	语言、符号与交流	词，一个词汇单位，区别一次书写						印尼语 kata · 同根 · katanbuku 词典
+fuma	N	-	语言、符号与交流	语言，语言系统，不是单次发话						同根 · fumanmiwo 翻译，fumanhemo 语言模型
+tope	N	-	语言、符号与交流	声音，可辨听觉现象，区别声源						同根 · katantope 发音为，topentila 安静
+hila	N	-	语言、符号与交流	歌曲						马达加斯加语 hìra（r→l）
+mihi	N	-	语言、符号与交流	问题，有待回答的问题，区别发问动作						同根 · dewonmihi 难题，kilunmihi 原因问题
+dewonmihi	N	-	语言、符号与交流	难题，需要处理的困难情况，不要求有人提出疑问。						dewo困难＋mihi问题
+piki	N	-	语言、符号与交流	回答，针对问题给出的答复，不保证正确						Saramaccan píki
+samo	N	-	语言、符号与交流	数，数对象，区别数词、数量限定和序数关系						Selice Romani sámo
+soma	R	-	语言、符号与交流	阅读（阅读者／读物）。发生阅读。不要求读完或理解。						斯瓦希里语 -soma · 同根 · muwensoma 核查
+fafu	R	-	语言、符号与交流	写下（书写者／所写内容）。有文字呈现，不要求完成整篇。纸张不占第二项。						同根 · fafunya 键盘，katanfafu 拼写
+meki	N	-	语言、符号与交流	消息						同根 · hemonmeki 提示词，hubanmeki 帖子
+dawi	R	-	语言、符号与交流	感谢（致谢者／被感谢者）。已致谢。原因可加kilu。						—
+tubo	R	-	语言、符号与交流	问候（问候者／被问候者）。无须对方回应。独立问候行为另查交际词。						—
+demi	R	-	语言、符号与交流	呼叫（呼叫者／被呼叫者）。不保证听见。区别说出名称。						—
+hahe	N	-	语言、符号与交流	地图						—
+humu	N	-	语言、符号与交流	嗓音，发声器官产生的声音，区别任意声响						联想 · 英语 hum，哼出声音
+folu	N	-	语言、符号与交流	名词，被描述语言中的名词类单位						—
+keho	N	-	语言、符号与交流	动词，被描述语言中的动词类单位						—
+heya	N	-	语言、符号与交流	属实（陈述或内容）。所述与事实符合。命题先用 kahe 取内容，区别恒真。						联想 · 英语 yes 的起音
+katanpihu	N	-	语言、符号与交流	短语，作为一个单位使用的词组。						kata词＋pihu团体
+katanbuku	N	-	语言、符号与交流	词典，按词目提供释义等信息的工具书，包括电子版。						kata词＋buku书
+muwenpihu	N	-	语言、符号与交流	清单，逐项列出的记录，可有次序，并非任意一堆记录。						muwe记录＋pihu团体
+katandudo	N	-	语言、符号与交流	字母，字母文字中的基本书写符号。						kata词＋dudo标记物
+katanmemo	N	-	语言、符号与交流	语法，一种语言中词和句的组织规则。						kata词＋memo社会规则
+katantila	N	-	语言、符号与交流	缩写，替代较长表达的简短记号。						kata词＋tila小
+katantope	R	-	语言、符号与交流	发音为（词或表达／读音），区别词形和书写。						kata词＋tope声音
+fumanmiwo	e>e>e>p	-	语言、符号与交流	翻译（译者／原文或原话／目标语言），译文用 medo，允许口译。						fuma语言＋miwo交换
+fidunheya	e>p>p	-	语言、符号与交流	判定是否（判断者／待定命题），对命题真假作出判断，不指定判断结果。						fidu决定＋heya属实
+kilunmihi	N	-	语言、符号与交流	原因问题，以某件事的缘由为待答内容。						kilu理由＋mihi问题
+katanlihu	N	-	语言、符号与交流	形容词，主要用来描述性质的词类，供谈论有该分类的语言。						kata词＋lihu形状
+katanfati	N	-	语言、符号与交流	副词，常修饰谓词、性质或整句的词类。						kata词＋fati做
+katanhumu	N	-	语言、符号与交流	元音，可独立构成音节核心的语音类别。						kata词＋humu嗓音
+katankihi	N	-	语言、符号与交流	辅音，与元音相对的语音类别，含滑音。						kata词＋kihi连接
+katanfafu	R	-	语言、符号与交流	拼写（书写者／词），用字母或其他符号写出词形。						kata词＋fafu写下
+katanteye	N	-	语言、符号与交流	术语，在特定领域内约定指称概念的词或短语。						kata词＋teye类别
+katanfusa	N	-	语言、符号与交流	标题，置于作品、章节或消息前的名称。						kata词＋fusa名为
+katanpima	N	-	语言、符号与交流	文章，围绕某一主题写成的文本。						kata词＋pima文本
+fihanya	N	-	语言、符号与交流	例子，用以说明某个概念或规则的具体情形。						fiha解释＋ya工具
+bifonheya	N	-	语言、符号与交流	事实，有实际依据且成立的事，不以说者相信为准。						bifo信息＋heya属实
+bifonmemo	N	-	语言、符号与交流	证据，用来支持或反驳判断的资料或事物。						bifo信息＋memo社会规则
+muwensoma	R	-	语言、符号与交流	核查（核查者／待核事项或对象），对照依据核实，不保证结果正确。						muwe记录＋soma阅读
+heyanfiha	e>e>e>p	-	语言、符号与交流	证明（论证者／命题内容／论证依据），给出足以确立结论的论证。						heya属实＋fiha解释
+kobunmoye	R	-	语言、符号与交流	建议（提出者／建议内容），给出可供对方考虑的做法，不要求采纳。						kobu思考＋moye说服
+kobuntowa	R	-	语言、符号与交流	讨论（参与者／议题），交换意见，不预设意见相左。						kobu思考＋towa争论
+kobunfahi	N	-	语言、符号与交流	意见分歧，对同一问题持有不相容意见的情况。						kobu思考＋fahi分开
 ~~~
 
 ### B.34　属性、尺度与颜色（114）
 
 ~~~text
-biga	N	-	属性、尺度与颜色	大（对象）。尺度高于语境基准。不直接表示多数。				英语 big（ɪ→i，补 a）
-tila	N	-	属性、尺度与颜色	小（对象）。尺度低于语境基准。不直接表示少数。				Elamite tila
-meyu	N	-	属性、尺度与颜色	长（延展物）。空间长度大。				同根 · meyunya 尺，meyunbama 长度为
-poto	N	-	属性、尺度与颜色	短（延展物）。长度小。不等于不长。				毛利语 poto
-hamo	N	-	属性、尺度与颜色	高（对象）。高度或身高高。需固定基准面。				Colorado ha'mo
-doso	N	-	属性、尺度与颜色	低（对象）。按约定的高度或身高尺度衡量，含身材矮。				对照 · doso 低，hamo 高。低处两拍都收 o
-kasu	N	-	属性、尺度与颜色	好（评价对象）。评价正面。需说明评价准则。				吐火罗语 A kāsu · 同根 · kasundesa 更好
-leso	N	-	属性、尺度与颜色	坏（评价对象）。评价负面。不等于损坏。				同根 · lesondesa 更差，lesontabi 有害于
-fuhu	N	-	属性、尺度与颜色	新（对象）。产生或投入使用不久。和刚取得分开。				同根 · fudenfuhu 生食，filanfuhu 更新
-saha	N	-	属性、尺度与颜色	旧（对象）。存续或使用时间长。年老另设。				巴斯克语 'sahar（略尾 r）
-hoto	N	-	属性、尺度与颜色	热（受测物）。温度高。觉得热由经历者另述。				英语 hot（ɒ→o，补 o）
-sebe	N	-	属性、尺度与颜色	冷（受测物）。温度低。				Yaqui sebe
-mabi	N	-	属性、尺度与颜色	快（运动物或过程）。速度高。事件本身用fohi。				Sirionó mabi̯
-dayo	N	-	属性、尺度与颜色	慢（运动物或过程）。速度低。区别迟到。				—
-boso	N	-	属性、尺度与颜色	颜色				Andi boso
-pame	N	-	属性、尺度与颜色	红（对象）。呈红色。色名概念用sila。				—
-foya	N	-	属性、尺度与颜色	橙色（物体）。呈橙色，区别柑橘				—
-gelo	N	-	属性、尺度与颜色	黄（对象）。呈黄色。色名概念用sila。				Old High German gelo
-saso	N	-	属性、尺度与颜色	绿（对象）。呈绿色。色名概念用sila。				—
-subi	N	-	属性、尺度与颜色	蓝（对象）。呈蓝色。色名概念用sila。				—
-pafu	N	-	属性、尺度与颜色	紫色（物体）。呈紫色				联想 · 英语purple
-pifa	N	-	属性、尺度与颜色	粉色（物体）。呈粉红色				联想 · 英语pink
-mahu	N	-	属性、尺度与颜色	棕（对象）。呈棕色。从物质组转入颜色组。				—
-sogo	N	-	属性、尺度与颜色	白（对象）。呈白色。不等于明亮。				—
-huwe	N	-	属性、尺度与颜色	灰色（物体）。呈灰色				联想 · 汉语灰
-kuma	N	-	属性、尺度与颜色	黑（对象）。呈黑色。不等于黑暗。				Gawwada kuma
-desa	R	-	属性、尺度与颜色	更大（较大者／较小者）。同一尺度严格超过。两者都高也可能不等高。				同根 · wondesa 洪水，kasundesa 更好
-dowe	R	-	属性、尺度与颜色	远（对象甲／对象乙）。距离高于语境标准。中间距离可两者皆非。				同根 · dowenbama 距离为，dowenhala 英里
-siho	N	-	属性、尺度与颜色	干燥（对象）。含水量低。干燥过程用变干。				—
-miwa	N	-	属性、尺度与颜色	圆的（对象）。轮廓近圆。不要求是数学圆。				—
-lisa	N	-	属性、尺度与颜色	年轻（生物）。相对年龄低。不等同儿童。				—
-pawo	N	-	属性、尺度与颜色	年老（生物）。相对年龄高，区别旧物				—
-hebi	N	-	属性、尺度与颜色	重（受测物）。重量大。				Saramaccan hébi · 联想英语 heavy
-lafa	N	-	属性、尺度与颜色	轻（受测物）。重量小				对照 · lafa 轻，hebi 重
-salo	N	-	属性、尺度与颜色	脏（对象）。有污物。与清洁之间可有中间状态。				Old High German salo
-leba	N	-	属性、尺度与颜色	宽（对象）。横向尺寸大。和泛指大分开。				印尼语 lébar（r→l，略尾 r）
-lede	N	-	属性、尺度与颜色	重要（对象）。对语境目标有显著影响。不等同大。				—
-moga	N	-	属性、尺度与颜色	机灵（人或动物）。有机敏表现。不等于有知识。				同根 · wenmoga 人工智能，moganwe 人工智能系统
-hipa	N	-	属性、尺度与颜色	直（线或对象）。方向不弯曲。不限竖直。				Embera hi'pa
-desu	N	-	属性、尺度与颜色	美（对象）。审美评价正面。不等于一般好。				—
-leyo	N	-	属性、尺度与颜色	贫穷（人或群体）。可支配资源少。不等于缺某一物。				—
-faba	N	-	属性、尺度与颜色	富裕（人或群体）。可支配资源丰足				—
-muye	N	-	属性、尺度与颜色	湿（对象）。带有水分或液体。不要求彻底浸透。				法语 muˈje
-mali	N	-	属性、尺度与颜色	危险（对象）。风险达到语境阈值。不保证伤害已经发生。				—
-luya	N	-	属性、尺度与颜色	硬（材料）。硬度高。区别困难、僵硬。				芬兰语 luya
-moho	N	-	属性、尺度与颜色	力量，力量或强度，需约定比较维度				同根 · luwonmoho 熊，toyanmoho 魔法
-dewo	N	-	属性、尺度与颜色	困难（任务）。完成难度高。不推出无法完成。				—
-segi	N	-	属性、尺度与颜色	侧面，实体侧部，区别在某物左边或右边				印尼语 segi
-kiku	N	-	属性、尺度与颜色	容易（任务）。完成难度低。不保证完成。				Hunzib kiku
-mole	N	-	属性、尺度与颜色	底部，实体下部，区别在某物下方				夏威夷语 mole
-safu	N	-	属性、尺度与颜色	清洁（对象）。满足清洁标准。区别洗涤动作。				印地语 sāf（aː→a，补 u）
-kaha	N	-	属性、尺度与颜色	强壮（生物）。体力强。不泛化为所有强度。				毛利语 kaha
-mafa	N	-	属性、尺度与颜色	体弱（生物）。体力弱，不保证患病				—
-lihu	N	-	属性、尺度与颜色	形状				—
-teye	N	-	属性、尺度与颜色	类别，可分类的类目，不自动执行集合运算				同根 · giwinteye 物种，katanteye 术语
-tuwi	N	-	属性、尺度与颜色	线状物，按可区分的线形计，不预设材料或用途				—
-lame	N	-	属性、尺度与颜色	平坦（表面）。整体近似平面。不要求光滑。				爱沙尼亚语 lame
-kafa	N	-	属性、尺度与颜色	厚（受测物）。厚度大				—
-masu	N	-	属性、尺度与颜色	薄（对象）。厚度小。区别稀疏。				—
-saki	N	-	属性、尺度与颜色	窄（对象）。横向尺寸小。和薄分开。				对照 · saki 窄，leba 宽。厚薄用 kafa、masu
-duyu	N	-	属性、尺度与颜色	软（材料）。易受压变形。区别易弯。				Evenki duju
-deda	N	-	属性、尺度与颜色	平滑（表面）。局部起伏小。不要求整体为平面。				—
-muwa	N	-	属性、尺度与颜色	粗糙（表面）。局部起伏大。不推出不平整。				—
-siwe	N	-	属性、尺度与颜色	锋利（边刃或尖端）。易切入。与sale配对。				—
-dale	N	-	属性、尺度与颜色	响亮（声音）。声强高。主体为声音，不是说话者。				—
-hesi	N	-	属性、尺度与颜色	声弱（声音）。声强低但可听见				—
-kifo	R	-	属性、尺度与颜色	相似（对象甲／对象乙）。共享语境相关特征。不等同。				—
-leha	N	-	属性、尺度与颜色	深（对象）。深度大。区别高。				对照 · leha 深，hema 浅。深度用 lehanbama
-hema	N	-	属性、尺度与颜色	浅（受测物）。深度小				对照 · 由深到浅，leha 和 hema 都用 e、a
-dudo	N	-	属性、尺度与颜色	标记物				同根 · katandudo 字母，guyondudo 日期
-halu	N	-	属性、尺度与颜色	尺寸，相关维度上的尺寸值				—
-foye	N	-	属性、尺度与颜色	年龄，相对参照时刻的年龄值				对照 · 年龄用 foye，年轻用 lisa，年老用 pawo
-lawa	N	-	属性、尺度与颜色	圆形（几何图形）。限几何圆。不泛指圆形实物。				—
-sota	N	-	属性、尺度与颜色	正方形（几何图形）。满足正方形条件。和大致方正分开。				—
-tihu	N	-	属性、尺度与颜色	与性有关（对象）。与性有关系。不给出具体性别。				—
-bili	N	-	属性、尺度与颜色	便宜（商品或服务）。相对价格低。数值价格另述。				丹麦语 ˈbili
-baha	N	-	属性、尺度与颜色	昂贵（商品或服务）。相对价格高。不推出已经付款。				阿塞拜疆语 baha
-mopu	N	-	属性、尺度与颜色	自豪（感受者）。感到自豪。缘由另述。				—
-meho	N	-	属性、尺度与颜色	害羞（感受者）。感到羞怯。区分长期性格。				—
-dade	N	-	属性、尺度与颜色	懒惰（人）。有回避努力倾向。不等于当下休息。				Tuyuca da'de
-gihe	N	-	属性、尺度与颜色	诚实（人）。有如实表达的倾向。不保证从不犯错。				—
-mitu	N	-	属性、尺度与颜色	忙碌（忙碌者）。事务占用精力。不保证有成果。				—
-sesi	N	-	属性、尺度与颜色	新鲜（对象）。保持新鲜状态。区别新制品。				—
-hati	N	-	属性、尺度与颜色	易弯（材料）。有易弯曲倾向。不说明已经弯曲。				—
-tusi	N	-	属性、尺度与颜色	弯曲（对象）。形状弯曲。不说明易于变形。				—
-tuyo	N	-	属性、尺度与颜色	黏（对象）。表面有黏着性。不表示已粘到特定东西。				—
-fime	N	-	属性、尺度与颜色	松动（结合部或物体）。连接不紧密。已松动和松开动作分开。				—
-somu	N	-	属性、尺度与颜色	僵硬（对象）。难活动或弯折。和硬度不同。				—
-sope	N	-	属性、尺度与颜色	稠密（分布对象）。单位范围内密度大。不与稀有配对。				—
-lofa	N	-	属性、尺度与颜色	稀疏（分布对象）。单位范围内分布密度低，不表示罕见				—
-hefo	N	-	属性、尺度与颜色	稀有（类别或现象）。出现率低。不与稠密配对。				—
-popa	N	-	属性、尺度与颜色	常见（类别或现象）。相关范围内出现率高				联想 · 英语popular
-feyu	N	-	属性、尺度与颜色	纯净（物质）。杂质少。不等于外表干净。				—
-sale	N	-	属性、尺度与颜色	钝（边刃或尖端）。不易切入。不表示迟钝性格。				—
-seme	N	-	属性、尺度与颜色	礼貌（人）。有礼貌的倾向。一次礼貌由行为说明。				—
-suse	N	-	属性、尺度与颜色	粗鲁（人）。有粗鲁倾向。不等于不使用敬语。				—
-melo	N	-	属性、尺度与颜色	固执（人）。不易改变立场。与坚持某次决定分开。				—
-kase	N	-	属性、尺度与颜色	慷慨（人）。有乐于给予的倾向。不限定受赠人。				—
-layo	N	-	属性、尺度与颜色	残忍（人）。有施加痛苦的倾向。不要求此刻正在伤害。				—
-biwo	N	-	属性、尺度与颜色	孤独（感受者）。感到孤独。不要求独处。				—
-fefe	N>e>p	-	属性、尺度与颜色	很（可分程度的性质／对象）。对象具备该性质且程度显著超过语境标准。				联想 · 汉语「非常」的起音重叠
-bama	R	-	属性、尺度与颜色	量值为（被量对象／数值或带单位的量）。尺度由语境或量纲指定，成员个数优先用 loma。				联想 · 汉语「码」作计量单位
-safe	R	-	属性、尺度与颜色	测量（测量者／测量对象）。按尺度测定，不保证准确，量值另述。				联想 · 汉语「算」和「分」的起音
-meyunbama	R	-	属性、尺度与颜色	长度为（对象／长度量）。测量空间延展，区别时间长短。				meyu长＋bama量值为
-dowenbama	e>e>e>p	-	属性、尺度与颜色	距离为（地点甲／地点乙／距离量）。采用同一约定路径或度量。				dowe远＋bama量值为
-hebinbama	R	-	属性、尺度与颜色	重量为（对象／量值）。日常按质量报数，科学语境须区分质量和力。				hebi重＋bama量值为
-lehanbama	R	-	属性、尺度与颜色	深度为（对象／深度量），按指定基准面计算。				leha深＋bama量值为
-lebanbama	R	-	属性、尺度与颜色	宽度为（对象／宽度量），区别长度或厚度。				leba宽＋bama量值为
-hamonbama	R	-	属性、尺度与颜色	高度为（对象／高度量），须有共同基准。				hamo高＋bama量值为
-mabinbama	R	-	属性、尺度与颜色	速度为（移动者／速率），不含方向。				mabi快＋bama量值为
-kasundesa	R	-	属性、尺度与颜色	更好（较优者／比较对象），按当前评价标准，不预设任一方合格。				kasu好＋desa更大
-lesondesa	R	-	属性、尺度与颜色	更差（较差者／比较对象），按当前评价标准。				leso坏＋desa更大
-kasunmegu	R	-	属性、尺度与颜色	有益于（条件或事物／受益者），有改善作用，不要求已经受益。				kasu好＋megu受益
-lesontabi	R	-	属性、尺度与颜色	有害于（条件或事物／受害者），有致损作用，不要求已经受伤。				leso坏＋tabi受损
+biga	N	-	属性、尺度与颜色	大（对象）。尺度高于语境基准。不直接表示多数。						英语 big（ɪ→i，补 a）
+tila	N	-	属性、尺度与颜色	小（对象）。尺度低于语境基准。不直接表示少数。						Elamite tila
+meyu	N	-	属性、尺度与颜色	长（延展物）。空间长度大。						同根 · meyunya 尺，meyunbama 长度为
+poto	N	-	属性、尺度与颜色	短（延展物）。长度小。不等于不长。						毛利语 poto
+hamo	N	-	属性、尺度与颜色	高（对象）。高度或身高高。需固定基准面。						Colorado ha'mo
+doso	N	-	属性、尺度与颜色	低（对象）。按约定的高度或身高尺度衡量，含身材矮。						对照 · doso 低，hamo 高。低处两拍都收 o
+kasu	N	-	属性、尺度与颜色	好（评价对象）。评价正面。需说明评价准则。						吐火罗语 A kāsu · 同根 · kasundesa 更好
+leso	N	-	属性、尺度与颜色	坏（评价对象）。评价负面。不等于损坏。						同根 · lesondesa 更差，lesontabi 有害于
+fuhu	N	-	属性、尺度与颜色	新（对象）。产生或投入使用不久。和刚取得分开。						同根 · fudenfuhu 生食，filanfuhu 更新
+saha	N	-	属性、尺度与颜色	旧（对象）。存续或使用时间长。年老另设。						巴斯克语 'sahar（略尾 r）
+hoto	N	-	属性、尺度与颜色	热（受测物）。温度高。觉得热由经历者另述。						英语 hot（ɒ→o，补 o）
+sebe	N	-	属性、尺度与颜色	冷（受测物）。温度低。						Yaqui sebe
+mabi	N	-	属性、尺度与颜色	快（运动物或过程）。速度高。事件本身用fohi。						Sirionó mabi̯
+dayo	N	-	属性、尺度与颜色	慢（运动物或过程）。速度低。区别迟到。						—
+boso	N	-	属性、尺度与颜色	颜色						Andi boso
+pame	N	-	属性、尺度与颜色	红（对象）。呈红色。色名概念用sila。						—
+foya	N	-	属性、尺度与颜色	橙色（物体）。呈橙色，区别柑橘						—
+gelo	N	-	属性、尺度与颜色	黄（对象）。呈黄色。色名概念用sila。						Old High German gelo
+saso	N	-	属性、尺度与颜色	绿（对象）。呈绿色。色名概念用sila。						—
+subi	N	-	属性、尺度与颜色	蓝（对象）。呈蓝色。色名概念用sila。						—
+pafu	N	-	属性、尺度与颜色	紫色（物体）。呈紫色						联想 · 英语purple
+pifa	N	-	属性、尺度与颜色	粉色（物体）。呈粉红色						联想 · 英语pink
+mahu	N	-	属性、尺度与颜色	棕（对象）。呈棕色。从物质组转入颜色组。						—
+sogo	N	-	属性、尺度与颜色	白（对象）。呈白色。不等于明亮。						—
+huwe	N	-	属性、尺度与颜色	灰色（物体）。呈灰色						联想 · 汉语灰
+kuma	N	-	属性、尺度与颜色	黑（对象）。呈黑色。不等于黑暗。						Gawwada kuma
+desa	R	-	属性、尺度与颜色	更大（较大者／较小者）。同一尺度严格超过。两者都高也可能不等高。						同根 · wondesa 洪水，kasundesa 更好
+dowe	R	-	属性、尺度与颜色	远（对象甲／对象乙）。距离高于语境标准。中间距离可两者皆非。						同根 · dowenbama 距离为，dowenhala 英里
+siho	N	-	属性、尺度与颜色	干燥（对象）。含水量低。干燥过程用变干。						—
+miwa	N	-	属性、尺度与颜色	圆的（对象）。轮廓近圆。不要求是数学圆。						—
+lisa	N	-	属性、尺度与颜色	年轻（生物）。相对年龄低。不等同儿童。						—
+pawo	N	-	属性、尺度与颜色	年老（生物）。相对年龄高，区别旧物						—
+hebi	N	-	属性、尺度与颜色	重（受测物）。重量大。						Saramaccan hébi · 联想英语 heavy
+lafa	N	-	属性、尺度与颜色	轻（受测物）。重量小						对照 · lafa 轻，hebi 重
+salo	N	-	属性、尺度与颜色	脏（对象）。有污物。与清洁之间可有中间状态。						Old High German salo
+leba	N	-	属性、尺度与颜色	宽（对象）。横向尺寸大。和泛指大分开。						印尼语 lébar（r→l，略尾 r）
+lede	N	-	属性、尺度与颜色	重要（对象）。对语境目标有显著影响。不等同大。						—
+moga	N	-	属性、尺度与颜色	机灵（人或动物）。有机敏表现。不等于有知识。						同根 · wenmoga 人工智能，moganwe 人工智能系统
+hipa	N	-	属性、尺度与颜色	直（线或对象）。方向不弯曲。不限竖直。						Embera hi'pa
+desu	N	-	属性、尺度与颜色	美（对象）。审美评价正面。不等于一般好。						—
+leyo	N	-	属性、尺度与颜色	贫穷（人或群体）。可支配资源少。不等于缺某一物。						—
+faba	N	-	属性、尺度与颜色	富裕（人或群体）。可支配资源丰足						—
+muye	N	-	属性、尺度与颜色	湿（对象）。带有水分或液体。不要求彻底浸透。						法语 muˈje
+mali	N	-	属性、尺度与颜色	危险（对象）。风险达到语境阈值。不保证伤害已经发生。						—
+luya	N	-	属性、尺度与颜色	硬（材料）。硬度高。区别困难、僵硬。						芬兰语 luya
+moho	N	-	属性、尺度与颜色	力量，力量或强度，需约定比较维度						同根 · luwonmoho 熊，toyanmoho 魔法
+dewo	N	-	属性、尺度与颜色	困难（任务）。完成难度高。不推出无法完成。						—
+segi	N	-	属性、尺度与颜色	侧面，实体侧部，区别在某物左边或右边						印尼语 segi
+kiku	N	-	属性、尺度与颜色	容易（任务）。完成难度低。不保证完成。						Hunzib kiku
+mole	N	-	属性、尺度与颜色	底部，实体下部，区别在某物下方						夏威夷语 mole
+safu	N	-	属性、尺度与颜色	清洁（对象）。满足清洁标准。区别洗涤动作。						印地语 sāf（aː→a，补 u）
+kaha	N	-	属性、尺度与颜色	强壮（生物）。体力强。不泛化为所有强度。						毛利语 kaha
+mafa	N	-	属性、尺度与颜色	体弱（生物）。体力弱，不保证患病						—
+lihu	N	-	属性、尺度与颜色	形状						—
+teye	N	-	属性、尺度与颜色	类别，可分类的类目，不自动执行集合运算						同根 · giwinteye 物种，katanteye 术语
+tuwi	N	-	属性、尺度与颜色	线状物，按可区分的线形计，不预设材料或用途						—
+lame	N	-	属性、尺度与颜色	平坦（表面）。整体近似平面。不要求光滑。						爱沙尼亚语 lame
+kafa	N	-	属性、尺度与颜色	厚（受测物）。厚度大						—
+masu	N	-	属性、尺度与颜色	薄（对象）。厚度小。区别稀疏。						—
+saki	N	-	属性、尺度与颜色	窄（对象）。横向尺寸小。和薄分开。						对照 · saki 窄，leba 宽。厚薄用 kafa、masu
+duyu	N	-	属性、尺度与颜色	软（材料）。易受压变形。区别易弯。						Evenki duju
+deda	N	-	属性、尺度与颜色	平滑（表面）。局部起伏小。不要求整体为平面。						—
+muwa	N	-	属性、尺度与颜色	粗糙（表面）。局部起伏大。不推出不平整。						—
+siwe	N	-	属性、尺度与颜色	锋利（边刃或尖端）。易切入。与sale配对。						—
+dale	N	-	属性、尺度与颜色	响亮（声音）。声强高。主体为声音，不是说话者。						—
+hesi	N	-	属性、尺度与颜色	声弱（声音）。声强低但可听见						—
+kifo	R	-	属性、尺度与颜色	相似（对象甲／对象乙）。共享语境相关特征。不等同。						—
+leha	N	-	属性、尺度与颜色	深（对象）。深度大。区别高。						对照 · leha 深，hema 浅。深度用 lehanbama
+hema	N	-	属性、尺度与颜色	浅（受测物）。深度小						对照 · 由深到浅，leha 和 hema 都用 e、a
+dudo	N	-	属性、尺度与颜色	标记物						同根 · katandudo 字母，guyondudo 日期
+halu	N	-	属性、尺度与颜色	尺寸，相关维度上的尺寸值						—
+foye	N	-	属性、尺度与颜色	年龄，相对参照时刻的年龄值						对照 · 年龄用 foye，年轻用 lisa，年老用 pawo
+lawa	N	-	属性、尺度与颜色	圆形（几何图形）。限几何圆。不泛指圆形实物。						—
+sota	N	-	属性、尺度与颜色	正方形（几何图形）。满足正方形条件。和大致方正分开。						—
+tihu	N	-	属性、尺度与颜色	与性有关（对象）。与性有关系。不给出具体性别。						—
+bili	N	-	属性、尺度与颜色	便宜（商品或服务）。相对价格低。数值价格另述。						丹麦语 ˈbili
+baha	N	-	属性、尺度与颜色	昂贵（商品或服务）。相对价格高。不推出已经付款。						阿塞拜疆语 baha
+mopu	N	-	属性、尺度与颜色	自豪（感受者）。感到自豪。缘由另述。						—
+meho	N	-	属性、尺度与颜色	害羞（感受者）。感到羞怯。区分长期性格。						—
+dade	N	-	属性、尺度与颜色	懒惰（人）。有回避努力倾向。不等于当下休息。						Tuyuca da'de
+gihe	N	-	属性、尺度与颜色	诚实（人）。有如实表达的倾向。不保证从不犯错。						—
+mitu	N	-	属性、尺度与颜色	忙碌（忙碌者）。事务占用精力。不保证有成果。						—
+sesi	N	-	属性、尺度与颜色	新鲜（对象）。保持新鲜状态。区别新制品。						—
+hati	N	-	属性、尺度与颜色	易弯（材料）。有易弯曲倾向。不说明已经弯曲。						—
+tusi	N	-	属性、尺度与颜色	弯曲（对象）。形状弯曲。不说明易于变形。						—
+tuyo	N	-	属性、尺度与颜色	黏（对象）。表面有黏着性。不表示已粘到特定东西。						—
+fime	N	-	属性、尺度与颜色	松动（结合部或物体）。连接不紧密。已松动和松开动作分开。						—
+somu	N	-	属性、尺度与颜色	僵硬（对象）。难活动或弯折。和硬度不同。						—
+sope	N	-	属性、尺度与颜色	稠密（分布对象）。单位范围内密度大。不与稀有配对。						—
+lofa	N	-	属性、尺度与颜色	稀疏（分布对象）。单位范围内分布密度低，不表示罕见						—
+hefo	N	-	属性、尺度与颜色	稀有（类别或现象）。出现率低。不与稠密配对。						—
+popa	N	-	属性、尺度与颜色	常见（类别或现象）。相关范围内出现率高						联想 · 英语popular
+feyu	N	-	属性、尺度与颜色	纯净（物质）。杂质少。不等于外表干净。						—
+sale	N	-	属性、尺度与颜色	钝（边刃或尖端）。不易切入。不表示迟钝性格。						—
+seme	N	-	属性、尺度与颜色	礼貌（人）。有礼貌的倾向。一次礼貌由行为说明。						—
+suse	N	-	属性、尺度与颜色	粗鲁（人）。有粗鲁倾向。不等于不使用敬语。						—
+melo	N	-	属性、尺度与颜色	固执（人）。不易改变立场。与坚持某次决定分开。						—
+kase	N	-	属性、尺度与颜色	慷慨（人）。有乐于给予的倾向。不限定受赠人。						—
+layo	N	-	属性、尺度与颜色	残忍（人）。有施加痛苦的倾向。不要求此刻正在伤害。						—
+biwo	N	-	属性、尺度与颜色	孤独（感受者）。感到孤独。不要求独处。						—
+fefe	N>e>p	-	属性、尺度与颜色	很（可分程度的性质／对象）。对象具备该性质且程度显著超过语境标准。						联想 · 汉语「非常」的起音重叠
+bama	R	-	属性、尺度与颜色	量值为（被量对象／数值或带单位的量）。尺度由语境或量纲指定，成员个数优先用 loma。						联想 · 汉语「码」作计量单位
+safe	R	-	属性、尺度与颜色	测量（测量者／测量对象）。按尺度测定，不保证准确，量值另述。						联想 · 汉语「算」和「分」的起音
+meyunbama	R	-	属性、尺度与颜色	长度为（对象／长度量）。测量空间延展，区别时间长短。						meyu长＋bama量值为
+dowenbama	e>e>e>p	-	属性、尺度与颜色	距离为（地点甲／地点乙／距离量）。采用同一约定路径或度量。						dowe远＋bama量值为
+hebinbama	R	-	属性、尺度与颜色	重量为（对象／量值）。日常按质量报数，科学语境须区分质量和力。						hebi重＋bama量值为
+lehanbama	R	-	属性、尺度与颜色	深度为（对象／深度量），按指定基准面计算。						leha深＋bama量值为
+lebanbama	R	-	属性、尺度与颜色	宽度为（对象／宽度量），区别长度或厚度。						leba宽＋bama量值为
+hamonbama	R	-	属性、尺度与颜色	高度为（对象／高度量），须有共同基准。						hamo高＋bama量值为
+mabinbama	R	-	属性、尺度与颜色	速度为（移动者／速率），不含方向。						mabi快＋bama量值为
+kasundesa	R	-	属性、尺度与颜色	更好（较优者／比较对象），按当前评价标准，不预设任一方合格。						kasu好＋desa更大
+lesondesa	R	-	属性、尺度与颜色	更差（较差者／比较对象），按当前评价标准。						leso坏＋desa更大
+kasunmegu	R	-	属性、尺度与颜色	有益于（条件或事物／受益者），有改善作用，不要求已经受益。						kasu好＋megu受益
+lesontabi	R	-	属性、尺度与颜色	有害于（条件或事物／受害者），有致损作用，不要求已经受伤。						leso坏＋tabi受损
 ~~~
 
 ### B.35　感受、生命与健康（39）
 
 ~~~text
-huho	N	-	感受、生命与健康	开心（感受者）。快乐状态。刺激来源可加sali。				联想 · 开心时欢呼「呼嗬」
-gima	N	-	感受、生命与健康	悲伤（感受者）。悲伤状态。不保证哭。				同根 · gimangoha 失望
-luhi	N	-	感受、生命与健康	疲累（疲劳者）。有疲劳感。不直接推出睡眠。				夏威夷语 luhi
-lake	N	-	感受、生命与健康	饥饿（饥饿者）。有饥饿感。不直接推出缺食。				—
-gusa	N	-	感受、生命与健康	口渴（口渴者）。有渴感。不直接推出缺水。				—
-togu	N	-	感受、生命与健康	健康（生物）。健康状态。不等同于否定某一疾病。				—
-biye	N	-	感受、生命与健康	睡觉（睡者）。已在睡。入睡可用soki。				联想 · 想象闭上双眼入睡，bi 呼应「闭」
-simu	N	-	感受、生命与健康	醒着（清醒者）。处于醒态。醒来可用soki。				联想 · 睡醒后「四目」相对，和 biye 睡觉成对记
-giwi	N	-	感受、生命与健康	活着（生物）。处于生存状态。不表示居住。				同根 · tilangiwi 微生物，giwinteye 物种
-mati	N	-	感受、生命与健康	死亡（生物）。生命终止事件，不限死因。死后的状态与过程分开。				印尼语 mati
-bimu	N	-	感受、生命与健康	生病（患病者）。处于患病状态。不要求已诊断。				汉语 病（p→b，ŋ→m，补尾 u）
-dodi	N	-	感受、生命与健康	安全（对象）。语境风险低。不要求绝对无危险。				—
-kobu	R	-	感受、生命与健康	思考（思考者／话题）。正在思考。不要求持特定立场。				同根 · kobunmoye 建议，kobuntowa 讨论
-fafa	R	-	感受、生命与健康	感受到（经历者／感受对象）。体验成立。不表示证据模态。				Tuamotuan fāfā
-hapa	R	-	感受、生命与健康	害怕（体验者／畏惧对象）。恐惧成立。使害怕可用poka，刺激对象与致因可能不同。				汉语 害怕（x→h，ai→a，pʰ→p）
-tule	R	-	感受、生命与健康	担心（主体／所忧对象）。有忧虑。不断言坏事发生。				—
-dogo	R	-	感受、生命与健康	忘记（遗忘者／内容）。曾掌握而后失去可提取性。不同于从未知晓。				—
-dita	R	-	感受、生命与健康	原谅（原谅者／被原谅者）。原谅成立。不保证恢复关系。				Chechen dita
-diso	R	-	感受、生命与健康	讨厌（体验者／厌恶对象）。反感成立。不等于不喜欢。				—
-toya	N	-	感受、生命与健康	主意				同根 · toyanye 魔法师，toyanmoho 魔法
-gito	N	-	感受、生命与健康	躯体疼痛这一感受状态的性质				Yaruro gito
-mawi	N	-	感受、生命与健康	生气（感受者）。愤怒状态。对象另述。				—
-mose	N	-	感受、生命与健康	做梦（梦者）。不断言梦境成真。梦中内容可用kahe封装。				Rotuman mose
-seyo	R	-	感受、生命与健康	记得（记忆者／内容）。内容能被记起。不保证内容为真。				对照 · seyo 记得，dogo 忘记，都收 o
-laye	N	-	感受、生命与健康	发烧（发热者）。处于发热状态。不等同环境热。				Chorote -laye
-golunhasa	N	-	感受、生命与健康	咳嗽（咳嗽者），由呼吸道的反射或主动动作引发。				golu喉咙＋hasa呼吸
-tulenmawi	N	-	感受、生命与健康	嫉妒（感受者），因他人的优势或担心失去关系而生的不快。				tule担心＋mawi生气
-kobunmuhi	N	-	感受、生命与健康	失去理智（经历者），一时无法理性判断，非临床诊断。				kobu思考＋muhi失去
-moganmafa	N	-	感受、生命与健康	愚笨，在相关事情上欠缺判断力。				moga机灵＋mafa体弱
-gimangoha	N	-	感受、生命与健康	失望（感受者），因期待落空而难过。				gima悲伤＋goha预期
-fasanlafi	N	-	感受、生命与健康	微笑（表情发出者），不要求发声。				fasa脸＋lafi笑
-topentila	N	-	感受、生命与健康	安静，声音很小或没有明显声响。				tope声音＋tila小
-labonhehi	N	-	感受、生命与健康	感染（生物体），病原体已侵入并开始繁殖，不一定发病。				labo疾病类别＋hehi进入
-labonmeka	R	-	感受、生命与健康	传染（传染源／被传染者），已使另一方感染。				labo疾病类别＋meka前往
-giwinsulu	N	-	感受、生命与健康	出生（新生者），由母体分娩或孵化等开始独立生活。				giwi活着＋sulu起始
-giwinguyo	N	-	感受、生命与健康	生日，每年对应出生日期的一天。				giwi活着＋guyo日
-fudenfalo	N	-	感受、生命与健康	饱（进食者），已经吃够，不再需要继续进食。				fude食物＋falo填满
-kamanfudo	N	-	感受、生命与健康	躺着（身体主体），躯干横卧，不限地点或睡眠状态。				kama床＋fudo位于
-famanwa	N	-	感受、生命与健康	农场，用于种植或养殖生产的场所。				fama农夫＋wa地方
+huho	N	-	感受、生命与健康	开心（感受者）。快乐状态。刺激来源可加sali。						联想 · 开心时欢呼「呼嗬」
+gima	N	-	感受、生命与健康	悲伤（感受者）。悲伤状态。不保证哭。						同根 · gimangoha 失望
+luhi	N	-	感受、生命与健康	疲累（疲劳者）。有疲劳感。不直接推出睡眠。						夏威夷语 luhi
+lake	N	-	感受、生命与健康	饥饿（饥饿者）。有饥饿感。不直接推出缺食。						—
+gusa	N	-	感受、生命与健康	口渴（口渴者）。有渴感。不直接推出缺水。						—
+togu	N	-	感受、生命与健康	健康（生物）。健康状态。不等同于否定某一疾病。						—
+biye	N	-	感受、生命与健康	睡觉（睡者）。已在睡。入睡可用soki。						联想 · 想象闭上双眼入睡，bi 呼应「闭」
+simu	N	-	感受、生命与健康	醒着（清醒者）。处于醒态。醒来可用soki。						联想 · 睡醒后「四目」相对，和 biye 睡觉成对记
+giwi	N	-	感受、生命与健康	活着（生物）。处于生存状态。不表示居住。						同根 · tilangiwi 微生物，giwinteye 物种
+mati	N	-	感受、生命与健康	死亡（生物）。生命终止事件，不限死因。死后的状态与过程分开。						印尼语 mati
+bimu	N	-	感受、生命与健康	生病（患病者）。处于患病状态。不要求已诊断。						汉语 病（p→b，ŋ→m，补尾 u）
+dodi	N	-	感受、生命与健康	安全（对象）。语境风险低。不要求绝对无危险。						—
+kobu	R	-	感受、生命与健康	思考（思考者／话题）。正在思考。不要求持特定立场。						同根 · kobunmoye 建议，kobuntowa 讨论
+fafa	R	-	感受、生命与健康	感受到（经历者／感受对象）。体验成立。不表示证据模态。						Tuamotuan fāfā
+hapa	R	-	感受、生命与健康	害怕（体验者／畏惧对象）。恐惧成立。使害怕可用poka，刺激对象与致因可能不同。						汉语 害怕（x→h，ai→a，pʰ→p）
+tule	R	-	感受、生命与健康	担心（主体／所忧对象）。有忧虑。不断言坏事发生。						—
+dogo	R	-	感受、生命与健康	忘记（遗忘者／内容）。曾掌握而后失去可提取性。不同于从未知晓。						—
+dita	R	-	感受、生命与健康	原谅（原谅者／被原谅者）。原谅成立。不保证恢复关系。						Chechen dita
+diso	R	-	感受、生命与健康	讨厌（体验者／厌恶对象）。反感成立。不等于不喜欢。						—
+toya	N	-	感受、生命与健康	主意						同根 · toyanye 魔法师，toyanmoho 魔法
+gito	N	-	感受、生命与健康	躯体疼痛这一感受状态的性质						Yaruro gito
+mawi	N	-	感受、生命与健康	生气（感受者）。愤怒状态。对象另述。						—
+mose	N	-	感受、生命与健康	做梦（梦者）。不断言梦境成真。梦中内容可用kahe封装。						Rotuman mose
+seyo	R	-	感受、生命与健康	记得（记忆者／内容）。内容能被记起。不保证内容为真。						对照 · seyo 记得，dogo 忘记，都收 o
+laye	N	-	感受、生命与健康	发烧（发热者）。处于发热状态。不等同环境热。						Chorote -laye
+golunhasa	N	-	感受、生命与健康	咳嗽（咳嗽者），由呼吸道的反射或主动动作引发。						golu喉咙＋hasa呼吸
+tulenmawi	N	-	感受、生命与健康	嫉妒（感受者），因他人的优势或担心失去关系而生的不快。						tule担心＋mawi生气
+kobunmuhi	N	-	感受、生命与健康	失去理智（经历者），一时无法理性判断，非临床诊断。						kobu思考＋muhi失去
+moganmafa	N	-	感受、生命与健康	愚笨，在相关事情上欠缺判断力。						moga机灵＋mafa体弱
+gimangoha	N	-	感受、生命与健康	失望（感受者），因期待落空而难过。						gima悲伤＋goha预期
+fasanlafi	N	-	感受、生命与健康	微笑（表情发出者），不要求发声。						fasa脸＋lafi笑
+topentila	N	-	感受、生命与健康	安静，声音很小或没有明显声响。						tope声音＋tila小
+labonhehi	N	-	感受、生命与健康	感染（生物体），病原体已侵入并开始繁殖，不一定发病。						labo疾病类别＋hehi进入
+labonmeka	R	-	感受、生命与健康	传染（传染源／被传染者），已使另一方感染。						labo疾病类别＋meka前往
+giwinsulu	N	-	感受、生命与健康	出生（新生者），由母体分娩或孵化等开始独立生活。						giwi活着＋sulu起始
+giwinguyo	N	-	感受、生命与健康	生日，每年对应出生日期的一天。						giwi活着＋guyo日
+fudenfalo	N	-	感受、生命与健康	饱（进食者），已经吃够，不再需要继续进食。						fude食物＋falo填满
+kamanfudo	N	-	感受、生命与健康	躺着（身体主体），躯干横卧，不限地点或睡眠状态。						kama床＋fudo位于
+famanwa	N	-	感受、生命与健康	农场，用于种植或养殖生产的场所。						fama农夫＋wa地方
 ~~~
 
 ### B.36　活动与姿态（15）
 
 ~~~text
-fiti	N	-	活动与姿态	步行（行走者）。不要求抵达。另加路径或目的地。				联想 · 英语 feet，双脚步行
-taye	N	-	活动与姿态	跑（跑者）。不要求奔向目标。和快速移动分开。				Seychelles Creole taye
-lafi	N	-	活动与姿态	笑（发笑者）。出现发笑行为，不必觉得好笑。区别直接发出的感叹。				英语 laugh（ɑː→a，补 i） · 表示发笑的动作
-haya	N	-	活动与姿态	哭（哭者）。不限定原因。可以因喜悦而哭。				Yavitero haya
-kode	N	-	活动与姿态	坐着（坐者）。姿势已成立。坐下可用soki。				—
-hami	N	-	活动与姿态	站立（站立者）。姿势已成立。站起来另表起始。				同根 · haminpihu 队列
-taha	N	-	活动与姿态	游泳（游泳者）。不要求到岸。可派生游泳者与指定泳场。				Gawwada taaha（aː→a）
-peya	N	-	活动与姿态	唱歌（歌唱者）。不要求唱完整首。职业歌手用gupa，所唱曲目可用sehe。				保加利亚语 péja
-mamo	N	-	活动与姿态	工作（工作者）。不保证完成任务。雇主、地点和产物另述。				Nuu-chah-nulth mamo- · 同根 · mamonye 雇员
-diki	R	-	活动与姿态	挖（挖掘者／地面或材料）。不保证形成坑。孔穴用medo。				Saramaccan díki · 联想 英语 dig
-pilo	R	-	活动与姿态	治疗（治疗者／患者）。不保证治愈。疾病另述。				同根 · pilonyo 诊室
-kefe	R	-	活动与姿态	栽培（栽培者／植物）。不保证成活。植物自己生长用tupu。				—
-sofo	R	-	活动与姿态	维修（维修者／待修物）。已维修，不保证修好。修好另加恢复状态。				—
-liya	R	-	活动与姿态	建造（建造者／所建对象）。结构性营造。尚未建成时可在进行体内限定制品，建材另述。				Khwarshi (Inkhokvari dialect) liya
-giwa	R	-	活动与姿态	借入（借入者／借入物）。暂时取得，负有归还义务。				—
+fiti	N	-	活动与姿态	步行（行走者）。不要求抵达。另加路径或目的地。						联想 · 英语 feet，双脚步行
+taye	N	-	活动与姿态	跑（跑者）。不要求奔向目标。和快速移动分开。						Seychelles Creole taye
+lafi	N	-	活动与姿态	笑（发笑者）。出现发笑行为，不必觉得好笑。区别直接发出的感叹。						英语 laugh（ɑː→a，补 i） · 表示发笑的动作
+haya	N	-	活动与姿态	哭（哭者）。不限定原因。可以因喜悦而哭。						Yavitero haya
+kode	N	-	活动与姿态	坐着（坐者）。姿势已成立。坐下可用soki。						—
+hami	N	-	活动与姿态	站立（站立者）。姿势已成立。站起来另表起始。						同根 · haminpihu 队列
+taha	N	-	活动与姿态	游泳（游泳者）。不要求到岸。可派生游泳者与指定泳场。						Gawwada taaha（aː→a）
+peya	N	-	活动与姿态	唱歌（歌唱者）。不要求唱完整首。职业歌手用gupa，所唱曲目可用sehe。						保加利亚语 péja
+mamo	N	-	活动与姿态	工作（工作者）。不保证完成任务。雇主、地点和产物另述。						Nuu-chah-nulth mamo- · 同根 · mamonye 雇员
+diki	R	-	活动与姿态	挖（挖掘者／地面或材料）。不保证形成坑。孔穴用medo。						Saramaccan díki · 联想 英语 dig
+pilo	R	-	活动与姿态	治疗（治疗者／患者）。不保证治愈。疾病另述。						同根 · pilonyo 诊室
+kefe	R	-	活动与姿态	栽培（栽培者／植物）。不保证成活。植物自己生长用tupu。						—
+sofo	R	-	活动与姿态	维修（维修者／待修物）。已维修，不保证修好。修好另加恢复状态。						—
+liya	R	-	活动与姿态	建造（建造者／所建对象）。结构性营造。尚未建成时可在进行体内限定制品，建材另述。						Khwarshi (Inkhokvari dialect) liya
+giwa	R	-	活动与姿态	借入（借入者／借入物）。暂时取得，负有归还义务。						—
 ~~~
 
 ### B.37　感知、认知与态度（25）
 
 ~~~text
-lowi	R	-	感知、认知与态度	看向（观察者／目标）。有主动定向行为，不保证看见。目标不一定可见。				联想 · 英语 look 开头的 lo，眼睛看向目标
-poda	R	-	感知、认知与态度	看见（感知者／所见物）。视觉感知成立。不要求主动注视。				韩语 poda · 对照 lowi 看向
-lile	R	-	感知、认知与态度	听（聆听者／声音或声源）。主动聆听，不保证听见或听懂。				联想 · 英语 listen 的 li，主动听
-gumo	R	-	感知、认知与态度	听见（感知者／所听见的声音或声源）。听觉成立。不要求听懂。				联想 · 声音传到「鼓膜」gǔmó
-kasi	R	-	感知、认知与态度	嗅闻（嗅闻者／对象）。主动嗅探，不保证闻到。				同尾音节 · kasi 嗅闻，fasi 闻到
-fasi	R	-	感知、认知与态度	闻到（感知者／气味来源）。嗅觉感知成立，不要求主动嗅闻				同尾音节·kasi
-fapo	R	-	感知、认知与态度	主动尝（品尝者／食物或样品）。主动品尝，不保证尝出味道				同尾音节·gapo
-gapo	R	-	感知、认知与态度	尝出（品尝者／感知到的味道）。味觉成立。食物来源与味道不混用。				同尾音节 · fapo 尝一尝，gapo 尝出滋味
-puti	R	-	感知、认知与态度	爱（爱者／所爱对象）。情感成立。不要求互爱。				—
-balu	R	-	感知、认知与态度	喜欢（喜欢者／对象）。偏好成立。不等于最喜欢。				同根 · hubanbalu 点赞
-puha	R	-	感知、认知与态度	需要（需要者／所需对象）。量化目标在需求条件内解释，给定对象可直接指明。不保证已有或已取得。			hefa	—
-kupi	R	-	感知、认知与态度	学习（学习者／内容）。有学习过程。不保证掌握。				同根 · wenkupi 机器学习，kupinhemo 学习模型
-guhe	R	-	感知、认知与态度	认识（认识者／人）。具有人际熟识。不等于知道关于此人的命题。				同根 · hekonguhe 识别，guhenheko 验证码
-tosu	R	-	感知、认知与态度	等待（等候者／所等对象）。不保证出现。和等候时长分开。				哈萨克语 tosu
-luda	e>p>p	-	感知、认知与态度	相信（相信者／所信命题）。不保证命题为真。不等于有证据。				—
-ludanfolo	R	-	感知、认知与态度	信赖（信赖者／依靠的人或系统），期待对方可靠，不等于相信一句话。				luda相信＋folo保管
-tahu	e>p>p	-	感知、认知与态度	知道（知情者／所知命题）。真值为词义要求，解析器未强制。区别认识某人。				印尼语 tahu
-temo	e>p>p	-	感知、认知与态度	希望（希望者／期望内容）。不保证有实现意愿。区别预期。				—
-mefi	R	-	感知、认知与态度	理解（理解者／内容）。理解成立。不保证赞同。				—
-libi	e>p>p	-	感知、认知与态度	有能力（能力主体／能实现的命题）。不保证实际实现。区别环境允许。				—
-tigo	e>p>p	-	感知、认知与态度	愿意（意愿主体／愿望内容）。不推出已着手。区别承诺行为。				—
-pedo	e>p>p	-	感知、认知与态度	打算（计划者／计划内容）。有意图，不保证实施。不推出已尝试。				—
-seye	e>p>p	-	感知、认知与态度	尝试（尝试者／拟实现命题）。已作尝试，不保证成功。不按已成事实提取结果。				Seychelles Creole seye
-goha	e>p>p	-	感知、认知与态度	预期（预期者／预期内容）。不保证为真或合心意。区别希望。				同根 · gimangoha 失望
-hawi	R	-	感知、认知与态度	想要（意愿者／目标）。量化目标在愿望内解释，不要求实物存在。愿意做某事用带命题的 tigo。			hefa	联想 · 汉语「好想」和 wi 我
+lowi	R	-	感知、认知与态度	看向（观察者／目标）。有主动定向行为，不保证看见。目标不一定可见。						联想 · 英语 look 开头的 lo，眼睛看向目标
+poda	R	-	感知、认知与态度	看见（感知者／所见物）。视觉感知成立。不要求主动注视。						韩语 poda · 对照 lowi 看向
+lile	R	-	感知、认知与态度	听（聆听者／声音或声源）。主动聆听，不保证听见或听懂。						联想 · 英语 listen 的 li，主动听
+gumo	R	-	感知、认知与态度	听见（感知者／所听见的声音或声源）。听觉成立。不要求听懂。						联想 · 声音传到「鼓膜」gǔmó
+kasi	R	-	感知、认知与态度	嗅闻（嗅闻者／对象）。主动嗅探，不保证闻到。						同尾音节 · kasi 嗅闻，fasi 闻到
+fasi	R	-	感知、认知与态度	闻到（感知者／气味来源）。嗅觉感知成立，不要求主动嗅闻						同尾音节·kasi
+fapo	R	-	感知、认知与态度	主动尝（品尝者／食物或样品）。主动品尝，不保证尝出味道						同尾音节·gapo
+gapo	R	-	感知、认知与态度	尝出（品尝者／感知到的味道）。味觉成立。食物来源与味道不混用。						同尾音节 · fapo 尝一尝，gapo 尝出滋味
+puti	R	-	感知、认知与态度	爱（爱者／所爱对象）。情感成立。不要求互爱。						—
+balu	R	-	感知、认知与态度	喜欢（喜欢者／对象）。偏好成立。不等于最喜欢。						同根 · hubanbalu 点赞
+puha	R	-	感知、认知与态度	需要（需要者／所需对象）。量化目标在需求条件内解释，给定对象可直接指明。不保证已有或已取得。			hefa			—
+kupi	R	-	感知、认知与态度	学习（学习者／内容）。有学习过程。不保证掌握。						同根 · wenkupi 机器学习，kupinhemo 学习模型
+guhe	R	-	感知、认知与态度	认识（认识者／人）。具有人际熟识。不等于知道关于此人的命题。						同根 · hekonguhe 识别，guhenheko 验证码
+tosu	R	-	感知、认知与态度	等待（等候者／所等对象）。不保证出现。和等候时长分开。						哈萨克语 tosu
+luda	e>p>p	-	感知、认知与态度	相信（相信者／所信命题）。不保证命题为真。不等于有证据。						—
+ludanfolo	R	-	感知、认知与态度	信赖（信赖者／依靠的人或系统），期待对方可靠，不等于相信一句话。						luda相信＋folo保管
+tahu	e>p>p	-	感知、认知与态度	知道（知情者／所知命题）。真值为词义要求，解析器未强制。区别认识某人。						印尼语 tahu
+temo	e>p>p	-	感知、认知与态度	希望（希望者／期望内容）。不保证有实现意愿。区别预期。						—
+mefi	R	-	感知、认知与态度	理解（理解者／内容）。理解成立。不保证赞同。						—
+libi	e>p>p	-	感知、认知与态度	有能力（能力主体／能实现的命题）。不保证实际实现。区别环境允许。						—
+tigo	e>p>p	-	感知、认知与态度	愿意（意愿主体／愿望内容）。不推出已着手。区别承诺行为。						—
+pedo	e>p>p	-	感知、认知与态度	打算（计划者／计划内容）。有意图，不保证实施。不推出已尝试。						—
+seye	e>p>p	-	感知、认知与态度	尝试（尝试者／拟实现命题）。已作尝试，不保证成功。不按已成事实提取结果。						Seychelles Creole seye
+goha	e>p>p	-	感知、认知与态度	预期（预期者／预期内容）。不保证为真或合心意。区别希望。						同根 · gimangoha 失望
+hawi	R	-	感知、认知与态度	想要（意愿者／目标）。量化目标在愿望内解释，不要求实物存在。愿意做某事用带命题的 tigo。			hefa			联想 · 汉语「好想」和 wi 我
 ~~~
 
 ### B.38　运动、路径与位置（54）
 
 ~~~text
-diye	R	-	运动、路径与位置	访问（访问者／到访地点）。实际到访。不以计划前往代替。				—
-meka	R	-	运动、路径与位置	前往（移动者／目标地点）。不保证到达。目标已入槽。				Khwarshi (Kwantlada dialect) mek'a · 同根 · mekanwa 车站
-kuwo	R	-	运动、路径与位置	来自（对象／来源地）。标记来源。不要求当下正在移动。				—
-fudo	R	-	运动、路径与位置	位于（对象或实例／地点）。只断言位置。事件地点也用它。				同根 · kamanfudo 躺着，feganfudo 在表面上
-buyo	R	-	运动、路径与位置	在上方（定位物／参照物）。沿约定的上下轴定位，不保证接触。				—
-gide	R	-	运动、路径与位置	在下方（定位物／参照物）。沿约定的上下轴定位，不保证接触。				同根 · tumungide 树根，gidenlowe 地铁
-luwa	R	-	运动、路径与位置	近（对象甲／对象乙）。距离低于语境标准。不与远互为逻辑否定。				同根 · lelinluwa 邻居
-kamu	R	-	运动、路径与位置	在里面（定位物／容纳物）。有内含位置。区别集合成员。				—
-lela	e>e>e>p	-	运动、路径与位置	移动（使动者／移动物／目标地）。发生位移，不保证抵达。无目标用路径另述。				车臣语 lela
-haye	R	-	运动、路径与位置	离开（移动者／来源地）。已离开。不指定目的地。				Cofán haye
-bogi	R	-	运动、路径与位置	向目标靠来（移动者／目标地点）。具有朝向参照点的视角，不保证抵达。不自动取说者位置。				—
-fula	N	-	运动、路径与位置	飞行（飞行者）。不保证抵达。飞行器类别另定。				英语 fly（aɪ→a，插 u） · 同根 · fulanye 飞行员 · 对照 fuli 鸟
-satu	R	-	运动、路径与位置	攀爬（攀爬者／所攀物）。不保证登顶。目标顶点另述。				同根 · satunya 梯子
-taka	N	-	运动、路径与位置	坠落（坠落物）。发生非支撑性下落。不要求触地。				Maori taka
-kila	N	-	运动、路径与位置	到达（到达者）。到达语境中的终点。lomo补显式目标。				Chatino (Zacatepec variety) kila
-baya	N	-	运动、路径与位置	旅行（旅行者）。不要求往返。旅行者和职业导游分开。				—
-hehi	R	-	运动、路径与位置	进入（移动者／目标区域）。跨入内部。未必最终停留在那里。				Siona hehi · 同根 · labonhehi 感染
-dape	N	-	运动、路径与位置	小径，可沿行的小路，区别抽象路径角色				—
-deyu	R	-	运动、路径与位置	在前方（定位物／参照物）。依约定的朝向。				—
-laso	R	-	运动、路径与位置	在后方（定位物／参照物）。依约定的朝向。				—
-late	e>e>e>p	-	运动、路径与位置	在两者之间（定位物／端点甲／端点乙）。两端点在同一参照下可换。不等同正中点。				—
-kehu	N	-	运动、路径与位置	中心，按约定标准确定的中心区域				—
-fega	N	-	运动、路径与位置	表面，实体外表区域				—
-piko	N	-	运动、路径与位置	顶部，实体上部，区别在某物上方				夏威夷语 piko
-kapa	N	-	运动、路径与位置	界线，分隔区域的边界				夏威夷语 kapa
-suye	R	-	运动、路径与位置	在左侧（定位物／参照物）。依约定的观察视点。				—
-mele	R	-	运动、路径与位置	在右侧（定位物／参照物）。依约定的观察视点。				—
-legi	R	-	运动、路径与位置	在外面（定位物／参照物）。位于边界外。边界点未必在外。				—
-fofa	R	-	运动、路径与位置	围绕（围绕者／中心物）。形成环绕布局。表示位置，不要求运动。				联想 · 两个 f 绕着圆形 o
-tewi	N	-	运动、路径与位置	方向，空间方向类别，区别位置和运动				同根 · tewinbopo 朝上，tewinpati 朝下
-pasa	N	-	运动、路径与位置	漂浮（漂浮物）。在介质中保持悬浮。介质另述。				Tuyuca pa'sa
-liki	N	-	运动、路径与位置	漫游（漫游者）。不以确定终点为必要条件。区别按路线旅行。				—
-hake	N	-	运动、路径与位置	爬行（爬行者）。不要求攀上对象。区别攀爬。				—
-mile	N	-	运动、路径与位置	跳跃（跳跃者）。发生跃起。不要求越过障碍。				—
-dema	N	-	运动、路径与位置	滑动（滑动物）。不保证失控。区别绊倒。				—
-sepa	N	-	运动、路径与位置	绊倒（经历者）。因受阻失衡倒下。区别单纯绊一下。				—
-puhi	N	-	运动、路径与位置	溺水（经历者）。因浸没呼吸受阻，不蕴涵死亡。区别落水。				—
-fesi	N	-	运动、路径与位置	呼吸受阻（经历者）。受阻状态。不蕴涵死亡。				联想 · 肺部发出「嘶」声，记呼吸受阻
-sosa	N	-	运动、路径与位置	颤抖（经历者）。身体发抖。不限受寒。				拟声联想 · 冷得「哆嗦」，牙齿打颤
-musu	N	-	运动、路径与位置	低声说话（说者）。不指定内容。可用fohi与lume约束同一次发话。				罗图马语 musu
-loyu	N	-	运动、路径与位置	尖叫（发声者）。发出尖厉的叫声，不指定对象。				—
-piwa	N	-	运动、路径与位置	吹口哨（吹哨者）。不要求传递信号。和用哨子发声分开。				泰语 phǐw (2)（pʰ→p，补尾 a）
-mete	N	-	运动、路径与位置	打喷嚏（经历者）。发生喷嚏。不要求患病。				—
-gilo	N	-	运动、路径与位置	呕吐（经历者）。实际呕吐。区分恶心感。				—
-duse	N	-	运动、路径与位置	打呵欠（经历者）。发生呵欠。不保证困倦。				—
-tewinbopo	N	-	运动、路径与位置	朝上，面向较高方向，不要求已经移动。				tewi方向＋bopo上升
-tewinpati	N	-	运动、路径与位置	朝下，面向较低方向，不要求已经移动。				tewi方向＋pati下降
-tewinmeka	R	-	运动、路径与位置	朝向（定向物／目标），不要求抵达或移动。				tewi方向＋meka前往
-kapansegi	N	-	运动、路径与位置	末端，线状或延伸物的尽头。				kapa界线＋segi侧面
-lasonsegi	N	-	运动、路径与位置	背面，物体朝后的一面，区别身体的背部。				laso在后方＋segi侧面
-suwinloyo	N	-	运动、路径与位置	一块，从整体分出或可辨的一份实体，不要求是功能部件。				suwi是组成部分＋loyo物件
-feganfudo	R	-	运动、路径与位置	在表面上（物体／承载物），接触其表面，不要求位于其上方。				fega表面＋fudo位于
-pikonfudo	R	-	运动、路径与位置	在顶上（物体／承载物），位于顶部并接触，区别仅在上方。				piko顶部＋fudo位于
-seginfudo	R	-	运动、路径与位置	在一侧（物体／参照物），沿其某一侧，不要求接触。				segi侧面＋fudo位于
+diye	R	-	运动、路径与位置	访问（访问者／到访地点）。实际到访。不以计划前往代替。						—
+meka	R	-	运动、路径与位置	前往（移动者／目标地点）。不保证到达。目标已入槽。						Khwarshi (Kwantlada dialect) mek'a · 同根 · mekanwa 车站
+kuwo	R	-	运动、路径与位置	来自（对象／来源地）。标记来源。不要求当下正在移动。						—
+fudo	R	-	运动、路径与位置	位于（对象或实例／地点）。只断言位置。事件地点也用它。						同根 · kamanfudo 躺着，feganfudo 在表面上
+buyo	R	-	运动、路径与位置	在上方（定位物／参照物）。沿约定的上下轴定位，不保证接触。						—
+gide	R	-	运动、路径与位置	在下方（定位物／参照物）。沿约定的上下轴定位，不保证接触。						同根 · tumungide 树根，gidenlowe 地铁
+luwa	R	-	运动、路径与位置	近（对象甲／对象乙）。距离低于语境标准。不与远互为逻辑否定。						同根 · lelinluwa 邻居
+kamu	R	-	运动、路径与位置	在里面（定位物／容纳物）。有内含位置。区别集合成员。						—
+lela	e>e>e>p	-	运动、路径与位置	移动（使动者／移动物／目标地）。发生位移，不保证抵达。无目标用路径另述。						车臣语 lela
+haye	R	-	运动、路径与位置	离开（移动者／来源地）。已离开。不指定目的地。						Cofán haye
+bogi	R	-	运动、路径与位置	向目标靠来（移动者／目标地点）。具有朝向参照点的视角，不保证抵达。不自动取说者位置。						—
+fula	N	-	运动、路径与位置	飞行（飞行者）。不保证抵达。飞行器类别另定。						英语 fly（aɪ→a，插 u） · 同根 · fulanye 飞行员 · 对照 fuli 鸟
+satu	R	-	运动、路径与位置	攀爬（攀爬者／所攀物）。不保证登顶。目标顶点另述。						同根 · satunya 梯子
+taka	N	-	运动、路径与位置	坠落（坠落物）。发生非支撑性下落。不要求触地。						Maori taka
+kila	N	-	运动、路径与位置	到达（到达者）。到达语境中的终点。lomo补显式目标。						Chatino (Zacatepec variety) kila
+baya	N	-	运动、路径与位置	旅行（旅行者）。不要求往返。旅行者和职业导游分开。						—
+hehi	R	-	运动、路径与位置	进入（移动者／目标区域）。跨入内部。未必最终停留在那里。						Siona hehi · 同根 · labonhehi 感染
+dape	N	-	运动、路径与位置	小径，可沿行的小路，区别抽象路径角色						—
+deyu	R	-	运动、路径与位置	在前方（定位物／参照物）。依约定的朝向。						—
+laso	R	-	运动、路径与位置	在后方（定位物／参照物）。依约定的朝向。						—
+late	e>e>e>p	-	运动、路径与位置	在两者之间（定位物／端点甲／端点乙）。两端点在同一参照下可换。不等同正中点。						—
+kehu	N	-	运动、路径与位置	中心，按约定标准确定的中心区域						—
+fega	N	-	运动、路径与位置	表面，实体外表区域						—
+piko	N	-	运动、路径与位置	顶部，实体上部，区别在某物上方						夏威夷语 piko
+kapa	N	-	运动、路径与位置	界线，分隔区域的边界						夏威夷语 kapa
+suye	R	-	运动、路径与位置	在左侧（定位物／参照物）。依约定的观察视点。						—
+mele	R	-	运动、路径与位置	在右侧（定位物／参照物）。依约定的观察视点。						—
+legi	R	-	运动、路径与位置	在外面（定位物／参照物）。位于边界外。边界点未必在外。						—
+fofa	R	-	运动、路径与位置	围绕（围绕者／中心物）。形成环绕布局。表示位置，不要求运动。						联想 · 两个 f 绕着圆形 o
+tewi	N	-	运动、路径与位置	方向，空间方向类别，区别位置和运动						同根 · tewinbopo 朝上，tewinpati 朝下
+pasa	N	-	运动、路径与位置	漂浮（漂浮物）。在介质中保持悬浮。介质另述。						Tuyuca pa'sa
+liki	N	-	运动、路径与位置	漫游（漫游者）。不以确定终点为必要条件。区别按路线旅行。						—
+hake	N	-	运动、路径与位置	爬行（爬行者）。不要求攀上对象。区别攀爬。						—
+mile	N	-	运动、路径与位置	跳跃（跳跃者）。发生跃起。不要求越过障碍。						—
+dema	N	-	运动、路径与位置	滑动（滑动物）。不保证失控。区别绊倒。						—
+sepa	N	-	运动、路径与位置	绊倒（经历者）。因受阻失衡倒下。区别单纯绊一下。						—
+puhi	N	-	运动、路径与位置	溺水（经历者）。因浸没呼吸受阻，不蕴涵死亡。区别落水。						—
+fesi	N	-	运动、路径与位置	呼吸受阻（经历者）。受阻状态。不蕴涵死亡。						联想 · 肺部发出「嘶」声，记呼吸受阻
+sosa	N	-	运动、路径与位置	颤抖（经历者）。身体发抖。不限受寒。						拟声联想 · 冷得「哆嗦」，牙齿打颤
+musu	N	-	运动、路径与位置	低声说话（说者）。不指定内容。可用fohi与lume约束同一次发话。						罗图马语 musu
+loyu	N	-	运动、路径与位置	尖叫（发声者）。发出尖厉的叫声，不指定对象。						—
+piwa	N	-	运动、路径与位置	吹口哨（吹哨者）。不要求传递信号。和用哨子发声分开。						泰语 phǐw (2)（pʰ→p，补尾 a）
+mete	N	-	运动、路径与位置	打喷嚏（经历者）。发生喷嚏。不要求患病。						—
+gilo	N	-	运动、路径与位置	呕吐（经历者）。实际呕吐。区分恶心感。						—
+duse	N	-	运动、路径与位置	打呵欠（经历者）。发生呵欠。不保证困倦。						—
+tewinbopo	N	-	运动、路径与位置	朝上，面向较高方向，不要求已经移动。						tewi方向＋bopo上升
+tewinpati	N	-	运动、路径与位置	朝下，面向较低方向，不要求已经移动。						tewi方向＋pati下降
+tewinmeka	R	-	运动、路径与位置	朝向（定向物／目标），不要求抵达或移动。						tewi方向＋meka前往
+kapansegi	N	-	运动、路径与位置	末端，线状或延伸物的尽头。						kapa界线＋segi侧面
+lasonsegi	N	-	运动、路径与位置	背面，物体朝后的一面，区别身体的背部。						laso在后方＋segi侧面
+suwinloyo	N	-	运动、路径与位置	一块，从整体分出或可辨的一份实体，不要求是功能部件。						suwi是组成部分＋loyo物件
+feganfudo	R	-	运动、路径与位置	在表面上（物体／承载物），接触其表面，不要求位于其上方。						fega表面＋fudo位于
+pikonfudo	R	-	运动、路径与位置	在顶上（物体／承载物），位于顶部并接触，区别仅在上方。						piko顶部＋fudo位于
+seginfudo	R	-	运动、路径与位置	在一侧（物体／参照物），沿其某一侧，不要求接触。						segi侧面＋fudo位于
 ~~~
 
 ### B.39　身体（52）
 
 ~~~text
-laga	N	-	身体	身体，生物躯体整体，不含正文或组织义				Hinuq laga
-poli	N	-	身体	手，上肢末端，不含前臂				同根 · polinwe 手机，polinya 鼠标
-kaki	N	-	身体	脚				印尼语 kaki · 同根 · kakinmubu 脚趾
-mipo	N	-	身体	头				—
-fasa	N	-	身体	脸，头部正面的面部区域，区别脸颊				联想 · 英语face
-kaku	N	-	身体	脸颊				Yavitero kaku
-mata	N	-	身体	眼睛				汤加语 mata · 夏威夷语 maka（k→t）
-mimi	N	-	身体	耳朵				日语 mimi
-midi	N	-	身体	鼻子				—
-buka	N	-	身体	嘴				Saramaccan búka · 西班牙语 boca，转写 boka（o→u）
-buya	N	-	身体	血液				Forest Enets buja
-buyandisi	N	-	身体	血管，血液在体内流经的管道				buya血液＋disi管
-lafo	N	-	身体	动脉，沿血流离开心脏方向的血管				对应·lufo静脉
-lufo	N	-	身体	静脉，回流至心脏方向的血管，不按血色区分				—
-fala	N	-	身体	骨				Iraqw fara（ɾ→l）
-lasi	N	-	身体	舌头				Kunza lasi
-moyo	N	-	身体	心脏				斯瓦希里语 moyo
-kimo	N	-	身体	肝				日语 kimo
-hota	N	-	身体	胃，消化器官，区别腹部toma				—
-teko	N	-	身体	肺				—
-mape	N	-	身体	肾脏				拉帕努伊语 māpē
-talu	N	-	身体	腿				—
-kuwe	N	-	身体	颈部				—
-golu	N	-	身体	喉咙				波斯语 golu · 意大利语 gola（a→u）
-hisa	N	-	身体	膝盖				日语 hiza（z→s）
-keme	N	-	身体	牙				Tocharian B keme
-meye	N	-	身体	大脑				Bashkir meje
-dada	N	-	身体	胸部				印尼语 dada
-dosa	N	-	身体	背部，躯干背侧区域，区别后方				罗马尼亚语 dos（补尾 a）
-toma	N	-	身体	腹部				Yaqui toma
-lalu	N	-	身体	腰				Lak laˁlu
-soke	N	-	身体	手臂				Kunza soke
-peha	N	-	身体	皮肤				Maori peha
-goba	N	-	身体	手腕				—
-mubu	N	-	身体	指趾，手指或脚趾的上位词，按单指或单趾计				同根 · polinmubu 手指，kakinmubu 脚趾
-polinmubu	N	-	身体	手指，含拇指				poli手＋mubu指趾
-kakinmubu	N	-	身体	脚趾，含大脚趾				kaki脚＋mubu指趾
-lula	N	-	身体	拇指，手的大指，区别大脚趾				—
-moge	N	-	身体	踝部				—
-laya	N	-	身体	肩部				Gurindji laja
-hayo	N	-	身体	肘部				Bezhta hāyo
-simi	N	-	身体	嘴唇				Karata (Tokitin dialect) simi
-kawi	N	-	身体	泪液				—
-limu	N	-	身体	汗液				—
-lale	N	-	身体	伤口，按受损区域计，区别受伤事件				—
-dafo	N	-	身体	手掌				—
-suwa	N	-	身体	肌肉				—
-hipu	N	-	身体	髋部				英语 hip（ɪ→i，补 u）
-tume	N	-	身体	脊柱				—
-kiba	N	-	身体	颌				—
-komu	N	-	身体	神经				—
-bugi	N	-	身体	兽毛皮				Chamalal bugi
+laga	N	-	身体	身体，生物躯体整体，不含正文或组织义						Hinuq laga
+poli	N	-	身体	手，上肢末端，不含前臂						同根 · polinwe 手机，polinya 鼠标
+kaki	N	-	身体	脚						印尼语 kaki · 同根 · kakinmubu 脚趾
+mipo	N	-	身体	头						—
+fasa	N	-	身体	脸，头部正面的面部区域，区别脸颊						联想 · 英语face
+kaku	N	-	身体	脸颊						Yavitero kaku
+mata	N	-	身体	眼睛						汤加语 mata · 夏威夷语 maka（k→t）
+mimi	N	-	身体	耳朵						日语 mimi
+midi	N	-	身体	鼻子						—
+buka	N	-	身体	嘴						Saramaccan búka · 西班牙语 boca，转写 boka（o→u）
+buya	N	-	身体	血液						Forest Enets buja
+buyandisi	N	-	身体	血管，血液在体内流经的管道						buya血液＋disi管
+lafo	N	-	身体	动脉，沿血流离开心脏方向的血管						对应·lufo静脉
+lufo	N	-	身体	静脉，回流至心脏方向的血管，不按血色区分						—
+fala	N	-	身体	骨						Iraqw fara（ɾ→l）
+lasi	N	-	身体	舌头						Kunza lasi
+moyo	N	-	身体	心脏						斯瓦希里语 moyo
+kimo	N	-	身体	肝						日语 kimo
+hota	N	-	身体	胃，消化器官，区别腹部toma						—
+teko	N	-	身体	肺						—
+mape	N	-	身体	肾脏						拉帕努伊语 māpē
+talu	N	-	身体	腿						—
+kuwe	N	-	身体	颈部						—
+golu	N	-	身体	喉咙						波斯语 golu · 意大利语 gola（a→u）
+hisa	N	-	身体	膝盖						日语 hiza（z→s）
+keme	N	-	身体	牙						Tocharian B keme
+meye	N	-	身体	大脑						Bashkir meje
+dada	N	-	身体	胸部						印尼语 dada
+dosa	N	-	身体	背部，躯干背侧区域，区别后方						罗马尼亚语 dos（补尾 a）
+toma	N	-	身体	腹部						Yaqui toma
+lalu	N	-	身体	腰						Lak laˁlu
+soke	N	-	身体	手臂						Kunza soke
+peha	N	-	身体	皮肤						Maori peha
+goba	N	-	身体	手腕						—
+mubu	N	-	身体	指趾，手指或脚趾的上位词，按单指或单趾计						同根 · polinmubu 手指，kakinmubu 脚趾
+polinmubu	N	-	身体	手指，含拇指						poli手＋mubu指趾
+kakinmubu	N	-	身体	脚趾，含大脚趾						kaki脚＋mubu指趾
+lula	N	-	身体	拇指，手的大指，区别大脚趾						—
+moge	N	-	身体	踝部						—
+laya	N	-	身体	肩部						Gurindji laja
+hayo	N	-	身体	肘部						Bezhta hāyo
+simi	N	-	身体	嘴唇						Karata (Tokitin dialect) simi
+kawi	N	-	身体	泪液						—
+limu	N	-	身体	汗液						—
+lale	N	-	身体	伤口，按受损区域计，区别受伤事件						—
+dafo	N	-	身体	手掌						—
+suwa	N	-	身体	肌肉						—
+hipu	N	-	身体	髋部						英语 hip（ɪ→i，补 u）
+tume	N	-	身体	脊柱						—
+kiba	N	-	身体	颌						—
+komu	N	-	身体	神经						—
+bugi	N	-	身体	兽毛皮						Chamalal bugi
 ~~~
 
 ### B.40　时间与周期（21）
 
 ~~~text
-guyo	N	-	时间与周期	日，日夜周期或日历日对象，日界由模型约定				同根 · giwinguyo 生日，guyondudo 日期
-hali	N	-	时间与周期	白天，当地日间时段，不含整个昼夜				印尼语 hari（r→l） · 对照 kose 夜晚
-kose	N	-	时间与周期	夜晚，当地夜间时段				Cofán kose
-pagi	N	-	时间与周期	早晨，一日较早的时段				印尼语 pagi
-fulo	N	-	时间与周期	正午，按当地约定确定的中午				同根 · fulonmesi 下午，fulonbahu 午餐
-mesi	N	-	时间与周期	傍晚，白昼转入夜晚前后的时段				同根 · fulonmesi 下午，mesinbahu 晚餐
-liwi	N	-	时间与周期	周，日历周，区别任意连续七日				联想 · 「礼」拜的 li，加英语 week 的 w
-sipu	N	-	时间与周期	月，日历月份，区别月亮 file				对照 · sipu 月，pulu 年。两个词都收 u
-pulu	N	-	时间与周期	年，历法中的年份对象，不表示任意一年时长				对照 · 月 sipu 的末拍 pu，接到年 pulu 的开头
-towo	N	-	时间与周期	季节，当地年周期中可辨的时段，不要求四季制				—
-faya	N	-	时间与周期	春季，当地季节系统中的春季，不预设月份				联想 · 春天「发芽」fāyá
-leto	N	-	时间与周期	夏季，当地季节系统中的夏季，不预设月份				Serbo-Croatian leto
-fowo	N	-	时间与周期	秋季，当地季节系统中的秋季，不预设月份				对照 · 春季 faya，秋季 fowo，共用 f 起头
-dibu	N	-	时间与周期	冬季，当地季节系统中的冬季，不预设有雪				—
-lomunseda	N	-	时间与周期	小时，长为一小时的时段。时长数值用 dili。				lomu钟＋seda时长
-fulonmesi	N	-	时间与周期	下午，正午之后至傍晚之前的一段时间。				fulo正午＋mesi傍晚
-guyondudo	N	-	时间与周期	日期，历法中标识某一日的值。				guyo日＋dudo标记物
-tilanseda	N	-	时间与周期	片刻，极短的一段时间。				tila小＋seda时长
-meyunseda	N	-	时间与周期	持续很久（实例），按该类事态的通常时间衡量。				meyu长＋seda时长
-potonseda	N	-	时间与周期	持续很短（实例），相对于语境中的时间尺度。				poto短＋seda时长
-sedanlama	N	-	时间与周期	时段，起止之间的一段时间，不指其中某一点。				seda时长＋lama发生区间
+guyo	N	-	时间与周期	日，日夜周期或日历日对象，日界由模型约定						同根 · giwinguyo 生日，guyondudo 日期
+hali	N	-	时间与周期	白天，当地日间时段，不含整个昼夜						印尼语 hari（r→l） · 对照 kose 夜晚
+kose	N	-	时间与周期	夜晚，当地夜间时段						Cofán kose
+pagi	N	-	时间与周期	早晨，一日较早的时段						印尼语 pagi
+fulo	N	-	时间与周期	正午，按当地约定确定的中午						同根 · fulonmesi 下午，fulonbahu 午餐
+mesi	N	-	时间与周期	傍晚，白昼转入夜晚前后的时段						同根 · fulonmesi 下午，mesinbahu 晚餐
+liwi	N	-	时间与周期	周，日历周，区别任意连续七日						联想 · 「礼」拜的 li，加英语 week 的 w
+sipu	N	-	时间与周期	月，日历月份，区别月亮 file						对照 · sipu 月，pulu 年。两个词都收 u
+pulu	N	-	时间与周期	年，历法中的年份对象，不表示任意一年时长						对照 · 月 sipu 的末拍 pu，接到年 pulu 的开头
+towo	N	-	时间与周期	季节，当地年周期中可辨的时段，不要求四季制						—
+faya	N	-	时间与周期	春季，当地季节系统中的春季，不预设月份						联想 · 春天「发芽」fāyá
+leto	N	-	时间与周期	夏季，当地季节系统中的夏季，不预设月份						Serbo-Croatian leto
+fowo	N	-	时间与周期	秋季，当地季节系统中的秋季，不预设月份						对照 · 春季 faya，秋季 fowo，共用 f 起头
+dibu	N	-	时间与周期	冬季，当地季节系统中的冬季，不预设有雪						—
+lomunseda	N	-	时间与周期	小时，长为一小时的时段。时长数值用 dili。						lomu钟＋seda时长
+fulonmesi	N	-	时间与周期	下午，正午之后至傍晚之前的一段时间。						fulo正午＋mesi傍晚
+guyondudo	N	-	时间与周期	日期，历法中标识某一日的值。						guyo日＋dudo标记物
+tilanseda	N	-	时间与周期	片刻，极短的一段时间。						tila小＋seda时长
+meyunseda	N	-	时间与周期	持续很久（实例），按该类事态的通常时间衡量。						meyu长＋seda时长
+potonseda	N	-	时间与周期	持续很短（实例），相对于语境中的时间尺度。						poto短＋seda时长
+sedanlama	N	-	时间与周期	时段，起止之间的一段时间，不指其中某一点。						seda时长＋lama发生区间
 ~~~
 
 ### B.41　动作与变化（92）
 
 ~~~text
-paho	R	-	动作与变化	接触（接触者／所触物）。已发生接触。不要求有意或感知。				—
-sika	R	-	动作与变化	握持（握持者／所持物）。持续控制。不保证所有权。				斯瓦希里语 -shika（ʃ→s）
-tuku	e>e>e>p	-	动作与变化	放置（放置者／放置物／目标位置）。放置到位。不要求永久留在原处。				汤加语 tuku
-tawa	R	-	动作与变化	拿取（拿取者／物品）。主动取得控制。不保证所有权。				斯瓦希里语 -twaa（插 a）
-maba	e>e>e>p	-	动作与变化	带来（带来者／所带物／目标地）。到达目标地。与hiki加方向区别。				同根 · mabanbahu 外卖，mabankila 送达
-duwa	N	-	动作与变化	变化（变化物）。发生变化，方向未定。目标性质须另给。				Aché duwa
-laki	R	-	动作与变化	取得身份（主体／新身份或状态对象）。获得可指称的身份或状态。性质变化用 lakingohu，获得物品用 lasa。				对照 · 取得新状态，lakingohu 变得
-koho	R	-	动作与变化	选中（选择者／所选项）。作出实际选择。备选集另述。				夏威夷语 koho
-pela	R	-	动作与变化	放开（放开者／原受控对象）。主动解除控制。不等于丧失所有权。				—
-tebu	R	-	动作与变化	踢（踢者／被踢物）。要求脚部触及对象。踢向目标但未触及另述。				哈萨克语 tebu
-hasa	N	-	动作与变化	呼吸（呼吸者）。不要求一次完整周期。一次吸气或呼气须另说。				拟声联想 · 张口哈气，吸气时轻轻嘶一声
-fedi	R	-	动作与变化	玩（参与者／游戏）。不保证结束。不指定游戏可填silo。				—
-pehi	R	-	动作与变化	杀死（致死者／死亡者）。死亡成立。死因不自动等于故意杀害。				Marquesan pehi
-kewa	N	-	动作与变化	搏斗（参战者）。不保证获胜。对手不同于同伴。				Mapudungun kewa
-hika	R	-	动作与变化	击中（命中者或物／目标）。必须命中。不要求有意。				Modern Hebrew hika
-layu	R	-	动作与变化	狩猎（猎取者／猎物目标）。不保证捕获。针对尚未找到的种类可用概念项。				—
-mobo	R	-	动作与变化	推（施力者／被推物）。不保证位移。方向可加keba。				Aché mobo
-kusu	R	-	动作与变化	洗（洗涤者／被洗物）。不保证干净。结果可加safu。				Wayampi -kusu
-futa	R	-	动作与变化	擦（拭擦者／表面或物体）。不保证除尽污迹。被除去物不占第二项。				斯瓦希里语 -futa
-tihi	R	-	动作与变化	拉（施力者／被拉物）。不保证位移。不预设工具。				—
-folo	R	-	动作与变化	保管（保管者／所管物）。承担保管。不推出所有。				同根 · ludanfolo 信赖，filanfolo 保存
-liti	R	-	动作与变化	倾倒（倾倒者／所倒物质）。物质被倒出，不要求装满容器。目标另用lomo。				Serbo-Croatian liti
-muhi	R	-	动作与变化	失去（丧失者／原有对象）。原有关系终止。不要求知道去向。				—
-bita	R	-	动作与变化	打击（击打者／被打对象）。发生主动击打，不保证损伤。区分击中与殴打过程。				英语 biːt（iː→i，补 a）
-lulu	N	-	动作与变化	摇动（摇动物）。往复运动。使摇用使动。				汤加语 lulu
-sele	R	-	动作与变化	绑（捆绑者／被绑物）。形成束缚或连接。绳具另加fubu。				Seychelles Creole sele
-kuli	N	-	动作与变化	流（流动物）。发生流动。不保证流到终点。				巴斯克语 'kuri（r→l）
-fifu	R	-	动作与变化	救援（救援者／救援对象）。不保证脱险。职业和一次施救分开。				—
-kego	R	-	动作与变化	混合（混合者／材料总体）。开始混合，不要求均匀。混合物用medo。				Chechen kēgo
-mehu	N	-	动作与变化	燃烧（燃烧物）。燃烧发生。不保证烧尽。				—
-domu	R	-	动作与变化	伤害（致害者／受害者）。受到损害。范围广于器物损坏。				—
-fema	R	-	动作与变化	保护（保护者／保护对象）。有防护，不保证免受损害。泛防护。				同根 · femanhife 照料，femansefu 保险
-mawa	R	-	动作与变化	挂（悬挂者／悬挂物）。使物处于悬挂状态。挂靠位置另述。				—
-liko	R	-	动作与变化	打破（破坏者／被破物）。结构破裂。不限完全毁坏。				—
-lasa	R	-	动作与变化	获得（获得者／所得物）。获得成立，来源开放。包括非交接途径。				Khwarshi lasa
-kuya	R	-	动作与变化	抓住（捕捉者／所抓对象）。取得控制。不保证长期保有。				—
-lipu	R	-	动作与变化	偷取（偷取者／被偷物）。未经许可取走。原持有人另述。				—
-suba	R	-	动作与变化	攻击（攻击者／攻击目标）。不保证击中。区别造成伤害。				—
-fiwe	R	-	动作与变化	获胜（获胜者／比赛）。胜出成立。对手不占第二项。				—
-lofe	R	-	动作与变化	穿着（穿着者／衣物）。处于穿戴关系。进入该状态另述。				—
-pohe	R	-	动作与变化	创建（创建者／被创立事物）。要求开始存在。区别制作过程，可创立组织。				同根 · wenpohe 生成，hubanpohe 注册
-bafi	N	-	动作与变化	转动（旋转物）。发生旋转。不要求滚动位移。				—
-tega	R	-	动作与变化	缝制（缝制者／所缝物）。对衣物或部件加工，不保证制成。				Ingush tega
-meya	R	-	动作与变化	举起（举起者／被举物）。被举物上移，含支承动作。区别任意使上升。				—
-tamo	R	-	动作与变化	按压（施力者／被按物）。不保证形变。区别推移。				—
-hasu	R	-	动作与变化	遮盖（覆盖者／被覆盖物）。形成遮盖。不保证全部遮住。				Kannada haːsu（aː→a）
-kihi	e>e>e>p	-	动作与变化	连接（连接者／端点甲／端点乙）。已形成连接。两端点平行，方向另述。				同根 · katankihi 辅音，kihinbola 网球
-sape	R	-	动作与变化	阻止（阻止者／拟发生事项）。指定事项未发生。用事项描述或kahe内容，不提取未发生实例。				同根 · hubansape 屏蔽，doyensape 堵车
-deto	R	-	动作与变化	摩擦（摩擦者／被摩擦物）。不保证表面改变。接触媒介另加。				—
-sopi	R	-	动作与变化	扭转（操作者／被扭物）。施加扭转，不保证断裂。不限旋转角度。				—
-semu	R	-	动作与变化	点数（计数者／待点对象总体）。进行清点。不直接返回基数。				—
-sama	e>e>e>p	-	动作与变化	比较（比较者／对象甲／对象乙）。进行对照。不推出任何大小次序。				联想 · 英语 same，比较是否相同
-muso	R	-	动作与变化	操控（操作者／受控物）。有操作行为，不保证预期结果。区别单纯使用。				—
-hama	R	-	动作与变化	损坏（致损者／物件）。完整性或功能受损。未必破裂。				英语 harm（ɑː→a，补 a）
-lebe	R	-	动作与变化	表达意义（表达式／意义对象）。语境下具该义。不推出所述为真。				—
-fiha	e>e>e>p	-	动作与变化	解释（解释者／说明内容／受众）。说明成立。不保证听懂，命题转述另用somo。				同根 · fihanya 例子，heyanfiha 证明
-paga	e>e>e>p	-	动作与变化	支付（付款人／支付款项／收款人）。付款成立，不保证全额结清。价格另述。				Yavitero paga · 联想 英语 pay
-fidu	R	-	动作与变化	决定（决策者／事项）。达成决定。不保证执行。				—
-foba	R	-	动作与变化	带领（带领者／被带领者）。不保证到达。目标地点另加。				—
-sata	R	-	动作与变化	居住（居住者／居住地）。有生活居所，不要求当下在场。区别一次停留。				罗马尼亚语 sta（插 a） · 同根 · satanyo 公寓
-sige	R	-	动作与变化	跟随（跟随者／跟随对象）。不保证追上。路线另述。				Otomi sige
-fahi	R	-	动作与变化	分开（分离者／待分整体或群体）。至少部分分离。产出各部分另述。				汤加语 fahi
-bopo	N	-	动作与变化	上升（上升物）。高度增加。不要求有举起者。				联想 · 英语 pop up，向上弹起
-pati	N	-	动作与变化	下降（下降物）。高度减小。不限自由落体。				Colorado paʰ'ti-
-fumu	N	-	动作与变化	爆炸（爆炸物）。爆炸发生。不保证目标受损。				—
-suki	R	-	动作与变化	拾取（拾取者／被拾物）。从原位置拿起。不等于取得所有权。				—
-hufi	R	-	动作与变化	拥抱（拥抱者／被抱者）。不保证对方回抱。不自动互换。				Otomi hu̲fi
-lahe	R	-	动作与变化	拒收（拒收者／被提供物）。拒绝这次接收。不推出以后不取得。				—
-gela	R	-	动作与变化	吞下（吞咽者／吞入物）。吞入成立。不限食物。				孟加拉语 ɡela
-lehu	R	-	动作与变化	挤压（施力者／被挤物）。不保证挤出东西。产出物另述。				—
-tudu	N	-	动作与变化	赶忙（行动者）。有急迫性，不保证速度快。区别mabi。				Páez tudu-
-fusi	R	-	动作与变化	逃离（逃离者／来源地点）。离开来源，不保证最终安全。与haye相比含逃避动机。				Saramaccan fusí
-hole	R	-	动作与变化	追逐（追逐者／追逐目标）。不保证追上。区别跟随。				Yuwana hole
-mame	R	-	动作与变化	保卫（防守者／防守对象）。针对威胁采取防御，不保证守住。				—
-mofa	R	-	动作与变化	模仿（模仿者／原型）。不保证逼真。复制成品另用hafo。				汉语 模仿（略尾 ŋ）
-toki	N	-	动作与变化	潜入水中（潜入者）。进入水下。不要求长期停留。				—
-seso	R	-	动作与变化	编织（编织者／织物）。尚未成形的织物可在进行体内量化，纱线另用 misu。				—
-dali	R	-	动作与变化	烘烤（烘烤者／受热食材）。实施烘烤，不保证熟透。区别一般烹调。				Takia -dali
-tohe	N	-	动作与变化	融化（融化物）。发生固液变化。不要求全部融完。				—
-fuwi	N	-	动作与变化	沸腾（沸腾物）。处于沸腾过程。不要求烧干。				—
-sede	e>e>e>p	-	动作与变化	借出（出借者／出借物／借入者）。限成功交接并预期返还。许可借用不一定已交付。				Seychelles Creole sede
-moha	R	-	动作与变化	挣得（获得者／所得报酬）。已取得报酬资格。不保证到账。				—
-muhu	e>e>e>p	-	动作与变化	欠（债务人／所欠物或金额／债权人）。未清偿义务。不推出已支付。				—
-miwo	e>e>e>p	-	动作与变化	交换（交换者／对方／交出物）。本次交换已成立，第三项从第一人视角给出。换入物要能独立表达。				—
-sasu	R	-	动作与变化	雇用（雇用者／受雇者）。雇佣关系建立。不保证已支付工资。				同根 · sasunye 雇主
-liha	R	-	动作与变化	警告（警告者／受警告者）。不保证听从。风险内容另述。				—
-fati	R	-	动作与变化	做（行动者／所作用的对象）。实施某种行为，不指定方法或结果。				联想 · 英语 fact 中的 fa 与 t，做过的事
-fatinleso	N	-	动作与变化	差错，不合当前目标或规范的做法或结果，不暗示恶意。				fati做＋leso坏
-pedonfati	R	-	动作与变化	准备（准备者／所准备的对象），为随后使用而采取行动，不要求已就绪。				pedo打算＋fati做
-duwangohu	N	-	动作与变化	事态，实际发生或成立的事情，包括非人为事件。				duwa变化＋gohu状态
-lakingohu	N>e>p	-	动作与变化	变得（性质／经历者），从不具备该性质转为具备，区别取得物品。				laki取得身份＋gohu状态
-duwansehe	R	-	动作与变化	发生在…身上（事态／涉及者），不预设受损或有意。				duwa变化＋sehe主题
+paho	R	-	动作与变化	接触（接触者／所触物）。已发生接触。不要求有意或感知。						—
+sika	R	-	动作与变化	握持（握持者／所持物）。持续控制。不保证所有权。						斯瓦希里语 -shika（ʃ→s）
+tuku	e>e>e>p	-	动作与变化	放置（放置者／放置物／目标位置）。放置到位。不要求永久留在原处。						汤加语 tuku
+tawa	R	-	动作与变化	拿取（拿取者／物品）。主动取得控制。不保证所有权。						斯瓦希里语 -twaa（插 a）
+maba	e>e>e>p	-	动作与变化	带来（带来者／所带物／目标地）。到达目标地。与hiki加方向区别。						同根 · mabanbahu 外卖，mabankila 送达
+duwa	N	-	动作与变化	变化（变化物）。发生变化，方向未定。目标性质须另给。						Aché duwa
+laki	R	-	动作与变化	取得身份（主体／新身份或状态对象）。获得可指称的身份或状态。性质变化用 lakingohu，获得物品用 lasa。						对照 · 取得新状态，lakingohu 变得
+koho	R	-	动作与变化	选中（选择者／所选项）。作出实际选择。备选集另述。						夏威夷语 koho
+pela	R	-	动作与变化	放开（放开者／原受控对象）。主动解除控制。不等于丧失所有权。						—
+tebu	R	-	动作与变化	踢（踢者／被踢物）。要求脚部触及对象。踢向目标但未触及另述。						哈萨克语 tebu
+hasa	N	-	动作与变化	呼吸（呼吸者）。不要求一次完整周期。一次吸气或呼气须另说。						拟声联想 · 张口哈气，吸气时轻轻嘶一声
+fedi	R	-	动作与变化	玩（参与者／游戏）。不保证结束。不指定游戏可填silo。						—
+pehi	R	-	动作与变化	杀死（致死者／死亡者）。死亡成立。死因不自动等于故意杀害。						Marquesan pehi
+kewa	N	-	动作与变化	搏斗（参战者）。不保证获胜。对手不同于同伴。						Mapudungun kewa
+hika	R	-	动作与变化	击中（命中者或物／目标）。必须命中。不要求有意。						Modern Hebrew hika
+layu	R	-	动作与变化	狩猎（猎取者／猎物目标）。不保证捕获。针对尚未找到的种类可用概念项。						—
+mobo	R	-	动作与变化	推（施力者／被推物）。不保证位移。方向可加keba。						Aché mobo
+kusu	R	-	动作与变化	洗（洗涤者／被洗物）。不保证干净。结果可加safu。						Wayampi -kusu
+futa	R	-	动作与变化	擦（拭擦者／表面或物体）。不保证除尽污迹。被除去物不占第二项。						斯瓦希里语 -futa
+tihi	R	-	动作与变化	拉（施力者／被拉物）。不保证位移。不预设工具。						—
+folo	R	-	动作与变化	保管（保管者／所管物）。承担保管。不推出所有。						同根 · ludanfolo 信赖，filanfolo 保存
+liti	R	-	动作与变化	倾倒（倾倒者／所倒物质）。物质被倒出，不要求装满容器。目标另用lomo。						Serbo-Croatian liti
+muhi	R	-	动作与变化	失去（丧失者／原有对象）。原有关系终止。不要求知道去向。						—
+bita	R	-	动作与变化	打击（击打者／被打对象）。发生主动击打，不保证损伤。区分击中与殴打过程。						英语 biːt（iː→i，补 a）
+lulu	N	-	动作与变化	摇动（摇动物）。往复运动。使摇用使动。						汤加语 lulu
+sele	R	-	动作与变化	绑（捆绑者／被绑物）。形成束缚或连接。绳具另加fubu。						Seychelles Creole sele
+kuli	N	-	动作与变化	流（流动物）。发生流动。不保证流到终点。						巴斯克语 'kuri（r→l）
+fifu	R	-	动作与变化	救援（救援者／救援对象）。不保证脱险。职业和一次施救分开。						—
+kego	R	-	动作与变化	混合（混合者／材料总体）。开始混合，不要求均匀。混合物用medo。						Chechen kēgo
+mehu	N	-	动作与变化	燃烧（燃烧物）。燃烧发生。不保证烧尽。						—
+domu	R	-	动作与变化	伤害（致害者／受害者）。受到损害。范围广于器物损坏。						—
+fema	R	-	动作与变化	保护（保护者／保护对象）。有防护，不保证免受损害。泛防护。						同根 · femanhife 照料，femansefu 保险
+mawa	R	-	动作与变化	挂（悬挂者／悬挂物）。使物处于悬挂状态。挂靠位置另述。						—
+liko	R	-	动作与变化	打破（破坏者／被破物）。结构破裂。不限完全毁坏。						—
+lasa	R	-	动作与变化	获得（获得者／所得物）。获得成立，来源开放。包括非交接途径。						Khwarshi lasa
+kuya	R	-	动作与变化	抓住（捕捉者／所抓对象）。取得控制。不保证长期保有。						—
+lipu	R	-	动作与变化	偷取（偷取者／被偷物）。未经许可取走。原持有人另述。						—
+suba	R	-	动作与变化	攻击（攻击者／攻击目标）。不保证击中。区别造成伤害。						—
+fiwe	R	-	动作与变化	获胜（获胜者／比赛）。胜出成立。对手不占第二项。						—
+lofe	R	-	动作与变化	穿着（穿着者／衣物）。处于穿戴关系。进入该状态另述。						—
+pohe	R	-	动作与变化	创建（创建者／被创立事物）。要求开始存在。区别制作过程，可创立组织。						同根 · wenpohe 生成，hubanpohe 注册
+bafi	N	-	动作与变化	转动（旋转物）。发生旋转。不要求滚动位移。						—
+tega	R	-	动作与变化	缝制（缝制者／所缝物）。对衣物或部件加工，不保证制成。						Ingush tega
+meya	R	-	动作与变化	举起（举起者／被举物）。被举物上移，含支承动作。区别任意使上升。						—
+tamo	R	-	动作与变化	按压（施力者／被按物）。不保证形变。区别推移。						—
+hasu	R	-	动作与变化	遮盖（覆盖者／被覆盖物）。形成遮盖。不保证全部遮住。						Kannada haːsu（aː→a）
+kihi	e>e>e>p	-	动作与变化	连接（连接者／端点甲／端点乙）。已形成连接。两端点平行，方向另述。						同根 · katankihi 辅音，kihinbola 网球
+sape	R	-	动作与变化	阻止（阻止者／拟发生事项）。指定事项未发生。用事项描述或kahe内容，不提取未发生实例。						同根 · hubansape 屏蔽，doyensape 堵车
+deto	R	-	动作与变化	摩擦（摩擦者／被摩擦物）。不保证表面改变。接触媒介另加。						—
+sopi	R	-	动作与变化	扭转（操作者／被扭物）。施加扭转，不保证断裂。不限旋转角度。						—
+semu	R	-	动作与变化	点数（计数者／待点对象总体）。进行清点。不直接返回基数。						—
+sama	e>e>e>p	-	动作与变化	比较（比较者／对象甲／对象乙）。进行对照。不推出任何大小次序。						联想 · 英语 same，比较是否相同
+muso	R	-	动作与变化	操控（操作者／受控物）。有操作行为，不保证预期结果。区别单纯使用。						—
+hama	R	-	动作与变化	损坏（致损者／物件）。完整性或功能受损。未必破裂。						英语 harm（ɑː→a，补 a）
+lebe	R	-	动作与变化	表达意义（表达式／意义对象）。语境下具该义。不推出所述为真。						—
+fiha	e>e>e>p	-	动作与变化	解释（解释者／说明内容／受众）。说明成立。不保证听懂，命题转述另用somo。						同根 · fihanya 例子，heyanfiha 证明
+paga	e>e>e>p	-	动作与变化	支付（付款人／支付款项／收款人）。付款成立，不保证全额结清。价格另述。						Yavitero paga · 联想 英语 pay
+fidu	R	-	动作与变化	决定（决策者／事项）。达成决定。不保证执行。						—
+foba	R	-	动作与变化	带领（带领者／被带领者）。不保证到达。目标地点另加。						—
+sata	R	-	动作与变化	居住（居住者／居住地）。有生活居所，不要求当下在场。区别一次停留。						罗马尼亚语 sta（插 a） · 同根 · satanyo 公寓
+sige	R	-	动作与变化	跟随（跟随者／跟随对象）。不保证追上。路线另述。						Otomi sige
+fahi	R	-	动作与变化	分开（分离者／待分整体或群体）。至少部分分离。产出各部分另述。						汤加语 fahi
+bopo	N	-	动作与变化	上升（上升物）。高度增加。不要求有举起者。						联想 · 英语 pop up，向上弹起
+pati	N	-	动作与变化	下降（下降物）。高度减小。不限自由落体。						Colorado paʰ'ti-
+fumu	N	-	动作与变化	爆炸（爆炸物）。爆炸发生。不保证目标受损。						—
+suki	R	-	动作与变化	拾取（拾取者／被拾物）。从原位置拿起。不等于取得所有权。						—
+hufi	R	-	动作与变化	拥抱（拥抱者／被抱者）。不保证对方回抱。不自动互换。						Otomi hu̲fi
+lahe	R	-	动作与变化	拒收（拒收者／被提供物）。拒绝这次接收。不推出以后不取得。						—
+gela	R	-	动作与变化	吞下（吞咽者／吞入物）。吞入成立。不限食物。						孟加拉语 ɡela
+lehu	R	-	动作与变化	挤压（施力者／被挤物）。不保证挤出东西。产出物另述。						—
+tudu	N	-	动作与变化	赶忙（行动者）。有急迫性，不保证速度快。区别mabi。						Páez tudu-
+fusi	R	-	动作与变化	逃离（逃离者／来源地点）。离开来源，不保证最终安全。与haye相比含逃避动机。						Saramaccan fusí
+hole	R	-	动作与变化	追逐（追逐者／追逐目标）。不保证追上。区别跟随。						Yuwana hole
+mame	R	-	动作与变化	保卫（防守者／防守对象）。针对威胁采取防御，不保证守住。						—
+mofa	R	-	动作与变化	模仿（模仿者／原型）。不保证逼真。复制成品另用hafo。						汉语 模仿（略尾 ŋ）
+toki	N	-	动作与变化	潜入水中（潜入者）。进入水下。不要求长期停留。						—
+seso	R	-	动作与变化	编织（编织者／织物）。尚未成形的织物可在进行体内量化，纱线另用 misu。						—
+dali	R	-	动作与变化	烘烤（烘烤者／受热食材）。实施烘烤，不保证熟透。区别一般烹调。						Takia -dali
+tohe	N	-	动作与变化	融化（融化物）。发生固液变化。不要求全部融完。						—
+fuwi	N	-	动作与变化	沸腾（沸腾物）。处于沸腾过程。不要求烧干。						—
+sede	e>e>e>p	-	动作与变化	借出（出借者／出借物／借入者）。限成功交接并预期返还。许可借用不一定已交付。						Seychelles Creole sede
+moha	R	-	动作与变化	挣得（获得者／所得报酬）。已取得报酬资格。不保证到账。						—
+muhu	e>e>e>p	-	动作与变化	欠（债务人／所欠物或金额／债权人）。未清偿义务。不推出已支付。						—
+miwo	e>e>e>p	-	动作与变化	交换（交换者／对方／交出物）。本次交换已成立，第三项从第一人视角给出。换入物要能独立表达。						—
+sasu	R	-	动作与变化	雇用（雇用者／受雇者）。雇佣关系建立。不保证已支付工资。						同根 · sasunye 雇主
+liha	R	-	动作与变化	警告（警告者／受警告者）。不保证听从。风险内容另述。						—
+fati	R	-	动作与变化	做（行动者／所作用的对象）。实施某种行为，不指定方法或结果。						联想 · 英语 fact 中的 fa 与 t，做过的事
+fatinleso	N	-	动作与变化	差错，不合当前目标或规范的做法或结果，不暗示恶意。						fati做＋leso坏
+pedonfati	R	-	动作与变化	准备（准备者／所准备的对象），为随后使用而采取行动，不要求已就绪。						pedo打算＋fati做
+duwangohu	N	-	动作与变化	事态，实际发生或成立的事情，包括非人为事件。						duwa变化＋gohu状态
+lakingohu	N>e>p	-	动作与变化	变得（性质／经历者），从不具备该性质转为具备，区别取得物品。						laki取得身份＋gohu状态
+duwansehe	R	-	动作与变化	发生在…身上（事态／涉及者），不预设受损或有意。						duwa变化＋sehe主题
 ~~~
 
 ### B.42　语言知识与文化（56）
 
 ~~~text
-pofu	e>e>e>p	-	语言知识与文化	展示（展示者／展示物／受众）。使对象可供观察。不保证看见。				同根 · hubanpofu 发布
-pofa	e>e>e>p	-	语言知识与文化	发送（发送者／发送物／预定接收者）。发出成立，不保证送达。不自动推出pawa。				同根 · pofanye 配送员，mekinpofa 发消息
-duhe	N	-	语言知识与文化	信件				同根 · hubanduhe 电子邮件，duhenfudo 邮箱地址
-sema	N	-	语言知识与文化	说话（说者）。不指定内容。原话用lume，转述用sewi。				斯瓦希里语 -sema · 联想 汉语「说嘛」
-miso	N	-	语言知识与文化	绘画（画者）。画什么用 hiso 或给原实例加主题 sehe，实际画作用 medo。				—
-hiso	R	-	语言知识与文化	画出题材（画者／所画内容）。量化目标在画面内解释，给定对象可用作具体原型。与 miso 共享绘画实例，不保证已完稿。	logic	relate(@miso($1),@sehe,$2)	hefa	同尾音节 · miso 绘画
-tuha	N	-	语言知识与文化	图像				汉语 图画（tʰ→t，x→h，ua→a） · 同根 · tuhanyo 电影院
-guku	N	-	语言知识与文化	雕像，按独立造像计，区别表现对象				—
-fisu	N	-	语言知识与文化	故事				—
-kisi	N	-	语言知识与文化	祈祷（祈祷者）。不保证应验。对象和愿望另述。				—
-suso	N	-	语言知识与文化	游戏，游戏活动，游戏规则体系另辨				同根 · lagansuso 体育运动，susonfiwe 比赛
-lupe	N	-	语言知识与文化	新闻				—
-mosu	N	-	语言知识与文化	跳舞（舞者）。不要求表演。舞蹈作品须另取概念。				—
-siko	N	-	语言知识与文化	说谎（说者）。说者有误导意图，不保证对方相信。无意说错另述。				Rotuman siko
-peyo	N	-	语言知识与文化	音乐				同根 · peyonye 音乐家，peyonmesa 钢琴
-fifa	N	-	语言知识与文化	科学				—
-hufa	R	-	语言知识与文化	研究（研究者／课题对象）。系统调查，不保证得出结论				—
-pume	N	-	语言知识与文化	理论				—
-mapu	R	-	语言知识与文化	计算（计算者／题项）。执行计算。不保证正确，数值函数另用数学模组。				同根 · mapunwe 电脑
-pawa	R	-	语言知识与文化	接收（接收者／所收物）。要求来自一次传递。区别计划接收角色koka。				同根 · pawanmowi 收据，paganpawa 退款
-dewa	N	-	语言知识与文化	神祇，按相关信仰体系中的个体计，词典不作存在断言				印尼语 déwa · 同根 · hulundewa 仙子
-loho	N	-	语言知识与文化	系统				同根 · hekonloho 软件，hubanloho 平台
-sita	N	-	语言知识与文化	诗				—
-mibi	N	-	语言知识与文化	旋律				—
-dobo	N	-	语言知识与文化	鼓				Selice Romani dobo
-diyo	N	-	语言知识与文化	长笛				联想 · 「笛」声「悠」扬，di 加 yo
-sowe	N	-	语言知识与文化	小提琴				—
-fuso	N	-	语言知识与文化	吉他				—
-habu	N	-	语言知识与文化	笑话				—
-degu	N	-	语言知识与文化	闲谈（说者）。不要求就题达成共识。不限定消息可信度。				同根 · degunwe 聊天机器人，hubandegu 网聊
-ladu	N	-	语言知识与文化	观点				同根 · mekinladu 评论
-duta	N	-	语言知识与文化	警示标识				—
-sabu	e>e>e>p	-	语言知识与文化	指控（指控者／被指控者／所指行为）。不承诺指控为真。命题内容作对象时用kahe。				—
-moye	e>e>e>p	-	语言知识与文化	说服（说服者／对方／行动内容）。对方已同意，不保证执行。劝说未成功不可直接用。				—
-dase	R	-	语言知识与文化	惩罚（惩罚者／受罚者）。已实施惩罚。不预设有罪。				—
-soga	R	-	语言知识与文化	欺骗（欺骗者／欺骗对象）。采取误导行为，不自动推出信以为真。可不用语言。				—
-miyu	R	-	语言知识与文化	忽视（主体／事项）。未给予应有注意。不等于未感知。				—
-mihe	R	-	语言知识与文化	抱怨（抱怨者／所怨事项）。不要求对方处理。听者另述。				—
-towa	e>e>e>p	-	语言知识与文化	争论（争论者／对方／议题）。不保证达成共识。限定同一争论时参与者可互换视角。				—
-samonfifa	N	-	语言知识与文化	数学，研究数、结构、空间等的学科。				samo数＋fifa科学
-sahanmuwe	N	-	语言知识与文化	历史，过去发生的事及相关记述。				saha旧＋muwe记录
-peyonmesa	N	-	语言知识与文化	钢琴，通过键盘击弦发声的乐器，含模拟这一乐器的电钢琴。				peyo音乐＋mesa桌子
-peyonye	N	-	语言知识与文化	音乐家，从事音乐创作或演奏的人。				peyo音乐＋ye人
-peyonfufi	N	-	语言知识与文化	音乐会，供听众欣赏现场音乐的活动。				peyo音乐＋fufi相遇
-sitanye	N	-	语言知识与文化	诗人，创作诗歌的人。				sita诗＋ye人
-tuhanyo	N	-	语言知识与文化	电影院，向观众放映影片的场所。				tuha图像＋yo房间
-kobuntuha	R	-	语言知识与文化	想象（想象者／想象内容），目标可不实际存在。			hefa	kobu思考＋tuha图像
-toyanmoho	N	-	语言知识与文化	魔法，叙事中超出通常自然规律的力量或技艺。				toya主意＋moho力量
-toyanye	N	-	语言知识与文化	魔法师，故事中施行魔法的人物。				toya主意＋ye人
-hulundewa	N	-	语言知识与文化	仙子，故事中常与自然有关的精灵。				hulu叶＋dewa神祇
-lesondewa	N	-	语言知识与文化	恶魔，宗教或故事中的邪恶超自然存在。				leso坏＋dewa神祇
-kakinbola	N	-	语言知识与文化	足球，以脚踢球为主的团队运动。				kaki脚＋bola球
-kihinbola	N	-	语言知识与文化	网球，隔网用球拍击球的运动。				kihi连接＋bola球
-lidanbola	N	-	语言知识与文化	板球，持球板击球、在两端跑动得分的团队运动。				lida木材＋bola球
-lagansuso	N	-	语言知识与文化	体育运动，以锻炼、竞技或娱乐为目的的身体活动。				laga身体＋suso游戏
-susonfiwe	N	-	语言知识与文化	比赛，按约定规则争夺胜负的活动。				suso游戏＋fiwe获胜
+pofu	e>e>e>p	-	语言知识与文化	展示（展示者／展示物／受众）。使对象可供观察。不保证看见。						同根 · hubanpofu 发布
+pofa	e>e>e>p	-	语言知识与文化	发送（发送者／发送物／预定接收者）。发出成立，不保证送达。不自动推出pawa。						同根 · pofanye 配送员，mekinpofa 发消息
+duhe	N	-	语言知识与文化	信件						同根 · hubanduhe 电子邮件，duhenfudo 邮箱地址
+sema	N	-	语言知识与文化	说话（说者）。不指定内容。原话用lume，转述用sewi。						斯瓦希里语 -sema · 联想 汉语「说嘛」
+miso	N	-	语言知识与文化	绘画（画者）。画什么用 hiso 或给原实例加主题 sehe，实际画作用 medo。						—
+hiso	R	-	语言知识与文化	画出题材（画者／所画内容）。量化目标在画面内解释，给定对象可用作具体原型。与 miso 共享绘画实例，不保证已完稿。	logic	relate(@miso($1),@sehe,$2)	hefa			同尾音节 · miso 绘画
+tuha	N	-	语言知识与文化	图像						汉语 图画（tʰ→t，x→h，ua→a） · 同根 · tuhanyo 电影院
+guku	N	-	语言知识与文化	雕像，按独立造像计，区别表现对象						—
+fisu	N	-	语言知识与文化	故事						—
+kisi	N	-	语言知识与文化	祈祷（祈祷者）。不保证应验。对象和愿望另述。						—
+suso	N	-	语言知识与文化	游戏，游戏活动，游戏规则体系另辨						同根 · lagansuso 体育运动，susonfiwe 比赛
+lupe	N	-	语言知识与文化	新闻						—
+mosu	N	-	语言知识与文化	跳舞（舞者）。不要求表演。舞蹈作品须另取概念。						—
+siko	N	-	语言知识与文化	说谎（说者）。说者有误导意图，不保证对方相信。无意说错另述。						Rotuman siko
+peyo	N	-	语言知识与文化	音乐						同根 · peyonye 音乐家，peyonmesa 钢琴
+fifa	N	-	语言知识与文化	科学						—
+hufa	R	-	语言知识与文化	研究（研究者／课题对象）。系统调查，不保证得出结论						—
+pume	N	-	语言知识与文化	理论						—
+mapu	R	-	语言知识与文化	计算（计算者／题项）。执行计算。不保证正确，数值函数另用数学模组。						同根 · mapunwe 电脑
+pawa	R	-	语言知识与文化	接收（接收者／所收物）。要求来自一次传递。区别计划接收角色koka。						同根 · pawanmowi 收据，paganpawa 退款
+dewa	N	-	语言知识与文化	神祇，按相关信仰体系中的个体计，词典不作存在断言						印尼语 déwa · 同根 · hulundewa 仙子
+loho	N	-	语言知识与文化	系统						同根 · hekonloho 软件，hubanloho 平台
+sita	N	-	语言知识与文化	诗						—
+mibi	N	-	语言知识与文化	旋律						—
+dobo	N	-	语言知识与文化	鼓						Selice Romani dobo
+diyo	N	-	语言知识与文化	长笛						联想 · 「笛」声「悠」扬，di 加 yo
+sowe	N	-	语言知识与文化	小提琴						—
+fuso	N	-	语言知识与文化	吉他						—
+habu	N	-	语言知识与文化	笑话						—
+degu	N	-	语言知识与文化	闲谈（说者）。不要求就题达成共识。不限定消息可信度。						同根 · degunwe 聊天机器人，hubandegu 网聊
+ladu	N	-	语言知识与文化	观点						同根 · mekinladu 评论
+duta	N	-	语言知识与文化	警示标识						—
+sabu	e>e>e>p	-	语言知识与文化	指控（指控者／被指控者／所指行为）。不承诺指控为真。命题内容作对象时用kahe。						—
+moye	e>e>e>p	-	语言知识与文化	说服（说服者／对方／行动内容）。对方已同意，不保证执行。劝说未成功不可直接用。						—
+dase	R	-	语言知识与文化	惩罚（惩罚者／受罚者）。已实施惩罚。不预设有罪。						—
+soga	R	-	语言知识与文化	欺骗（欺骗者／欺骗对象）。采取误导行为，不自动推出信以为真。可不用语言。						—
+miyu	R	-	语言知识与文化	忽视（主体／事项）。未给予应有注意。不等于未感知。						—
+mihe	R	-	语言知识与文化	抱怨（抱怨者／所怨事项）。不要求对方处理。听者另述。						—
+towa	e>e>e>p	-	语言知识与文化	争论（争论者／对方／议题）。不保证达成共识。限定同一争论时参与者可互换视角。						—
+samonfifa	N	-	语言知识与文化	数学，研究数、结构、空间等的学科。						samo数＋fifa科学
+sahanmuwe	N	-	语言知识与文化	历史，过去发生的事及相关记述。						saha旧＋muwe记录
+peyonmesa	N	-	语言知识与文化	钢琴，通过键盘击弦发声的乐器，含模拟这一乐器的电钢琴。						peyo音乐＋mesa桌子
+peyonye	N	-	语言知识与文化	音乐家，从事音乐创作或演奏的人。						peyo音乐＋ye人
+peyonfufi	N	-	语言知识与文化	音乐会，供听众欣赏现场音乐的活动。						peyo音乐＋fufi相遇
+sitanye	N	-	语言知识与文化	诗人，创作诗歌的人。						sita诗＋ye人
+tuhanyo	N	-	语言知识与文化	电影院，向观众放映影片的场所。						tuha图像＋yo房间
+kobuntuha	R	-	语言知识与文化	想象（想象者／想象内容），目标可不实际存在。			hefa			kobu思考＋tuha图像
+toyanmoho	N	-	语言知识与文化	魔法，叙事中超出通常自然规律的力量或技艺。						toya主意＋moho力量
+toyanye	N	-	语言知识与文化	魔法师，故事中施行魔法的人物。						toya主意＋ye人
+hulundewa	N	-	语言知识与文化	仙子，故事中常与自然有关的精灵。						hulu叶＋dewa神祇
+lesondewa	N	-	语言知识与文化	恶魔，宗教或故事中的邪恶超自然存在。						leso坏＋dewa神祇
+kakinbola	N	-	语言知识与文化	足球，以脚踢球为主的团队运动。						kaki脚＋bola球
+kihinbola	N	-	语言知识与文化	网球，隔网用球拍击球的运动。						kihi连接＋bola球
+lidanbola	N	-	语言知识与文化	板球，持球板击球、在两端跑动得分的团队运动。						lida木材＋bola球
+lagansuso	N	-	语言知识与文化	体育运动，以锻炼、竞技或娱乐为目的的身体活动。						laga身体＋suso游戏
+susonfiwe	N	-	语言知识与文化	比赛，按约定规则争夺胜负的活动。						suso游戏＋fiwe获胜
 ~~~
 
 ### B.43　物质（29）
 
 ~~~text
-lida	N	-	物质	木材，木质材料，不要求已加工				Khwarshi (Khwarshi dialect) lida
-pasi	N	-	物质	材料类别，按材料种类计，区别一份原料				—
-mafe	N	-	物质	金属，金属材料，区别一般材料类别pasi				联想 · 金属的一个例子是铁，铁的符号 Fe
-mute	N	-	物质	金				Dargwa (Kubachi dialect) mute
-besi	N	-	物质	铁				印尼语 besi
-seke	N	-	物质	钢材				—
-deya	N	-	物质	气体				同根 · hasandeya 氧气，molandeya 蒸气
-gowo	N	-	物质	固态物				—
-mola	N	-	物质	液态物质				同根 · molanmafe 锡，molandeya 蒸气
-fato	N	-	物质	脂肪				英语 fat（æ→a，补尾 o） · 同根 · lolanfato 食用油
-hoha	N	-	物质	毛发				Bagvalal hoha
-disi	N	-	物质	管，管状物，区别管中物				同根 · buyandisi 血管
-mepe	N	-	物质	醇类				同根 · dehinmepe 果酒，hatunmepe 谷物酒
-feki	N	-	物质	煤炭				—
-hawo	N	-	物质	原子，按粒子计，区别元素种类				—
-lusa	N	-	物质	化学物质，按物质种类或样本分别计				同根 · lusanhusa 酸，domunlusa 毒物
-suhi	N	-	物质	黏土				—
-hasandeya	N	-	物质	氧气，通常供呼吸的分子氧，并非空气的全部。				hasa呼吸＋deya气体
-hatinpasi	N	-	物质	橡胶，具橡胶弹性的天然或合成材料。				hati易弯＋pasi材料类别
-luyansiha	N	-	物质	金刚石，宝石级的称钻石，不泛指一切硬石。				luya硬＋siha石头
-pamenmafe	N	-	物质	铜，金属元素 Cu。				pame红＋mafe金属
-sogonmafe	N	-	物质	银，金属元素 Ag。				sogo白＋mafe金属
-gelonmafe	N	-	物质	黄铜，以铜和锌为主的合金。				gelo黄＋mafe金属
-molanmafe	N	-	物质	锡，金属元素 Sn。				mola液态物质＋mafe金属
-molandeya	N	-	物质	蒸气，物质在特定条件下的气态，如水蒸气。				mola液态物质＋deya气体
-lusanhusa	N	-	物质	酸，具有酸的化学性质的物质，不要求能入口或有可觉察的酸味。				lusa化学物质＋husa酸
-domunlusa	N	-	物质	毒物，能在有关剂量和接触条件下使生物中毒的物质。				domu伤害＋lusa化学物质
-sulenduli	N	-	物质	烟，燃烧等过程产生的悬浮颗粒混合物。				sule空气＋duli灰尘
-mayenbama	N	-	物质	能量，物理量，不限于推动某次运动的动力来源。				maye动力＋bama量值为
+lida	N	-	物质	木材，木质材料，不要求已加工						Khwarshi (Khwarshi dialect) lida
+pasi	N	-	物质	材料类别，按材料种类计，区别一份原料						—
+mafe	N	-	物质	金属，金属材料，区别一般材料类别pasi						联想 · 金属的一个例子是铁，铁的符号 Fe
+mute	N	-	物质	金						Dargwa (Kubachi dialect) mute
+besi	N	-	物质	铁						印尼语 besi
+seke	N	-	物质	钢材						—
+deya	N	-	物质	气体						同根 · hasandeya 氧气，molandeya 蒸气
+gowo	N	-	物质	固态物						—
+mola	N	-	物质	液态物质						同根 · molanmafe 锡，molandeya 蒸气
+fato	N	-	物质	脂肪						英语 fat（æ→a，补尾 o） · 同根 · lolanfato 食用油
+hoha	N	-	物质	毛发						Bagvalal hoha
+disi	N	-	物质	管，管状物，区别管中物						同根 · buyandisi 血管
+mepe	N	-	物质	醇类						同根 · dehinmepe 果酒，hatunmepe 谷物酒
+feki	N	-	物质	煤炭						—
+hawo	N	-	物质	原子，按粒子计，区别元素种类						—
+lusa	N	-	物质	化学物质，按物质种类或样本分别计						同根 · lusanhusa 酸，domunlusa 毒物
+suhi	N	-	物质	黏土						—
+hasandeya	N	-	物质	氧气，通常供呼吸的分子氧，并非空气的全部。						hasa呼吸＋deya气体
+hatinpasi	N	-	物质	橡胶，具橡胶弹性的天然或合成材料。						hati易弯＋pasi材料类别
+luyansiha	N	-	物质	金刚石，宝石级的称钻石，不泛指一切硬石。						luya硬＋siha石头
+pamenmafe	N	-	物质	铜，金属元素 Cu。						pame红＋mafe金属
+sogonmafe	N	-	物质	银，金属元素 Ag。						sogo白＋mafe金属
+gelonmafe	N	-	物质	黄铜，以铜和锌为主的合金。						gelo黄＋mafe金属
+molanmafe	N	-	物质	锡，金属元素 Sn。						mola液态物质＋mafe金属
+molandeya	N	-	物质	蒸气，物质在特定条件下的气态，如水蒸气。						mola液态物质＋deya气体
+lusanhusa	N	-	物质	酸，具有酸的化学性质的物质，不要求能入口或有可觉察的酸味。						lusa化学物质＋husa酸
+domunlusa	N	-	物质	毒物，能在有关剂量和接触条件下使生物中毒的物质。						domu伤害＋lusa化学物质
+sulenduli	N	-	物质	烟，燃烧等过程产生的悬浮颗粒混合物。						sule空气＋duli灰尘
+mayenbama	N	-	物质	能量，物理量，不限于推动某次运动的动力来源。						maye动力＋bama量值为
 ~~~
 
 ### B.44　交通与运输（12）
 
 ~~~text
-sodu	N	-	交通与运输	载具，专为运送人货制成，运行时与载荷同行				交通组，首元音 o
-doye	N	-	交通与运输	车，陆上车辆，不限汽车				交通组，首元音 o
-tukendoye	N	-	交通与运输	汽车，道路用自驱机动车，区别一般车				tuke发动机＋doye车
-lowe	N	-	交通与运输	火车，按列车整体计，区别车厢				同根 · gidenlowe 地铁
-bote	N	-	交通与运输	船，供水面航行的船类实体，不要求发动机				西班牙语 bote · 交通组，首元音 o · 联想 英语 boat
-fulansodu	N	-	交通与运输	航空器，设计用于空中运载的飞行器				fula飞行＋sodu载具
-fulansodunwa	N	-	交通与运输	机场，供航空器起降并配有相应设施的场所				fulansodu航空器＋wa地方
-didu	N	-	交通与运输	轮子，能绕轴转动的轮形部件				Karata didu
-kedu	R	-	交通与运输	驾驶（驾驶者／载具）。实施驾驶，不保证抵达。职业用gupa。				—
-sihu	R	-	交通与运输	骑乘（骑乘者／所骑对象）。不要求驾驶。不限动物。				—
-guha	N	-	交通与运输	轨道，导引载具沿线行进的设施				—
-tuke	N	-	交通与运输	发动机，把能量转为机械动力的装置				同根 · tukendoye 汽车
+sodu	N	-	交通与运输	载具，专为运送人货制成，运行时与载荷同行						交通组，首元音 o
+doye	N	-	交通与运输	车，陆上车辆，不限汽车						交通组，首元音 o
+tukendoye	N	-	交通与运输	汽车，道路用自驱机动车，区别一般车						tuke发动机＋doye车
+lowe	N	-	交通与运输	火车，按列车整体计，区别车厢						同根 · gidenlowe 地铁
+bote	N	-	交通与运输	船，供水面航行的船类实体，不要求发动机						西班牙语 bote · 交通组，首元音 o · 联想 英语 boat
+fulansodu	N	-	交通与运输	航空器，设计用于空中运载的飞行器						fula飞行＋sodu载具
+fulansodunwa	N	-	交通与运输	机场，供航空器起降并配有相应设施的场所						fulansodu航空器＋wa地方
+didu	N	-	交通与运输	轮子，能绕轴转动的轮形部件						Karata didu
+kedu	R	-	交通与运输	驾驶（驾驶者／载具）。实施驾驶，不保证抵达。职业用gupa。						—
+sihu	R	-	交通与运输	骑乘（骑乘者／所骑对象）。不要求驾驶。不限动物。						—
+guha	N	-	交通与运输	轨道，导引载具沿线行进的设施						—
+tuke	N	-	交通与运输	发动机，把能量转为机械动力的装置						同根 · tukendoye 汽车
 ~~~
 
 ### B.45　照护（2）
 
 ~~~text
-leku	N	-	照护	药物，以预防或治疗为用途的物质或制剂，不保证奏效				Old Church Slavonic lěkŭ
-femanhife	R	-	照护	照料（照料者／被照料者），承担对方生活或健康所需的照顾。				fema保护＋hife帮助
+leku	N	-	照护	药物，以预防或治疗为用途的物质或制剂，不保证奏效						Old Church Slavonic lěkŭ
+femanhife	R	-	照护	照料（照料者／被照料者），承担对方生活或健康所需的照顾。						fema保护＋hife帮助
 ~~~
 
 ### B.46　用途、材料与职业（4）
 
 ~~~text
-giyo	N>e>p	-	用途、材料与职业	指定用途（活动性质／器具或设施）。具有设计或指定用途。不保证实际使用。				对照 · giyo 看器具做什么，suta 看容器装什么
-suta	N>e>p	-	用途、材料与职业	指定容纳（内容物性质／容器）。有指定容纳用途。不保证现在装有。				对照 · suta 看容器装什么，giyo 看器具做什么
-mahi	N>e>p	-	用途、材料与职业	主要材质（材料性质／制成品）。主要由该类材料构成。不指定来源地。				联想 · 英语 material 的 ma，先放材料，再说制品
-gupa	N>e>p	-	用途、材料与职业	以某活动为业（活动性质／从业者）。具有职业职责。不保证此刻在做。				—
+giyo	N>e>p	-	用途、材料与职业	指定用途（活动性质／器具或设施）。具有设计或指定用途。不保证实际使用。						对照 · giyo 看器具做什么，suta 看容器装什么
+suta	N>e>p	-	用途、材料与职业	指定容纳（内容物性质／容器）。有指定容纳用途。不保证现在装有。						对照 · suta 看容器装什么，giyo 看器具做什么
+mahi	N>e>p	-	用途、材料与职业	主要材质（材料性质／制成品）。主要由该类材料构成。不指定来源地。						联想 · 英语 material 的 ma，先放材料，再说制品
+gupa	N>e>p	-	用途、材料与职业	以某活动为业（活动性质／从业者）。具有职业职责。不保证此刻在做。						—
 ~~~
 
 ### B.47　社会（39）
 
 ~~~text
-memo	N	-	社会	社会规则				同根 · katanmemo 语法，bifonmemo 证据
-fali	N	-	社会	法律				汉语 法律（y→i） · 同根 · falinye 警察
-lusu	N	-	社会	国家，政治共同体，区别国土或政府				同根 · fofunlusu 共和国，lusunfewe 首都
-figo	N	-	社会	政府，行使治理职能的机构整体				同根 · figonpihu 议会
-gehi	N	-	社会	经营（经营者）。不保证盈利。公司是组织，经营是活动。				—
-labo	N	-	社会	疾病类别，按病种计，区别病例和患病者				—
-mase	N	-	社会	句子，语言单位，区别命题内容				—
-losi	N	-	社会	一节课				—
-siwa	N	-	社会	厕所，便溺设施或专用处所，不要求独立房间				—
-miku	N	-	社会	谨慎（行动者）。有审慎倾向。不保证安全。				—
-sofa	N	-	社会	礼物，按赠送物计，区别赠送事件				—
-kosa	N	-	社会	罪行				Iraqw kosa
-lolo	N	-	社会	薪酬				—
-keyo	N	-	社会	税款				—
-dike	N	-	社会	传统				—
-giya	N	-	社会	意外事故				—
-teli	N	-	社会	人群，在一处聚集的人构成的群体，不要求组织身份				Bezhta teli
-mofi	N	-	社会	战役，战争中的一次作战行动				—
-poyu	N	-	社会	宗教				同根 · poyunwa 宗教场所，poyunye 神职人员
-sedo	N	-	社会	社会，具有持续社会联系的人群整体				—
-falinye	N	-	社会	警察，依法履行公共治安职务的人，不泛指法律职业。				fali法律＋ye人
-falinpihu	N	-	社会	警方，承担公共治安职能的机构。				fali法律＋pihu团体
-falinsudi	N	-	社会	司法程序，依法审理案件的程序。				fali法律＋sudi法庭
-lelinluwa	N	-	社会	邻居，住处相近的人。				leli家＋luwa近
-fetunbala	N	-	社会	学童，接受学校教育的儿童。				fetu学校＋bala儿童
-mamonye	N	-	社会	雇员，受雇为雇主工作的人。				mamo工作＋ye人
-sasunye	N	-	社会	雇主，雇用他人工作的一方。				sasu雇用＋ye人
-bimunhifenye	N	-	社会	护理人员，以照料病人为职责的人，包括护士。				bimu生病＋hife帮助＋ye人
-pilonyo	N	-	社会	诊室，医护人员为病人看诊的房间。				pilo治疗＋yo房间
-fetunyo	N	-	社会	教室，进行课堂教学的房间。				fetu学校＋yo房间
-bukunwa	N	-	社会	图书馆，组织藏书并提供阅览或借阅服务的机构或场所。				buku书＋wa地方
-sodunye	N	-	社会	乘客，乘交通工具出行的人，不含当班驾驶者。				sodu载具＋ye人
-fulanye	N	-	社会	飞行员，驾驶航空器的人。				fula飞行＋ye人
-halankihi	N	-	社会	路口，两条或更多道路相交或相接的地点。				hala道路＋kihi连接
-halanposa	N	-	社会	交通信号灯，用灯光指示通行或停止的设施。				hala道路＋posa光
-sodunwa	N	-	社会	停车场，为停放车辆划定的场地。				sodu载具＋wa地方
-satanyo	N	-	社会	公寓，建筑内可独立居住的一套住房。				sata居住＋yo房间
-mupanwa	N	-	社会	营地，为暂时驻留或露营使用的场地。				mupa帐篷＋wa地方
-haminpihu	N	-	社会	队列，为依次通行或接受服务排成的行列。				hami站立＋pihu团体
+memo	N	-	社会	社会规则						同根 · katanmemo 语法，bifonmemo 证据
+fali	N	-	社会	法律						汉语 法律（y→i） · 同根 · falinye 警察
+lusu	N	-	社会	国家，政治共同体，区别国土或政府						同根 · fofunlusu 共和国，lusunfewe 首都
+figo	N	-	社会	政府，行使治理职能的机构整体						同根 · figonpihu 议会
+gehi	N	-	社会	经营（经营者）。不保证盈利。公司是组织，经营是活动。						—
+labo	N	-	社会	疾病类别，按病种计，区别病例和患病者						—
+mase	N	-	社会	句子，语言单位，区别命题内容						—
+losi	N	-	社会	一节课						—
+siwa	N	-	社会	厕所，便溺设施或专用处所，不要求独立房间						—
+miku	N	-	社会	谨慎（行动者）。有审慎倾向。不保证安全。						—
+sofa	N	-	社会	礼物，按赠送物计，区别赠送事件						—
+kosa	N	-	社会	罪行						Iraqw kosa
+lolo	N	-	社会	薪酬						—
+keyo	N	-	社会	税款						—
+dike	N	-	社会	传统						—
+giya	N	-	社会	意外事故						—
+teli	N	-	社会	人群，在一处聚集的人构成的群体，不要求组织身份						Bezhta teli
+mofi	N	-	社会	战役，战争中的一次作战行动						—
+poyu	N	-	社会	宗教						同根 · poyunwa 宗教场所，poyunye 神职人员
+sedo	N	-	社会	社会，具有持续社会联系的人群整体						—
+falinye	N	-	社会	警察，依法履行公共治安职务的人，不泛指法律职业。						fali法律＋ye人
+falinpihu	N	-	社会	警方，承担公共治安职能的机构。						fali法律＋pihu团体
+falinsudi	N	-	社会	司法程序，依法审理案件的程序。						fali法律＋sudi法庭
+lelinluwa	N	-	社会	邻居，住处相近的人。						leli家＋luwa近
+fetunbala	N	-	社会	学童，接受学校教育的儿童。						fetu学校＋bala儿童
+mamonye	N	-	社会	雇员，受雇为雇主工作的人。						mamo工作＋ye人
+sasunye	N	-	社会	雇主，雇用他人工作的一方。						sasu雇用＋ye人
+bimunhifenye	N	-	社会	护理人员，以照料病人为职责的人，包括护士。						bimu生病＋hife帮助＋ye人
+pilonyo	N	-	社会	诊室，医护人员为病人看诊的房间。						pilo治疗＋yo房间
+fetunyo	N	-	社会	教室，进行课堂教学的房间。						fetu学校＋yo房间
+bukunwa	N	-	社会	图书馆，组织藏书并提供阅览或借阅服务的机构或场所。						buku书＋wa地方
+sodunye	N	-	社会	乘客，乘交通工具出行的人，不含当班驾驶者。						sodu载具＋ye人
+fulanye	N	-	社会	飞行员，驾驶航空器的人。						fula飞行＋ye人
+halankihi	N	-	社会	路口，两条或更多道路相交或相接的地点。						hala道路＋kihi连接
+halanposa	N	-	社会	交通信号灯，用灯光指示通行或停止的设施。						hala道路＋posa光
+sodunwa	N	-	社会	停车场，为停放车辆划定的场地。						sodu载具＋wa地方
+satanyo	N	-	社会	公寓，建筑内可独立居住的一套住房。						sata居住＋yo房间
+mupanwa	N	-	社会	营地，为暂时驻留或露营使用的场地。						mupa帐篷＋wa地方
+haminpihu	N	-	社会	队列，为依次通行或接受服务排成的行列。						hami站立＋pihu团体
 ~~~
 
 ### B.48　制度（27）
 
 ~~~text
-dafa	N	-	制度	大学，高等教育机构				联想 · 上「大」学，学「法」律
-foha	N	-	制度	银行，金融机构，区别营业网点				—
-fipa	N	-	制度	公司，按制度组织经营的企业实体				—
-koso	N	-	制度	监狱，执行监禁的机构，区别单间牢房				卡努里语 kósò
-fofu	N	-	制度	选举				—
-bopi	N	-	制度	总统，任总统职务的人，区别职务本身				—
-femo	N	-	制度	部长，任部长职务的人，区别所辖部门				—
-fume	N	-	制度	皇帝，居皇帝之位的人				同根 · fumenlema 国王，fumenmiya 女王
-pete	N	-	制度	公平正义，评价原则，计数须给出具体准则				—
-goye	N	-	制度	奖章，按授予的实物计，区别荣誉本身				—
-lamu	N	-	制度	奖赏				—
-ludi	N	-	制度	盗窃行为				—
-liye	N	-	制度	欺诈行为				—
-hapo	N	-	制度	战争，按持续的冲突整体计，区别单场战役				—
-sefu	N	-	制度	条约				同根 · kalansefu 合同，femansefu 保险
-fofunlusu	N	-	制度	共和国，国家元首职位不按君主世袭方式产生的政体。				fofu选举＋lusu国家
-figonpihu	N	-	制度	议会，依法行使立法或审议职能的机构。				figo政府＋pihu团体
-fumenlema	N	-	制度	国王，男性君主。				fume皇帝＋lema男性
-fumenmiya	N	-	制度	女王，女性君主。				fume皇帝＋miya女性
-fumenbuwo	N	-	制度	王宫，君主办公或居住的宫殿。				fume皇帝＋buwo房屋
-sudinye	N	-	制度	法官，依法审理、裁判案件的人。				sudi法庭＋ye人
-falinhifenye	N	-	制度	律师，依法为当事人提供法律服务的人。				fali法律＋hife帮助＋ye人
-poyunwa	N	-	制度	宗教场所，用于集体礼拜、祈祷或举行宗教仪式的地点。				poyu宗教＋wa地方
-poyunye	N	-	制度	神职人员，担任宗教职务的人。				poyu宗教＋ye人
-lusunfewe	N	-	制度	首都，国家法定或实际的中央政府所在地。				lusu国家＋fewe城市
-satansite	N	-	制度	村庄，通常规模较小的乡村聚落。				sata居住＋site城镇
-kosonye	N	-	制度	囚犯，被关押在监狱中的人。				koso监狱＋ye人
+dafa	N	-	制度	大学，高等教育机构						联想 · 上「大」学，学「法」律
+foha	N	-	制度	银行，金融机构，区别营业网点						—
+fipa	N	-	制度	公司，按制度组织经营的企业实体						—
+koso	N	-	制度	监狱，执行监禁的机构，区别单间牢房						卡努里语 kósò
+fofu	N	-	制度	选举						—
+bopi	N	-	制度	总统，任总统职务的人，区别职务本身						—
+femo	N	-	制度	部长，任部长职务的人，区别所辖部门						—
+fume	N	-	制度	皇帝，居皇帝之位的人						同根 · fumenlema 国王，fumenmiya 女王
+pete	N	-	制度	公平正义，评价原则，计数须给出具体准则						—
+goye	N	-	制度	奖章，按授予的实物计，区别荣誉本身						—
+lamu	N	-	制度	奖赏						—
+ludi	N	-	制度	盗窃行为						—
+liye	N	-	制度	欺诈行为						—
+hapo	N	-	制度	战争，按持续的冲突整体计，区别单场战役						—
+sefu	N	-	制度	条约						同根 · kalansefu 合同，femansefu 保险
+fofunlusu	N	-	制度	共和国，国家元首职位不按君主世袭方式产生的政体。						fofu选举＋lusu国家
+figonpihu	N	-	制度	议会，依法行使立法或审议职能的机构。						figo政府＋pihu团体
+fumenlema	N	-	制度	国王，男性君主。						fume皇帝＋lema男性
+fumenmiya	N	-	制度	女王，女性君主。						fume皇帝＋miya女性
+fumenbuwo	N	-	制度	王宫，君主办公或居住的宫殿。						fume皇帝＋buwo房屋
+sudinye	N	-	制度	法官，依法审理、裁判案件的人。						sudi法庭＋ye人
+falinhifenye	N	-	制度	律师，依法为当事人提供法律服务的人。						fali法律＋hife帮助＋ye人
+poyunwa	N	-	制度	宗教场所，用于集体礼拜、祈祷或举行宗教仪式的地点。						poyu宗教＋wa地方
+poyunye	N	-	制度	神职人员，担任宗教职务的人。						poyu宗教＋ye人
+lusunfewe	N	-	制度	首都，国家法定或实际的中央政府所在地。						lusu国家＋fewe城市
+satansite	N	-	制度	村庄，通常规模较小的乡村聚落。						sata居住＋site城镇
+kosonye	N	-	制度	囚犯，被关押在监狱中的人。						koso监狱＋ye人
 ~~~
 
 ### B.49　日用物品（26）
 
 ~~~text
-kadi	N	-	日用物品	铃，能发出铃声的器物，区别声音				同根 · mekinkadi 通知
-lilu	N	-	日用物品	灯，照明器具，区别光 posa				—
-saya	N	-	日用物品	裙子，裙类衣物				Negerhollands saya
-soti	N	-	日用物品	衬衫，衬衫类上衣				罗图马语 soti
-gute	N	-	日用物品	外套，穿于其他衣物外的衣服				—
-tefe	N	-	日用物品	盘子，较浅而宽的盛放器皿				—
-lota	N	-	日用物品	毯子，覆盖或保暖用的织物制品				—
-migo	N	-	日用物品	砖，按成形砌块计				—
-kola	N	-	日用物品	围栏，分隔或围护区域的栏状设施				瓜拉尼语 kora（r→l）
-tula	N	-	日用物品	面具，遮盖或装饰面部的制品				同根 · bukantula 口罩
-dubi	N	-	日用物品	金属丝，按连续一段计，材质限金属				—
-dotu	N	-	日用物品	衣扣，扣合衣物的部件				—
-boho	N	-	日用物品	头盔，保护头部的装备				Otomi boho
-hame	N	-	日用物品	硬币，按枚计，无论面值				—
-dilo	N	-	日用物品	旗				—
-teso	N	-	日用物品	日历				—
-mupa	N	-	日用物品	帐篷，可架设和拆收的遮蔽设施				同根 · mupanwa 营地
-somanmowi	N	-	日用物品	书页，书本中单独一面的版面。				soma阅读＋mowi纸
-bukantula	N	-	日用物品	口罩，覆盖口鼻用于防护或卫生的用品。				buka嘴＋tula面具
-lagangesu	N	-	日用物品	体温，身体的温度。				laga身体＋gesu温度
-sesingafi	N	-	日用物品	冰箱，利用低温保存食品等物的设备。				sesi新鲜＋gafi箱子
-kusunwe	N	-	日用物品	洗衣机，用于清洗衣物的机器。				kusu洗＋we机器
-lomunya	N	-	日用物品	手表，戴在手腕上的计时器。				lomu钟＋ya工具
-lokanya	N	-	日用物品	钥匙，专门用于开锁的物件。				loka锁具＋ya工具
-lalanposa	N	-	日用物品	闪电，雷暴放电产生的光。				lala天空＋posa光
-lalantope	N	-	日用物品	雷声，雷暴放电引起的声响。				lala天空＋tope声音
+kadi	N	-	日用物品	铃，能发出铃声的器物，区别声音						同根 · mekinkadi 通知
+lilu	N	-	日用物品	灯，照明器具，区别光 posa						—
+saya	N	-	日用物品	裙子，裙类衣物						Negerhollands saya
+soti	N	-	日用物品	衬衫，衬衫类上衣						罗图马语 soti
+gute	N	-	日用物品	外套，穿于其他衣物外的衣服						—
+tefe	N	-	日用物品	盘子，较浅而宽的盛放器皿						—
+lota	N	-	日用物品	毯子，覆盖或保暖用的织物制品						—
+migo	N	-	日用物品	砖，按成形砌块计						—
+kola	N	-	日用物品	围栏，分隔或围护区域的栏状设施						瓜拉尼语 kora（r→l）
+tula	N	-	日用物品	面具，遮盖或装饰面部的制品						同根 · bukantula 口罩
+dubi	N	-	日用物品	金属丝，按连续一段计，材质限金属						—
+dotu	N	-	日用物品	衣扣，扣合衣物的部件						—
+boho	N	-	日用物品	头盔，保护头部的装备						Otomi boho
+hame	N	-	日用物品	硬币，按枚计，无论面值						—
+dilo	N	-	日用物品	旗						—
+teso	N	-	日用物品	日历						—
+mupa	N	-	日用物品	帐篷，可架设和拆收的遮蔽设施						同根 · mupanwa 营地
+somanmowi	N	-	日用物品	书页，书本中单独一面的版面。						soma阅读＋mowi纸
+bukantula	N	-	日用物品	口罩，覆盖口鼻用于防护或卫生的用品。						buka嘴＋tula面具
+lagangesu	N	-	日用物品	体温，身体的温度。						laga身体＋gesu温度
+sesingafi	N	-	日用物品	冰箱，利用低温保存食品等物的设备。						sesi新鲜＋gafi箱子
+kusunwe	N	-	日用物品	洗衣机，用于清洗衣物的机器。						kusu洗＋we机器
+lomunya	N	-	日用物品	手表，戴在手腕上的计时器。						lomu钟＋ya工具
+lokanya	N	-	日用物品	钥匙，专门用于开锁的物件。						loka锁具＋ya工具
+lalanposa	N	-	日用物品	闪电，雷暴放电产生的光。						lala天空＋posa光
+lalantope	N	-	日用物品	雷声，雷暴放电引起的声响。						lala天空＋tope声音
 ~~~
 
 ### B.50　工艺与技术（38）
 
 ~~~text
-kube	N	-	工艺与技术	电池，以一个供电单元计，电池组另定边界				同根 · kubenfalo 充电
-fowi	N	-	工艺与技术	螺钉，带外螺纹的紧固件				—
-bipu	N	-	工艺与技术	刃，刀具等的切削边缘，不指整把刀				—
-fihi	N	-	工艺与技术	船帆，利用风力推进船的部件				—
-gulu	N	-	工艺与技术	铰链，允许绕轴转动的连接件				—
-goli	N	-	工艺与技术	泵，输送流体的机械装置				—
-liso	N	-	工艺与技术	缆线，按独立连接或承力缆段计				同根 · tisenliso 电源线
-lawe	R	-	工艺与技术	印刷（印刷者／原稿或内容）。进行印制，不保证印完。印张用medo。				—
-hafo	R	-	工艺与技术	复制（复制者／原件）。要求得到副本。副本用medo。				同根 · filanhafo 备份
-sote	R	-	工艺与技术	扫描（扫描者／扫描源）。执行扫描，不保证生成文件。扫描件用medo。				—
-muwe	R	-	工艺与技术	记录（记录者／所记内容）。留下记录，不保证内容属实。保存的记录物用medo。				同根 · muwenpihu 清单，muwensoma 核查
-sisa	e>e>e>p	-	工艺与技术	注入（注入者／注入物／目标体）。有内容进入目标体。不保证全部注完。				—
-kome	R	-	工艺与技术	打磨（打磨者／工件）。表面加工，不保证光滑。砂石用fubu。				—
-tewe	R	-	工艺与技术	雕刻（雕刻者／被刻基材）。对基材加工，不保证成品。雕像用medo。				—
-sibi	R	-	工艺与技术	磨碎（研磨者／原料）。发生碎化，不限定粒度。粉末用medo。				—
-sudu	R	-	工艺与技术	钻孔（钻孔者／基材）。钻进加工，不要求贯穿。孔用medo。				—
-faga	R	-	工艺与技术	设计（设计者／设计目标）。量化目标在设计方案内解释，不要求实物已经或终将制成。			hefa	—
-fodo	N	-	工艺与技术	实验				—
-labanwe	N	-	工艺与技术	收音机，接收无线电广播并还原声音的设备。				laba波浪＋we机器
-labantope	N	-	工艺与技术	无线电广播，以无线电向公众传送的音频节目或活动。				laba波浪＋tope声音
-posantuha	N	-	工艺与技术	照片，以光学成像记录的静态画面，包括数码照片。				posa光＋tuha图像
-tuhanya	N	-	工艺与技术	相机，拍摄静态或活动影像的器具。				tuha图像＋ya工具
-tuhanfati	R	-	工艺与技术	拍摄（拍摄者／实际取景对象），成像结果用 medo。				tuha图像＋fati做
-posanwe	N	-	工艺与技术	电视机，接收和播放电视节目的设备。				posa光＋we机器
-lusanloyo	N	-	工艺与技术	塑料，可塑成形的聚合物材料。				lusa化学物质＋loyo物件
-tisenya	N	-	工艺与技术	充电器，向电池或设备供给充电电力的器具。				tise电＋ya工具
-kubenfalo	R	-	工艺与技术	充电（操作者／设备或电池），向其补充电能，不保证充满。				kube电池＋falo填满
-tisenmaye	N	-	工艺与技术	电能，可由电源供给的能量。				tise电＋maye动力
-tisenlaba	N	-	工艺与技术	电磁波，含无线电波等，区别水波。				tise电＋laba波浪
-dikinya	N	-	工艺与技术	铲子，挖掘或铲移材料的工具。				diki挖＋ya工具
-kotinya	N	-	工艺与技术	剪刀，以相对运动的两刃剪切的工具。				koti切＋ya工具
-bitanya	N	-	工艺与技术	锤子，用于锤击的工具。				bita打击＋ya工具
-satunya	N	-	工艺与技术	梯子，供人攀爬的带横档工具。				satu攀爬＋ya工具
-meyunya	N	-	工艺与技术	尺，测量长度或画直线的工具。				meyu长＋ya工具
-tilanmatanya	N	-	工艺与技术	显微镜，观察微小物体的光学或其他仪器。				tila小＋mata眼睛＋ya工具
-molanbama	R	-	工艺与技术	容积为（容器或空间／体积量），以约定的体积单位表示。				mola液态物质＋bama量值为
-molanbamanloyo	N	-	工艺与技术	升，容积单位，一升等于一立方分米。以单位对象计，非数词算子。				mola液态物质＋bama量值为＋loyo物件
-dowenhala	N	-	工艺与技术	英里，国际英里这一长度单位，数值可另折合为米。				dowe远＋hala道路
+kube	N	-	工艺与技术	电池，以一个供电单元计，电池组另定边界						同根 · kubenfalo 充电
+fowi	N	-	工艺与技术	螺钉，带外螺纹的紧固件						—
+bipu	N	-	工艺与技术	刃，刀具等的切削边缘，不指整把刀						—
+fihi	N	-	工艺与技术	船帆，利用风力推进船的部件						—
+gulu	N	-	工艺与技术	铰链，允许绕轴转动的连接件						—
+goli	N	-	工艺与技术	泵，输送流体的机械装置						—
+liso	N	-	工艺与技术	缆线，按独立连接或承力缆段计						同根 · tisenliso 电源线
+lawe	R	-	工艺与技术	印刷（印刷者／原稿或内容）。进行印制，不保证印完。印张用medo。						—
+hafo	R	-	工艺与技术	复制（复制者／原件）。要求得到副本。副本用medo。						同根 · filanhafo 备份
+sote	R	-	工艺与技术	扫描（扫描者／扫描源）。执行扫描，不保证生成文件。扫描件用medo。						—
+muwe	R	-	工艺与技术	记录（记录者／所记内容）。留下记录，不保证内容属实。保存的记录物用medo。						同根 · muwenpihu 清单，muwensoma 核查
+sisa	e>e>e>p	-	工艺与技术	注入（注入者／注入物／目标体）。有内容进入目标体。不保证全部注完。						—
+kome	R	-	工艺与技术	打磨（打磨者／工件）。表面加工，不保证光滑。砂石用fubu。						—
+tewe	R	-	工艺与技术	雕刻（雕刻者／被刻基材）。对基材加工，不保证成品。雕像用medo。						—
+sibi	R	-	工艺与技术	磨碎（研磨者／原料）。发生碎化，不限定粒度。粉末用medo。						—
+sudu	R	-	工艺与技术	钻孔（钻孔者／基材）。钻进加工，不要求贯穿。孔用medo。						—
+faga	R	-	工艺与技术	设计（设计者／设计目标）。量化目标在设计方案内解释，不要求实物已经或终将制成。			hefa			—
+fodo	N	-	工艺与技术	实验						—
+labanwe	N	-	工艺与技术	收音机，接收无线电广播并还原声音的设备。						laba波浪＋we机器
+labantope	N	-	工艺与技术	无线电广播，以无线电向公众传送的音频节目或活动。						laba波浪＋tope声音
+posantuha	N	-	工艺与技术	照片，以光学成像记录的静态画面，包括数码照片。						posa光＋tuha图像
+tuhanya	N	-	工艺与技术	相机，拍摄静态或活动影像的器具。						tuha图像＋ya工具
+tuhanfati	R	-	工艺与技术	拍摄（拍摄者／实际取景对象），成像结果用 medo。						tuha图像＋fati做
+posanwe	N	-	工艺与技术	电视机，接收和播放电视节目的设备。						posa光＋we机器
+lusanloyo	N	-	工艺与技术	塑料，可塑成形的聚合物材料。						lusa化学物质＋loyo物件
+tisenya	N	-	工艺与技术	充电器，向电池或设备供给充电电力的器具。						tise电＋ya工具
+kubenfalo	R	-	工艺与技术	充电（操作者／设备或电池），向其补充电能，不保证充满。						kube电池＋falo填满
+tisenmaye	N	-	工艺与技术	电能，可由电源供给的能量。						tise电＋maye动力
+tisenlaba	N	-	工艺与技术	电磁波，含无线电波等，区别水波。						tise电＋laba波浪
+dikinya	N	-	工艺与技术	铲子，挖掘或铲移材料的工具。						diki挖＋ya工具
+kotinya	N	-	工艺与技术	剪刀，以相对运动的两刃剪切的工具。						koti切＋ya工具
+bitanya	N	-	工艺与技术	锤子，用于锤击的工具。						bita打击＋ya工具
+satunya	N	-	工艺与技术	梯子，供人攀爬的带横档工具。						satu攀爬＋ya工具
+meyunya	N	-	工艺与技术	尺，测量长度或画直线的工具。						meyu长＋ya工具
+tilanmatanya	N	-	工艺与技术	显微镜，观察微小物体的光学或其他仪器。						tila小＋mata眼睛＋ya工具
+molanbama	R	-	工艺与技术	容积为（容器或空间／体积量），以约定的体积单位表示。						mola液态物质＋bama量值为
+molanbamanloyo	N	-	工艺与技术	升，容积单位，一升等于一立方分米。以单位对象计，非数词算子。						mola液态物质＋bama量值为＋loyo物件
+dowenhala	N	-	工艺与技术	英里，国际英里这一长度单位，数值可另折合为米。						dowe远＋hala道路
 ~~~
 
 ### B.51　饮食与起居（35）
 
 ~~~text
-sisi	N	-	饮食与起居	黄油				—
-muka	N	-	饮食与起居	面粉				下索布语 muka
-lomi	N	-	饮食与起居	调味汁				—
-kisu	N	-	饮食与起居	奶酪				Tarifiyt Berber kisu
-leya	N	-	饮食与起居	柠檬				—
-sugo	N	-	饮食与起居	柑橘				—
-kigi	N	-	饮食与起居	醋				—
-sohu	N	-	饮食与起居	樱桃				—
-lipo	N	-	饮食与起居	菠萝				—
-haho	N	-	饮食与起居	蘑菇，以可辨的菌类子实体计，不归入植物				—
-tako	N	-	饮食与起居	烟草				Colorado tako
-fewo	N	-	饮食与起居	糖果，成件甜食，区别糖料 suka				—
-fiho	N	-	饮食与起居	炊锅，烹调时盛放并加热食材的器具				—
-gewe	N	-	饮食与起居	抽屉，可抽拉的储物部件，区别整柜				—
-gepi	N	-	饮食与起居	窗帘，遮蔽窗户的帘状物				—
-hasi	N	-	饮食与起居	地毯，铺在地面的毯状制品				—
-tedi	N	-	饮食与起居	长凳，长条座具，不规定就座人数				—
-lahu	N	-	饮食与起居	镜子，以反射成像的器物				—
-guho	N	-	饮食与起居	梳子，以齿整理毛发的器具				—
-foku	N	-	饮食与起居	餐叉，以叉齿取食的器具				日语 フォーク · 英语 fork（o̞ː→o，ɯ→u）
-paginbahu	N	-	饮食与起居	早餐，起床后通常在早上吃的一餐。				pagi早晨＋bahu餐
-fulonbahu	N	-	饮食与起居	午餐，中午前后的一餐。				fulo正午＋bahu餐
-mesinbahu	N	-	饮食与起居	晚餐，傍晚或晚上吃的一餐。				mesi傍晚＋bahu餐
-lolanbime	N	-	饮食与起居	蔬菜，作为菜食使用的植物或其部分。				lola烹调＋bime植物
-saminloti	N	-	饮食与起居	蛋糕，以面糊等烘制的糕点。				sami甜＋loti面包
-dehinmepe	N	-	饮食与起居	果酒，水果发酵制成的含酒精饮料。				dehi水果＋mepe醇类
-hatunmepe	N	-	饮食与起居	谷物酒，以谷物酿成的含酒精饮料。				hatu谷粒＋mepe醇类
-lolengamo	N	-	饮食与起居	冰淇淋，冷冻搅制的甜食，含非乳制品。				lole冰＋gamo牛奶
-gamonfato	N	-	饮食与起居	奶油，从乳中分出的富脂部分。				gamo牛奶＋fato脂肪
-lagankusu	N	-	饮食与起居	洗浴，清洗身体的活动。				laga身体＋kusu洗
-kakinlopa	N	-	饮食与起居	鞋，保护脚部的外穿物。				kaki脚＋lopa衣服
-kakintepa	N	-	饮食与起居	袜子，贴脚穿的针织或织物用品。				kaki脚＋tepa布料
-talunlopa	N	-	饮食与起居	裤子，分腿穿着的下装。				talu腿＋lopa衣服
-matanya	N	-	饮食与起居	眼镜，佩戴在眼前用于矫正或防护的镜片装置。				mata眼睛＋ya工具
-kusunya	N	-	饮食与起居	肥皂，供清洗使用的皂类用品。				kusu洗＋ya工具
+sisi	N	-	饮食与起居	黄油						—
+muka	N	-	饮食与起居	面粉						下索布语 muka
+lomi	N	-	饮食与起居	调味汁						—
+kisu	N	-	饮食与起居	奶酪						Tarifiyt Berber kisu
+leya	N	-	饮食与起居	柠檬						—
+sugo	N	-	饮食与起居	柑橘						—
+kigi	N	-	饮食与起居	醋						—
+sohu	N	-	饮食与起居	樱桃						—
+lipo	N	-	饮食与起居	菠萝						—
+haho	N	-	饮食与起居	蘑菇，以可辨的菌类子实体计，不归入植物						—
+tako	N	-	饮食与起居	烟草						Colorado tako
+fewo	N	-	饮食与起居	糖果，成件甜食，区别糖料 suka						—
+fiho	N	-	饮食与起居	炊锅，烹调时盛放并加热食材的器具						—
+gewe	N	-	饮食与起居	抽屉，可抽拉的储物部件，区别整柜						—
+gepi	N	-	饮食与起居	窗帘，遮蔽窗户的帘状物						—
+hasi	N	-	饮食与起居	地毯，铺在地面的毯状制品						—
+tedi	N	-	饮食与起居	长凳，长条座具，不规定就座人数						—
+lahu	N	-	饮食与起居	镜子，以反射成像的器物						—
+guho	N	-	饮食与起居	梳子，以齿整理毛发的器具						—
+foku	N	-	饮食与起居	餐叉，以叉齿取食的器具						日语 フォーク · 英语 fork（o̞ː→o，ɯ→u）
+paginbahu	N	-	饮食与起居	早餐，起床后通常在早上吃的一餐。						pagi早晨＋bahu餐
+fulonbahu	N	-	饮食与起居	午餐，中午前后的一餐。						fulo正午＋bahu餐
+mesinbahu	N	-	饮食与起居	晚餐，傍晚或晚上吃的一餐。						mesi傍晚＋bahu餐
+lolanbime	N	-	饮食与起居	蔬菜，作为菜食使用的植物或其部分。						lola烹调＋bime植物
+saminloti	N	-	饮食与起居	蛋糕，以面糊等烘制的糕点。						sami甜＋loti面包
+dehinmepe	N	-	饮食与起居	果酒，水果发酵制成的含酒精饮料。						dehi水果＋mepe醇类
+hatunmepe	N	-	饮食与起居	谷物酒，以谷物酿成的含酒精饮料。						hatu谷粒＋mepe醇类
+lolengamo	N	-	饮食与起居	冰淇淋，冷冻搅制的甜食，含非乳制品。						lole冰＋gamo牛奶
+gamonfato	N	-	饮食与起居	奶油，从乳中分出的富脂部分。						gamo牛奶＋fato脂肪
+lagankusu	N	-	饮食与起居	洗浴，清洗身体的活动。						laga身体＋kusu洗
+kakinlopa	N	-	饮食与起居	鞋，保护脚部的外穿物。						kaki脚＋lopa衣服
+kakintepa	N	-	饮食与起居	袜子，贴脚穿的针织或织物用品。						kaki脚＋tepa布料
+talunlopa	N	-	饮食与起居	裤子，分腿穿着的下装。						talu腿＋lopa衣服
+matanya	N	-	饮食与起居	眼镜，佩戴在眼前用于矫正或防护的镜片装置。						mata眼睛＋ya工具
+kusunya	N	-	饮食与起居	肥皂，供清洗使用的皂类用品。						kusu洗＋ya工具
 ~~~
 
 ### B.52　信息与计算（26）
 
 ~~~text
-bifo	N	-	信息与计算	信息，可被传递、解释的内容。按一项信息计，不预设真实。				联想 · 英语 info 的尾音
-heko	N	-	信息与计算	代码，按约定编码或表示指令的符号序列，也可指一段源代码。				联想 · 英语 code 的起音
-hemo	N	-	信息与计算	模型，用来表示、推断或生成的结构，包括实物模型和计算模型。				联想 · 汉语「模型」的首音节
-fila	N	-	信息与计算	文件，作为一个单位保存、传送或读取的数字内容。				联想 · 英语 file
-bifonsamo	N	-	信息与计算	数据，用于记录或处理的表示，可为文字、图像等，按一份数据计。				bifo信息＋samo数
-bifonpihu	N	-	信息与计算	数据集，按一定范围汇集、组织的数据集合。				bifo信息＋pihu团体
-bifongafi	N	-	信息与计算	数据库，按结构存取和查询数据的集合。				bifo信息＋gafi箱子
-hekonloho	N	-	信息与计算	软件，供计算系统运行的一套程序及相关资源。				heko代码＋loho系统
-hekonya	N	-	信息与计算	应用程序，面向用户任务的软件，简称应用或 App。				heko代码＋ya工具
-hekonmemo	N	-	信息与计算	算法，为解决一类问题而规定的可执行步骤。				heko代码＋memo社会规则
-hekonfafu	R	-	信息与计算	编程（编写者／所写程序），不保证程序运行正确。				heko代码＋fafu写下
-hekonseye	R	-	信息与计算	测试（测试者／被测系统或程序），按预定情形检查表现。				heko代码＋seye尝试
-hekonleso	N	-	信息与计算	程序缺陷，可能导致实际行为偏离预期的错误，即 bug。				heko代码＋leso坏
-filanyo	N	-	信息与计算	文件夹，组织文件及子目录的逻辑容器。				fila文件＋yo房间
-filanteye	N	-	信息与计算	文件格式，数据在文件中的编码和组织约定。				fila文件＋teye类别
-filankihi	R	-	信息与计算	附加文件（发送者／附件），使文件随消息附送，不表示已经送达。				fila文件＋kihi连接
-filanfolo	R	-	信息与计算	保存（操作者／数字内容），写入可再次取用的存储。				fila文件＋folo保管
-filanhafo	R	-	信息与计算	备份（操作者／数据），另存可用于恢复的副本。				fila文件＋hafo复制
-filanfahi	R	-	信息与计算	删除（操作者／所删内容），从当前存储或列表移除，不保证无法恢复。				fila文件＋fahi分开
-filanfuhu	R	-	信息与计算	更新（操作者／数字内容或软件），使之成为较新的版本。				fila文件＋fuhu新
-filantuku	R	-	信息与计算	安装（操作者／软件），使程序可在目标设备上运行。				fila文件＋tuku放置
-pimanfafu	R	-	信息与计算	编辑（编辑者／文本），修改已有内容。				pima文本＋fafu写下
-hekonguhe	R	-	信息与计算	识别（系统或人／输入对象），判定其类别或身份，可有误。				heko代码＋guhe认识
-hekondudo	N	-	信息与计算	二维码，用二维图案编码信息的标识，如 QR 码。				heko代码＋dudo标记物
-hekonsoma	R	-	信息与计算	读码（读取者／编码标识），扫描并识读条码或二维码。				heko代码＋soma阅读
-fatinmemo	N	-	信息与计算	操作规程，规定如何执行任务的一套步骤。				fati做＋memo社会规则
+bifo	N	-	信息与计算	信息，可被传递、解释的内容。按一项信息计，不预设真实。						联想 · 英语 info 的尾音
+heko	N	-	信息与计算	代码，按约定编码或表示指令的符号序列，也可指一段源代码。						联想 · 英语 code 的起音
+hemo	N	-	信息与计算	模型，用来表示、推断或生成的结构，包括实物模型和计算模型。						联想 · 汉语「模型」的首音节
+fila	N	-	信息与计算	文件，作为一个单位保存、传送或读取的数字内容。						联想 · 英语 file
+bifonsamo	N	-	信息与计算	数据，用于记录或处理的表示，可为文字、图像等，按一份数据计。						bifo信息＋samo数
+bifonpihu	N	-	信息与计算	数据集，按一定范围汇集、组织的数据集合。						bifo信息＋pihu团体
+bifongafi	N	-	信息与计算	数据库，按结构存取和查询数据的集合。						bifo信息＋gafi箱子
+hekonloho	N	-	信息与计算	软件，供计算系统运行的一套程序及相关资源。						heko代码＋loho系统
+hekonya	N	-	信息与计算	应用程序，面向用户任务的软件，简称应用或 App。						heko代码＋ya工具
+hekonmemo	N	-	信息与计算	算法，为解决一类问题而规定的可执行步骤。						heko代码＋memo社会规则
+hekonfafu	R	-	信息与计算	编程（编写者／所写程序），不保证程序运行正确。						heko代码＋fafu写下
+hekonseye	R	-	信息与计算	测试（测试者／被测系统或程序），按预定情形检查表现。						heko代码＋seye尝试
+hekonleso	N	-	信息与计算	程序缺陷，可能导致实际行为偏离预期的错误，即 bug。						heko代码＋leso坏
+filanyo	N	-	信息与计算	文件夹，组织文件及子目录的逻辑容器。						fila文件＋yo房间
+filanteye	N	-	信息与计算	文件格式，数据在文件中的编码和组织约定。						fila文件＋teye类别
+filankihi	R	-	信息与计算	附加文件（发送者／附件），使文件随消息附送，不表示已经送达。						fila文件＋kihi连接
+filanfolo	R	-	信息与计算	保存（操作者／数字内容），写入可再次取用的存储。						fila文件＋folo保管
+filanhafo	R	-	信息与计算	备份（操作者／数据），另存可用于恢复的副本。						fila文件＋hafo复制
+filanfahi	R	-	信息与计算	删除（操作者／所删内容），从当前存储或列表移除，不保证无法恢复。						fila文件＋fahi分开
+filanfuhu	R	-	信息与计算	更新（操作者／数字内容或软件），使之成为较新的版本。						fila文件＋fuhu新
+filantuku	R	-	信息与计算	安装（操作者／软件），使程序可在目标设备上运行。						fila文件＋tuku放置
+pimanfafu	R	-	信息与计算	编辑（编辑者／文本），修改已有内容。						pima文本＋fafu写下
+hekonguhe	R	-	信息与计算	识别（系统或人／输入对象），判定其类别或身份，可有误。						heko代码＋guhe认识
+hekondudo	N	-	信息与计算	二维码，用二维图案编码信息的标识，如 QR 码。						heko代码＋dudo标记物
+hekonsoma	R	-	信息与计算	读码（读取者／编码标识），扫描并识读条码或二维码。						heko代码＋soma阅读
+fatinmemo	N	-	信息与计算	操作规程，规定如何执行任务的一套步骤。						fati做＋memo社会规则
 ~~~
 
 ### B.53　智能与自动化（15）
 
 ~~~text
-wenmoga	N	-	智能与自动化	人工智能，机器实现识别、推理、生成或决策等能力的技术，简称 AI。具体系统用 moganwe。				we机器＋moga机灵
-moganwe	N	-	智能与自动化	人工智能系统，能执行智能任务的系统或智能体，可仅以软件运行，不要求意识。				moga机灵＋we机器
-wenkupi	N	-	智能与自动化	机器学习，利用数据改进模型表现的方法或过程。				we机器＋kupi学习
-kupinhemo	N	-	智能与自动化	学习模型，由训练获得行为参数或规则的模型。				kupi学习＋hemo模型
-fumanhemo	N	-	智能与自动化	语言模型，对语言序列建模、预测或生成的模型。				fuma语言＋hemo模型
-biganfumanhemo	N	-	智能与自动化	大语言模型，规模较大的语言模型，简称 LLM。				biga大＋fuma语言＋hemo模型
-hemonhuhi	e>e>e>p	-	智能与自动化	训练模型（训练者／模型／训练数据），不保证达到预期性能。				hemo模型＋huhi教授
-hemongula	e>e>e>p	-	智能与自动化	运行模型（操作者／模型／输入），在给定输入上执行推断或生成。				hemo模型＋gula使用
-hemonmeki	N	-	智能与自动化	提示词，引导模型工作的输入或指令，可含图像等非文字内容。				hemo模型＋meki消息
-hemonmedo	N	-	智能与自动化	模型输出，模型针对输入产生的结果，不预设正确。				hemo模型＋medo产物
-wenpohe	R	-	智能与自动化	生成（系统／生成物），已产生所述数字内容，不蕴涵内容所描写的事物存在。				we机器＋pohe创建
-wenhife	N	-	智能与自动化	智能助手，协助用户完成任务的软件代理。				we机器＋hife帮助
-degunwe	N	-	智能与自动化	聊天机器人，通过对话交互的程序，可基于规则。				degu闲谈＋we机器
-laganwe	N	-	智能与自动化	机器人，能在物理环境中执行任务的机器，不要求人形。				laga身体＋we机器
-wenfati	N	-	智能与自动化	自动运行（系统），在规定条件下无需逐步人工操作。				we机器＋fati做
+wenmoga	N	-	智能与自动化	人工智能，机器实现识别、推理、生成或决策等能力的技术，简称 AI。具体系统用 moganwe。						we机器＋moga机灵
+moganwe	N	-	智能与自动化	人工智能系统，能执行智能任务的系统或智能体，可仅以软件运行，不要求意识。						moga机灵＋we机器
+wenkupi	N	-	智能与自动化	机器学习，利用数据改进模型表现的方法或过程。						we机器＋kupi学习
+kupinhemo	N	-	智能与自动化	学习模型，由训练获得行为参数或规则的模型。						kupi学习＋hemo模型
+fumanhemo	N	-	智能与自动化	语言模型，对语言序列建模、预测或生成的模型。						fuma语言＋hemo模型
+biganfumanhemo	N	-	智能与自动化	大语言模型，规模较大的语言模型，简称 LLM。						biga大＋fuma语言＋hemo模型
+hemonhuhi	e>e>e>p	-	智能与自动化	训练模型（训练者／模型／训练数据），不保证达到预期性能。						hemo模型＋huhi教授
+hemongula	e>e>e>p	-	智能与自动化	运行模型（操作者／模型／输入），在给定输入上执行推断或生成。						hemo模型＋gula使用
+hemonmeki	N	-	智能与自动化	提示词，引导模型工作的输入或指令，可含图像等非文字内容。						hemo模型＋meki消息
+hemonmedo	N	-	智能与自动化	模型输出，模型针对输入产生的结果，不预设正确。						hemo模型＋medo产物
+wenpohe	R	-	智能与自动化	生成（系统／生成物），已产生所述数字内容，不蕴涵内容所描写的事物存在。						we机器＋pohe创建
+wenhife	N	-	智能与自动化	智能助手，协助用户完成任务的软件代理。						we机器＋hife帮助
+degunwe	N	-	智能与自动化	聊天机器人，通过对话交互的程序，可基于规则。						degu闲谈＋we机器
+laganwe	N	-	智能与自动化	机器人，能在物理环境中执行任务的机器，不要求人形。						laga身体＋we机器
+wenfati	N	-	智能与自动化	自动运行（系统），在规定条件下无需逐步人工操作。						we机器＋fati做
 ~~~
 
 ### B.54　设备与网络（28）
 
 ~~~text
-huba	N	-	设备与网络	网络，由节点和连接组成的通信网络，包括局域网。				联想 · 英语 hub
-feyanhuba	N	-	设备与网络	互联网，按共同协议互联的全球计算机网络。				feya世界＋huba网络
-hubanwa	N	-	设备与网络	网站，按同一服务或发布主体组织的网页集合。				huba网络＋wa地方
-hubanmowi	N	-	设备与网络	网页，可单独查看的网络页面。				huba网络＋mowi纸
-hubankihi	N	-	设备与网络	链接，指向资源的可激活引用，不保证目标可达。				huba网络＋kihi连接
-hubanfudo	N	-	设备与网络	网址，网络资源的地址，与可点击的链接相区别。				huba网络＋fudo位于
-hubanwe	N	-	设备与网络	服务器，为其他设备或程序提供网络服务的系统。				huba网络＋we机器
-hubanya	N	-	设备与网络	浏览器，访问和显示网页的应用。				huba网络＋ya工具
-hubanloho	N	-	设备与网络	平台，供多个用户或服务提供者交互的网络系统。				huba网络＋loho系统
-hubanfolo	N	-	设备与网络	云存储，经网络访问的远程存储服务。				huba网络＋folo保管
-hubanlaba	N	-	设备与网络	无线网络，使用无线链路的接入网络，如 Wi-Fi。				huba网络＋laba波浪
-hubanhehi	R	-	设备与网络	接入网络（用户或设备／网络），已建立可用连接。				huba网络＋hehi进入
-hubanfahi	R	-	设备与网络	断开网络（用户或设备／网络），连接已中断，含意外掉线。				huba网络＋fahi分开
-hubanhawa	N	-	设备与网络	在线（用户或设备），当前已连接到相关网络或服务。				huba网络＋hawa开着
-hubanheto	N	-	设备与网络	离线（用户或设备），当前未接入相关网络或服务。				huba网络＋heto关着
-hubanbopo	R	-	设备与网络	上传（发送方／所传内容），从本地向远端传输。目的地用 lomo。				huba网络＋bopo上升
-hubanpati	R	-	设备与网络	下载（接收方／所取内容），从远端向本地传输。来源用 soyu。				huba网络＋pati下降
-hubankimi	R	-	设备与网络	搜索（使用者／检索目标），在网络中查找，目标可不存在，不保证命中。			hefa	huba网络＋kimi寻找
-hubandiye	R	-	设备与网络	访问网站（访问者／站点或资源），请求已抵达，不保证获得所需内容。				huba网络＋diye访问
-polinwe	N	-	设备与网络	手机，可手持使用的移动电话，包括智能手机。				poli手＋we机器
-hikinwe	N	-	设备与网络	笔记本电脑，便携、通常带可合盖屏幕的电脑。				hiki携带＋we机器
-tuhanwa	N	-	设备与网络	屏幕，供设备显示图像或文字的表面。				tuha图像＋wa地方
-fafunya	N	-	设备与网络	键盘，以按键输入字符或指令的装置。				fafu写下＋ya工具
-polinya	N	-	设备与网络	鼠标，控制指针的手动输入设备，区别动物 sase。				poli手＋ya工具
-miminya	N	-	设备与网络	耳机，贴耳使用的声音输出设备。				mimi耳朵＋ya工具
-humunya	N	-	设备与网络	麦克风，将声音转换为信号的装置。				humu嗓音＋ya工具
-matanwe	N	-	设备与网络	摄像头，供系统取得影像的摄像组件。				mata眼睛＋we机器
-tisenliso	N	-	设备与网络	电源线，给设备供电的线缆。				tise电＋liso缆线
+huba	N	-	设备与网络	网络，由节点和连接组成的通信网络，包括局域网。						联想 · 英语 hub
+feyanhuba	N	-	设备与网络	互联网，按共同协议互联的全球计算机网络。						feya世界＋huba网络
+hubanwa	N	-	设备与网络	网站，按同一服务或发布主体组织的网页集合。						huba网络＋wa地方
+hubanmowi	N	-	设备与网络	网页，可单独查看的网络页面。						huba网络＋mowi纸
+hubankihi	N	-	设备与网络	链接，指向资源的可激活引用，不保证目标可达。						huba网络＋kihi连接
+hubanfudo	N	-	设备与网络	网址，网络资源的地址，与可点击的链接相区别。						huba网络＋fudo位于
+hubanwe	N	-	设备与网络	服务器，为其他设备或程序提供网络服务的系统。						huba网络＋we机器
+hubanya	N	-	设备与网络	浏览器，访问和显示网页的应用。						huba网络＋ya工具
+hubanloho	N	-	设备与网络	平台，供多个用户或服务提供者交互的网络系统。						huba网络＋loho系统
+hubanfolo	N	-	设备与网络	云存储，经网络访问的远程存储服务。						huba网络＋folo保管
+hubanlaba	N	-	设备与网络	无线网络，使用无线链路的接入网络，如 Wi-Fi。						huba网络＋laba波浪
+hubanhehi	R	-	设备与网络	接入网络（用户或设备／网络），已建立可用连接。						huba网络＋hehi进入
+hubanfahi	R	-	设备与网络	断开网络（用户或设备／网络），连接已中断，含意外掉线。						huba网络＋fahi分开
+hubanhawa	N	-	设备与网络	在线（用户或设备），当前已连接到相关网络或服务。						huba网络＋hawa开着
+hubanheto	N	-	设备与网络	离线（用户或设备），当前未接入相关网络或服务。						huba网络＋heto关着
+hubanbopo	R	-	设备与网络	上传（发送方／所传内容），从本地向远端传输。目的地用 lomo。						huba网络＋bopo上升
+hubanpati	R	-	设备与网络	下载（接收方／所取内容），从远端向本地传输。来源用 soyu。						huba网络＋pati下降
+hubankimi	R	-	设备与网络	搜索（使用者／检索目标），在网络中查找，目标可不存在，不保证命中。			hefa			huba网络＋kimi寻找
+hubandiye	R	-	设备与网络	访问网站（访问者／站点或资源），请求已抵达，不保证获得所需内容。						huba网络＋diye访问
+polinwe	N	-	设备与网络	手机，可手持使用的移动电话，包括智能手机。						poli手＋we机器
+hikinwe	N	-	设备与网络	笔记本电脑，便携、通常带可合盖屏幕的电脑。						hiki携带＋we机器
+tuhanwa	N	-	设备与网络	屏幕，供设备显示图像或文字的表面。						tuha图像＋wa地方
+fafunya	N	-	设备与网络	键盘，以按键输入字符或指令的装置。						fafu写下＋ya工具
+polinya	N	-	设备与网络	鼠标，控制指针的手动输入设备，区别动物 sase。						poli手＋ya工具
+miminya	N	-	设备与网络	耳机，贴耳使用的声音输出设备。						mimi耳朵＋ya工具
+humunya	N	-	设备与网络	麦克风，将声音转换为信号的装置。						humu嗓音＋ya工具
+matanwe	N	-	设备与网络	摄像头，供系统取得影像的摄像组件。						mata眼睛＋we机器
+tisenliso	N	-	设备与网络	电源线，给设备供电的线缆。						tise电＋liso缆线
 ~~~
 
 ### B.55　账号与交流（35）
 
 ~~~text
-hubanpowa	N	-	账号与交流	账号，用户在特定服务中持有的身份记录，区别显示名称。				huba网络＋powa名称
-hubanye	N	-	账号与交流	用户，使用某项网络服务的人。				huba网络＋ye人
-powanheko	N	-	账号与交流	用户名，标识账号的名称或字符串。				powa名称＋heko代码
-lokanheko	N	-	账号与交流	密码，用于验证身份的秘密字符串。				loka锁具＋heko代码
-guhenheko	N	-	账号与交流	验证码，用来完成一次验证的代码。				guhe认识＋heko代码
-hubanfasa	N	-	账号与交流	头像，用户展示身份的图像。				huba网络＋fasa脸
-hubanpohe	R	-	账号与交流	注册（注册者／账号），完成新账号登记。				huba网络＋pohe创建
-hubanmumu	R	-	账号与交流	登录（使用者／账号），已建立登录会话，区别仅接入网络。				huba网络＋mumu打开
-hubanloke	R	-	账号与交流	退出登录（使用者／账号），结束当前会话，不删除账号。				huba网络＋loke关闭
-bifonhide	N	-	账号与交流	隐私，个人有权控制披露范围的信息或生活领域。				bifo信息＋hide藏起
-hubanduhe	N	-	账号与交流	电子邮件，按一封邮件计，简称邮件。				huba网络＋duhe信件
-duhenfudo	N	-	账号与交流	邮箱地址，用于收发电子邮件的地址标识。				duhe信件＋fudo位于
-hubandegu	R	-	账号与交流	网聊（交谈者／对方），通过网络进行双向交谈。				huba网络＋degu闲谈
-hubanpihu	N	-	账号与交流	群组，供多名成员通信的线上群体，简称群。				huba网络＋pihu团体
-hubanmeki	N	-	账号与交流	帖子，在网络空间发布的一则内容，不限文字。				huba网络＋meki消息
-hidenmeki	N	-	账号与交流	私信，仅发给特定接收方的非公开消息。				hide藏起＋meki消息
-hubanpofu	R	-	账号与交流	发布（发布者／所发内容），使目标受众可访问，不保证已有人看到。				huba网络＋pofu展示
-hubandati	e>e>e>p	-	账号与交流	分享（分享者／资源／接收方），给出访问途径或副本，原件仍可保留。				huba网络＋dati给予
-mekinpiki	e>e>e>p	-	账号与交流	回复（回复者／回复内容／所回应的消息），面向原消息作答。				meki消息＋piki回答
-mekinladu	e>e>e>p	-	账号与交流	评论（评论者／评论内容／所评对象），针对对象发表意见。				meki消息＋ladu观点
-hubanbalu	R	-	账号与交流	点赞（操作者／对象），记录一次认可标记，不保证内心喜欢。				huba网络＋balu喜欢
-hubansige	R	-	账号与交流	关注（关注者／账号或频道），建立持续接收更新的关系。				huba网络＋sige跟随
-hubansape	R	-	账号与交流	屏蔽（操作者／来源或对象），限制其信息或交互，不删除对方账号。				huba网络＋sape阻止
-mekinkadi	N	-	账号与交流	通知，系统向用户发出的提醒或提示。				meki消息＋kadi铃
-tuhanduwa	N	-	账号与交流	视频，可播放的连续影像内容，不要求有声音。				tuha图像＋duwa变化
-topenmuwe	N	-	账号与交流	录音，已记录、可播放的音频内容。				tope声音＋muwe记录
-hubansema	R	-	账号与交流	通话（通话者／对方），通过通信设备实时进行语音交谈。				huba网络＋sema说话
-hubanfufi	N	-	账号与交流	线上会议，经网络实时进行的会议。				huba网络＋fufi相遇
-hubanposa	N	-	账号与交流	直播，制作与传播近乎同时的网络节目。				huba网络＋posa光
-tuhanfafa	N	-	账号与交流	表情图，用图像传达情绪或反应的符号，如表情包。				tuha图像＋fafa感受到
-mekinpofa	R	-	账号与交流	发消息（发送者／收件方），已发出消息。指定消息内容时用 pofa。				meki消息＋pofa发送
-hubanhuhi	N	-	账号与交流	网课，在线进行的课程或课次。				huba网络＋huhi教授
-hubanlusi	N	-	账号与交流	网店，经网络提供商品或服务的商户。				huba网络＋lusi卖
-hubansuso	N	-	账号与交流	网络游戏，需通过网络与服务器或其他玩家交互的游戏。				huba网络＋suso游戏
-sigenkewi	R	-	账号与交流	取消关注（关注者／账号或频道），终止持续接收其更新的关系。				sige跟随＋kewi结束
+hubanpowa	N	-	账号与交流	账号，用户在特定服务中持有的身份记录，区别显示名称。						huba网络＋powa名称
+hubanye	N	-	账号与交流	用户，使用某项网络服务的人。						huba网络＋ye人
+powanheko	N	-	账号与交流	用户名，标识账号的名称或字符串。						powa名称＋heko代码
+lokanheko	N	-	账号与交流	密码，用于验证身份的秘密字符串。						loka锁具＋heko代码
+guhenheko	N	-	账号与交流	验证码，用来完成一次验证的代码。						guhe认识＋heko代码
+hubanfasa	N	-	账号与交流	头像，用户展示身份的图像。						huba网络＋fasa脸
+hubanpohe	R	-	账号与交流	注册（注册者／账号），完成新账号登记。						huba网络＋pohe创建
+hubanmumu	R	-	账号与交流	登录（使用者／账号），已建立登录会话，区别仅接入网络。						huba网络＋mumu打开
+hubanloke	R	-	账号与交流	退出登录（使用者／账号），结束当前会话，不删除账号。						huba网络＋loke关闭
+bifonhide	N	-	账号与交流	隐私，个人有权控制披露范围的信息或生活领域。						bifo信息＋hide藏起
+hubanduhe	N	-	账号与交流	电子邮件，按一封邮件计，简称邮件。						huba网络＋duhe信件
+duhenfudo	N	-	账号与交流	邮箱地址，用于收发电子邮件的地址标识。						duhe信件＋fudo位于
+hubandegu	R	-	账号与交流	网聊（交谈者／对方），通过网络进行双向交谈。						huba网络＋degu闲谈
+hubanpihu	N	-	账号与交流	群组，供多名成员通信的线上群体，简称群。						huba网络＋pihu团体
+hubanmeki	N	-	账号与交流	帖子，在网络空间发布的一则内容，不限文字。						huba网络＋meki消息
+hidenmeki	N	-	账号与交流	私信，仅发给特定接收方的非公开消息。						hide藏起＋meki消息
+hubanpofu	R	-	账号与交流	发布（发布者／所发内容），使目标受众可访问，不保证已有人看到。						huba网络＋pofu展示
+hubandati	e>e>e>p	-	账号与交流	分享（分享者／资源／接收方），给出访问途径或副本，原件仍可保留。						huba网络＋dati给予
+mekinpiki	e>e>e>p	-	账号与交流	回复（回复者／回复内容／所回应的消息），面向原消息作答。						meki消息＋piki回答
+mekinladu	e>e>e>p	-	账号与交流	评论（评论者／评论内容／所评对象），针对对象发表意见。						meki消息＋ladu观点
+hubanbalu	R	-	账号与交流	点赞（操作者／对象），记录一次认可标记，不保证内心喜欢。						huba网络＋balu喜欢
+hubansige	R	-	账号与交流	关注（关注者／账号或频道），建立持续接收更新的关系。						huba网络＋sige跟随
+hubansape	R	-	账号与交流	屏蔽（操作者／来源或对象），限制其信息或交互，不删除对方账号。						huba网络＋sape阻止
+mekinkadi	N	-	账号与交流	通知，系统向用户发出的提醒或提示。						meki消息＋kadi铃
+tuhanduwa	N	-	账号与交流	视频，可播放的连续影像内容，不要求有声音。						tuha图像＋duwa变化
+topenmuwe	N	-	账号与交流	录音，已记录、可播放的音频内容。						tope声音＋muwe记录
+hubansema	R	-	账号与交流	通话（通话者／对方），通过通信设备实时进行语音交谈。						huba网络＋sema说话
+hubanfufi	N	-	账号与交流	线上会议，经网络实时进行的会议。						huba网络＋fufi相遇
+hubanposa	N	-	账号与交流	直播，制作与传播近乎同时的网络节目。						huba网络＋posa光
+tuhanfafa	N	-	账号与交流	表情图，用图像传达情绪或反应的符号，如表情包。						tuha图像＋fafa感受到
+mekinpofa	R	-	账号与交流	发消息（发送者／收件方），已发出消息。指定消息内容时用 pofa。						meki消息＋pofa发送
+hubanhuhi	N	-	账号与交流	网课，在线进行的课程或课次。						huba网络＋huhi教授
+hubanlusi	N	-	账号与交流	网店，经网络提供商品或服务的商户。						huba网络＋lusi卖
+hubansuso	N	-	账号与交流	网络游戏，需通过网络与服务器或其他玩家交互的游戏。						huba网络＋suso游戏
+sigenkewi	R	-	账号与交流	取消关注（关注者／账号或频道），终止持续接收其更新的关系。						sige跟随＋kewi结束
 ~~~
 
 ### B.56　出行与消费（39）
 
 ~~~text
-lusinwa	N	-	出行与消费	商店，销售商品的店铺，包括网店。				lusi卖＋wa地方
-lusinloyo	N	-	出行与消费	商品，作为交易标的的物品。				lusi卖＋loyo物件
-bowonmeki	N	-	出行与消费	订单，记载所订商品或服务与约定的交易记录。				bowo买＋meki消息
-hubanbowo	R	-	出行与消费	网购（买方／商品），通过网络达成购买，不保证已经收货。				huba网络＋bowo买
-mabanbahu	N	-	出行与消费	外卖，按订购后由店家备好供送取的一份餐食计。				maba带来＋bahu餐
-pofangafi	N	-	出行与消费	包裹，作为一个寄递单位打包的物品。				pofa发送＋gafi箱子
-pofanye	N	-	出行与消费	配送员，负责向收件方递送物品的人。				pofa发送＋ye人
-mabankila	e>e>e>p	-	出行与消费	送达（递送者／所送物／接收方），已交到接收方或其指定地点。				maba带来＋kila到达
-paganmowi	N	-	出行与消费	账单，列明应付款项的单据或电子记录。				paga支付＋mowi纸
-pawanmowi	N	-	出行与消费	收据，证明已收到款项或物品的凭证。				pawa接收＋mowi纸
-kalanya	N	-	出行与消费	支付卡，绑定资金账户用于付款的卡片。				kala钱＋ya工具
-paganpawa	e>e>e>p	-	出行与消费	退款（退款方／退回款项／收款方），返还已经支付的钱款。				paga支付＋pawa接收
-mekanmowi	N	-	出行与消费	票，允许乘坐交通工具或入场的凭证。				meka前往＋mowi纸
-mekanwa	N	-	出行与消费	车站，公共陆路交通的上下客地点。				meka前往＋wa地方
-pihundoye	N	-	出行与消费	公交车，按公共线路载客的车辆。				pihu团体＋doye车
-pagandoye	N	-	出行与消费	出租车，按次付费载客的车辆，含网约车。				paga支付＋doye车
-kakindoye	N	-	出行与消费	自行车，以人力踩踏为主要动力的两轮车。				kaki脚＋doye车
-gidenlowe	N	-	出行与消费	地铁，城市快速轨道交通系统或列车，不要求全程地下。				gide在下方＋lowe火车
-doyenpihu	N	-	出行与消费	车流，在同一道路区域通行的车辆集合。				doye车＋pihu团体
-doyensape	N	-	出行与消费	堵车，道路交通因拥挤受阻的状态。				doye车＋sape阻止
-mamonwa	N	-	出行与消费	工作场所，开展职业工作的地点。				mamo工作＋wa地方
-mamonyo	N	-	出行与消费	办公室，供办公使用的房间。				mamo工作＋yo房间
-mamonfufi	N	-	出行与消费	工作会议，为协商或安排事务召开的会议。				mamo工作＋fufi相遇
-lelinmamo	N	-	出行与消费	居家办公，在家履行职业工作的活动。				leli家＋mamo工作
-luhinsofo	N	-	出行与消费	休息，暂时停下活动以恢复精力。				luhi疲累＋sofo维修
-lomunmeki	N	-	出行与消费	预约，预先安排在特定时段办理事务或会面的约定。				lomu钟＋meki消息
-gulankala	N	-	出行与消费	租金，按约定取得物品或房屋使用权而付的款项。				gula使用＋kala钱
-kalangula	R	-	出行与消费	租用（租用人／租用物），付费取得一段时间的使用权，不转移所有权。				kala钱＋gula使用
-mamonguyo	N	-	出行与消费	工作日，按当地或个人安排通常工作的日子。				mamo工作＋guyo日
-luhinguyo	N	-	出行与消费	假日，依约定放假或休假的一天。				luhi疲累＋guyo日
-pagansatanwa	N	-	出行与消费	旅馆，提供付费短期住宿的场所。				paga支付＋sata居住＋wa地方
-lolanyo	N	-	出行与消费	厨房，用于烹调的空间。				lola烹调＋yo房间
-mamonkala	N	-	出行与消费	收入，在一段时间内获得的钱款或财物。				mamo工作＋kala钱
-mohankala	N	-	出行与消费	利润，收入扣除相关成本后的结余。				moha挣得＋kala钱
-kalanfolo	R	-	出行与消费	存钱（储蓄者／所存款项），保留钱款供以后使用。				kala钱＋folo保管
-kalansefu	N	-	出行与消费	合同，具有约束力的协议，不限定为金钱交易。				kala钱＋sefu条约
-femansefu	N	-	出行与消费	保险，按约定为风险提供损失补偿或给付的制度或服务。				fema保护＋sefu条约
-mamonhada	N	-	出行与消费	生产，按计划制造产品的活动。				mamo工作＋hada制作
-hadanwa	N	-	出行与消费	工厂，组织化生产产品的场地。				hada制作＋wa地方
+lusinwa	N	-	出行与消费	商店，销售商品的店铺，包括网店。						lusi卖＋wa地方
+lusinloyo	N	-	出行与消费	商品，作为交易标的的物品。						lusi卖＋loyo物件
+bowonmeki	N	-	出行与消费	订单，记载所订商品或服务与约定的交易记录。						bowo买＋meki消息
+hubanbowo	R	-	出行与消费	网购（买方／商品），通过网络达成购买，不保证已经收货。						huba网络＋bowo买
+mabanbahu	N	-	出行与消费	外卖，按订购后由店家备好供送取的一份餐食计。						maba带来＋bahu餐
+pofangafi	N	-	出行与消费	包裹，作为一个寄递单位打包的物品。						pofa发送＋gafi箱子
+pofanye	N	-	出行与消费	配送员，负责向收件方递送物品的人。						pofa发送＋ye人
+mabankila	e>e>e>p	-	出行与消费	送达（递送者／所送物／接收方），已交到接收方或其指定地点。						maba带来＋kila到达
+paganmowi	N	-	出行与消费	账单，列明应付款项的单据或电子记录。						paga支付＋mowi纸
+pawanmowi	N	-	出行与消费	收据，证明已收到款项或物品的凭证。						pawa接收＋mowi纸
+kalanya	N	-	出行与消费	支付卡，绑定资金账户用于付款的卡片。						kala钱＋ya工具
+paganpawa	e>e>e>p	-	出行与消费	退款（退款方／退回款项／收款方），返还已经支付的钱款。						paga支付＋pawa接收
+mekanmowi	N	-	出行与消费	票，允许乘坐交通工具或入场的凭证。						meka前往＋mowi纸
+mekanwa	N	-	出行与消费	车站，公共陆路交通的上下客地点。						meka前往＋wa地方
+pihundoye	N	-	出行与消费	公交车，按公共线路载客的车辆。						pihu团体＋doye车
+pagandoye	N	-	出行与消费	出租车，按次付费载客的车辆，含网约车。						paga支付＋doye车
+kakindoye	N	-	出行与消费	自行车，以人力踩踏为主要动力的两轮车。						kaki脚＋doye车
+gidenlowe	N	-	出行与消费	地铁，城市快速轨道交通系统或列车，不要求全程地下。						gide在下方＋lowe火车
+doyenpihu	N	-	出行与消费	车流，在同一道路区域通行的车辆集合。						doye车＋pihu团体
+doyensape	N	-	出行与消费	堵车，道路交通因拥挤受阻的状态。						doye车＋sape阻止
+mamonwa	N	-	出行与消费	工作场所，开展职业工作的地点。						mamo工作＋wa地方
+mamonyo	N	-	出行与消费	办公室，供办公使用的房间。						mamo工作＋yo房间
+mamonfufi	N	-	出行与消费	工作会议，为协商或安排事务召开的会议。						mamo工作＋fufi相遇
+lelinmamo	N	-	出行与消费	居家办公，在家履行职业工作的活动。						leli家＋mamo工作
+luhinsofo	N	-	出行与消费	休息，暂时停下活动以恢复精力。						luhi疲累＋sofo维修
+lomunmeki	N	-	出行与消费	预约，预先安排在特定时段办理事务或会面的约定。						lomu钟＋meki消息
+gulankala	N	-	出行与消费	租金，按约定取得物品或房屋使用权而付的款项。						gula使用＋kala钱
+kalangula	R	-	出行与消费	租用（租用人／租用物），付费取得一段时间的使用权，不转移所有权。						kala钱＋gula使用
+mamonguyo	N	-	出行与消费	工作日，按当地或个人安排通常工作的日子。						mamo工作＋guyo日
+luhinguyo	N	-	出行与消费	假日，依约定放假或休假的一天。						luhi疲累＋guyo日
+pagansatanwa	N	-	出行与消费	旅馆，提供付费短期住宿的场所。						paga支付＋sata居住＋wa地方
+lolanyo	N	-	出行与消费	厨房，用于烹调的空间。						lola烹调＋yo房间
+mamonkala	N	-	出行与消费	收入，在一段时间内获得的钱款或财物。						mamo工作＋kala钱
+mohankala	N	-	出行与消费	利润，收入扣除相关成本后的结余。						moha挣得＋kala钱
+kalanfolo	R	-	出行与消费	存钱（储蓄者／所存款项），保留钱款供以后使用。						kala钱＋folo保管
+kalansefu	N	-	出行与消费	合同，具有约束力的协议，不限定为金钱交易。						kala钱＋sefu条约
+femansefu	N	-	出行与消费	保险，按约定为风险提供损失补偿或给付的制度或服务。						fema保护＋sefu条约
+mamonhada	N	-	出行与消费	生产，按计划制造产品的活动。						mamo工作＋hada制作
+hadanwa	N	-	出行与消费	工厂，组织化生产产品的场地。						hada制作＋wa地方
 ~~~
 
 ### B.57　群体与分配（3）
 
 ~~~text
-dela	N>e>Q	-	群体与分配	选出一个恰有指定数量成员的子集	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))		—
-kitu	N>N	-	群体与分配	群体中每一成员均满足给定性质	logic	all(members($2),$1)		—
-guwa	N>Q	-	群体与分配	选出一个至少有两名成员的子集，数量未指定	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))		—
+dela	N>e>Q	-	群体与分配	选出一个恰有指定数量成员的子集	logic	exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))				—
+kitu	N>N	-	群体与分配	群体中每一成员均满足给定性质	logic	all(members($2),$1)				—
+guwa	N>Q	-	群体与分配	选出一个至少有两名成员的子集，数量未指定	logic	exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))				—
 ~~~
 
 ## 附录 C　判别用例

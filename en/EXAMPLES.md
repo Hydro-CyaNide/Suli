@@ -2560,3 +2560,138 @@ Semantic input · (tehu (beke (beke gatu kuma) desu) biye)
 ∀x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) → biye°(x1)))
 ∀x1:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) → ∃r4:e.(biye(r4, x1))))
 ~~~
+
+## Multiple arguments
+
+### 252　One subject with three objects
+
+~~~text
+wi bupu lufu mela puse wo soma buku
+(bupu wi lufu mela puse wo soma buku)
+Semantic input · (bupu wi lufu (tomi mela) puse (tomi wo) soma (tomi buku))
+((∃x1:e.((mela°(x1) ∧ lufu°(wi°, x1))) ∧ ∃x2:e.((wo°(x2) ∧ puse°(wi°, x2)))) ∧ ∃x3:e.((buku°(x3) ∧ soma°(wi°, x3))))
+((∃x1:e.((∃r1:e.(mela(r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1)))) ∧ ∃x2:e.((∃r4:e.(wo(r4, x2)) ∧ ∃r5:e.(puse(r5, ιv2:e.(∃r6:e.(wi(r6, v2))), x2))))) ∧ ∃x3:e.((∃r7:e.(buku(r7, x3)) ∧ ∃r8:e.(soma(r8, ιv3:e.(∃r9:e.(wi(r9, v3))), x3)))))
+~~~
+
+### 253　Exactly one person both reads a book and drinks water
+
+~~~text
+yeufako bupu soma buku puse wo
+(bupu (fako ye) soma buku puse wo)
+Semantic input · (bupu (fako ye) soma (tomi buku) puse (tomi wo))
+∃!x1:e.((ye°(x1) ∧ (∃x2:e.((buku°(x2) ∧ soma°(x1, x2))) ∧ ∃x3:e.((wo°(x3) ∧ puse°(x1, x3))))))
+∃!x1:e.((∃r1:e.(ye(r1, x1)) ∧ (∃x2:e.((∃r2:e.(buku(r2, x2)) ∧ ∃r3:e.(soma(r3, x1, x2)))) ∧ ∃x3:e.((∃r4:e.(wo(r4, x3)) ∧ ∃r5:e.(puse(r5, x1, x3)))))))
+~~~
+
+### 254　Three relations between the same two people
+
+~~~text
+wi na poda bigu hufi mofa ni yu
+((bigu poda hufi mofa) wi yu)
+Semantic input · ((bigu (bigu poda hufi) mofa) wi yu)
+((poda°(wi°, yu°) ∧ hufi°(wi°, yu°)) ∧ mofa°(wi°, yu°))
+((∃r1:e.(poda(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2))))) ∧ ∃r4:e.(hufi(r4, ιv3:e.(∃r5:e.(wi(r5, v3))), ιv4:e.(∃r6:e.(yu(r6, v4)))))) ∧ ∃r7:e.(mofa(r7, ιv5:e.(∃r8:e.(wi(r8, v5))), ιv6:e.(∃r9:e.(yu(r9, v6))))))
+~~~
+
+### 255　I see or hug you
+
+~~~text
+wi na poda bife hufi ni yu
+((bife poda hufi) wi yu)
+(poda°(wi°, yu°) ∨ hufi°(wi°, yu°))
+(∃r1:e.(poda(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2))))) ∨ ∃r4:e.(hufi(r4, ιv3:e.(∃r5:e.(wi(r5, v3))), ιv4:e.(∃r6:e.(yu(r6, v4))))))
+~~~
+
+### 256　This is a cat, fish or bird
+
+~~~text
+bobe na gatu befu fisa fuli
+((befu gatu fisa fuli) bobe)
+Semantic input · ((befu (befu gatu fisa) fuli) bobe)
+((gatu°(bobe°) ∨ fisa°(bobe°)) ∨ fuli°(bobe°))
+((∃r1:e.(gatu(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))))) ∨ ∃r3:e.(fisa(r3, ιv2:e.(∃r4:e.(bobe(r4, v2)))))) ∨ ∃r5:e.(fuli(r5, ιv3:e.(∃r6:e.(bobe(r6, v3))))))
+~~~
+
+### 257　Three propositions hold together
+
+~~~text
+wi biye ni sala na yu lafi ni na bobe mamo
+Restored groups · na wi biye ni sala na yu lafi ni na bobe mamo ni
+(sala (biye wi) (lafi yu) (mamo bobe))
+Semantic input · (sala (sala (biye wi) (lafi yu)) (mamo bobe))
+((biye°(wi°) ∧ lafi°(yu°)) ∧ mamo°(bobe°))
+((∃r1:e.(biye(r1, ιv1:e.(∃r2:e.(wi(r2, v1))))) ∧ ∃r3:e.(lafi(r3, ιv2:e.(∃r4:e.(yu(r4, v2)))))) ∧ ∃r5:e.(mamo(r5, ιv3:e.(∃r6:e.(bobe(r6, v3))))))
+~~~
+
+### 258　At least one proposition holds
+
+~~~text
+wi biye ni boma na yu lafi ni na bobe mamo
+Restored groups · na wi biye ni boma na yu lafi ni na bobe mamo ni
+(boma (biye wi) (lafi yu) (mamo bobe))
+Semantic input · (boma (boma (biye wi) (lafi yu)) (mamo bobe))
+((biye°(wi°) ∨ lafi°(yu°)) ∨ mamo°(bobe°))
+((∃r1:e.(biye(r1, ιv1:e.(∃r2:e.(wi(r2, v1))))) ∨ ∃r3:e.(lafi(r3, ιv2:e.(∃r4:e.(yu(r4, v2)))))) ∨ ∃r5:e.(mamo(r5, ιv3:e.(∃r6:e.(bobe(r6, v3))))))
+~~~
+
+### 259　Adding three numbers
+
+~~~text
+tame sado fagi kayo ni losa na fagi guge kayo
+Restored groups · na tame sado fagi kayo ni losa na fagi guge kayo ni
+(losa (sado tame fagi kayo) (guge fagi kayo))
+Semantic input · (losa (sado (sado tame fagi) kayo) (guge fagi kayo))
+(((1 + 2) + 3) = (2 × 3))
+~~~
+
+### 260　Multiplying three numbers
+
+~~~text
+fagi guge kayo sahu ni losa na fagi lali sahu
+Restored groups · na fagi guge kayo sahu ni losa na fagi lali sahu ni
+(losa (guge fagi kayo sahu) (lali fagi sahu))
+Semantic input · (losa (guge (guge fagi kayo) sahu) (lali fagi sahu))
+(((2 × 3) × 4) = 24)
+~~~
+
+### 261　Three numbers in increasing order
+
+~~~text
+tame dasi fagi kayo
+(dasi tame fagi kayo)
+((1 < 2) ∧ (2 < 3))
+~~~
+
+### 262　Mixed adjacent comparisons
+
+~~~text
+tame seyu fagi dasi kayo
+(seyu tame fagi dasi kayo)
+((1 ≤ 2) ∧ (2 < 3))
+~~~
+
+### 263　Three pairwise distinct values
+
+~~~text
+tame teyo fagi kayo
+(teyo tame fagi kayo)
+(((1 ≠ 2) ∧ (1 ≠ 3)) ∧ (2 ≠ 3))
+~~~
+
+### 264　Enumerate a set and count its elements
+
+~~~text
+tame sayo fagi kayo ni sulo ni losa kayo
+Restored groups · na na tame sayo fagi kayo ni sulo ni losa kayo
+(losa (sulo (sayo tame fagi kayo)) kayo)
+Semantic input · (losa (sulo (mewe (mewe (sayo tame) (sayo fagi)) (sayo kayo))) kayo)
+(card(((singleton(1) ∪ singleton(2)) ∪ singleton(3))) = 3)
+~~~
+
+### 265　Three equal values
+
+~~~text
+fagi losa na tame sado tame ni na sahu tayu fagi
+(losa fagi (sado tame tame) (tayu sahu fagi))
+((2 = (1 + 1)) ∧ ((1 + 1) = (4 − 2)))
+~~~

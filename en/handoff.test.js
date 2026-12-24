@@ -7,7 +7,7 @@ const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8').replace(/\r\n
 const doc=read('SULI.md');
 const part=(id,next)=>doc.split('## Appendix '+id+'　')[1].split('## Appendix '+next+'　')[0];
 const fields=section=>section.split('\n').filter(line=>line.includes('\t')).map(line=>line.split('\t'));
-const recovered=fields(part('B','C')).map(([word,type,op,group,gloss,mod,expand,target])=>({word,type,op,group,gloss,...target?{target}:{},...expand?{mod,expand}:{}}));
+const recovered=fields(part('B','C')).map(([word,type,op,group,gloss,mod,expand,target,fold,chain])=>({word,type,op,group,gloss,...fold?{fold:JSON.parse(fold)}:{},...chain?{chain}:{},...target?{target}:{},...expand?{mod,expand}:{}}));
 const codes=new Map(fields(part('A','B')).map(([id,type,mods,definition])=>[id,{type,mods,definition}]));
 const S=require('./syntax'),L=require('./semantics');
 const byWord=xs=>[...xs].sort((a,b)=>a.word.localeCompare(b.word,'en'));

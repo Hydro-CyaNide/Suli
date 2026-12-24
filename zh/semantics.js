@@ -142,6 +142,7 @@
     complement:['N>N','not($1($2))'],
     intersect:['N>N>N','and($1($3),$2($3))'],
     intersectMany:['N>N>N','intersect($1,$2,$3)'],
+    share:['e>R>e>p','$2($1,$3)'],
     flip:['R>R','$1($3,$2)'],
     var:['e',null],
     bind:['e>p>N','with($1,$3,$2)']
@@ -174,7 +175,7 @@
       }
       const entry=head.kind==='text'?{sig:['e']}:dict.get(head.text);
       if(entry?.enabled) expanded.add(head.text);
-      const known=entry?.sig;
+      const known=head.series?.sig||entry?.sig;
       if(!known && dict.strict && head.loan===undefined) throw Error('第 '+(head.start+1)+' 位，未登录实词 '+head.text+' 或未声明类型');
       const inputs=args.map((arg,i)=>{
         const actual=visit(arg,known?.[i],sentence);
@@ -201,8 +202,52 @@
     const head=compose(ast.head,dict,slots,base);
     const args=ast.args.map(x=>compose(x,dict,slots,base));
     const label = syntax.tree(ast.head);
-    if(head.entry?.op==='intersectMany' && args.length<2)
-      throw Error(label+' 在同一组中至少需要两个性质 N');
+    if((head.entry?.fold?.min===2 || head.entry?.op==='intersectMany') && args.length<2)
+      throw Error(label+' 在同一组中至少需要两项');
+    const series=ast.head.series;
+    if(!series)return combine(head,args,label);
+    const {mode,sig,malformed}=series;
+    if(malformed)throw Error(label+' 混合比较须交替写对象和相邻比较词');
+    if(mode==='share'&&(args.length<3||args.length%2===0))
+      throw Error(label+' 共享项后须有完整的关系和宾语对');
+    if(base||!head.enabled)return combine({sig,value:ordinary(label,sig)},args,label);
+    if(mode==='share'){
+      // Lift the subject once. Every object has scope only in its own clause.
+      const clauses=[];
+      for(let i=1;i<args.length;i+=2){
+        if(typeName(args[i].sig)!=='R')throw Error(label+' 第 '+(i+1)+' 项须为 R');
+        const obj=args[i+1];
+        if(!['e','Q'].includes(typeName(obj.sig)))throw Error(label+' 宾语应为实体或量化短语');
+        clauses.push(x=>typeName(obj.sig)==='Q'?obj.value(args[i].value(x)):args[i].value(x)(obj.value));
+      }
+      const value=x=>c=>clauses.map(f=>f(x)(c)).reduce((a,b)=>node('and',a,b));
+      return combine({sig:['e','p'],value},[args[0]],label);
+    }
+    if(mode==='pairwise' && args.length*(args.length-1)/2>4096)
+      throw Error(label+' 两两比较超过 4096 对');
+    // One slot per operand. A quantified middle term binds just one witness.
+    const value=curry(args.length,(...xs)=>c=>{
+      const tests=[];
+      const test=(rel,x,y)=>tests.push(rel(x)(y)(c));
+      if(mode==='pairwise'){
+        for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++)test(head.value,xs[i],xs[j]);
+      }else{
+        test(head.value,xs[0],xs[1]);
+        if(mode==='mixed'){
+          for(let i=2;i<xs.length;i+=2)test(xs[i],xs[i-1],xs[i+1]);
+        }else for(let i=2;i<xs.length;i++)test(head.value,xs[i-1],xs[i]);
+      }
+      // Bound depth for quadratic expansions without changing pair order.
+      function join(lo,hi){
+        if(hi-lo<=32)return tests.slice(lo,hi).reduce((a,b)=>node('and',a,b));
+        const mid=(lo+hi)>>>1;
+        return node('and',join(lo,mid),join(mid,hi));
+      }
+      return join(0,tests.length);
+    });
+    return combine({sig,value},args,label);
+  }
+  function combine(head,args,label){
     if (args.length >= head.sig.length)
       throw Error(label+' 还能接 '+(head.sig.length-1)+' 项，收到 '+args.length+' 项');
     const rest = head.sig.slice(args.length);
@@ -359,17 +404,28 @@
       if(a.kind==='text')return {ast:a,sig:['e']};
       if(a.kind==='word'){
         const item=dict.get(a.text);
-        return {ast:a,sig:item?.sig,op:item?.entry.op,
+        return {ast:a,sig:item?.sig,op:item?.entry.op,chain:item?.entry.chain,
+          fold:item?.entry.fold??(item?.entry.op==='intersectMany'?{min:2}:undefined),
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
       const head=walk(a.head),args=a.args.map(walk);
-      // Fold only the properties in this group. An enclosing application
-      // can still supply the entity, and only the complete N can be raised.
-      if(head.op==='intersectMany' && args.length>=2) {
-        const ast=args.map(x=>x.ast).reduce((left,right)=>({
-          ...a,head:head.ast,args:[left,right],end:right.end
-        }));
-        return {ast:{...ast,end:a.end},sig:head.sig.slice(2)};
+      // A lexical fold ends at its own group. Its result can still be applied.
+      if(head.fold && args.length>=2){
+        const by=head.fold.by;
+        const step=by?{...head.ast,text:by}:head.ast;
+        const terms=args.map(({ast})=>by?{...a,start:ast.start,end:ast.end,head:head.ast,args:[ast]}:ast);
+        const folded=terms.reduce((left,right)=>({...a,head:step,args:[left,right],end:right.end}));
+        return {ast:{...folded,end:a.end},sig:head.sig.slice(by?1:2)};
+      }
+      // Mark positions once, before type inference. Bare adjacent comparators
+      // alternate with operands in mixed chains. A pairwise test stands alone.
+      if((head.chain && args.length>2) || head.op==='share'){
+        const mode=head.chain==='adjacent'&&args.slice(2).some(x=>x.chain==='adjacent')?'mixed':head.chain||'share';
+        const slots=args.map((_,i)=>((mode==='share'&&i%2===1)||
+          (mode==='mixed'&&i>=2&&i%2===0))?'R':'e');
+        const malformed=mode==='mixed'&&(args.length%2!==0||args.some((x,i)=>slots[i]==='R'&&x.chain!=='adjacent'));
+        head.sig=[...slots,'p'];
+        head.ast={...head.ast,series:{mode,malformed,sig:head.sig}};
       }
       const sig=head.sig?.length>args.length?head.sig.slice(args.length):undefined;
       let target=head.target;
@@ -380,7 +436,9 @@
         if(!got||head.sig?.[i]!=='e'||sig?.join('>')!=='p')return ast;
         let value=ast,type=typeName(got);
         if(type==='N'&&some){value=h('tomi',value);type='Q'}
-        if(type==='Q'&&target?.slot===i)value=h(target.word,value);
+        const box=head.op==='share'&&i>=2&&i%2===0&&args[i-1].target?.slot===1
+          ?args[i-1].target.word:target?.slot===i?target.word:null;
+        if(type==='Q'&&box)value=h(box,value);
         return value;
       });
       return {ast:{...a,head:head.ast,args:terms},sig,

@@ -209,3 +209,13 @@ test('Short everyday examples in the menu',()=>{
   A.equal($('words').children[0].children[0].textContent,w);$('backToParse').click();
  }
 });
+
+test('The editor can save and reload an iterated operation',()=>{
+ const $=openPage();
+ $('word').value='kupo';$('mod').value='math';$('type').value='e>e>e';
+ $('kind').value='op';$('rule').value='add';$('multi').value='fold';
+ $('add').onsubmit({preventDefault(){}});
+ $('saved').value='kupo';$('saved').onchange();A.equal($('multi').value,'fold');
+ $('source').value='tame kupo fagi kayo';$('fragment').checked=true;
+ $('parse').click();A.equal(JSON.parse($('json').textContent).compact,'((1 + 2) + 3)');
+});

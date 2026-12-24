@@ -34,6 +34,10 @@ Packages accept only format, mod and entries. The entries array must be nonempty
 | expand | Prefix expression, combined according to §7.3 |
 | formula | Infix expression, first lowered to expand, and then subjected to the same validation |
 | symbol, style | Uninterpreted symbol. symbol is a nonempty string of length 1…64 excluding U+0000…001F. style defaults to call. constant requires zero arguments, infix two and call any declared arity. |
+| fold | Optional for special words. true folds left in one group. {"min":2} requires at least two inputs. {"by":"mewe"} applies this word to each item and joins the results with mewe |
+| chain | Optional for special relations R. adjacent compares neighbors and pairwise compares all position pairs. Incompatible with fold and target |
+
+Direct fold requires T>T>T, checked after expanding the final type as in §3.1. One argument gives partial application unless min is 2. With by the word takes A>T and the named special word takes T>T>T in the same module. The latter cannot itself specify by. These settings govern surface groups. Templates still use the declared signature. Disabled modules preserve argument structure with ordinary lexical readings. The first step of share takes e>R>e>p and further pairs repeat R and e. Mixed chains accept only direct adjacent entries as links. The parser permits up to 4096 pairwise comparisons in a group. See §3.3.
 
 The dictionary allows forward declaration of target encapsulated words, and refuses registration if not declared or if the signature is incorrect. The built-in operator code for `tomi` is `some`, and this word is automatically filled only when the corresponding registration exists. All filled words and explicitly written words follow the same module switch. Parameters in the metalanguage template are not automatically inserted.
 
