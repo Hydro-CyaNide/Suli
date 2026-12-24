@@ -2,7 +2,7 @@
 
 **Simple in Use, Logical in Interpretation**
 
-Suli is an a priori auxiliary language designed for everyday conversation and unambiguous logical expression. A phrase and a full sentence follow the same rule. One item can form a group on its own. In any larger group, item two is the head. All the other items supply its arguments in their original order.
+Suli is an a priori loglang designed for everyday conversation and unambiguous logical expression. A phrase and a full sentence follow the same rule. One item can form a group on its own. In any larger group, item two is the head. All the other items supply its arguments in their original order.
 
 ~~~text
 wi poda yu                       I see you.
