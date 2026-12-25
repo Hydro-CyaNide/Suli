@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>素理语（Suli）说人话入门教程</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Balanced · Language Guide · compact headline-led hero with (∴) emblem · 6-chapter progressive arc · Noto Serif SC + Noto Sans SC + JetBrains Mono · gallery white (#FFFFFF) with deep teal (#0F5257) and indigo (#3730A3) accents · 0px radius · pull quote emphasis · (∴) structural emblem · 2 inline SVG conceptual diagrams */
+
+    :root {
+      --paper: #FFFFFF;
+      --ink: #111827;
+      --ink2: #374151;
+      --mute: #4B5563;
+      --hair: #D1D5DB;
+      --accent: #0F5257;
+      --accent-text: #0B3D40;
+      --accent-2: #3730A3;
+      --accent-2-text: #2E2585;
+      --pad-x: clamp(24px, 10.4vw, 112px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 68px var(--pad-x) 92px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top lightweight navigation bar (matching static doc site feel) */
+    header.site-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hair);
+      margin-bottom: 48px;
+    }
+    .brand {
+      font-family: 'Noto Serif SC', Georgia, serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .brand .emblem {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent-text);
+      margin-right: 8px;
+    }
+    nav.toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 14px;
+    }
+    nav.toc-nav a {
+      color: var(--ink2);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    nav.toc-nav a:hover {
+      color: var(--accent-text);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 900px;
+      margin-bottom: 56px;
+    }
+    h1 {
+      font-family: 'Noto Serif SC', Georgia, serif;
+      font-size: clamp(40px, 5.4vw, 68px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 20px;
+      text-wrap: pretty;
+    }
+    .deck {
+      font-size: 19px;
+      line-height: 1.65;
+      color: var(--ink2);
+      max-width: 64ch;
+      margin: 0 0 24px;
+    }
+    .answer-lead {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      max-width: 66ch;
+      color: var(--ink);
+      font-size: 16.5px;
+      margin: 24px 0 0;
+    }
+
+    /* Sections */
+    .sec {
+      margin-top: 88px;
+      padding-top: 28px;
+      border-top: 1px solid var(--hair);
+    }
+    h2 {
+      font-family: 'Noto Serif SC', Georgia, serif;
+      font-size: clamp(28px, 3.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink);
+      margin: 0 0 20px;
+      text-wrap: pretty;
+    }
+    h3 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--accent-text);
+      margin: 34px 0 12px;
+    }
+    .measure {
+      max-width: 68ch;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--ink2);
+    }
+    p strong { color: var(--ink); }
+
+    /* Code & Suli tokens */
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.92em;
+      color: var(--accent-text);
+      font-weight: 600;
+      padding: 0 3px;
+    }
+
+    /* Asymmetric split layout */
+    .split {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+      align-items: start;
+    }
+    .split-left { grid-column: 1 / 5; }
+    .split-right { grid-column: 5 / 13; }
+
+    /* Open multi-column strips (0 cards, hairline separated) */
+    .cols-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+      margin: 24px 0;
+    }
+    .cols-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin: 24px 0;
+    }
+    .strip-item {
+      border-top: 2px solid var(--accent);
+      padding-top: 14px;
+    }
+    .strip-item.alt {
+      border-top-color: var(--accent-2);
+    }
+    .strip-item h4 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    /* Clean lists */
+    ul.clean, ol.clean {
+      margin: 0 0 20px;
+      padding-left: 22px;
+      max-width: 68ch;
+      color: var(--ink2);
+    }
+    ul.clean li, ol.clean li {
+      margin-bottom: 10px;
+    }
+
+    /* Inline examples */
+    .ex-list {
+      margin: 20px 0 24px;
+      padding: 0;
+      list-style: none;
+      max-width: 72ch;
+    }
+    .ex-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--hair);
+      display: grid;
+      grid-template-columns: minmax(180px, 1.1fr) minmax(0, 1.5fr);
+      gap: 16px;
+      align-items: baseline;
+    }
+    .ex-list li:first-child { border-top: 1px solid var(--hair); }
+    .ex-suli {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+    .ex-zh {
+      color: var(--ink2);
+      font-size: 15.5px;
+    }
+
+    /* Pull quote (sole emphasis moment) */
+    blockquote.pull {
+      margin: 44px 0;
+      padding: 20px 0 20px 28px;
+      border-left: 4px solid var(--accent);
+      font-family: 'Noto Serif SC', Georgia, serif;
+      font-size: clamp(22px, 2.6vw, 30px);
+      line-height: 1.48;
+      color: var(--ink);
+      max-width: 44ch;
+    }
+    blockquote.pull span {
+      display: block;
+      margin-top: 10px;
+      font-family: 'Noto Sans SC', sans-serif;
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    /* Figures & Inline SVG */
+    figure {
+      margin: 34px 0;
+      padding: 0;
+    }
+    .fig-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+      margin: 0 0 14px;
+    }
+    figure svg {
+      display: block;
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+    }
+    figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--mute);
+      max-width: 72ch;
+    }
+    .svg-node { transition: opacity 0.15s ease; cursor: default; }
+    svg:hover .svg-node { opacity: 0.55; }
+    svg:hover .svg-node:hover { opacity: 1; }
+
+    /* Open tables (max 3) */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 24px 0 32px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    thead th {
+      text-align: left;
+      font-family: 'JetBrains Mono', 'Noto Sans SC', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 10px 14px 10px 0;
+      border-bottom: 2px solid var(--ink);
+      vertical-align: bottom;
+    }
+    tbody td {
+      padding: 12px 14px 12px 0;
+      border-bottom: 1px solid var(--hair);
+      color: var(--ink2);
+      vertical-align: top;
+    }
+    td.num { white-space: nowrap; font-family: 'JetBrains Mono', monospace; color: var(--ink); }
+
+    /* Full-bleed band (max 1) */
+    .band {
+      margin-top: 88px;
+      margin-inline: calc(-1 * var(--pad-x));
+      padding: 52px var(--pad-x);
+      background: #F4F7F7;
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+    .band h2 { margin-top: 0; }
+
+    /* Footer / Sources */
+    footer.sources {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hair);
+      font-size: 14.5px;
+      color: var(--mute);
+    }
+    footer.sources a {
+      color: var(--accent-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media screen and (max-width: 820px) {
+      .split { display: block; }
+      .split-left { margin-bottom: 16px; }
+      .cols-2, .cols-3 { grid-template-columns: 1fr; gap: 20px; }
+      .ex-list li { grid-template-columns: 1fr; gap: 4px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+      :root { --pad-x: 4mm; }
+      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+      *:not(.img-wrap) { overflow: visible !important; }
+      * { white-space: normal !important; }
+      section, .sec, .sec-s { margin-top: 32px !important; }
+      table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+      thead { display: table-header-group; }
+      tfoot { display: table-row-group; }
+      th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+      img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+      pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+      tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+      h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+      p { orphans: 3; widows: 3; }
+      main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-bar">
+    <a class="brand" href="https://hydro-cyanide.github.io/Suli/" target="_blank" rel="noopener noreferrer"><span class="emblem">(∴)</span>Suli · 素理语</a>
+    <nav class="toc-nav" aria-label="章节导航">
+      <a href="#ch1">发音与断词</a>
+      <a href="#ch2">老二说了算</a>
+      <a href="#ch3">打包括号</a>
+      <a href="#ch4">四大消歧义</a>
+      <a href="#ch5">进阶补丁与转述</a>
+      <a href="#ch6">速查与实战</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>素理语（Suli）：像搭乐高一样说话，绝不产生歧义</h1>
+      <p class="deck">“用之简，解之严。”这份教程不谈“λ演算”或“形式类型签名”，只用日常直觉带你走完从发音断词到高级表达的完整路线。</p>
+      <p class="answer-lead"><strong>30 秒掌握全语言核心：</strong>素理语没有动词变位、没有声调、没有词性变形。全语言只有<strong>一条造句规则</strong>（永远是第二个词当核心）和<strong>一对括号</strong>（<code>na ... ni</code>）。记住这两样，你就已经读懂了 80% 的素理语。</p>
+    </div>
+
+    <!-- 第 1 章 -->
+    <section class="sec" id="ch1">
+      <div class="split">
+        <div class="split-left">
+          <h2>听声音就能自动分词：5 分钟搞定发音与结构密码</h2>
+        </div>
+        <div class="split-right measure">
+          <p>素理语的语音系统对中文母语者非常友好：<strong>5 个元音</strong>（<code>a e i o u</code>）加 <strong>14 个辅音</strong>（<code>p b t d k g m n s f h l w y</code>）。没有声调，没有长短音对立，也没有卷舌音 <code>r</code>，同时禁用容易混淆的 <code>wu</code> 和 <code>yi</code>。每个元音算一拍，挨在一起也分开读，重音落在实词第一拍，语言名 <code>Suli</code> 读作 <em>SU-li</em>。</p>
+          <p>为了日常说话省力，素理语把最常用的 8 个概念做成了单音节短词：<code>wi</code>（我）、<code>yu</code>（你）、<code>ye</code>（人）、<code>wa</code>（地方）、<code>yo</code>（房间）、<code>ya</code>（工具）、<code>we</code>（机器）、<code>wo</code>（水）。其余所有本土词根都是两个音节。</p>
+        </div>
+      </div>
+
+      <h3>字母 <code>n</code> 是全语言的“结构警报器”</h3>
+      <p class="measure">为什么素理语就算把空格全删掉（比如把 <code>wi poda yu</code> 写成 <code>wipodayu</code>）也能唯一切分？秘诀就在字母 <code>n</code>——<strong>本土词根绝对不以 <code>n</code> 开头</strong>。只要耳朵听到 <code>n</code>，大脑就知道这里有结构机关：</p>
+
+      <div class="cols-2">
+        <div class="strip-item">
+          <h4><code>n</code> + 辅音：把两个词粘成复合词</h4>
+          <p><code>n</code> 本身不占音节拍，像胶水一样把两个词根粘成一个固定新词。例如 <code>kata</code>（词）+ <code>n</code> + <code>buku</code>（书）→ <code>katanbuku</code>（词典）。复合词作为一个整体查义，占一个词位。</p>
+        </div>
+        <div class="strip-item alt">
+          <h4><code>n</code> + 元音：五个结构开关登场</h4>
+          <p><code>na</code> 开括号、<code>ni</code> 闭括号、<code>ne</code> 句界标记（等同句号或长停顿，<strong>不表示“并且”</strong>）、<code>no</code> 长式音译、<code>nu</code> 原样引用。听到它们，句子结构立刻清晰。</p>
+        </div>
+      </div>
+
+      <h3>外来词的“三色标签”与感叹小提醒</h3>
+      <div class="cols-3">
+        <div class="strip-item">
+          <h4><code>o</code> · 指人或事物（专名）</h4>
+          <p>把外部名字当成一个具体对象来指称：<code>oSuli</code>（素理语）、<code>oAnna</code>（安娜）、<code>oLuma</code>（露玛）、<code>noHali Potao</code>（哈利·波特）。</p>
+        </div>
+        <div class="strip-item">
+          <h4><code>a</code> · 借来当普通实词</h4>
+          <p>把外来概念当成普通名词或性质词借用：<code>aSushi</code>（寿司）、<code>noMalikaa</code>。</p>
+        </div>
+        <div class="strip-item">
+          <h4><code>e</code> · 纯粹引用字面</h4>
+          <p>只谈论这几个字本身，不指代实体：<code>eShanhai</code>，或用书名号/引号式原样引用 <code>「New York」</code>。</p>
+        </div>
+      </div>
+      <p class="measure"><strong>顺手避坑：</strong>表达笑声用 <code>haha</code>（说“某人笑”则用动词 <code>lafi</code>）。独立感叹词 <code>Ha!</code>（笑）、<code>A!</code>（惊讶）、<code>Ya!</code>（恍然）、<code>Wa!</code>（赞叹）必须紧跟句号或叹号，不能用 <code>ne</code> 或换行代替，以免和 <code>ya</code>（工具）、<code>wa</code>（地方）撞车。</p>
+    </section>
+
+    <!-- 第 2 章 -->
+    <section class="sec" id="ch2">
+      <h2>全语言唯一一条造句法则：老二说了算</h2>
+      <p class="measure">忘掉主谓宾定状补。在素理语里，无论是两个词的小短语，还是四五个词的完整句子，永远遵守同一条规则：<strong>排在第二位的词当老板（中心词）</strong>，它左手边是第一个参数，右手边是其余参数。</p>
+
+      <ul class="ex-list">
+        <li><span class="ex-suli">Mifu.</span><span class="ex-zh">下雨了。（单个词直接成句。）</span></li>
+        <li><span class="ex-suli">Wi biye.</span><span class="ex-zh">我睡觉。（老二 <code>biye</code> 管老大 <code>wi</code>。）</span></li>
+        <li><span class="ex-suli">Wi poda yu.</span><span class="ex-zh">我看见你。（老二 <code>poda</code> 管左右两人，语序和中文一模一样。）</span></li>
+        <li><span class="ex-suli">Wi dati buku yu.</span><span class="ex-zh">我给你书。（老二 <code>dati</code> 依次管：给者、物品、接收者。）</span></li>
+      </ul>
+
+      <figure>
+        <div class="fig-title">位置 2 永远是核心中心词，左右槽位按固定角色依次就位</div>
+        <svg viewBox="0 0 680 300" width="100%" role="img" aria-label="素理语第二项为中心句法示意图">
+          <defs>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F5257"/>
+            </marker>
+          </defs>
+          <!-- Top sentence: Wi dati buku yu -->
+          <text x="24" y="34" font-family="Noto Sans SC, sans-serif" font-size="14" font-weight="700" fill="#4B5563">例句：Wi dati buku yu.（我给你书）</text>
+
+          <!-- Hub box (Position 2) -->
+          <g class="svg-node">
+            <title>位置 2（中心词）：dati = 给</title>
+            <rect x="210" y="54" width="132" height="58" fill="#0F5257" rx="4"/>
+            <text x="276" y="79" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700" fill="#FFFFFF">2. dati</text>
+            <text x="276" y="100" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="13" fill="#E6F4F4">中心老板：给</text>
+          </g>
+
+          <!-- Arrows from hub to slots -->
+          <path d="M 210 83 L 146 83 L 146 184" fill="none" stroke="#0F5257" stroke-width="2" marker-end="url(#arr-teal)"/>
+          <path d="M 342 83 L 430 83 L 430 184" fill="none" stroke="#0F5257" stroke-width="2" marker-end="url(#arr-teal)"/>
+          <path d="M 342 96 L 590 96 L 590 184" fill="none" stroke="#0F5257" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+          <!-- Slot 1 -->
+          <g class="svg-node">
+            <title>位置 1（给者）：wi = 我</title>
+            <rect x="64" y="190" width="164" height="68" fill="#FFFFFF" stroke="#0F5257" stroke-width="2" rx="4"/>
+            <text x="146" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#0B3D40">1. wi</text>
+            <text x="146" y="242" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="13.5" fill="#374151">第 1 参数：给者（我）</text>
+          </g>
+
+          <!-- Slot 3 -->
+          <g class="svg-node">
+            <title>位置 3（物品）：buku = 书</title>
+            <rect x="348" y="190" width="164" height="68" fill="#FFFFFF" stroke="#3730A3" stroke-width="2" rx="4"/>
+            <text x="430" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#2E2585">3. buku</text>
+            <text x="430" y="242" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="13.5" fill="#374151">第 2 参数：物品（书）</text>
+          </g>
+
+          <!-- Slot 4 -->
+          <g class="svg-node">
+            <title>位置 4（接收者）：yu = 你</title>
+            <rect x="526" y="190" width="140" height="68" fill="#FFFFFF" stroke="#3730A3" stroke-width="2" rx="4"/>
+            <text x="596" y="218" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#2E2585">4. yu</text>
+            <text x="596" y="242" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="13.5" fill="#374151">第 3 参数：收者</text>
+          </g>
+
+          <!-- Bottom note line -->
+          <line x1="24" y1="282" x2="656" y2="282" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="24" y="298" font-family="Noto Sans SC, sans-serif" font-size="13" fill="#4B5563">不需要介词或格助词：每个核心词自带固定的参数顺序表。</text>
+        </svg>
+        <figcaption>无论短语还是整句，都遵循“A B C D → B(A, C, D)”这一条唯一组合规则。</figcaption>
+      </figure>
+
+      <p class="measure"><strong>没填满宾语怎么办？</strong>如果只说 <code>wi poda</code>，因为 <code>poda</code>（看见）还缺一个被看的对象，它就不是一句完整的断言，而是变成了一个标签：“<strong>我看见的……</strong>”。如果你只想说“我看见了点什么”，给空位补一个万能占位词 <code>silo</code> 即可：<code>Wi poda silo.</code>。</p>
+    </section>
+
+    <!-- 第 3 章 -->
+    <section class="sec" id="ch3">
+      <h2>打包胶带 <code>na ... ni</code> 与三个偷懒快捷键</h2>
+      <p class="measure">既然永远是“老二说了算”，那如果我想把一整句话（比如 <code>wi poda yu</code>）当成一个整体，再用“曾经（<code>febi</code>）”或“并非（<code>goko</code>）”去修饰它，只需要用透明胶带 <code>na</code>（左括号）和 <code>ni</code>（右括号）把它包起来：<code>na wi poda yu ni febi</code>。</p>
+      <p class="measure">为了让口语和书面语都保持清爽，素理语设计了三条极为顺手的省略快捷键：</p>
+
+      <div class="cols-3">
+        <div class="strip-item">
+          <h4>1. 句尾自动封口</h4>
+          <p>只要走到句号、叹号、换行或 <code>ne</code>，前面所有还没关上的 <code>na</code> 会自动按顺序依次闭合，句尾完全不需要一连串 <code>ni ni ni</code>。</p>
+        </div>
+        <div class="strip-item">
+          <h4>2. 句首“一键回括”</h4>
+          <p>前面没写 <code>na</code> 时直接丢出一个 <code>ni</code>，意思就是<strong>把从句子开头到这里的所有顶层词一键打包成一个整体</strong>（打包前至少两项，打包后必须还有新词）。</p>
+        </div>
+        <div class="strip-item alt">
+          <h4>3. 两词缩略胶水</h4>
+          <p>把两个完整实词 <code>na A B ni</code> 直接捏成一个词：<code>A</code> 以 <code>a/o/u</code> 结尾插 <strong><code>i</code></strong>（<code>gatuitomi</code>、<code>bukuitame</code>）；以 <code>e/i</code> 结尾插 <strong><code>u</code></strong>（<code>yeutehu</code>、<code>habiufagi</code>）。不可连缀三次。</p>
+        </div>
+      </div>
+
+      <figure>
+        <div class="fig-title">同一串词调换 <code>febi</code> 与 <code>goko</code>，一键回括让辖域差异一目了然</div>
+        <svg viewBox="0 0 680 340" width="100%" role="img" aria-label="句首回括与否定和过去时态辖域对比图">
+          <!-- Sentence A -->
+          <text x="20" y="30" font-family="Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#0B3D40">A. wi poda yu ni febi ni goko  →  我从没见过你</text>
+          <g class="svg-node">
+            <title>最外层：goko（并非）否定整个“曾经见过”</title>
+            <rect x="20" y="44" width="640" height="106" fill="#F4F7F7" stroke="#0F5257" stroke-width="2" rx="4"/>
+            <text x="536" y="102" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#0B3D40">goko</text>
+            <text x="536" y="124" font-family="Noto Sans SC, sans-serif" font-size="13" fill="#374151">并非（最外层）</text>
+          </g>
+          <g class="svg-node">
+            <title>中间层：febi（曾经）修饰“我看见你”</title>
+            <rect x="38" y="60" width="474" height="74" fill="#FFFFFF" stroke="#0F5257" stroke-width="1.5" rx="4"/>
+            <text x="382" y="94" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#0B3D40">febi</text>
+            <text x="382" y="114" font-family="Noto Sans SC, sans-serif" font-size="13" fill="#374151">曾经</text>
+          </g>
+          <g class="svg-node">
+            <title>内核：wi poda yu（我看见你）</title>
+            <rect x="56" y="74" width="298" height="46" fill="#E6F4F4" stroke="#0F5257" stroke-width="1.5" rx="3"/>
+            <text x="205" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#0B3D40">wi poda yu（我看见你）</text>
+          </g>
+
+          <!-- Sentence B -->
+          <text x="20" y="194" font-family="Noto Sans SC, sans-serif" font-size="14.5" font-weight="700" fill="#2E2585">B. wi poda yu ni goko ni febi  →  过去有一刻我没看见你</text>
+          <g class="svg-node">
+            <title>最外层：febi（曾经）表示过去存在某一时刻</title>
+            <rect x="20" y="208" width="640" height="106" fill="#F4F3FB" stroke="#3730A3" stroke-width="2" rx="4"/>
+            <text x="536" y="266" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" fill="#2E2585">febi</text>
+            <text x="536" y="288" font-family="Noto Sans SC, sans-serif" font-size="13" fill="#374151">曾经（最外层）</text>
+          </g>
+          <g class="svg-node">
+            <title>中间层：goko（并非）先否定“我看见你”</title>
+            <rect x="38" y="224" width="474" height="74" fill="#FFFFFF" stroke="#3730A3" stroke-width="1.5" rx="4"/>
+            <text x="382" y="258" font-family="JetBrains Mono, monospace" font-size="15.5" font-weight="700" fill="#2E2585">goko</text>
+            <text x="382" y="278" font-family="Noto Sans SC, sans-serif" font-size="13" fill="#374151">并非</text>
+          </g>
+          <g class="svg-node">
+            <title>内核：wi poda yu（我看见你）</title>
+            <rect x="56" y="238" width="298" height="46" fill="#ECEBFA" stroke="#3730A3" stroke-width="1.5" rx="3"/>
+            <text x="205" y="266" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="700" fill="#2E2585">wi poda yu（我看见你）</text>
+          </g>
+        </svg>
+        <figcaption>每次出现无配对的 <code>ni</code>，就把此前全部内容打包为一层，后面的词自然站到外层管辖它。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 第 4 章 -->
+    <section class="sec" id="ch4">
+      <h2>素理语的 4 个“消歧义超能力”</h2>
+      <p class="measure">前面三关已经让你能开口造句；下面这四个机制，是传统文档里最容易被术语绕晕、但换成人话后一秒就能拍案叫绝的精华。</p>
+
+      <h3>1. “人人都读一本书”——同一本，还是各读各的？</h3>
+      <p class="measure">平时偷懒不写数量词时，素理语会自动默认“至少有一个（<code>tomi</code>）”，所以 <code>gatu lufu fisa</code> 等价于 <code>gatuitomi lufu fisaitomi</code>（有猫吃鱼）。</p>
+      <p class="measure">一旦句子里同时出现“每一个（<code>tehu</code>）”和“至少一个（<code>tomi</code>）”，素理语有一条铁律：<strong>谁排在前面，谁的管辖范围就大</strong>。如果想把宾语拎到前面，只要给动词贴一个<strong>主宾翻面开关 <code>tife</code></strong>，就能把“读”翻成“被……读”：</p>
+      <ul class="ex-list">
+        <li><span class="ex-suli">na ye tehu ni soma na buku tomi</span><span class="ex-zh">每个人都读至少一本书（可以各读各的，书不必相同）。</span></li>
+        <li><span class="ex-suli">na buku tomi ni na soma tife ni na ye tehu</span><span class="ex-zh">有一本书，人人都读它（全员共读同一本书）。</span></li>
+      </ul>
+
+      <h3>2. 别让代词“它”指代不清：6 张编号便签</h3>
+      <p class="measure">自然语言说“猫追老鼠，它摔倒了”，听众总要猜“它”是谁。素理语发给你 6 张编号便签：<code>hoti</code>（甲）、<code>hofu</code>（乙）、<code>hoki</code>（丙）、<code>hosu</code>（丁）、<code>homi</code>（戊）、<code>hobu</code>（己）。</p>
+      <p class="measure">想在后文继续聊某个东西，只要它出场时用 <code>liyu</code> 给它贴张便签；普通没贴标签的 <code>tomi</code> 是“用完即弃”的，后面不能随便指代。便签还能配合绑定词 <code>tete</code> 精准表达“自己”：</p>
+      <ul class="ex-list">
+        <li><span class="ex-suli">wi poda na gatu liyu hoti ne hoti biye.</span><span class="ex-zh">我看见一只猫（贴便签：甲）。甲在睡觉。</span></li>
+        <li><span class="ex-suli">ye tehu na hoti tete na hoti puti hoti</span><span class="ex-zh">每个人都满足“甲爱甲” → 每个人都爱自己。</span></li>
+      </ul>
+      <p class="measure"><strong>便签的有效边界：</strong>便签可以顺利跨过“并且（<code>sala</code>）”和“若…则…（<code>tufa</code>）”，但<strong>穿不过“并非（<code>goko</code>）”和“或者（<code>boma</code>）”的墙</strong>——毕竟如果前面刚说“没有猫”，后面当然不能接着说“它在睡觉”。</p>
+
+      <h3>3. 画纸里的蝴蝶，还是天上飞的蝴蝶？</h3>
+      <p class="measure">中文说“我画了两只蝴蝶”，可能是照着真蝴蝶写生，也可能纯属脑补。素理语把 <code>hiso</code>（画）、<code>kimi</code>（寻找）、<code>puha</code>（需要）、<code>faga</code>（设计）、<code>hawi</code>（想要）的宾语设成了“目标描述槽”，放里面和拎外面意思截然不同：</p>
+      <ul class="ex-list">
+        <li><span class="ex-suli">wi hiso habiufagi</span><span class="ex-zh">我画了两只蝴蝶（数的是画面里的形象，现实中可以一只都没有）。</span></li>
+        <li><span class="ex-suli">habi fagi na wi hiso</span><span class="ex-zh">现实里真有两只蝴蝶，恰巧都是我画的对象（数的是实物）。</span></li>
+      </ul>
+
+      <h3>4. “前总统在睡觉” vs “总统不睡了”</h3>
+      <p class="measure">阶段词 <code>mage</code>（已经）、<code>seko</code>（仍然）、<code>gewo</code>（尚未）、<code>mese</code>（不再）不仅能套整句话，还能直接贴在名词后面，把名词变成带时间状态的新标签：</p>
+      <ul class="ex-list">
+        <li><span class="ex-suli">Bopi mese ni biye.</span><span class="ex-zh">“不再是总统的人”在睡觉 → 有位前总统在睡觉。</span></li>
+        <li><span class="ex-suli">Bopi biye ni mese.</span><span class="ex-zh">“总统在睡觉”这件事不再继续 → 有位总统原本在睡觉，现在不睡了。</span></li>
+      </ul>
+
+      <blockquote class="pull">
+        自然语言靠语境和猜测补全逻辑，素理语把逻辑直接写在位置和括号里——读音一落，意思就唯一落定。
+        <span>素理语设计原则 · Simple in Use, Logical in Interpretation</span>
+      </blockquote>
+    </section>
+
+    <!-- 第 5 章 -->
+    <section class="sec" id="ch5">
+      <h2>进阶不再劝退：给动作贴补丁、转述说话、表达把握</h2>
+      <p class="measure">掌握了基础造句后，进阶语法里最容易让人望而却步的其实就三件事：怎么给同一个动作加一堆状语、怎么转述别人说的话、以及怎么表达“可能/必然”。换个生活化的比喻，三分钟就能打通。</p>
+
+      <div class="cols-2">
+        <div class="strip-item">
+          <h4>给同一次动作贴补丁（<code>meba</code>）</h4>
+          <p>在素理语眼里，每一次动作都是一个隐形的“事件包裹”。想说“我用那个东西、在这里、切了这个物件”，不能把三句话散着说（否则可能是三次不同的切），而是用 <code>meba</code> 把工具（<code>fubu</code>）和地点（<code>fudo</code>）贴到<strong>同一个包裹</strong>上：</p>
+          <p><code>na na wi koti bobe ni meba fubu belo ni meba fudo kowa</code></p>
+          <p>如果想数这件事发生了几次，只需用 <code>gami</code> 把这个事件包裹拎出来计数。</p>
+        </div>
+        <div class="strip-item alt">
+          <h4>原话照搬 vs 转述大意（<code>lume</code> vs <code>sewi</code>）</h4>
+          <p>中文说“露玛说我在睡觉”，“我”到底指露玛还是指说话人自己？素理语把两种场景彻底拆开：</p>
+          <p><strong>照搬原话（文本）：</strong><code>oLuma lume 「wi biye」</code>（露玛念了“wi biye”这串字）。</p>
+          <p><strong>转述意思（命题）：</strong><code>oLuma sewi na fami biye</code>（露玛说<strong>原话的说者</strong>在睡觉）。转述内部用 <code>fami</code> 指原说者、<code>fahu</code> 指原听者、<code>fata</code> 指原时刻、<code>fawa</code> 指原地点，彻底告别指代错乱。</p>
+        </div>
+      </div>
+
+      <h3>说话有几分把握？记住尾音密码：<code>i</code> 可能，<code>u</code> 必然</h3>
+      <p class="measure">表达推测、依据或义务时不用死记硬背：素理语把情态词设计成了对称的尾音密码——<strong>以 <code>i</code> 结尾表示“可能 ◇”，以 <code>u</code> 结尾表示“必然 □”</strong>。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>判断依据</th>
+              <th>可能（◇ · <code>i</code> 尾）</th>
+              <th>必然（□ · <code>u</code> 尾）</th>
+              <th>人话理解</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>一般情况</td>
+              <td><code>migi</code></td>
+              <td><code>lohu</code></td>
+              <td>泛指“有可能 / 必然如此”</td>
+            </tr>
+            <tr>
+              <td>按显式给定的前提</td>
+              <td><code>bali</code></td>
+              <td><code>paku</code></td>
+              <td>“根据这些给定条件，可能 / 必然推出……”</td>
+            </tr>
+            <tr>
+              <td>按目前已知信息</td>
+              <td><code>tafi</code></td>
+              <td><code>kafu</code></td>
+              <td>“就我们所知，说不定 / 肯定……”</td>
+            </tr>
+            <tr>
+              <td>规范与义务</td>
+              <td>—</td>
+              <td><code>lutu</code></td>
+              <td>“应当 / 有义务做某事”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 第 6 章（全宽浅色带） -->
+    <section class="band" id="ch6">
+      <h2>日常开口速查表与长句拆解实战</h2>
+      <p class="measure">把下面两张表留在手边，对照着拆解三句实战长句，你就能直接去逛素理语官网的解析器和故事教材《雾港的第四盏灯》了。</p>
+
+      <h3>表 A · 高频时间、阶段、量词与数字</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>类别</th>
+              <th>高频词与释义</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>时间与否定</strong></td>
+              <td><code>febi</code> 曾经 · <code>moti</code> 此刻 · <code>gegu</code> 将来 · <code>dofu</code> 正在 · <code>malo</code> 昨天 · <code>luhe</code> 今天 · <code>sasi</code> 明天 · <code>goko</code> 并非</td>
+            </tr>
+            <tr>
+              <td><strong>阶段变化</strong></td>
+              <td><code>mage</code> 已经（原本否→现是） · <code>seko</code> 仍然（持续是） · <code>gewo</code> 尚未（持续否） · <code>mese</code> 不再（原本是→现否）</td>
+            </tr>
+            <tr>
+              <td><strong>常见量词</strong></td>
+              <td><code>tomi</code> 至少一个 · <code>tehu</code> 每一个 · <code>sole</code> 没有 · <code>fako</code> 恰有一个 · <code>gaya</code> 唯一的 · <code>fuyu</code> 过半 · <code>mayu</code> 很多 · <code>lisi</code> 少量 · <code>gefa</code> 典型类指</td>
+            </tr>
+            <tr>
+              <td><strong>数字 0–9</strong></td>
+              <td><code>lata</code>(0) · <code>tame</code>(1) · <code>fagi</code>(2) · <code>kayo</code>(3) · <code>sahu</code>(4) · <code>musa</code>(5) · <code>buwe</code>(6) · <code>sumi</code>(7) · <code>lugo</code>(8) · <code>dulu</code>(9)</td>
+            </tr>
+            <tr>
+              <td><strong>算术与比较</strong></td>
+              <td><code>sado</code> 加(+) · <code>guge</code> 乘(×) · <code>losa</code> 等于(=) · <code>dasi</code> 小于(&lt;) · <code>fida</code> 至少 · <code>sowa</code> 至多 · <code>gile</code> 多于 · <code>foke</code> 少于</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>表 B · 连接词与交际回应</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>类别</th>
+              <th>高频词与用法要点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>命题连接</strong></td>
+              <td><code>sala</code> 全部成立（且） · <code>boma</code> 至少一项成立（或） · <code>tufa</code> 若…则…</td>
+            </tr>
+            <tr>
+              <td><strong>性质与动作合并</strong></td>
+              <td><code>beke</code> 性质都满足（共享主语） · <code>befu</code> 性质任一满足 · <code>bupu</code> 同一主语连做几件事（<code>X bupu R₁ Y₁ R₂ Y₂</code>）</td>
+            </tr>
+            <tr>
+              <td><strong>提问与回答</strong></td>
+              <td><code>pepu</code> 是非问 → <code>lewe</code>（是）/ <code>gihu</code>（否） · <code>pahe</code> 特指问</td>
+            </tr>
+            <tr>
+              <td><strong>请求与态度</strong></td>
+              <td><code>suya</code> 请求 / <code>duwo</code> 命令 → <code>muwi</code>（答应）/ <code>lagu</code>（拒绝） · <code>fimo</code>（收到，不等于答应） · <code>piwi</code>（请再说一遍）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>三句实战长句，像拆乐高一样拆给你看</h3>
+      <ul class="ex-list">
+        <li>
+          <span class="ex-suli">Wi bupu lufu mela puse wo soma buku.</span>
+          <span class="ex-zh"><strong>我吃苹果、喝水、读书。</strong><code>bupu</code> 当老二，把主语 <code>Wi</code> 分配给后面三组动宾（吃苹果、喝水、读书）。</span>
+        </li>
+        <li>
+          <span class="ex-suli">gatu beke kuma desu ni lufu na fisa beke gelo tila</span>
+          <span class="ex-zh"><strong>有只漂亮的黑猫吃黄色的小鱼。</strong><code>beke</code> 把多个形容词叠到同一个名词上；前面用 <code>ni</code> 句首回括，后面 <code>na</code> 靠句尾自动封口。</span>
+        </li>
+        <li>
+          <span class="ex-suli">na fagi sado kayo ni losa musa</span>
+          <span class="ex-zh"><strong>2 + 3 = 5。</strong>先算括号里的“老二 <code>sado</code>（加）管 <code>fagi</code>(2) 和 <code>kayo</code>(3)”，再让外层老二 <code>losa</code>（等于）对比 <code>musa</code>(5)。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="sources">
+      <p>本文依据 <a href="https://hydro-cyanide.github.io/Suli/" target="_blank" rel="noopener noreferrer">Suli · 素理语官方网站</a>（含入门指南、语言规范、双页速查表与全部对照例句）改写整理，所有词形、语法与例句均与官方规范保持一致。</p>
+    </footer>
+  </main>
+</body>
+</html>
