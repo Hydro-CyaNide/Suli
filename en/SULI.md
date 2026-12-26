@@ -28,7 +28,7 @@ Starting from the first sentence. wi and yu provide two objects, and poda means 
 
 **Notation**　w is a word form, id an operator code or metalanguage identifier. φ and ψ denote propositions, A and B usually properties, H the head and D an instance description. ≔ introduces a definition, ≡ an equivalence of interpretation and ⇒ a construction step. Use §7 input syntax to register the formulas shown here. X, Y and Z stand for the first three arguments after flattening. Bound variables are equivalent up to α-renaming.
 
-Built-in words 1561, ordinary 1227, special 334, operator codes 334, examples and discourses 312. Optional packages are excluded.
+Built-in words 1561, ordinary 1227, special 334, operator codes 334, examples and discourses 313. Optional packages are excluded.
 
 ## 1　Sounds and word forms
 
@@ -90,6 +90,8 @@ Registered forms use lowercase. Ordinary words and markers allow mixed case, pre
 2. na, ni, and ne each take one beat. Encountering w or y reads a single root. Other legal ordinary initial sounds read two beats. If the root is followed by n plus a consonant, continue reading the next root. If it is n plus a vowel, return to a new word boundary.
 3. At the syntactic level, the matching i or u between two Words is restored to a binary group. Unmatched connections, affixes, and erroneous pronunciations all report errors.
 4. Outside of names, loanwords, and citations, the discourse segments sentences using ne, period, exclamation mark, or line break. ne is an optional explicit sentence boundary, equivalent to a period or a long pause in spoken language, completing all unclosed groups, having no logical connective meaning, and not specifying the speaker. Adjacent sentence boundaries merge. Ordinary single-sentence interfaces allow ne and an optional period or exclamation mark at the end. Independent exclamatory short forms are first restored and then grouped according to the preceding text. Batch processing segments records by line breaks outside of citations. Written citations and already entered delimited citations allow the inclusion of periods and line breaks.
+
+**Discourse blocks**　A standalone `Na.` opens a block and `Ni.` closes it. Say `na ne … ne ni` (also written `nane … neni`), with ne on the inside of each edge. An ordinary sentence cannot end in na or begin with ni, so the outer sides of the markers may touch the surrounding sentences. Only complete tokens count. Separate sentences inside a block as usual. Blocks can nest, must contain a sentence and require both edges. An edge takes no argument position or dialogue turn. See §4.3 for label scope.
 
 wipodayu → wi poda yu. wipodanagatutomineyubiye → wi poda na gatu tomi. yu biye. ne starts a new sentence, and the ni of the preceding sentence is automatically supplied. Both ne within oNene belong to names. The selection of ordinary roots, boundary n, groups, and special markers can all be determined at the current position. Oral citations require a discernible independent boundary marker. The uniqueness of segmentation does not guarantee that the original sentence can be recovered after omissions or substitutions, even for inputs that conform to the conventions.
 
@@ -377,6 +379,8 @@ When remembering from A to F, first say 'ho', then take the initial consonants t
 ### 4.3　Resolution Algorithm
 
 Let V(n,Γ)=(F,X,Γ′), where F is an unclosed test, and X is a new variable ordered by introduction. Cl(F,X)=∃X.F, and W(n,Γ)=Cl(V(n,Γ)). Unless explicitly stated, new variables do not propagate to the parent node. The outermost layer of a normal propositional discourse acts as Cl. The fresh variable in the following rules does not conflict with existing variables.
+
+For a block of propositions, conjoin its sentences in order as P and apply `scope(P)` below. Outer labels remain accessible and cannot be rebound inside the block. On exit, close new witnesses and restore the incoming Γ. A label can then be reused without implying identity or difference between the two referents. In dialogue, restore label access while preserving turns, commitments and replies. Block edges do not switch speakers.
 
 ~~~text
 ref(k)       ↦ (Γ[k], [], Γ)                           error if undefined
@@ -713,6 +717,7 @@ node cli.js --syntax --json "wi poda yu ni febi ni goko"
 node cli.js --empty --json "wi kupo yu bobe"
 node cli.js --strict --mod logic,math --full "na fagi sado kayo ni losa musa"
 node cli.js --strict --mod logic --discourse "wi poda na gatu liyu hoti ne hoti biye."
+node cli.js --strict --mod logic --discourse "nane wi poda na gatu liyu hoti ne hoti biye neni"
 node cli.js --dialogue --json "na na yu biye ni goko ni pepu. lewe."
 node cli.js --dict math-demo.json --mod math "fagi lapu kayo musa"
 node cli.js --empty --dict data/words.json --mod logic,math "ye tehu biye"
@@ -737,6 +742,8 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 
 `S.tokenize(source)`、`S.parse(source)`、`S.tree(ast)`、`S.spell(ast,nested=false,mode='written')`、`S.quoted(value)`、`S.spoken(value)`、`S.sentences(text)`、`S.records(text)`.
 Independent exclamation short forms retain terminal punctuation in S.sentences, which is restored to the corresponding long form in S.tokenize. The start and end of the AST are relative to the current input's UTF-16 half-open interval [start,end), with the start counted from zero. For a group of single items, the range of sub-items is taken after folding. The error offset is counted from zero, and the reported error position is displayed as offset+1. Standard rewriting sorts by parameter one, head, and other parameters. Nested apply explicitly wraps na…ni. When comparing trees before and after modification, offsets and original whitespace are ignored.
+
+Pass the full text to `L.discourse(text,d,options)`. For syntax alone, `S.passage(text)` returns lines without block markers and, for blocks, a layout of na, ni and zero-based sentence indices in order. Parse each line with S.parse and pass the layout to `L.discourse(asts,d,{layout})` or `S.spellPassage(asts,layout,mode)`. S.sentences only splits ordinary sentences. Discourse JSON keeps layout separate from ast. Blocks can nest up to 64 levels.
 
 `L.signature(s)` returns a flat array. `L.codes` provides operator codes and available templates. `L.unpack(pack)` expands a word package. `L.dictionary(entries,{mods,strict})` generates a Map containing mods, strict, and available. Each record has an entry, sig, enabled, instances, template, and value. The value is a callable value, and the entry itself is used for data exchange. `L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` are used as described above. `L.counting(ast,d)` only counts integer word heads. `L.elaborate(ast,d)` processes groups from the inside out, folding registered groups and assigning slots for comparisons and shared subjects and inserting existential quantifiers and target descriptions according to declared signatures. For web and CLI JSON, a separate semanticTree is listed when grouping changes, displaying the prefix representation of this tree. Filled-in words take the zero-width position at the end of the original parameters. The original text, spoken form, and syntactic tree remain unchanged. Running parameters do not change the original AST. The API's alternate only assigns roles. The module is explicitly enabled by d.
 

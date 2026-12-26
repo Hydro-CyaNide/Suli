@@ -1732,6 +1732,20 @@ na wi poda na gatu liyu hoti ni ni malo. na hoti biye ni luhe.
 Γ = {"hoti":"x1"}
 ~~~
 
+### 313　段落 · 两段中的甲分别指猫和狗
+
+~~~text
+Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.
+(poda wi (liyu gatu hoti))
+(biye hoti)
+(poda wi (liyu foyo hoti))
+(taye hoti)
+(∃x1:e.(((gatu°(x1) ∧ poda°(wi°, x1)) ∧ biye°(x1))) ∧ ∃x2:e.(((foyo°(x2) ∧ poda°(wi°, x2)) ∧ taye°(x2))))
+(∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))) ∧ ∃r4:e.(biye(r4, x1)))) ∧ ∃x2:e.(((∃r5:e.(foyo(r5, x2)) ∧ ∃r6:e.(poda(r6, ιv2:e.(∃r7:e.(wi(r7, v2))), x2))) ∧ ∃r8:e.(taye(r8, x2)))))
+书面　Na. wi poda na gatu liyu hoti ni. hoti biye. Ni. Na. wi poda na foyo liyu hoti ni. hoti taye. Ni
+口语　na ne wi poda na gatu liyu hoti ni ne hoti biye ne ni na ne wi poda na foyo liyu hoti ni ne hoti taye ne ni
+~~~
+
 ## 交际
 
 ### 179　收到与接受 · 先确认听到，重提后才接受

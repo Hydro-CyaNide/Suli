@@ -140,7 +140,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       <div id="quick" aria-label="专题例句"></div>
     </div>
     <div id="tools" class="drawer" hidden>
-      <div class="actions"><button id="quote" title="为选中的原文加上引号">加引号</button><button id="complete">规范书写</button><span id="literal-tools" hidden><button id="written">书面引文</button><button id="oral">口语引文</button></span></div>
+      <div class="actions"><button id="quote" title="为选中的原文加上引号">加引号</button><button id="complete">规范书写</button><span id="literal-tools" hidden><button id="written">书面形式</button><button id="oral">口语形式</button></span></div>
     </div>
   </div>
   <div class="results" aria-live="polite">
@@ -497,12 +497,14 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const s=[node.args[0],node.head,...node.args.slice(1)].map(x=>spell(x,true,mode)).join(' ');
     return nested?'na '+s+' ni':s;
   }
-  function split(text,byLine) {
+  function split(text,byLine,blocks=false) {
+    let previous;
     const out=[];
     let start=0;
     function push(i,next=i+1) {
       const part=text.slice(start,i).trim();
       if(part) out.push(part);
+      previous=undefined;
       start=next;
     }
     for(let i=0;i<text.length;) {
@@ -518,7 +520,16 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       if(space(text[i]) || (byLine && /[.。!！]/.test(text[i]))) {i++;continue;}
       try {
         const t=token(text,i,true);
-        if(!byLine&&t.kind==='boundary')push(i,t.end);
+        if(!byLine&&t.kind==='boundary'){
+          // No ordinary sentence can end in na. Keep literal tokens opaque.
+          if(blocks&&previous?.kind==='particle'&&previous.text==='na')
+            push(previous.start,previous.start);
+          push(i,t.end);
+        }else if(blocks&&previous?.kind==='boundary'&&t.kind==='particle'&&t.text==='ni'){
+          // Likewise ni cannot begin a sentence, even with left elision.
+          push(t.end,t.end);
+        }
+        previous=t;
         i=t.end;
       }
       catch(e) {
@@ -536,8 +547,44 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     if(!parts.length) fail('语篇没有句子',0);
     return parts;
   }
+  // A layout interleaves sentence indices and scope edges. Edges are not turns.
+  function checkLayout(layout,count) {
+    const starts=[];
+    let next=0;
+    for(const x of layout){
+      if(x==='na'){
+        if(starts.length>=64)throw new SyntaxError('语篇段落嵌套超过 64 层');
+        starts.push(next);
+      }else if(x==='ni'){
+        if(!starts.length)throw new SyntaxError('段尾 Ni 缺少对应的段首 Na');
+        if(starts.pop()===next)throw new SyntaxError('语篇段落不能为空');
+      }else if(x===next)next++;
+      else throw new SyntaxError('语篇句序错误');
+    }
+    if(starts.length)throw new SyntaxError('段首 Na 缺少对应的段尾 Ni');
+    if(next!==count||!next)throw new SyntaxError('语篇句数不符或缺少句子');
+  }
+  function passage(text) {
+    const lines=[],layout=[];
+    for(const s of split(text,false,true)){
+      if(/^(na|ni)$/i.test(s))layout.push(s.toLowerCase());
+      else {layout.push(lines.length);lines.push(s);}
+    }
+    checkLayout(layout,lines.length);
+    return layout.length===lines.length?{lines}:{lines,layout};
+  }
+  function spellPassage(asts,layout,mode='written',separator='. ') {
+    const words=asts.map(a=>spell(a,false,mode));
+    if(!layout)return words.join(separator);
+    checkLayout(layout,words.length);
+    if(mode==='written')return layout.map(i=>words[i]??(i==='na'?'Na':'Ni')).join(separator);
+    return layout.map((x,i)=>{
+      const before=i&&typeof x==='number'&&typeof layout[i-1]==='number'?'ne ':'';
+      return before+(words[x]??(x==='na'?'na ne':'ne ni'));
+    }).join(' ');
+  }
   const records=text=>split(text,true);
-  return {tokenize,parse,parseDetails,tree,spell,quoted,spoken,sentences,records,frameOf,isWord,short};
+  return {tokenize,parse,parseDetails,tree,spell,quoted,spoken,sentences,passage,checkLayout,spellPassage,records,frameOf,isWord,short};
 });
 
 </script><script>
@@ -594,7 +641,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 (function(root,build){
   if (typeof module==='object') module.exports=build;
   else root.SuliDiscourse=build;
-})(globalThis, function resolve(raw,remaining,meta) {
+})(globalThis, function resolve(raw,remaining,meta,layout) {
   'use strict';
   const {lookup,push}=meta;
   remaining??=Infinity;
@@ -631,7 +678,13 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
           env=box.env;
           return {...turn,args:[...actors,n.args.length>1?box.test:close(box)]};
         }
-        const args=n.args.map(visitTurn);
+        // Restore only label accessibility. All turns stay in the same history.
+        const args=[],outer=[];
+        for(const x of layout||n.args.keys()){
+          if(x==='na')outer.push(env);
+          else if(x==='ni')env=outer.pop();
+          else args.push(visitTurn(n.args[x]));
+        }
         return isolated({op:'dialogue',bindings,args},env);
       }
       case 'scope':
@@ -2325,15 +2378,29 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         const ctx=contexts[i];
         return {op:'act',sort:'a',kind:'assert',sorts:['p'],args:[ctx.actor,ctx.audience,x]};
       });
-      const {logic:box,referents}=resolve(node('dialogue',...utterances),limit(),meta);
+      const {logic:box,referents}=resolve(node('dialogue',...utterances),limit(),meta,options.layout);
       const {tree,turns,diagnostics}=speech.finish(box);
       if(units.length>1) return output('dialogue',tree,referents,{turns,diagnostics});
       const logic=type==='p'?tree.args[0].args[2]:tree.args[0];
       return output(type,logic,referents,{turns,diagnostics});
     }
     const mixed=complete&&units.some(u=>typeName(u.sig)==='a')&&units.length>1;
-    const raw = complete?values.reduce((a,b)=>node(mixed?'sequence':'and',a,b)):
-      quote(value,type,c);
+    const join=(a,b)=>node(mixed?'sequence':'and',a,b);
+    let raw;
+    if(!complete)raw=quote(value,type,c);
+    else if(!options.layout)raw=values.reduce(join);
+    else {
+      // Lower a closed block to the existing scope operator, preserving order.
+      const stack=[[]];
+      for(const x of options.layout){
+        if(x==='na')stack.push([]);
+        else if(x==='ni'){
+          const inner=stack.pop().reduce(join);
+          stack.at(-1).push(node('scope',inner));
+        }else stack.at(-1).push(values[x]);
+      }
+      raw=stack[0].reduce(join);
+    }
     const {logic,referents}=resolve(raw,limit(),meta);
     return output(mixed?'sequence':type,logic,referents);
   }
@@ -2449,7 +2516,14 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     }
   }
   const translate=(ast,dict,options={})=>interpret([ast],dict,!!options.fragment,options);
-  const discourse=(asts,dict,options={})=>interpret(asts,dict,false,options);
+  function discourse(asts,dict,options={}){
+    if(typeof asts==='string'){
+      const {lines,layout}=syntax.passage(asts);
+      return interpret(lines.map(syntax.parse),dict,false,{...options,layout});
+    }
+    if(options.layout)syntax.checkLayout(options.layout,asts.length);
+    return interpret(asts,dict,false,options);
+  }
   return {counting,elaborate,dictionary,unpack:dictionary.unpack,translate,discourse,render,signature,codes};
 });
 
@@ -6043,6 +6117,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     ["我打算买车","wi pedo na wi bowo tukendoye","基础"],
     ["我正在造电脑","wi hada mapunwe ni dofu","基础"]
   ];
+  examples.blocks=[["段落 · 两段中的甲分别指猫和狗","Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.","语篇"]];
   examples.passages=[
  [
   "跨句 · 一名农夫有一头驴。他喂它。",
@@ -6460,7 +6535,7 @@ function SuliEditor({$,L,S,refresh,example}) {
       const x=d.get(row.word).entry;
       const heading='登记有效　'+x.word+' · '+(x.type||'推断')+'　'+(d.get(row.word).template||x.symbol||x.op||'');
       if(!source) return message(heading);
-      const r=$('passage').checked?L.discourse(S.sentences(source).map(S.parse),d,{alternate:$('alternate').checked}):L.translate(S.parse(source),d,{alternate:$('alternate').checked});
+      const r=$('passage').checked?L.discourse(source,d,{alternate:$('alternate').checked}):L.translate(S.parse(source),d,{alternate:$('alternate').checked});
       message([heading,'当前输入　'+r.compact,...r.warnings,...(r.diagnostics||[])].join('\n'),!!r.warnings.length);
     } catch(e){ message(e.message,true); }
   };
@@ -6514,7 +6589,7 @@ function SuliEditor({$,L,S,refresh,example}) {
   const $ = id=>document.getElementById(id);
   const S = SuliSyntax, L = SuliLogic;
   let words = [...SuliWords],dict;
-  const examples = SuliExamples.concat(SuliExamples.passages,SuliExamples.speech,SuliExamples.daily);
+  const examples = SuliExamples.concat(SuliExamples.passages,SuliExamples.speech,SuliExamples.daily,SuliExamples.blocks);
   const firstSpeech=SuliExamples.length+SuliExamples.passages.length;
   function enableDialogue(){
     $('passage').checked=true;
@@ -6574,7 +6649,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     };
   }
   $('register').onclick=()=>{$('editor').open=!$('editor').open;};
-  const parts=text=>passage.checked?S.sentences(text):[text];
+  const parts=text=>passage.checked?S.passage(text):{lines:[text]};
   const source = $('source');
   const option = $('examples');
   function element(tag,text,cls='') {
@@ -6638,8 +6713,12 @@ function SuliEditor({$,L,S,refresh,example}) {
     const definitions=new Map();
     const data = {source:text};
     try {
-      const sentences=parts(text),parsed=sentences.map(S.parseDetails);
-      for(const [i,s] of sentences.entries()) {
+      const {lines:sentences,layout}=parts(text),parsed=sentences.map(S.parseDetails);
+      if(layout)data.layout=layout;
+      const showEdge=x=>$('tokens').append(element('span',x==='na'?'段首 · na ne':'段尾 · ne ni','token particle'));
+      for(const i of layout||sentences.keys()) {
+        if(typeof i!=='number'){showEdge(i);continue;}
+        const s=sentences[i];
         const retro=new Set(parsed[i].brackets.prefix);
         if(passage.checked) $('tokens').append(element('b',String(i+1),'number'));
       for (const {text:w,kind,value,start} of S.tokenize(s)) {
@@ -6680,12 +6759,12 @@ function SuliEditor({$,L,S,refresh,example}) {
       const semantic=asts.map(a=>L.elaborate(a,dict));
       if(semantic.some((a,i)=>S.tree(a)!==S.tree(asts[i])))data.semanticTree=semantic.map(S.tree);
       data.ast = passage.checked?asts:asts[0];
-      data.full = asts.map(a=>S.spell(a)).join('.\n');
-      data.oral = asts.map(a=>S.spell(a,false,'oral')).join('.\n');
+      data.full = S.spellPassage(asts,layout,'written','.\n');
+      data.oral = S.spellPassage(asts,layout,'oral','.\n');
       $('literal-tools').hidden=data.oral===data.full;
       asts.forEach((a,i)=>{if(i) $('tree').append(element('br',''));showTree(a);});
       $('complete').disabled = false;
-      Object.assign(data,passage.checked?L.discourse(asts,dict,{alternate:$('alternate').checked}):L.translate(data.ast,dict,{fragment:$('fragment').checked}));
+      Object.assign(data,passage.checked?L.discourse(asts,dict,{layout,alternate:$('alternate').checked}):L.translate(data.ast,dict,{fragment:$('fragment').checked}));
       showTurns(data);
       $('sort').textContent = data.type;
       const lifted=a=>a.kind==='apply'&&(a.pointwise||lifted(a.head)||a.args.some(lifted));
@@ -6799,7 +6878,8 @@ function SuliEditor({$,L,S,refresh,example}) {
     if (e.key==='Enter' && !e.shiftKey && !e.isComposing) {e.preventDefault();update();}
   };
   function convert(mode) {
-    source.value=parts(source.value).map(s=>S.spell(S.parse(s),false,mode)).join('.\n');
+    const {lines,layout}=parts(source.value);
+    source.value=S.spellPassage(lines.map(S.parse),layout,mode,'.\n');
     update();
   }
   $('complete').onclick = $('written').onclick=()=>convert('written');

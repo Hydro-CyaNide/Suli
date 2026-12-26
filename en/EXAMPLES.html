@@ -19,14 +19,14 @@
 <a href="#s168">Quantification</a>
 <a href="#s183">Words and combinations</a>
 <a href="#s187">Discourse</a>
-<a href="#s195">Conversation</a>
-<a href="#s223">Everyday life online</a>
-<a href="#s245">Everyday phrases</a>
-<a href="#s266">Combining properties</a>
-<a href="#s272">Multiple arguments</a>
-<a href="#s287">Instances and counting</a>
-<a href="#s291">Modifiers and comparison</a>
-<a href="#s312">Abstract relations</a></div></details>
+<a href="#s196">Conversation</a>
+<a href="#s224">Everyday life online</a>
+<a href="#s246">Everyday phrases</a>
+<a href="#s267">Combining properties</a>
+<a href="#s273">Multiple arguments</a>
+<a href="#s288">Instances and counting</a>
+<a href="#s292">Modifiers and comparison</a>
+<a href="#s313">Abstract relations</a></div></details>
 <p>Strict mode, with logic and math. Conversations add speech and alternate. Numbers match the web interface. See data/examples.jsonl for raw trees and parameters.</p>
 <h2 id="s2">Basics</h2>
 <h3 id="s3">1　Everyone reads at least one book, possibly different books</h3>
@@ -1031,8 +1031,18 @@ Spoken · na na oLuma lume nue wa Hello. wa ni gami ni liyu hoti pabi. na hoti h
 ∃x1:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1]((gatu°(x1) ∧ poda°(wi°, x1))))) ∧ ∃t2:e.(((IsTime(t2) ∧ In(t2, SameDay(S))) ∧ @[t2](biye°(x1))))))
 ∃x1:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1]((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1)))))) ∧ ∃t2:e.(((IsTime(t2) ∧ In(t2, SameDay(S))) ∧ @[t2](∃r4:e.(biye(r4, x1)))))))
 Γ = {&quot;hoti&quot;:&quot;x1&quot;}</code></pre>
-<h2 id="s195">Conversation</h2>
-<h3 id="s196">179　Acknowledge first, accept only after repetition</h3>
+<h3 id="s195">313　Local labels · a cat in one block and a dog in the next</h3>
+<pre tabindex="0"><code>Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.
+(poda wi (liyu gatu hoti))
+(biye hoti)
+(poda wi (liyu foyo hoti))
+(taye hoti)
+(∃x1:e.(((gatu°(x1) ∧ poda°(wi°, x1)) ∧ biye°(x1))) ∧ ∃x2:e.(((foyo°(x2) ∧ poda°(wi°, x2)) ∧ taye°(x2))))
+(∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))) ∧ ∃r4:e.(biye(r4, x1)))) ∧ ∃x2:e.(((∃r5:e.(foyo(r5, x2)) ∧ ∃r6:e.(poda(r6, ιv2:e.(∃r7:e.(wi(r7, v2))), x2))) ∧ ∃r8:e.(taye(r8, x2)))))
+Written · Na. wi poda na gatu liyu hoti ni. hoti biye. Ni. Na. wi poda na foyo liyu hoti ni. hoti taye. Ni
+Spoken · na ne wi poda na gatu liyu hoti ni ne hoti biye ne ni na ne wi poda na foyo liyu hoti ni ne hoti taye ne ni</code></pre>
+<h2 id="s196">Conversation</h2>
+<h3 id="s197">179　Acknowledge first, accept only after repetition</h3>
 <pre tabindex="0"><code>biye suya. fimo. biye suya. muwi.
 (suya biye)
 fimo
@@ -1049,7 +1059,7 @@ u4 Accept→u3(B, A)
 u2 → u1
 u4 → u3
 u4 undertaking = biye°(B)</code></pre>
-<h3 id="s197">180　Affirm an entire negative proposition</h3>
+<h3 id="s198">180　Affirm an entire negative proposition</h3>
 <pre tabindex="0"><code>na na yu biye ni goko ni pepu. lewe.
 (pepu (goko (biye yu)))
 lewe
@@ -1059,7 +1069,7 @@ u1 Ask(A, B, ¬(∃r1:e.(biye(r1, B))))
 u2 Affirm→u1(B, A)
 u2 → u1
 u2 commitment = ¬(biye°(B))</code></pre>
-<h3 id="s198">181　Who is asleep?</h3>
+<h3 id="s199">181　Who is asleep?</h3>
 <pre tabindex="0"><code>na ye fupe biye ni pahe. na 「Luma」 famo ni dola.
 (pahe (fupe ye biye))
 (dola (famo Text(&quot;Luma&quot;)))
@@ -1071,7 +1081,7 @@ Written · na ye fupe biye ni pahe. na 「Luma」 famo ni dola
 Spoken · na ye fupe biye ni pahe. oLuma dola
 u2 → u1
 u2 commitment = (ye°(famo°(Text(&quot;Luma&quot;))) ∧ biye°(famo°(Text(&quot;Luma&quot;))))</code></pre>
-<h3 id="s199">182　Who did you see? Preserve the original listener</h3>
+<h3 id="s200">182　Who did you see? Preserve the original listener</h3>
 <pre tabindex="0"><code>na na yu poda ni fupe ye ni pahe. na 「Toma」 famo ni dola.
 (pahe (fupe (poda yu) ye))
 (dola (famo Text(&quot;Toma&quot;)))
@@ -1083,7 +1093,7 @@ Written · na na yu poda ni fupe ye ni pahe. na 「Toma」 famo ni dola
 Spoken · na na yu poda ni fupe ye ni pahe. oToma dola
 u2 → u1
 u2 commitment = (poda°(B, famo°(Text(&quot;Toma&quot;))) ∧ ye°(famo°(Text(&quot;Toma&quot;))))</code></pre>
-<h3 id="s200">183　Who loves whom?</h3>
+<h3 id="s201">183　Who loves whom?</h3>
 <pre tabindex="0"><code>puti miye. na 「Luma」 famo ni situ na 「Toma」 famo ni.
 (miye puti)
 (situ (famo Text(&quot;Luma&quot;)) (famo Text(&quot;Toma&quot;)))
@@ -1095,7 +1105,7 @@ Written · puti miye. na 「Luma」 famo ni situ na 「Toma」 famo ni
 Spoken · puti miye. oLuma situ oToma
 u2 → u1
 u2 commitment = puti°(famo°(Text(&quot;Luma&quot;)), famo°(Text(&quot;Toma&quot;)))</code></pre>
-<h3 id="s201">184　Choice · sleep or work?</h3>
+<h3 id="s202">184　Choice · sleep or work?</h3>
 <pre tabindex="0"><code>na yu biye ni fuho na yu mamo. foso.
 (fuho (biye yu) (mamo yu))
 foso
@@ -1105,7 +1115,7 @@ u1 Ask(A, B, ∃r1:e.(biye(r1, B)), ∃r2:e.(mamo(r2, B)))
 u2 SecondChoice→u1(B, A)
 u2 → u1
 u2 commitment = mamo°(B)</code></pre>
-<h3 id="s202">185　Yes or no · sleeping or working?</h3>
+<h3 id="s203">185　Yes or no · sleeping or working?</h3>
 <pre tabindex="0"><code>na na yu biye ni boma na yu mamo ni ni pepu. gihu.
 (pepu (boma (biye yu) (mamo yu)))
 gihu
@@ -1115,46 +1125,46 @@ u1 Ask(A, B, (∃r1:e.(biye(r1, B)) ∨ ∃r2:e.(mamo(r2, B))))
 u2 Deny→u1(B, A)
 u2 → u1
 u2 commitment = ¬((biye°(B) ∨ mamo°(B)))</code></pre>
-<h3 id="s203">186　Toma, go to sleep!</h3>
+<h3 id="s204">186　Toma, go to sleep!</h3>
 <pre tabindex="0"><code>na 「Toma」 famo ni sufe na biye duwo
 (sufe (famo Text(&quot;Toma&quot;)) (duwo biye))
 Command(A, famo°(Text(&quot;Toma&quot;)), biye°(famo°(Text(&quot;Toma&quot;))))
 Command(A, ιv1:e.(∃r1:e.(famo(r1, Text(&quot;Toma&quot;), v1))), ∃r2:e.(biye(r2, ιv1:e.(∃r1:e.(famo(r1, Text(&quot;Toma&quot;), v1))))))
 Written · na 「Toma」 famo ni sufe na biye duwo ni
 Spoken · oToma sufe na biye duwo ni</code></pre>
-<h3 id="s204">187　Luma told Toma to sleep</h3>
+<h3 id="s205">187　Luma told Toma to sleep</h3>
 <pre tabindex="0"><code>na 「Luma」 famo ni bumi na na 「Toma」 famo ni sufe na biye duwo
 (bumi (famo Text(&quot;Luma&quot;)) (sufe (famo Text(&quot;Toma&quot;)) (duwo biye)))
 Perform°(Command(famo°(Text(&quot;Luma&quot;)), famo°(Text(&quot;Toma&quot;)), biye°(famo°(Text(&quot;Toma&quot;)))))
 ∃r1:e.(Perform(r1, Command(ιv1:e.(∃r2:e.(famo(r2, Text(&quot;Luma&quot;), v1))), ιv2:e.(∃r3:e.(famo(r3, Text(&quot;Toma&quot;), v2))), ∃r4:e.(biye(r4, ιv2:e.(∃r3:e.(famo(r3, Text(&quot;Toma&quot;), v2))))))))
 Written · na 「Luma」 famo ni bumi na na 「Toma」 famo ni sufe na biye duwo ni ni
 Spoken · oLuma bumi na oToma sufe na biye duwo ni ni</code></pre>
-<h3 id="s205">188　Preserve just the words</h3>
+<h3 id="s206">188　Preserve just the words</h3>
 <pre tabindex="0"><code>na 「Luma」 famo ni lume 「biye duwo」
 (lume (famo Text(&quot;Luma&quot;)) Text(&quot;biye duwo&quot;))
 lume°(famo°(Text(&quot;Luma&quot;)), Text(&quot;biye duwo&quot;))
 ∃r1:e.(lume(r1, ιv1:e.(∃r2:e.(famo(r2, Text(&quot;Luma&quot;), v1))), Text(&quot;biye duwo&quot;)))
 Written · na 「Luma」 famo ni lume 「biye duwo」
 Spoken · oLuma lume nue wa biye duwo wa</code></pre>
-<h3 id="s206">189　Luma asks who is asleep</h3>
+<h3 id="s207">189　Luma asks who is asleep</h3>
 <pre tabindex="0"><code>na 「Luma」 famo ni bumi na na ye fupe biye ni pahe
 (bumi (famo Text(&quot;Luma&quot;)) (pahe (fupe ye biye)))
 ∃r1:e.(Perform(r1, Ask(famo°(Text(&quot;Luma&quot;)), Addressee(r1), λx1:e.(⟨(ye°(x1) ∧ biye°(x1))⟩))))
 ∃r1:e.(Perform(r1, Ask(ιv1:e.(∃r2:e.(famo(r2, Text(&quot;Luma&quot;), v1))), Addressee(r1), λx1:e.(⟨(∃r3:e.(ye(r3, x1)) ∧ ∃r4:e.(biye(r4, x1)))⟩))))
 Written · na 「Luma」 famo ni bumi na na ye fupe biye ni pahe ni
 Spoken · oLuma bumi na na ye fupe biye ni pahe ni</code></pre>
-<h3 id="s207">190　Please do not sleep</h3>
+<h3 id="s208">190　Please do not sleep</h3>
 <pre tabindex="0"><code>na na biye sise ni suya ni puye
 (puye (suya (sise biye)))
 Polite(Request(A, B, ¬(biye°(B))))
 Polite(Request(A, B, ¬(∃r1:e.(biye(r1, B)))))</code></pre>
-<h3 id="s208">191　I promise to work</h3>
+<h3 id="s209">191　I promise to work</h3>
 <pre tabindex="0"><code>mamo goda
 (goda mamo)
 Promise(A, B, mamo°(A))
 Promise(A, B, ∃r1:e.(mamo(r1, A)))
 u1 undertaking = mamo°(A)</code></pre>
-<h3 id="s209">192　Let’s walk together</h3>
+<h3 id="s210">192　Let’s walk together</h3>
 <pre tabindex="0"><code>fiti meti. muwi.
 (meti fiti)
 muwi
@@ -1164,12 +1174,12 @@ u1 Propose(A, B, ∃r1:e.(fiti(r1, Inclusive(A, B))))
 u2 Accept→u1(B, A)
 u2 → u1
 u2 undertaking = fiti°(Inclusive(A, B))</code></pre>
-<h3 id="s210">193　May you be happy</h3>
+<h3 id="s211">193　May you be happy</h3>
 <pre tabindex="0"><code>na yu huho ni feku
 (feku (huho yu))
 Wish(A, B, huho°(B))
 Wish(A, B, ∃r1:e.(huho(r1, B)))</code></pre>
-<h3 id="s211">194　Greeting, thanks and response</h3>
+<h3 id="s212">194　Greeting, thanks and response</h3>
 <pre tabindex="0"><code>hola. hola. bumo. dama. bayo. bayo.
 hola
 hola
@@ -1183,13 +1193,13 @@ u3 Thank(A, B)
 u4 WelcomeReply(B, A)
 u5 Farewell(A, B)
 u6 Farewell(B, A)</code></pre>
-<h3 id="s212">195　Surprise and realization</h3>
+<h3 id="s213">195　Surprise and realization</h3>
 <pre tabindex="0"><code>felu. biha.
 felu
 biha
 u1 Surprise(A, B)
 u2 Realization(B, A)</code></pre>
-<h3 id="s213">196　Answer the first question explicitly</h3>
+<h3 id="s214">196　Answer the first question explicitly</h3>
 <pre tabindex="0"><code>mawo pepu. fimo. mifu pepu. na tame pada ni gasa lewe.
 (pepu mawo)
 fimo
@@ -1206,7 +1216,7 @@ u4 Affirm→u1(B, A)
 u2 → u1
 u4 → u1
 u4 commitment = mawo°()</code></pre>
-<h3 id="s214">197　A question refers back to a cat from an assertion</h3>
+<h3 id="s215">197　A question refers back to a cat from an assertion</h3>
 <pre tabindex="0"><code>wi poda na gatu liyu hoti. na hoti biye ni pepu. gihu.
 (poda wi (liyu gatu hoti))
 (pepu (biye hoti))
@@ -1220,12 +1230,12 @@ u3 Deny→u2(A, B)
 u3 → u2
 u3 commitment = ¬(biye°(x1))
 Γ = {&quot;hoti&quot;:&quot;x1&quot;}</code></pre>
-<h3 id="s215">198　Topic, focus and aside</h3>
+<h3 id="s216">198　Topic, focus and aside</h3>
 <pre tabindex="0"><code>na bobe mamo ni maha na na na bobe moma ni poda na belo letu ni ni dabo
 (maha (mamo bobe) (dabo (poda (moma bobe) (letu belo))))
 Aside(mamo°(bobe°), Assert(A, B, poda°(Topic(bobe°), Focus(belo°))))
 Aside(∃r1:e.(mamo(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))))), Assert(A, B, ∃r3:e.(poda(r3, Topic(ιv2:e.(∃r4:e.(bobe(r4, v2)))), Focus(ιv3:e.(∃r5:e.(belo(r5, v3))))))))</code></pre>
-<h3 id="s216">199　Repeat a question before answering</h3>
+<h3 id="s217">199　Repeat a question before answering</h3>
 <pre tabindex="0"><code>mawo pepu. piwi. mawo pepu. dube.
 (pepu mawo)
 piwi
@@ -1241,7 +1251,7 @@ u3 Ask(A, B, ∃r2:e.(mawo(r2)))
 u4 Unknown→u3(B, A)
 u2 → u1
 u4 → u3</code></pre>
-<h3 id="s217">200　The other person believes the previous assertion</h3>
+<h3 id="s218">200　The other person believes the previous assertion</h3>
 <pre tabindex="0"><code>mawo. wi luda na foka fasu.
 mawo
 (luda wi (fasu foka))
@@ -1249,7 +1259,7 @@ u1 Assert(A, B, mawo°())
 u2 Assert(B, A, luda°(B, ⟨ContentOf(u1)⟩))
 u1 Assert(A, B, ∃r1:e.(mawo(r1)))
 u2 Assert(B, A, ∃r2:e.(luda(r2, B, ⟨ContentOf(u1)⟩)))</code></pre>
-<h3 id="s218">201　Exclusive we and plural you after a turn change</h3>
+<h3 id="s219">201　Exclusive we and plural you after a turn change</h3>
 <pre tabindex="0"><code>hiwi poda huyu. hiwi poda huyu.
 (poda hiwi huyu)
 (poda hiwi huyu)
@@ -1257,19 +1267,19 @@ u1 Assert(A, B, poda°(Exclusive(A, B), YouPlural(B)))
 u2 Assert(B, A, poda°(Exclusive(B, A), YouPlural(A)))
 u1 Assert(A, B, ∃r1:e.(poda(r1, Exclusive(A, B), YouPlural(B))))
 u2 Assert(B, A, ∃r2:e.(poda(r2, Exclusive(B, A), YouPlural(A))))</code></pre>
-<h3 id="s219">202　Inclusive and exclusive we with the same participants</h3>
+<h3 id="s220">202　Inclusive and exclusive we with the same participants</h3>
 <pre tabindex="0"><code>na hiyu mamo ni sala na hiwi biye
 (sala (mamo hiyu) (biye hiwi))
 (mamo°(Inclusive(A, B)) ∧ biye°(Exclusive(A, B)))
 (∃r1:e.(mamo(r1, Inclusive(A, B))) ∧ ∃r2:e.(biye(r2, Exclusive(A, B))))</code></pre>
-<h3 id="s220">203　Plural you centered on a specified addressee</h3>
+<h3 id="s221">203　Plural you centered on a specified addressee</h3>
 <pre tabindex="0"><code>na 「Toma」 famo ni sufe na na huyu mamo ni pepu
 (sufe (famo Text(&quot;Toma&quot;)) (pepu (mamo huyu)))
 Ask(A, famo°(Text(&quot;Toma&quot;)), mamo°(YouPlural(famo°(Text(&quot;Toma&quot;)))))
 Ask(A, ιv1:e.(∃r1:e.(famo(r1, Text(&quot;Toma&quot;), v1))), ∃r2:e.(mamo(r2, YouPlural(ιv1:e.(∃r1:e.(famo(r1, Text(&quot;Toma&quot;), v1)))))))
 Written · na 「Toma」 famo ni sufe na na huyu mamo ni pepu ni
 Spoken · oToma sufe na na huyu mamo ni pepu ni</code></pre>
-<h3 id="s221">204　Introduce someone named Luma and refer back</h3>
+<h3 id="s222">204　Introduce someone named Luma and refer back</h3>
 <pre tabindex="0"><code>na na ye fupe na 「Luma」 na fusa tife ni ni ni liyu hoti ni pifi. hoti biye.
 (pifi (liyu (fupe ye ((tife fusa) Text(&quot;Luma&quot;))) hoti))
 (biye hoti)
@@ -1280,642 +1290,642 @@ u2 Assert(B, A, ∃r4:e.(biye(r4, x1)))
 Written · na na ye fupe na 「Luma」 na fusa tife ni ni ni liyu hoti ni pifi. hoti biye
 Spoken · na na ye fupe na eLuma na fusa tife ni ni ni liyu hoti ni pifi. hoti biye
 Γ = {&quot;hoti&quot;:&quot;x1&quot;}</code></pre>
-<h3 id="s222">205　This is called Luma in Suli</h3>
+<h3 id="s223">205　This is called Luma in Suli</h3>
 <pre tabindex="0"><code>bobe defo 「Luma」 na 「Suli」 famo
 (defo bobe Text(&quot;Luma&quot;) (famo Text(&quot;Suli&quot;)))
 defo°(bobe°, Text(&quot;Luma&quot;), famo°(Text(&quot;Suli&quot;)))
 ∃r1:e.(defo(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), Text(&quot;Luma&quot;), ιv2:e.(∃r3:e.(famo(r3, Text(&quot;Suli&quot;), v2)))))
 Written · bobe defo 「Luma」 na 「Suli」 famo ni
 Spoken · bobe defo eLuma oSuli</code></pre>
-<h2 id="s223">Everyday life online</h2>
-<h3 id="s224">206　I study artificial intelligence</h3>
+<h2 id="s224">Everyday life online</h2>
+<h3 id="s225">206　I study artificial intelligence</h3>
 <pre tabindex="0"><code>wi hufa wenmoga
 (hufa wi wenmoga)
 Semantic input · (hufa wi (tomi wenmoga))
 ∃x1:e.((wenmoga°(x1) ∧ hufa°(wi°, x1)))
 ∃x1:e.((∃r1:e.(wenmoga(r1, x1)) ∧ ∃r2:e.(hufa(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s225">207　I use an AI system</h3>
+<h3 id="s226">207　I use an AI system</h3>
 <pre tabindex="0"><code>wi gula moganwe
 (gula wi moganwe)
 Semantic input · (gula wi (tomi moganwe))
 ∃x1:e.((moganwe°(x1) ∧ gula°(wi°, x1)))
 ∃x1:e.((∃r1:e.(moganwe(r1, x1)) ∧ ∃r2:e.(gula(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s226">208　An AI system generated two images</h3>
+<h3 id="s227">208　An AI system generated two images</h3>
 <pre tabindex="0"><code>moganwe wenpohe tuhaifagi
 (wenpohe moganwe (fagi tuha))
 Semantic input · (wenpohe (tomi moganwe) (leye tuha fagi))
 ∃x1:e.((moganwe°(x1) ∧ (card({x2 | (tuha°(x2) ∧ wenpohe°(x1, x2))}) = 2)))
 ∃x1:e.((∃r1:e.(moganwe(r1, x1)) ∧ (card({x2 | (∃r2:e.(tuha(r2, x2)) ∧ ∃r3:e.(wenpohe(r3, x1, x2)))}) = 2)))</code></pre>
-<h3 id="s227">209　I trained a language model with a dataset</h3>
+<h3 id="s228">209　I trained a language model with a dataset</h3>
 <pre tabindex="0"><code>wi hemonhuhi fumanhemo bifonpihu
 (hemonhuhi wi fumanhemo bifonpihu)
 Semantic input · (hemonhuhi wi (tomi fumanhemo) (tomi bifonpihu))
 ∃x1:e.((fumanhemo°(x1) ∧ ∃x2:e.((bifonpihu°(x2) ∧ hemonhuhi°(wi°, x1, x2)))))
 ∃x1:e.((∃r1:e.(fumanhemo(r1, x1)) ∧ ∃x2:e.((∃r2:e.(bifonpihu(r2, x2)) ∧ ∃r3:e.(hemonhuhi(r3, ιv1:e.(∃r4:e.(wi(r4, v1))), x1, x2))))))</code></pre>
-<h3 id="s228">210　I ran a language model with a prompt</h3>
+<h3 id="s229">210　I ran a language model with a prompt</h3>
 <pre tabindex="0"><code>wi hemongula fumanhemo hemonmeki
 (hemongula wi fumanhemo hemonmeki)
 Semantic input · (hemongula wi (tomi fumanhemo) (tomi hemonmeki))
 ∃x1:e.((fumanhemo°(x1) ∧ ∃x2:e.((hemonmeki°(x2) ∧ hemongula°(wi°, x1, x2)))))
 ∃x1:e.((∃r1:e.(fumanhemo(r1, x1)) ∧ ∃x2:e.((∃r2:e.(hemonmeki(r2, x2)) ∧ ∃r3:e.(hemongula(r3, ιv1:e.(∃r4:e.(wi(r4, v1))), x1, x2))))))</code></pre>
-<h3 id="s229">211　A chatbot sent me a private message</h3>
+<h3 id="s230">211　A chatbot sent me a private message</h3>
 <pre tabindex="0"><code>degunwe pofa hidenmeki wi
 (pofa degunwe hidenmeki wi)
 Semantic input · (pofa (tomi degunwe) (tomi hidenmeki) wi)
 ∃x1:e.((degunwe°(x1) ∧ ∃x2:e.((hidenmeki°(x2) ∧ pofa°(x1, x2, wi°)))))
 ∃x1:e.((∃r1:e.(degunwe(r1, x1)) ∧ ∃x2:e.((∃r2:e.(hidenmeki(r2, x2)) ∧ ∃r3:e.(pofa(r3, x1, x2, ιv1:e.(∃r4:e.(wi(r4, v1)))))))))</code></pre>
-<h3 id="s230">212　I want a phone</h3>
+<h3 id="s231">212　I want a phone</h3>
 <pre tabindex="0"><code>wi hawi polinwe
 (hawi wi polinwe)
 Semantic input · (hawi wi (hefa (tomi polinwe)))
 hawi°(wi°, hefa°(λH1:N.(⟨∃x1:e.((polinwe°(x1) ∧ H1(x1)))⟩)))
 ∃r1:e.(hawi(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(hefa(r3, λH1:N.(⟨∃x1:e.((∃r4:e.(polinwe(r4, x1)) ∧ H1(x1)))⟩), v2)))))</code></pre>
-<h3 id="s231">213　A phone is offline</h3>
+<h3 id="s232">213　A phone is offline</h3>
 <pre tabindex="0"><code>polinwe hubanheto
 (hubanheto polinwe)
 Semantic input · (hubanheto (tomi polinwe))
 ∃x1:e.((polinwe°(x1) ∧ hubanheto°(x1)))
 ∃x1:e.((∃r1:e.(polinwe(r1, x1)) ∧ ∃r2:e.(hubanheto(r2, x1))))</code></pre>
-<h3 id="s232">214　I logged into an account</h3>
+<h3 id="s233">214　I logged into an account</h3>
 <pre tabindex="0"><code>wi hubanmumu hubanpowa
 (hubanmumu wi hubanpowa)
 Semantic input · (hubanmumu wi (tomi hubanpowa))
 ∃x1:e.((hubanpowa°(x1) ∧ hubanmumu°(wi°, x1)))
 ∃x1:e.((∃r1:e.(hubanpowa(r1, x1)) ∧ ∃r2:e.(hubanmumu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s233">215　I search online for two files that may not exist</h3>
+<h3 id="s234">215　I search online for two files that may not exist</h3>
 <pre tabindex="0"><code>wi hubankimi filaifagi
 (hubankimi wi (fagi fila))
 Semantic input · (hubankimi wi (hefa (leye fila fagi)))
 hubankimi°(wi°, hefa°(λH1:N.(⟨(card({x1 | (fila°(x1) ∧ H1(x1))}) = 2)⟩)))
 ∃r1:e.(hubankimi(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(hefa(r3, λH1:N.(⟨(card({x1 | (∃r4:e.(fila(r4, x1)) ∧ H1(x1))}) = 2)⟩), v2)))))</code></pre>
-<h3 id="s234">216　I downloaded an app</h3>
+<h3 id="s235">216　I downloaded an app</h3>
 <pre tabindex="0"><code>wi hubanpati hekonya
 (hubanpati wi hekonya)
 Semantic input · (hubanpati wi (tomi hekonya))
 ∃x1:e.((hekonya°(x1) ∧ hubanpati°(wi°, x1)))
 ∃x1:e.((∃r1:e.(hekonya(r1, x1)) ∧ ∃r2:e.(hubanpati(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s235">217　I shared a photo with you</h3>
+<h3 id="s236">217　I shared a photo with you</h3>
 <pre tabindex="0"><code>wi hubandati posantuha yu
 (hubandati wi posantuha yu)
 Semantic input · (hubandati wi (tomi posantuha) yu)
 ∃x1:e.((posantuha°(x1) ∧ hubandati°(wi°, x1, yu°)))
 ∃x1:e.((∃r1:e.(posantuha(r1, x1)) ∧ ∃r2:e.(hubandati(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1, ιv2:e.(∃r4:e.(yu(r4, v2)))))))</code></pre>
-<h3 id="s236">218　I liked a post</h3>
+<h3 id="s237">218　I liked a post</h3>
 <pre tabindex="0"><code>wi hubanbalu hubanmeki
 (hubanbalu wi hubanmeki)
 Semantic input · (hubanbalu wi (tomi hubanmeki))
 ∃x1:e.((hubanmeki°(x1) ∧ hubanbalu°(wi°, x1)))
 ∃x1:e.((∃r1:e.(hubanmeki(r1, x1)) ∧ ∃r2:e.(hubanbalu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s237">219　I attach a file</h3>
+<h3 id="s238">219　I attach a file</h3>
 <pre tabindex="0"><code>wi filankihi fila
 (filankihi wi fila)
 Semantic input · (filankihi wi (tomi fila))
 ∃x1:e.((fila°(x1) ∧ filankihi°(wi°, x1)))
 ∃x1:e.((∃r1:e.(fila(r1, x1)) ∧ ∃r2:e.(filankihi(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s238">220　I sent you an email</h3>
+<h3 id="s239">220　I sent you an email</h3>
 <pre tabindex="0"><code>wi pofa hubanduhe yu
 (pofa wi hubanduhe yu)
 Semantic input · (pofa wi (tomi hubanduhe) yu)
 ∃x1:e.((hubanduhe°(x1) ∧ pofa°(wi°, x1, yu°)))
 ∃x1:e.((∃r1:e.(hubanduhe(r1, x1)) ∧ ∃r2:e.(pofa(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1, ιv2:e.(∃r4:e.(yu(r4, v2)))))))</code></pre>
-<h3 id="s239">221　I received a parcel</h3>
+<h3 id="s240">221　I received a parcel</h3>
 <pre tabindex="0"><code>wi pawa pofangafi
 (pawa wi pofangafi)
 Semantic input · (pawa wi (tomi pofangafi))
 ∃x1:e.((pofangafi°(x1) ∧ pawa°(wi°, x1)))
 ∃x1:e.((∃r1:e.(pofangafi(r1, x1)) ∧ ∃r2:e.(pawa(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s240">222　I rented a bicycle</h3>
+<h3 id="s241">222　I rented a bicycle</h3>
 <pre tabindex="0"><code>wi kalangula kakindoye
 (kalangula wi kakindoye)
 Semantic input · (kalangula wi (tomi kakindoye))
 ∃x1:e.((kakindoye°(x1) ∧ kalangula°(wi°, x1)))
 ∃x1:e.((∃r1:e.(kakindoye(r1, x1)) ∧ ∃r2:e.(kalangula(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s241">223　I am tired</h3>
+<h3 id="s242">223　I am tired</h3>
 <pre tabindex="0"><code>luhi fefe wi
 (fefe luhi wi)
 fefe°(λx1:e.(⟨luhi°(x1)⟩), wi°)
 ∃r1:e.(fefe(r1, λx1:e.(⟨∃r2:e.(luhi(r2, x1))⟩), ιv1:e.(∃r3:e.(wi(r3, v1)))))</code></pre>
-<h3 id="s242">224　You allow me to leave here</h3>
+<h3 id="s243">224　You allow me to leave here</h3>
 <pre tabindex="0"><code>yu pafa na wi haye kowa
 (pafa yu (haye wi kowa))
 pafa°(yu°, ⟨haye°(wi°, kowa°)⟩)
 ∃r1:e.(pafa(r1, ιv1:e.(∃r2:e.(yu(r2, v1))), ⟨∃r3:e.(haye(r3, ιv2:e.(∃r4:e.(wi(r4, v2))), ιv3:e.(∃r5:e.(kowa(r5, v3)))))⟩))</code></pre>
-<h3 id="s243">225　This is ten meters long</h3>
+<h3 id="s244">225　This is ten meters long</h3>
 <pre tabindex="0"><code>bobe meyunbama na sihi mula
 (meyunbama bobe (mula sihi))
 meyunbama°(bobe°, meters(10))
 ∃r1:e.(meyunbama(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), meters(10)))</code></pre>
-<h3 id="s244">226　This is better than that</h3>
+<h3 id="s245">226　This is better than that</h3>
 <pre tabindex="0"><code>bobe kasundesa belo
 (kasundesa bobe belo)
 kasundesa°(bobe°, belo°)
 ∃r1:e.(kasundesa(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), ιv2:e.(∃r3:e.(belo(r3, v2)))))</code></pre>
-<h2 id="s245">Everyday phrases</h2>
-<h3 id="s246">227　I eat rice</h3>
+<h2 id="s246">Everyday phrases</h2>
+<h3 id="s247">227　I eat rice</h3>
 <pre tabindex="0"><code>wi lufu mifa
 (lufu wi mifa)
 Semantic input · (lufu wi (tomi mifa))
 ∃x1:e.((mifa°(x1) ∧ lufu°(wi°, x1)))
 ∃x1:e.((∃r1:e.(mifa(r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s247">228　I eat fish</h3>
+<h3 id="s248">228　I eat fish</h3>
 <pre tabindex="0"><code>wi lufu fisa
 (lufu wi fisa)
 Semantic input · (lufu wi (tomi fisa))
 ∃x1:e.((fisa°(x1) ∧ lufu°(wi°, x1)))
 ∃x1:e.((∃r1:e.(fisa(r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s248">229　I see a fork</h3>
+<h3 id="s249">229　I see a fork</h3>
 <pre tabindex="0"><code>wi poda foku
 (poda wi foku)
 Semantic input · (poda wi (tomi foku))
 ∃x1:e.((foku°(x1) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃r1:e.(foku(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s249">230　I see food</h3>
+<h3 id="s250">230　I see food</h3>
 <pre tabindex="0"><code>wi poda fude
 (poda wi fude)
 Semantic input · (poda wi (tomi fude))
 ∃x1:e.((fude°(x1) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃r1:e.(fude(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s250">231　A baby is asleep</h3>
+<h3 id="s251">231　A baby is asleep</h3>
 <pre tabindex="0"><code>bebi biye
 (biye bebi)
 Semantic input · (biye (tomi bebi))
 ∃x1:e.((bebi°(x1) ∧ biye°(x1)))
 ∃x1:e.((∃r1:e.(bebi(r1, x1)) ∧ ∃r2:e.(biye(r2, x1))))</code></pre>
-<h3 id="s251">232　A bird is flying</h3>
+<h3 id="s252">232　A bird is flying</h3>
 <pre tabindex="0"><code>fuli fula
 (fula fuli)
 Semantic input · (fula (tomi fuli))
 ∃x1:e.((fuli°(x1) ∧ fula°(x1)))
 ∃x1:e.((∃r1:e.(fuli(r1, x1)) ∧ ∃r2:e.(fula(r2, x1))))</code></pre>
-<h3 id="s252">233　I see fire</h3>
+<h3 id="s253">233　I see fire</h3>
 <pre tabindex="0"><code>wi poda huwo
 (poda wi huwo)
 Semantic input · (poda wi (tomi huwo))
 ∃x1:e.((huwo°(x1) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃r1:e.(huwo(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s253">234　I am afraid of fire</h3>
+<h3 id="s254">234　I am afraid of fire</h3>
 <pre tabindex="0"><code>wi hapa huwo
 (hapa wi huwo)
 Semantic input · (hapa wi (tomi huwo))
 ∃x1:e.((huwo°(x1) ∧ hapa°(wi°, x1)))
 ∃x1:e.((∃r1:e.(huwo(r1, x1)) ∧ ∃r2:e.(hapa(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s254">235　I am ill</h3>
+<h3 id="s255">235　I am ill</h3>
 <pre tabindex="0"><code>wi bimu
 (bimu wi)
 bimu°(wi°)
 ∃r1:e.(bimu(r1, ιv1:e.(∃r2:e.(wi(r2, v1)))))</code></pre>
-<h3 id="s255">236　I imitate you</h3>
+<h3 id="s256">236　I imitate you</h3>
 <pre tabindex="0"><code>wi mofa yu
 (mofa wi yu)
 mofa°(wi°, yu°)
 ∃r1:e.(mofa(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))</code></pre>
-<h3 id="s256">237　I see an image</h3>
+<h3 id="s257">237　I see an image</h3>
 <pre tabindex="0"><code>wi poda tuha
 (poda wi tuha)
 Semantic input · (poda wi (tomi tuha))
 ∃x1:e.((tuha°(x1) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃r1:e.(tuha(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s257">238　I read a law</h3>
+<h3 id="s258">238　I read a law</h3>
 <pre tabindex="0"><code>wi soma fali
 (soma wi fali)
 Semantic input · (soma wi (tomi fali))
 ∃x1:e.((fali°(x1) ∧ soma°(wi°, x1)))
 ∃x1:e.((∃r1:e.(fali(r1, x1)) ∧ ∃r2:e.(soma(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s258">239　I read a book</h3>
+<h3 id="s259">239　I read a book</h3>
 <pre tabindex="0"><code>wi soma buku
 (soma wi buku)
 Semantic input · (soma wi (tomi buku))
 ∃x1:e.((buku°(x1) ∧ soma°(wi°, x1)))
 ∃x1:e.((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(soma(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s259">240　I read a dictionary</h3>
+<h3 id="s260">240　I read a dictionary</h3>
 <pre tabindex="0"><code>wi soma katanbuku
 (soma wi katanbuku)
 Semantic input · (soma wi (tomi katanbuku))
 ∃x1:e.((katanbuku°(x1) ∧ soma°(wi°, x1)))
 ∃x1:e.((∃r1:e.(katanbuku(r1, x1)) ∧ ∃r2:e.(soma(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s260">241　I eat an apple</h3>
+<h3 id="s261">241　I eat an apple</h3>
 <pre tabindex="0"><code>wi lufu mela
 (lufu wi mela)
 Semantic input · (lufu wi (tomi mela))
 ∃x1:e.((mela°(x1) ∧ lufu°(wi°, x1)))
 ∃x1:e.((∃r1:e.(mela(r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s261">242　I hug you</h3>
+<h3 id="s262">242　I hug you</h3>
 <pre tabindex="0"><code>wi hufi yu
 (hufi wi yu)
 hufi°(wi°, yu°)
 ∃r1:e.(hufi(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))</code></pre>
-<h3 id="s262">243　I see a wall</h3>
+<h3 id="s263">243　I see a wall</h3>
 <pre tabindex="0"><code>wi poda kabe
 (poda wi kabe)
 Semantic input · (poda wi (tomi kabe))
 ∃x1:e.((kabe°(x1) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃r1:e.(kabe(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s263">244　A book is heavy</h3>
+<h3 id="s264">244　A book is heavy</h3>
 <pre tabindex="0"><code>buku hebi
 (hebi buku)
 Semantic input · (hebi (tomi buku))
 ∃x1:e.((buku°(x1) ∧ hebi°(x1)))
 ∃x1:e.((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(hebi(r2, x1))))</code></pre>
-<h3 id="s264">245　I hear the wind</h3>
+<h3 id="s265">245　I hear the wind</h3>
 <pre tabindex="0"><code>wi gumo huwa
 (gumo wi huwa)
 Semantic input · (gumo wi (tomi huwa))
 ∃x1:e.((huwa°(x1) ∧ gumo°(wi°, x1)))
 ∃x1:e.((∃r1:e.(huwa(r1, x1)) ∧ ∃r2:e.(gumo(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s265">246　I see a leaf</h3>
+<h3 id="s266">246　I see a leaf</h3>
 <pre tabindex="0"><code>wi poda hulu
 (poda wi hulu)
 Semantic input · (poda wi (tomi hulu))
 ∃x1:e.((hulu°(x1) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃r1:e.(hulu(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h2 id="s266">Combining properties</h2>
-<h3 id="s267">247　A beautiful black cat eats a small yellow fish</h3>
+<h2 id="s267">Combining properties</h2>
+<h3 id="s268">247　A beautiful black cat eats a small yellow fish</h3>
 <pre tabindex="0"><code>gatu beke kuma desu ni lufu na fisa beke gelo tila
 Restored groups · na gatu beke kuma desu ni lufu na fisa beke gelo tila ni
 (lufu (beke gatu kuma desu) (beke fisa gelo tila))
 Semantic input · (lufu (tomi (beke (beke gatu kuma) desu)) (tomi (beke (beke fisa gelo) tila)))
 ∃x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) ∧ ∃x2:e.((((fisa°(x2) ∧ gelo°(x2)) ∧ tila°(x2)) ∧ lufu°(x1, x2)))))
 ∃x1:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) ∧ ∃x2:e.((((∃r4:e.(fisa(r4, x2)) ∧ ∃r5:e.(gelo(r5, x2))) ∧ ∃r6:e.(tila(r6, x2))) ∧ ∃r7:e.(lufu(r7, x1, x2))))))</code></pre>
-<h3 id="s268">248　A black cat is asleep with two properties joined by beke</h3>
+<h3 id="s269">248　A black cat is asleep with two properties joined by beke</h3>
 <pre tabindex="0"><code>gatu beke kuma ni biye
 Restored groups · na gatu beke kuma ni biye
 (biye (beke gatu kuma))
 Semantic input · (biye (tomi (beke gatu kuma)))
 ∃x1:e.(((gatu°(x1) ∧ kuma°(x1)) ∧ biye°(x1)))
 ∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(biye(r3, x1))))</code></pre>
-<h3 id="s269">249　A black cat is asleep with the same properties joined by fupe</h3>
+<h3 id="s270">249　A black cat is asleep with the same properties joined by fupe</h3>
 <pre tabindex="0"><code>gatu fupe kuma ni biye
 Restored groups · na gatu fupe kuma ni biye
 (biye (fupe gatu kuma))
 Semantic input · (biye (tomi (fupe gatu kuma)))
 ∃x1:e.(((gatu°(x1) ∧ kuma°(x1)) ∧ biye°(x1)))
 ∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(biye(r3, x1))))</code></pre>
-<h3 id="s270">250　A beautiful black cat I see is asleep</h3>
+<h3 id="s271">250　A beautiful black cat I see is asleep</h3>
 <pre tabindex="0"><code>gatu beke kuma desu na wi poda ni ni biye
 Restored groups · na gatu beke kuma desu na wi poda ni ni biye
 (biye (beke gatu kuma desu (poda wi)))
 Semantic input · (biye (tomi (beke (beke (beke gatu kuma) desu) (poda wi))))
 ∃x1:e.(((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) ∧ poda°(wi°, x1)) ∧ biye°(x1)))
 ∃x1:e.(((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) ∧ ∃r4:e.(poda(r4, ιv1:e.(∃r5:e.(wi(r5, v1))), x1))) ∧ ∃r6:e.(biye(r6, x1))))</code></pre>
-<h3 id="s271">251　Every beautiful black cat is asleep</h3>
+<h3 id="s272">251　Every beautiful black cat is asleep</h3>
 <pre tabindex="0"><code>gatu beke kuma desu ni tehu biye
 Restored groups · na gatu beke kuma desu ni tehu biye
 (tehu (beke gatu kuma desu) biye)
 Semantic input · (tehu (beke (beke gatu kuma) desu) biye)
 ∀x1:e.((((gatu°(x1) ∧ kuma°(x1)) ∧ desu°(x1)) → biye°(x1)))
 ∀x1:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kuma(r2, x1))) ∧ ∃r3:e.(desu(r3, x1))) → ∃r4:e.(biye(r4, x1))))</code></pre>
-<h2 id="s272">Multiple arguments</h2>
-<h3 id="s273">252　One subject with three objects</h3>
+<h2 id="s273">Multiple arguments</h2>
+<h3 id="s274">252　One subject with three objects</h3>
 <pre tabindex="0"><code>wi bupu lufu mela puse wo soma buku
 (bupu wi lufu mela puse wo soma buku)
 Semantic input · (bupu wi lufu (tomi mela) puse (tomi wo) soma (tomi buku))
 ((∃x1:e.((mela°(x1) ∧ lufu°(wi°, x1))) ∧ ∃x2:e.((wo°(x2) ∧ puse°(wi°, x2)))) ∧ ∃x3:e.((buku°(x3) ∧ soma°(wi°, x3))))
 ((∃x1:e.((∃r1:e.(mela(r1, x1)) ∧ ∃r2:e.(lufu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1)))) ∧ ∃x2:e.((∃r4:e.(wo(r4, x2)) ∧ ∃r5:e.(puse(r5, ιv2:e.(∃r6:e.(wi(r6, v2))), x2))))) ∧ ∃x3:e.((∃r7:e.(buku(r7, x3)) ∧ ∃r8:e.(soma(r8, ιv3:e.(∃r9:e.(wi(r9, v3))), x3)))))</code></pre>
-<h3 id="s274">253　Exactly one person both reads a book and drinks water</h3>
+<h3 id="s275">253　Exactly one person both reads a book and drinks water</h3>
 <pre tabindex="0"><code>yeufako bupu soma buku puse wo
 (bupu (fako ye) soma buku puse wo)
 Semantic input · (bupu (fako ye) soma (tomi buku) puse (tomi wo))
 ∃!x1:e.((ye°(x1) ∧ (∃x2:e.((buku°(x2) ∧ soma°(x1, x2))) ∧ ∃x3:e.((wo°(x3) ∧ puse°(x1, x3))))))
 ∃!x1:e.((∃r1:e.(ye(r1, x1)) ∧ (∃x2:e.((∃r2:e.(buku(r2, x2)) ∧ ∃r3:e.(soma(r3, x1, x2)))) ∧ ∃x3:e.((∃r4:e.(wo(r4, x3)) ∧ ∃r5:e.(puse(r5, x1, x3)))))))</code></pre>
-<h3 id="s275">254　Three relations between the same two people</h3>
+<h3 id="s276">254　Three relations between the same two people</h3>
 <pre tabindex="0"><code>wi na poda bigu hufi mofa ni yu
 ((bigu poda hufi mofa) wi yu)
 Semantic input · ((bigu (bigu poda hufi) mofa) wi yu)
 ((poda°(wi°, yu°) ∧ hufi°(wi°, yu°)) ∧ mofa°(wi°, yu°))
 ((∃r1:e.(poda(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2))))) ∧ ∃r4:e.(hufi(r4, ιv3:e.(∃r5:e.(wi(r5, v3))), ιv4:e.(∃r6:e.(yu(r6, v4)))))) ∧ ∃r7:e.(mofa(r7, ιv5:e.(∃r8:e.(wi(r8, v5))), ιv6:e.(∃r9:e.(yu(r9, v6))))))</code></pre>
-<h3 id="s276">255　I see or hug you</h3>
+<h3 id="s277">255　I see or hug you</h3>
 <pre tabindex="0"><code>wi na poda bife hufi ni yu
 ((bife poda hufi) wi yu)
 (poda°(wi°, yu°) ∨ hufi°(wi°, yu°))
 (∃r1:e.(poda(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2))))) ∨ ∃r4:e.(hufi(r4, ιv3:e.(∃r5:e.(wi(r5, v3))), ιv4:e.(∃r6:e.(yu(r6, v4))))))</code></pre>
-<h3 id="s277">256　This is a cat, fish or bird</h3>
+<h3 id="s278">256　This is a cat, fish or bird</h3>
 <pre tabindex="0"><code>bobe na gatu befu fisa fuli
 ((befu gatu fisa fuli) bobe)
 Semantic input · ((befu (befu gatu fisa) fuli) bobe)
 ((gatu°(bobe°) ∨ fisa°(bobe°)) ∨ fuli°(bobe°))
 ((∃r1:e.(gatu(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))))) ∨ ∃r3:e.(fisa(r3, ιv2:e.(∃r4:e.(bobe(r4, v2)))))) ∨ ∃r5:e.(fuli(r5, ιv3:e.(∃r6:e.(bobe(r6, v3))))))</code></pre>
-<h3 id="s278">257　Three propositions hold together</h3>
+<h3 id="s279">257　Three propositions hold together</h3>
 <pre tabindex="0"><code>wi biye ni sala na yu lafi ni na bobe mamo
 Restored groups · na wi biye ni sala na yu lafi ni na bobe mamo ni
 (sala (biye wi) (lafi yu) (mamo bobe))
 Semantic input · (sala (sala (biye wi) (lafi yu)) (mamo bobe))
 ((biye°(wi°) ∧ lafi°(yu°)) ∧ mamo°(bobe°))
 ((∃r1:e.(biye(r1, ιv1:e.(∃r2:e.(wi(r2, v1))))) ∧ ∃r3:e.(lafi(r3, ιv2:e.(∃r4:e.(yu(r4, v2)))))) ∧ ∃r5:e.(mamo(r5, ιv3:e.(∃r6:e.(bobe(r6, v3))))))</code></pre>
-<h3 id="s279">258　At least one proposition holds</h3>
+<h3 id="s280">258　At least one proposition holds</h3>
 <pre tabindex="0"><code>wi biye ni boma na yu lafi ni na bobe mamo
 Restored groups · na wi biye ni boma na yu lafi ni na bobe mamo ni
 (boma (biye wi) (lafi yu) (mamo bobe))
 Semantic input · (boma (boma (biye wi) (lafi yu)) (mamo bobe))
 ((biye°(wi°) ∨ lafi°(yu°)) ∨ mamo°(bobe°))
 ((∃r1:e.(biye(r1, ιv1:e.(∃r2:e.(wi(r2, v1))))) ∨ ∃r3:e.(lafi(r3, ιv2:e.(∃r4:e.(yu(r4, v2)))))) ∨ ∃r5:e.(mamo(r5, ιv3:e.(∃r6:e.(bobe(r6, v3))))))</code></pre>
-<h3 id="s280">259　Adding three numbers</h3>
+<h3 id="s281">259　Adding three numbers</h3>
 <pre tabindex="0"><code>tame sado fagi kayo ni losa na fagi guge kayo
 Restored groups · na tame sado fagi kayo ni losa na fagi guge kayo ni
 (losa (sado tame fagi kayo) (guge fagi kayo))
 Semantic input · (losa (sado (sado tame fagi) kayo) (guge fagi kayo))
 (((1 + 2) + 3) = (2 × 3))</code></pre>
-<h3 id="s281">260　Multiplying three numbers</h3>
+<h3 id="s282">260　Multiplying three numbers</h3>
 <pre tabindex="0"><code>fagi guge kayo sahu ni losa na fagi lali sahu
 Restored groups · na fagi guge kayo sahu ni losa na fagi lali sahu ni
 (losa (guge fagi kayo sahu) (lali fagi sahu))
 Semantic input · (losa (guge (guge fagi kayo) sahu) (lali fagi sahu))
 (((2 × 3) × 4) = 24)</code></pre>
-<h3 id="s282">261　Three numbers in increasing order</h3>
+<h3 id="s283">261　Three numbers in increasing order</h3>
 <pre tabindex="0"><code>tame dasi fagi kayo
 (dasi tame fagi kayo)
 ((1 &lt; 2) ∧ (2 &lt; 3))</code></pre>
-<h3 id="s283">262　Mixed adjacent comparisons</h3>
+<h3 id="s284">262　Mixed adjacent comparisons</h3>
 <pre tabindex="0"><code>tame seyu fagi dasi kayo
 (seyu tame fagi dasi kayo)
 ((1 ≤ 2) ∧ (2 &lt; 3))</code></pre>
-<h3 id="s284">263　Three pairwise distinct values</h3>
+<h3 id="s285">263　Three pairwise distinct values</h3>
 <pre tabindex="0"><code>tame teyo fagi kayo
 (teyo tame fagi kayo)
 (((1 ≠ 2) ∧ (1 ≠ 3)) ∧ (2 ≠ 3))</code></pre>
-<h3 id="s285">264　Enumerate a set and count its elements</h3>
+<h3 id="s286">264　Enumerate a set and count its elements</h3>
 <pre tabindex="0"><code>tame sayo fagi kayo ni sulo ni losa kayo
 Restored groups · na na tame sayo fagi kayo ni sulo ni losa kayo
 (losa (sulo (sayo tame fagi kayo)) kayo)
 Semantic input · (losa (sulo (mewe (mewe (sayo tame) (sayo fagi)) (sayo kayo))) kayo)
 (card(((singleton(1) ∪ singleton(2)) ∪ singleton(3))) = 3)</code></pre>
-<h3 id="s286">265　Three equal values</h3>
+<h3 id="s287">265　Three equal values</h3>
 <pre tabindex="0"><code>fagi losa na tame sado tame ni na sahu tayu fagi
 (losa fagi (sado tame tame) (tayu sahu fagi))
 ((2 = (1 + 1)) ∧ ((1 + 1) = (4 − 2)))</code></pre>
-<h2 id="s287">Instances and counting</h2>
-<h3 id="s288">266　The tool and place of one opening</h3>
+<h2 id="s288">Instances and counting</h2>
+<h3 id="s289">266　The tool and place of one opening</h3>
 <pre tabindex="0"><code>wi mumu bobe ni meba fubu belo ni meba fudo kowa
 Restored groups · na na wi mumu bobe ni meba fubu belo ni meba fudo kowa
 (meba (meba (mumu wi bobe) fubu belo) fudo kowa)
 ∃r1:e.(((mumu(r1, wi°, bobe°) ∧ fubu°(r1, belo°)) ∧ fudo°(r1, kowa°)))
 ∃r1:e.(((mumu(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))) ∧ ∃r4:e.(fubu(r4, r1, ιv3:e.(∃r5:e.(belo(r5, v3)))))) ∧ ∃r6:e.(fudo(r6, r1, ιv4:e.(∃r7:e.(kowa(r7, v4)))))))</code></pre>
-<h3 id="s289">267　Opening a box deliberately</h3>
+<h3 id="s290">267　Opening a box deliberately</h3>
 <pre tabindex="0"><code>wi mumu bobe ni fohi mumo
 Restored groups · na wi mumu bobe ni fohi mumo
 (fohi (mumu wi bobe) mumo)
 ∃r1:e.((mumu(r1, wi°, bobe°) ∧ mumo°(r1)))
 ∃r1:e.((mumu(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))) ∧ ∃r4:e.(mumo(r4, r1))))</code></pre>
-<h3 id="s290">268　Opening a box exactly twice</h3>
+<h3 id="s291">268　Opening a box exactly twice</h3>
 <pre tabindex="0"><code>wi mumu bobe ni gami ni fagi mahe
 Restored groups · na na wi mumu bobe ni gami ni fagi mahe
 (fagi (gami (mumu wi bobe)) mahe)
 Semantic input · (leye (gami (mumu wi bobe)) fagi mahe)
 (card({x1 | (mumu(x1, wi°, bobe°) ∧ (x1 = x1))}) = 2)
 (card({x1 | (mumu(x1, ιv1:e.(∃r1:e.(wi(r1, v1))), ιv2:e.(∃r2:e.(bobe(r2, v2)))) ∧ (x1 = x1))}) = 2)</code></pre>
-<h2 id="s291">Modifiers and comparison</h2>
-<h3 id="s292">269　I see a former president</h3>
+<h2 id="s292">Modifiers and comparison</h2>
+<h3 id="s293">269　I see a former president</h3>
 <pre tabindex="0"><code>wi poda bopiumese
 (poda wi (mese bopi))
 Semantic input · (poda wi (tomi (mese bopi)))
 ∃x1:e.((PRE[@[Prior(S)](bopi°(x1))](@[S](¬(bopi°(x1)))) ∧ poda°(wi°, x1)))
 ∃x1:e.((PRE[@[Prior(S)](∃r1:e.(bopi(r1, x1)))](@[S](¬(∃r2:e.(bopi(r2, x1))))) ∧ ∃r3:e.(poda(r3, ιv1:e.(∃r4:e.(wi(r4, v1))), x1))))</code></pre>
-<h3 id="s293">270　A former president is asleep</h3>
+<h3 id="s294">270　A former president is asleep</h3>
 <pre tabindex="0"><code>bopi mese ni biye
 Restored groups · na bopi mese ni biye
 (biye (mese bopi))
 Semantic input · (biye (tomi (mese bopi)))
 ∃x1:e.((PRE[@[Prior(S)](bopi°(x1))](@[S](¬(bopi°(x1)))) ∧ biye°(x1)))
 ∃x1:e.((PRE[@[Prior(S)](∃r1:e.(bopi(r1, x1)))](@[S](¬(∃r2:e.(bopi(r2, x1))))) ∧ ∃r3:e.(biye(r3, x1))))</code></pre>
-<h3 id="s294">271　It is no longer the case that a president is asleep</h3>
+<h3 id="s295">271　It is no longer the case that a president is asleep</h3>
 <pre tabindex="0"><code>bopi biye ni mese
 Restored groups · na bopi biye ni mese
 (mese (biye bopi))
 Semantic input · (mese (biye (tomi bopi)))
 PRE[@[Prior(S)](∃x1:e.((bopi°(x1) ∧ biye°(x1))))](@[S](¬(∃x2:e.((bopi°(x2) ∧ biye°(x2))))))
 PRE[@[Prior(S)](∃x1:e.((∃r1:e.(bopi(r1, x1)) ∧ ∃r2:e.(biye(r2, x1)))))](@[S](¬(∃x2:e.((∃r3:e.(bopi(r3, x2)) ∧ ∃r4:e.(biye(r4, x2)))))))</code></pre>
-<h3 id="s295">272　I see someone who has been president</h3>
+<h3 id="s296">272　I see someone who has been president</h3>
 <pre tabindex="0"><code>wi poda na bopi febi
 (poda wi (febi bopi))
 Semantic input · (poda wi (tomi (febi bopi)))
 ∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](bopi°(x1)))) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](∃r1:e.(bopi(r1, x1))))) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s296">273　I see someone you believe to be president</h3>
+<h3 id="s297">273　I see someone you believe to be president</h3>
 <pre tabindex="0"><code>wi poda na bopi na yu luda
 (poda wi ((luda yu) bopi))
 Semantic input · (poda wi (tomi ((luda yu) bopi)))
 ∃x1:e.((luda°(yu°, ⟨bopi°(x1)⟩) ∧ poda°(wi°, x1)))
 ∃x1:e.((∃r1:e.(luda(r1, ιv1:e.(∃r2:e.(yu(r2, v1))), ⟨∃r3:e.(bopi(r3, x1))⟩)) ∧ ∃r4:e.(poda(r4, ιv2:e.(∃r5:e.(wi(r5, v2))), x1))))</code></pre>
-<h3 id="s297">274　Someone or something I once saw is asleep</h3>
+<h3 id="s298">274　Someone or something I once saw is asleep</h3>
 <pre tabindex="0"><code>wi poda ni febi ni biye
 Restored groups · na na wi poda ni febi ni biye
 (biye (febi (poda wi)))
 Semantic input · (biye (tomi (febi (poda wi))))
 ∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](poda°(wi°, x1)))) ∧ biye°(x1)))
 ∃x1:e.((∃t1:e.(((IsTime(t1) ∧ Before(t1, S)) ∧ @[t1](∃r1:e.(poda(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), x1))))) ∧ ∃r3:e.(biye(r3, x1))))</code></pre>
-<h3 id="s298">275　A cat that is small for a cat is asleep</h3>
+<h3 id="s299">275　A cat that is small for a cat is asleep</h3>
 <pre tabindex="0"><code>gatu kapi tila ni biye
 Restored groups · na gatu kapi tila ni biye
 (biye (kapi gatu tila))
 Semantic input · (biye (tomi (kapi gatu tila)))
 ∃x1:e.(((gatu°(x1) ∧ kado°(λx2:e.(⟨gatu°(x2)⟩), λx3:e.(⟨tila°(x3)⟩), x1)) ∧ biye°(x1)))
 ∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(kado(r2, λx2:e.(⟨∃r3:e.(gatu(r3, x2))⟩), λx3:e.(⟨∃r4:e.(tila(r4, x3))⟩), x1))) ∧ ∃r5:e.(biye(r5, x1))))</code></pre>
-<h3 id="s299">276　This person does well by a doctor’s standards</h3>
+<h3 id="s300">276　This person does well by a doctor’s standards</h3>
 <pre tabindex="0"><code>bobe na mopa kado kasu
 ((kado mopa kasu) bobe)
 kado°(λx1:e.(⟨mopa°(x1)⟩), λx2:e.(⟨kasu°(x2)⟩), bobe°)
 ∃r1:e.(kado(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), λx2:e.(⟨∃r3:e.(kasu(r3, x2))⟩), ιv1:e.(∃r4:e.(bobe(r4, v1)))))</code></pre>
-<h3 id="s300">277　This is an excellent doctor</h3>
+<h3 id="s301">277　This is an excellent doctor</h3>
 <pre tabindex="0"><code>bobe na mopa kapi na kasu fefe
 ((kapi mopa (fefe kasu)) bobe)
 (mopa°(bobe°) ∧ kado°(λx1:e.(⟨mopa°(x1)⟩), λx2:e.(⟨fefe°(λx3:e.(⟨kasu°(x3)⟩), x2)⟩), bobe°))
 (∃r1:e.(mopa(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))))) ∧ ∃r3:e.(kado(r3, λx1:e.(⟨∃r4:e.(mopa(r4, x1))⟩), λx2:e.(⟨∃r5:e.(fefe(r5, λx3:e.(⟨∃r6:e.(kasu(r6, x3))⟩), x2))⟩), ιv2:e.(∃r7:e.(bobe(r7, v2))))))</code></pre>
-<h3 id="s301">278　This one is smaller than that one</h3>
+<h3 id="s302">278　This one is smaller than that one</h3>
 <pre tabindex="0"><code>bobe na tila degi ni belo
 ((degi tila) bobe belo)
 degi°(λx1:e.(⟨tila°(x1)⟩), bobe°, belo°)
 ∃r1:e.(degi(r1, λx1:e.(⟨∃r2:e.(tila(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1))), ιv2:e.(∃r4:e.(belo(r4, v2)))))</code></pre>
-<h3 id="s302">279　Exactly one cat ranks first in size</h3>
+<h3 id="s303">279　Exactly one cat ranks first in size</h3>
 <pre tabindex="0"><code>gatu depo desa ni fako mahe
 Restored groups · na gatu depo desa ni fako mahe
 (fako (depo gatu desa) mahe)
 ∃!x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ desa°(x2, x1))))) ∧ (x1 = x1)))
 ∃!x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ¬(∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(desa(r3, x2, x1)))))) ∧ (x1 = x1)))</code></pre>
-<h3 id="s303">280　Exactly one of the largest cats is asleep</h3>
+<h3 id="s304">280　Exactly one of the largest cats is asleep</h3>
 <pre tabindex="0"><code>gatu depo desa ni fako ni biye
 Restored groups · na na gatu depo desa ni fako ni biye
 (biye (fako (depo gatu desa)))
 ∃!x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ desa°(x2, x1))))) ∧ biye°(x1)))
 ∃!x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ¬(∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(desa(r3, x2, x1)))))) ∧ ∃r4:e.(biye(r4, x1))))</code></pre>
-<h3 id="s304">281　One of the smallest cats is asleep</h3>
+<h3 id="s305">281　One of the smallest cats is asleep</h3>
 <pre tabindex="0"><code>gatu depo na tila degi ni ni biye
 Restored groups · na gatu depo na tila degi ni ni biye
 (biye (depo gatu (degi tila)))
 Semantic input · (biye (tomi (depo gatu (degi tila))))
 ∃x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ degi°(λx3:e.(⟨tila°(x3)⟩), x2, x1))))) ∧ biye°(x1)))
 ∃x1:e.(((∃r1:e.(gatu(r1, x1)) ∧ ¬(∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(degi(r3, λx3:e.(⟨∃r4:e.(tila(r4, x3))⟩), x2, x1)))))) ∧ ∃r5:e.(biye(r5, x1))))</code></pre>
-<h3 id="s305">282　People call this person a doctor</h3>
+<h3 id="s306">282　People call this person a doctor</h3>
 <pre tabindex="0"><code>bobe na mopa piba
 ((piba mopa) bobe)
 piba°(λx1:e.(⟨mopa°(x1)⟩), bobe°)
 ∃r1:e.(piba(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))</code></pre>
-<h3 id="s306">283　This person holds the title of doctor</h3>
+<h3 id="s307">283　This person holds the title of doctor</h3>
 <pre tabindex="0"><code>bobe na mopa titu
 ((titu mopa) bobe)
 titu°(λx1:e.(⟨mopa°(x1)⟩), bobe°)
 ∃r1:e.(titu(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))</code></pre>
-<h3 id="s307">284　This person poses as a doctor</h3>
+<h3 id="s308">284　This person poses as a doctor</h3>
 <pre tabindex="0"><code>bobe na mopa boga
 ((boga mopa) bobe)
 boga°(λx1:e.(⟨mopa°(x1)⟩), bobe°)
 ∃r1:e.(boga(r1, λx1:e.(⟨∃r2:e.(mopa(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))</code></pre>
-<h3 id="s308">285　This person is suspected of murder</h3>
+<h3 id="s309">285　This person is suspected of murder</h3>
 <pre tabindex="0"><code>bobe na kosanpehi duba
 ((duba kosanpehi) bobe)
 duba°(⟨kosanpehi°(bobe°)⟩)
 ∃r2:e.(duba(r2, ⟨∃r3:e.(kosanpehi(r3, ιv1:e.(∃r1:e.(bobe(r1, v1)))))⟩))</code></pre>
-<h3 id="s309">286　I see a replica that is not a real gun</h3>
+<h3 id="s310">286　I see a replica that is not a real gun</h3>
 <pre tabindex="0"><code>wi poda na na gike kipo ni bewi gike
 (poda wi (bewi (kipo gike) gike))
 Semantic input · (poda wi (tomi (bewi (kipo gike) gike)))
 ∃x1:e.(((kipo°(λx2:e.(⟨gike°(x2)⟩), x1) ∧ ¬(gike°(x1))) ∧ poda°(wi°, x1)))
 ∃x1:e.(((∃r1:e.(kipo(r1, λx2:e.(⟨∃r2:e.(gike(r2, x2))⟩), x1)) ∧ ¬(∃r3:e.(gike(r3, x1)))) ∧ ∃r4:e.(poda(r4, ιv1:e.(∃r5:e.(wi(r5, v1))), x1))))</code></pre>
-<h3 id="s310">287　In this story a cat is asleep</h3>
+<h3 id="s311">287　In this story a cat is asleep</h3>
 <pre tabindex="0"><code>bobe fobi na gatu biye
 (fobi bobe (biye gatu))
 Semantic input · (fobi bobe (biye (tomi gatu)))
 fobi°(bobe°, ⟨∃x1:e.((gatu°(x1) ∧ biye°(x1)))⟩)
 ∃r1:e.(fobi(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), ⟨∃x1:e.((∃r3:e.(gatu(r3, x1)) ∧ ∃r4:e.(biye(r4, x1))))⟩))</code></pre>
-<h3 id="s311">288　I am a doctor in this story</h3>
+<h3 id="s312">288　I am a doctor in this story</h3>
 <pre tabindex="0"><code>wi na mopa na bobe fobi
 (((fobi bobe) mopa) wi)
 fobi°(bobe°, ⟨mopa°(wi°)⟩)
 ∃r2:e.(fobi(r2, ιv2:e.(∃r3:e.(bobe(r3, v2))), ⟨∃r4:e.(mopa(r4, ιv1:e.(∃r1:e.(wi(r1, v1)))))⟩))</code></pre>
-<h2 id="s312">Abstract relations</h2>
-<h3 id="s313">289　A letter has something to do with you</h3>
+<h2 id="s313">Abstract relations</h2>
+<h3 id="s314">289　A letter has something to do with you</h3>
 <pre tabindex="0"><code>duhe gahi yu
 (gahi duhe yu)
 Semantic input · (gahi (tomi duhe) yu)
 ∃x1:e.((duhe°(x1) ∧ gahi°(x1, yu°)))
 ∃x1:e.((∃r1:e.(duhe(r1, x1)) ∧ ∃r2:e.(gahi(r2, x1, ιv1:e.(∃r3:e.(yu(r3, v1)))))))</code></pre>
-<h3 id="s314">290　A letter is about you</h3>
+<h3 id="s315">290　A letter is about you</h3>
 <pre tabindex="0"><code>duhe topo yu
 (topo duhe yu)
 Semantic input · (topo (tomi duhe) yu)
 ∃x1:e.((duhe°(x1) ∧ topo°(x1, yu°)))
 ∃x1:e.((∃r1:e.(duhe(r1, x1)) ∧ ∃r2:e.(topo(r2, x1, ιv1:e.(∃r3:e.(yu(r3, v1)))))))</code></pre>
-<h3 id="s315">291　A book is about cats</h3>
+<h3 id="s316">291　A book is about cats</h3>
 <pre tabindex="0"><code>buku topo na gatu sila
 (topo buku (sila gatu))
 Semantic input · (topo (tomi buku) (sila gatu))
 ∃x1:e.((buku°(x1) ∧ topo°(x1, sila°(λx2:e.(⟨gatu°(x2)⟩)))))
 ∃x1:e.((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(topo(r2, x1, ιv1:e.(∃r3:e.(sila(r3, λx2:e.(⟨∃r4:e.(gatu(r4, x2))⟩), v1)))))))</code></pre>
-<h3 id="s316">292　I read a book about a particular cat</h3>
+<h3 id="s317">292　I read a book about a particular cat</h3>
 <pre tabindex="0"><code>wi soma na buku fike topo na gatu tomi
 (soma wi (fike buku topo (tomi gatu)))
 Semantic input · (soma wi (tomi (fike buku topo (tomi gatu))))
 ∃x1:e.(((buku°(x1) ∧ ∃x2:e.((gatu°(x2) ∧ topo°(x1, x2)))) ∧ soma°(wi°, x1)))
 ∃x1:e.(((∃r1:e.(buku(r1, x1)) ∧ ∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(topo(r3, x1, x2))))) ∧ ∃r4:e.(soma(r4, ιv1:e.(∃r5:e.(wi(r5, v1))), x1))))</code></pre>
-<h3 id="s317">293　I read a book related to you</h3>
+<h3 id="s318">293　I read a book related to you</h3>
 <pre tabindex="0"><code>wi soma na buku beke na yu gahi
 (soma wi (beke buku (gahi yu)))
 Semantic input · (soma wi (tomi (beke buku (gahi yu))))
 ∃x1:e.(((buku°(x1) ∧ gahi°(yu°, x1)) ∧ soma°(wi°, x1)))
 ∃x1:e.(((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(gahi(r2, ιv1:e.(∃r3:e.(yu(r3, v1))), x1))) ∧ ∃r4:e.(soma(r4, ιv2:e.(∃r5:e.(wi(r5, v2))), x1))))</code></pre>
-<h3 id="s318">294　This entry corresponds to that one</h3>
+<h3 id="s319">294　This entry corresponds to that one</h3>
 <pre tabindex="0"><code>bobe pewe belo
 (pewe bobe belo)
 pewe°(bobe°, belo°)
 ∃r1:e.(pewe(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), ιv2:e.(∃r3:e.(belo(r3, v2)))))</code></pre>
-<h3 id="s319">295　A key is paired with a lock</h3>
+<h3 id="s320">295　A key is paired with a lock</h3>
 <pre tabindex="0"><code>lokanya pewe loka
 (pewe lokanya loka)
 Semantic input · (pewe (tomi lokanya) (tomi loka))
 ∃x1:e.((lokanya°(x1) ∧ ∃x2:e.((loka°(x2) ∧ pewe°(x1, x2)))))
 ∃x1:e.((∃r1:e.(lokanya(r1, x1)) ∧ ∃x2:e.((∃r2:e.(loka(r2, x2)) ∧ ∃r3:e.(pewe(r3, x1, x2))))))</code></pre>
-<h3 id="s320">296　A lamp depends on a battery</h3>
+<h3 id="s321">296　A lamp depends on a battery</h3>
 <pre tabindex="0"><code>lilu dipe kube
 (dipe lilu kube)
 Semantic input · (dipe (tomi lilu) (tomi kube))
 ∃x1:e.((lilu°(x1) ∧ ∃x2:e.((kube°(x2) ∧ dipe°(x1, x2)))))
 ∃x1:e.((∃r1:e.(lilu(r1, x1)) ∧ ∃x2:e.((∃r2:e.(kube(r2, x2)) ∧ ∃r3:e.(dipe(r3, x1, x2))))))</code></pre>
-<h3 id="s321">297　The weather affects me</h3>
+<h3 id="s322">297　The weather affects me</h3>
 <pre tabindex="0"><code>dimo feta wi
 (feta dimo wi)
 Semantic input · (feta (tomi dimo) wi)
 ∃x1:e.((dimo°(x1) ∧ feta°(x1, wi°)))
 ∃x1:e.((∃r1:e.(dimo(r1, x1)) ∧ ∃r2:e.(feta(r2, x1, ιv1:e.(∃r3:e.(wi(r3, v1)))))))</code></pre>
-<h3 id="s322">298　I belong to a group</h3>
+<h3 id="s323">298　I belong to a group</h3>
 <pre tabindex="0"><code>wi mebu pihu
 (mebu wi pihu)
 Semantic input · (mebu wi (tomi pihu))
 ∃x1:e.((pihu°(x1) ∧ mebu°(wi°, x1)))
 ∃x1:e.((∃r1:e.(pihu(r1, x1)) ∧ ∃r2:e.(mebu(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))))</code></pre>
-<h3 id="s323">299　I represent you</h3>
+<h3 id="s324">299　I represent you</h3>
 <pre tabindex="0"><code>wi dele yu
 (dele wi yu)
 dele°(wi°, yu°)
 ∃r1:e.(dele(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(yu(r3, v2)))))</code></pre>
-<h3 id="s324">300　The form gatu denotes the concept of a cat</h3>
+<h3 id="s325">300　The form gatu denotes the concept of a cat</h3>
 <pre tabindex="0"><code>egatu lebe na gatu sila
 (lebe Text(&quot;gatu&quot;) (sila gatu))
 lebe°(Text(&quot;gatu&quot;), sila°(λx1:e.(⟨gatu°(x1)⟩)))
 ∃r1:e.(lebe(r1, Text(&quot;gatu&quot;), ιv1:e.(∃r2:e.(sila(r2, λx1:e.(⟨∃r3:e.(gatu(r3, x1))⟩), v1)))))
 Written · 「gatu」 lebe na gatu sila ni
 Spoken · egatu lebe na gatu sila ni</code></pre>
-<h3 id="s325">301　This belongs to me</h3>
+<h3 id="s326">301　This belongs to me</h3>
 <pre tabindex="0"><code>bobe na dofi tife ni wi
 ((tife dofi) bobe wi)
 dofi°(wi°, bobe°)
 ∃r1:e.(dofi(r1, ιv1:e.(∃r2:e.(wi(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))))</code></pre>
-<h3 id="s326">302　This is a cat</h3>
+<h3 id="s327">302　This is a cat</h3>
 <pre tabindex="0"><code>bobe gatu
 (gatu bobe)
 gatu°(bobe°)
 ∃r1:e.(gatu(r1, ιv1:e.(∃r2:e.(bobe(r2, v1)))))</code></pre>
-<h3 id="s327">303　The set of cats is a subset of the set of animals</h3>
+<h3 id="s328">303　The set of cats is a subset of the set of animals</h3>
 <pre tabindex="0"><code>gatu huko ni toho na luwo huko
 Restored groups · na gatu huko ni toho na luwo huko ni
 (toho (huko gatu) (huko luwo))
 ({x1 | gatu°(x1)} ⊆ {x2 | luwo°(x2)})
 ({x1 | ∃r1:e.(gatu(r1, x1))} ⊆ {x2 | ∃r2:e.(luwo(r2, x2))})</code></pre>
-<h3 id="s328">304　The set {1, 2} contains the element 2</h3>
+<h3 id="s329">304　The set {1, 2} contains the element 2</h3>
 <pre tabindex="0"><code>tame sayo fagi ni na teha tife ni fagi
 Restored groups · na tame sayo fagi ni na teha tife ni fagi
 ((tife teha) (sayo tame fagi) fagi)
 Semantic input · ((tife teha) (mewe (sayo tame) (sayo fagi)) fagi)
 (2 ∈ (singleton(1) ∪ singleton(2)))</code></pre>
-<h3 id="s329">305　This set includes that set, possibly as an equal</h3>
+<h3 id="s330">305　This set includes that set, possibly as an equal</h3>
 <pre tabindex="0"><code>bobe na toho tife ni belo
 ((tife toho) bobe belo)
 (belo° ⊆ bobe°)
 (ιv1:e.(∃r1:e.(belo(r1, v1))) ⊆ ιv2:e.(∃r2:e.(bobe(r2, v2))))</code></pre>
-<h3 id="s330">306　This contains a book</h3>
+<h3 id="s331">306　This contains a book</h3>
 <pre tabindex="0"><code>bobe na kamu tife ni buku
 ((tife kamu) bobe buku)
 Semantic input · ((tife kamu) bobe (tomi buku))
 ∃x1:e.((buku°(x1) ∧ kamu°(x1, bobe°)))
 ∃x1:e.((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(kamu(r2, x1, ιv1:e.(∃r3:e.(bobe(r3, v1)))))))</code></pre>
-<h3 id="s331">307　This whole includes that component</h3>
+<h3 id="s332">307　This whole includes that component</h3>
 <pre tabindex="0"><code>bobe na suwi tife ni belo
 ((tife suwi) bobe belo)
 suwi°(belo°, bobe°)
 ∃r1:e.(suwi(r1, ιv1:e.(∃r2:e.(belo(r2, v1))), ιv2:e.(∃r3:e.(bobe(r3, v2)))))</code></pre>
-<h3 id="s332">308　This is made mainly of wood</h3>
+<h3 id="s333">308　This is made mainly of wood</h3>
 <pre tabindex="0"><code>bobe na lida mahi
 ((mahi lida) bobe)
 mahi°(λx1:e.(⟨lida°(x1)⟩), bobe°)
 ∃r1:e.(mahi(r1, λx1:e.(⟨∃r2:e.(lida(r2, x1))⟩), ιv1:e.(∃r3:e.(bobe(r3, v1)))))</code></pre>
-<h3 id="s333">309　This group consists of you and me</h3>
+<h3 id="s334">309　This group consists of you and me</h3>
 <pre tabindex="0"><code>bobe na mebu tife ni ni huko ni losa na wi sayo yu
 Restored groups · na na bobe na mebu tife ni ni huko ni losa na wi sayo yu ni
 (losa (huko ((tife mebu) bobe)) (sayo wi yu))
 Semantic input · (losa (huko ((tife mebu) bobe)) (mewe (sayo wi) (sayo yu)))
 ({x1 | mebu°(x1, bobe°)} = (singleton(wi°) ∪ singleton(yu°)))
 ({x1 | ∃r1:e.(mebu(r1, x1, ιv1:e.(∃r2:e.(bobe(r2, v1)))))} = (singleton(ιv2:e.(∃r3:e.(wi(r3, v2)))) ∪ singleton(ιv3:e.(∃r4:e.(yu(r4, v3))))))</code></pre>
-<h3 id="s334">310　At this level the unit consists of just the lamp and the battery</h3>
+<h3 id="s335">310　At this level the unit consists of just the lamp and the battery</h3>
 <pre tabindex="0"><code>bobe na suwi tife ni ni huko ni losa na na lilu gaya ni sayo na kube gaya
 Restored groups · na na bobe na suwi tife ni ni huko ni losa na na lilu gaya ni sayo na kube gaya ni ni
 (losa (huko ((tife suwi) bobe)) (sayo (gaya lilu) (gaya kube)))
 Semantic input · (losa (huko ((tife suwi) bobe)) (mewe (sayo (gaya lilu)) (sayo (gaya kube))))
 ({x1 | suwi°(x1, bobe°)} = (singleton(ιx2:e.(lilu°(x2))) ∪ singleton(ιx3:e.(kube°(x3)))))
 ({x1 | ∃r1:e.(suwi(r1, x1, ιv1:e.(∃r2:e.(bobe(r2, v1)))))} = (singleton(ιx2:e.(∃r3:e.(lilu(r3, x2)))) ∪ singleton(ιx3:e.(∃r4:e.(kube(r4, x3))))))</code></pre>
-<h3 id="s335">311　I read a book about you</h3>
+<h3 id="s336">311　I read a book about you</h3>
 <pre tabindex="0"><code>wi soma na buku beke na yu na topo tife
 (soma wi (beke buku ((tife topo) yu)))
 Semantic input · (soma wi (tomi (beke buku ((tife topo) yu))))
 ∃x1:e.(((buku°(x1) ∧ topo°(x1, yu°)) ∧ soma°(wi°, x1)))
 ∃x1:e.(((∃r1:e.(buku(r1, x1)) ∧ ∃r2:e.(topo(r2, x1, ιv1:e.(∃r3:e.(yu(r3, v1)))))) ∧ ∃r4:e.(soma(r4, ιv2:e.(∃r5:e.(wi(r5, v2))), x1))))</code></pre>
-<h3 id="s336">312　This concerns the claim that I am asleep and leaves it open</h3>
+<h3 id="s337">312　This concerns the claim that I am asleep and leaves it open</h3>
 <pre tabindex="0"><code>bobe topo na na wi biye ni kahe
 (topo bobe (kahe (biye wi)))
 topo°(bobe°, kahe°(⟨biye°(wi°)⟩))

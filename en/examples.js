@@ -172,6 +172,7 @@
   ["I intend to buy a vehicle","wi pedo na wi bowo tukendoye","Basics"],
   ["I am building a computer","wi hada mapunwe ni dofu","Basics"]
  ];
+ examples.blocks=[["Local labels · a cat in one block and a dog in the next","Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.","Discourse"]];
  examples.passages = [
   ["A farmer owns a donkey and feeds it","na fama liyu hoti ni dofi na dagi liyu hofu. hoti fibo hofu.","Discourse"],
   ["I see a cat. It is awake and happy.","wi poda na gatu liyu hoti ne hoti biye ni goko. hoti huho.","Discourse"],

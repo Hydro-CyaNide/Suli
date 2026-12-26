@@ -264,15 +264,29 @@
         const ctx=contexts[i];
         return {op:'act',sort:'a',kind:'assert',sorts:['p'],args:[ctx.actor,ctx.audience,x]};
       });
-      const {logic:box,referents}=resolve(node('dialogue',...utterances),limit(),meta);
+      const {logic:box,referents}=resolve(node('dialogue',...utterances),limit(),meta,options.layout);
       const {tree,turns,diagnostics}=speech.finish(box);
       if(units.length>1) return output('dialogue',tree,referents,{turns,diagnostics});
       const logic=type==='p'?tree.args[0].args[2]:tree.args[0];
       return output(type,logic,referents,{turns,diagnostics});
     }
     const mixed=complete&&units.some(u=>typeName(u.sig)==='a')&&units.length>1;
-    const raw = complete?values.reduce((a,b)=>node(mixed?'sequence':'and',a,b)):
-      quote(value,type,c);
+    const join=(a,b)=>node(mixed?'sequence':'and',a,b);
+    let raw;
+    if(!complete)raw=quote(value,type,c);
+    else if(!options.layout)raw=values.reduce(join);
+    else {
+      // Lower a closed block to the existing scope operator, preserving order.
+      const stack=[[]];
+      for(const x of options.layout){
+        if(x==='na')stack.push([]);
+        else if(x==='ni'){
+          const inner=stack.pop().reduce(join);
+          stack.at(-1).push(node('scope',inner));
+        }else stack.at(-1).push(values[x]);
+      }
+      raw=stack[0].reduce(join);
+    }
     const {logic,referents}=resolve(raw,limit(),meta);
     return output(mixed?'sequence':type,logic,referents);
   }
@@ -388,6 +402,13 @@
     }
   }
   const translate=(ast,dict,options={})=>interpret([ast],dict,!!options.fragment,options);
-  const discourse=(asts,dict,options={})=>interpret(asts,dict,false,options);
+  function discourse(asts,dict,options={}){
+    if(typeof asts==='string'){
+      const {lines,layout}=syntax.passage(asts);
+      return interpret(lines.map(syntax.parse),dict,false,{...options,layout});
+    }
+    if(options.layout)syntax.checkLayout(options.layout,asts.length);
+    return interpret(asts,dict,false,options);
+  }
   return {counting,elaborate,dictionary,unpack:dictionary.unpack,translate,discourse,render,signature,codes};
 });

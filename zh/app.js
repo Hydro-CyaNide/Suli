@@ -3,7 +3,7 @@
   const $ = id=>document.getElementById(id);
   const S = SuliSyntax, L = SuliLogic;
   let words = [...SuliWords],dict;
-  const examples = SuliExamples.concat(SuliExamples.passages,SuliExamples.speech,SuliExamples.daily);
+  const examples = SuliExamples.concat(SuliExamples.passages,SuliExamples.speech,SuliExamples.daily,SuliExamples.blocks);
   const firstSpeech=SuliExamples.length+SuliExamples.passages.length;
   function enableDialogue(){
     $('passage').checked=true;
@@ -63,7 +63,7 @@
     };
   }
   $('register').onclick=()=>{$('editor').open=!$('editor').open;};
-  const parts=text=>passage.checked?S.sentences(text):[text];
+  const parts=text=>passage.checked?S.passage(text):{lines:[text]};
   const source = $('source');
   const option = $('examples');
   function element(tag,text,cls='') {
@@ -127,8 +127,12 @@
     const definitions=new Map();
     const data = {source:text};
     try {
-      const sentences=parts(text),parsed=sentences.map(S.parseDetails);
-      for(const [i,s] of sentences.entries()) {
+      const {lines:sentences,layout}=parts(text),parsed=sentences.map(S.parseDetails);
+      if(layout)data.layout=layout;
+      const showEdge=x=>$('tokens').append(element('span',x==='na'?'段首 · na ne':'段尾 · ne ni','token particle'));
+      for(const i of layout||sentences.keys()) {
+        if(typeof i!=='number'){showEdge(i);continue;}
+        const s=sentences[i];
         const retro=new Set(parsed[i].brackets.prefix);
         if(passage.checked) $('tokens').append(element('b',String(i+1),'number'));
       for (const {text:w,kind,value,start} of S.tokenize(s)) {
@@ -169,12 +173,12 @@
       const semantic=asts.map(a=>L.elaborate(a,dict));
       if(semantic.some((a,i)=>S.tree(a)!==S.tree(asts[i])))data.semanticTree=semantic.map(S.tree);
       data.ast = passage.checked?asts:asts[0];
-      data.full = asts.map(a=>S.spell(a)).join('.\n');
-      data.oral = asts.map(a=>S.spell(a,false,'oral')).join('.\n');
+      data.full = S.spellPassage(asts,layout,'written','.\n');
+      data.oral = S.spellPassage(asts,layout,'oral','.\n');
       $('literal-tools').hidden=data.oral===data.full;
       asts.forEach((a,i)=>{if(i) $('tree').append(element('br',''));showTree(a);});
       $('complete').disabled = false;
-      Object.assign(data,passage.checked?L.discourse(asts,dict,{alternate:$('alternate').checked}):L.translate(data.ast,dict,{fragment:$('fragment').checked}));
+      Object.assign(data,passage.checked?L.discourse(asts,dict,{layout,alternate:$('alternate').checked}):L.translate(data.ast,dict,{fragment:$('fragment').checked}));
       showTurns(data);
       $('sort').textContent = data.type;
       const lifted=a=>a.kind==='apply'&&(a.pointwise||lifted(a.head)||a.args.some(lifted));
@@ -288,7 +292,8 @@
     if (e.key==='Enter' && !e.shiftKey && !e.isComposing) {e.preventDefault();update();}
   };
   function convert(mode) {
-    source.value=parts(source.value).map(s=>S.spell(S.parse(s),false,mode)).join('.\n');
+    const {lines,layout}=parts(source.value);
+    source.value=S.spellPassage(lines.map(S.parse),layout,mode,'.\n');
     update();
   }
   $('complete').onclick = $('written').onclick=()=>convert('written');

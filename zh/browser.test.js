@@ -46,6 +46,12 @@ test('离线页逐例切换、书面与口语回读、专题和检索',()=>{
  for(const [i,row] of rows.entries()){
    $('examples').value=String(i);$('examples').onchange();
    A.equal(result().formula,row.result.formula,row.source);
+   if(row.options.layout){
+     A.deepEqual(result().layout,row.options.layout);
+     A.equal($('literal-tools').hidden,false);
+     A.match(result().oral,/na ne .* ne ni/);
+     A.deepEqual(result().referents,{});
+   }
    if(!$('literal-tools').hidden){
      $('oral').click();A.equal(result().formula,row.result.formula);
      $('written').click();A.equal(result().formula,row.result.formula);

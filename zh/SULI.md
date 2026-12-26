@@ -28,7 +28,7 @@ hoti biye.                       它在睡觉。
 
 **记法**　w 为词形，id 为解释码或元语言标识符。φ、ψ 为命题，A、B 常为性质，H 为中心项，D 为实例描述。≔ 给出定义，≡ 表示释义等价，⇒ 表示构造步骤。逻辑式供阅读，登记时使用 §7 的输入语法。模板中的 X、Y、Z 对应展平后的前三项。绑定变量按 α 改名等价。
 
-内置实词 1561，普通 1227，特殊 334，解释码 334，例句与语篇 312。 可选词包不计入内置词表。
+内置实词 1561，普通 1227，特殊 334，解释码 334，例句与语篇 313。 可选词包不计入内置词表。
 
 ## 1　音系与词形
 
@@ -90,6 +90,8 @@ Pair    ::= Word Link Word
 2. na、ni、ne 各占一拍。遇 w 或 y 读一个短根，其他合法普通起首读两拍。若根末之后是 n 加辅音，继续读下一个根。若是 n 加元音，则回到新词界。
 3. 句法层把两个 Word 之间匹配的 i 或 u 还原为一个二项组。未配对的连接、连缀和错误选音均报错。
 4. 在名字、借词和引文外，语篇以 ne、句号、叹号或换行分句。ne 是可选的显式句界，与句号或口语中的长停顿等效，补齐所有未闭组，无逻辑连接义，不指定说者。相邻句界合并。普通单句接口允许句尾加 ne 和可选句号或叹号。独立感叹短式按上文先还原再分组。批处理按引文外的换行分记录。书面引文和已进入的界定引文允许包含句点及换行。
+
+**语篇段界**　在语篇中，独立的 `Na.` 开段，`Ni.` 收段。口语读 `na ne … ne ni`（连写 `nane … neni`），两端的 ne 都在段内一侧。普通句不能以 na 结束，也不能以 ni 起头，所以只在完整记号之间识别这两种组合，段外一侧可直接接前后句。段内各句仍按普通规则分开。两端必须成对，允许嵌套，不允许空段或省去一端。段界不占句中位置，不构成话轮。段内标签的范围见 §4.3。
 
 wipodayu → wi poda yu。wipodanagatutomineyubiye → wi poda na gatu tomi. yu biye.　ne 后开始新句，前句的 ni 自动补足。oNene 内的两个 ne 均属于名字。普通根、边界 n、组界和专用标记的选择均能在当前位置确定。原样口引需要可辨的独立界标。切分唯一性针对符合约定的输入，不保证漏音、换音后还能恢复原句。
 
@@ -377,6 +379,8 @@ gatuikayo lufu fisaifagi 逐猫计数，恰好三只猫各自吃了恰好两条�
 ### 4.3　消解算法
 
 设 V(n,Γ)=(F,X,Γ′)，F 为尚未闭合的测试，X 为按引入顺序排列的新变量。Cl(F,X)=∃X.F，W(n,Γ)=Cl(V(n,Γ))。未显式说明时新变量不向父节点导出。普通命题语篇最外层作 Cl。下列规则中的 fresh 变量不与现有变量冲突。
+
+对纯命题段，把段内各句按顺序合取为 P，再用下表的 `scope(P)`。进入时可读外层标签，不能覆盖仍可及的同名标签。退出时闭合段内新引入的变量，恢复原来的 Γ。段后可重新使用同一标签，这不要求两次所指相同或不同。对话中同样恢复标签表，保留话轮、承诺和问答记录。段界本身不会切换说者。
 
 ~~~text
 ref(k)       ↦ (Γ[k], [], Γ)                           未定义时报错
@@ -710,6 +714,7 @@ node cli.js --syntax --json "wi poda yu ni febi ni goko"
 node cli.js --empty --json "wi kupo yu bobe"
 node cli.js --strict --mod logic,math --full "na fagi sado kayo ni losa musa"
 node cli.js --strict --mod logic --discourse "wi poda na gatu liyu hoti ne hoti biye."
+node cli.js --strict --mod logic --discourse "nane wi poda na gatu liyu hoti ne hoti biye neni"
 node cli.js --dialogue --json "na na yu biye ni goko ni pepu. lewe."
 node cli.js --dict math-demo.json --mod math "fagi lapu kayo musa"
 node cli.js --empty --dict data/words.json --mod logic,math "ye tehu biye"
@@ -733,6 +738,8 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 ~~~
 
 `S.tokenize(source)`、`S.parse(source)`、`S.tree(ast)`、`S.spell(ast,nested=false,mode='written')`、`S.quoted(value)`、`S.spoken(value)`、`S.sentences(text)`、`S.records(text)`。独立感叹短式在 S.sentences 中保留末标点，在 S.tokenize 中还原为对应的长式。AST 的 start、end 是相对当前输入的 UTF-16 半开区间 [start,end)，起点从零计。单项组折叠后取子项范围。错误 offset 从零计，报错位置显示为 offset+1。规范写回按参数一、中心、其余参数排序，嵌套 apply 显式包 na…ni。比较改写前后的树时忽略偏移和原空白。
+
+可直接把原文交给 `L.discourse(text,d,options)`。只分析句法时用 `S.passage(text)`，返回不含段界的 lines，有段界时另附 layout，按顺序列出 na、ni 和从零开始的句子索引。对 lines 逐句调用 S.parse 得到 asts 后，将 layout 传给 `L.discourse(asts,d,{layout})` 或 `S.spellPassage(asts,layout,mode)`。S.sentences 只作一般分句。语篇 JSON 的 layout 与 ast 分开，段落最多嵌套 64 层。
 
 `L.signature(s)` 返回 flat 数组。`L.codes` 提供解释码及可用模板。`L.unpack(pack)` 展开词包。`L.dictionary(entries,{mods,strict})` 产生 Map，含 mods、strict、available，各记录有 entry、sig、enabled、instances、template、value。value 是可调用值，交换数据用词条本身。`L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` 用法如上。`L.counting(ast,d)` 只规整数词中心。`L.elaborate(ast,d)` 自底向上处理各组，按 fold 归并同组实参，给连续比较和共享主项分配参数位置，并根据登记签名补入存在量词和目标描述。网页与 CLI JSON 在分组变化时另列 semanticTree，展示该树的前缀表示。补入词取原参数末端的零宽位置，原文、口语和句法树不变。运行参数不改变原 AST。API 的 alternate 只分配角色，模组另由 d 明确启用。
 

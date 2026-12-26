@@ -46,10 +46,12 @@ function main(args) {
   for (const source of lines) {
     const result = {source};
     try {
-      const parsed=(joined?syntax.sentences(source):[source]).map(syntax.parseDetails);
+      const {lines,layout}=joined?syntax.passage(source):{lines:[source]};
+      if(layout)result.layout=layout;
+      const parsed=lines.map(syntax.parseDetails);
       const asts=parsed.map(p=>p.ast);
       if(parsed.some(p=>p.brackets.prefix.length||p.brackets.suffix.length))result.brackets=parsed.map(p=>p.brackets);
-      const spell=mode=>asts.map(a=>syntax.spell(a,false,mode)).join('. ')+(joined?'.':'');
+      const spell=mode=>syntax.spellPassage(asts,layout,mode)+(joined?'.':'');
       result.ast=joined?asts:asts[0];
       result.tree=asts.map(syntax.tree).join('\n');
       result.full=spell('written');
@@ -58,7 +60,7 @@ function main(args) {
         const trees=asts.map(a=>syntax.tree(logic.elaborate(a,dict)));
         if(trees.some((s,i)=>s!==syntax.tree(asts[i])))result.semanticTree=trees;
       }
-      if(logic) Object.assign(result,joined?logic.discourse(asts,dict,{alternate:flags.has('--dialogue')}):
+      if(logic) Object.assign(result,joined?logic.discourse(asts,dict,{layout,alternate:flags.has('--dialogue')}):
         logic.translate(asts[0],dict,{fragment:flags.has('--fragment')}));
     } catch (err) {
       result.error = err.message;

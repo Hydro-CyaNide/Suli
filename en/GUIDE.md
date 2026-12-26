@@ -184,6 +184,15 @@ ne marks the sentence boundary, with the same effect as a period. In spoken lang
 
 liyu introduces an individual that meets the condition, and marks it with hoti. The hoti in the next sentence refers to the same cat. If the first sentence is changed to gatu tomi, quantification still holds, but this mark is not left for the second sentence. The strict mode will point out that no binder is found. See specification §4 for more scope boundaries.
 
+**Reuse a label in a new block.** Choose Discourse in the parser and try these two blocks. In the first, hoti refers to the cat. In the second, it refers to the dog.
+
+~~~text
+Na. Wi poda na gatu liyu hoti. Hoti biye. Ni.
+Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.
+~~~
+
+I see a cat. It is asleep. I see a dog. It is running. Say `na ne` at the start and `ne ni` at the end. The first block can be spoken as `nane wi poda na gatu liyu hoti ne hoti biye neni`. To keep talking about the cat later, introduce it outside the block.
+
 There are six anaphora tags. First, say ho, followed by the initial consonants t, f, k, s, m, b of the previous one to six. Odd numbers end with i, and even numbers end with u. The tag only distinguishes the object, and can be used directly at any time with hosu. 
 
 | A | B | C | D | E | F |

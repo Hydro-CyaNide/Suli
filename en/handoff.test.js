@@ -55,10 +55,12 @@ for(const stem of ['usage','examples'])test('Recompute data/'+stem+'.jsonl trees
   if(stem==='usage')assert.deepEqual(byWord(rows).map(x=>x.word),byWord(recovered).map(x=>x.word));
   else {
     const ex=require('./examples');
-    assert.deepEqual(rows.map(x=>x.source),ex.concat(ex.passages,ex.speech,ex.daily).map(x=>x[1]));
+    assert.deepEqual(rows.map(x=>x.source),ex.concat(ex.passages,ex.speech,ex.daily,ex.blocks).map(x=>x[1]));
   }
   for(const row of rows){
-    const d=lookup.get(row.mods.join(',')),asts=S.sentences(row.source).map(S.parse);
+    const d=lookup.get(row.mods.join(',')),{lines,layout}=S.passage(row.source);
+    assert.deepEqual(layout,row.options.layout);
+    const asts=lines.map(S.parse);
     const actual=row.mode==='discourse'?L.discourse(asts,d,row.options):L.translate(asts[0],d,row.options);
     assert.deepEqual(asts,row.ast,row.source);
     assert.deepEqual(JSON.parse(JSON.stringify(actual)),row.result,row.source);

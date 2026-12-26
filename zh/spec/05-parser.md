@@ -10,6 +10,7 @@ node cli.js --syntax --json "wi poda yu ni febi ni goko"
 node cli.js --empty --json "wi kupo yu bobe"
 node cli.js --strict --mod logic,math --full "na fagi sado kayo ni losa musa"
 node cli.js --strict --mod logic --discourse "wi poda na gatu liyu hoti ne hoti biye."
+node cli.js --strict --mod logic --discourse "nane wi poda na gatu liyu hoti ne hoti biye neni"
 node cli.js --dialogue --json "na na yu biye ni goko ni pepu. lewe."
 node cli.js --dict math-demo.json --mod math "fagi lapu kayo musa"
 node cli.js --empty --dict data/words.json --mod logic,math "ye tehu biye"
@@ -33,6 +34,8 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 ~~~
 
 `S.tokenize(source)`、`S.parse(source)`、`S.tree(ast)`、`S.spell(ast,nested=false,mode='written')`、`S.quoted(value)`、`S.spoken(value)`、`S.sentences(text)`、`S.records(text)`。独立感叹短式在 S.sentences 中保留末标点，在 S.tokenize 中还原为对应的长式。AST 的 start、end 是相对当前输入的 UTF-16 半开区间 [start,end)，起点从零计。单项组折叠后取子项范围。错误 offset 从零计，报错位置显示为 offset+1。规范写回按参数一、中心、其余参数排序，嵌套 apply 显式包 na…ni。比较改写前后的树时忽略偏移和原空白。
+
+可直接把原文交给 `L.discourse(text,d,options)`。只分析句法时用 `S.passage(text)`，返回不含段界的 lines，有段界时另附 layout，按顺序列出 na、ni 和从零开始的句子索引。对 lines 逐句调用 S.parse 得到 asts 后，将 layout 传给 `L.discourse(asts,d,{layout})` 或 `S.spellPassage(asts,layout,mode)`。S.sentences 只作一般分句。语篇 JSON 的 layout 与 ast 分开，段落最多嵌套 64 层。
 
 `L.signature(s)` 返回 flat 数组。`L.codes` 提供解释码及可用模板。`L.unpack(pack)` 展开词包。`L.dictionary(entries,{mods,strict})` 产生 Map，含 mods、strict、available，各记录有 entry、sig、enabled、instances、template、value。value 是可调用值，交换数据用词条本身。`L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` 用法如上。`L.counting(ast,d)` 只规整数词中心。`L.elaborate(ast,d)` 自底向上处理各组，按 fold 归并同组实参，给连续比较和共享主项分配参数位置，并根据登记签名补入存在量词和目标描述。网页与 CLI JSON 在分组变化时另列 semanticTree，展示该树的前缀表示。补入词取原参数末端的零宽位置，原文、口语和句法树不变。运行参数不改变原 AST。API 的 alternate 只分配角色，模组另由 d 明确启用。
 

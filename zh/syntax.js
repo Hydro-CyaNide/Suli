@@ -256,12 +256,14 @@
     const s=[node.args[0],node.head,...node.args.slice(1)].map(x=>spell(x,true,mode)).join(' ');
     return nested?'na '+s+' ni':s;
   }
-  function split(text,byLine) {
+  function split(text,byLine,blocks=false) {
+    let previous;
     const out=[];
     let start=0;
     function push(i,next=i+1) {
       const part=text.slice(start,i).trim();
       if(part) out.push(part);
+      previous=undefined;
       start=next;
     }
     for(let i=0;i<text.length;) {
@@ -277,7 +279,16 @@
       if(space(text[i]) || (byLine && /[.。!！]/.test(text[i]))) {i++;continue;}
       try {
         const t=token(text,i,true);
-        if(!byLine&&t.kind==='boundary')push(i,t.end);
+        if(!byLine&&t.kind==='boundary'){
+          // No ordinary sentence can end in na. Keep literal tokens opaque.
+          if(blocks&&previous?.kind==='particle'&&previous.text==='na')
+            push(previous.start,previous.start);
+          push(i,t.end);
+        }else if(blocks&&previous?.kind==='boundary'&&t.kind==='particle'&&t.text==='ni'){
+          // Likewise ni cannot begin a sentence, even with left elision.
+          push(t.end,t.end);
+        }
+        previous=t;
         i=t.end;
       }
       catch(e) {
@@ -295,6 +306,42 @@
     if(!parts.length) fail('语篇没有句子',0);
     return parts;
   }
+  // A layout interleaves sentence indices and scope edges. Edges are not turns.
+  function checkLayout(layout,count) {
+    const starts=[];
+    let next=0;
+    for(const x of layout){
+      if(x==='na'){
+        if(starts.length>=64)throw new SyntaxError('语篇段落嵌套超过 64 层');
+        starts.push(next);
+      }else if(x==='ni'){
+        if(!starts.length)throw new SyntaxError('段尾 Ni 缺少对应的段首 Na');
+        if(starts.pop()===next)throw new SyntaxError('语篇段落不能为空');
+      }else if(x===next)next++;
+      else throw new SyntaxError('语篇句序错误');
+    }
+    if(starts.length)throw new SyntaxError('段首 Na 缺少对应的段尾 Ni');
+    if(next!==count||!next)throw new SyntaxError('语篇句数不符或缺少句子');
+  }
+  function passage(text) {
+    const lines=[],layout=[];
+    for(const s of split(text,false,true)){
+      if(/^(na|ni)$/i.test(s))layout.push(s.toLowerCase());
+      else {layout.push(lines.length);lines.push(s);}
+    }
+    checkLayout(layout,lines.length);
+    return layout.length===lines.length?{lines}:{lines,layout};
+  }
+  function spellPassage(asts,layout,mode='written',separator='. ') {
+    const words=asts.map(a=>spell(a,false,mode));
+    if(!layout)return words.join(separator);
+    checkLayout(layout,words.length);
+    if(mode==='written')return layout.map(i=>words[i]??(i==='na'?'Na':'Ni')).join(separator);
+    return layout.map((x,i)=>{
+      const before=i&&typeof x==='number'&&typeof layout[i-1]==='number'?'ne ':'';
+      return before+(words[x]??(x==='na'?'na ne':'ne ni'));
+    }).join(' ');
+  }
   const records=text=>split(text,true);
-  return {tokenize,parse,parseDetails,tree,spell,quoted,spoken,sentences,records,frameOf,isWord,short};
+  return {tokenize,parse,parseDetails,tree,spell,quoted,spoken,sentences,passage,checkLayout,spellPassage,records,frameOf,isWord,short};
 });

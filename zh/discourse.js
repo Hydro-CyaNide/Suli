@@ -3,7 +3,7 @@
 (function(root,build){
   if (typeof module==='object') module.exports=build;
   else root.SuliDiscourse=build;
-})(globalThis, function resolve(raw,remaining,meta) {
+})(globalThis, function resolve(raw,remaining,meta,layout) {
   'use strict';
   const {lookup,push}=meta;
   remaining??=Infinity;
@@ -40,7 +40,13 @@
           env=box.env;
           return {...turn,args:[...actors,n.args.length>1?box.test:close(box)]};
         }
-        const args=n.args.map(visitTurn);
+        // Restore only label accessibility. All turns stay in the same history.
+        const args=[],outer=[];
+        for(const x of layout||n.args.keys()){
+          if(x==='na')outer.push(env);
+          else if(x==='ni')env=outer.pop();
+          else args.push(visitTurn(n.args[x]));
+        }
         return isolated({op:'dialogue',bindings,args},env);
       }
       case 'scope':

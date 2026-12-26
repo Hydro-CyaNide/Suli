@@ -184,6 +184,15 @@ ne 标明句界，效果与句号相同。口语也可以用长停顿结束一�
 
 liyu 引入满足条件的个体，并用 hoti 标记它。下一句的 hoti 取回同一只猫。若第一句改用 gatu tomi，存在量化仍然成立，但没有给第二句留下这个标记。严格模式会指出找不到绑定者。更多作用域边界见规范 §4。
 
+**讲完一段，收回标签。** 在解析器里选“语篇”，试读下面两段。第一段的甲是猫，第二段的甲是狗。
+
+~~~text
+Na. Wi poda na gatu liyu hoti. Hoti biye. Ni.
+Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.
+~~~
+
+我看见一只猫。它在睡觉。我看见一条狗。它在跑。口语把段首读作 `na ne`，段尾读作 `ne ni`。例如第一段可连读为 `nane wi poda na gatu liyu hoti ne hoti biye neni`。如果后面还要接着说那只猫，就在段外引入它。
+
 回指标签有六个。先念 ho，接上一至六的首辅音 t、f、k、s、m、b，奇数收 i，偶数收 u。标签只区分对象，随时可以直接用丁 hosu。
 
 | 甲 | 乙 | 丙 | 丁 | 戊 | 己 |

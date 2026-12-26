@@ -127,7 +127,7 @@ function SuliEditor({$,L,S,refresh,example}) {
       const x=d.get(row.word).entry;
       const heading='登记有效　'+x.word+' · '+(x.type||'推断')+'　'+(d.get(row.word).template||x.symbol||x.op||'');
       if(!source) return message(heading);
-      const r=$('passage').checked?L.discourse(S.sentences(source).map(S.parse),d,{alternate:$('alternate').checked}):L.translate(S.parse(source),d,{alternate:$('alternate').checked});
+      const r=$('passage').checked?L.discourse(source,d,{alternate:$('alternate').checked}):L.translate(S.parse(source),d,{alternate:$('alternate').checked});
       message([heading,'当前输入　'+r.compact,...r.warnings,...(r.diagnostics||[])].join('\n'),!!r.warnings.length);
     } catch(e){ message(e.message,true); }
   };

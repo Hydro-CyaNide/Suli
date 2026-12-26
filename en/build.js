@@ -34,7 +34,7 @@ const block=(lang,s)=>'~~~'+lang+'\n'+s.trimEnd()+'\n~~~';
 const ordered=(a,b)=>a<b?-1:a>b?1:0;
 const sections=fs.readdirSync(at('spec')).filter(f=>/^\d+-.+\.md$/.test(f)).sort();
 const body=sections.map(f=>read('spec/'+f).trim());
-const allExamples=examples.concat(examples.passages,examples.speech,examples.daily);
+const allExamples=examples.concat(examples.passages,examples.speech,examples.daily,examples.blocks);
 const counts='Built-in words '+words.length+', ordinary '+plain.length+', special '+specials.length+', operator codes '+Object.keys(L.codes).length+', examples and discourses '+allExamples.length+'.';
 body[0]=body[0].replace('## 1　Sounds and word forms',counts+' Optional packages are excluded.\n\n## 1　Sounds and word forms');
 
@@ -119,8 +119,10 @@ emit('data/rules.json',pretty(rules));
 // are deliberately kept apart from input dictionaries.
 function run(source,mode,mods,alternate=false){
   const {d,loose}=dictionaries.get(mods.join(','));
-  const parsed=S.sentences(source).map(S.parseDetails),asts=parsed.map(p=>p.ast);
+  const {lines,layout}=S.passage(source);
+  const parsed=lines.map(S.parseDetails),asts=parsed.map(p=>p.ast);
   const options={alternate,fragment:mode==='fragment'};
+  if(layout)options.layout=layout;
   const interpret=dict=>mode==='discourse'?L.discourse(asts,dict,options):L.translate(asts[0],dict,options);
   assert.equal(mode==='discourse'||asts.length===1,true,source);
   let result,soft;try{result=interpret(d);soft=interpret(loose)}catch(err){throw Error(source+'  '+err.message)}
@@ -128,10 +130,13 @@ function run(source,mode,mods,alternate=false){
   assert.equal(result.formula,soft.formula,source);
   assert.deepEqual(result.diagnostics||[],[],source);
   const tree=asts.map(S.tree);
-  const spell=m=>asts.map(a=>S.spell(a,false,m)).join('. ');
+  const spell=m=>S.spellPassage(asts,layout,m);
   const written=spell('written'),oral=spell('oral');
-  for(const s of new Set([written,oral]))
-    assert.deepEqual(S.sentences(s).map(a=>S.tree(S.parse(a))),tree,source);
+  for(const s of new Set([written,oral])){
+    const round=S.passage(s);
+    assert.deepEqual(round.layout,layout,source);
+    assert.deepEqual(round.lines.map(a=>S.tree(S.parse(a))),tree,source);
+  }
   assert.equal(L.render(JSON.parse(JSON.stringify(result.logic)),false),result.formula);
   const brackets=parsed.map(p=>p.brackets);
   return {source,mode,mods,options,ast:asts,tree,...(brackets.some(b=>b.prefix.length||b.suffix.length)?{brackets}:{}),semanticTree:asts.map(a=>S.tree(L.elaborate(a,d))),written,oral,general:soft.general,result};

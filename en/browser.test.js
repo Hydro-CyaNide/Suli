@@ -46,6 +46,12 @@ test('Offline samples, transcription and search',()=>{
  for(const [i,row] of rows.entries()){
    $('examples').value=String(i);$('examples').onchange();
    A.equal(result().formula,row.result.formula,row.source);
+   if(row.options.layout){
+     A.deepEqual(result().layout,row.options.layout);
+     A.equal($('literal-tools').hidden,false);
+     A.match(result().oral,/na ne .* ne ni/);
+     A.deepEqual(result().referents,{});
+   }
    if(!$('literal-tools').hidden){
      $('oral').click();A.equal(result().formula,row.result.formula);
      $('written').click();A.equal(result().formula,row.result.formula);

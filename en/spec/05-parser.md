@@ -10,6 +10,7 @@ node cli.js --syntax --json "wi poda yu ni febi ni goko"
 node cli.js --empty --json "wi kupo yu bobe"
 node cli.js --strict --mod logic,math --full "na fagi sado kayo ni losa musa"
 node cli.js --strict --mod logic --discourse "wi poda na gatu liyu hoti ne hoti biye."
+node cli.js --strict --mod logic --discourse "nane wi poda na gatu liyu hoti ne hoti biye neni"
 node cli.js --dialogue --json "na na yu biye ni goko ni pepu. lewe."
 node cli.js --dict math-demo.json --mod math "fagi lapu kayo musa"
 node cli.js --empty --dict data/words.json --mod logic,math "ye tehu biye"
@@ -34,6 +35,8 @@ console.log(L.render(r.logic,false), r.turns[1].replyTo, L.render(r.turns[1].und
 
 `S.tokenize(source)`、`S.parse(source)`、`S.tree(ast)`、`S.spell(ast,nested=false,mode='written')`、`S.quoted(value)`、`S.spoken(value)`、`S.sentences(text)`、`S.records(text)`.
 Independent exclamation short forms retain terminal punctuation in S.sentences, which is restored to the corresponding long form in S.tokenize. The start and end of the AST are relative to the current input's UTF-16 half-open interval [start,end), with the start counted from zero. For a group of single items, the range of sub-items is taken after folding. The error offset is counted from zero, and the reported error position is displayed as offset+1. Standard rewriting sorts by parameter one, head, and other parameters. Nested apply explicitly wraps na…ni. When comparing trees before and after modification, offsets and original whitespace are ignored.
+
+Pass the full text to `L.discourse(text,d,options)`. For syntax alone, `S.passage(text)` returns lines without block markers and, for blocks, a layout of na, ni and zero-based sentence indices in order. Parse each line with S.parse and pass the layout to `L.discourse(asts,d,{layout})` or `S.spellPassage(asts,layout,mode)`. S.sentences only splits ordinary sentences. Discourse JSON keeps layout separate from ast. Blocks can nest up to 64 levels.
 
 `L.signature(s)` returns a flat array. `L.codes` provides operator codes and available templates. `L.unpack(pack)` expands a word package. `L.dictionary(entries,{mods,strict})` generates a Map containing mods, strict, and available. Each record has an entry, sig, enabled, instances, template, and value. The value is a callable value, and the entry itself is used for data exchange. `L.translate(ast,dict,options)`、`L.discourse(asts,dict,options)`、`L.render(logic,compact=false)` are used as described above. `L.counting(ast,d)` only counts integer word heads. `L.elaborate(ast,d)` processes groups from the inside out, folding registered groups and assigning slots for comparisons and shared subjects and inserting existential quantifiers and target descriptions according to declared signatures. For web and CLI JSON, a separate semanticTree is listed when grouping changes, displaying the prefix representation of this tree. Filled-in words take the zero-width position at the end of the original parameters. The original text, spoken form, and syntactic tree remain unchanged. Running parameters do not change the original AST. The API's alternate only assigns roles. The module is explicitly enabled by d.
 

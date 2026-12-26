@@ -220,6 +220,8 @@ When remembering from A to F, first say 'ho', then take the initial consonants t
 
 Let V(n,Γ)=(F,X,Γ′), where F is an unclosed test, and X is a new variable ordered by introduction. Cl(F,X)=∃X.F, and W(n,Γ)=Cl(V(n,Γ)). Unless explicitly stated, new variables do not propagate to the parent node. The outermost layer of a normal propositional discourse acts as Cl. The fresh variable in the following rules does not conflict with existing variables.
 
+For a block of propositions, conjoin its sentences in order as P and apply `scope(P)` below. Outer labels remain accessible and cannot be rebound inside the block. On exit, close new witnesses and restore the incoming Γ. A label can then be reused without implying identity or difference between the two referents. In dialogue, restore label access while preserving turns, commitments and replies. Block edges do not switch speakers.
+
 ~~~text
 ref(k)       ↦ (Γ[k], [], Γ)                           error if undefined
 mark(A,k,B)  ↦ and(introₖ(x,A(x)),B(x))                x fresh

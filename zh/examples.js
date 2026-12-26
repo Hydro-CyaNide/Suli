@@ -172,6 +172,7 @@
     ["我打算买车","wi pedo na wi bowo tukendoye","基础"],
     ["我正在造电脑","wi hada mapunwe ni dofu","基础"]
   ];
+  examples.blocks=[["段落 · 两段中的甲分别指猫和狗","Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.","语篇"]];
   examples.passages=[
  [
   "跨句 · 一名农夫有一头驴。他喂它。",
