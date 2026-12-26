@@ -70,7 +70,7 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 | act、reply | kind、sort=a、sorts、args=[说者,听者,…内容,可选显式目标]，可附 explicit、replyTo、pending |
 | manner、topic、focus、aside、history | 方式名 kind 加主行为、被标记项、[旁注,行为] 或带 query/local 的历史查询。可消解的历史查询替换成 name |
 | dialogue、sequence | 有序 args。dialogue 另有共享变量 bindings。sequence 不主张行为之间存在逻辑合取 |
-| intro、ref、weakEvery、scope、timeSome | 动态解释中间节点，按 §4.3 消解 |
+| intro、ref、weakEvery、scope 及 forward 标记 | 动态解释节点与正文接续标记，按 §4.3 消解 |
 
 简写只折叠局部实例、图关系输出和规定的记号。`∃r P(r,ā)` 在原子标有 instance 且 r 未在其余参数出现时显示 P°(ā)。共享实例的合取仍保留 r。`¬◇[B]¬P` 可显示为 □[B]P，通用、认识、规范、情境依据的简写标签依次为空、ᴱ、ᴰ、ᶜ。省略信息时以 logic 树为准。语篇承诺在 turns，不能只读 compact 判断回应的全部含义。
 
@@ -80,9 +80,10 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 | --- | --- |
 | 词法、引用、分组、写回 | syntax.js，保持独立 |
 | 词形、类型、释义、用例与助记 | lexicon.js、frames.js、mnemonics.js，普通词与特殊词使用同一入口 |
-| 类型、最简推断、实例、量化、组合、渲染 | semantics.js |
+| 类型、最简推断、实例、量化、组合、渲染 | terms.js · kernel.js · semantics.js |
+| 签名与实例槽由 terms.js 提供，kernel.js 负责通用组合。semantics.js 装配标准定义。评价维度、参照点与范围由数据声明，裸命题不自动定位现在。 | domains.js · tam.js |
 | 词包、模板编译、中缀、语境及拼写 | registry.js、infix.js、metalanguage.js |
-| 逻辑、数学、时间情态、言语行为、动态回指 | operators.js、tam.js、speech.js、discourse.js |
+| 逻辑、数学、时间情态、言语行为、动态回指 | operators.js、domains.js、tam.js、speech.js、discourse.js |
 | 例句和测试 | examples.js、各 *.test.js、context-fixtures.json、spec/reading.json |
 | 前端 | cli.js、index.html、style.css、app.js、editor.js |
 | 现行材料和生成 | spec/01…05 为正文，spec/native.json 为引擎操作释义，spec/levels.json 为词汇分层，分组以 lexicon.js 为准。build.js 生成 symbols.js（词典显示用的符号与简式）、spec/topics.json、合订本、分类词表、数据、例句和单文件网页 |

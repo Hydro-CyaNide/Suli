@@ -5,7 +5,16 @@
   else root.SuliRegistry=api=>build(api,root.SuliInfix);
 })(globalThis,function install(api,infix){
   'use strict';
-  const {syntax,rules,signature,curry,apply,quote,ordinary,report,meta,speech}=api;
+  const {syntax,rules,signature,curry,apply,quote,ordinary,adapters,embed,meta,speech,standard}=api;
+  const nuclear=new Set(standard.nuclear||[]);
+  // A modifier traverses only the nuclear scope, never the restriction.
+  function lift(sig,fn){
+    return curry(sig.length-1,(...xs)=>{
+      const body=xs.pop(), outer=apply(fn,xs);
+      const term=(c,k)=>outer(k?x=>local=>api.use(body(x),local,k):body)(c);
+      return Object.assign(term,{slot:'bound'});
+    });
+  }
   const shared=new Set(['eq','var','bind']);
   const moduleName=/^[a-z][a-z0-9_-]{0,39}$/;
   const same=(a,b)=>a.join('>')===b.join('>');
@@ -64,7 +73,7 @@
       if(defs.has(word)) throw Error('重复词 '+word);
       if(gloss!==undefined && typeof gloss!=='string') fail(word,'释义应为文本');
       if(raw.group!==undefined && typeof raw.group!=='string') fail(word,'分类应为文本');
-      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target','fold','chain'].includes(k)))
+      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target','fold','chain','nuclear'].includes(k)))
         fail(word,'词条中有未知字段');
       const special=Number(op!=='-')+Number(expand!==undefined)+Number(formula!==undefined)+Number(symbol!==undefined);
       if(special>1) fail(word,'op、expand、formula 和 symbol 只能选一种');
@@ -79,6 +88,8 @@
         available.add(mod);
       }
       const tree=formula!==undefined?parse(infix(formula)):expand===undefined?null:parse(expand);
+      if(raw.nuclear!==undefined&&(raw.nuclear!==true||!tree||sig.slice(-2).join('>')!=='N>p'))
+        fail(word,'nuclear 只能为 true，且须使用以 N>p 结尾的量词模板');
       const entry={...raw,...(sig?{type:normalized}:{}),...(mod?{mod}:{}),...(expand!==undefined?{expand:format(tree)}:{})};
       defs.set(word,{sig,entry,tree,special,op,mod});
     }
@@ -114,13 +125,14 @@
     // same compiler and dependency checks as user-defined lexical entries.
     function primitive(op,word) {
       const [type,fn]=rules[op], sig=signature(type);
-      if(typeof fn==='string') {
+      if(typeof fn==='string'||fn?.recipe) {
         const id='#'+op;
-        if(!defs.has(id)) defs.set(id,{sig,entry:{mod:rules[op][2]||'logic'},tree:parse(fn)});
-        return build(id);
+        if(!defs.has(id)) defs.set(id,{sig,entry:{mod:rules[op][2]||'logic'},tree:parse(fn.recipe||fn)});
+        const out=build(id);
+        return nuclear.has(op)?{...out,value:lift(sig,out.value)}:out;
       }
-      let value=fn;
-      if(op==='report'||op==='tell') value=report(word,sig);
+      let value=nuclear.has(op)?lift(sig,fn):fn;
+      if(adapters.has(op)) value=embed(op,word,sig);
       if(op==='var') value=Object.assign(c=>meta.lookup(c,word)||
         (active.has('math')&&!active.has('logic')?{op:'name',value:word,sort:'e'}:{op:'ref',label:word}),{key:word});
       return {sig,value,cost:1,instances:['modify','expose'].includes(op)?[0]:[]};
@@ -191,9 +203,9 @@
         value=curry(sig.length-1,(...xs)=>{
           const resultValue=result.run(xs);
           // Repeated substitution may duplicate a deeply nested argument.
-          const guarded=c=>{
+          const guarded=(c,k)=>{
             if(--c.budget.left<0) fail(word,'展开结果过大，请拆分表达式');
-            return resultValue(c);
+            return resultValue(c,k);
           };
           return Object.assign(guarded,resultValue);
         });
@@ -210,6 +222,7 @@
         value=fn.value;
         instances=fn.instances;
       } else value=ordinary(word,sig);
+      if(d.entry.nuclear)value=lift(sig,value);
       stack.delete(word);
       const result={sig,value,cost,instances};
       built.set(word,result);

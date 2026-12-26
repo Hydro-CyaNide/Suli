@@ -4,6 +4,8 @@
 
 [Interactive textbook](textbook/README.md) · [Textbook PDF](textbook/Suli-Story.pdf) · [Quick reference](cheatsheet.html) · [Quick reference PDF](cheatsheet.pdf)
 
+[Core semantics in four pages](core.html) · [Semantics PDF](Suli-core.pdf) · [Relative clauses and quantifiers](relative.html)
+
 ![Suli · Simple in Use, Logical in Interpretation](assets/Suli.png)
 
 Suli expresses daily statements, questions, narratives, and formal inferences using the same combination method. When reading a sentence, first find the second item of each **group**, and then pass the remaining items to it sequentially.

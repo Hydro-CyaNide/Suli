@@ -255,4 +255,16 @@ For further reading, try types and instances in §3 of the [specification](SULI.
 
 ## Laughter and Exclamations
 
-`Haha!` indicates laughter, and `Wi lafi.` means I laugh. Independent exclamations can also be written as `Ha!` (laughter), `A!` (surprise), `Ya!` (sudden realization), and `Wa!` (admiration). Short forms are followed immediately by a period or an exclamation mark. Compare `Wa!` and `Bobe wa.`, where the latter sentence states that it is a place. 
+`Haha!` indicates laughter, and `Wi lafi.` means I laugh. Independent exclamations can also be written as `Ha!` (laughter), `A!` (surprise), `Ya!` (sudden realization), and `Wa!` (admiration). Short forms are followed immediately by a period or an exclamation mark. Compare `Wa!` and `Bobe wa.`, where the latter sentence states that it is a place.
+
+## 9　The same person, the same book
+
+Wi podaibupu yu bobe. I see you and this person. The contraction podaibupu stands for na poda bupu ni and takes two or more objects. Yeutomi podaibupu wi yu. chooses one witness. Two different people seeing one of us each would not suffice.
+
+Leave the object of Wi soma open to get “what I read”. Buku beke wiusoma means “books I read”. For “books everyone read” use Buku fike somaitife yeutehu. Swap reader and book, then quantify over readers with yeutehu.
+
+Yeutehu na fibo fipe gatu balu. Everyone likes every cat they feed. Fix one person, collect the cats they feed, then ask whether they like each. Someone feeding none qualifies. To count cats both fed and liked use fibo bigu balu.
+
+Gatu mayu biye ni meba fudo kowa. Many cats sleep here. Place modifies each sleep and the count is of cats. To specify time, add an outer time word. Mifu goko ni malo. At some point yesterday it was not raining. Mifu malo ni goko. It never rained yesterday. A bare sentence leaves time to context.
+
+[Core semantics in four pages](core.html) · [Semantics PDF](Suli-core.pdf) · [Relative clauses and quantifiers](relative.html)

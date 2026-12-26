@@ -59,7 +59,7 @@ test('话语、作用域与词义固定参照',()=>{
  for(const x of [...require('./spec/reading.json'),...require('./context-fixtures.json')])
   A.equal(run(x.source,x.fragment??true).formula,x.formula,x.source);
  const levels=Object.values(require('./spec/levels.json'));
- A.deepEqual(Object.fromEntries(Object.entries(Object.groupBy(levels,x=>x)).map(([k,v])=>[k,v.length])),{基础:600,扩展:625,术语接口:2,特殊:333});
+ A.deepEqual(Object.fromEntries(Object.entries(Object.groupBy(levels,x=>x)).map(([k,v])=>[k,v.length])),{基础:600,扩展:625,术语接口:2,特殊:334});
 });
 
 test('扩展音节核与连续词界',()=>{

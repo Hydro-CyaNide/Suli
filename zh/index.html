@@ -72,6 +72,7 @@
         <label>模组<input id="mod" list="moduleNames" placeholder="logic、math、speech 或自定名称"></label><datalist id="moduleNames"></datalist>
         <label><span id="rulelabel">展开式</span><input id="rule" spellcheck="false" placeholder="mul($1,$1)"></label>
         <p class="hint" id="rulehint"></p>
+        <label id="scopeOption" hidden><input type="checkbox" id="nuclear"> 量词修饰进入主述（末项 N）</label>
         <label>多项用法<select id="multi"><option value="">普通应用</option><option value="fold">依次合并</option><option value="min">至少两项</option><option value="by">逐项转换后合并</option><option value="adjacent">相邻比较</option><option value="pairwise">两两比较</option></select></label><input id="combiner" hidden placeholder="合并词（如 mewe）" aria-label="合并词（如 mewe）">
         <details><summary>查可复用的解释码</summary><select id="codes" aria-label="可用解释码"></select><button type="button" id="fill">填入所选解释码</button></details>
       </div>
@@ -110,7 +111,8 @@
     <details><summary>09　数字</summary><p>0 至 9 依次读 lata、tame、fagi、kayo、sahu、musa、buwe、sumi、lugo、dulu。lali 拼接数字，bepa 放小数点。开启 math 可显示数值。</p><code>kayo bepa na lata lali musa　3.05</code></details>
     <details><summary>10　数学</summary><p>所有运算仍以第二项为中心。sado 加，tayu 减，guge 乘，sidi 除。sado、guge 可连续使用。tame seyu fagi dasi kayo 表示 1 ≤ 2 < 3。用组明确先后。U 是 e → e，sefi 构造函数，mobe 应用函数。</p><code>na fagi sado kayo ni losa musa</code></details>
     <details><summary>同一对象的多项性质</summary><p>把 beke 放在第二项。gatu beke kuma desu 把猫、黑、漂亮合成一个性质，ni 把它收作主语。两项时也可用 fupe。</p><code>gatu beke kuma desu ni lufu na fisa beke gelo tila</code></details>
-    <details><summary>多个动作</summary><p>bigu 让多个关系共用两端。若只有主语相同，用 bupu 后接一对对动词和宾语。下句说我吃苹果、喝水、读书。</p><code>wi bupu lufu mela puse wo soma buku</code></details>
+    <details><summary>多个动作</summary><p>bigu 让多个关系共用两端。若只有主语相同，用 bupu 后接一对对动词和宾语。下句说我吃苹果、喝水、读书。</p><code>wi bupu lufu mela puse wo soma buku</code><p>同一关系接两个以上宾语时用 R bupu 作中心。我看见你和这位。</p><code>Wi podaibupu yu bobe.</code></details>
+    <details><summary>关系从句和量化</summary><p>Buku beke wiusoma 表示我读的书。fike 用量词限定另一项。fipe 逐个检查相关对象。下句说每个人都喜欢自己喂养的每只猫。</p><code>Yeutehu na fibo fipe gatu balu.</code></details>
     <details><summary>性质和时间</summary><p>bopi mese 表示前总统。mese 只作用于此人的任职。连成 bopiumese 也能直接放进宾语位置。展开组合定义可查看性质修饰。</p><code>wi poda bopiumese</code></details>
     <details><summary>类型推断</summary><p>未登录词按本次出现的位置推断。每个普通实词都有隐含实例。下例的中心词 kupo 接三个实体，生成命题。取消简写可查看 r。</p><code>wi kupo yu bobe</code></details>
     <details><summary>原话与名称</summary><p>「 」内的文字作为一个实体，允许换行和嵌套。lume 报告原话。famo 取得名字所指，fusa 表示具有某名称，defo 另接语言。人名、地名和语言名都可这样处理。</p><code>oLuma pifi</code></details>
@@ -129,7 +131,7 @@
 </section>
 </main>
 <footer class="wrap"><span>Simple in Use, Logical in Interpretation</span><span>用之简，解之严</span></footer>
-<script src="syntax.js"></script><script src="operators.js"></script><script src="discourse.js"></script><script src="infix.js"></script><script src="metalanguage.js"></script><script src="registry.js"></script><script src="tam.js"></script><script src="speech.js"></script><script src="semantics.js"></script>
+<script src="syntax.js"></script><script src="operators.js"></script><script src="discourse.js"></script><script src="infix.js"></script><script src="metalanguage.js"></script><script src="registry.js"></script><script src="tam.js"></script><script src="speech.js"></script><script src="terms.js"></script><script src="domains.js"></script><script src="kernel.js"></script><script src="semantics.js"></script>
 <script src="symbols.js"></script><script src="mnemonics.js"></script><script src="lexicon.js"></script><script src="examples.js"></script><script src="editor.js"></script><script src="app.js"></script>
 
 </body></html>

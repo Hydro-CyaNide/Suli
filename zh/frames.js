@@ -188,6 +188,7 @@ const samples={
   "tife": "wi na poda tife ni yu",
   "sise": "bobe na mela sise",
   "fike": "na fama fike dofi na dagi tomi ni ni tehu mamo",
+  "fipe": "yeutehu na liya fipe fewe sata",
   "taso": "wi na ye taso pifi",
   "bewi": "wi na ye bewi pifi",
   "kahu": "wi na guhe kahu puti ni yu",

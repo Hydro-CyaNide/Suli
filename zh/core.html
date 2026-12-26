@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suli｜核心语义 · 四页速读</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#e9eff2;color:#20394b;font:11pt/1.54 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+section{background:white;width:210mm;min-height:296mm;margin:7mm auto;padding:15mm 17mm 12mm;display:flex;flex-direction:column;break-after:page;box-shadow:0 2px 20px #25476318}
+section:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#456984;font:9pt/1.5 'Microsoft YaHei',sans-serif;letter-spacing:.07em}
+header{padding-bottom:3mm;border-bottom:1px solid #a8bacb;margin-bottom:5mm}
+header b{font:bold 15pt Cambria;color:#164e81}
+footer{margin-top:auto;padding-top:5mm}footer span{border-top:1px solid #c7d7e3;flex:1;padding-top:2.5mm}footer span:last-child{text-align:right}
+h1,h2,b,strong{color:#103f6b}h1,h2{line-height:1.35;margin:0}
+h1{font-size:22pt;letter-spacing:.02em}h2{font-size:13pt;margin:4mm 0 1.2mm}
+p{margin:1mm 0}.lead{font-size:11.8pt;color:#2c6489;margin:2.5mm 0 3.5mm}
+i{font:normal 12pt 'Cambria Math',Cambria,serif;color:#193d63}code{font:11pt/1.52 Consolas,monospace;color:#005e71}em{font-style:normal;color:#347093}
+aside,.math{padding:2.7mm 4mm;margin:2.1mm 0;background:#eef5fb;border-left:3px solid #3275ab;break-inside:avoid}
+aside{background:#eff7f7;border-color:#418883}aside code{display:block;font-weight:bold}
+.math{font:12pt/1.65 'Cambria Math','Microsoft YaHei',serif;color:#123f6a}
+table{border-collapse:collapse;width:100%;font-size:10.5pt;margin:1.7mm 0}
+td,th{border-bottom:1px solid #d3e0e9;text-align:left;padding:1.3mm 2mm;vertical-align:top}th{background:#f0f5f9;color:#3d5c73;font-size:9.5pt}td:first-child{white-space:nowrap}small{font-size:9.8pt;color:#45647b}
+@media print{body{background:white}section{margin:0;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media screen and (max-width:810px){section{width:100%;min-height:auto;padding:6vw;margin:0 0 3vw}body,table{font-size:15px}td:first-child{white-space:normal}h1{font-size:24px}.math,code{overflow-wrap:anywhere}}
+nav{margin:1.5rem auto 0;padding:0 1rem;max-width:210mm;font-size:14px;text-align:right}a{color:#164e81}@media print{nav{display:none}}@media screen and (max-width:500px){section{overflow-wrap:anywhere}table{font-size:13px}td,th{padding:4px}i{font-size:1em}}
+</style>
+<body><nav><a href="../index.html?lang=zh">Suli</a>　·　<a href="specification.html">完整规范</a>　·　<a href="relative.html">关系从句与量化</a>　·　<a href="Suli-core.pdf">PDF</a></nav><section><header><b>（∴） Suli</b><span>素理语　/　核心语义</span></header><h1>从词组读出一个公式</h1>
+<p class="lead">认出谁在等参数，就能判断一句话还缺什么。</p>
+<aside><code>Wi mamo.　</code>我工作。这里没有指定哪一天，也没有说明工作地点。</aside>
+<h2>词的类型说明它还缺什么</h2>
+<p><i>e</i> 表示实体，包含人、事物和一次具体发生的事。<i>p</i> 表示命题，保留可供解释的公式。<i>a</i> 表示交际行为，如提问或请求。若 <i>f : α → β</i>，给它一个 <i>α</i> 就得到 <i>β</i>。箭头向右结合。</p>
+<table><tr><th>类型简写</th><th>怎样用</th><th>例词</th></tr>
+<tr><td><i>N = e → p</i></td><td>给一个对象，判断它是否满足性质</td><td><code>mamo</code> 工作</td></tr>
+<tr><td><i>R = e → e → p</i></td><td>依次给两个对象，判断关系是否成立</td><td><code>poda</code> 看见</td></tr>
+<tr><td><i>Q = N → p</i></td><td>给一个性质，对它作量化判断</td><td><code>gatuitomi</code> 至少一只猫</td></tr></table>
+<h2>每组只做一次排序</h2>
+<p><code>na … ni</code> 围成的组算一项。句首的 <code>na</code> 和句末的 <code>ni</code> 可以省略。单项组取该项。两项以上取第二项作中心，依次给它第一项、第三项、第四项……中心也可以是一组。</p>
+<div class="math">A H B C　↦　H(A)(B)(C)　　　 (λx. F(x))(u)　↦　F(u)</div>
+<p><i>λx</i> 留下一个待填位置。<code>wi</code> 指我，记作 <i>I</i>。于是 <code>Wi mamo.</code> 得到 <i>Work°(I) : p</i>，小圆圈的含义见下一页。<code>Wi poda</code> 得到 <i>λy. See°(I,y) : N</i>，即“我看见的”。缺着的宾语不会自动变成“某物”。</p>
+<h2>给了一个性质，中心却需要一个对象</h2>
+<p>若中心的剩余签名已知，且本组填完恰好得到 <i>p</i>，实体位置上的性质 <i>A</i> 先读作 <i>tomi(A)</i>。普通实体位置上的量词从左到右取辖域，先出现的在外层。</p>
+<div class="math">tomi(A) = λB. ∃x [A(x) ∧ B(x)]<br>Wi poda gatu.　↦　tomi(Cat°)(λx. See°(I,x))<br>　　　　　　　 ↦　∃x [Cat°(x) ∧ See°(I,x)]</div>
+<p>我看见了猫。可以有多只。若词典把该位置指定为描述目标，量词在描述里面解释，见第 4 页。中心本来就需要性质时，直接交给它这个性质。</p><footer><span>Suli　·　核心语义</span><span>类型与应用　 /　01　</span></footer></section><section><header><b>（∴） Suli</b><span>素理语　/　核心语义</span></header><h1>究竟是哪一次工作？</h1>
+<p class="lead">让速度和地点共用一个变量，就能说明两者说的是同一次工作。</p>
+<aside><code>Wi mamo ni fohi mabi ni meba fudo kowa.</code>我有一次在这里工作，做得很快。句首省去的两个 <code style="display:inline">na</code> 分别与两个 <code style="display:inline">ni</code> 配对。</aside>
+<h2>打开小圆圈</h2>
+<p>普通谓词填满明说的参数后，仍可用 <i>r : e</i> 指出使它成立的那次实例。先保留性质 <i>D</i>，断言时再把实例存在量化。动作、状态、性质和关系都按此读。</p>
+<div class="math">D = λr. Work(r,I)　　　　Work°(I) = ∃r D(r)</div>
+<p>这里的 <i>Work</i> 已经是底层关系。它不会再引入下一层实例。<i>r</i> 只回答“哪一次”，没有附带发话时间、地点或工具。</p>
+<h2>沿同一个变量加条件</h2>
+<table><tr><th>读到这里</th><th>保留的性质</th></tr>
+<tr><td><code>wi mamo</code></td><td><i>D₀ = λr. Work(r,I)</i></td></tr>
+<tr><td><code>… fohi mabi</code>　快</td><td><i>D₁ = λr. [D₀(r) ∧ Fast°(r)]</i></td></tr>
+<tr><td><code>… meba fudo kowa</code>　在这里</td><td><i>D₂ = λr. [D₁(r) ∧ At°(r,here)]</i></td></tr></table>
+<p><code>fohi</code> 加性质。<code>meba</code> 先把关系与给定对象凑成性质，再用同一步。句子在这里结束，得到 <i>∃r D₂(r)</i>。速度和地点各自的圆圈可以展开，共用的工作实例仍是 <i>r</i>。</p>
+<p>想象我在家做得快，在这里做得慢。此时“我有一次工作做得快”和“我有一次在这里工作”都成立，上面的 Suli 句却可能为假。分别量化后再合取会丢掉这一区别。</p>
+<h2>需要指着它说话时</h2>
+<p><code>gami</code> 把可直接取得的 <i>D</i> 交出来，类型就是 <i>N</i>。于是 <code>wi mamo ni gami</code> 表示“我的工作实例”。下一页会给其中一次取名。</p>
+<p>否定句和两个断言的合取没有共同指定的实例。量词可以允许修饰进入它的主述部分，例如每只猫各自在这里睡。整句仍然取不出一场大家共有的睡眠。</p>
+<small>普通值词用关系 G(r,v) 表示实例与输出。取值为 ιv.∃r G(r,v)，预设输出唯一。取实例则用 λr.∃v G(r,v)。两者可以不同。逻辑词按定义展开。</small><footer><span>Suli　·　核心语义</span><span>实例与修饰　 /　02　</span></footer></section><section><header><b>（∴） Suli</b><span>素理语　/　核心语义</span></header><h1>下一句还能指它吗？</h1>
+<p class="lead">给实例取一个临时名字，再决定这个名字能传多远。</p>
+<aside><code>Wi mamo ni gami ni liyu hoti ni mabi. Hoti fudo kowa.</code>我有一次工作做得很快。那次工作在这里。</aside>
+<p><code>liyu</code> 从前面的性质中引入一个对象，用 <code>hoti</code> 指它。第一句的两项条件记为 <i>F(r) = Work(r,I) ∧ Fast°(r)</i>，第二句记为 <i>H(r) = At°(r,here)</i>。</p>
+<h2>把尚可接续的公式写成两栏</h2>
+<p>在已有名字表 <i>Γ</i> 下，把陈述读成 <i>[X | φ]</i>。左栏依次记下新标签和对应的变量，右栏写条件。结束这段话时，用 <i>C</i> 给左栏变量加存在量词。空栏写作 <i>–</i>。</p>
+<div class="math">C([X | φ]) = ∃X φ　　　　C([– | φ]) = φ<br>第一句　[hoti ↦ r | F(r)]　　　接第二句　[hoti ↦ r | F(r) ∧ H(r)]</div>
+<p>整段闭合后，恰好得到第 2 页的公式。只说第 2 页那一句，听者知道有这样一次工作，但它没有占用 <code>hoti</code>。只有显式引入的标签才进入左栏。</p>
+<h2>从合取和否定推出条件句</h2>
+<p><b>合取</b>　若 <i>A</i> 给出 <i>[X | φ]</i>，在 <i>Γ</i> 加入 <i>X</i> 后解释 <i>B</i> 得 <i>[Y | ψ]</i>，则 <i>A ∧ B</i> 给出 <i>[X,Y | φ ∧ ψ]</i>。<code>sala</code> 和连续陈述都可以这样接。<b>否定</b>　<i>¬A</i> 给出 <i>[– | ¬C(A)]</i>。</p>
+<div class="math">A → B　≔　¬(A ∧ ¬B)<br>　　　　 ↦　[– | ¬∃X (φ ∧ ¬∃Y ψ)]　≡　[– | ∀X (φ → ∃Y ψ)]</div>
+<aside><code>Wi mamo ni gami ni liyu hoti ni mabi ni tufa na hoti fudo kowa.</code>我做得快的每一次工作都在这里。即使我从没工作过，这个条件句也成立。</aside>
+<p>右项可以用 <code>hoti</code>，条件句外却没有这个新标签。析取写成 <i>¬(¬A ∧ ¬B)</i>，左右各自闭合。双重否定恢复真值，不能恢复标签。所以改写公式时也要核对左栏。</p>
+<small>这里用 ∧、¬、∃、= 说明基本外延运算。保留原句结构，以上推导只用来解释真值和回指。<br>标签不能覆盖可及的同名标签。局部用 <code>tete</code> 给 λ 参数取名，优先查找局部名字，离开就复原。量词和否定里仍可读取外层已有的名字。所有新变量均须避开已有变量。</small><footer><span>Suli　·　核心语义</span><span>变量与辖域　 /　03　</span></footer></section><section><header><b>（∴） Suli</b><span>素理语　/　核心语义</span></header><h1>谁说的，什么时候成立？</h1>
+<p class="lead">先保留命题的结构，等到知道它用在哪里，再解释它。</p>
+<aside><code>oLuma sewi na fami mamo.</code>露玛说自己工作。我们断言露玛说过这句话，露玛的工作是否属实仍待判断。</aside>
+<h2>把公式当作内容交给另一个词</h2>
+<p>记 <i>⟨φ⟩</i> 为保留内部结构的内容。转述词为这次发言引入 <i>s</i>，临时把报告中的说者设为露玛。<code>fami</code> 读取这一位置。先在里面解释，再把内容交给外面的关系。</p>
+<div class="math">∃s Say(s, Luma, ⟨∃r Work(r,Luma)⟩)　　　 <small>省略报告帧的记号</small></div>
+<p>普通词接收命题时，取 <i>qₚ(P) = ⟨C(P)⟩</i>。实体与行为原样传入，函数按 <i>q(F) = λx. q(F(x))</i> 递归处理结果。内容里的新标签随内容闭合，外层变量仍可出现。</p>
+<p><code>Wi poda gatu.</code> 要求有实际看到的猫。<code>Wi kimi gatu.</code> 把“至少一只猫”封装成寻找的目标 <i>hefa(tomi(Cat°))</i>，无需外面先有猫。哪一个位置接收描述，由词条指定。</p>
+<h2>时间只在需要时出现</h2>
+<p>裸句沿用语境，不强加“现在”。<code>febi</code> 选择早于参照点 <i>T</i> 的时间 <i>t</i>，在这个临时参照点下读内部命题，并用 <i>@[t]</i> 表示“在 <i>t</i> 评价”。<code>Wi mamo ni febi.</code> 表示我过去工作过。</p>
+<div class="math">∃t [Time(t) ∧ Before(t,T) ∧ @[t](∃r Work(r,I))]</div>
+<p>用 <i>Y(t)</i> 表示“<i>t</i> 属于昨天”，用 <i>R</i> 表示下雨。交换两个词，就改变了否定的范围。</p>
+<table><tr><td><code>Mifu goko ni malo.</code></td><td><i>∃t [Y(t) ∧ @[t](¬R)]</i></td><td>昨天有时没下雨。</td></tr>
+<tr><td><code>Mifu malo ni goko.</code></td><td><i>¬∃t [Y(t) ∧ @[t]R]</i></td><td>昨天没下过雨。</td></tr></table>
+<h2>内核需要知道多少？</h2>
+<p>若 <i>P</i> 给出 <i>[X | φ]</i>，对外层操作 <i>F</i>，通常取 <i>[– | F(C(P))]</i>。若登记为允许接续，则取 <i>[X | F(φ)]</i>。事实过去 febi 允许接续，预测和可能性关闭内部标签。这种操作新引入的时间变量只在内部有效。</p>
+<p>因此通用组合只需处理类型、变量、辖域和内容。<i>@[t]</i> 的意义、何为进行中、谁有义务由各自的模型给出。请求和提问输出行为 <i>a</i>，由对话规则处理。</p><footer><span>Suli　·　核心语义</span><span>内容与语境　 /　04　</span></footer></section></body></html>

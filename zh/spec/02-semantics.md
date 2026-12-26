@@ -86,6 +86,12 @@ wi na poda bigu hufi ni yu 我看见你，也拥抱你
 
 **主项相同，宾语各异。** X bupu R₁ Y₁ R₂ Y₂ … 依次接一对或多对二元关系和宾语。对给定 x 形成 R₁(x,Y₁) ∧ R₂(x,Y₂) ∧ …。主项量词只作用一次，辖域覆盖整个合取。每个宾语的量化和目标描述只由自己的关系决定。yeufako bupu soma buku puse wo 表示恰有一个人既读书又喝水。各动作的实例独立。关系和宾语不能缺项。要在不同项中更换论元位置，可显式换位或用 tete 绑定。
 
+**同一主项重复使用同一关系。** 以整个 (R bupu) 为中心的 X (R bupu) Y₁ Y₂ … 至少接两个宾语。括号在句中写作 na … ni，也可按两词紧缩规则写成 podaibupu 等。关系只分析一次，每个宾语各配一次该关系。Wi podaibupu yu bobe. 等于 Wi bupu poda yu poda bobe. 若只有一个宾语，直接用 X R Y。若两个论元都相同而关系不同，用 bigu。共享参与者不合并实例，合取外不能提取共同的 r。
+
+**关系从句与关联量化。** 留下一个 e 位置得到 N。Buku beke wiusoma 指我读的书。要保留主项并量化另一项，用 A fike R Q = λx.[A(x) ∧ Q(λy.R(x,y))]。Buku fike somaitife yeutehu 指每个人都读过的书。先填三项关系的第一项，再用 tife 交换剩余两项，也可以留下中间位置。
+
+R fipe B S 的类型是 N，展开为 λx.∀y[(B(y) ∧ R(x,y)) → S(x,y)]。Yeutehu na fibo fipe gatu balu. 对每个人分别检查他喂的每只猫。没有喂猫的人也满足这个条件。对结果附加实例修饰时，修饰 S 的每次实例。若只要求每个喂猫者至少喜欢其中一只，用 Ye fike fibo na gatu liyu hoti ni ni mufo na balu tife hoti. Yeutehu na fibo bigu balu ni gatuifagi. 数同时满足两项关系的对象，每人恰好两只。全称与多数对限制域敏感，不能一概改成数交集。
+
 **运算与集合。** sado、guge、mewe、kimu 依次合并同组各项，分别表示加、乘、并集、交集。tame sado fagi kayo 表示 (1+2)+3。sayo 对每项先取单元素集再求并，tame sayo fagi kayo 表示 {1,2,3}。集合参数仍作一个元素，na tame sayo ni sayo fagi 表示 {{1},2}。空集用 lase。
 
 **连续比较。** losa、dasi、paso、seyu、piyo 依次比较相邻项。同一比较词只写一次，如 tame dasi fagi kayo 表示 1 < 2 < 3。混用时每一段都写出比较词，如 tame seyu fagi dasi kayo 表示 1 ≤ 2 < 3。teyo 单独使用，比较所有 i < j 的位置对，因此 tame teyo fagi tame 为假。每个量化项按出现顺序提升一次，中间项在两次比较中取同一对象。解析器构造逻辑式，真值由模型决定。
@@ -150,10 +156,10 @@ b=e 或 a  G_w(r,v)≔ w(r,ā,v)
 modify(D,B)         ≔ λr.[D(r) ∧ B(r)]      使用为命题时 Close
 relate(D,H,z)       ≔ modify(D,λr.H(r,z))
 expose(D)           ≔ λx.D(x)                x:e
-modify(Q(A)(B),F)   ≔ Q(A)(λx.modify(B(x),F))    有 mapBody 时
+modify(Q(A)(B),F)   ≔ Q(A)(λx.modify(B(x),F))    量词开放主述时
 ~~~
 
-`fohi`、`meba`、`gami` 分别对应这三个接口。对可提供 asInstance 的普通 e 值，仅当目标 p 槽声明为实例槽时可使用 D_out。模板编译会把直接槽传递给 modify 或 expose 的位置标记为实例槽。一般的 e 不能提升为 p。展开为数码的词没有普通实例接口。对 a 没有这项自动转换。
+`fohi`、`meba`、`gami` 分别对应这三个接口。对带局部实例槽的普通 e 值，仅当目标 p 槽声明为实例槽时可使用 D_out。模板编译会把直接槽传递给 modify 或 expose 的位置标记为实例槽。一般的 e 不能提升为 p。展开为数码的词没有普通实例接口。对 a 没有这项自动转换。
 
 ~~~text
 na na wi koti bobe ni meba fubu belo ni meba fudo kowa
@@ -161,7 +167,9 @@ na na wi koti bobe ni meba fubu belo ni meba fudo kowa
 fubu°(r,z) ≡ ∃s fubu(s,r,z)
 ~~~
 
-同一 r 可重复附加任意关系。fupe、beke 合取的性质只共享核心对象。普通合取、否定、模态、等式、已经闭合的复杂命题没有单一实例。modify 可穿过实现了 mapBody 的量词进入主述，限制域不变。expose 需要直接可取的 describe，计数事件时在量词内部先提取。with、outer 在可能时保留 describe、asInstance 与 mapBody，外加修饰的解释语境仍是外层。要谈命题、性质或关系本身，用相应概念词。要谈一次施为发生，用 §6 的报告关系。
+实例槽有两种。局部槽 local 可以反复修饰并用 gami 提取。量词的 bound 槽把修饰传给主述的每个实例，限制域不变，整句不能提取一个共同实例。需要计数事件时先在量词内部提取。with 和 outer 保留可用的槽，外加修饰仍在外层语境解释。fupe 和 beke 只共享对象。普通合取、否定、模态与等式都没有单一实例。要谈命题、性质或关系本身，用相应概念词。一次施为用 §6 的报告关系。
+
+tehu、mufo、tomi、fako、sole、fuyu、leye、fida、sowa、gile、foke、liyu、silo、mayu、lisi、dela 和 guwa 均按主述规则传递修饰。Gatu mayu biye ni meba fudo kowa. 数的是在这里睡觉的猫。dela 和 guwa 将主述用于所选群体，是否逐个分配由 kitu 等决定。只有签名以 N>p 结尾不足以认定为量词。
 
 ## 4　逻辑、量化、绑定与动态语义
 
@@ -222,9 +230,8 @@ if(L,R)      ↦ (∀X.(F→W(R,Γ₁)), [], Γ)                 (F,X,Γ₁)=V(L
 weakEvery(x,A,B)
              ↦ (∀x.((∃X.F) → ∃X.(F∧W(B,Γ₁))), [], Γ)  (F,X,Γ₁)=V(A,Γ)
 scope(P)     ↦ (W(P,Γ), [], Γ)
-at(t,P)      ↦ (@[W(t,Γ)](F), X, Γ₁)                   (F,X,Γ₁)=V(P,Γ)
-presuppose(B,P) ↦ (PRE[W(B,Γ)](F), X, Γ₁)              同上
-timeSome(t,G,P) ↦ (∃t.(W(G,Γ)∧F), X, Γ₁)               同上
+F(u,P) [forward] ↦ (F(W(u,Γ),φ), X, Γ₁)                (φ,X,Γ₁)=V(P,Γ)
+例　@[t]、PRE[B] 与存在范围的绑定层和条件层只转交正文中的新标签
 其他节点 op(n₁,…,nₖ) ↦ (op(W(n₁,Γ),…,W(nₖ,Γ)), [], Γ)
 ~~~
 

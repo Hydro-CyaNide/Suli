@@ -1,0 +1,872 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suli · 从一句话到一类事物</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f8fb;color:#153855;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:1090px;margin:auto;padding:30px}
+header,nav,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{color:#42698c;border-bottom:1px solid #c1d4e5;padding-bottom:13px;font-size:14px}header strong{font:bold 26px Georgia;color:#114876}
+h1{font-size:29px;margin:22px 0 4px}h2{font-size:20px;margin:0 0 8px}p{margin:0 0 13px;color:#425f77}nav{justify-content:start;margin:20px 0 24px;gap:6px}
+button,select{cursor:pointer;font:inherit;background:white;border:1px solid #c2d6e5;color:#164670;border-radius:9px;padding:7px 14px;font-size:15px}
+button[aria-pressed=true]{background:#144d82;color:#fff;border-color:#144d82}button:hover,select:hover{border-color:#1b719d}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #41a6b0;outline-offset:2px}
+.box{background:white;border:1px solid #d7e3ed;border-radius:14px;padding:21px;min-width:0}section{margin:16px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}code{font:17px/1.68 Consolas,monospace;color:#0a5571;overflow-wrap:anywhere}.phrase{margin:12px 0 8px;font-size:18px;display:block}.meta,small,footer{font-size:13px;color:#52718c}
+details{margin-top:10px;border-top:1px solid #e0eaf2;padding-top:8px;color:#42678c}summary{cursor:pointer;font-size:14px}pre{font:16px/1.7 'Cambria Math',serif;white-space:pre-wrap;overflow-wrap:anywhere}
+aside{border-left:3px solid #208787;background:#e5f4f4;color:#14595f;padding:14px 18px;margin:15px 0}
+.steps button{border:none;border-bottom:1px solid #e2ebf1;border-radius:0;display:grid;grid-template-columns:32px 1fr .5fr 2fr;width:100%;gap:8px;align-items:center;text-align:left;padding:7px 10px}.steps button:last-child{border:none}.steps button[aria-pressed=true]{background:#e5f1fb;color:#144d82;border-radius:6px}.steps button:hover{background:#f0f8fe}.steps span{font-size:14px}.steps code{font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}b{color:#124979}
+table{border-collapse:collapse;text-align:center;width:100%;table-layout:fixed;margin-top:15px}td,th{border-bottom:1px solid #e3ebf0;padding:5px}th{font-size:14px;background:#f3f7fb}td label{display:block;cursor:pointer}input{width:19px;height:19px;cursor:pointer;accent-color:#15767d;vertical-align:middle}
+.pill{padding:3px 11px;background:#e1f2ed;color:#0a645b;border-radius:6px;font-weight:bold}.no{background:#faede5;color:#8c3c21}.result{font-size:15px;margin:10px 0;color:#355170}
+footer{margin-top:25px;border-top:1px solid #d6e4ed;padding-top:12px}
+@media(max-width:720px){main{padding:17px}h1{font-size:23px}.grid{grid-template-columns:1fr}.box{padding:14px}.steps button{grid-template-columns:18px 1fr 20px 1.5fr;gap:5px;padding:8px 2px}.steps span{font-size:13px}.steps code{font-size:14px}nav button{padding:6px 10px}td,th{font-size:13px;padding:3px}header strong{font-size:21px}.phrase{font-size:16px}}
+</style></head><body><main>
+<header><a style="text-decoration:none" href="../index.html?lang=zh"><strong>（∴） Suli</strong></a><a style="color:inherit" href="core.html">核心语义 · 四页</a><span>关系从句与量化</span></header>
+<h1>一句话里，究竟在数什么？</h1><p>从“我昨天看见的那个人给我的书”开始，试着换一个量词，或改一改故事里发生的事。</p>
+<nav id="nav"></nav><div id="panel"></div><p>简式　<code>Yeutehu na fibo fipe gatu balu.</code> 每个人都喜欢自己喂养的每只猫。没喂猫的人也满足这个条件。</p>
+<footer>例句使用 logic 和 math。Suli 句子和公式为预先核对的固定示例，勾选框改变的是小模型中的事实。N 为性质，R 为二元关系，e 为实体，p 为命题。</footer>
+</main><script>
+const entries={
+ "step0": {
+  "s": "Wi poda",
+  "n": 3,
+  "type": "N",
+  "formula": "λx1:e.(⟨poda°(wi°, x1)⟩)",
+  "refs": {},
+  "tree": [
+   "(poda wi)"
+  ]
+ },
+ "step1": {
+  "s": "Wi poda ni malo",
+  "n": 6,
+  "type": "N",
+  "formula": "λx1:e.(⟨∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x1))))⟩)",
+  "refs": {},
+  "tree": [
+   "(malo (poda wi))"
+  ]
+ },
+ "step2": {
+  "s": "Wi poda ni malo ni beke ye",
+  "n": 10,
+  "type": "N",
+  "formula": "λx1:e.(⟨(∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x1)))) ∧ ye°(x1))⟩)",
+  "refs": {},
+  "tree": [
+   "(beke (malo (poda wi)) ye)"
+  ]
+ },
+ "step3": {
+  "s": "Wi poda ni malo ni beke ye ni gaya",
+  "n": 13,
+  "type": "e",
+  "formula": "ιx1:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x1)))) ∧ ye°(x1)))",
+  "refs": {},
+  "tree": [
+   "(gaya (beke (malo (poda wi)) ye))"
+  ]
+ },
+ "step4": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati",
+  "n": 16,
+  "type": "R",
+  "formula": "λx1:e.(λx2:e.(⟨dati°(ιx3:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x3)))) ∧ ye°(x3))), x1, x2)⟩))",
+  "refs": {},
+  "tree": [
+   "(dati (gaya (beke (malo (poda wi)) ye)))"
+  ]
+ },
+ "step5": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi",
+  "n": 20,
+  "type": "N",
+  "formula": "λx1:e.(⟨dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°)⟩)",
+  "refs": {},
+  "tree": [
+   "(tife (dati (gaya (beke (malo (poda wi)) ye))) wi)"
+  ]
+ },
+ "step6": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku",
+  "n": 25,
+  "type": "N",
+  "formula": "λx1:e.(⟨(dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1))⟩)",
+  "refs": {},
+  "tree": [
+   "(beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku)"
+  ]
+ },
+ "book": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku.",
+  "n": 25,
+  "type": "N",
+  "formula": "λx1:e.(⟨(dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1))⟩)",
+  "refs": {},
+  "tree": [
+   "(beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku)"
+  ]
+ },
+ "read": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni wiusoma.",
+  "n": 30,
+  "type": "p",
+  "formula": "∃x1:e.(((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1)) ∧ soma°(wi°, x1)))",
+  "refs": {},
+  "tree": [
+   "((soma wi) (beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku))"
+  ]
+ },
+ "allRead": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni tehu wiusoma.",
+  "n": 32,
+  "type": "p",
+  "formula": "∀x1:e.(((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1)) → soma°(wi°, x1)))",
+  "refs": {},
+  "tree": [
+   "(tehu (beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku) (soma wi))"
+  ]
+ },
+ "someRead": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni tomi wiusoma.",
+  "n": 32,
+  "type": "p",
+  "formula": "∃x1:e.(((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1)) ∧ soma°(wi°, x1)))",
+  "refs": {},
+  "tree": [
+   "(tomi (beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku) (soma wi))"
+  ]
+ },
+ "noRead": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni sole wiusoma.",
+  "n": 32,
+  "type": "p",
+  "formula": "¬(∃x1:e.(((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1)) ∧ soma°(wi°, x1))))",
+  "refs": {},
+  "tree": [
+   "(sole (beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku) (soma wi))"
+  ]
+ },
+ "mostRead": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni fuyu wiusoma.",
+  "n": 32,
+  "type": "p",
+  "formula": "(card({x1 | ((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1)) ∧ soma°(wi°, x1))}) > card({x3 | ((dati°(ιx4:e.((∃t2:e.(((IsTime(t2) ∧ In(t2, DayBefore(S))) ∧ @[t2](poda°(wi°, x4)))) ∧ ye°(x4))), x3, wi°) ∧ buku°(x3)) ∧ ¬(soma°(wi°, x3)))}))",
+  "refs": {},
+  "tree": [
+   "(fuyu (beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku) (soma wi))"
+  ]
+ },
+ "twoRead": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni fagi wiusoma.",
+  "n": 32,
+  "type": "p",
+  "formula": "(card({x1 | ((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1)) ∧ soma°(wi°, x1))}) = 2)",
+  "refs": {},
+  "tree": [
+   "(fagi (beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku) (soma wi))"
+  ]
+ },
+ "minRead": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni fida fagi wiusoma.",
+  "n": 34,
+  "type": "p",
+  "formula": "(card({x1 | ((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1)) ∧ soma°(wi°, x1))}) ≥ 2)",
+  "refs": {},
+  "tree": [
+   "(fida (beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku) fagi (soma wi))"
+  ]
+ },
+ "theRead": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni gaya ni wiusoma.",
+  "n": 33,
+  "type": "p",
+  "formula": "soma°(wi°, ιx1:e.((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1))))",
+  "refs": {},
+  "tree": [
+   "((soma wi) (gaya (beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku)))"
+  ]
+ },
+ "refRead": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni liyu hoti ni wiusoma. Wi balu hoti.",
+  "n": 40,
+  "type": "p",
+  "formula": "∃x1:e.((((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1)) ∧ soma°(wi°, x1)) ∧ balu°(wi°, x1)))",
+  "refs": {
+   "hoti": "x1"
+  },
+  "tree": [
+   "((soma wi) (liyu (beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku) hoti))",
+   "(balu wi hoti)"
+  ]
+ },
+ "gift": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku sofa.",
+  "n": 27,
+  "type": "N",
+  "formula": "λx1:e.(⟨((dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°) ∧ buku°(x1)) ∧ sofa°(x1))⟩)",
+  "refs": {},
+  "tree": [
+   "(beke (tife (dati (gaya (beke (malo (poda wi)) ye))) wi) buku sofa)"
+  ]
+ },
+ "shortRead": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati na buku beke wiusoma ni wi.",
+  "n": 27,
+  "type": "p",
+  "formula": "∃x1:e.(((buku°(x1) ∧ soma°(wi°, x1)) ∧ dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°)))",
+  "refs": {},
+  "tree": [
+   "(dati (gaya (beke (malo (poda wi)) ye)) (beke buku (soma wi)) wi)"
+  ]
+ },
+ "shortTwo": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati na na buku beke wiusoma ni fagi ni wi.",
+  "n": 31,
+  "type": "p",
+  "formula": "(card({x1 | ((buku°(x1) ∧ soma°(wi°, x1)) ∧ dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°))}) = 2)",
+  "refs": {},
+  "tree": [
+   "(dati (gaya (beke (malo (poda wi)) ye)) (fagi (beke buku (soma wi))) wi)"
+  ]
+ },
+ "swappedAll": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati na na buku beke wiusoma ni tehu ni wi.",
+  "n": 31,
+  "type": "p",
+  "formula": "∀x1:e.(((buku°(x1) ∧ soma°(wi°, x1)) → dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°)))",
+  "refs": {},
+  "tree": [
+   "(dati (gaya (beke (malo (poda wi)) ye)) (tehu (beke buku (soma wi))) wi)"
+  ]
+ },
+ "swappedMost": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati na na buku beke wiusoma ni fuyu ni wi.",
+  "n": 31,
+  "type": "p",
+  "formula": "(card({x1 | ((buku°(x1) ∧ soma°(wi°, x1)) ∧ dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°))}) > card({x3 | ((buku°(x3) ∧ soma°(wi°, x3)) ∧ ¬(dati°(ιx4:e.((∃t2:e.(((IsTime(t2) ∧ In(t2, DayBefore(S))) ∧ @[t2](poda°(wi°, x4)))) ∧ ye°(x4))), x3, wi°)))}))",
+  "refs": {},
+  "tree": [
+   "(dati (gaya (beke (malo (poda wi)) ye)) (fuyu (beke buku (soma wi))) wi)"
+  ]
+ },
+ "discourse": {
+  "s": "Wi poda ni malo ni beke ye ni gaya ni dati na buku liyu hoti ni wi. Wi soma hoti.",
+  "n": 30,
+  "type": "p",
+  "formula": "∃x1:e.(((buku°(x1) ∧ dati°(ιx2:e.((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))) ∧ ye°(x2))), x1, wi°)) ∧ soma°(wi°, x1)))",
+  "refs": {
+   "hoti": "x1"
+  },
+  "tree": [
+   "(dati (gaya (beke (malo (poda wi)) ye)) (liyu buku hoti) wi)",
+   "(soma wi hoti)"
+  ]
+ },
+ "discourse2": {
+  "s": "Wi poda na ye liyu hoti ni ni malo. Hoti dati na buku liyu hofu ni wi. Wi soma hofu.",
+  "n": 31,
+  "type": "p",
+  "formula": "∃x1:e.(∃x2:e.(((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1]((ye°(x1) ∧ poda°(wi°, x1))))) ∧ (buku°(x2) ∧ dati°(x1, x2, wi°))) ∧ soma°(wi°, x2))))",
+  "refs": {
+   "hoti": "x1",
+   "hofu": "x2"
+  },
+  "tree": [
+   "(malo (poda wi (liyu ye hoti)))",
+   "(dati hoti (liyu buku hofu) wi)",
+   "(soma wi hofu)"
+  ]
+ },
+ "nested": {
+  "s": "Buku beke na wi na na na na ye beke na wiupoda malo ni ni gaya ni dati ni tife.",
+  "n": 30,
+  "type": "N",
+  "formula": "λx1:e.(⟨(buku°(x1) ∧ dati°(ιx2:e.((ye°(x2) ∧ ∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x2)))))), x1, wi°))⟩)",
+  "refs": {},
+  "tree": [
+   "(beke buku ((tife (dati (gaya (beke ye (malo (poda wi)))))) wi))"
+  ]
+ },
+ "simple": {
+  "s": "Buku beke wiusoma.",
+  "n": 8,
+  "type": "N",
+  "formula": "λx1:e.(⟨(buku°(x1) ∧ soma°(wi°, x1))⟩)",
+  "refs": {},
+  "tree": [
+   "(beke buku (soma wi))"
+  ]
+ },
+ "subject": {
+  "s": "Poda tife wi ni beke ye.",
+  "n": 9,
+  "type": "N",
+  "formula": "λx1:e.(⟨(poda°(x1, wi°) ∧ ye°(x1))⟩)",
+  "refs": {},
+  "tree": [
+   "(beke (tife poda wi) ye)"
+  ]
+ },
+ "twoBooks": {
+  "s": "Ye fike soma bukuifagi.",
+  "n": 10,
+  "type": "N",
+  "formula": "λx1:e.(⟨(ye°(x1) ∧ (card({x2 | (buku°(x2) ∧ soma°(x1, x2))}) = 2))⟩)",
+  "refs": {},
+  "tree": [
+   "(fike ye soma (fagi buku))"
+  ]
+ },
+ "commonBooks": {
+  "s": "Buku fike somaitife yeutehu.",
+  "n": 13,
+  "type": "N",
+  "formula": "λx1:e.(⟨(buku°(x1) ∧ ∀x2:e.((ye°(x2) → soma°(x2, x1))))⟩)",
+  "refs": {},
+  "tree": [
+   "(fike buku (tife soma) (tehu ye))"
+  ]
+ },
+ "eachTwo": {
+  "s": "Yeutehu soma bukuifagi.",
+  "n": 11,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | (buku°(x2) ∧ soma°(x1, x2))}) = 2)))",
+  "refs": {},
+  "tree": [
+   "(soma (tehu ye) (fagi buku))"
+  ]
+ },
+ "sharedTwo": {
+  "s": "Bukuifagi somaitife yeutehu.",
+  "n": 14,
+  "type": "p",
+  "formula": "(card({x1 | (buku°(x1) ∧ ∀x2:e.((ye°(x2) → soma°(x2, x1))))}) = 2)",
+  "refs": {},
+  "tree": [
+   "((tife soma) (fagi buku) (tehu ye))"
+  ]
+ },
+ "sameTwo": {
+  "s": "Buku fike somaitife yeutehu ni fagi wiubalu.",
+  "n": 20,
+  "type": "p",
+  "formula": "(card({x1 | ((buku°(x1) ∧ ∀x2:e.((ye°(x2) → soma°(x2, x1)))) ∧ balu°(wi°, x1))}) = 2)",
+  "refs": {},
+  "tree": [
+   "(fagi (fike buku (tife soma) (tehu ye)) (balu wi))"
+  ]
+ },
+ "together": {
+  "s": "Ye fike soma bukuifagi ni balu wi.",
+  "n": 14,
+  "type": "p",
+  "formula": "∃x1:e.(((ye°(x1) ∧ (card({x2 | (buku°(x2) ∧ soma°(x1, x2))}) = 2)) ∧ balu°(x1, wi°)))",
+  "refs": {},
+  "tree": [
+   "(balu (fike ye soma (fagi buku)) wi)"
+  ]
+ },
+ "general": {
+  "s": "Wi poda ni malo ni fike soma bukuifagi ni beke ye.",
+  "n": 20,
+  "type": "N",
+  "formula": "λx1:e.(⟨((∃t1:e.(((IsTime(t1) ∧ In(t1, DayBefore(S))) ∧ @[t1](poda°(wi°, x1)))) ∧ (card({x2 | (buku°(x2) ∧ soma°(x1, x2))}) = 2)) ∧ ye°(x1))⟩)",
+  "refs": {},
+  "tree": [
+   "(beke (fike (malo (poda wi)) soma (fagi buku)) ye)"
+  ]
+ },
+ "full-tomi": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni tomi hotiubalu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ∃x2:e.(((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2)))))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (tomi (beke gatu (fibo hoti)) (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-tomi": {
+  "s": "Gatu beke hotiufibo ni tomi hotiubalu ni hotiutete ni yeutehu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ∃x2:e.(((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2)))))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (tomi (beke gatu (fibo hoti)) (balu hoti))))"
+  ]
+ },
+ "join-tomi": {
+  "s": "Yeutehu na fibo bigu balu ni gatu.",
+  "n": 14,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ∃x2:e.((gatu°(x2) ∧ (fibo°(x1, x2) ∧ balu°(x1, x2))))))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) gatu)"
+  ]
+ },
+ "full-sole": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni sole hotiubalu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ¬(∃x2:e.(((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))))))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (sole (beke gatu (fibo hoti)) (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-sole": {
+  "s": "Gatu beke hotiufibo ni sole hotiubalu ni hotiutete ni yeutehu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ¬(∃x2:e.(((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))))))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (sole (beke gatu (fibo hoti)) (balu hoti))))"
+  ]
+ },
+ "join-sole": {
+  "s": "Yeutehu na fibo bigu balu ni gatuisole.",
+  "n": 17,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ¬(∃x2:e.((gatu°(x2) ∧ (fibo°(x1, x2) ∧ balu°(x1, x2)))))))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) (sole gatu))"
+  ]
+ },
+ "full-fako": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni fako hotiubalu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ∃!x2:e.(((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2)))))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (fako (beke gatu (fibo hoti)) (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-fako": {
+  "s": "Gatu beke hotiufibo ni fako hotiubalu ni hotiutete ni yeutehu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ∃!x2:e.(((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2)))))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (fako (beke gatu (fibo hoti)) (balu hoti))))"
+  ]
+ },
+ "join-fako": {
+  "s": "Yeutehu na fibo bigu balu ni gatuifako.",
+  "n": 17,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ∃!x2:e.((gatu°(x2) ∧ (fibo°(x1, x2) ∧ balu°(x1, x2))))))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) (fako gatu))"
+  ]
+ },
+ "full-fagi": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni fagi hotiubalu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) = 2)))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (fagi (beke gatu (fibo hoti)) (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-fagi": {
+  "s": "Gatu beke hotiufibo ni fagi hotiubalu ni hotiutete ni yeutehu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) = 2)))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (fagi (beke gatu (fibo hoti)) (balu hoti))))"
+  ]
+ },
+ "join-fagi": {
+  "s": "Yeutehu na fibo bigu balu ni gatuifagi.",
+  "n": 17,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | (gatu°(x2) ∧ (fibo°(x1, x2) ∧ balu°(x1, x2)))}) = 2)))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) (fagi gatu))"
+  ]
+ },
+ "full-fida fagi": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni fida fagi hotiubalu.",
+  "n": 30,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) ≥ 2)))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (fida (beke gatu (fibo hoti)) fagi (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-fida fagi": {
+  "s": "Gatu beke hotiufibo ni fida fagi hotiubalu ni hotiutete ni yeutehu.",
+  "n": 30,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) ≥ 2)))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (fida (beke gatu (fibo hoti)) fagi (balu hoti))))"
+  ]
+ },
+ "join-fida fagi": {
+  "s": "Yeutehu na fibo bigu balu ni na gatu fida fagi.",
+  "n": 19,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | (gatu°(x2) ∧ (fibo°(x1, x2) ∧ balu°(x1, x2)))}) ≥ 2)))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) (fida gatu fagi))"
+  ]
+ },
+ "full-sowa fagi": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni sowa fagi hotiubalu.",
+  "n": 30,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) ≤ 2)))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (sowa (beke gatu (fibo hoti)) fagi (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-sowa fagi": {
+  "s": "Gatu beke hotiufibo ni sowa fagi hotiubalu ni hotiutete ni yeutehu.",
+  "n": 30,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) ≤ 2)))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (sowa (beke gatu (fibo hoti)) fagi (balu hoti))))"
+  ]
+ },
+ "join-sowa fagi": {
+  "s": "Yeutehu na fibo bigu balu ni na gatu sowa fagi.",
+  "n": 19,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | (gatu°(x2) ∧ (fibo°(x1, x2) ∧ balu°(x1, x2)))}) ≤ 2)))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) (sowa gatu fagi))"
+  ]
+ },
+ "full-gile tame": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni gile tame hotiubalu.",
+  "n": 30,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) > 1)))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (gile (beke gatu (fibo hoti)) tame (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-gile tame": {
+  "s": "Gatu beke hotiufibo ni gile tame hotiubalu ni hotiutete ni yeutehu.",
+  "n": 30,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) > 1)))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (gile (beke gatu (fibo hoti)) tame (balu hoti))))"
+  ]
+ },
+ "join-gile tame": {
+  "s": "Yeutehu na fibo bigu balu ni na gatu gile tame.",
+  "n": 19,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | (gatu°(x2) ∧ (fibo°(x1, x2) ∧ balu°(x1, x2)))}) > 1)))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) (gile gatu tame))"
+  ]
+ },
+ "full-foke fagi": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni foke fagi hotiubalu.",
+  "n": 30,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) < 2)))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (foke (beke gatu (fibo hoti)) fagi (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-foke fagi": {
+  "s": "Gatu beke hotiufibo ni foke fagi hotiubalu ni hotiutete ni yeutehu.",
+  "n": 30,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) < 2)))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (foke (beke gatu (fibo hoti)) fagi (balu hoti))))"
+  ]
+ },
+ "join-foke fagi": {
+  "s": "Yeutehu na fibo bigu balu ni na gatu foke fagi.",
+  "n": 19,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | (gatu°(x2) ∧ (fibo°(x1, x2) ∧ balu°(x1, x2)))}) < 2)))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) (foke gatu fagi))"
+  ]
+ },
+ "full-tehu": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni tehu hotiubalu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ∀x2:e.(((gatu°(x2) ∧ fibo°(x1, x2)) → balu°(x1, x2)))))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (tehu (beke gatu (fibo hoti)) (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-tehu": {
+  "s": "Gatu beke hotiufibo ni tehu hotiubalu ni hotiutete ni yeutehu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ∀x2:e.(((gatu°(x2) ∧ fibo°(x1, x2)) → balu°(x1, x2)))))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (tehu (beke gatu (fibo hoti)) (balu hoti))))"
+  ]
+ },
+ "join-tehu": {
+  "s": "Yeutehu na fibo bigu balu ni gatuitehu.",
+  "n": 17,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → ∀x2:e.((gatu°(x2) → (fibo°(x1, x2) ∧ balu°(x1, x2))))))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) (tehu gatu))"
+  ]
+ },
+ "full-fuyu": {
+  "s": "Yeutehu na hoti tete na na gatu beke hotiufibo ni fuyu hotiubalu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) > card({x3 | ((gatu°(x3) ∧ fibo°(x1, x3)) ∧ ¬(balu°(x1, x3)))}))))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (fuyu (beke gatu (fibo hoti)) (balu hoti))) (tehu ye))"
+  ]
+ },
+ "front-fuyu": {
+  "s": "Gatu beke hotiufibo ni fuyu hotiubalu ni hotiutete ni yeutehu.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) > card({x3 | ((gatu°(x3) ∧ fibo°(x1, x3)) ∧ ¬(balu°(x1, x3)))}))))",
+  "refs": {},
+  "tree": [
+   "((tehu ye) ((tete hoti) (fuyu (beke gatu (fibo hoti)) (balu hoti))))"
+  ]
+ },
+ "join-fuyu": {
+  "s": "Yeutehu na fibo bigu balu ni gatuifuyu.",
+  "n": 17,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (card({x2 | (gatu°(x2) ∧ (fibo°(x1, x2) ∧ balu°(x1, x2)))}) > card({x3 | (gatu°(x3) ∧ ¬((fibo°(x1, x3) ∧ balu°(x1, x3))))}))))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu ye) (fuyu gatu))"
+  ]
+ },
+ "strong": {
+  "s": "Ye fike fibo na gatu liyu hoti ni ni tehu na balu tife hoti.",
+  "n": 23,
+  "type": "p",
+  "formula": "∀x1:e.(∀x2:e.(((ye°(x1) ∧ (gatu°(x2) ∧ fibo°(x1, x2))) → balu°(x1, x2))))",
+  "refs": {},
+  "tree": [
+   "(tehu (fike ye fibo (liyu gatu hoti)) (tife balu hoti))"
+  ]
+ },
+ "weak": {
+  "s": "Ye fike fibo na gatu liyu hoti ni ni mufo na balu tife hoti.",
+  "n": 23,
+  "type": "p",
+  "formula": "∀x1:e.((∃x2:e.((ye°(x1) ∧ (gatu°(x2) ∧ fibo°(x1, x2)))) → ∃x2:e.(((ye°(x1) ∧ (gatu°(x2) ∧ fibo°(x1, x2))) ∧ balu°(x1, x2)))))",
+  "refs": {},
+  "tree": [
+   "(mufo (fike ye fibo (liyu gatu hoti)) (tife balu hoti))"
+  ]
+ },
+ "care": {
+  "s": "Ye fike femanhife na gatu liyu hoti ni ni tehu na balu tife hoti.",
+  "n": 25,
+  "type": "p",
+  "formula": "∀x1:e.(∀x2:e.(((ye°(x1) ∧ (gatu°(x2) ∧ femanhife°(x1, x2))) → balu°(x1, x2))))",
+  "refs": {},
+  "tree": [
+   "(tehu (fike ye femanhife (liyu gatu hoti)) (tife balu hoti))"
+  ]
+ },
+ "own": {
+  "s": "Ye fike dofi na gatu liyu hoti ni ni tehu na balu tife hoti.",
+  "n": 23,
+  "type": "p",
+  "formula": "∀x1:e.(∀x2:e.(((ye°(x1) ∧ (gatu°(x2) ∧ dofi°(x1, x2))) → balu°(x1, x2))))",
+  "refs": {},
+  "tree": [
+   "(tehu (fike ye dofi (liyu gatu hoti)) (tife balu hoti))"
+  ]
+ },
+ "weakLong": {
+  "s": "Ye fike fibo gatuitomi ni tehu ni na fibo bigu balu ni gatu.",
+  "n": 24,
+  "type": "p",
+  "formula": "∀x1:e.(((ye°(x1) ∧ ∃x2:e.((gatu°(x2) ∧ fibo°(x1, x2)))) → ∃x3:e.((gatu°(x3) ∧ (fibo°(x1, x3) ∧ balu°(x1, x3))))))",
+  "refs": {},
+  "tree": [
+   "((bigu fibo balu) (tehu (fike ye fibo (tomi gatu))) gatu)"
+  ]
+ },
+ "twoMajor": {
+  "s": "Gatu beke hotiufibo ni fuyu hotiubalu ni hotiutete ni yeufuyu.",
+  "n": 28,
+  "type": "p",
+  "formula": "(card({x1 | (ye°(x1) ∧ (card({x2 | ((gatu°(x2) ∧ fibo°(x1, x2)) ∧ balu°(x1, x2))}) > card({x3 | ((gatu°(x3) ∧ fibo°(x1, x3)) ∧ ¬(balu°(x1, x3)))})))}) > card({x4 | (ye°(x4) ∧ ¬((card({x5 | ((gatu°(x5) ∧ fibo°(x4, x5)) ∧ balu°(x4, x5))}) > card({x6 | ((gatu°(x6) ∧ fibo°(x4, x6)) ∧ ¬(balu°(x4, x6)))}))))}))",
+  "refs": {},
+  "tree": [
+   "((fuyu ye) ((tete hoti) (fuyu (beke gatu (fibo hoti)) (balu hoti))))"
+  ]
+ },
+ "mostOwners": {
+  "s": "Ye fike fibo gatuitomi ni fuyu na hoti tete na na gatu beke hotiufibo ni fuyu hotiubalu.",
+  "n": 37,
+  "type": "p",
+  "formula": "(card({x1 | ((ye°(x1) ∧ ∃x2:e.((gatu°(x2) ∧ fibo°(x1, x2)))) ∧ (card({x3 | ((gatu°(x3) ∧ fibo°(x1, x3)) ∧ balu°(x1, x3))}) > card({x4 | ((gatu°(x4) ∧ fibo°(x1, x4)) ∧ ¬(balu°(x1, x4)))})))}) > card({x5 | ((ye°(x5) ∧ ∃x6:e.((gatu°(x6) ∧ fibo°(x5, x6)))) ∧ ¬((card({x7 | ((gatu°(x7) ∧ fibo°(x5, x7)) ∧ balu°(x5, x7))}) > card({x8 | ((gatu°(x8) ∧ fibo°(x5, x8)) ∧ ¬(balu°(x5, x8)))}))))}))",
+  "refs": {},
+  "tree": [
+   "(fuyu (fike ye fibo (tomi gatu)) (tete hoti (fuyu (beke gatu (fibo hoti)) (balu hoti))))"
+  ]
+ },
+ "positiveRequired": {
+  "s": "Yeutehu na hoti tete na na hoti fibo gatu ni sala na na gatu beke hotiufibo ni tehu hotiubalu.",
+  "n": 39,
+  "type": "p",
+  "formula": "∀x1:e.((ye°(x1) → (∃x2:e.((gatu°(x2) ∧ fibo°(x1, x2))) ∧ ∀x3:e.(((gatu°(x3) ∧ fibo°(x1, x3)) → balu°(x1, x3))))))",
+  "refs": {},
+  "tree": [
+   "((tete hoti (sala (fibo hoti gatu) (tehu (beke gatu (fibo hoti)) (balu hoti)))) (tehu ye))"
+  ]
+ },
+ "plan": {
+  "s": "Beloifati beloipedo ni tehu na beloifati beloilibi.",
+  "n": 24,
+  "type": "p",
+  "formula": "∀x1:e.((pedo°(belo°, ⟨fati°(belo°, x1)⟩) → libi°(belo°, ⟨fati°(belo°, x1)⟩)))",
+  "refs": {},
+  "tree": [
+   "(tehu ((pedo belo) (fati belo)) ((libi belo) (fati belo)))"
+  ]
+ },
+ "double": {
+  "s": "Beloifati beloipedo ni sole na na beloifati beloilibi ni goko.",
+  "n": 28,
+  "type": "p",
+  "formula": "¬(∃x1:e.((pedo°(belo°, ⟨fati°(belo°, x1)⟩) ∧ ¬(libi°(belo°, ⟨fati°(belo°, x1)⟩)))))",
+  "refs": {},
+  "tree": [
+   "(sole ((pedo belo) (fati belo)) (goko ((libi belo) (fati belo))))"
+  ]
+ },
+ "mostPlan": {
+  "s": "Beloifati beloipedo ni fuyu na beloifati beloilibi.",
+  "n": 24,
+  "type": "p",
+  "formula": "(card({x1 | (pedo°(belo°, ⟨fati°(belo°, x1)⟩) ∧ libi°(belo°, ⟨fati°(belo°, x1)⟩))}) > card({x2 | (pedo°(belo°, ⟨fati°(belo°, x2)⟩) ∧ ¬(libi°(belo°, ⟨fati°(belo°, x2)⟩)))}))",
+  "refs": {},
+  "tree": [
+   "(fuyu ((pedo belo) (fati belo)) ((libi belo) (fati belo)))"
+  ]
+ },
+ "cannot": {
+  "s": "Beloifati beloipedo ni tehu na na beloifati beloilibi ni goko.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((pedo°(belo°, ⟨fati°(belo°, x1)⟩) → ¬(libi°(belo°, ⟨fati°(belo°, x1)⟩))))",
+  "refs": {},
+  "tree": [
+   "(tehu ((pedo belo) (fati belo)) (goko ((libi belo) (fati belo))))"
+  ]
+ },
+ "avoid": {
+  "s": "Beloifati beloipedo ni tehu na na beloifati goko ni beloilibi.",
+  "n": 28,
+  "type": "p",
+  "formula": "∀x1:e.((pedo°(belo°, ⟨fati°(belo°, x1)⟩) → libi°(belo°, ⟨¬(fati°(belo°, x1))⟩)))",
+  "refs": {},
+  "tree": [
+   "(tehu ((pedo belo) (fati belo)) ((libi belo) (goko (fati belo))))"
+  ]
+ },
+ "oldPlan": {
+  "s": "Maheutehu na homi tete na na belo pedo na belo fati homi ni ni tufa na belo libi na belo fati homi.",
+  "n": 39,
+  "type": "p",
+  "formula": "∀x1:e.(((x1 = x1) → (pedo°(belo°, ⟨fati°(belo°, x1)⟩) → libi°(belo°, ⟨fati°(belo°, x1)⟩))))",
+  "refs": {},
+  "tree": [
+   "((tete homi (tufa (pedo belo (fati belo homi)) (libi belo (fati belo homi)))) (tehu mahe))"
+  ]
+ }
+}
+const panel=document.querySelector('#panel')
+const steps=[
+['Wi poda','我看见的对象','看见还缺一个对象。可以直接把这个空位留给后面要描述的东西。'],
+['ni malo','我昨天看见的对象','昨天只作用于看见。给书和读书的时间都还没有指定。'],
+['ni beke ye','我昨天看见的人','给同一个对象再加“是人”这一条件。'],
+['ni gaya','我昨天看见的那个人','在当前谈论范围里，预设这样的人只有一个。'],
+['ni dati','那个人给什么、给谁','dati 依次接受给予者、转交物和接收者。已经填入给予者，剩下两个位置。'],
+['ni tife wi','那个人给我的东西','交换剩下的两个位置，再填入接收者“我”。转交物的位置空着。'],
+['ni beke buku','那个人给我的书','给转交物加上“是书”这个条件，整段仍是性质。选一个量词就能接着说。']]
+function phrase(id){let q=entries[id];return '<code class="phrase">'+q.s+'</code><div class="meta"><span>'+q.type+'　·　'+q.n+' 音节</span></div><details><summary>解析器公式与分组</summary><pre>'+q.formula+'</pre><code>'+q.tree.join('　')+'</code></details>'}
+function buttons(el,names,fn,idx){el.innerHTML='';names.forEach((name,k)=>{let b=document.createElement('button');b.textContent=name;b.setAttribute('aria-pressed',k===idx);b.onclick=()=>{[...el.children].forEach((a,i)=>a.setAttribute('aria-pressed',k===i));fn(k)};el.appendChild(b)})}
+function story(){
+ panel.innerHTML='<section class="box"><h2>每遇到一个 ni，就把前面说好的部分当成一项</h2><p>点任一步，看这一刻还缺什么。这里每一个 ni 都从句首回括。若有未闭合的 na，先与最近的 na 配对。</p><div class="steps"></div></section><div class="box" id="stage"></div><section class="box"><h2>接下去，想说哪一句？</h2><div class="tabs" id="tails"></div><div id="after"></div></section>'
+ const el=panel.querySelector('.steps')
+ const show=i=>{[...el.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));document.querySelector('#stage').innerHTML='<b>第 '+(i+1)+' 步　'+steps[i][1]+'</b><p>'+steps[i][2]+'</p>'+phrase('step'+i)}
+ steps.forEach(([a,b],i)=>{let btn=document.createElement('button');btn.innerHTML='<span>0'+(i+1)+'</span><code>'+a+'</code><b>'+entries['step'+i].type+'</b><span>'+b+'</span>';btn.onclick=()=>show(i);el.appendChild(btn)})
+ const ends=[['读过其中的书','read','其中至少有一本我读过。'],['每一本','allRead','他给我的书我都读过。'],['恰好两本','twoRead','他给我的书中，恰好两本我读过。'],['多数','mostRead','他给我的书中，读过的比没读过的多。'],['那一本','theRead','我读过他给我的那本书。另预设符合条件的书只有一本。'],['继续回指','refRead','我读过其中一本，也喜欢那一本。hoti 在后一句仍指这本书。']]
+ const end=i=>document.querySelector('#after').innerHTML='<p>'+ends[i][2]+'</p>'+phrase(ends[i][1])
+ buttons(document.querySelector('#tails'),ends.map(x=>x[0]),end,1);end(1);show(6)
+}
+let state={cat:[3,3],book:[7,3]},last={cat:1,book:0}
+function model(kind){
+ const cat=kind==='cat',labels=cat?['喂养','喜欢']:['给我','我读过'],unit=cat?'猫':'书',qs=cat?['tehu','fuyu','fagi','tomi','sole','fida fagi']:['tehu','fuyu','fagi','tomi']
+ const names=['全部','多数','恰好两个','至少一个','一个也没有','至少两个']
+ const bcase=[['allRead','swappedAll'],['mostRead','swappedMost'],['twoRead','shortTwo'],['read','shortRead']]
+ const d=cat?'这里只讨论一个人和四只猫。先选出他喂养的猫，再看他喜欢其中几只。':'这里有四本书。“他”指我昨天看见的那个人。先选出他给我的书，再看我读过其中几本。'
+ panel.innerHTML='<section class="box"><div class="row"><h2>'+ (cat?'他喜欢自己喂养的猫吗？':'送我的书我都读了，还是我读的书都是他送的？')+'</h2><button id="reset">重置事实</button></div><p>'+d+'</p><div class="tabs"></div><table><thead><tr><th>事实</th>'+['甲','乙','丙','丁'].map(x=>'<th>'+x+unit+'</th>').join('')+'</tr></thead><tbody></tbody></table></section><div class="grid" id="pair"></div><aside></aside>'
+ function redraw(){
+  const i=last[kind],q=qs[i],ids=cat?['full-'+q,'join-'+q]:bcase[i],m=state[kind],size=x=>x.toString(2).split('1').length-1,k=size(m[0]&m[1]),n=size(m[0]),r=cat?4:size(m[1])
+  const test=t=>[k===t,2*k>t,k===2,k>=1,k===0,k>=2][i]
+  const subjects=cat?['他喂养的猫','全部的猫']:['他给我的书','我读过的书']
+  const conditions=cat?['他喜欢','他既喂养又喜欢']:['我读过','他给了我']
+  document.querySelector('#pair').innerHTML=[n,r].map((t,j)=>'<div class="box"><div class="row"><b>'+subjects[j]+'</b><span class="pill '+(test(t)?'':'no')+'">'+(test(t)?'成立':'不成立')+'</span></div><div class="result">共 '+t+' '+(cat?'只':'本')+'，其中 '+k+' '+(cat?'只':'本')+conditions[j]+'。</div>'+phrase(ids[j])+'</div>').join('')
+  panel.querySelector('aside').textContent=(i>1?'这次只数同时满足两个条件的对象。怎么勾选，两种说法的真假都一样。':(test(n)===test(r)?'这次两句碰巧同真或同假。试着改变勾选。':'两句话真假不同。')+(cat?'左边只看喂养的猫，右边把四只猫都算进去。':'左边以他给的书为范围，右边以我读的书为范围。'))+(i===0?' 范围为空时，全称句也成立。':i===1?' 正好一半和空集都不算多数。':'')
+ }
+ function checks(){
+  const tb=panel.querySelector('tbody');tb.innerHTML=''
+  labels.forEach((x,j)=>{let tr=document.createElement('tr');tr.innerHTML='<th>'+x+'</th>';for(let i=0;i<4;i++){const td=document.createElement('td');td.innerHTML='<label><input type="checkbox" aria-label="'+x+' '+unit+(i+1)+'"></label>';const chk=td.querySelector('input');chk.checked=!!(state[kind][j]&(1<<i));chk.onchange=()=>{state[kind][j]^=1<<i;redraw()};tr.appendChild(td)}tb.appendChild(tr)})
+ }
+ buttons(panel.querySelector('.tabs'),names.slice(0,qs.length),i=>{last[kind]=i;redraw()},last[kind])
+ document.querySelector('#reset').onclick=()=>{state[kind]=cat?[3,3]:[7,3];checks();redraw()};checks();redraw()
+}
+function links(){
+ const examples=[
+ ['读了恰好两本书的人','twoBooks','人人都读过的书','commonBooks','fike 让主项保持空位。somaitife 交换读者和读物，再用 yeutehu 量化读者。'],
+ ['每人各读恰好两本','eachTwo','恰有两本人人都读过','sharedTwo','两人各读完全不同的两本书时，前一句成立，后一句不成立。'],
+ ['喜欢自己喂养的每只猫','strong','喂猫的人至少喜欢其中一只','weak','只换 tehu 和 mufo。一个人喂两只，只喜欢一只，强读为假，弱读为真。没喂猫的人不构成反例。'],
+ ['每个人喜欢自己喂养的多数猫','front-fuyu','多数人喜欢自己喂养的多数猫','twoMajor','第一个 fuyu 逐人算猫，末尾的 yeufuyu 再算人。若只想数喂猫者，需要先限制人群。'],
+ ['他们打算做的都能做','plan','他们打算做的没有一件做不到','double','巴别塔故事中用 belo 指那群人。右侧否定的是能力。两句对同一外层对象量化，均不保证计划已经实现。'],
+ ['他们打算做的事都没有能力做','cannot','他们打算做的事都有能力不做','avoid','goko 在 libi 外是否定能力，在 libi 内是否定动作。两个断言的内容不同。']]
+ panel.innerHTML='<div class="tabs"></div><div id="ex"></div>'
+ function draw(i){let a=examples[i];document.querySelector('#ex').innerHTML='<div class="grid">'+[0,2].map(j=>'<div class="box"><h2>'+a[j]+'</h2>'+phrase(a[j+1])+'</div>').join('')+'</div><aside>'+a[4]+'</aside>'}
+ buttons(panel.querySelector('.tabs'),['关系从句','各自与共同','每只与至少一只','两层多数','巴别塔','否定位置'],draw,0);draw(0)
+}
+buttons(document.querySelector('#nav'),['01　那个人给我的书','02　调换读书与送书','03　喂猫与喜欢猫','04　更多例句'],i=>[story,()=>model('book'),()=>model('cat'),links][i](),0);story()
+</script></body></html>

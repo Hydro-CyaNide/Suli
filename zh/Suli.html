@@ -179,6 +179,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         <label>模组<input id="mod" list="moduleNames" placeholder="logic、math、speech 或自定名称"></label><datalist id="moduleNames"></datalist>
         <label><span id="rulelabel">展开式</span><input id="rule" spellcheck="false" placeholder="mul($1,$1)"></label>
         <p class="hint" id="rulehint"></p>
+        <label id="scopeOption" hidden><input type="checkbox" id="nuclear"> 量词修饰进入主述（末项 N）</label>
         <label>多项用法<select id="multi"><option value="">普通应用</option><option value="fold">依次合并</option><option value="min">至少两项</option><option value="by">逐项转换后合并</option><option value="adjacent">相邻比较</option><option value="pairwise">两两比较</option></select></label><input id="combiner" hidden placeholder="合并词（如 mewe）" aria-label="合并词（如 mewe）">
         <details><summary>查可复用的解释码</summary><select id="codes" aria-label="可用解释码"></select><button type="button" id="fill">填入所选解释码</button></details>
       </div>
@@ -217,7 +218,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     <details><summary>09　数字</summary><p>0 至 9 依次读 lata、tame、fagi、kayo、sahu、musa、buwe、sumi、lugo、dulu。lali 拼接数字，bepa 放小数点。开启 math 可显示数值。</p><code>kayo bepa na lata lali musa　3.05</code></details>
     <details><summary>10　数学</summary><p>所有运算仍以第二项为中心。sado 加，tayu 减，guge 乘，sidi 除。sado、guge 可连续使用。tame seyu fagi dasi kayo 表示 1 ≤ 2 < 3。用组明确先后。U 是 e → e，sefi 构造函数，mobe 应用函数。</p><code>na fagi sado kayo ni losa musa</code></details>
     <details><summary>同一对象的多项性质</summary><p>把 beke 放在第二项。gatu beke kuma desu 把猫、黑、漂亮合成一个性质，ni 把它收作主语。两项时也可用 fupe。</p><code>gatu beke kuma desu ni lufu na fisa beke gelo tila</code></details>
-    <details><summary>多个动作</summary><p>bigu 让多个关系共用两端。若只有主语相同，用 bupu 后接一对对动词和宾语。下句说我吃苹果、喝水、读书。</p><code>wi bupu lufu mela puse wo soma buku</code></details>
+    <details><summary>多个动作</summary><p>bigu 让多个关系共用两端。若只有主语相同，用 bupu 后接一对对动词和宾语。下句说我吃苹果、喝水、读书。</p><code>wi bupu lufu mela puse wo soma buku</code><p>同一关系接两个以上宾语时用 R bupu 作中心。我看见你和这位。</p><code>Wi podaibupu yu bobe.</code></details>
+    <details><summary>关系从句和量化</summary><p>Buku beke wiusoma 表示我读的书。fike 用量词限定另一项。fipe 逐个检查相关对象。下句说每个人都喜欢自己喂养的每只猫。</p><code>Yeutehu na fibo fipe gatu balu.</code></details>
     <details><summary>性质和时间</summary><p>bopi mese 表示前总统。mese 只作用于此人的任职。连成 bopiumese 也能直接放进宾语位置。展开组合定义可查看性质修饰。</p><code>wi poda bopiumese</code></details>
     <details><summary>类型推断</summary><p>未登录词按本次出现的位置推断。每个普通实词都有隐含实例。下例的中心词 kupo 接三个实体，生成命题。取消简写可查看 r。</p><code>wi kupo yu bobe</code></details>
     <details><summary>原话与名称</summary><p>「 」内的文字作为一个实体，允许换行和嵌套。lume 报告原话。famo 取得名字所指，fusa 表示具有某名称，defo 另接语言。人名、地名和语言名都可这样处理。</p><code>oLuma pifi</code></details>
@@ -563,113 +565,24 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         sig[i]==='p'?v(c):quote(v,sig[i],c)))));
     }
   }
-  group('p',{truth:'⊤',falsehood:'⊥'},'constant');
-  group('p>p>p',{xor:'⊕',nand:'↑',nor:'↓',counter:'□→'},'infix');
-  const origin=api.tam({...api,op,group});
-  op('unless','p>p>p','if(not($2),$1)');
-  op('universe','N','eq($1,$1)');
-  op('restrictRel','N>R>Q>N','and($1($4),$3($2($4)))');
-  op('unionProp','N>N>N','or($1($3),$2($3))');
-  op('diffProp','N>N>N','and($1($3),not($2($3)))');
-  op('relAnd','R>R>R','and($1($3,$4),$2($3,$4))');
-  op('relOr','R>R>R','or($1($3,$4),$2($3,$4))');
-  op('relThen','R>R>R','exists(z,and($1($3,z),$2(z,$4)))');
-  op('self','R>N','$1($2,$2)');
+  op('presuppose','p>p>p',a=>b=>c=>({...node('presuppose',a(c),b(c)),forward:true}));
+  for(const id of ['some','one','weakAll'])op(id,'N>Q',restrict=>body=>c=>{
+    const x=c.fresh('e'),v=fixed(x),a=restrict(v)(c),b=body(v)(c);
+    if(id==='weakAll')return node('weakEvery',x,a,b);
+    if(id==='some'&&a.op==='eq'&&a.args[0]===x&&a.args[1]===x)return node('some',x,b);
+    return node(id,x,node('and',a,b));
+  });
   op('mark','N>e>Q',restrict=>label=>{
     if(!label.key) throw Error('引入先行词需要一个命名代词');
-    function introduce(body) {
-      const result=c=>{
-        if(meta.lookup(c,label.key)) throw Error('回指标记 '+label.key+' 与当前词法绑定重名');
-        const x=c.fresh('e'), v=fixed(x);
-        const intro={...node('intro',x,restrict(v)(c)),label:label.key};
-        return node('and',intro,body(v)(c));
-      };
-      result.mapBody=f=>introduce(x=>f(body(x)));
-      return result;
-    }
-    return introduce;
+    return body=>c=>{
+      if(meta.lookup(c,label.key)) throw Error('回指标记 '+label.key+' 与当前词法绑定重名');
+      const x=c.fresh('e'),v=fixed(x);
+      return node('and',{...node('intro',x,restrict(v)(c)),label:label.key},body(v)(c));
+    };
   });
-  op('weakAll','N>Q',restrict=>{
-    function weak(body) {
-      const p=c=>{
-        const x=c.fresh('e'),v=fixed(x);
-        return node('weakEvery',x,restrict(v)(c),body(v)(c));
-      };
-      p.mapBody=f=>weak(x=>f(body(x)));
-      return p;
-    }
-    return weak;
-  });
-  // Extensional set abstraction at the current evaluation point.
-  function set(f,c) {
-    const x=c.fresh('e');
-    return node('set',x,f(fixed(x))(c));
-  }
   mod='math';
-  op('setOf','N>e',a=>c=>set(a,c));
-  op('members','e>N',s=>x=>c=>term('member',x(c),s(c)));
-  op('sizeOf','N>e',a=>c=>term('card',set(a,c)));
-  mod='logic';
-  for (const [code,cmp] of Object.entries({exact:'eq',atLeast:'ge',atMost:'le',more:'gt',fewer:'lt'})) {
-    op(code,'N>e>Q',restrict=>amount=>{
-      function count(body) {
-        const p=c=>{
-          const members=set(x=>ctx=>node('and',restrict(x)(ctx),body(x)(ctx)),c);
-          const size=term('card',members);
-          return cmp==='eq'?node('eq',size,amount(c)):term(cmp,size,amount(c));
-        };
-        p.mapBody=f=>count(x=>f(body(x)));
-        return p;
-      }
-      return count;
-    });
-  }
-  op('most','N>Q',a=>{
-    function majority(b) {
-      const p=c=>{
-        const count=f=>term('card',set(f,c));
-        return term('gt',count(x=>ctx=>node('and',a(x)(ctx),b(x)(ctx))),
-          count(x=>ctx=>node('and',a(x)(ctx),node('not',b(x)(ctx)))));
-      };
-      p.mapBody=f=>majority(x=>f(b(x)));
-      return p;
-    }
-    return majority;
-  });
-
-  mod='math';
-  // Digits compose as strings. This preserves all significant zeroes and
-  // avoids floating-point roundoff. There is no arithmetic evaluation.
-  for(let i=0;i<=9;i++) op('d'+i,'e','spell(base10,"'+i+'")');
-  op('concat','e>e>e','spell(base10,$1,$2)');
-  op('decimal','e>e>e','spell(base10,$1,".",$2)');
-  group('e',{pi:'π',euler:'ℯ',imag:'ⅈ',infinity:'∞',empty:'∅',naturals:'ℕ',integers:'ℤ',
-    rationals:'ℚ',reals:'ℝ',complex:'ℂ'},'constant');
-  for(const [code,digits] of Object.entries({ten:'10',hundred:'100',thousand:'1000',million:'1000000'}))
-    op(code,'e','spell(base10,"'+digits+'")');
-  group('e>e>e',{add:'+',sub:'−',mul:'×',div:'/',pow:'^',mod:'mod',ratio:':',
-    union:'∪',intersection:'∩',difference:'∖',cartesian:'×ₛ',dot:'·',matrixMul:'×ₘ'},'infix');
-  group('e>e>p',{neq:'≠',lt:'<',gt:'>',le:'≤',ge:'≥',approx:'≈',divides:'∣',
-    member:'∈',subset:'⊆',proper:'⊊',parallel:'∥',perpendicular:'⊥'},'infix');
-  group('e>e',{neg:'−',recip:'recip',sqrt:'√',abs:'abs',factorial:'fact',floor:'floor',ceil:'ceil',
-    percent:'pct',sin:'sin',cos:'cos',tan:'tan',exp:'exp',ln:'ln',card:'card',powerSet:'𝒫',
-    singleton:'singleton',first:'fst',second:'snd',ordinal:'ord',norm:'norm',det:'det',transpose:'transpose',
-    mean:'mean',median:'median',variance:'var',sd:'sd',secondUnit:'seconds',minuteUnit:'minutes',
-    hourUnit:'hours',dayUnit:'days',weekUnit:'weeks',monthUnit:'months',yearUnit:'years',
-    meterUnit:'meters',kilogramUnit:'kilograms',degreeUnit:'degrees',radianUnit:'radians'});
-  group('e>e>e',{root:'root',log:'log',min:'min',max:'max',gcd:'gcd',lcm:'lcm',choose:'choose',
-    pair:'pair',closedInterval:'closed',openInterval:'open',distance:'dist',index:'index',range:'range',frequency:'freq'});
-  group('p>e>e>e',{ite:'if'});
-  group('N',{even:'even',odd:'odd',prime:'prime',finite:'finite'});
-  group('p>e',{probability:'Pr'});
-  group('p>p>e',{conditionalProb:'PrGiven'});
-  op('derivative','U>U',f=>x=>c=>term('diffAt',quote(f,'U',c),x(c)));
-  group('U>e>e',{limit:'lim',diffAt:'D_at'});
-  group('e>e>U>e',{sum:'Σ',product:'Π',integral:'∫'});
-  op('abstract','e>e>U','with($1,$3,$2)');
-  op('apply','U>e>e','$1($2)');
-  op('compose','U>U>U','$1($2($3))');
-  return {origin,format(code,args){
+  op('setOf','N>e',f=>c=>{const x=c.fresh('e');return node('set',x,f(fixed(x))(c));});
+  return {group,format(code,args){
     if (!formats.has(code)) throw Error('未知记号 '+code);
     return formats.get(code)(args);
   }};
@@ -681,8 +594,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 (function(root,build){
   if (typeof module==='object') module.exports=build;
   else root.SuliDiscourse=build;
-})(globalThis, function resolve(raw,remaining) {
+})(globalThis, function resolve(raw,remaining,meta) {
   'use strict';
+  const {lookup,push}=meta;
   remaining??=Infinity;
   const node=(op,...args)=>({op,args});
   const close=(box,kind='some',test=box.test)=>
@@ -694,6 +608,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     if(--remaining<0) throw Error('展开结果过大，请拆分表达式');
     const walk=(x,scope=env)=>close(visit(x,scope));
     const [a,b,c]=n.args||[];
+    // Only the body contributes names. This rule is independent of the operator.
+    if(n.forward){
+      const left=walk(a), body=visit(b,env);
+      return {...body,test:node(n.op,left,body.test)};
+    }
     switch (n.op) {
       case 'dialogue': {
         const bindings=[];
@@ -715,36 +634,21 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         const args=n.args.map(visitTurn);
         return isolated({op:'dialogue',bindings,args},env);
       }
-      // Export only marked individuals from a factual time shift. The
-      // restricted time variable stays bound locally. Higher operators
-      // (including scope, negation and modals) can still close the box.
-      case 'at':
-      case 'presuppose': {
-        const left=walk(a),body=visit(b,env);
-        return {...body,test:node(n.op,left,body.test)};
-      }
-      case 'timeSome': {
-        const guard=walk(b),body=visit(c,env);
-        return {...body,test:node('some',a,node('and',guard,body.test))};
-      }
       case 'scope':
         return isolated(walk(a),env);
       case 'ref':
-        if (!env.has(n.label)) throw Error('代词 '+n.label+' 没有绑定者，或先行词已超出可及范围');
-        return isolated(env.get(n.label),env);
+        if (!lookup(env,n.label)) throw Error('代词 '+n.label+' 没有绑定者，或先行词已超出可及范围');
+        return isolated(lookup(env,n.label),env);
       case 'intro': {
-        if (env.has(n.label)) throw Error('回指标记 '+n.label+' 已在当前范围使用，请换一个标记');
-        const next=new Map(env);
-        next.set(n.label,a);
+        if (lookup(env,n.label)) throw Error('回指标记 '+n.label+' 已在当前范围使用，请换一个标记');
+        const next=push(env,[[n.label,a]]);
         return {test:walk(b),env:next,vars:[a]};
       }
+      case 'if':
       case 'and': {
         const left=visit(a,env), right=visit(b,left.env);
+        if(n.op==='if')return isolated(close(left,'all',node('if',left.test,close(right))),env);
         return {test:node('and',left.test,right.test),env:right.env,vars:left.vars.concat(right.vars)};
-      }
-      case 'if': {
-        const left=visit(a,env);
-        return isolated(close(left,'all',node('if',left.test,walk(b,left.env))),env);
       }
       case 'weakEvery': {
         // Non-vacuous per subject if witnesses exist. Only ONE suitable tuple
@@ -757,8 +661,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         return isolated(n.args?{...n,args:n.args.map(x=>walk(x))}:n,env);
     }
   }
-  const box=visit(raw,new Map());
-  const referents=Object.fromEntries([...box.env].map(([k,v])=>[k,v.value]));
+  const box=visit(raw,{frames:[]});
+  const referents=Object.fromEntries(box.env.frames.flatMap(f=>[...f]).reverse().map(([k,v])=>[k,v.value]));
   return {logic:close(box),referents};
 });
 
@@ -861,23 +765,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       throw Error('没有更外一层'+(speech.has(k)?'转述':'语境 '+k.replace(/^:/,'')));
     return {...c,frames:c.frames.filter(g=>g!==f)};
   }
-  // Preserve access to a single witness. A new external modifier must
-  // not accidentally inherit the environment of the modified expression.
-  function under(body,change,maps=[]) {
-    const v=c=>{
-      const local=change(c);
-      if(!maps.length) return body(local);
-      // Quantifiers keep their witnesses in the nuclear scope. Evaluate
-      // only the original predication locally, and its new modifiers in c.
-      return body.mapBody(p=>{
-        const original=under(p,()=>local);
-        return under(maps.reduce((q,f)=>f(q),original),()=>c);
-      })(local);
-    };
-    if(body.mapBody) v.mapBody=f=>under(body,change,[...maps,f]);
-    if(body.describe) v.describe=(c,r)=>body.describe(change(c),r);
-    if(body.asInstance) v.asInstance=under(body.asInstance,change);
-    return v;
+  // The binder is supplied by the caller, so an outside modifier keeps its own scope.
+  function under(body,change){
+    return Object.assign((c,k)=>body(change(c),k),{slot:body.slot});
   }
   function spell(mode,parts) {
     const text=mode==='text', radix=Number(mode.slice(4));
@@ -988,7 +878,16 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   else root.SuliRegistry=api=>build(api,root.SuliInfix);
 })(globalThis,function install(api,infix){
   'use strict';
-  const {syntax,rules,signature,curry,apply,quote,ordinary,report,meta,speech}=api;
+  const {syntax,rules,signature,curry,apply,quote,ordinary,adapters,embed,meta,speech,standard}=api;
+  const nuclear=new Set(standard.nuclear||[]);
+  // A modifier traverses only the nuclear scope, never the restriction.
+  function lift(sig,fn){
+    return curry(sig.length-1,(...xs)=>{
+      const body=xs.pop(), outer=apply(fn,xs);
+      const term=(c,k)=>outer(k?x=>local=>api.use(body(x),local,k):body)(c);
+      return Object.assign(term,{slot:'bound'});
+    });
+  }
   const shared=new Set(['eq','var','bind']);
   const moduleName=/^[a-z][a-z0-9_-]{0,39}$/;
   const same=(a,b)=>a.join('>')===b.join('>');
@@ -1047,7 +946,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       if(defs.has(word)) throw Error('重复词 '+word);
       if(gloss!==undefined && typeof gloss!=='string') fail(word,'释义应为文本');
       if(raw.group!==undefined && typeof raw.group!=='string') fail(word,'分类应为文本');
-      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target','fold','chain'].includes(k)))
+      if(!Object.keys(raw).every(k=>['word','type','op','gloss','group','mod','expand','formula','symbol','style','target','fold','chain','nuclear'].includes(k)))
         fail(word,'词条中有未知字段');
       const special=Number(op!=='-')+Number(expand!==undefined)+Number(formula!==undefined)+Number(symbol!==undefined);
       if(special>1) fail(word,'op、expand、formula 和 symbol 只能选一种');
@@ -1062,6 +961,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         available.add(mod);
       }
       const tree=formula!==undefined?parse(infix(formula)):expand===undefined?null:parse(expand);
+      if(raw.nuclear!==undefined&&(raw.nuclear!==true||!tree||sig.slice(-2).join('>')!=='N>p'))
+        fail(word,'nuclear 只能为 true，且须使用以 N>p 结尾的量词模板');
       const entry={...raw,...(sig?{type:normalized}:{}),...(mod?{mod}:{}),...(expand!==undefined?{expand:format(tree)}:{})};
       defs.set(word,{sig,entry,tree,special,op,mod});
     }
@@ -1097,13 +998,14 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     // same compiler and dependency checks as user-defined lexical entries.
     function primitive(op,word) {
       const [type,fn]=rules[op], sig=signature(type);
-      if(typeof fn==='string') {
+      if(typeof fn==='string'||fn?.recipe) {
         const id='#'+op;
-        if(!defs.has(id)) defs.set(id,{sig,entry:{mod:rules[op][2]||'logic'},tree:parse(fn)});
-        return build(id);
+        if(!defs.has(id)) defs.set(id,{sig,entry:{mod:rules[op][2]||'logic'},tree:parse(fn.recipe||fn)});
+        const out=build(id);
+        return nuclear.has(op)?{...out,value:lift(sig,out.value)}:out;
       }
-      let value=fn;
-      if(op==='report'||op==='tell') value=report(word,sig);
+      let value=nuclear.has(op)?lift(sig,fn):fn;
+      if(adapters.has(op)) value=embed(op,word,sig);
       if(op==='var') value=Object.assign(c=>meta.lookup(c,word)||
         (active.has('math')&&!active.has('logic')?{op:'name',value:word,sort:'e'}:{op:'ref',label:word}),{key:word});
       return {sig,value,cost:1,instances:['modify','expose'].includes(op)?[0]:[]};
@@ -1174,9 +1076,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         value=curry(sig.length-1,(...xs)=>{
           const resultValue=result.run(xs);
           // Repeated substitution may duplicate a deeply nested argument.
-          const guarded=c=>{
+          const guarded=(c,k)=>{
             if(--c.budget.left<0) fail(word,'展开结果过大，请拆分表达式');
-            return resultValue(c);
+            return resultValue(c,k);
           };
           return Object.assign(guarded,resultValue);
         });
@@ -1193,6 +1095,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         value=fn.value;
         instances=fn.instances;
       } else value=ordinary(word,sig);
+      if(d.entry.nuclear)value=lift(sig,value);
       stack.delete(word);
       const result={sig,value,cost,instances};
       built.set(word,result);
@@ -1212,113 +1115,595 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 });
 
 </script><script>
-// The only time-shifting operation is at. The temporal binders below
-// quantify over e, restrict to Time, and then call at on the same variable.
-(function(root,install){
-  if(typeof module==='object') module.exports=install;
-  else root.SuliTAM=install;
-})(globalThis,function(api){
-  'use strict';
-  const {rules,meta,node,fixed,name,group,op}=api;
-  const S=name('S','e');
-  const at=i=>p=>c=>{
-    const t=i(c);
-    return node('at',t,p(meta.push(c,[[':time',t]])));
-  };
-  op('origin','e',c=>c.origin||S);
-  op('refTime','e','get(time)');
-  op('at','e>p>p',at);
-  group('N',{isTime:'IsTime'});
-  group('R',{timeBefore:'Before',timeIn:'In',nearTime:'Near',farTime:'Far',otherOccasion:'OtherOccasion'});
-  group('e>e',{spanOf:'τ',priorStage:'Prior',negativeDuration:'NegDuration'});
-  group('e>e>e',{shift:'Shift',interval:'Interval'});
-  for(const all of [false,true]) {
-    op(all?'everyTime':'someTime','N>p>p',restrict=>p=>c=>{
-      const t=c.fresh('e','t'),v=fixed(t);
-      const guard=node('and',rules.isTime[1](v)(c),restrict(v)(c));
-      const test=at(v)(p)(c);
-      return all?node('all',t,node('if',guard,test)):node('timeSome',t,guard,test);
-    });
+(function(root){
+  const profiles=[
+  {
+    "symbols": [
+      [
+        "goalBase",
+        "p>e",
+        "Goal",
+        "call",
+        "logic"
+      ],
+      [
+        "generalBase",
+        "e",
+        "Generic",
+        "constant",
+        "logic"
+      ],
+      [
+        "epistemicBase",
+        "e",
+        "Knowledge",
+        "constant",
+        "logic"
+      ],
+      [
+        "normBase",
+        "e",
+        "Norms",
+        "constant",
+        "logic"
+      ],
+      [
+        "circumstanceBase",
+        "e",
+        "Facts",
+        "constant",
+        "logic"
+      ],
+      [
+        "knowledgeOf",
+        "e>e",
+        "KnowledgeOf",
+        "call",
+        "logic"
+      ],
+      [
+        "probable",
+        "p>p",
+        "PROBABLE",
+        "call",
+        "logic"
+      ],
+      [
+        "recommend",
+        "p>p",
+        "OUGHT",
+        "call",
+        "logic"
+      ],
+      [
+        "reported",
+        "p>p",
+        "REPORT",
+        "call",
+        "logic"
+      ],
+      [
+        "inferred",
+        "p>p",
+        "INFER",
+        "call",
+        "logic"
+      ],
+      [
+        "witnessed",
+        "p>p",
+        "WITNESS",
+        "call",
+        "logic"
+      ],
+      [
+        "evidenceFrom",
+        "e>p>p",
+        "Evidence",
+        "call",
+        "logic"
+      ]
+    ],
+    "templates": {
+      "mustOn": [
+        "e>p>p",
+        "not(mayOn($1,not($2)))"
+      ],
+      "possible": [
+        "p>p",
+        "mayOn(generalBase,$1)"
+      ],
+      "necessary": [
+        "p>p",
+        "mustOn(generalBase,$1)"
+      ],
+      "epistemic": [
+        "p>p",
+        "mayOn(epistemicBase,$1)"
+      ],
+      "certain": [
+        "p>p",
+        "mustOn(epistemicBase,$1)"
+      ],
+      "permit": [
+        "p>p",
+        "mayOn(normBase,$1)"
+      ],
+      "oblige": [
+        "p>p",
+        "mustOn(normBase,$1)"
+      ],
+      "forbid": [
+        "p>p",
+        "oblige(not($1))"
+      ],
+      "optional": [
+        "p>p",
+        "and(permit($1),permit(not($1)))"
+      ],
+      "circumstantial": [
+        "p>p",
+        "mayOn(circumstanceBase,$1)"
+      ],
+      "unavoidable": [
+        "p>p",
+        "mustOn(circumstanceBase,$1)"
+      ]
+    }
+  },
+  {
+    "symbols": [
+      [
+        "perfective",
+        "p>p",
+        "PFV",
+        "call",
+        "logic"
+      ],
+      [
+        "imperfective",
+        "p>p",
+        "IPFV",
+        "call",
+        "logic"
+      ],
+      [
+        "progressive",
+        "p>p",
+        "PROG",
+        "call",
+        "logic"
+      ],
+      [
+        "perfect",
+        "p>p",
+        "PERF",
+        "call",
+        "logic"
+      ],
+      [
+        "experiential",
+        "p>p",
+        "EXPER",
+        "call",
+        "logic"
+      ],
+      [
+        "resultative",
+        "p>p",
+        "RES",
+        "call",
+        "logic"
+      ],
+      [
+        "habitual",
+        "p>p",
+        "HAB",
+        "call",
+        "logic"
+      ],
+      [
+        "iterative",
+        "p>p",
+        "ITER",
+        "call",
+        "logic"
+      ],
+      [
+        "prospective",
+        "p>p",
+        "PROSP",
+        "call",
+        "logic"
+      ],
+      [
+        "onset",
+        "p>p",
+        "BEGIN",
+        "call",
+        "logic"
+      ],
+      [
+        "continue",
+        "p>p",
+        "CONT",
+        "call",
+        "logic"
+      ],
+      [
+        "cease",
+        "p>p",
+        "STOP",
+        "call",
+        "logic"
+      ],
+      [
+        "complete",
+        "p>p",
+        "FINISH",
+        "call",
+        "logic"
+      ],
+      [
+        "resume",
+        "p>p",
+        "RESUME",
+        "call",
+        "logic"
+      ],
+      [
+        "closeTo",
+        "p>p",
+        "NearRealization",
+        "call",
+        "logic"
+      ],
+      [
+        "occasionRate",
+        "p>e",
+        "OccRate",
+        "call",
+        "logic"
+      ],
+      [
+        "highRate",
+        "N",
+        "HighRate",
+        "call",
+        "logic"
+      ],
+      [
+        "lowPositiveRate",
+        "N",
+        "LowPositiveRate",
+        "call",
+        "logic"
+      ]
+    ],
+    "templates": {
+      "almost": [
+        "p>p",
+        "and(closeTo($1),not($1))"
+      ],
+      "often": [
+        "p>p",
+        "highRate(occasionRate($1))"
+      ],
+      "rarely": [
+        "p>p",
+        "lowPositiveRate(occasionRate($1))"
+      ]
+    }
+  },
+  {
+    "dimensions": [
+      {
+        "key": "time",
+        "fallback": "S",
+        "turn": "Time",
+        "report": "Time",
+        "rootCode": "origin",
+        "indexCode": "at",
+        "sign": "@"
+      }
+    ],
+    "projections": {
+      "ofTime": "Time",
+      "dayBefore": "DayBefore",
+      "sameDay": "SameDay",
+      "dayAfter": "DayAfter"
+    },
+    "ranges": {
+      "someTime": [
+        "some",
+        "isTime",
+        "at",
+        "t"
+      ],
+      "everyTime": [
+        "all",
+        "isTime",
+        "at",
+        "t"
+      ]
+    },
+    "templates": {
+      "speechTime": [
+        "e",
+        "ofTime(get(speechEvent))"
+      ],
+      "refTime": [
+        "e",
+        "get(time)"
+      ],
+      "shiftBack": [
+        "e>e>e",
+        "shift($1,negativeDuration($2))"
+      ],
+      "until": [
+        "p>p>p",
+        "exists(t,and(and(isTime(t),not(timeBefore(t,refTime))),and(at(t,$2),everyTime(lambda(u,and(not(timeBefore(u,refTime)),timeBefore(u,t))),$1))))"
+      ],
+      "since": [
+        "p>p>p",
+        "exists(t,and(and(isTime(t),not(timeBefore(refTime,t))),and(at(t,$2),everyTime(lambda(u,and(timeBefore(t,u),not(timeBefore(refTime,u)))),$1))))"
+      ],
+      "during": [
+        "e>p>p",
+        "someTime(lambda(t,timeIn(t,$1)),$2)"
+      ],
+      "throughout": [
+        "e>p>p",
+        "everyTime(lambda(t,timeIn(t,$1)),$2)"
+      ],
+      "ago": [
+        "e>p>p",
+        "at(shiftBack(refTime,$1),$2)"
+      ],
+      "hence": [
+        "e>p>p",
+        "scope(at(shift(refTime,$1),$2))"
+      ],
+      "now": [
+        "p>p",
+        "at(origin,$1)"
+      ],
+      "past": [
+        "p>p",
+        "someTime(lambda(t,timeBefore(t,refTime)),$1)"
+      ],
+      "future": [
+        "p>p",
+        "scope(someTime(lambda(t,timeBefore(refTime,t)),$1))"
+      ],
+      "alwaysPast": [
+        "p>p",
+        "everyTime(lambda(t,timeBefore(t,refTime)),$1)"
+      ],
+      "alwaysFuture": [
+        "p>p",
+        "everyTime(lambda(t,timeBefore(refTime,t)),$1)"
+      ],
+      "recent": [
+        "p>p",
+        "someTime(lambda(t,and(timeBefore(t,refTime),nearTime(t,refTime))),$1)"
+      ],
+      "soon": [
+        "p>p",
+        "scope(someTime(lambda(t,and(timeBefore(refTime,t),nearTime(t,refTime))),$1))"
+      ],
+      "remotePast": [
+        "p>p",
+        "someTime(lambda(t,and(timeBefore(t,refTime),farTime(t,refTime))),$1)"
+      ],
+      "remoteFuture": [
+        "p>p",
+        "scope(someTime(lambda(t,and(timeBefore(refTime,t),farTime(t,refTime))),$1))"
+      ],
+      "yesterday": [
+        "p>p",
+        "during(dayBefore(origin),$1)"
+      ],
+      "today": [
+        "p>p",
+        "during(sameDay(origin),$1)"
+      ],
+      "tomorrow": [
+        "p>p",
+        "scope(during(dayAfter(origin),$1))"
+      ],
+      "onDayBefore": [
+        "p>p",
+        "during(dayBefore(speechTime),$1)"
+      ],
+      "onSameDay": [
+        "p>p",
+        "during(sameDay(speechTime),$1)"
+      ],
+      "onDayAfter": [
+        "p>p",
+        "scope(during(dayAfter(speechTime),$1))"
+      ],
+      "inInterval": [
+        "p>e>p",
+        "modify($1,lambda(r,timeIn(spanOf(r),$2)))"
+      ],
+      "elapsed": [
+        "p>e>p",
+        "modify($1,lambda(r,elapsedAt(r,refTime,$2)))"
+      ],
+      "previously": [
+        "p>p",
+        "at(priorStage(refTime),$1)"
+      ],
+      "still": [
+        "p>p",
+        "presuppose(previously($1),at(refTime,$1))"
+      ],
+      "notYet": [
+        "p>p",
+        "presuppose(previously(not($1)),at(refTime,not($1)))"
+      ],
+      "already": [
+        "p>p",
+        "presuppose(previously(not($1)),at(refTime,$1))"
+      ],
+      "noLonger": [
+        "p>p",
+        "presuppose(previously($1),at(refTime,not($1)))"
+      ],
+      "again": [
+        "p>p",
+        "presuppose(someTime(lambda(t,and(timeBefore(t,refTime),otherOccasion(t,refTime))),$1),at(refTime,$1))"
+      ]
+    },
+    "symbols": [
+      [
+        "isTime",
+        "N",
+        "IsTime",
+        "call",
+        "logic"
+      ],
+      [
+        "timeBefore",
+        "R",
+        "Before",
+        "call",
+        "logic"
+      ],
+      [
+        "timeIn",
+        "R",
+        "In",
+        "call",
+        "logic"
+      ],
+      [
+        "nearTime",
+        "R",
+        "Near",
+        "call",
+        "logic"
+      ],
+      [
+        "farTime",
+        "R",
+        "Far",
+        "call",
+        "logic"
+      ],
+      [
+        "otherOccasion",
+        "R",
+        "OtherOccasion",
+        "call",
+        "logic"
+      ],
+      [
+        "spanOf",
+        "e>e",
+        "τ",
+        "call",
+        "logic"
+      ],
+      [
+        "priorStage",
+        "e>e",
+        "Prior",
+        "call",
+        "logic"
+      ],
+      [
+        "negativeDuration",
+        "e>e",
+        "NegDuration",
+        "call",
+        "logic"
+      ],
+      [
+        "shift",
+        "e>e>e",
+        "Shift",
+        "call",
+        "logic"
+      ],
+      [
+        "interval",
+        "e>e>e",
+        "Interval",
+        "call",
+        "logic"
+      ],
+      [
+        "elapsedAt",
+        "e>e>e>p",
+        "Elapsed",
+        "call",
+        "logic"
+      ],
+      [
+        "secondUnit",
+        "e>e",
+        "seconds",
+        "call",
+        "math"
+      ],
+      [
+        "minuteUnit",
+        "e>e",
+        "minutes",
+        "call",
+        "math"
+      ],
+      [
+        "hourUnit",
+        "e>e",
+        "hours",
+        "call",
+        "math"
+      ],
+      [
+        "dayUnit",
+        "e>e",
+        "days",
+        "call",
+        "math"
+      ],
+      [
+        "weekUnit",
+        "e>e",
+        "weeks",
+        "call",
+        "math"
+      ],
+      [
+        "monthUnit",
+        "e>e",
+        "months",
+        "call",
+        "math"
+      ],
+      [
+        "yearUnit",
+        "e>e",
+        "years",
+        "call",
+        "math"
+      ],
+      [
+        "frequency",
+        "e>e>e",
+        "freq",
+        "call",
+        "math"
+      ]
+    ]
   }
-  // Every string here is compiled by registry.js exactly like a user's expand.
-  function templates(type,rows) {
-    for(const [id,expr] of Object.entries(rows)) op(id,type,expr);
-  }
-  templates('e>e>e',{shiftBack:'shift($1,negativeDuration($2))'});
-  // Endpoint may equal R. The open end excludes the witness from P.
-  templates('p>p>p',{
-    until:'exists(t,and(and(isTime(t),not(timeBefore(t,refTime))),and(at(t,$2),everyTime(lambda(u,and(not(timeBefore(u,refTime)),timeBefore(u,t))),$1))))',
-    since:'exists(t,and(and(isTime(t),not(timeBefore(refTime,t))),and(at(t,$2),everyTime(lambda(u,and(timeBefore(t,u),not(timeBefore(refTime,u)))),$1))))'
-  });
-  templates('e>p>p',{
-    during:'someTime(lambda(t,timeIn(t,$1)),$2)',
-    throughout:'everyTime(lambda(t,timeIn(t,$1)),$2)',
-    ago:'at(shiftBack(refTime,$1),$2)',
-    hence:'scope(at(shift(refTime,$1),$2))'
-  });
-  templates('p>p',{
-    now:'at(origin,$1)',
-    past:'someTime(lambda(t,timeBefore(t,refTime)),$1)',
-    future:'scope(someTime(lambda(t,timeBefore(refTime,t)),$1))',
-    alwaysPast:'everyTime(lambda(t,timeBefore(t,refTime)),$1)',
-    alwaysFuture:'everyTime(lambda(t,timeBefore(refTime,t)),$1)',
-    recent:'someTime(lambda(t,and(timeBefore(t,refTime),nearTime(t,refTime))),$1)',
-    soon:'scope(someTime(lambda(t,and(timeBefore(refTime,t),nearTime(t,refTime))),$1))',
-    remotePast:'someTime(lambda(t,and(timeBefore(t,refTime),farTime(t,refTime))),$1)',
-    remoteFuture:'scope(someTime(lambda(t,and(timeBefore(refTime,t),farTime(t,refTime))),$1))',
-    yesterday:'during(dayBefore(origin),$1)',
-    today:'during(sameDay(origin),$1)',
-    tomorrow:'scope(during(dayAfter(origin),$1))',
-    onDayBefore:'during(dayBefore(speechTime),$1)',
-    onSameDay:'during(sameDay(speechTime),$1)',
-    onDayAfter:'scope(during(dayAfter(speechTime),$1))'
-  });
-  // Explicit connection between a witness and the reference interval.
-  group('e>e>e>p',{elapsedAt:'Elapsed'});
-  templates('p>e>p',{
-    inInterval:'modify($1,lambda(r,timeIn(spanOf(r),$2)))',
-    elapsed:'modify($1,lambda(r,elapsedAt(r,refTime,$2)))'
-  });
-
-  // Aspectual intensions retain their scope. No inference from PROG to
-  // culmination, or from an interrupted activity to a completed one.
-  group('p>p',{
-    perfective:'PFV',imperfective:'IPFV',progressive:'PROG',perfect:'PERF',
-    experiential:'EXPER',resultative:'RES',habitual:'HAB',iterative:'ITER',
-    prospective:'PROSP',onset:'BEGIN',continue:'CONT',cease:'STOP',
-    complete:'FINISH',resume:'RESUME',closeTo:'NearRealization'
-  });
-  op('presuppose','p>p>p',a=>b=>c=>node('presuppose',a(c),b(c)));
-  templates('p>p',{
-    previously:'at(priorStage(refTime),$1)',
-    still:'presuppose(previously($1),at(refTime,$1))',
-    notYet:'presuppose(previously(not($1)),at(refTime,not($1)))',
-    already:'presuppose(previously(not($1)),at(refTime,$1))',
-    noLonger:'presuppose(previously($1),at(refTime,not($1)))',
-    again:'presuppose(someTime(lambda(t,and(timeBefore(t,refTime),otherOccasion(t,refTime))),$1),at(refTime,$1))',
-    almost:'and(closeTo($1),not($1))'
-  });
-  group('p>e',{occasionRate:'OccRate',goalBase:'Goal'});
-  group('N',{highRate:'HighRate',lowPositiveRate:'LowPositiveRate'});
-  templates('p>p',{often:'highRate(occasionRate($1))',rarely:'lowPositiveRate(occasionRate($1))'});
-
-  // A modal base is a term, not an extra slot in the underlying predicate.
-  group('e',{generalBase:'Generic',epistemicBase:'Knowledge',normBase:'Norms',circumstanceBase:'Facts'},'constant');
-  group('e>e',{knowledgeOf:'KnowledgeOf'});
-  op('mayOn','e>p>p',b=>p=>c=>node('mayOn',b(c),p(c)));
-  templates('e>p>p',{mustOn:'not(mayOn($1,not($2)))'});
-  templates('p>p',{
-    possible:'mayOn(generalBase,$1)',necessary:'mustOn(generalBase,$1)',
-    epistemic:'mayOn(epistemicBase,$1)',certain:'mustOn(epistemicBase,$1)',
-    permit:'mayOn(normBase,$1)',oblige:'mustOn(normBase,$1)',
-    forbid:'oblige(not($1))',optional:'and(permit($1),permit(not($1)))',
-    circumstantial:'mayOn(circumstanceBase,$1)',unavoidable:'mustOn(circumstanceBase,$1)'
-  });
-  group('p>p',{probable:'PROBABLE',recommend:'OUGHT',
-    reported:'REPORT',inferred:'INFER',witnessed:'WITNESS'});
-  group('e>p>p',{evidenceFrom:'Evidence'});
-  return S;
-});
+];
+  if(typeof module==='object')module.exports=profiles;
+  else root.SuliProfiles=profiles;
+})(globalThis);
 
 </script><script>
 // Speech is data. Only finish() sees the sequence of top-level utterances.
@@ -1327,7 +1712,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   else root.SuliSpeech=install;
 })(globalThis,function install(api){
   'use strict';
-  const {rules,meta,node,call,instance,quote,name,typeName,project}=api;
+  const {rules,meta,node,call,instance,quote,name,typeName,project,domains}=api;
   const op=(id,type,fn)=>{rules[id]=[type,fn,'speech'];};
   const read=(c,key)=>meta.read(c,':'+key);
   const participants=c=>[read(c,'actor'),read(c,'addressee')];
@@ -1339,10 +1724,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     const [actor,audience]=pair?pair.map(x=>({op:'participant',value:x,sort:'e'})):
       options.alternate?(i%2?['B','A']:['A','B']).map(x=>name(x,'e')):
       [project('Speaker',u),project('Addressee',u)];
-    const origin=c.anchorTurns?project('Time',u):null;
     const frame=[[':actor',actor],[':addressee',audience]];
-    if(origin) frame.push([':time',origin]);
-    return {...meta.push(c,frame),actor,audience,origin};
+    return {...domains.enter(c,u,frame),actor,audience};
   }
   op('hereI','e',c=>c.actor);
   const hereYou=c=>c.embedded?c.audience:read(c,'addressee');
@@ -1354,7 +1737,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   op('reportAct','e>a>p',speaker=>action=>instance((c,r)=>{
     const who=speaker(c),to=project('Addressee',r);
     const local=meta.push({...c,embedded:true},[
-      [':speechEvent',r],[':speaker',who],[':listener',to],[':time',project('Time',r)],
+      [':speechEvent',r],[':speaker',who],[':listener',to],...domains.report(r),
       [':actor',who],[':addressee',to],[':target',null]
     ]);
     return {...call('Perform',[r,action(local)],'p'),instance:true};
@@ -1363,32 +1746,6 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   op('focus','e>e',x=>c=>node('focus',x(c)));
   op('aside','p>a>a',p=>a=>c=>node('aside',p(c),a(c)));
   op('contentOf','e>p',u=>c=>call('ContentOf',[u(c)],'p'));
-  const definitions={
-    askWhether:['p>a','act(ask,$1)'],askWhich:['N>a','act(ask,$1)'],
-    askPair:['R>a','act(ask,$1)'],askChoice:['p>p>a','act(ask,$1,$2)'],
-    request:['N>a','act(request,$1(get(addressee)))'],
-    command:['N>a','act(command,$1(get(addressee)))'],
-    promise:['N>a','act(promise,$1(get(actor)))'],
-    propose:['N>a','act(propose,$1(joint))'],
-    wish:['p>a','act(wish,$1)'],
-    address:['e>a>a','with(addressee,$1,$2)'],
-    respondTo:['e>a>a','with(target,$1,$2)'],
-    turnNumber:['e>e','history($1)'],previousTurn:['e','history(last)'],
-    previousQuestion:['e','history(question)'],previousAssertion:['e','history(assertion)'],
-    answer:['e>a','reply(answer,$1)'],answerPair:['e>e>a','reply(answer,$1,$2)'],
-    previousRequest:['e','history(request)'],state:['p>a','act(assert,$1)'],
-    expressSurprise:['p>a','act(surprise,$1)']
-  };
-  for(const [id,[type,expr]] of Object.entries(definitions)) op(id,type,expr);
-  for(const id of ['greet','farewell','thank','apologize','congratulate','welcomeReply','reassure',
-    'surprise','realization','pain','disgust','amusement','hesitation','doubt','relief','admiration'])
-    op(id,'a','act('+id+')');
-  for(const id of ['affirm','deny','accept','decline','acknowledge','unknown','repeatRequest','firstChoice','secondChoice'])
-    op(id,'a','reply('+id+')');
-  for(const id of ['polite','formal','urgent','respectful','joking'])
-    op(id,'a>a','manner('+id+',$1)');
-
-  // Templates are checked at dictionary load. No lexical spelling occurs here.
   function form(t,compile,fail) {
     const {id,args}=t;
     if(!['act','reply','manner','history'].includes(id)) return;
@@ -1546,10 +1903,10 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 });
 
 </script><script>
-(function (root, build) {
-  if (typeof module === 'object') module.exports = build(require('./syntax'),require('./operators'),require('./discourse'),require('./registry'),require('./metalanguage'),require('./tam'),require('./speech'));
-  else root.SuliLogic = build(root.SuliSyntax,root.SuliOperators,root.SuliDiscourse,root.SuliRegistry,root.SuliMeta,root.SuliTAM,root.SuliSpeech);
-})(globalThis, (syntax,operators,resolve,registry,meta,tam,installSpeech) => {
+(function(root,make){
+  if(typeof module==='object')module.exports=make();
+  else root.SuliTerms=make();
+})(globalThis,function(){
   'use strict';
   // A type is an array of argument sorts followed by the result sort.
   const aliases = {N:'e>p', R:'e>e>p', Q:'N>p', U:'e>e'};
@@ -1568,27 +1925,26 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   const fixed = v => () => v;
   const curry = (n,f,xs=[]) => n ? x=>curry(n-1,f,[...xs,x]) : f(...xs);
   const apply = (f,args) => args.reduce((g,x)=>g(x),f);
-  // A lexical predication supplies D(r). Asking for its truth closes D locally.
-  // A logical atom is already a leaf. Do not instantiate generated atoms again.
-  function instance(describe) {
-    const proposition = c=>{
-      const r = c.fresh('e','r');
-      return node('some',r,describe(c,r));
-    };
-    proposition.describe = describe;
-    return proposition;
+  // A local slot is a lambda waiting for one witness. The caller chooses how to bind it.
+  function close(c,d){
+    const r=c.fresh('e','r');
+    return node('some',r,d(r));
   }
-  function attach(p,property) {
-    if (p.describe) return instance((c,r)=>
-      node('and',p.describe(c,r),property(fixed(r))(c)));
-    if (p.mapBody) return p.mapBody(body=>attach(body,property));
-    throw Error('这里没有可修饰的单一实例。请把修饰放在否定、模态或连接词里面');
+  function instance(d){
+    return Object.assign((c,bind=close)=>bind(c,r=>d(c,r)),{slot:'local'});
   }
-  function expose(p) {
-    if (!p.describe) throw Error('提取实例需要单一的谓述。请先在量词或命题运算内部提取');
-    return x=>c=>p.describe(c,x(c));
+  function use(p,c,bind){
+    if(!p.slot) throw Error('这里没有可修饰的单一实例。请把修饰放在否定、模态或连接词里面');
+    return p(c,bind);
   }
-
+  function attach(p,q){
+    const f=(c,bind=close)=>use(p,c,(local,d)=>bind(local,r=>node('and',d(r),q(fixed(r))(c))));
+    return Object.assign(f,{slot:p.slot});
+  }
+  function expose(p){
+    if(p.slot!=='local') throw Error('提取实例需要单一的谓述。请先在量词或命题运算内部提取');
+    return x=>c=>p(c,(_,d)=>d(x(c)));
+  }
   function reflect(x,sort) {
     if (sort==='e' || sort==='p' || sort==='a') return fixed(x);
     const args = signature(sort).slice(0,-1);
@@ -1598,117 +1954,158 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 
   // Reify an intension without evaluating any nonlogical predicate.
   function quote(value,sort,c) {
-    if (sort==='e'||sort==='a') return value(c);
-    if (sort==='p') return node('content',value(c));
-    if (sort.includes('>')) {
-      const [arg,...rest]=signature(sort);
-      const x=c.fresh(arg);
-      return node('lambda',x,quote(value(reflect(x,arg)),typeName(rest),c));
-    }
-    if (sort==='Q') {
-      const f = c.fresh('N');
-      const property = x=>ctx=>node('app',f,x(ctx));
-      return node('lambda',f,quote(value(property),'p',c));
-    }
-    const x = c.fresh('e');
-    return node('lambda',x,quote(value(fixed(x)),sort==='R'?'N':sort==='U'?'e':'p',c));
+    if(sort==='e'||sort==='a')return value(c);
+    if(sort==='p')return node('content',value(c));
+    const [arg,...tail]=signature(sort),x=c.fresh(arg);
+    return node('lambda',x,quote(value(reflect(x,arg)),typeName(tail),c));
   }
-
-  // Only a report's complement sees the new speech event. Core arguments,
-  // including an anaphoric or shifted speaker, belong to the enclosing clause.
-  function report(word,type) {
-    return curry(type.length-1,(...values)=>{
-      const body=values.pop();
-      return instance((c,r)=>{
-        const args=values.map(v=>v(c));
-        const inner=meta.push({...c,embedded:true},[
-          [':time',project('Time',r)],[':speechEvent',r],[':speaker',args[0]],[':listener',args[1]||project('Addressee',r)]
-        ]);
-        return {...call(word,[r,...args,quote(body,'p',inner)],'p'),instance:true};
-      });
-    });
-  }
-  const project=(role,event)=>call(role,[event],'e');
   function ordinary(word,type) {
     const result = type.at(-1);
     return curry(type.length-1, (...args)=>{
       const terms = c=>args.map((x,i)=>quote(x,type[i],c));
       // Every saturated lexical item has the same instance slot. An e-valued
       // item denotes the unique output of its graph, never the witness r.
-      const relation=output=>instance((c,r)=>({
-        ...call(word,[r,...terms(c),...(output?[output]:[])],'p'),instance:true
-      }));
-      if(result==='p') return relation();
-      const term=c=>{
+      const atom=(c,r,v)=>({...call(word,[r,...terms(c),...(v?[v]:[])],'p'),instance:true});
+      if(result==='p')return instance(atom);
+      // The same graph can be queried at either its output or its witness.
+      const term=(c,bind)=>{
+        if(bind)return bind(c,r=>{const v=c.fresh(result,'v');return node('some',v,atom(c,r,v))});
         const v=c.fresh(result,'v');
-        return {...node('iota',v,relation(v)(c)),lexicalTerm:true,sort:result};
+        return {...node('iota',v,close(c,r=>atom(c,r,v))),lexicalTerm:true,sort:result};
       };
-      // Exposing a witness forgets the output instead of computing it again.
-      term.asInstance=instance((c,r)=>{
-        const v=c.fresh(result,'v');
-        return node('some',v,relation(v).describe(c,r));
-      });
-      return term;
+      return Object.assign(term,{slot:'local'});
     });
   }
-  function quantify(mode) {
-    return restrict=>body=>{
-      const proposition = c=>{
-        const x = c.fresh('e'), v = fixed(x);
-        const guard=restrict(v)(c), scope=body(v)(c);
-        // An unrestricted existential still supports attachment to its scope.
-        if(mode==='some' && guard.op==='eq' && guard.args[0]===x && guard.args[1]===x)
-          return node('some',x,scope);
-        const test = node(mode==='all'?'if':'and',guard,scope);
-        if (mode==='none') return node('not',node('some',x,test));
-        return node(mode,x,test);
-      };
-      // Keep every nuclear-scope witness inside its individual quantifiers.
-      proposition.mapBody = f=>quantify(mode)(restrict)(x=>f(body(x)));
-      return proposition;
+  function freshener(){
+    const count=Object.create(null);
+    return function fresh(sort,letter){
+      const prefix = letter || {e:'x',N:'H',p:'F',a:'A',R:'R',Q:'Q',U:'U'}[sort];
+      return {op:'variable',value:prefix+(count[prefix]=(count[prefix]||0)+1),sort};
     };
   }
+  return {signature,typeName,node,name,call,fixed,curry,apply,instance,close,use,attach,expose,quote,ordinary,freshener};
+});
+
+</script><script>
+// Install declarative projections, scoped keys and restricted binders.
+// Trusted bundled definitions only. No user code execution or expression evaluation.
+(function(root,install){
+  if(typeof module==='object')module.exports=install
+  else root.SuliDomains=install
+})(globalThis,function(packs,api){
+ 'use strict'
+ const {rules,group,node,fixed,name,project,meta}=api
+ const dims=[],signs=new Map()
+ const keys=new Set(['actor','addressee','speaker','listener','speechEvent','target'])
+ const valid=k=>typeof k==='string'&&/^[a-zA-Z][a-zA-Z0-9_]*$/.test(k)&&!(k in Object.prototype)
+ const requireOK=(b,msg)=>{if(!b)throw Error('Invalid profile: '+msg)}
+ function register(k,type,value,mod='logic'){
+   requireOK(valid(k)&&!Object.hasOwn(rules,k),k)
+   rules[k]=[type,value,mod]
+ }
+ for(const p of packs){
+   for(const [id,type,label,style,mod] of p.symbols||[]){
+     requireOK(valid(id)&&['logic','math'].includes(mod)&&['call','constant','infix'].includes(style),id)
+     group(type,{[id]:label},style)
+     rules[id][2]=mod
+   }
+   for(const [id,label] of Object.entries(p.projections||{})){
+     requireOK(valid(label),label)
+     register(id,'e>e',x=>c=>project(label,x(c)))
+   }
+   for(const row of p.dimensions||[]){
+     const {key,turn,report,fallback,rootCode,indexCode,sign}=row
+     requireOK([key,turn,report,fallback].every(valid)&&!keys.has(key),key)
+     requireOK(typeof sign==='string'&&sign.length>0&&sign.length<=16,sign)
+     keys.add(key)
+     // Distinct from the built-in structural node names.
+     requireOK(!/^(?:and|or|if|iff|not|some|all|one|variable|iota|call|lambda|set|app|application|content|dialogue|act|sequence|topic|focus|aside|manner|intro|ref|scope|presuppose|weakEvery|custom|participant|name|numeral|notation|text|eq)$/.test(indexCode),indexCode)
+     register(rootCode,'e',c=>c.roots.get(key))
+     register(indexCode,'e>p>p',x=>body=>c=>{
+       const v=x(c)
+       return {...node(indexCode,v,body(meta.push(c,[[ ':'+key,v ]]))),forward:true}
+     })
+     dims.push({...row})
+     signs.set(indexCode,sign)
+   }
+   for(const [id,[type,recipe,mod]] of Object.entries(p.recipes||{}))register(id,type,{recipe},mod)
+   for(const [id,[type,expr,mod]] of Object.entries(p.templates||{})){
+     requireOK(typeof expr==='string',id)
+     register(id,type,expr,mod)
+   }
+ }
+ for(const pack of packs)for(const [id,[mode,domain,index,letter]] of Object.entries(pack.ranges||{})){
+   requireOK(['some','all'].includes(mode)&&/^[a-z]$/.test(letter)&&!['x','r','v'].includes(letter),id)
+   requireOK(valid(domain)&&rules[domain]?.[0]==='N'&&typeof rules[domain][1]==='function'&&signs.has(index),id)
+   const domainTest=rules[domain][1],shift=rules[index][1]
+   register(id,'N>p>p',restrict=>body=>c=>{
+     const v=c.fresh('e',letter),x=fixed(v)
+     const guard=node('and',domainTest(x)(c),restrict(x)(c))
+     const test=shift(x)(body)(c)
+     return mode==='all'?node('all',v,node('if',guard,test)):{...node('some',v,{...node('and',guard,test),forward:true}),forward:true}
+   })
+ }
+ function enter(c,u,frame){
+   const roots=new Map()
+   for(const {key,turn,fallback} of dims){
+     const v=c.perTurn?project(turn,u):name(fallback,'e')
+     roots.set(key,v)
+     frame.push([':'+key,v])
+   }
+   return {...meta.push(c,frame),roots}
+ }
+ function report(r){return dims.map(d=>[':'+d.key,project(d.report,r)])}
+ return {enter,report,signs}
+})
+
+</script><script>
+(function (root, build) {
+  if (typeof module === 'object') module.exports = build(require('./terms'),require('./syntax'),require('./operators'),require('./discourse'),require('./registry'),require('./metalanguage'),require('./domains'),require('./speech'));
+  else root.SuliKernel = build(root.SuliTerms,root.SuliSyntax,root.SuliOperators,root.SuliDiscourse,root.SuliRegistry,root.SuliMeta,root.SuliDomains,root.SuliSpeech);
+})(globalThis, (terms,syntax,operators,resolve,registry,meta,installDomains,installSpeech) => (packs,standard) => {
+  'use strict';
+  const {signature,typeName,node,name,call,fixed,curry,apply,instance,close,use,attach,expose,quote,ordinary,freshener}=terms;
+  // Sibling arguments are fixed before substituting into the final complement.
+  const adapters=new Map(Object.entries(standard.embeddings||{}));
+  function embed(op,word,type) {
+    const data=adapters.get(op);
+    return curry(type.length-1,(...values)=>{
+      const body=values.pop();
+      const build=(c,r)=>{
+        const args=values.map(v=>v(c));
+        const terms=Object.entries(data.bind||{}).map(([k,v])=>[':'+k,
+          typeof v==='number'?args[v]:v==='instance'?r:project(v.project,r)]);
+        if(data.projections) terms.push(...domains.report(r));
+        const local=terms.length?meta.push({...c,embedded:data.embedded||c.embedded},terms):c;
+        const content=quote(body,'p',local);
+        if(!r) return node(op,...args,content.args[0]);
+        return {...call(word,[r,...args,content],'p'),instance:true};
+      };
+      return data.kind==='lexical'?instance(build):c=>build(c);
+    });
+  }
+  const project=(role,event)=>call(role,[event],'e');
   // Only interpretation codes occur here. No surface word is privileged.
   const rules = {
-    report:['e>p>p',null],tell:['e>e>p>p',null],
-    speaker:['e','get(speaker)'],
-    listener:['e','get(listener)'],
-    speechTime:['e','ofTime(get(speechEvent))'],
-    speechPlace:['e','ofPlace(get(speechEvent))'],
-    speechEvent:['e','get(speechEvent)'],
-    outerSpeech:['e>e','outer(speechEvent,$1)'],
-    all:['N>Q',quantify('all')], some:['N>Q',quantify('some')],
-    none:['N>Q',quantify('none')], one:['N>Q',quantify('one')],
+    ...Object.fromEntries([...adapters].map(([op,d])=>[op,[d.type,null]])),
     the:['N>e',r=>c=>{
       const x = c.fresh('e');
       return node('iota',x,r(fixed(x))(c));
     }],
     eq:['e>e>p',a=>b=>c=>node('eq',a(c),b(c))],
     modify:['p>N>p',p=>q=>attach(p,q)],
-    relate:['p>R>e>p','modify($1,lambda(r,$2(r,$3)))'],
     expose:['p>N',expose],
-    complement:['N>N','not($1($2))'],
-    intersect:['N>N>N','and($1($3),$2($3))'],
-    intersectMany:['N>N>N','intersect($1,$2,$3)'],
-    share:['e>R>e>p','$2($1,$3)'],
-    flip:['R>R','$1($3,$2)'],
-    var:['e',null],
-    bind:['e>p>N','with($1,$3,$2)']
+    var:['e',null]
   };
   for (const op of ['and','or','if','iff'])
     rules[op] = ['p>p>p',a=>b=>c=>node(op,a(c),b(c))];
   for (const op of ['not'])
     rules[op] = ['p>p',p=>c=>node(op,p(c))];
-  for(const role of ['Speaker','Addressee','Time','Place'])
-    rules['of'+role]=['e>e',x=>c=>project(role,x(c))];
-  for(const day of ['DayBefore','SameDay','DayAfter']) {
-    const op=day[0].toLowerCase()+day.slice(1);
-    rules[op]=['e>e',x=>c=>project(day,x(c))];
-  }
-  const extra=operators({rules,curry,node,fixed,signature,quote,meta,tam,name});
+  const extra=operators({rules,curry,node,fixed,signature,quote,meta,name});
+  const domains=installDomains([standard,...packs],{rules,group:extra.group,node,fixed,name,project,meta});
 
-  const speech=installSpeech({rules,meta,node,call,instance,quote,name,typeName,project});
-  const dictionary=registry({syntax,rules,signature,curry,apply,quote,ordinary,report,meta,speech});
+  const speech=installSpeech({rules,meta,node,call,instance,quote,name,typeName,project,domains});
+  const dictionary=registry({syntax,use,rules,signature,curry,apply,quote,ordinary,adapters,embed,meta,speech,standard});
   const codes=Object.fromEntries(Object.entries(rules).map(([key,[type,fn,mod]])=>[key,{type,mod:mod||'logic',...(typeof fn==='string'?{expand:fn}:{})}]));
 
   // Each occurrence receives its own principal default. Head groups contribute
@@ -1772,7 +2169,14 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     }
     const series=ast.head.series;
     if(!series)return combine(head,args,label);
-    const {mode,sig,malformed}=series;
+    let {mode,sig,malformed}=series;
+    if(series.shared){
+      const [subject,relation,...objects]=args;
+      args.length=1;
+      sig=['e'];
+      for (const obj of objects) { args.push(relation,obj); sig.push('R','e'); }
+      sig.push('p');
+    }
     if(malformed)throw Error(label+' 混合比较须交替写对象和相邻比较词');
     if(mode==='share'&&(args.length<3||args.length%2===0))
       throw Error(label+' 共享项后须有完整的关系和宾语对');
@@ -1821,9 +2225,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     args.forEach((arg,i)=>{
       const expected = head.sig[i], actual = typeName(arg.sig);
       if (actual===expected) return;
-      if(expected==='p' && actual==='e' && arg.value.asInstance &&
+      if(expected==='p' && actual==='e' && arg.value.slot==='local' &&
           head.instances?.includes(i)) {
-        args[i]={sig:['p'],value:arg.value.asInstance};
+        args[i]={sig:['p'],value:Object.assign((c,k=close)=>arg.value(c,k),{slot:'local'})};
         return;
       }
       if (expected==='e' && actual==='Q') {
@@ -1846,7 +2250,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   }
 
   const infix = {eq:'=',and:'∧',or:'∨',if:'→',iff:'↔'};
-  const prefix = {not:'¬',possible:'◇',necessary:'□',past:'P',future:'F',now:'@now'};
+  const prefix = {not:'¬',possible:'◇',necessary:'□'};
   const binder = {all:'∀',some:'∃',one:'∃!',iota:'ι',lambda:'λ'};
   function modal(symbol,base,p,show,compact) {
     const signs={generalBase:'',epistemicBase:'ᴱ',normBase:'ᴰ',circumstanceBase:'ᶜ'};
@@ -1887,8 +2291,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     if (n.op==='call') return n.symbol+'('+a.join(', ')+')';
     if (n.op==='app') return a[0]+a.slice(1).map(x=>'('+x+')').join('');
     if (n.op==='content') return '⟨'+a[0]+'⟩';
-    if (n.op==='at') return '@['+a[0]+']('+a[1]+')';
-    if (n.op==='during') return 'During('+a[0]+', '+a[1]+')';
+    if(domains.signs.has(n.op))return domains.signs.get(n.op)+'['+a[0]+']('+a[1]+')';
     if (prefix[n.op]) return prefix[n.op]+'('+a[0]+')';
     if (binder[n.op]) return binder[n.op]+a[0]+':'+n.args[0].sort+'.('+a[1]+')';
     if (infix[n.op]) return '('+a[0]+' '+infix[n.op]+' '+a[1]+')';
@@ -1906,19 +2309,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     if (units.length>1 && !complete)
       throw Error('语篇中的每个句子都要是命题 p 或言语行为 a');
     if (!complete && !fragment) throw Error('整句需要 p 或 a，实际为 '+type+'。可以改用片段模式');
-    const count = {A:0,t:0,x:0,r:0,v:0,H:0,F:0,R:0,Q:0,U:0};
-    const anchorTurns=!base&&dict.mods?.includes('speech');
-    const root = {anchorTurns,frames:anchorTurns?[]:[new Map([[':time',extra.origin]])],budget:{left:32768},fresh(sort,letter) {
-      const prefix = letter || {e:'x',N:'H',p:'F',a:'A',R:'R',Q:'Q',U:'U'}[sort];
-      return {op:'variable',value:prefix+(++count[prefix]),sort};
-    }};
+    const perTurn=!base&&dict.mods?.includes('speech');
+    const root={perTurn,frames:[],budget:{left:32768},fresh:freshener()};
     const contexts=units.map((_,i)=>speech.context(root,i,options)),c=contexts[0];
-    function expand(v,types) {
-      if (types.length===1) return quote(v,types[0],c);
-      const sort = types[0];
-      const x = c.fresh(sort);
-      return node('lambda',x,expand(v(reflect(x,sort)),types.slice(1)));
-    }
     const values=complete?units.map((u,i)=>u.value(contexts[i])):null;
     const limit=()=>c.budget.left<32768?131072:Infinity;
     const output=(type,logic,referents,other={})=>({type,logic,referents,formula:render(logic),compact:render(logic,true),...other});
@@ -1932,7 +2325,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         const ctx=contexts[i];
         return {op:'act',sort:'a',kind:'assert',sorts:['p'],args:[ctx.actor,ctx.audience,x]};
       });
-      const {logic:box,referents}=resolve(node('dialogue',...utterances),limit());
+      const {logic:box,referents}=resolve(node('dialogue',...utterances),limit(),meta);
       const {tree,turns,diagnostics}=speech.finish(box);
       if(units.length>1) return output('dialogue',tree,referents,{turns,diagnostics});
       const logic=type==='p'?tree.args[0].args[2]:tree.args[0];
@@ -1940,8 +2333,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     }
     const mixed=complete&&units.some(u=>typeName(u.sig)==='a')&&units.length>1;
     const raw = complete?values.reduce((a,b)=>node(mixed?'sequence':'and',a,b)):
-      ['e','N','R','Q','U'].includes(type)?quote(value,type,c):expand(value,sig);
-    const {logic,referents}=resolve(raw,limit());
+      quote(value,type,c);
+    const {logic,referents}=resolve(raw,limit(),meta);
     return output(mixed?'sequence':type,logic,referents);
   }
   // Counting is a semantic abbreviation. Syntax and the supplied AST stay intact.
@@ -1954,8 +2347,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     function walk(n){
       if(n.kind!=='apply')return n;
       const head=walk(n.head),args=n.args.map(walk);
-      if(args.length<=2&&numeral(head)&&dict.get('leye')?.entry.op==='exact')
-        return {...n,head:{kind:'word',text:'leye',start:head.start,end:head.end},args:[args[0],head,...args.slice(1)]};
+      if(args.length<=2&&numeral(head)&&dict.get(standard.counter)?.entry.op==='exact')
+        return {...n,head:{kind:'word',text:standard.counter,start:head.start,end:head.end},args:[args[0],head,...args.slice(1)]};
       return {...n,head,args};
     }
     return walk(t);
@@ -1965,7 +2358,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   function elaborate(input,dict) {
     const h= (word,a)=>({kind:'apply',start:a.start,end:a.end,
       head:{kind:'word',text:word,start:a.end,end:a.end},args:[a]});
-    const some=dict.get('tomi')?.entry.op==='some';
+    const some=dict.get(standard.existential)?.entry.op==='some';
     function walk(a){
       if(a.kind==='text')return {ast:a,sig:['e']};
       if(a.kind==='word'){
@@ -1974,6 +2367,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
           fold:item?.entry.fold??(item?.entry.op==='intersectMany'?{min:2}:undefined),
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
+      // A (R bupu) B C ...   => one subject, one relation, multiple objects.
+      const shared=a.head.kind==='apply' && a.head.head.kind==='word' &&
+        a.head.args.length===1 && a.args.length>=3 &&
+        dict.get(a.head.head.text)?.entry.op==='share';
+      if(shared) a={...a,head:a.head.head,args:[a.args[0],a.head.args[0],...a.args.slice(1)]};
       const head=walk(a.head),args=a.args.map(walk);
       // Lift only a complete group with both signatures known before inference.
       if(head.sig?.join('>')==='p>p' && args.length===1 && args[0].sig?.join('>')==='e>p'){
@@ -1991,11 +2389,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       // alternate with operands in mixed chains. A pairwise test stands alone.
       if((head.chain && args.length>2) || head.op==='share'){
         const mode=head.chain==='adjacent'&&args.slice(2).some(x=>x.chain==='adjacent')?'mixed':head.chain||'share';
-        const slots=args.map((_,i)=>((mode==='share'&&i%2===1)||
+        const slots=args.map((_,i)=>((mode==='share'&&(shared?i===1:i%2===1))||
           (mode==='mixed'&&i>=2&&i%2===0))?'R':'e');
         const malformed=mode==='mixed'&&(args.length%2!==0||args.some((x,i)=>slots[i]==='R'&&x.chain!=='adjacent'));
         head.sig=[...slots,'p'];
-        head.ast={...head.ast,series:{mode,malformed,sig:head.sig}};
+        head.ast={...head.ast,series:{mode,malformed,sig:head.sig,...(shared?{shared:true}:{})}};
       }
       const sig=head.sig?.length>args.length?head.sig.slice(args.length):undefined;
       let target=head.target;
@@ -2005,9 +2403,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       const terms=args.map(({ast,sig:got},i)=>{
         if(!got||head.sig?.[i]!=='e'||sig?.join('>')!=='p')return ast;
         let value=ast,type=typeName(got);
-        if(type==='N'&&some){value=h('tomi',value);type='Q'}
-        const box=head.op==='share'&&i>=2&&i%2===0&&args[i-1].target?.slot===1
-          ?args[i-1].target.word:target?.slot===i?target.word:null;
+        if(type==='N'&&some){value=h(standard.existential,value);type='Q'}
+        const rel=head.op==='share'&&i>=2 ? (shared?args[1]:i%2===0?args[i-1]:null) : null;
+        const box=rel?.target?.slot===1?rel.target.word:target?.slot===i?target.word:null;
         if(type==='Q'&&box)value=h(box,value);
         return value;
       });
@@ -2053,6 +2451,674 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   const translate=(ast,dict,options={})=>interpret([ast],dict,!!options.fragment,options);
   const discourse=(asts,dict,options={})=>interpret(asts,dict,false,options);
   return {counting,elaborate,dictionary,unpack:dictionary.unpack,translate,discourse,render,signature,codes};
+});
+
+</script><script>
+(function(root,make){
+  if(typeof module==='object')module.exports=make(require('./kernel'),require('./tam'));
+  else root.SuliLogic=make(root.SuliKernel,root.SuliProfiles);
+})(globalThis,function(create,profiles){
+  const standard={
+    symbols: [
+      ["truth","p","⊤","constant","logic"],
+      ["falsehood","p","⊥","constant","logic"],
+      ["xor","p>p>p","⊕","infix","logic"],
+      ["nand","p>p>p","↑","infix","logic"],
+      ["nor","p>p>p","↓","infix","logic"],
+      ["counter","p>p>p","□→","infix","logic"],
+      ["pi","e","π","constant","math"],
+      ["euler","e","ℯ","constant","math"],
+      ["imag","e","ⅈ","constant","math"],
+      ["infinity","e","∞","constant","math"],
+      ["empty","e","∅","constant","math"],
+      ["naturals","e","ℕ","constant","math"],
+      ["integers","e","ℤ","constant","math"],
+      ["rationals","e","ℚ","constant","math"],
+      ["reals","e","ℝ","constant","math"],
+      ["complex","e","ℂ","constant","math"],
+      ["add","e>e>e","+","infix","math"],
+      ["sub","e>e>e","−","infix","math"],
+      ["mul","e>e>e","×","infix","math"],
+      ["div","e>e>e","/","infix","math"],
+      ["pow","e>e>e","^","infix","math"],
+      ["mod","e>e>e","mod","infix","math"],
+      ["ratio","e>e>e",":","infix","math"],
+      ["union","e>e>e","∪","infix","math"],
+      ["intersection","e>e>e","∩","infix","math"],
+      ["difference","e>e>e","∖","infix","math"],
+      ["cartesian","e>e>e","×ₛ","infix","math"],
+      ["dot","e>e>e","·","infix","math"],
+      ["matrixMul","e>e>e","×ₘ","infix","math"],
+      ["neq","e>e>p","≠","infix","math"],
+      ["lt","e>e>p","<","infix","math"],
+      ["gt","e>e>p",">","infix","math"],
+      ["le","e>e>p","≤","infix","math"],
+      ["ge","e>e>p","≥","infix","math"],
+      ["approx","e>e>p","≈","infix","math"],
+      ["divides","e>e>p","∣","infix","math"],
+      ["member","e>e>p","∈","infix","math"],
+      ["subset","e>e>p","⊆","infix","math"],
+      ["proper","e>e>p","⊊","infix","math"],
+      ["parallel","e>e>p","∥","infix","math"],
+      ["perpendicular","e>e>p","⊥","infix","math"],
+      ["neg","e>e","−","call","math"],
+      ["recip","e>e","recip","call","math"],
+      ["sqrt","e>e","√","call","math"],
+      ["abs","e>e","abs","call","math"],
+      ["factorial","e>e","fact","call","math"],
+      ["floor","e>e","floor","call","math"],
+      ["ceil","e>e","ceil","call","math"],
+      ["percent","e>e","pct","call","math"],
+      ["sin","e>e","sin","call","math"],
+      ["cos","e>e","cos","call","math"],
+      ["tan","e>e","tan","call","math"],
+      ["exp","e>e","exp","call","math"],
+      ["ln","e>e","ln","call","math"],
+      ["card","e>e","card","call","math"],
+      ["powerSet","e>e","𝒫","call","math"],
+      ["singleton","e>e","singleton","call","math"],
+      ["first","e>e","fst","call","math"],
+      ["second","e>e","snd","call","math"],
+      ["ordinal","e>e","ord","call","math"],
+      ["norm","e>e","norm","call","math"],
+      ["det","e>e","det","call","math"],
+      ["transpose","e>e","transpose","call","math"],
+      ["mean","e>e","mean","call","math"],
+      ["median","e>e","median","call","math"],
+      ["variance","e>e","var","call","math"],
+      ["sd","e>e","sd","call","math"],
+      ["meterUnit","e>e","meters","call","math"],
+      ["kilogramUnit","e>e","kilograms","call","math"],
+      ["degreeUnit","e>e","degrees","call","math"],
+      ["radianUnit","e>e","radians","call","math"],
+      ["root","e>e>e","root","call","math"],
+      ["log","e>e>e","log","call","math"],
+      ["min","e>e>e","min","call","math"],
+      ["max","e>e>e","max","call","math"],
+      ["gcd","e>e>e","gcd","call","math"],
+      ["lcm","e>e>e","lcm","call","math"],
+      ["choose","e>e>e","choose","call","math"],
+      ["pair","e>e>e","pair","call","math"],
+      ["closedInterval","e>e>e","closed","call","math"],
+      ["openInterval","e>e>e","open","call","math"],
+      ["distance","e>e>e","dist","call","math"],
+      ["index","e>e>e","index","call","math"],
+      ["range","e>e>e","range","call","math"],
+      ["ite","p>e>e>e","if","call","math"],
+      ["even","N","even","call","math"],
+      ["odd","N","odd","call","math"],
+      ["prime","N","prime","call","math"],
+      ["finite","N","finite","call","math"],
+      ["probability","p>e","Pr","call","math"],
+      ["conditionalProb","p>p>e","PrGiven","call","math"],
+      ["limit","U>e>e","lim","call","math"],
+      ["diffAt","U>e>e","D_at","call","math"],
+      ["sum","e>e>U>e","Σ","call","math"],
+      ["product","e>e>U>e","Π","call","math"],
+      ["integral","e>e>U>e","∫","call","math"]
+    ],
+    templates: {
+      "speaker": [
+        "e",
+        "get(speaker)",
+        "logic"
+      ],
+      "listener": [
+        "e",
+        "get(listener)",
+        "logic"
+      ],
+      "speechPlace": [
+        "e",
+        "ofPlace(get(speechEvent))",
+        "logic"
+      ],
+      "speechEvent": [
+        "e",
+        "get(speechEvent)",
+        "logic"
+      ],
+      "outerSpeech": [
+        "e>e",
+        "outer(speechEvent,$1)",
+        "logic"
+      ],
+      "relate": [
+        "p>R>e>p",
+        "modify($1,lambda(r,$2(r,$3)))",
+        "logic"
+      ],
+      "complement": [
+        "N>N",
+        "not($1($2))",
+        "logic"
+      ],
+      "intersect": [
+        "N>N>N",
+        "and($1($3),$2($3))",
+        "logic"
+      ],
+      "intersectMany": [
+        "N>N>N",
+        "intersect($1,$2,$3)",
+        "logic"
+      ],
+      "share": [
+        "e>R>e>p",
+        "$2($1,$3)",
+        "logic"
+      ],
+      "flip": [
+        "R>R",
+        "$1($3,$2)",
+        "logic"
+      ],
+      "bind": [
+        "e>p>N",
+        "with($1,$3,$2)",
+        "logic"
+      ],
+      "unless": [
+        "p>p>p",
+        "if(not($2),$1)",
+        "logic"
+      ],
+      "universe": [
+        "N",
+        "eq($1,$1)",
+        "logic"
+      ],
+      "restrictRel": [
+        "N>R>Q>N",
+        "and($1($4),$3($2($4)))",
+        "logic"
+      ],
+      "unionProp": [
+        "N>N>N",
+        "or($1($3),$2($3))",
+        "logic"
+      ],
+      "diffProp": [
+        "N>N>N",
+        "and($1($3),not($2($3)))",
+        "logic"
+      ],
+      "relAnd": [
+        "R>R>R",
+        "and($1($3,$4),$2($3,$4))",
+        "logic"
+      ],
+      "relOr": [
+        "R>R>R",
+        "or($1($3,$4),$2($3,$4))",
+        "logic"
+      ],
+      "relThen": [
+        "R>R>R",
+        "exists(z,and($1($3,z),$2(z,$4)))",
+        "logic"
+      ],
+      "self": [
+        "R>N",
+        "$1($2,$2)",
+        "logic"
+      ],
+      "d0": [
+        "e",
+        "spell(base10,\"0\")",
+        "math"
+      ],
+      "d1": [
+        "e",
+        "spell(base10,\"1\")",
+        "math"
+      ],
+      "d2": [
+        "e",
+        "spell(base10,\"2\")",
+        "math"
+      ],
+      "d3": [
+        "e",
+        "spell(base10,\"3\")",
+        "math"
+      ],
+      "d4": [
+        "e",
+        "spell(base10,\"4\")",
+        "math"
+      ],
+      "d5": [
+        "e",
+        "spell(base10,\"5\")",
+        "math"
+      ],
+      "d6": [
+        "e",
+        "spell(base10,\"6\")",
+        "math"
+      ],
+      "d7": [
+        "e",
+        "spell(base10,\"7\")",
+        "math"
+      ],
+      "d8": [
+        "e",
+        "spell(base10,\"8\")",
+        "math"
+      ],
+      "d9": [
+        "e",
+        "spell(base10,\"9\")",
+        "math"
+      ],
+      "concat": [
+        "e>e>e",
+        "spell(base10,$1,$2)",
+        "math"
+      ],
+      "decimal": [
+        "e>e>e",
+        "spell(base10,$1,\".\",$2)",
+        "math"
+      ],
+      "ten": [
+        "e",
+        "spell(base10,\"10\")",
+        "math"
+      ],
+      "hundred": [
+        "e",
+        "spell(base10,\"100\")",
+        "math"
+      ],
+      "thousand": [
+        "e",
+        "spell(base10,\"1000\")",
+        "math"
+      ],
+      "million": [
+        "e",
+        "spell(base10,\"1000000\")",
+        "math"
+      ],
+      "abstract": [
+        "e>e>U",
+        "with($1,$3,$2)",
+        "math"
+      ],
+      "apply": [
+        "U>e>e",
+        "$1($2)",
+        "math"
+      ],
+      "compose": [
+        "U>U>U",
+        "$1($2($3))",
+        "math"
+      ],
+      "askWhether": [
+        "p>a",
+        "act(ask,$1)",
+        "speech"
+      ],
+      "askWhich": [
+        "N>a",
+        "act(ask,$1)",
+        "speech"
+      ],
+      "askPair": [
+        "R>a",
+        "act(ask,$1)",
+        "speech"
+      ],
+      "askChoice": [
+        "p>p>a",
+        "act(ask,$1,$2)",
+        "speech"
+      ],
+      "request": [
+        "N>a",
+        "act(request,$1(get(addressee)))",
+        "speech"
+      ],
+      "command": [
+        "N>a",
+        "act(command,$1(get(addressee)))",
+        "speech"
+      ],
+      "promise": [
+        "N>a",
+        "act(promise,$1(get(actor)))",
+        "speech"
+      ],
+      "propose": [
+        "N>a",
+        "act(propose,$1(joint))",
+        "speech"
+      ],
+      "wish": [
+        "p>a",
+        "act(wish,$1)",
+        "speech"
+      ],
+      "address": [
+        "e>a>a",
+        "with(addressee,$1,$2)",
+        "speech"
+      ],
+      "respondTo": [
+        "e>a>a",
+        "with(target,$1,$2)",
+        "speech"
+      ],
+      "turnNumber": [
+        "e>e",
+        "history($1)",
+        "speech"
+      ],
+      "previousTurn": [
+        "e",
+        "history(last)",
+        "speech"
+      ],
+      "previousQuestion": [
+        "e",
+        "history(question)",
+        "speech"
+      ],
+      "previousAssertion": [
+        "e",
+        "history(assertion)",
+        "speech"
+      ],
+      "answer": [
+        "e>a",
+        "reply(answer,$1)",
+        "speech"
+      ],
+      "answerPair": [
+        "e>e>a",
+        "reply(answer,$1,$2)",
+        "speech"
+      ],
+      "previousRequest": [
+        "e",
+        "history(request)",
+        "speech"
+      ],
+      "state": [
+        "p>a",
+        "act(assert,$1)",
+        "speech"
+      ],
+      "expressSurprise": [
+        "p>a",
+        "act(surprise,$1)",
+        "speech"
+      ],
+      "greet": [
+        "a",
+        "act(greet)",
+        "speech"
+      ],
+      "farewell": [
+        "a",
+        "act(farewell)",
+        "speech"
+      ],
+      "thank": [
+        "a",
+        "act(thank)",
+        "speech"
+      ],
+      "apologize": [
+        "a",
+        "act(apologize)",
+        "speech"
+      ],
+      "congratulate": [
+        "a",
+        "act(congratulate)",
+        "speech"
+      ],
+      "welcomeReply": [
+        "a",
+        "act(welcomeReply)",
+        "speech"
+      ],
+      "reassure": [
+        "a",
+        "act(reassure)",
+        "speech"
+      ],
+      "surprise": [
+        "a",
+        "act(surprise)",
+        "speech"
+      ],
+      "realization": [
+        "a",
+        "act(realization)",
+        "speech"
+      ],
+      "pain": [
+        "a",
+        "act(pain)",
+        "speech"
+      ],
+      "disgust": [
+        "a",
+        "act(disgust)",
+        "speech"
+      ],
+      "amusement": [
+        "a",
+        "act(amusement)",
+        "speech"
+      ],
+      "hesitation": [
+        "a",
+        "act(hesitation)",
+        "speech"
+      ],
+      "doubt": [
+        "a",
+        "act(doubt)",
+        "speech"
+      ],
+      "relief": [
+        "a",
+        "act(relief)",
+        "speech"
+      ],
+      "admiration": [
+        "a",
+        "act(admiration)",
+        "speech"
+      ],
+      "affirm": [
+        "a",
+        "reply(affirm)",
+        "speech"
+      ],
+      "deny": [
+        "a",
+        "reply(deny)",
+        "speech"
+      ],
+      "accept": [
+        "a",
+        "reply(accept)",
+        "speech"
+      ],
+      "decline": [
+        "a",
+        "reply(decline)",
+        "speech"
+      ],
+      "acknowledge": [
+        "a",
+        "reply(acknowledge)",
+        "speech"
+      ],
+      "unknown": [
+        "a",
+        "reply(unknown)",
+        "speech"
+      ],
+      "repeatRequest": [
+        "a",
+        "reply(repeatRequest)",
+        "speech"
+      ],
+      "firstChoice": [
+        "a",
+        "reply(firstChoice)",
+        "speech"
+      ],
+      "secondChoice": [
+        "a",
+        "reply(secondChoice)",
+        "speech"
+      ],
+      "polite": [
+        "a>a",
+        "manner(polite,$1)",
+        "speech"
+      ],
+      "formal": [
+        "a>a",
+        "manner(formal,$1)",
+        "speech"
+      ],
+      "urgent": [
+        "a>a",
+        "manner(urgent,$1)",
+        "speech"
+      ],
+      "respectful": [
+        "a>a",
+        "manner(respectful,$1)",
+        "speech"
+      ],
+      "joking": [
+        "a>a",
+        "manner(joking,$1)",
+        "speech"
+      ]
+    },
+    projections: {
+      "ofSpeaker": "Speaker",
+      "ofAddressee": "Addressee",
+      "ofPlace": "Place"
+    },
+    embeddings: {
+      "report": {
+        "type": "e>p>p",
+        "kind": "lexical",
+        "embedded": true,
+        "projections": true,
+        "bind": {
+          "speechEvent": "instance",
+          "speaker": 0,
+          "listener": {
+            "project": "Addressee"
+          }
+        }
+      },
+      "tell": {
+        "type": "e>e>p>p",
+        "kind": "lexical",
+        "embedded": true,
+        "projections": true,
+        "bind": {
+          "speechEvent": "instance",
+          "speaker": 0,
+          "listener": 1
+        }
+      },
+      "mayOn": {
+        "type": "e>p>p",
+        "kind": "operator"
+      }
+    },
+    recipes: {
+      "all": [
+        "N>Q",
+        "forall(x,if($1(x),$2(x)))",
+        "logic"
+      ],
+      "none": [
+        "N>Q",
+        "not(exists(x,and($1(x),$2(x))))",
+        "logic"
+      ],
+      "members": [
+        "e>N",
+        "member($2,$1)",
+        "math"
+      ],
+      "sizeOf": [
+        "N>e",
+        "card(setOf($1))",
+        "math"
+      ],
+      "derivative": [
+        "U>U",
+        "diffAt($1,$2)",
+        "math"
+      ],
+      "most": [
+        "N>Q",
+        "gt(sizeOf(lambda(x,and($1(x),$2(x)))),sizeOf(lambda(x,and($1(x),not($2(x))))))",
+        "logic"
+      ],
+      "exact": [
+        "N>e>Q",
+        "eq(sizeOf(lambda(x,and($1(x),$3(x)))),$2)",
+        "logic"
+      ],
+      "atLeast": [
+        "N>e>Q",
+        "ge(sizeOf(lambda(x,and($1(x),$3(x)))),$2)",
+        "logic"
+      ],
+      "atMost": [
+        "N>e>Q",
+        "le(sizeOf(lambda(x,and($1(x),$3(x)))),$2)",
+        "logic"
+      ],
+      "more": [
+        "N>e>Q",
+        "gt(sizeOf(lambda(x,and($1(x),$3(x)))),$2)",
+        "logic"
+      ],
+      "fewer": [
+        "N>e>Q",
+        "lt(sizeOf(lambda(x,and($1(x),$3(x)))),$2)",
+        "logic"
+      ]
+    },
+    nuclear: [
+      "all",
+      "some",
+      "none",
+      "one",
+      "mark",
+      "weakAll",
+      "exact",
+      "atLeast",
+      "atMost",
+      "more",
+      "fewer",
+      "most"
+    ],
+    existential: "tomi",
+    counter: "leye"
+  };
+  return create(profiles,standard);
 });
 
 </script>
@@ -2108,6 +3174,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "tife": "R(y,x)",
   "sise": "¬A(x)",
   "fike": "A(x) ∧ Q(R(x))",
+  "fipe": "∀y ((B(y) ∧ R(x,y)) → S(x,y))",
   "kapi": "C(x) ∧ kado(C,D,x)",
   "depo": "C(x) ∧ ¬∃y(C(y) ∧ R(y,x))",
   "taso": "A(x) ∨ B(x)",
@@ -3263,8 +4330,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"sowa","type":"N>e>Q","op":"atMost","group":"量化与定指","gloss":"至多 n 个 A 满足 B"},
     {"word":"gile","type":"N>e>Q","op":"more","group":"量化与定指","gloss":"多于 n 个 A 满足 B"},
     {"word":"foke","type":"N>e>Q","op":"fewer","group":"量化与定指","gloss":"少于 n 个 A 满足 B"},
-    {"word":"mayu","type":"N>Q","op":"-","group":"量化与定指","gloss":"数量多，比较尺度由上下文给出","mod":"logic","expand":"@biga(sizeOf(lambda(x,and($1(x),$2(x)))))"},
-    {"word":"lisi","type":"N>Q","op":"-","group":"量化与定指","gloss":"有少量，非空且数量小","mod":"logic","expand":"and(some($1,$2),@tila(sizeOf(lambda(x,and($1(x),$2(x))))))"},
+    {"word":"mayu","nuclear":true,"type":"N>Q","op":"-","group":"量化与定指","gloss":"数量多，比较尺度由上下文给出","mod":"logic","expand":"@biga(sizeOf(lambda(x,and($1(x),$2(x)))))"},
+    {"word":"lisi","nuclear":true,"type":"N>Q","op":"-","group":"量化与定指","gloss":"有少量，非空且数量小","mod":"logic","expand":"and(some($1,$2),@tila(sizeOf(lambda(x,and($1(x),$2(x))))))"},
     {"word":"dumo","type":"N>e>R>N>e>p","op":"-","group":"量化与定指","gloss":"参与指定关系的两端分别计数","mod":"logic","expand":"and(exact($1,$2,lambda(x,some($4,lambda(y,$3(x,y))))),exact($4,$5,lambda(y,some($1,lambda(x,$3(x,y))))))"},
     {"word":"sosu","type":"N>e>R>N>e>p","op":"-","group":"量化与定指","gloss":"同一实例内按指定关系的两端分别计数","mod":"logic","expand":"exists(r,and(exact($1,$2,lambda(x,some($4,lambda(y,expose($3(x,y),r))))),exact($4,$5,lambda(y,some($1,lambda(x,expose($3(x,y),r)))))))"},
     {"word":"losa","type":"e>e>p","op":"eq","group":"真值与同一性","gloss":"与…是同一个体","chain":"adjacent"},
@@ -3285,10 +4352,11 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"befu","type":"N>N>N","op":"unionProp","fold":{"min":2},"group":"性质与关系操作","gloss":"同一对象至少满足所列性质之一"},
     {"word":"bigu","type":"R>R>R","op":"relAnd","fold":{"min":2},"group":"性质与关系操作","gloss":"同一对对象满足所列全部关系"},
     {"word":"bife","type":"R>R>R","op":"relOr","fold":{"min":2},"group":"性质与关系操作","gloss":"同一对对象至少满足所列关系之一"},
-    {"word":"bupu","type":"e>R>e>p","op":"share","group":"性质与关系操作","gloss":"同一主项分别满足各组关系和宾语。主项后依次给出关系、宾语，可重复"},
+    {"word":"bupu","type":"e>R>e>p","op":"share","group":"性质与关系操作","gloss":"共享主项。X bupu R Y S Z 依次给出关系和宾语。X (R bupu) Y Z 共用一个关系，至少接两个宾语"},
     {"word":"tife","type":"R>R","op":"flip","group":"性质与关系操作","gloss":"互换二元关系的两个论元"},
     {"word":"sise","type":"N>N","op":"complement","group":"性质与关系操作","gloss":"性质的补集"},
     {"word":"fike","type":"N>R>Q>N","op":"restrictRel","group":"性质与关系操作","gloss":"限定 A，A 与量化对象存在指定关系"},
+    {"word":"fipe","type":"R>N>R>N","op":"-","group":"性质与关系操作","gloss":"对每个同时满足 B(y) 和 R(x,y) 的 y，S(x,y) 都成立","mod":"logic","expand":"all(intersect($2,$1($4)),$3($4))"},
     {"word":"kapi","type":"N>N>N","op":"-","group":"性质与关系操作","gloss":"类内评价（类别／评价性质／对象）。属于该类，并按该类标准符合给定性质。","mod":"logic","expand":"and($1($3),@kado($1,$2,$3))"},
     {"word":"depo","type":"N>R>N","op":"-","group":"性质与关系操作","gloss":"类内居首（类别／严格优先关系／对象）。属于该类，且该类中没有排在它前面的成员。允许并列。","mod":"logic","expand":"restrictRel($1,flip($2),none($1),$3)"},
     {"word":"taso","type":"N>N>N","op":"unionProp","group":"性质与关系操作","gloss":"两种性质至少满足一种"},
@@ -4785,9 +5853,9 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"femansefu","type":"N","op":"-","group":"出行与消费","gloss":"保险，按约定为风险提供损失补偿或给付的制度或服务。"},
     {"word":"mamonhada","type":"N","op":"-","group":"出行与消费","gloss":"生产，按计划制造产品的活动。"},
     {"word":"hadanwa","type":"N","op":"-","group":"出行与消费","gloss":"工厂，组织化生产产品的场地。"},
-    {"word":"dela","type":"N>e>Q","op":"-","group":"群体与分配","gloss":"选出一个恰有指定数量成员的子集","mod":"logic","expand":"exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))"},
+    {"word":"dela","nuclear":true,"type":"N>e>Q","op":"-","group":"群体与分配","gloss":"选出一个恰有指定数量成员的子集","mod":"logic","expand":"exists(g,and(and(subset(g,setOf($1)),eq(card(g),$2)),$3(g)))"},
     {"word":"kitu","type":"N>N","op":"-","group":"群体与分配","gloss":"群体中每一成员均满足给定性质","mod":"logic","expand":"all(members($2),$1)"},
-    {"word":"guwa","type":"N>Q","op":"-","group":"群体与分配","gloss":"选出一个至少有两名成员的子集，数量未指定","mod":"logic","expand":"exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))"},
+    {"word":"guwa","nuclear":true,"type":"N>Q","op":"-","group":"群体与分配","gloss":"选出一个至少有两名成员的子集，数量未指定","mod":"logic","expand":"exists(g,and(and(subset(g,setOf($1)),ge(card(g),d2)),$2(g)))"},
     {"word":"gahi","type":"R","op":"-","group":"抽象关系","gloss":"有关（对象甲／对象乙）。在当前话题下有实质联系。同一语境下对称，不保证传递，也不说明因果。"},
     {"word":"topo","type":"R","op":"-","group":"抽象关系","gloss":"关于（作品、话语或议论／话题）。以第二项为话题之一。谈一类事物时可用 sila，谈命题内容用 kahe。"},
     {"word":"pewe","type":"R","op":"-","group":"抽象关系","gloss":"对应（待配项／对应项）。按给定规则或对照表配到一起。可多对一或一对多，不要求相似或相等。"},
@@ -5316,6 +6384,7 @@ function SuliEditor({$,L,S,refresh,example}) {
   function fields() {
     const kind=$('kind').value;
     $('special').hidden=kind==='plain';
+    $('scopeOption').hidden=!['expand','formula'].includes(kind);
     $('rulelabel').textContent=kind==='formula'?'中缀公式':kind==='expand'?'展开式':kind==='op'?'解释码':'显示符号';
     $('rule').placeholder=kind==='formula'?'X#Y=Z':kind==='expand'?'mul($1,$1)':kind==='op'?'mul':'如 Bond';
     $('rulehint').textContent=kind==='formula'?'X、Y、Z 依次指第 1 至 3 项，也可用 $1、$2 等。新符号 # 默认是二元函数。':kind==='expand'?'$1、$2 按论元顺序编号。可嵌套解释码和已登记词，常量直接写 d1 等。':
@@ -5327,6 +6396,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     $('remove').disabled=!id;
     $('word').readOnly=!!id;
     for(const f of ['word','type','gloss','mod','target']) $(f).value=row[f]||'';
+    $('nuclear').checked=!!row.nuclear;
     $('multi').value=row.chain||(row.fold?.by?'by':row.fold?.min===2?'min':row.fold?'fold':'');
     $('combiner').value=row.fold?.by||'';
     showCombiner();
@@ -5340,6 +6410,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     const read=id=>$(id).value.trim(), kind=read('kind');
     const row={word:read('word').toLowerCase(),gloss:read('gloss')};
     if(read('type')) row.type=read('type');
+    if(['expand','formula'].includes(kind)&&$('nuclear').checked) row.nuclear=true;
     if(read('target')) row.target=read('target').toLowerCase();
     if(kind!=='plain') {
       const multi=read('multi');
@@ -5519,7 +6590,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     tehu:'每个都',fuyu:'过半',tomi:'至少一个',sole:'没有一个',fako:'恰有一个',mufo:'全称弱读',gaya:'唯一的',
     leye:'恰好 n 个',fida:'至少 n 个',sowa:'至多 n 个',gile:'多于 n 个',foke:'少于 n 个',
     dumo:'两端分别计数',sosu:'同一实例两端计数',losa:'同一对象',tufa:'如果…就…',sude:'除非',
-    sala:'且',boma:'或',sayo:'列举成集',befu:'多项性质析取',bigu:'多项关系合取',bife:'多项关系析取',gahi:'有关',topo:'关于',pewe:'对应',dipe:'依赖',feta:'影响',mebu:'是成员',dele:'代表',kado:'按类别评价',kapi:'类内评价',degi:'更',depo:'居首',duba:'疑似',kipo:'仿制',boga:'冒充',piba:'被称作',titu:'名义上',fobi:'故事中',kosanpehi:'凶手',bupu:'共享主项',beke:'多项性质合取',fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
+    sala:'且',boma:'或',sayo:'列举成集',befu:'多项性质析取',fipe:'对所有相关对象',bigu:'多项关系合取',bife:'多项关系析取',gahi:'有关',topo:'关于',pewe:'对应',dipe:'依赖',feta:'影响',mebu:'是成员',dele:'代表',kado:'按类别评价',kapi:'类内评价',degi:'更',depo:'居首',duba:'疑似',kipo:'仿制',boga:'冒充',piba:'被称作',titu:'名义上',fobi:'故事中',kosanpehi:'凶手',bupu:'共享主项',beke:'多项性质合取',fupe:'性质合取',tife:'互换两项',fike:'关系限定',taso:'性质析取',bewi:'性质差',kahu:'关系合取',
     lule:'自身关系',fohi:'实例性质限定',meba:'实例关系限定',gami:'实例化为对象',
     beho:'上层转述语境',hemi:'发话者',hehu:'受话者',heta:'发话时刻',hewa:'发话地点',
     telo:'实例时间范围',kawo:'左闭右开区间',meha:'所在日',doga:'往前推',miyo:'往后推',

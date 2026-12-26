@@ -26,23 +26,9 @@
       throw Error('No outer '+(speech.has(k)?'report':' context '+k.replace(/^:/,'')));
     return {...c,frames:c.frames.filter(g=>g!==f)};
   }
-  // Preserve access to a single witness. A new external modifier must
-  // not accidentally inherit the environment of the modified expression.
-  function under(body,change,maps=[]) {
-    const v=c=>{
-      const local=change(c);
-      if(!maps.length) return body(local);
-      // Quantifiers keep their witnesses in the nuclear scope. Evaluate
-      // only the original predication locally, and its new modifiers in c.
-      return body.mapBody(p=>{
-        const original=under(p,()=>local);
-        return under(maps.reduce((q,f)=>f(q),original),()=>c);
-      })(local);
-    };
-    if(body.mapBody) v.mapBody=f=>under(body,change,[...maps,f]);
-    if(body.describe) v.describe=(c,r)=>body.describe(change(c),r);
-    if(body.asInstance) v.asInstance=under(body.asInstance,change);
-    return v;
+  // The binder is supplied by the caller, so an outside modifier keeps its own scope.
+  function under(body,change){
+    return Object.assign((c,k)=>body(change(c),k),{slot:body.slot});
   }
   function spell(mode,parts) {
     const text=mode==='text', radix=Number(mode.slice(4));

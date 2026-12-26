@@ -51,6 +51,7 @@ function SuliEditor({$,L,S,refresh,example}) {
   function fields() {
     const kind=$('kind').value;
     $('special').hidden=kind==='plain';
+    $('scopeOption').hidden=!['expand','formula'].includes(kind);
     $('rulelabel').textContent=kind==='formula'?'中缀公式':kind==='expand'?'展开式':kind==='op'?'解释码':'显示符号';
     $('rule').placeholder=kind==='formula'?'X#Y=Z':kind==='expand'?'mul($1,$1)':kind==='op'?'mul':'如 Bond';
     $('rulehint').textContent=kind==='formula'?'X、Y、Z 依次指第 1 至 3 项，也可用 $1、$2 等。新符号 # 默认是二元函数。':kind==='expand'?'$1、$2 按论元顺序编号。可嵌套解释码和已登记词，常量直接写 d1 等。':
@@ -62,6 +63,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     $('remove').disabled=!id;
     $('word').readOnly=!!id;
     for(const f of ['word','type','gloss','mod','target']) $(f).value=row[f]||'';
+    $('nuclear').checked=!!row.nuclear;
     $('multi').value=row.chain||(row.fold?.by?'by':row.fold?.min===2?'min':row.fold?'fold':'');
     $('combiner').value=row.fold?.by||'';
     showCombiner();
@@ -75,6 +77,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     const read=id=>$(id).value.trim(), kind=read('kind');
     const row={word:read('word').toLowerCase(),gloss:read('gloss')};
     if(read('type')) row.type=read('type');
+    if(['expand','formula'].includes(kind)&&$('nuclear').checked) row.nuclear=true;
     if(read('target')) row.target=read('target').toLowerCase();
     if(kind!=='plain') {
       const multi=read('multi');

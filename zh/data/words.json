@@ -199,6 +199,7 @@
   },
   {
     "word": "mayu",
+    "nuclear": true,
     "type": "N>Q",
     "op": "-",
     "group": "量化与定指",
@@ -208,6 +209,7 @@
   },
   {
     "word": "lisi",
+    "nuclear": true,
     "type": "N>Q",
     "op": "-",
     "group": "量化与定指",
@@ -379,7 +381,7 @@
     "type": "e>R>e>p",
     "op": "share",
     "group": "性质与关系操作",
-    "gloss": "同一主项分别满足各组关系和宾语。主项后依次给出关系、宾语，可重复"
+    "gloss": "共享主项。X bupu R Y S Z 依次给出关系和宾语。X (R bupu) Y Z 共用一个关系，至少接两个宾语"
   },
   {
     "word": "tife",
@@ -401,6 +403,15 @@
     "op": "restrictRel",
     "group": "性质与关系操作",
     "gloss": "限定 A，A 与量化对象存在指定关系"
+  },
+  {
+    "word": "fipe",
+    "type": "R>N>R>N",
+    "op": "-",
+    "group": "性质与关系操作",
+    "gloss": "对每个同时满足 B(y) 和 R(x,y) 的 y，S(x,y) 都成立",
+    "mod": "logic",
+    "expand": "all(intersect($2,$1($4)),$3($4))"
   },
   {
     "word": "kapi",
@@ -10901,6 +10912,7 @@
   },
   {
     "word": "dela",
+    "nuclear": true,
     "type": "N>e>Q",
     "op": "-",
     "group": "群体与分配",
@@ -10919,6 +10931,7 @@
   },
   {
     "word": "guwa",
+    "nuclear": true,
     "type": "N>Q",
     "op": "-",
     "group": "群体与分配",

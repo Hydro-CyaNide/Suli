@@ -256,3 +256,15 @@ na fagi sado kayo ni losa musa
 ## 笑声和感叹
 
 `Haha!` 表示笑声，`Wi lafi.` 表示我笑。独立感叹也可写成 `Ha!`（笑）、`A!`（惊讶）、`Ya!`（恍然）和 `Wa!`（赞叹）。短式后紧接句号或叹号。比较 `Wa!` 和 `Bobe wa.`，后一句说这是一个地方。
+
+## 9　同一个人，同一本书
+
+Wi podaibupu yu bobe. 我看见你，也看见这位。podaibupu 是 na poda bupu ni 的紧缩式，可以接两个或更多宾语。Yeutomi podaibupu wi yu. 只选一次见证人。即使你我各有人看见，也未必有一个人同时看见了我们俩。
+
+把 Wi soma 的宾语留空，就得到“我读的”。Buku beke wiusoma 是“我读的书”。如果要说“人人都读过的书”，用 Buku fike somaitife yeutehu。先交换读者和读物，再用 yeutehu 给读者量化。
+
+Yeutehu na fibo fipe gatu balu. 每个人都喜欢自己喂养的每只猫。把一个人固定下来，先找他喂的猫，再逐只问他是否喜欢。没喂猫的人也符合这个条件。若只数他既喂又喜欢的猫，用 fibo bigu balu。
+
+Gatu mayu biye ni meba fudo kowa. 很多猫在这里睡觉。地点限定睡眠，数量统计猫。若要指定时间，可以用外层的时间词。Mifu goko ni malo. 表示昨天有时没下雨。Mifu malo ni goko. 表示昨天一次雨都没下。裸句的时间由语境决定。
+
+[核心语义 · 四页](core.html) · [语义 PDF](Suli-core.pdf) · [关系从句与量化练习](relative.html)

@@ -15,6 +15,7 @@
 | [在线解析器](https://hydro-cyanide.github.io/Suli/zh/) · [分类词典](zh/LEXICON.md) | [Parser](https://hydro-cyanide.github.io/Suli/en/) · [Dictionary](en/LEXICON.md) |
 | [雾港的第四盏灯](https://hydro-cyanide.github.io/Suli/zh/textbook/) · [教材 PDF](zh/textbook/Suli-Story.pdf) | [The Fourth Light in Fog Harbor](https://hydro-cyanide.github.io/Suli/en/textbook/) · [Textbook PDF](en/textbook/Suli-Story.pdf) |
 | [入门指南](zh/GUIDE.md) · [速查表 PDF](zh/cheatsheet.pdf) | [Getting started](en/GUIDE.md) · [Quick reference PDF](en/cheatsheet.pdf) |
+| [四页核心语义](zh/core.html) · [PDF](zh/Suli-core.pdf) · [关系从句与量化](zh/relative.html) | [Core semantics](en/core.html) · [PDF](en/Suli-core.pdf) · [Relative clauses and quantifiers](en/relative.html) |
 | [语言规范与形式语义](zh/SULI.md) · [例句集](zh/EXAMPLES.md) | [Specification and formal semantics](en/SULI.md) · [Examples](en/EXAMPLES.md) |
 | [基础概念](zh/FOUNDATIONS.md) · [日常与网络](zh/DAILY.md) | [Basic concepts](en/FOUNDATIONS.md) · [Everyday life online](en/DAILY.md) |
 

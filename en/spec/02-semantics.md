@@ -86,6 +86,12 @@ All four words require at least two inputs. Each can itself be a group, as in ga
 
 **One subject, separate objects.** In X bupu R₁ Y₁ R₂ Y₂ … supply one or more complete pairs of a binary relation and its object. For a given x the result is R₁(x,Y₁) ∧ R₂(x,Y₂) ∧ … . A subject quantifier scopes over the whole conjunction once. Each object has its own local quantification and target interpretation. Thus yeufako bupu soma buku puse wo says exactly one person both reads a book and drinks water. The actions have separate instances. For different argument positions, use an explicit flip or bind a variable with tete.
 
+**One subject with a repeated relation.** In X (R bupu) Y₁ Y₂ … the entire group (R bupu) is the head and takes at least two objects. Write the group with na … ni or use the two-word contraction, as in podaibupu. Infer R once, then pair it with each object independently. Wi podaibupu yu bobe. is equivalent to Wi bupu poda yu poda bobe. For one object use X R Y. For multiple relations sharing both participants use bigu. The instances remain separate, so the conjunction provides no common r.
+
+**Relative clauses and dependent quantification.** Leaving one entity position open yields N. Buku beke wiusoma denotes books I read. To keep the subject open and quantify the other position use A fike R Q = λx.[A(x) ∧ Q(λy.R(x,y))]. Buku fike somaitife yeutehu denotes books everyone read. To leave the middle position of a three-place relation open, supply the first argument and swap the remaining positions with tife.
+
+R fipe B S yields N and expands to λx.∀y[(B(y) ∧ R(x,y)) → S(x,y)]. Yeutehu na fibo fipe gatu balu. checks each person against every cat they feed. Anyone feeding none qualifies. An instance modifier on the result reaches each S instance. For the weaker claim that each cat feeder likes at least one cat they feed, use Ye fike fibo na gatu liyu hoti ni ni mufo na balu tife hoti. To count the intersection instead, Yeutehu na fibo bigu balu ni gatuifagi. requires exactly two cats per person. Universal and majority claims depend on the restriction and cannot generally be reduced to counting the intersection.
+
 **Operations and sets.** Combine the arguments in order with sado for addition, guge for multiplication, mewe for union and kimu for intersection. Read tame sado fagi kayo as (1+2)+3. The word sayo takes the union of the singleton sets of its arguments. Thus tame sayo fagi kayo gives {1,2,3}. A set counts as one element in na tame sayo ni sayo fagi, giving {{1},2}. Use lase for the empty set.
 
 **Comparison chains.** Use losa, dasi, paso, seyu or piyo to compare adjacent terms. Give a repeated comparison once, as in tame dasi fagi kayo for 1 < 2 < 3. When mixing comparisons, spell out every link, as in tame seyu fagi dasi kayo for 1 ≤ 2 < 3. Use teyo on its own to compare every pair of positions i < j. This makes tame teyo fagi tame false. Each quantifier takes scope once in argument order. A middle operand denotes the same object in both comparisons. The parser builds the formula and the model determines truth.
@@ -150,10 +156,10 @@ The definite description for a graph relation presupposes a unique output. Sever
 modify(D,B)         ≔ λr.[D(r) ∧ B(r)]      apply Close in propositional use
 relate(D,H,z)       ≔ modify(D,λr.H(r,z))
 expose(D)           ≔ λx.D(x)                x:e
-modify(Q(A)(B),F)   ≔ Q(A)(λx.modify(B(x),F))    when mapBody is available
+modify(Q(A)(B),F)   ≔ Q(A)(λx.modify(B(x),F))    for a quantifier with an accessible nuclear scope
 ~~~
 
-``fohi``, ``meba``, and ``gami`` correspond to these three interfaces. For ordinary e values that can provide asInstance, D_out can only be used when the target p slot is declared as an instance slot. Template compilation will mark slots passed directly to modify or expose as instance slots. General e cannot be promoted to p. Words expanded to numerals do not have an ordinary instance interface. There is no such automatic conversion for a.
+``fohi``, ``meba``, and ``gami`` correspond to these three interfaces. For ordinary e values with a local instance slot, D_out can only be used when the target p slot is declared as an instance slot. Template compilation will mark slots passed directly to modify or expose as instance slots. General e cannot be promoted to p. Words expanded to numerals do not have an ordinary instance interface. There is no such automatic conversion for a.
 
 ~~~text
 na na wi koti bobe ni meba fubu belo ni meba fudo kowa
@@ -161,7 +167,9 @@ na na wi koti bobe ni meba fubu belo ni meba fudo kowa
 fubu°(r,z) ≡ ∃s fubu(s,r,z)
 ~~~
 
-The same r can attach any relation repeatedly. Properties joined by fupe or beke share only the entity. Ordinary conjunction, negation, modality, equality, and already closed complex propositions do not have a single instance. modify can pass through quantifiers that implement mapBody into the main predicate, and the restriction domain remains unchanged. expose requires a directly describable, and when counting events, it extracts first inside the quantifier. with and outer retain describe, asInstance, and mapBody when possible, and the explanatory context modified by addition is still the outer one. To talk about propositions, properties, or relations themselves, use the corresponding concept word. To talk about an occurrence, use the reporting relation in §6.
+There are two instance slots. A local slot supports repeated modification and extraction with gami. A bound slot passes the modifier into each instance in the nuclear scope, leaving the restriction unchanged. The quantified result offers no single instance for extraction. To count events, extract inside the quantifier. with and outer preserve available slots. Added modifiers use the outer context. fupe and beke share only an entity. Ordinary conjunction, negation, modality and equality have no single instance. For propositions, properties or relations themselves, use concept words. For an act use the reporting relation in §6.
+
+tehu, mufo, tomi, fako, sole, fuyu, leye, fida, sowa, gile, foke, liyu, silo, mayu, lisi, dela and guwa pass modifiers into the nuclear scope. Gatu mayu biye ni meba fudo kowa. counts cats sleeping here. With dela and guwa the main predicate applies to the selected group. Distribution depends on words such as kitu. A signature ending in N>p alone does not establish this behavior.
 
 ## 4　Logic, Quantification, Binding, and Dynamic Semantics
 
@@ -222,9 +230,8 @@ if(L,R)      ↦ (∀X.(F→W(R,Γ₁)), [], Γ)                 (F,X,Γ₁)=V(L
 weakEvery(x,A,B)
              ↦ (∀x.((∃X.F) → ∃X.(F∧W(B,Γ₁))), [], Γ)  (F,X,Γ₁)=V(A,Γ)
 scope(P)     ↦ (W(P,Γ), [], Γ)
-at(t,P)      ↦ (@[W(t,Γ)](F), X, Γ₁)                   (F,X,Γ₁)=V(P,Γ)
-presuppose(B,P) ↦ (PRE[W(B,Γ)](F), X, Γ₁)              as above
-timeSome(t,G,P) ↦ (∃t.(W(G,Γ)∧F), X, Γ₁)               as above
+F(u,P) [forward] ↦ (F(W(u,Γ),φ), X, Γ₁)                (φ,X,Γ₁)=V(P,Γ)
+Examples include @[t], PRE[B] and both layers of a restricted existential. Only the body passes on new labels.
 other nodes op(n₁,…,nₖ) ↦ (op(W(n₁,Γ),…,W(nₖ,Γ)), [], Γ)
 ~~~
 

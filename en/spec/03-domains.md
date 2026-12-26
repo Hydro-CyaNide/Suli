@@ -2,7 +2,9 @@
 
 ### 5.1　Evaluation Points and Instances
 
-S denotes the time of the current speaker's utterance, and T=c[time] denotes the current reference time. If speech root is not opened, T=S. When opened, each turn root is Sᵢ=Time(uᵢ). T is a parameter for interpreting the proposition, not attached to every atom. `mufe` takes S, `saka` reads T, and `moti` returns to S. Temporal positioning can be nested, and exiting restores the state. The next sentence does not automatically inherit the local time of the previous one.
+A bare proposition leaves time to context. Explicit time words can read the root reference point. A bare assertion acquires no automatic @[S]. Place and speed can constrain one work instance r. Evaluating a proposition at a time changes the inner reference point. The two operations can have different scopes.
+
+S denotes the time of the current speaker's utterance, and T=c[time] denotes the current reference time. With speech disabled, the initial T equals S. With speech enabled, each turn starts with Sᵢ=Time(uᵢ). T is a parameter for interpreting the proposition, not attached to every atom. `mufe` takes S, `saka` reads T, and `moti` returns to S. Temporal positioning can be nested, and exiting restores the state. The next sentence does not automatically inherit the local time of the previous one.
 
 ~~~text
 at(t,P)(c)      = @[t](P(c[time↦t]))

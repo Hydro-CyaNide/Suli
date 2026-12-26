@@ -3,8 +3,9 @@
 (function(root,build){
   if (typeof module==='object') module.exports=build;
   else root.SuliDiscourse=build;
-})(globalThis, function resolve(raw,remaining) {
+})(globalThis, function resolve(raw,remaining,meta) {
   'use strict';
+  const {lookup,push}=meta;
   remaining??=Infinity;
   const node=(op,...args)=>({op,args});
   const close=(box,kind='some',test=box.test)=>
@@ -16,6 +17,11 @@
     if(--remaining<0) throw Error('Expansion too large. Split the expression');
     const walk=(x,scope=env)=>close(visit(x,scope));
     const [a,b,c]=n.args||[];
+    // Only the body contributes names. This rule is independent of the operator.
+    if(n.forward){
+      const left=walk(a), body=visit(b,env);
+      return {...body,test:node(n.op,left,body.test)};
+    }
     switch (n.op) {
       case 'dialogue': {
         const bindings=[];
@@ -37,36 +43,21 @@
         const args=n.args.map(visitTurn);
         return isolated({op:'dialogue',bindings,args},env);
       }
-      // Export only marked individuals from a factual time shift. The
-      // restricted time variable stays bound locally. Higher operators
-      // (including scope, negation and modals) can still close the box.
-      case 'at':
-      case 'presuppose': {
-        const left=walk(a),body=visit(b,env);
-        return {...body,test:node(n.op,left,body.test)};
-      }
-      case 'timeSome': {
-        const guard=walk(b),body=visit(c,env);
-        return {...body,test:node('some',a,node('and',guard,body.test))};
-      }
       case 'scope':
         return isolated(walk(a),env);
       case 'ref':
-        if (!env.has(n.label)) throw Error('Pronoun '+n.label+' has no accessible binder or antecedent');
-        return isolated(env.get(n.label),env);
+        if (!lookup(env,n.label)) throw Error('Pronoun '+n.label+' has no accessible binder or antecedent');
+        return isolated(lookup(env,n.label),env);
       case 'intro': {
-        if (env.has(n.label)) throw Error('Reference label '+n.label+' already used in this scope. Choose a different label');
-        const next=new Map(env);
-        next.set(n.label,a);
+        if (lookup(env,n.label)) throw Error('Reference label '+n.label+' already used in this scope. Choose a different label');
+        const next=push(env,[[n.label,a]]);
         return {test:walk(b),env:next,vars:[a]};
       }
+      case 'if':
       case 'and': {
         const left=visit(a,env), right=visit(b,left.env);
+        if(n.op==='if')return isolated(close(left,'all',node('if',left.test,close(right))),env);
         return {test:node('and',left.test,right.test),env:right.env,vars:left.vars.concat(right.vars)};
-      }
-      case 'if': {
-        const left=visit(a,env);
-        return isolated(close(left,'all',node('if',left.test,walk(b,left.env))),env);
       }
       case 'weakEvery': {
         // Non-vacuous per subject if witnesses exist. Only ONE suitable tuple
@@ -79,7 +70,7 @@
         return isolated(n.args?{...n,args:n.args.map(x=>walk(x))}:n,env);
     }
   }
-  const box=visit(raw,new Map());
-  const referents=Object.fromEntries([...box.env].map(([k,v])=>[k,v.value]));
+  const box=visit(raw,{frames:[]});
+  const referents=Object.fromEntries(box.env.frames.flatMap(f=>[...f]).reverse().map(([k,v])=>[k,v.value]));
   return {logic:close(box),referents};
 });

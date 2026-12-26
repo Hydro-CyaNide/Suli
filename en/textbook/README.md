@@ -1,14 +1,16 @@
 # The Fourth Light in Fog Harbor
 
-A story course in Suli for complete beginners. Six acts of four lessons each, fifteen optional labs, a final case and a 216-item word index.
+A story course in Suli for complete beginners. Six acts of four lessons each, nineteen optional labs, a final case and a 226-item word index.
 
 - The [interactive book](index.html) is a standalone web page. Open it locally or on a static site. Its parser works offline.
-- The [print edition](Suli-Story.pdf) has 86 pages in A4 format. The contents, answers and index include internal links.
+- The [print edition](Suli-Story.pdf) has 91 pages in A4 format. The contents, answers and index include internal links.
 - Import [trial.json](trial.json) into the book’s dictionary for the optional exercise on page 70. The trial word bupi is outside the official vocabulary.
 
 Lesson 13 and [Lab 7](index.html#x7) use a log of box openings to explain the hidden instance r. [Labs 8–12](index.html#x8) explore tense, comparison, roles, replicas and fiction through a photo, a weigh-in and a play.
 
 [Labs 13–15](index.html#x13) use a letter, a delegation and a repair box to explore topics, connections, membership and composition.
+
+[Labs 16–19](index.html#x16) cover shared subjects and predicates, dependent quantification, relative clauses and negation. See [Core semantics](../core.html) and the [interactive exercises](../relative.html).
 
 ## Interactive Reading
 

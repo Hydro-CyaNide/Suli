@@ -82,6 +82,7 @@ Strict checking with fragments allowed. Examples use logic and math. Conversatio
 | tife | flip | wi na poda tife ni yu | poda°(yu°, wi°) |
 | sise | complement | bobe na mela sise | ¬(mela°(bobe°)) |
 | fike | restrictRel | na fama fike dofi na dagi tomi ni ni tehu mamo | ∀x1:e.(((fama°(x1) ∧ ∃x2:e.((dagi°(x2) ∧ dofi°(x1, x2)))) → mamo°(x1))) |
+| fipe | all(intersect($2,$1($4)),$3($4)) | yeutehu na liya fipe fewe sata | ∀x1:e.((ye°(x1) → ∀x2:e.(((fewe°(x2) ∧ liya°(x1, x2)) → sata°(x1, x2))))) |
 | kapi | and($1($3),@kado($1,$2,$3)) | gatu kapi tila ni biye | ∃x1:e.(((gatu°(x1) ∧ kado°(λx2:e.(⟨gatu°(x2)⟩), λx3:e.(⟨tila°(x3)⟩), x1)) ∧ biye°(x1))) |
 | depo | restrictRel($1,flip($2),none($1),$3) | gatu depo desa ni biye | ∃x1:e.(((gatu°(x1) ∧ ¬(∃x2:e.((gatu°(x2) ∧ desa°(x2, x1))))) ∧ biye°(x1))) |
 | taso | unionProp | wi na ye taso pifi | (ye°(wi°) ∨ pifi°(wi°)) |

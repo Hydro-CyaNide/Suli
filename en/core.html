@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suli · Core semantics in four pages</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#e9eff2;color:#20394b;font:10.8pt/1.36 "Segoe UI",Arial,sans-serif}
+section{background:white;width:210mm;min-height:296mm;margin:7mm auto;padding:13mm 16mm 11mm;display:flex;flex-direction:column;break-after:page;box-shadow:0 2px 20px #25476318}
+section:last-child{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;color:#456984;font:9pt/1.5 'Microsoft YaHei',sans-serif;letter-spacing:.07em}
+header{padding-bottom:3mm;border-bottom:1px solid #a8bacb;margin-bottom:5mm}
+header b{font:bold 15pt Cambria;color:#164e81}
+footer{margin-top:auto;padding-top:5mm}footer span{border-top:1px solid #c7d7e3;flex:1;padding-top:2.5mm}footer span:last-child{text-align:right}
+h1,h2,b,strong{color:#103f6b}h1,h2{line-height:1.35;margin:0}
+h1{font-size:22pt;letter-spacing:.02em}h2{font-size:13pt;margin:3mm 0 1mm}
+p{margin:1mm 0}.lead{font-size:11.8pt;color:#2c6489;margin:2.5mm 0 3.5mm}
+i{font:normal 12pt 'Cambria Math',Cambria,serif;color:#193d63}code{font:11pt/1.52 Consolas,monospace;color:#005e71}em{font-style:normal;color:#347093}
+aside,.math{padding:2.7mm 4mm;margin:1.5mm 0;background:#eef5fb;border-left:3px solid #3275ab;break-inside:avoid}
+aside{background:#eff7f7;border-color:#418883}aside code{display:block;font-weight:bold}
+.math{font:11.6pt/1.45 'Cambria Math','Microsoft YaHei',serif;color:#123f6a}
+table{border-collapse:collapse;width:100%;font-size:10.5pt;margin:1.7mm 0}
+td,th{border-bottom:1px solid #d3e0e9;text-align:left;padding:1.3mm 2mm;vertical-align:top}th{background:#f0f5f9;color:#3d5c73;font-size:9.5pt}td:first-child{white-space:nowrap}small{font-size:9.8pt;color:#45647b}
+@media print{body{background:white}section{margin:0;box-shadow:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media screen and (max-width:810px){section{width:100%;min-height:auto;padding:6vw;margin:0 0 3vw}body,table{font-size:15px}td:first-child{white-space:normal}h1{font-size:24px}.math,code{overflow-wrap:anywhere}}
+nav{margin:1.5rem auto 0;padding:0 1rem;max-width:210mm;font-size:14px;text-align:right}a{color:#164e81}@media print{nav{display:none}}@media screen and (max-width:500px){section{overflow-wrap:anywhere}table{font-size:13px}td,th{padding:4px}i{font-size:1em}}
+</style>
+<body><nav><a href="../index.html?lang=en">Suli</a>　·　<a href="specification.html">Specification</a>　·　<a href="relative.html">Relative clauses</a>　·　<a href="Suli-core.pdf">PDF</a></nav><section><header><b>（∴） Suli</b><span>Core semantics</span></header><h1>From a phrase to a formula</h1>
+<p class="lead">Find the expression waiting for an argument. What does it still need?</p>
+<aside><code>Wi mamo.</code>I work. The sentence leaves the time and place open.</aside>
+<h2>Types tell us what is missing</h2>
+<p>An entity <i>e</i> can be a person, a thing or a particular occurrence. A proposition <i>p</i> retains a formula for interpretation. A communicative act <i>a</i> can be a question or a request. If <i>f : α → β</i>, giving it an <i>α</i> yields a <i>β</i>. Arrows associate to the right.</p>
+<table><tr><th>Short form</th><th>How to use it</th><th>Example</th></tr>
+<tr><td><i>N = e → p</i></td><td>Test a property of an entity.</td><td><code>mamo</code> work</td></tr>
+<tr><td><i>R = e → e → p</i></td><td>Test a relation between two entities in order.</td><td><code>poda</code> see</td></tr>
+<tr><td><i>Q = N → p</i></td><td>Give a quantifier a property to test.</td><td><code>gatuitomi</code> at least one cat</td></tr></table>
+<h2>Order each group once</h2>
+<p>A group enclosed by <code>na … ni</code> counts as one item. Initial <code>na</code> and final <code>ni</code> may be omitted at sentence boundaries. A single item stands alone. Otherwise the second item is the head, which takes the first item, then the third, fourth and so on. The head itself can be a group.</p>
+<div class="math">A H B C　↦　H(A)(B)(C)　　　 (λx. F(x))(u)　↦　F(u)</div>
+<p><i>λx</i> leaves a position open. Write <i>I</i> for <code>wi</code>. Then <code>Wi mamo.</code> gives <i>Work°(I) : p</i>. See page 2 for the circle. <code>Wi poda</code> gives <i>λy. See°(I,y) : N</i>, “what I see”. The missing object stays open.</p>
+<h2>What if a property fills an entity position?</h2>
+<p>When the remaining signature is known and this group completes a proposition, a property <i>A</i> in an entity position becomes <i>tomi(A)</i>. Quantifiers in ordinary entity positions take scope from left to right, outermost first.</p>
+<div class="math">tomi(A) = λB. ∃x [A(x) ∧ B(x)]<br>Wi poda gatu.　↦　tomi(Cat°)(λx. See°(I,x))<br>　　　　　　　 ↦　∃x [Cat°(x) ∧ See°(I,x)]</div>
+<p>I see a cat, possibly more than one. A designated target position keeps the quantifier inside a description (page 4). A head expecting a property simply takes that property.</p>
+<footer><span>Suli · Core semantics</span><span>Types and application　 /　01</span></footer></section>
+<section><header><b>（∴） Suli</b><span>Core semantics</span></header><h1>Which instance of working?</h1>
+<p class="lead">A shared variable ties speed and location to the same instance of work.</p>
+<aside><code>Wi mamo ni fohi mabi ni meba fudo kowa.</code>On one occasion I work quickly here. Each <code style="display:inline">ni</code> matches an omitted initial <code style="display:inline">na</code>.</aside>
+<h2>Open the circle</h2>
+<p>Once an ordinary predicate has its overt arguments, <i>r : e</i> identifies a particular instance that makes it true. Keep the property <i>D</i> available until assertion binds the instance existentially. This works for actions, states, properties and relations.</p>
+<div class="math">D = λr. Work(r,I)　　　　Work°(I) = ∃r D(r)</div>
+<p>Here <i>Work</i> is already the underlying relation. It introduces no further instance. The variable <i>r</i> answers “which one?” It supplies no default time, location or instrument.</p>
+<h2>Add conditions on the same variable</h2>
+<table><tr><th>Phrase so far</th><th>Property retained</th></tr>
+<tr><td><code>wi mamo</code></td><td><i>D₀ = λr. Work(r,I)</i></td></tr>
+<tr><td><code>… fohi mabi</code> quickly</td><td><i>D₁ = λr. [D₀(r) ∧ Fast°(r)]</i></td></tr>
+<tr><td><code>… meba fudo kowa</code> here</td><td><i>D₂ = λr. [D₁(r) ∧ At°(r,here)]</i></td></tr></table>
+<p><code>fohi</code> adds a property. <code>meba</code> first combines a relation with an object to make a property, then does the same. Ending here yields <i>∃r D₂(r)</i>. Even if we expand both circles, the work instance stays the same.</p>
+<p>Suppose I work quickly at home and slowly here. “I sometimes work quickly” and “I work here” can both hold while the example is false. Two separate existential claims lose this distinction.</p>
+<h2>Referring to an instance</h2>
+<p><code>gami</code> returns a directly available <i>D</i> as an <i>N</i>. Thus <code>wi mamo ni gami</code> picks out instances of my work. On the next page we name one.</p>
+<p>Negation and conjunction offer no single instance. A quantifier can pass a modifier to its main predicate. Each cat may sleep here without there being a single collective sleep to extract.</p>
+<small>An ordinary value word relates an instance and an output by G(r,v). Its value ιv.∃r G(r,v) presupposes a unique output. Its instance property is λr.∃v G(r,v). Logical words expand by definition.</small>
+<footer><span>Suli · Core semantics</span><span>Instances and modifiers　 /　02</span></footer></section>
+<section><header><b>（∴） Suli</b><span>Core semantics</span></header><h1>Can the next sentence refer back?</h1>
+<p class="lead">Name an instance, then track how far the name travels.</p>
+<aside><code>Wi mamo ni gami ni liyu hoti ni mabi. Hoti fudo kowa.</code>On one occasion I work quickly. That occasion is here.</aside>
+<p><code>liyu</code> introduces an object satisfying the preceding property, with <code>hoti</code> as its label. Write <i>F(r) = Work(r,I) ∧ Fast°(r)</i> for the first sentence and <i>H(r) = At°(r,here)</i> for the second.</p>
+<h2>Keep two columns open</h2>
+<p>Given the accessible names <i>Γ</i>, read an assertion as <i>[X | φ]</i>. Record new labels and variables on the left, conditions on the right. At the end, closure <i>C</i> binds the variables existentially. A dash marks an empty column.</p>
+<div class="math">C([X | φ]) = ∃X φ　　　　C([– | φ]) = φ<br>First　[hoti ↦ r | F(r)]　　　Then　[hoti ↦ r | F(r) ∧ H(r)]</div>
+<p>Closure gives the formula on page 2. The single sentence there left <code>hoti</code> unused. Only explicit labels enter the left column.</p>
+<h2>Conditionals from conjunction and negation</h2>
+<p><b>Conjunction.</b> If <i>A</i> gives <i>[X | φ]</i>, interpret <i>B</i> with <i>X</i> added to <i>Γ</i>. If this gives <i>[Y | ψ]</i>, then <i>A ∧ B</i> gives <i>[X,Y | φ ∧ ψ]</i>. Both <code>sala</code> and consecutive assertions work this way. <b>Negation.</b> <i>¬A</i> gives <i>[– | ¬C(A)]</i>.</p>
+<div class="math">A → B　≔　¬(A ∧ ¬B)<br>　　　　 ↦　[– | ¬∃X (φ ∧ ¬∃Y ψ)]　≡　[– | ∀X (φ → ∃Y ψ)]</div>
+<aside><code>Wi mamo ni gami ni liyu hoti ni mabi ni tufa na hoti fudo kowa.</code>Every occasion on which I work quickly is here. This holds even if I never work.</aside>
+<p>The consequent can use <code>hoti</code>. The new label ends at the conditional. In disjunction <i>¬(¬A ∧ ¬B)</i> each side closes separately. Double negation restores truth conditions but loses new labels. Check the left column when rewriting.</p>
+<small>We use ∧, ¬, ∃ and = to explain basic extensional operations. Keep sentence structure for tracking references.<br>Labels must be fresh among accessible labels. A local λ name introduced by <code>tete</code> takes priority until its scope ends. Quantifiers and negation can read outer names. Always choose fresh variables.</small>
+<footer><span>Suli · Core semantics</span><span>Variables and scope　 /　03</span></footer></section>
+<section><header><b>（∴） Suli</b><span>Core semantics</span></header><h1>Who said it? When does it hold?</h1>
+<p class="lead">Keep the proposition intact until you know where it will be interpreted.</p>
+<aside><code>oLuma sewi na fami mamo.</code>Luma says she herself works. The assertion commits us to the report. Whether she works remains open.</aside>
+<h2>Pass a formula as content</h2>
+<p>Write <i>⟨φ⟩</i> for structured content. Reporting introduces an utterance <i>s</i> and temporarily makes Luma the reported speaker. <code>fami</code> reads that position. Interpret the inner formula there and give the result to the outer relation.</p>
+<div class="math">∃s Say(s, Luma, ⟨∃r Work(r,Luma)⟩)　　 <small>Report frame omitted</small></div>
+<p>When an ordinary word takes a proposition, use <i>qₚ(P) = ⟨C(P)⟩</i>. Entities and acts pass unchanged. Apply <i>q(F) = λx. q(F(x))</i> recursively to function results. New labels close inside the content. Outer variables can still occur there.</p>
+<p><code>Wi poda gatu.</code> requires a cat I see. <code>Wi kimi gatu.</code> packages “at least one cat” as the target of my search, <i>hefa(tomi(Cat°))</i>. No actual cat need exist. The dictionary designates target positions.</p>
+<h2>Time enters when needed</h2>
+<p>A bare sentence leaves time to context. <code>febi</code> chooses a time <i>t</i> before reference point <i>T</i>, then reads the inner proposition with this temporary reference point. Write <i>@[t]</i> for evaluation at <i>t</i>. <code>Wi mamo ni febi.</code> means I worked in the past.</p>
+<div class="math">∃t [Time(t) ∧ Before(t,T) ∧ @[t](∃r Work(r,I))]</div>
+<p>Let <i>Y(t)</i> mean that <i>t</i> falls within yesterday. Let <i>R</i> mean that it rains. Swapping two words changes the scope of negation.</p>
+<table><tr><td><code>Mifu goko ni malo.</code></td><td><i>∃t [Y(t) ∧ @[t](¬R)]</i></td><td>At some point yesterday it was not raining.</td></tr>
+<tr><td><code>Mifu malo ni goko.</code></td><td><i>¬∃t [Y(t) ∧ @[t]R]</i></td><td>It never rained yesterday.</td></tr></table>
+<h2>What does the kernel need to know?</h2>
+<p>If <i>P</i> yields <i>[X | φ]</i>, an outer operation <i>F</i> normally gives <i>[– | F(C(P))]</i>. An operation marked for continuation gives <i>[X | F(φ)]</i>. Factual past <code>febi</code> allows continuation. Prediction and possibility close new labels. A newly bound time stays local.</p>
+<p>Composition handles types, variables, scope and content. Each model interprets its own operations, such as <i>@[t]</i>, progress or obligation. Dialogue rules handle requests and questions of type <i>a</i>.</p>
+<footer><span>Suli · Core semantics</span><span>Content and context　 /　04</span></footer></section>
+</body></html>

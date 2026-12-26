@@ -51,6 +51,7 @@ function SuliEditor({$,L,S,refresh,example}) {
   function fields() {
     const kind=$('kind').value;
     $('special').hidden=kind==='plain';
+    $('scopeOption').hidden=!['expand','formula'].includes(kind);
     $('rulelabel').textContent=kind==='formula'?'Infix formula':kind==='expand'?'Expansion':kind==='op'?'Operator code':'Display symbol';
     $('rule').placeholder=kind==='formula'?'X#Y=Z':kind==='expand'?'mul($1,$1)':kind==='op'?'mul':'e.g. Bond';
     $('rulehint').textContent=kind==='formula'?'X, Y and Z refer to arguments 1–3. You can also use $1, $2 and so on. A new symbol # defaults to a binary function.':kind==='expand'?'Number arguments $1, $2 … in order. Nest operator codes or registered words. Write constants such as d1 directly.':
@@ -62,6 +63,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     $('remove').disabled=!id;
     $('word').readOnly=!!id;
     for(const f of ['word','type','gloss','mod','target']) $(f).value=row[f]||'';
+    $('nuclear').checked=!!row.nuclear;
     $('multi').value=row.chain||(row.fold?.by?'by':row.fold?.min===2?'min':row.fold?'fold':'');
     $('combiner').value=row.fold?.by||'';
     showCombiner();
@@ -75,6 +77,7 @@ function SuliEditor({$,L,S,refresh,example}) {
     const read=id=>$(id).value.trim(), kind=read('kind');
     const row={word:read('word').toLowerCase(),gloss:read('gloss')};
     if(read('type')) row.type=read('type');
+    if(['expand','formula'].includes(kind)&&$('nuclear').checked) row.nuclear=true;
     if(read('target')) row.target=read('target').toLowerCase();
     if(kind!=='plain') {
       const multi=read('multi');

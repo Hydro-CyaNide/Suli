@@ -4,6 +4,8 @@
 
 [互动教材](textbook/README.md) · [教材 PDF](textbook/Suli-Story.pdf) · [速查表](cheatsheet.html) · [速查表 PDF](cheatsheet.pdf)
 
+[核心语义 · 四页](core.html) · [语义 PDF](Suli-core.pdf) · [关系从句与量化练习](relative.html)
+
 ![Suli · 用之简，解之严](assets/Suli.png)
 
 Suli 以同一套组合法表达日常陈述、问答、叙事和形式推理。读一个句子时，先找每一组的第二项，再把其余各项依次交给它。

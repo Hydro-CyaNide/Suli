@@ -4,7 +4,7 @@
   else root.SuliSpeech=install;
 })(globalThis,function install(api){
   'use strict';
-  const {rules,meta,node,call,instance,quote,name,typeName,project}=api;
+  const {rules,meta,node,call,instance,quote,name,typeName,project,domains}=api;
   const op=(id,type,fn)=>{rules[id]=[type,fn,'speech'];};
   const read=(c,key)=>meta.read(c,':'+key);
   const participants=c=>[read(c,'actor'),read(c,'addressee')];
@@ -16,10 +16,8 @@
     const [actor,audience]=pair?pair.map(x=>({op:'participant',value:x,sort:'e'})):
       options.alternate?(i%2?['B','A']:['A','B']).map(x=>name(x,'e')):
       [project('Speaker',u),project('Addressee',u)];
-    const origin=c.anchorTurns?project('Time',u):null;
     const frame=[[':actor',actor],[':addressee',audience]];
-    if(origin) frame.push([':time',origin]);
-    return {...meta.push(c,frame),actor,audience,origin};
+    return {...domains.enter(c,u,frame),actor,audience};
   }
   op('hereI','e',c=>c.actor);
   const hereYou=c=>c.embedded?c.audience:read(c,'addressee');
@@ -31,7 +29,7 @@
   op('reportAct','e>a>p',speaker=>action=>instance((c,r)=>{
     const who=speaker(c),to=project('Addressee',r);
     const local=meta.push({...c,embedded:true},[
-      [':speechEvent',r],[':speaker',who],[':listener',to],[':time',project('Time',r)],
+      [':speechEvent',r],[':speaker',who],[':listener',to],...domains.report(r),
       [':actor',who],[':addressee',to],[':target',null]
     ]);
     return {...call('Perform',[r,action(local)],'p'),instance:true};
@@ -40,32 +38,6 @@
   op('focus','e>e',x=>c=>node('focus',x(c)));
   op('aside','p>a>a',p=>a=>c=>node('aside',p(c),a(c)));
   op('contentOf','e>p',u=>c=>call('ContentOf',[u(c)],'p'));
-  const definitions={
-    askWhether:['p>a','act(ask,$1)'],askWhich:['N>a','act(ask,$1)'],
-    askPair:['R>a','act(ask,$1)'],askChoice:['p>p>a','act(ask,$1,$2)'],
-    request:['N>a','act(request,$1(get(addressee)))'],
-    command:['N>a','act(command,$1(get(addressee)))'],
-    promise:['N>a','act(promise,$1(get(actor)))'],
-    propose:['N>a','act(propose,$1(joint))'],
-    wish:['p>a','act(wish,$1)'],
-    address:['e>a>a','with(addressee,$1,$2)'],
-    respondTo:['e>a>a','with(target,$1,$2)'],
-    turnNumber:['e>e','history($1)'],previousTurn:['e','history(last)'],
-    previousQuestion:['e','history(question)'],previousAssertion:['e','history(assertion)'],
-    answer:['e>a','reply(answer,$1)'],answerPair:['e>e>a','reply(answer,$1,$2)'],
-    previousRequest:['e','history(request)'],state:['p>a','act(assert,$1)'],
-    expressSurprise:['p>a','act(surprise,$1)']
-  };
-  for(const [id,[type,expr]] of Object.entries(definitions)) op(id,type,expr);
-  for(const id of ['greet','farewell','thank','apologize','congratulate','welcomeReply','reassure',
-    'surprise','realization','pain','disgust','amusement','hesitation','doubt','relief','admiration'])
-    op(id,'a','act('+id+')');
-  for(const id of ['affirm','deny','accept','decline','acknowledge','unknown','repeatRequest','firstChoice','secondChoice'])
-    op(id,'a','reply('+id+')');
-  for(const id of ['polite','formal','urgent','respectful','joking'])
-    op(id,'a>a','manner('+id+',$1)');
-
-  // Templates are checked at dictionary load. No lexical spelling occurs here.
   function form(t,compile,fail) {
     const {id,args}=t;
     if(!['act','reply','manner','history'].includes(id)) return;

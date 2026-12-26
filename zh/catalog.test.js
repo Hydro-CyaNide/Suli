@@ -13,7 +13,8 @@ test('词典的最后一栏与逐词数据、附录和资料记录一致',()=>{
  const book=read('LEXICON.md');
  for(const [i,row] of lines.entries()){
    const cols=row.split('\t'),w=W[i].word;
-   A.equal(cols.length,12,w);
+   A.equal(cols.length,13,w);
+   A.equal(cols[11],W[i].nuclear?"true":"",w);
    A.deepEqual(cols[9]?JSON.parse(cols[9]):undefined,W[i].fold,w);
    A.equal(cols[10]||undefined,W[i].chain,w);A.equal(cols[0],w);
    A.equal(cols.at(-1),H[w]||'—');A.equal(map.get(w),cols.at(-1));

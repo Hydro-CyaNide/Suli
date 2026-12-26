@@ -49,6 +49,7 @@
   "tife": "R(y,x)",
   "sise": "¬A(x)",
   "fike": "A(x) ∧ Q(R(x))",
+  "fipe": "∀y ((B(y) ∧ R(x,y)) → S(x,y))",
   "kapi": "C(x) ∧ kado(C,D,x)",
   "depo": "C(x) ∧ ¬∃y(C(y) ∧ R(y,x))",
   "taso": "A(x) ∨ B(x)",

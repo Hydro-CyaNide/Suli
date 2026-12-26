@@ -71,7 +71,7 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 | act, reply | kind, sort=a, sorts, args=[speaker, hearer, ..., content, optional explicit target], can attach explicit, replyTo, or pending |
 | manner, topic, focus, aside, history | manner name kind with main action, marked item, [aside, action], or history query with query/local. A history query that can be resolved can be replaced by name |
 | dialogue, sequence | Ordered args. dialogue also has shared variable bindings. sequence does not assume logical conjunction between actions |
-| intro, ref, weakEvery, scope, timeSome | Dynamic interpretation intermediate node, resolved according to §4.3 |
+| intro, ref, weakEvery, scope and the forward flag | Intermediate nodes and continuation through the body, resolved according to §4.3 |
 
 Abbreviations only fold local instances, graph relation output, and specified notations. `∃r P(r,ā)` displays P°(ā) when the atomic is marked as instance and r does not appear in other arguments. Conjunction of shared instances still retains r. `¬◇[B]¬P` can be displayed as □[B]P, where the abbreviations for general, epistemic, normative, and situational basis are sequentially empty, ᴱ, ᴰ, ᶜ. When omitting information, the logic tree takes precedence. Discourse commitment in turns, cannot read the entire meaning of a compact judgment response.
 
@@ -81,9 +81,10 @@ Abbreviations only fold local instances, graph relation output, and specified no
 | --- | --- |
 | Lexical, Reference, Grouping, Writeback | syntax.js, maintain independence |
 | Morphology, Type, Definition, Example, and Mnemonic | lexicon.js, frames.js, mnemonics.js, ordinary and special words use the same entry |
-| Type, Minimal Inference, Instance, Quantification, Combination, Rendering | semantics.js |
+| Type, Minimal Inference, Instance, Quantification, Combination, Rendering | terms.js · kernel.js · semantics.js |
+| terms.js supplies types and instance slots. kernel.js composes expressions. semantics.js installs standard definitions. Data specify evaluation dimensions, reference points and ranges. Bare propositions have no automatic present tense. | domains.js · tam.js |
 | Wordpack, Template Compilation, Infix, Context, and Spelling | registry.js, infix.js, metalanguage.js |
-| Logic, Mathematics, Temporal Modality, Speech Act, Dynamic Anaphora | operators.js, tam.js, speech.js, discourse.js |
+| Logic, Mathematics, Temporal Modality, Speech Act, Dynamic Anaphora | operators.js, domains.js, tam.js, speech.js, discourse.js |
 | Examples and Tests | examples.js, each *.test.js, context-fixtures.json, spec/reading.json |
 | Frontend | cli.js, index.html, style.css, app.js, editor.js |
 | Current Material and Generation | spec/01…05 are the main text, spec/native.json is the engine operation explanation, spec/levels.json is the vocabulary stratification, grouping follows lexicon.js. build.js generates symbols.js (symbols and abbreviations for dictionary display), spec/topics.json, compiled book, classification vocabulary, data, examples, and single-file web pages |

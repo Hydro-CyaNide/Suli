@@ -199,6 +199,7 @@
   },
   {
     "word": "mayu",
+    "nuclear": true,
     "type": "N>Q",
     "op": "-",
     "group": "Quantification and definiteness",
@@ -208,6 +209,7 @@
   },
   {
     "word": "lisi",
+    "nuclear": true,
     "type": "N>Q",
     "op": "-",
     "group": "Quantification and definiteness",
@@ -379,7 +381,7 @@
     "type": "e>R>e>p",
     "op": "share",
     "group": "Operations on properties and relations",
-    "gloss": "one subject with one or more pairs of a relation and its object"
+    "gloss": "share one subject across relation–object pairs, or use (R bupu) as the head with at least two objects of R"
   },
   {
     "word": "tife",
@@ -401,6 +403,15 @@
     "op": "restrictRel",
     "group": "Operations on properties and relations",
     "gloss": "restrict A to those bearing the given relation to quantified objects"
+  },
+  {
+    "word": "fipe",
+    "type": "R>N>R>N",
+    "op": "-",
+    "group": "Operations on properties and relations",
+    "gloss": "for every y satisfying B and R(x,y), the same x also satisfies S(x,y)",
+    "mod": "logic",
+    "expand": "all(intersect($2,$1($4)),$3($4))"
   },
   {
     "word": "kapi",
@@ -10901,6 +10912,7 @@
   },
   {
     "word": "dela",
+    "nuclear": true,
     "type": "N>e>Q",
     "op": "-",
     "group": "Groups and distribution",
@@ -10919,6 +10931,7 @@
   },
   {
     "word": "guwa",
+    "nuclear": true,
     "type": "N>Q",
     "op": "-",
     "group": "Groups and distribution",

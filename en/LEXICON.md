@@ -2,7 +2,7 @@
 
 [Specification](SULI.md) · [Examples](EXAMPLES.md) · [Importable dictionary](data/words.json)
 
-Built-in words 1560, ordinary 1227, special 333, operator codes 334, examples and discourses 312. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
+Built-in words 1561, ordinary 1227, special 334, operator codes 334, examples and discourses 312. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
 
 ## Overview by use
 
@@ -14,7 +14,7 @@ The ordinary lexicon has 600 core and 625 extended entries plus two term interfa
 | Variables, binding and anaphora | 8 | 0 | 1 | 7 | 0 | 0 | 0 | 8 | 0 |
 | Quantification and definiteness | 19 | 1 | 18 | 0 | 0 | 0 | 0 | 19 | 0 |
 | Truth and identity | 13 | 0 | 12 | 1 | 0 | 0 | 0 | 13 | 0 |
-| Operations on properties and relations | 16 | 0 | 16 | 0 | 0 | 0 | 0 | 16 | 0 |
+| Operations on properties and relations | 17 | 0 | 17 | 0 | 0 | 0 | 0 | 17 | 0 |
 | Instance operations | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
 | Propositional reports | 6 | 0 | 6 | 0 | 0 | 0 | 0 | 6 | 0 |
 | Reference in reported speech | 13 | 0 | 13 | 0 | 0 | 0 | 0 | 13 | 0 |
@@ -68,7 +68,7 @@ The ordinary lexicon has 600 core and 625 extended entries plus two term interfa
 | Travel and shopping | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 39 |
 | Groups and distribution | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
 | Abstract relations | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
-| Total | 1560 | 1227 | 144 | 8 | 121 | 60 | 8 | 1197 | 355 |
+| Total | 1561 | 1227 | 145 | 8 | 121 | 60 | 8 | 1198 | 355 |
 
 ## Browse by topic
 
@@ -137,7 +137,7 @@ The ordinary lexicon has 600 core and 625 extended entries plus two term interfa
 | **sude** | Special · logic | p>p>p | ¬Y → X | A unless B | Conditionals u–e |
 | **muli** | Special · logic | p>p>p | □→ | counterfactual conditional | Conditionals u–i |
 
-### Operations on properties and relations（16）
+### Operations on properties and relations（17）
 
 | Word | Level | Type | Symbol | Definition and arguments | Mnemonic |
 |---|---|---|---|---|---|
@@ -146,10 +146,11 @@ The ordinary lexicon has 600 core and 625 extended entries plus two term interfa
 | **befu** | Special · logic | N>N>N | P₁(x) ∨ … ∨ Pₙ(x) | at least one of the listed properties holds of the same entity | be for properties, f for at least one |
 | **bigu** | Special · logic | R>R>R | R₁(x,y) ∧ … ∧ Rₙ(x,y) | the same ordered pair satisfies all listed relations | bi for relations, k or g for all |
 | **bife** | Special · logic | R>R>R | R₁(x,y) ∨ … ∨ Rₙ(x,y) | the same ordered pair satisfies at least one listed relation | bi for relations, f for at least one |
-| **bupu** | Special · logic | e>R>e>p | R₁(x,y₁) ∧ … ∧ Rₙ(x,yₙ) | one subject with one or more pairs of a relation and its object | — |
+| **bupu** | Special · logic | e>R>e>p | R₁(x,y₁) ∧ … ∧ Rₙ(x,yₙ) | share one subject across relation–object pairs, or use (R bupu) as the head with at least two objects of R | — |
 | **tife** | Special · logic | R>R | R(y,x) | reverse the two arguments of a binary relation | — |
 | **sise** | Special · logic | N>N | ¬A(x) | complement of a property | — |
 | **fike** | Special · logic | N>R>Q>N | A(x) ∧ Q(R(x)) | restrict A to those bearing the given relation to quantified objects | — |
+| **fipe** | Special · logic | R>N>R>N | ∀y ((B(y) ∧ R(x,y)) → S(x,y)) | for every y satisfying B and R(x,y), the same x also satisfies S(x,y) | — |
 | **kapi** | Special · logic | N>N>N | C(x) ∧ kado(C,D,x) | Class-relative property (class / quality / object). The object belongs to the class and meets its standard for the quality. | ka as in kado, with membership |
 | **depo** | Special · logic | N>R>N | C(x) ∧ ¬∃y(C(y) ∧ R(y,x)) | Top of a class (class / strict precedence relation / object). A member with no other member ahead of it. Ties are allowed. | de as in desa and degi, top rank |
 | **taso** | Special · logic | N>N>N | A(x) ∨ B(x) | satisfy either property or both | — |

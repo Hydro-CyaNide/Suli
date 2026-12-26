@@ -153,3 +153,41 @@ Mito tips over a wooden box. A battery rolls out. Can you tell what it was part 
 ~teha takes an element first. toho compares sets. To check a complete roster, compare two sets for equality.
 >Roster|Bobe na mebu tife ni ni huko ni losa na wi sayo yu.|this open member swap close close set-of close equals open I list you|This group consists of just you and me.
 !If we both belong, does that exclude Sela?|No. The final line collects every member on the left. losa requires an exact match with the list on the right.
+
+@ Two shadows, how many witnesses?|Sharing subjects and relations|bupu:share_subject bigu:both_relations poda:see hufi:hug
+The fog lifts. Mito points at Luma on the quay and calls to Sela beside him. Mito mentions two people and uses the word for seeing just once.
+>Mito|Wi podaibupu yu bobe.|I see·share you this-one|I see you and this person.
+>In full|Wi bupu poda yu poda bobe.|I share see you see this-one|I see you and this person.
+~podaibupu stands for na poda bupu ni. As the second item it takes at least two objects. For one, just say Wi poda yu.
+>Witness|Yeutomi podaibupu wi yu.|person·some see·share me you|Someone sees both me and you.
+>Same pair|Wi na poda bigu hufi ni yu.|I open see and hug close you|I see you and hug you.
+~The third sentence chooses a witness once. In the last sentence both relations share both participants. Each seeing or hugging has its own instance.
+!Would two separate witnesses, each seeing one of us, prove the third claim?|No. Find one person who sees us both.
+
+@ Who feeds which cats?|Restriction and counting|fipe:every_related_object fibo:feed balu:like mayu:many
+The post office adopts several cats. Luma keeps two lists. Who feeds which cats? Who likes which cats?
+>Luma|Yeutehu na fibo fipe gatu balu.|person·every open feed every-related cat like|Everyone likes every cat they feed.
+~For each person, check only the cats they feed. Someone who feeds none qualifies too. A label helps say that each feeder likes at least one of their cats.
+>Weak|Ye fike fibo na gatu liyu hoti ni ni mufo na balu tife hoti.|person restrict feed open cat introduce A close close weak-all open like swap A|Every cat feeder likes at least one cat they feed.
+>Overlap|Yeutehu na fibo bigu balu ni gatuifagi.|person·every open feed and like close cat·two|Each person both feeds and likes exactly two cats.
+>Mito|Gatu mayu biye ni meba fudo kowa.|cat many sleep close attach at here|Many cats sleep here.
+~Locate each sleep here, then count cats. A cat that sleeps here three times counts once.
+!Someone feeds three cats and likes two of the three. Which tests do they pass?|They fail the first test and pass the next two.
+
+@ The lending register|Building a relative clause|fike:restrict_by_relation tife:swap gaya:the_unique malo:yesterday
+The keeper brings two books. Luma saw the giver yesterday. Mito wants to know which books she has read.
+>Each|Yeutehu soma bukuifagi.|person·every read book·two|Everyone read exactly two books.
+>Shared|Bukuifagi somaitife yeutehu.|book·two read·swap person·every|Exactly two books were read by everyone.
+~In the first sentence two people could read entirely different books. In the second, only shared books count. Individuals may read others too.
+>Luma|Wi poda ni malo ni beke ye ni gaya ni dati ni tife wi ni beke buku ni tehu wiusoma.|I see close yesterday close and person close the close give close swap me close and book close every I·read|I read every book the person I saw yesterday gave me.
+~Here each ni groups everything so far. Only seeing is dated. Supply the giver, swap the remaining positions with tife and fill in the recipient wi. The gift stays open. Add beke buku to restrict it to books.
+!Did Luma necessarily read yesterday?|No. She could have read today. Even receiving no books would satisfy the universal claim.
+
+@ The keeper’s plans|Shared content and negation|fati:do pedo:plan libi:be_able goko:negate
+The last ferry docks. Mito says the sailors can do everything they plan to do. Luma asks whether that means they will do it.
+>Mito|Beloifati beloipedo ni tehu na beloifati beloilibi.|they·do they·plan close every open they·do they·can|They can do everything they plan to do.
+~belo points to the sailors. Pick an action and check whether they intend to perform it. Then check whether they can. Keep the action fixed across the two tests.
+>Unable|Beloifati beloipedo ni tehu na na beloifati beloilibi ni goko.|they·do they·plan close every open open they·do they·can close negate|They lack the ability to do each thing they plan to do.
+>Can refrain|Beloifati beloipedo ni tehu na na beloifati goko ni beloilibi.|they·do they·plan close every open open they·do negate close they·can|They can refrain from each thing they plan to do.
+~Find goko. Outside the ability claim it denies ability. Inside, it makes refraining the subject of the ability claim.
+!Can ability to act and ability to refrain coexist?|Yes. The sailors can light the lamp or leave it dark. Neither intention nor ability guarantees action.
