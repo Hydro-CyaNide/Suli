@@ -35,6 +35,13 @@
     "gloss": "you, plural group centered on the addressee"
   },
   {
+    "word": "hupu",
+    "type": "e",
+    "op": "previous",
+    "group": "Variables, binding and anaphora",
+    "gloss": "it or they (the selected topic or sole eligible participant in the preceding sentence, never a binding label)"
+  },
+  {
     "word": "hoti",
     "type": "e",
     "op": "var",
@@ -2352,7 +2359,7 @@
     "type": "e>e",
     "op": "topic",
     "group": "Discourse and modifiers",
-    "gloss": "mark a topic"
+    "gloss": "mark a topic (preserve reference and give it priority for the next hupu)"
   },
   {
     "word": "letu",

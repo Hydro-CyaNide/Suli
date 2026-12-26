@@ -1,7 +1,7 @@
 (function (root, build) {
-  if (typeof module === 'object') module.exports = build(require('./terms'),require('./syntax'),require('./operators'),require('./discourse'),require('./registry'),require('./metalanguage'),require('./domains'),require('./speech'));
-  else root.SuliKernel = build(root.SuliTerms,root.SuliSyntax,root.SuliOperators,root.SuliDiscourse,root.SuliRegistry,root.SuliMeta,root.SuliDomains,root.SuliSpeech);
-})(globalThis, (terms,syntax,operators,resolve,registry,meta,installDomains,installSpeech) => (packs,standard) => {
+  if (typeof module === 'object') module.exports = build(require('./terms'),require('./syntax'),require('./operators'),require('./discourse'),require('./registry'),require('./metalanguage'),require('./domains'),require('./speech'),require('./anaphora'));
+  else root.SuliKernel = build(root.SuliTerms,root.SuliSyntax,root.SuliOperators,root.SuliDiscourse,root.SuliRegistry,root.SuliMeta,root.SuliDomains,root.SuliSpeech,root.SuliAnaphora);
+})(globalThis, (terms,syntax,operators,resolve,registry,meta,installDomains,installSpeech,prepare) => (packs,standard) => {
   'use strict';
   const {signature,typeName,node,name,call,fixed,curry,apply,instance,close,use,attach,expose,quote,ordinary,freshener}=terms;
   // Sibling arguments are fixed before substituting into the final complement.
@@ -34,6 +34,7 @@
     eq:['e>e>p',a=>b=>c=>node('eq',a(c),b(c))],
     modify:['p>N>p',p=>q=>attach(p,q)],
     expose:['p>N',expose],
+    previous:['e',()=>{throw Error('hupu 需要上一句提供对象')}],
     var:['e',null]
   };
   for (const op of ['and','or','if','iff'])
@@ -49,8 +50,8 @@
 
   // Each occurrence receives its own principal default. Head groups contribute
   // all their arguments, without changing the order of actual applications.
-  function plan(asts,dict) {
-    const inferred=[], slots=new WeakMap(), expanded=new Set();
+  function plan(asts,dict,slots) {
+    const inferred=[], expanded=new Set();
     function visit(ast,want,sentence) {
       let head=ast, args=[];
       while(head.kind==='apply'&&!head.pointwise) {
@@ -64,8 +65,8 @@
         args.forEach((x,i)=>visit(x,i===0?'e':undefined,sentence));
         return args.length===0?'N':args.length===1?'p':'?';
       }
-      const entry=head.kind==='text'?{sig:['e']}:dict.get(head.text);
-      if(entry?.enabled) expanded.add(head.text);
+      const entry=head.kind==='text'?{sig:['e']}:slots.get(head)||dict.get(head.text);
+      if(entry?.enabled&&!entry.internal) expanded.add(head.text);
       const known=head.series?.sig||entry?.sig;
       if(!known && dict.strict && head.loan===undefined) throw Error('第 '+(head.start+1)+' 位，未登录实词 '+head.text+' 或未声明类型');
       const inputs=args.map((arg,i)=>{
@@ -316,7 +317,7 @@
       if(a.kind==='text')return {ast:a,sig:['e']};
       if(a.kind==='word'){
         const item=dict.get(a.text);
-        return {ast:a,sig:item?.sig,op:item?.entry.op,chain:item?.entry.chain,
+        return {ast:item?.entry.op==='previous'?{...a}:a,sig:item?.sig,op:item?.entry.op,chain:item?.entry.chain,
           fold:item?.entry.fold??(item?.entry.op==='intersectMany'?{min:2}:undefined),
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
@@ -372,12 +373,12 @@
   function interpret(asts,dict=dictionary(),fragment=false,options={}) {
     if(!asts.length) throw Error('至少需要一个句子');
     asts=asts.map(t=>elaborate(t,dict));
-    const {slots,inferred,expanded}=plan(asts,dict);
+    const {slots,inferred,expanded}=plan(asts,dict,prepare(asts,dict,options.layout,meta));
     if(dict.strict){
       const result=compile(asts,dict,fragment,slots,false,options);
       return inferred.length?{...result,inferred}:result;
     }
-    const meta={inferred,mods:dict.mods||[],expanded:[],warnings:[],status:'general'};
+    const summary={inferred,mods:dict.mods||[],expanded:[],warnings:[],status:'general'};
     let general;
     try {
       general=compile(asts,dict,true,slots,true,options);
@@ -391,14 +392,14 @@
       }
       const logic=asts.length===1?symbolic(asts[0]):node('sequence',...asts.map(symbolic));
       const formula=render(logic);
-      return {...meta,type:'?',status:'unresolved',warnings:[error.message],logic,referents:{},general:formula,formula,compact:formula};
+      return {...summary,type:'?',status:'unresolved',warnings:[error.message],logic,referents:{},general:formula,formula,compact:formula};
     }
-    meta.general=general.compact;
-    if(!expanded.length&&!dict.mods?.includes('speech')) return {...general,...meta};
+    summary.general=general.compact;
+    if(!expanded.length&&!dict.mods?.includes('speech')) return {...general,...summary};
     try {
-      return {...compile(asts,dict,true,slots,false,options),...meta,status:expanded.length?'expanded':'general',expanded};
+      return {...compile(asts,dict,true,slots,false,options),...summary,status:expanded.length?'expanded':'general',expanded};
     } catch(error) {
-      return {...general,...meta,status:'unresolved',warnings:[error.message]};
+      return {...general,...summary,status:'unresolved',warnings:[error.message]};
     }
   }
   const translate=(ast,dict,options={})=>interpret([ast],dict,!!options.fragment,options);

@@ -2,6 +2,17 @@
 // Run the bundled offline page against a small in-memory DOM.
 const test=require('node:test'),A=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const html=fs.readFileSync(__dirname+'/Suli.html','utf8');
+test('Exact lookup and token navigation for productive labels',()=>{
+ const $=openPage();
+ $('query').value='gatunhofu';$('query').oninput();
+ A.equal($('words').children.length,1);
+ $('passage').checked=true;$('passage').onchange();
+ $('source').value='Wi poda gatunliyu. Gatunhoti biye.';$('source').oninput();
+ const entry=$('tokens').children.find(x=>x.children?.[0]?.textContent==='gatunhoti');
+ A.ok(entry?.onclick);entry.onclick();
+ A.equal($('words').children.length,1);
+ A.equal($('words').children[0].children[0].textContent,'gatunhoti');
+});
 function openPage(){
  const nodes=new Map(),storage=new Map();
  class El {

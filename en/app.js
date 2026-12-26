@@ -213,7 +213,10 @@
     const q = $('query').value.trim(),symbol=symbolQuery(q);
     $('words').replaceChildren();
     $('backToParse').hidden=!lookup;
-    const visible = lookup ? words.filter(x=>x.word===lookup.word) : words.filter(x=>(!$('withHint').checked||Object.hasOwn(SuliHints,x.word)) && (!group.value||x.group===group.value) &&
+    // Derived forms are available by exact spelling or a token click.
+    const match=dict.get((lookup?.word||q).toLowerCase());
+    const entries=match?.derived?[match.entry]:words;
+    const visible = lookup ? entries.filter(x=>x.word===lookup.word) : entries.filter(x=>(!$('withHint').checked||Object.hasOwn(SuliHints,x.word)) && (!group.value||x.group===group.value) &&
       (signOf(x).includes(symbol) || x.word.includes(q.toLowerCase()) || (Object.hasOwn(SuliHints,x.word)?SuliHints[x.word]:'').toLowerCase().includes(q.toLowerCase()) || (x.gloss||'').includes(q) || x.type===q || x.op===q || x.mod===q || x.formula?.includes(q) || x.expand?.includes(q)));
     $('count').textContent = visible.length+' / '+words.length;
     for (const x of visible) {

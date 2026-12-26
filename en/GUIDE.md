@@ -184,6 +184,17 @@ ne marks the sentence boundary, with the same effect as a period. In spoken lang
 
 liyu introduces an individual that meets the condition, and marks it with hoti. The hoti in the next sentence refers to the same cat. If the first sentence is changed to gatu tomi, quantification still holds, but this mark is not left for the second sentence. The strict mode will point out that no binder is found. See specification §4 for more scope boundaries.
 
+**Use hupu to pick up the previous sentence.** `Wi poda gatu. Hupu biye.` I see a cat. It is asleep. Add `Hupu huho.` and you are still talking about that cat. You cannot skip an intervening topic or cross a block edge.
+
+**Use moma to choose between two candidates.** Enable logic and speech. Both examples start with a cat chasing a dog. Move the topic marker to change who runs.
+
+~~~text
+Gatuimoma hole foyo. Hupu taye.    The cat is running.
+Gatu hole foyoimoma. Hupu taye.    The dog is running.
+~~~
+
+**Use a descriptive label to return to an earlier participant.** `Wi poda gatunliyu. Wi poda foyonliyu. Gatunhoti biye.` I see a cat, then a dog. The cat is asleep. Here `gatunliyu` means `gatu liyu gatunhoti`. To label another cat, use `gatu liyu gatunhofu`. All six labels can follow an ordinary word this way.
+
 **Reuse a label in a new block.** Choose Discourse in the parser and try these two blocks. In the first, hoti refers to the cat. In the second, it refers to the dog.
 
 ~~~text

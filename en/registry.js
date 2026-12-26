@@ -62,7 +62,7 @@
   function dictionary(entries=[],{mods=[],strict=false}={}) {
     const active=new Set(typeof mods==='string'?mods.split(','):mods);
     const available=new Set(['logic','math','speech']);
-    const defs=new Map(), built=new Map(), stack=new Set(), dict=new Map();
+    const defs=new Map(), built=new Map(), stack=new Set();
     const fail=(word,error)=>{throw Error(word+' · '+error);};
     for(const raw of unpack(entries)) {
       if(!raw||typeof raw!=='object'||Array.isArray(raw)) throw Error('An entry must be an object');
@@ -93,6 +93,19 @@
       const entry={...raw,...(sig?{type:normalized}:{}),...(mod?{mod}:{}),...(expand!==undefined?{expand:format(tree)}:{})};
       defs.set(word,{sig,entry,tree,special,op,mod});
     }
+    // Only registered ordinary stems participate. Never derive from a derived label.
+    function derivation(word){
+      const parts=typeof word==='string'&&/^(.+)n(hoti|hofu|hoki|hosu|homi|hobu|liyu)$/.exec(word);
+      if(!parts)return;
+      const [,stem,suffix]=parts,root=defs.get(stem);
+      if(!root||root.special||!root.sig)return;
+      if(suffix==='liyu'){
+        if(defs.get('liyu')?.op!=='mark'||defs.get('hoti')?.op!=='var'||!same(root.sig,['e','p']))return;
+      }else if(defs.get(suffix)?.op!=='var')return;
+      return {stem,suffix};
+    }
+    for(const key of defs.keys())if(derivation(key))
+      fail(key,'Conflicts with a derived discourse form');
     // Fold metadata belongs to a surface head, not its interpretation code.
     for (const [word,def] of defs) {
       const {entry:{fold,chain},sig,mod,special}=def;
@@ -139,7 +152,7 @@
     }
     function build(word) {
       if(built.has(word)) return built.get(word);
-      const d=defs.get(word);
+      const d=defs.get(word)||generatedDefinition(word);
       if(!d?.sig) fail(word,'Expansion references an unknown operator or untyped word');
       if(stack.has(word)) fail(word,'Cyclic definition '+[...stack,word].join(' → '));
       if(stack.size>=64) fail(word,'Definition dependency depth exceeds 64');
@@ -228,14 +241,42 @@
       built.set(word,result);
       return result;
     }
-    for(const [word,d] of [...defs]) {
+    function record(word,d){
       const {sig,entry,special,mod,op}=d;
       const enabled=!!special&&(active.has(mod)||shared.has(op)&&mod==='logic'&&active.has('math'));
       const {value,instances}=sig?build(word):{value:null};
       const template=d.tree?format(d.tree):typeof rules[op]?.[1]==='string'?rules[op][1]:undefined;
-      dict.set(word,{sig,entry,enabled,instances,template,
-        value:!enabled&&special?ordinary(word,sig):value});
+      return {sig,entry,enabled,instances,template,
+        value:!enabled&&special?ordinary(word,sig):value};
     }
+    // Dictionary lookups and @word template references use the same definition.
+    function generatedDefinition(word){
+      const info=derivation(word);
+      if(!info)return;
+      const {stem,suffix}=info,mark=suffix==='liyu',key=stem+'nhoti';
+      const type=mark?'Q':'e',sig=signature(type);
+      const template=mark?'mark(@'+stem+',@'+key+',$1)':undefined;
+      const gloss=mark?'introduce '+stem+' as '+key:
+        stem+' label · '+suffix;
+      const entry={word,type,op:mark?'-':'var',group:defs.get('hoti')?.entry.group,gloss,mod:'logic',...(mark?{expand:template}:{})};
+      return {sig,entry,tree:mark?parse(template):null,op:entry.op,mod:'logic',special:true,derived:info};
+    }
+    // Generated forms do not inflate the word count or change exported entries.
+    const generated=new Map();
+    class Lexicon extends Map {
+      has(word){return super.has(word)||!!derivation(word);}
+      get(word){
+        if(super.has(word))return super.get(word);
+        if(generated.has(word))return generated.get(word);
+        const d=generatedDefinition(word);
+        if(!d)return;
+        const result={...record(word,d),derived:d.derived};
+        generated.set(word,result);
+        return result;
+      }
+    }
+    const dict=new Lexicon();
+    for(const [word,d] of [...defs])dict.set(word,record(word,d));
     return Object.assign(dict,{strict,mods:[...active],available:[...available]});
   }
   return Object.assign(dictionary,{unpack});

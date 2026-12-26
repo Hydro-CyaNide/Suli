@@ -1746,6 +1746,43 @@ Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hot
 口语　na ne wi poda na gatu liyu hoti ni ne hoti biye ne ni na ne wi poda na foyo liyu hoti ni ne hoti taye ne ni
 ~~~
 
+### 314　接续上句 · 我看见一只猫。它在睡觉。它很开心。
+
+~~~text
+Wi poda gatu. Hupu biye. Hupu huho.
+(poda wi gatu)
+(biye hupu)
+(huho hupu)
+语义输入　(poda wi (tomi gatu)) / (biye hupu) / (huho hupu)
+∃x1:e.((((gatu°(x1) ∧ poda°(wi°, x1)) ∧ biye°(x1)) ∧ huho°(x1)))
+∃x1:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))) ∧ ∃r4:e.(biye(r4, x1))) ∧ ∃r5:e.(huho(r5, x1))))
+~~~
+
+### 317　派生回指 · 看见猫，随后看见狗，再提那只猫
+
+~~~text
+Wi poda gatunliyu. Wi poda foyonliyu. Gatunhoti biye.
+(poda wi gatunliyu)
+(poda wi foyonliyu)
+(biye gatunhoti)
+∃x1:e.(∃x2:e.((((gatu°(x1) ∧ poda°(wi°, x1)) ∧ (foyo°(x2) ∧ poda°(wi°, x2))) ∧ biye°(x1))))
+∃x1:e.(∃x2:e.((((∃r1:e.(gatu(r1, x1)) ∧ ∃r2:e.(poda(r2, ιv1:e.(∃r3:e.(wi(r3, v1))), x1))) ∧ (∃r4:e.(foyo(r4, x2)) ∧ ∃r5:e.(poda(r5, ιv2:e.(∃r6:e.(wi(r6, v2))), x2)))) ∧ ∃r7:e.(biye(r7, x1)))))
+Γ = {"gatunhoti":"x1","foyonhoti":"x2"}
+~~~
+
+### 318　同类标签 · 两只不同的猫互相看见
+
+~~~text
+Gatunliyu poda na gatu liyu gatunhofu. Gatunhoti losa gatunhofu ni goko. Gatunhofu poda gatunhoti.
+补全分组　Gatunliyu poda na gatu liyu gatunhofu ni. na Gatunhoti losa gatunhofu ni goko. Gatunhofu poda gatunhoti
+(poda gatunliyu (liyu gatu gatunhofu))
+(goko (losa gatunhoti gatunhofu))
+(poda gatunhofu gatunhoti)
+∃x1:e.(∃x2:e.((((gatu°(x1) ∧ (gatu°(x2) ∧ poda°(x1, x2))) ∧ ¬((x1 = x2))) ∧ poda°(x2, x1))))
+∃x1:e.(∃x2:e.((((∃r1:e.(gatu(r1, x1)) ∧ (∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(poda(r3, x1, x2)))) ∧ ¬((x1 = x2))) ∧ ∃r4:e.(poda(r4, x2, x1)))))
+Γ = {"gatunhoti":"x1","gatunhofu":"x2"}
+~~~
+
 ## 交际
 
 ### 179　收到与接受 · 先确认听到，重提后才接受
@@ -2109,6 +2146,32 @@ defo°(bobe°, Text("Luma"), famo°(Text("Suli")))
 ∃r1:e.(defo(r1, ιv1:e.(∃r2:e.(bobe(r2, v1))), Text("Luma"), ιv2:e.(∃r3:e.(famo(r3, Text("Suli"), v2)))))
 书面　bobe defo 「Luma」 na 「Suli」 famo ni
 口语　bobe defo eLuma oSuli
+~~~
+
+### 315　选定话题 · 猫追狗。猫在跑。
+
+~~~text
+Gatuimoma hole foyo. Hupu taye.
+(hole (moma gatu) foyo)
+(taye hupu)
+语义输入　(hole (moma gatu) (tomi foyo)) / (taye hupu)
+⟦x1⟧ u1 Assert(A, B, (gatu°(x1) ∧ ∃x2:e.((foyo°(x2) ∧ hole°(Topic(x1), x2)))))
+u2 Assert(B, A, taye°(x1))
+⟦x1⟧ u1 Assert(A, B, (∃r1:e.(gatu(r1, x1)) ∧ ∃x2:e.((∃r2:e.(foyo(r2, x2)) ∧ ∃r3:e.(hole(r3, Topic(x1), x2))))))
+u2 Assert(B, A, ∃r4:e.(taye(r4, x1)))
+~~~
+
+### 316　选定话题 · 猫追狗。狗在跑。
+
+~~~text
+Gatu hole foyoimoma. Hupu taye.
+(hole gatu (moma foyo))
+(taye hupu)
+语义输入　(hole (tomi gatu) (moma foyo)) / (taye hupu)
+⟦x1⟧ u1 Assert(A, B, (foyo°(x1) ∧ ∃x2:e.((gatu°(x2) ∧ hole°(x2, Topic(x1))))))
+u2 Assert(B, A, taye°(x1))
+⟦x1⟧ u1 Assert(A, B, (∃r1:e.(foyo(r1, x1)) ∧ ∃x2:e.((∃r2:e.(gatu(r2, x2)) ∧ ∃r3:e.(hole(r3, x2, Topic(x1)))))))
+u2 Assert(B, A, ∃r4:e.(taye(r4, x1)))
 ~~~
 
 ## 日常与网络

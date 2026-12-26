@@ -131,6 +131,22 @@
     "definition": "λr.D_X(r) · requires a single instance interface"
   },
   {
+    "id": "previous",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "hupu"
+    ],
+    "kind": "native",
+    "definition": "read the sole eligible antecedent or selected topic from the preceding sentence §4.2"
+  },
+  {
     "id": "var",
     "type": "e",
     "flat": [

@@ -4,6 +4,7 @@ yu	Special	Personal pronouns	e		you, addressee of the root turn even inside a re
 hiyu	Special	Personal pronouns	e		we, including the addressee	speech	hereWe	hiyu				i + yu · our side including you
 hiwi	Special	Personal pronouns	e		we, excluding the addressee	speech	hereExclusive	hiwi				i + wi · our side excluding you
 huyu	Special	Personal pronouns	e		you, plural group centered on the addressee	speech	hereYouPlural	huyu				u + yu · your side, centered on the addressee
+hupu	Special	Variables, binding and anaphora	e	prev	it or they (the selected topic or sole eligible participant in the preceding sentence, never a binding label)	logic	previous	wi poda gatu. hupu biye.				Memory cue · hu picks up the last sentence, ho labels can last longer
 hoti	Special	Variables, binding and anaphora	e	ref	bound or anaphoric pronoun A	logic+math	var	ye tehu na hoti tete na hoti biye				Pronoun A. ho + initial of tame (1) + i for odd
 hofu	Special	Variables, binding and anaphora	e	ref	bound or anaphoric pronoun B	logic+math	var	ye tehu na hofu tete na hofu biye				Pronoun B. ho + initial of fagi (2) + u for even
 hoki	Special	Variables, binding and anaphora	e	ref	bound or anaphoric pronoun C	logic+math	var	ye tehu na hoki tete na hoki biye				Pronoun C. ho + initial of kayo (3) + i for odd
@@ -328,7 +329,7 @@ loya	Special	Discourse and modifiers	a>a		urgently	speech	urgent	hola loya				�
 lewo	Special	Discourse and modifiers	a>a		formally	speech	formal	hola lewo				—
 tiwi	Special	Discourse and modifiers	a>a		respectfully	speech	respectful	hola tiwi				—
 miho	Special	Discourse and modifiers	a>a		in jest	speech	joking	hola miho				—
-moma	Special	Discourse and modifiers	e>e		mark a topic	speech	topic	bobe moma				—
+moma	Special	Discourse and modifiers	e>e		mark a topic (preserve reference and give it priority for the next hupu)	speech	topic	bobe moma				—
 letu	Special	Discourse and modifiers	e>e		mark focus	speech	focus	bobe letu				—
 maha	Special	Discourse and modifiers	p>a>a		as an aside	speech	aside	na bobe mamo ni maha hola				—
 felu	Special	Exclamations	a		surprise	speech	surprise	felu				—

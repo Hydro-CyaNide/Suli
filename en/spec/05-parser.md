@@ -87,7 +87,7 @@ Abbreviations only fold local instances, graph relation output, and specified no
 | Type, Minimal Inference, Instance, Quantification, Combination, Rendering | terms.js · kernel.js · semantics.js |
 | terms.js supplies types and instance slots. kernel.js composes expressions. semantics.js installs standard definitions. Data specify evaluation dimensions, reference points and ranges. Bare propositions have no automatic present tense. | domains.js · tam.js |
 | Wordpack, Template Compilation, Infix, Context, and Spelling | registry.js, infix.js, metalanguage.js |
-| Logic, Mathematics, Temporal Modality, Speech Act, Dynamic Anaphora | operators.js, domains.js, tam.js, speech.js, discourse.js |
+| Logic, Mathematics, Temporal Modality, Speech Act, Dynamic Anaphora | operators.js, domains.js, tam.js, speech.js, anaphora.js, discourse.js |
 | Examples and Tests | examples.js, each *.test.js, context-fixtures.json, spec/reading.json |
 | Frontend | cli.js, index.html, style.css, app.js, editor.js |
 | Current Material and Generation | spec/01…05 are the main text, spec/native.json is the engine operation explanation, spec/levels.json is the vocabulary stratification, grouping follows lexicon.js. build.js generates symbols.js (symbols and abbreviations for dictionary display), spec/topics.json, compiled book, classification vocabulary, data, examples, and single-file web pages |

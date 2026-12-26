@@ -4,6 +4,7 @@ yu	特殊	交际人称	e		你，直接行为的受话者，转述中取根听者
 hiyu	特殊	交际人称	e		我们，包含说者和听者	speech	hereWe	hiyu				i＋yu · 我方也有你，包含听者
 hiwi	特殊	交际人称	e		我们，包含说者，排除听者	speech	hereExclusive	hiwi				i＋wi · 我方，不含听者
 huyu	特殊	交际人称	e		你们，以听者为中心的复数群体	speech	hereYouPlural	huyu				u＋yu · 你方，以听者为中心
+hupu	特殊	变量、绑定与回指	e	prev	它／其人（接续上句唯一候选或明确话题，不能作绑定标签）	logic	previous	wi poda gatu. hupu biye.				联想 · hu 接上句，ho 系标签可多句复用
 hoti	特殊	变量、绑定与回指	e	ref	绑定或回指代词甲	logic+math	var	ye tehu na hoti tete na hoti biye				回指甲 · ho 加 tame（1）的首辅音 t，奇数收 i
 hofu	特殊	变量、绑定与回指	e	ref	绑定或回指代词乙	logic+math	var	ye tehu na hofu tete na hofu biye				回指乙 · ho 加 fagi（2）的首辅音 f，偶数收 u
 hoki	特殊	变量、绑定与回指	e	ref	绑定或回指代词丙	logic+math	var	ye tehu na hoki tete na hoki biye				回指丙 · ho 加 kayo（3）的首辅音 k，奇数收 i
@@ -328,7 +329,7 @@ loya	特殊	话语与修饰	a>a		紧急地	speech	urgent	hola loya				—
 lewo	特殊	话语与修饰	a>a		正式地	speech	formal	hola lewo				—
 tiwi	特殊	话语与修饰	a>a		恭敬地	speech	respectful	hola tiwi				—
 miho	特殊	话语与修饰	a>a		开玩笑地	speech	joking	hola miho				—
-moma	特殊	话语与修饰	e>e		话题，保持原项指称	speech	topic	bobe moma				—
+moma	特殊	话语与修饰	e>e		标出话题（保持指称，优先供下句 hupu 接续）	speech	topic	bobe moma				—
 letu	特殊	话语与修饰	e>e		焦点，保持原项指称	speech	focus	bobe letu				—
 maha	特殊	话语与修饰	p>a>a		顺带说明，旁注命题／主行为	speech	aside	na bobe mamo ni maha hola				—
 felu	特殊	感叹	a		惊讶	speech	surprise	felu				—

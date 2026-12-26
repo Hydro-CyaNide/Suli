@@ -9,6 +9,7 @@
   "eq":"X = Y",
   "modify":"D′(r)=D_X(r)∧Y(r) · can enter a quantifier’s nuclear scope §3.4",
   "expose":"λr.D_X(r) · requires a single instance interface",
+  "previous":"read the sole eligible antecedent or selected topic from the preceding sentence §4.2",
   "var":"keyed by word w, lexical frame first, then ref(w) or a mathematical name §4.2",
   "and":"X ∧ Y · environment passes left to right",
   "or":"X ∨ Y",

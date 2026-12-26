@@ -7,7 +7,7 @@
 <details><summary>本页目录</summary><div><a href="#s2">按用途总览</a>
 <a href="#s3">按主题查词</a>
 <a href="#s4">交际人称（5）</a>
-<a href="#s5">变量、绑定与回指（8）</a>
+<a href="#s5">变量、绑定与回指（9）</a>
 <a href="#s6">量化与定指（19）</a>
 <a href="#s7">真值与同一性（13）</a>
 <a href="#s8">性质与关系操作（17）</a>
@@ -65,13 +65,14 @@
 <a href="#s60">群体与分配（3）</a>
 <a href="#s61">抽象关系（7）</a></div></details>
 <p><a href="specification.html">形式规范</a> · <a href="EXAMPLES.html">全部例句</a> · <a href="data/words.json">可导入词典</a></p>
-<p>内置实词 1561，普通 1227，特殊 334，解释码 334，例句与语篇 313。 按主题查词。符号或简式用于识别运算与参数关系，不能代替句中的词形。部分运算用常见数学写法，如 X! 对应 fact(X)。完整输入与输出见 <a href="USAGE.html">逐词用例</a>。<a href="SOURCES.html">助记来源</a> 给出语言比对、系列提示或联想，— 表示未记录。</p>
+<p>内置实词 1562，普通 1227，特殊 335，解释码 335，例句与语篇 318。 按主题查词。符号或简式用于识别运算与参数关系，不能代替句中的词形。部分运算用常见数学写法，如 X! 对应 fact(X)。完整输入与输出见 <a href="USAGE.html">逐词用例</a>。<a href="SOURCES.html">助记来源</a> 给出语言比对、系列提示或联想，— 表示未记录。</p>
 <h2 id="s2">按用途总览</h2>
 <p>基础 600 和扩展 625 是普通词的学习分层，另有两个普通术语接口。特殊词按解释机制分类。可使用 <a href="LEXICON.tsv">制表词表</a> 筛选。同一系列按意义相邻排列。特殊词的分层栏注明模组。单拍、双拍与复合按完整拼写分类。共享的 logic+math 只计一次。</p>
+<p>回指派生按需生成。普通词 X 后接 n 和 hoti、hofu、hoki、hosu、homi 或 hobu，得到独立标签。普通性质还可接 nliyu 引入对象。例 gatunliyu 等于 gatu liyu gatunhoti。可在解析器词典中输入完整词形查询。</p>
 <div class="wide" tabindex="0"><table>
 <tr><th>主题</th><th>总数</th><th>普通</th><th>logic</th><th>logic+math</th><th>math</th><th>speech</th><th>单拍</th><th>双拍</th><th>复合</th></tr>
 <tr><td>交际人称</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>5</td><td>2</td><td>3</td><td>0</td></tr>
-<tr><td>变量、绑定与回指</td><td>8</td><td>0</td><td>1</td><td>7</td><td>0</td><td>0</td><td>0</td><td>8</td><td>0</td></tr>
+<tr><td>变量、绑定与回指</td><td>9</td><td>0</td><td>2</td><td>7</td><td>0</td><td>0</td><td>0</td><td>9</td><td>0</td></tr>
 <tr><td>量化与定指</td><td>19</td><td>1</td><td>18</td><td>0</td><td>0</td><td>0</td><td>0</td><td>19</td><td>0</td></tr>
 <tr><td>真值与同一性</td><td>13</td><td>0</td><td>12</td><td>1</td><td>0</td><td>0</td><td>0</td><td>13</td><td>0</td></tr>
 <tr><td>性质与关系操作</td><td>17</td><td>0</td><td>17</td><td>0</td><td>0</td><td>0</td><td>0</td><td>17</td><td>0</td></tr>
@@ -128,7 +129,7 @@
 <tr><td>出行与消费</td><td>39</td><td>39</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>39</td></tr>
 <tr><td>群体与分配</td><td>3</td><td>0</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td><td>0</td></tr>
 <tr><td>抽象关系</td><td>7</td><td>7</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>7</td><td>0</td></tr>
-<tr><td>合计</td><td>1561</td><td>1227</td><td>145</td><td>8</td><td>121</td><td>60</td><td>8</td><td>1198</td><td>355</td></tr>
+<tr><td>合计</td><td>1562</td><td>1227</td><td>146</td><td>8</td><td>121</td><td>60</td><td>8</td><td>1199</td><td>355</td></tr>
 </table></div>
 <h2 id="s3">按主题查词</h2>
 <h3 id="s4">交际人称（5）</h3>
@@ -140,9 +141,10 @@
 <tr><td><strong>hiwi</strong></td><td>特殊 · speech</td><td>e</td><td>我们，包含说者，排除听者</td><td>i＋wi · 我方，不含听者</td></tr>
 <tr><td><strong>huyu</strong></td><td>特殊 · speech</td><td>e</td><td>你们，以听者为中心的复数群体</td><td>u＋yu · 你方，以听者为中心</td></tr>
 </table></div>
-<h3 id="s5">变量、绑定与回指（8）</h3>
+<h3 id="s5">变量、绑定与回指（9）</h3>
 <div class="wide" tabindex="0"><table>
 <tr><th>词形</th><th>分层</th><th>类型</th><th>符号或简式</th><th>释义与参数</th><th>助记来源</th></tr>
+<tr><td><strong>hupu</strong></td><td>特殊 · logic</td><td>e</td><td>prev</td><td>它／其人（接续上句唯一候选或明确话题，不能作绑定标签）</td><td>联想 · hu 接上句，ho 系标签可多句复用</td></tr>
 <tr><td><strong>hoti</strong></td><td>特殊 · logic+math</td><td>e</td><td>ref</td><td>绑定或回指代词甲</td><td>回指甲 · ho 加 tame（1）的首辅音 t，奇数收 i</td></tr>
 <tr><td><strong>hofu</strong></td><td>特殊 · logic+math</td><td>e</td><td>ref</td><td>绑定或回指代词乙</td><td>回指乙 · ho 加 fagi（2）的首辅音 f，偶数收 u</td></tr>
 <tr><td><strong>hoki</strong></td><td>特殊 · logic+math</td><td>e</td><td>ref</td><td>绑定或回指代词丙</td><td>回指丙 · ho 加 kayo（3）的首辅音 k，奇数收 i</td></tr>
@@ -543,7 +545,7 @@
 <tr><td><strong>lewo</strong></td><td>特殊 · speech</td><td>a&gt;a</td><td>正式地</td><td>—</td></tr>
 <tr><td><strong>tiwi</strong></td><td>特殊 · speech</td><td>a&gt;a</td><td>恭敬地</td><td>—</td></tr>
 <tr><td><strong>miho</strong></td><td>特殊 · speech</td><td>a&gt;a</td><td>开玩笑地</td><td>—</td></tr>
-<tr><td><strong>moma</strong></td><td>特殊 · speech</td><td>e&gt;e</td><td>话题，保持原项指称</td><td>—</td></tr>
+<tr><td><strong>moma</strong></td><td>特殊 · speech</td><td>e&gt;e</td><td>标出话题（保持指称，优先供下句 hupu 接续）</td><td>—</td></tr>
 <tr><td><strong>letu</strong></td><td>特殊 · speech</td><td>e&gt;e</td><td>焦点，保持原项指称</td><td>—</td></tr>
 <tr><td><strong>maha</strong></td><td>特殊 · speech</td><td>p&gt;a&gt;a</td><td>顺带说明，旁注命题／主行为</td><td>—</td></tr>
 </table></div>

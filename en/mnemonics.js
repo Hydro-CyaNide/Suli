@@ -259,6 +259,7 @@
   "paku": "Explicit basis, final u for necessity. Pair with bali",
   "tafi": "Known information, shared af, final i for possibility. Pair with kafu",
   "kafu": "Known information, shared af, final u for necessity. Pair with tafi",
+  "hupu": "Memory cue · hu picks up the last sentence, ho labels can last longer",
   "hoti": "Pronoun A. ho + initial of tame (1) + i for odd",
   "hofu": "Pronoun B. ho + initial of fagi (2) + u for even",
   "hoki": "Pronoun C. ho + initial of kayo (3) + i for odd",

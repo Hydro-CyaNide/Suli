@@ -28,7 +28,7 @@ hoti biye.                       它在睡觉。
 
 **记法**　w 为词形，id 为解释码或元语言标识符。φ、ψ 为命题，A、B 常为性质，H 为中心项，D 为实例描述。≔ 给出定义，≡ 表示释义等价，⇒ 表示构造步骤。逻辑式供阅读，登记时使用 §7 的输入语法。模板中的 X、Y、Z 对应展平后的前三项。绑定变量按 α 改名等价。
 
-内置实词 1561，普通 1227，特殊 334，解释码 334，例句与语篇 313。 可选词包不计入内置词表。
+内置实词 1562，普通 1227，特殊 335，解释码 335，例句与语篇 318。 可选词包不计入内置词表。
 
 ## 1　音系与词形
 
@@ -375,6 +375,16 @@ gatuikayo lufu fisaifagi 逐猫计数，恰好三只猫各自吃了恰好两条�
 `hoti hofu hoki hosu homi hobu` 均为 var:e。额外标签可登记为同类型 var。词法绑定优先，同名局部帧遮蔽外层。没有局部绑定时，通常生成 ref(label) 交给 Γ。仅开 math 未开 logic 时，无词法绑定的 var 作为具名数学项。`tete` 将标签与命题构成 N，`sefi` 将标签与项构成 U，均以 with 实现。`tomi` 存在量化不留下标签。`liyu` 产生带标签见证，不允许覆盖可及的同名见证或本处已有的同名词法绑定。
 
 记忆甲到己时，先念 ho，再取一至六的首辅音 t、f、k、s、m、b。奇数收 i，偶数收 u。这六个标签没有固定的使用次序，单独用丁也完全可以。
+
+**按词形派生标签。** 令 X 为已登记且有类型的普通实词，可以是复合词。H 取上述六个标签之一。X-n-H 连写为一个词，整个词形是 var 的键。例如 `gatunhoti` 与 `hoti` 相互独立。X 只帮助记忆，标签本身不增加性质断言，也不自动寻找最近的 X。若 X 为 N，`Xnliyu` 是 Q，等价于 `X liyu Xnhoti`。其他标签须明确给出，如 `gatu liyu gatunhofu`。不同标签不保证对象不同。不得在派生结果上继续派生，或登记与可派生词形重名的词条。
+
+**接续上句。** 开启 logic 时，`hupu` 为 e，只读紧邻上句选出的对象。它不能充当绑定键。同句的多次使用都读同一来源。新句重新选取，段首和段尾清空接续。连续的 `Hupu biye. Hupu huho.` 可以逐句接力，不能越过无候选的句子。
+
+在普通谓词填满且各项均要求 e 的直接陈述中，略过五个人称词。已知标签、名称、带标签的存在项、按 tomi 解释的性质或接续的 hupu 可作候选。其他参数无法判定时不猜测。一个明确话题优先，否则须恰有一个候选位置。即使两个位置可能同指，也不合并。这里的唯一性只涉及位置，不要求全世界只有一个满足性质的对象。
+
+**指定话题。** 同时开启 speech 时，`e moma` 保持指称。对上述不含目标位的直接谓述，还可用单个普通性质词 `N moma`。把该项写为外层存在量化，原位置放入带 moma 的同一对象。如 `Gatu hole foyoimoma.` 对应 ∃y [Dog(y) ∧ ∃x (Cat(x) ∧ Chase(x,Topic(y)))]。其余位置限简单存在项、人称、已知标签、hupu 或名称，不跨越全称、计数或其他复杂量化。话题优先权仅供下一句使用。
+
+上句普通存在项只有被 hupu 读取时才使用私有见证。这些键不会进入公开的 referents。可及性仍按 §4.3 判断。一元命题算子包住直接陈述时，只允许接续实际导出的单一普通存在项，例如 febi 下的见证。否定、问句、转述、引文和寻找目标内部的对象不能据此引出。名称复用同一名称表达式，前后须在相同命名语境下理解。
 
 ### 4.3　消解算法
 
@@ -790,7 +800,7 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 | 类型、最简推断、实例、量化、组合、渲染 | terms.js · kernel.js · semantics.js |
 | 签名与实例槽由 terms.js 提供，kernel.js 负责通用组合。semantics.js 装配标准定义。评价维度、参照点与范围由数据声明，裸命题不自动定位现在。 | domains.js · tam.js |
 | 词包、模板编译、中缀、语境及拼写 | registry.js、infix.js、metalanguage.js |
-| 逻辑、数学、时间情态、言语行为、动态回指 | operators.js、domains.js、tam.js、speech.js、discourse.js |
+| 逻辑、数学、时间情态、言语行为、动态回指 | operators.js、domains.js、tam.js、speech.js、anaphora.js, discourse.js |
 | 例句和测试 | examples.js、各 *.test.js、context-fixtures.json、spec/reading.json |
 | 前端 | cli.js、index.html、style.css、app.js、editor.js |
 | 现行材料和生成 | spec/01…05 为正文，spec/native.json 为引擎操作释义，spec/levels.json 为词汇分层，分组以 lexicon.js 为准。build.js 生成 symbols.js（词典显示用的符号与简式）、spec/topics.json、合订本、分类词表、数据、例句和单文件网页 |
@@ -805,7 +815,7 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 presuppose intersectMany generalBase epistemicBase normBase circumstanceBase closeTo highRate lowPositiveRate isTime timeBefore timeIn nearTime farTime otherOccasion priorStage negativeDuration elapsedAt dayBefore dayAfter previously someTime everyTime joint
 ~~~
 
-### A.1　引擎定义，右侧为形式释义，w 表示当前词形（52）
+### A.1　引擎定义，右侧为形式释义，w 表示当前词形（53）
 
 ~~~text
 all	N>Q	logic	∀x.(X(x) → Y(x))
@@ -848,6 +858,7 @@ one	N>Q	logic	∃!x.(X(x) ∧ Y(x))
 or	p>p>p	logic	X ∨ Y
 origin	e	logic	S 或 Time(uᵢ)
 presuppose	p>p>p	logic	PRE[X](Y)
+previous	e	logic	读取上句唯一可及候选或指定话题 §4.2
 report	e>p>p	logic	∃r.w(r,X,⟨Y⟩ᵣ) · 听者 Addressee(r)，报告帧 §6.1
 reportAct	e>a>p	speech	∃r.Perform(r,Yᵣ) · 行为者 X，内层行为帧 §6.1
 sameDay	e>e	logic	SameDay(X)
@@ -1231,9 +1242,10 @@ hiwi	e	hereExclusive	交际人称	我们，包含说者，排除听者							i�
 huyu	e	hereYouPlural	交际人称	你们，以听者为中心的复数群体							u＋yu · 你方，以听者为中心
 ~~~
 
-### B.2　变量、绑定与回指（8）
+### B.2　变量、绑定与回指（9）
 
 ~~~text
+hupu	e	previous	变量、绑定与回指	它／其人（接续上句唯一候选或明确话题，不能作绑定标签）							联想 · hu 接上句，ho 系标签可多句复用
 hoti	e	var	变量、绑定与回指	绑定或回指代词甲							回指甲 · ho 加 tame（1）的首辅音 t，奇数收 i
 hofu	e	var	变量、绑定与回指	绑定或回指代词乙							回指乙 · ho 加 fagi（2）的首辅音 f，偶数收 u
 hoki	e	var	变量、绑定与回指	绑定或回指代词丙							回指丙 · ho 加 kayo（3）的首辅音 k，奇数收 i
@@ -1653,7 +1665,7 @@ loya	a>a	urgent	话语与修饰	紧急地							—
 lewo	a>a	formal	话语与修饰	正式地							—
 tiwi	a>a	respectful	话语与修饰	恭敬地							—
 miho	a>a	joking	话语与修饰	开玩笑地							—
-moma	e>e	topic	话语与修饰	话题，保持原项指称							—
+moma	e>e	topic	话语与修饰	标出话题（保持指称，优先供下句 hupu 接续）							—
 letu	e>e	focus	话语与修饰	焦点，保持原项指称							—
 maha	p>a>a	aside	话语与修饰	顺带说明，旁注命题／主行为							—
 ~~~

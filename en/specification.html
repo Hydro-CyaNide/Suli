@@ -35,7 +35,7 @@ hoti biye.                       It is sleeping.</code></pre>
 <tr><td>Interpretation</td><td>Logical tree and model → Reference or truth value</td><td>The parser is responsible for constructing expressions. World knowledge, context selection, and evaluation are provided by the model</td></tr>
 </table></div>
 <p><strong>Notation</strong>　w is a word form, id an operator code or metalanguage identifier. φ and ψ denote propositions, A and B usually properties, H the head and D an instance description. ≔ introduces a definition, ≡ an equivalence of interpretation and ⇒ a construction step. Use §7 input syntax to register the formulas shown here. X, Y and Z stand for the first three arguments after flattening. Bound variables are equivalent up to α-renaming.</p>
-<p>Built-in words 1561, ordinary 1227, special 334, operator codes 334, examples and discourses 313. Optional packages are excluded.</p>
+<p>Built-in words 1562, ordinary 1227, special 335, operator codes 335, examples and discourses 318. Optional packages are excluded.</p>
 <h2 id="s2">1　Sounds and word forms</h2>
 <h3 id="s3">1.1　Phonemes and Pronunciation</h3>
 <p>Suli /ˈsu.li/. The native inventory has five vowels a e i o u, fourteen consonants p b t d k g m n s f h l w y. There is no lexical tone or vowel length opposition. In native words each vowel takes one beat. The first vowel of a content word is stressed. Group boundary particles are usually lightly pronounced. Unstressed vowels retain their quality.</p>
@@ -268,6 +268,11 @@ most(A,B) = C(A,B) &gt; C(A,λx.¬Bx)</code></pre>
 </table></div>
 <p><code>hoti hofu hoki hosu homi hobu</code> are all var:e. Additional labels can be registered as the same type of var. Lexical binding takes precedence. Local frames with the same name shadow outer ones. When there is no local binding, <code>ref(label)</code> is usually generated and given to Γ. Only when opening math without opening logic, a var without lexical binding becomes a named mathematical term. <code>tete</code> forms N by combining a label and a proposition, and <code>sefi</code> forms U by combining a label and a term, both using <code>with</code>. <code>tomi</code> does not leave a label when quantifying. <code>liyu</code> produces labeled witnesses and does not allow overwriting an accessible witness with the same name or an existing named grammatical binding at this location. |</p>
 <p>When remembering from A to F, first say 'ho', then take the initial consonants t, f, k, s, m, b from one to six. Odd numbers end with i, and even numbers end with u. These six labels have no fixed order of use. Using 'ding' alone is also perfectly fine. |</p>
+<p><strong>Derived labels.</strong> Let X be a registered, typed ordinary word, including a compound. Let H be one of the six labels above. Write X-n-H as a single word. Its entire spelling is the var key, so <code>gatunhoti</code> and <code>hoti</code> are independent. X is a memory aid. It asserts no property and triggers no search for the nearest X. For X of type N, <code>Xnliyu</code> is a Q equivalent to <code>X liyu Xnhoti</code>. Supply other labels explicitly, as in <code>gatu liyu gatunhofu</code>. Different labels need not denote distinct entities. Derivation cannot iterate. A dictionary entry cannot occupy a derivable form.</p>
+<p><strong>Adjacent reference.</strong> With logic enabled, <code>hupu</code> has type e and reads the participant selected in the immediately preceding sentence. It cannot serve as a binding key. All occurrences in one sentence read the same source. Selection starts afresh after each sentence and resets at both edges of a block. A chain such as <code>Hupu biye. Hupu huho.</code> can continue one sentence at a time. It cannot skip a sentence without a candidate.</p>
+<p>Consider direct assertions with a fully applied ordinary predicate taking entity arguments only. Ignore the five personal pronouns. Eligible positions include accessible labels, names, marked existentials, properties quantified by tomi and a continuing hupu. If any other argument cannot be classified, selection fails. Prefer a single marked topic, otherwise require exactly one eligible position. Two positions count separately even if they might denote the same entity. This condition imposes no uniqueness requirement on the world.</p>
+<p><strong>Selecting a topic.</strong> With speech also enabled, <code>e moma</code> preserves reference. In the direct assertions above, excluding predicates with a target slot, a single ordinary property word can appear as <code>N moma</code>. Bind its witness with an outer existential and put that same entity, marked with moma, in the original position. For example, <code>Gatu hole foyoimoma.</code> gives ∃y [Dog(y) ∧ ∃x (Cat(x) ∧ Chase(x,Topic(y)))]. Other positions must contain simple existentials, personal pronouns, known labels, hupu or names. This form cannot cross universals, counts or other complex quantifiers. Topic priority lasts for the next sentence only.</p>
+<p>An ordinary existential gets a private witness only when hupu reads it. Private keys never enter the public referents. Accessibility still follows §4.3. Under a unary propositional operator only a single ordinary existential that actually projects can be resumed, as with febi. Objects internal to negations, questions, reports, quotations or search targets cannot escape this way. Names reuse the same naming expression and require a stable naming context.</p>
 <h3 id="s17">4.3　Resolution Algorithm</h3>
 <p>Let V(n,Γ)=(F,X,Γ′), where F is an unclosed test, and X is a new variable ordered by introduction. Cl(F,X)=∃X.F, and W(n,Γ)=Cl(V(n,Γ)). Unless explicitly stated, new variables do not propagate to the parent node. The outermost layer of a normal propositional discourse acts as Cl. The fresh variable in the following rules does not conflict with existing variables.</p>
 <p>For a block of propositions, conjoin its sentences in order as P and apply <code>scope(P)</code> below. Outer labels remain accessible and cannot be rebound inside the block. On exit, close new witnesses and restore the incoming Γ. A label can then be reused without implying identity or difference between the two referents. In dialogue, restore label access while preserving turns, commitments and replies. Block edges do not switch speakers.</p>
@@ -561,7 +566,7 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 <tr><td>Type, Minimal Inference, Instance, Quantification, Combination, Rendering</td><td>terms.js · kernel.js · semantics.js</td></tr>
 <tr><td>terms.js supplies types and instance slots. kernel.js composes expressions. semantics.js installs standard definitions. Data specify evaluation dimensions, reference points and ranges. Bare propositions have no automatic present tense.</td><td>domains.js · tam.js</td></tr>
 <tr><td>Wordpack, Template Compilation, Infix, Context, and Spelling</td><td>registry.js, infix.js, metalanguage.js</td></tr>
-<tr><td>Logic, Mathematics, Temporal Modality, Speech Act, Dynamic Anaphora</td><td>operators.js, domains.js, tam.js, speech.js, discourse.js</td></tr>
+<tr><td>Logic, Mathematics, Temporal Modality, Speech Act, Dynamic Anaphora</td><td>operators.js, domains.js, tam.js, speech.js, anaphora.js, discourse.js</td></tr>
 <tr><td>Examples and Tests</td><td>examples.js, each *.test.js, context-fixtures.json, spec/reading.json</td></tr>
 <tr><td>Frontend</td><td>cli.js, index.html, style.css, app.js, editor.js</td></tr>
 <tr><td>Current Material and Generation</td><td>spec/01…05 are the main text, spec/native.json is the engine operation explanation, spec/levels.json is the vocabulary stratification, grouping follows lexicon.js. build.js generates symbols.js (symbols and abbreviations for dictionary display), spec/topics.json, compiled book, classification vocabulary, data, examples, and single-file web pages</td></tr>
@@ -570,7 +575,7 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 <h2 id="s37">Appendix A　Operator codes</h2>
 <p>Tab-separated fields give code, signature, default module and definition. logic+math means either module enables the code, with logic as its default registration. See Appendix B for words. Internal operators without a dedicated word can also be used in templates. Count 24.</p>
 <pre tabindex="0"><code>presuppose intersectMany generalBase epistemicBase normBase circumstanceBase closeTo highRate lowPositiveRate isTime timeBefore timeIn nearTime farTime otherOccasion priorStage negativeDuration elapsedAt dayBefore dayAfter previously someTime everyTime joint</code></pre>
-<h3 id="s38">A.1　Native definitions. The right column describes their interpretation, with w denoting the current word.（52）</h3>
+<h3 id="s38">A.1　Native definitions. The right column describes their interpretation, with w denoting the current word.（53）</h3>
 <pre tabindex="0"><code>all	N&gt;Q	logic	∀x.(X(x) → Y(x))
 and	p&gt;p&gt;p	logic	X ∧ Y · environment passes left to right
 aside	p&gt;a&gt;a	speech	Aside(X,Y) · aside X, main act Y
@@ -611,6 +616,7 @@ one	N&gt;Q	logic	∃!x.(X(x) ∧ Y(x))
 or	p&gt;p&gt;p	logic	X ∨ Y
 origin	e	logic	S or Time(uᵢ)
 presuppose	p&gt;p&gt;p	logic	PRE[X](Y)
+previous	e	logic	read the sole eligible antecedent or selected topic from the preceding sentence §4.2
 report	e&gt;p&gt;p	logic	∃r.w(r,X,⟨Y⟩ᵣ) · listener Addressee(r), report frame §6.1
 reportAct	e&gt;a&gt;p	speech	∃r.Perform(r,Yᵣ) · actor X, inner act frame §6.1
 sameDay	e&gt;e	logic	SameDay(X)
@@ -969,8 +975,9 @@ yu	e	hereYou	Personal pronouns	you, addressee of the root turn even inside a rep
 hiyu	e	hereWe	Personal pronouns	we, including the addressee							i + yu · our side including you
 hiwi	e	hereExclusive	Personal pronouns	we, excluding the addressee							i + wi · our side excluding you
 huyu	e	hereYouPlural	Personal pronouns	you, plural group centered on the addressee							u + yu · your side, centered on the addressee</code></pre>
-<h3 id="s43">B.2　Variables, binding and anaphora（8）</h3>
-<pre tabindex="0"><code>hoti	e	var	Variables, binding and anaphora	bound or anaphoric pronoun A							Pronoun A. ho + initial of tame (1) + i for odd
+<h3 id="s43">B.2　Variables, binding and anaphora（9）</h3>
+<pre tabindex="0"><code>hupu	e	previous	Variables, binding and anaphora	it or they (the selected topic or sole eligible participant in the preceding sentence, never a binding label)							Memory cue · hu picks up the last sentence, ho labels can last longer
+hoti	e	var	Variables, binding and anaphora	bound or anaphoric pronoun A							Pronoun A. ho + initial of tame (1) + i for odd
 hofu	e	var	Variables, binding and anaphora	bound or anaphoric pronoun B							Pronoun B. ho + initial of fagi (2) + u for even
 hoki	e	var	Variables, binding and anaphora	bound or anaphoric pronoun C							Pronoun C. ho + initial of kayo (3) + i for odd
 hosu	e	var	Variables, binding and anaphora	bound or anaphoric pronoun D							Pronoun D. ho + initial of sahu (4) + u for even
@@ -1313,7 +1320,7 @@ loya	a&gt;a	urgent	Discourse and modifiers	urgently							—
 lewo	a&gt;a	formal	Discourse and modifiers	formally							—
 tiwi	a&gt;a	respectful	Discourse and modifiers	respectfully							—
 miho	a&gt;a	joking	Discourse and modifiers	in jest							—
-moma	e&gt;e	topic	Discourse and modifiers	mark a topic							—
+moma	e&gt;e	topic	Discourse and modifiers	mark a topic (preserve reference and give it priority for the next hupu)							—
 letu	e&gt;e	focus	Discourse and modifiers	mark focus							—
 maha	p&gt;a&gt;a	aside	Discourse and modifiers	as an aside							—</code></pre>
 <h3 id="s63">B.22　Exclamations（10）</h3>

@@ -35,6 +35,13 @@
     "gloss": "你们，以听者为中心的复数群体"
   },
   {
+    "word": "hupu",
+    "type": "e",
+    "op": "previous",
+    "group": "变量、绑定与回指",
+    "gloss": "它／其人（接续上句唯一候选或明确话题，不能作绑定标签）"
+  },
+  {
     "word": "hoti",
     "type": "e",
     "op": "var",
@@ -2352,7 +2359,7 @@
     "type": "e>e",
     "op": "topic",
     "group": "话语与修饰",
-    "gloss": "话题，保持原项指称"
+    "gloss": "标出话题（保持指称，优先供下句 hupu 接续）"
   },
   {
     "word": "letu",

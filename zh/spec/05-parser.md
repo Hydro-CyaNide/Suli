@@ -86,7 +86,7 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 | 类型、最简推断、实例、量化、组合、渲染 | terms.js · kernel.js · semantics.js |
 | 签名与实例槽由 terms.js 提供，kernel.js 负责通用组合。semantics.js 装配标准定义。评价维度、参照点与范围由数据声明，裸命题不自动定位现在。 | domains.js · tam.js |
 | 词包、模板编译、中缀、语境及拼写 | registry.js、infix.js、metalanguage.js |
-| 逻辑、数学、时间情态、言语行为、动态回指 | operators.js、domains.js、tam.js、speech.js、discourse.js |
+| 逻辑、数学、时间情态、言语行为、动态回指 | operators.js、domains.js、tam.js、speech.js、anaphora.js, discourse.js |
 | 例句和测试 | examples.js、各 *.test.js、context-fixtures.json、spec/reading.json |
 | 前端 | cli.js、index.html、style.css、app.js、editor.js |
 | 现行材料和生成 | spec/01…05 为正文，spec/native.json 为引擎操作释义，spec/levels.json 为词汇分层，分组以 lexicon.js 为准。build.js 生成 symbols.js（词典显示用的符号与简式）、spec/topics.json、合订本、分类词表、数据、例句和单文件网页 |

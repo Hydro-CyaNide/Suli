@@ -52,6 +52,7 @@
       case 'scope':
         return isolated(walk(a),env);
       case 'ref':
+        if(typeof n.label==='symbol'&&!lookup(env,n.label))throw Error('hupu 所指对象已超出可及范围');
         if (!lookup(env,n.label)) throw Error('代词 '+n.label+' 没有绑定者，或先行词已超出可及范围');
         return isolated(lookup(env,n.label),env);
       case 'intro': {
@@ -77,6 +78,6 @@
     }
   }
   const box=visit(raw,{frames:[]});
-  const referents=Object.fromEntries(box.env.frames.flatMap(f=>[...f]).reverse().map(([k,v])=>[k,v.value]));
+  const referents=Object.fromEntries(box.env.frames.flatMap(f=>[...f]).filter(([k])=>typeof k==='string').reverse().map(([k,v])=>[k,v.value]));
   return {logic:close(box),referents};
 });

@@ -103,6 +103,11 @@ Wi soma na buku fike topo na gatu tomi.</code></pre>
 <pre tabindex="0"><code>wi poda na gatu liyu hoti ne hoti biye.</code></pre>
 <p>ne marks the sentence boundary, with the same effect as a period. In spoken language, a long pause can also end a sentence. Here, ne also completes the ni omitted in the previous group.</p>
 <p>liyu introduces an individual that meets the condition, and marks it with hoti. The hoti in the next sentence refers to the same cat. If the first sentence is changed to gatu tomi, quantification still holds, but this mark is not left for the second sentence. The strict mode will point out that no binder is found. See specification §4 for more scope boundaries.</p>
+<p><strong>Use hupu to pick up the previous sentence.</strong> <code>Wi poda gatu. Hupu biye.</code> I see a cat. It is asleep. Add <code>Hupu huho.</code> and you are still talking about that cat. You cannot skip an intervening topic or cross a block edge.</p>
+<p><strong>Use moma to choose between two candidates.</strong> Enable logic and speech. Both examples start with a cat chasing a dog. Move the topic marker to change who runs.</p>
+<pre tabindex="0"><code>Gatuimoma hole foyo. Hupu taye.    The cat is running.
+Gatu hole foyoimoma. Hupu taye.    The dog is running.</code></pre>
+<p><strong>Use a descriptive label to return to an earlier participant.</strong> <code>Wi poda gatunliyu. Wi poda foyonliyu. Gatunhoti biye.</code> I see a cat, then a dog. The cat is asleep. Here <code>gatunliyu</code> means <code>gatu liyu gatunhoti</code>. To label another cat, use <code>gatu liyu gatunhofu</code>. All six labels can follow an ordinary word this way.</p>
 <p><strong>Reuse a label in a new block.</strong> Choose Discourse in the parser and try these two blocks. In the first, hoti refers to the cat. In the second, it refers to the dog.</p>
 <pre tabindex="0"><code>Na. Wi poda na gatu liyu hoti. Hoti biye. Ni.
 Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.</code></pre>

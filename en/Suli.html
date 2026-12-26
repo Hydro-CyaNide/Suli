@@ -690,6 +690,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       case 'scope':
         return isolated(walk(a),env);
       case 'ref':
+        if(typeof n.label==='symbol'&&!lookup(env,n.label))throw Error('The antecedent of hupu is outside its accessible scope');
         if (!lookup(env,n.label)) throw Error('Pronoun '+n.label+' has no accessible binder or antecedent');
         return isolated(lookup(env,n.label),env);
       case 'intro': {
@@ -715,7 +716,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     }
   }
   const box=visit(raw,{frames:[]});
-  const referents=Object.fromEntries(box.env.frames.flatMap(f=>[...f]).reverse().map(([k,v])=>[k,v.value]));
+  const referents=Object.fromEntries(box.env.frames.flatMap(f=>[...f]).filter(([k])=>typeof k==='string').reverse().map(([k,v])=>[k,v.value]));
   return {logic:close(box),referents};
 });
 
@@ -988,7 +989,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   function dictionary(entries=[],{mods=[],strict=false}={}) {
     const active=new Set(typeof mods==='string'?mods.split(','):mods);
     const available=new Set(['logic','math','speech']);
-    const defs=new Map(), built=new Map(), stack=new Set(), dict=new Map();
+    const defs=new Map(), built=new Map(), stack=new Set();
     const fail=(word,error)=>{throw Error(word+' · '+error);};
     for(const raw of unpack(entries)) {
       if(!raw||typeof raw!=='object'||Array.isArray(raw)) throw Error('An entry must be an object');
@@ -1019,6 +1020,19 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       const entry={...raw,...(sig?{type:normalized}:{}),...(mod?{mod}:{}),...(expand!==undefined?{expand:format(tree)}:{})};
       defs.set(word,{sig,entry,tree,special,op,mod});
     }
+    // Only registered ordinary stems participate. Never derive from a derived label.
+    function derivation(word){
+      const parts=typeof word==='string'&&/^(.+)n(hoti|hofu|hoki|hosu|homi|hobu|liyu)$/.exec(word);
+      if(!parts)return;
+      const [,stem,suffix]=parts,root=defs.get(stem);
+      if(!root||root.special||!root.sig)return;
+      if(suffix==='liyu'){
+        if(defs.get('liyu')?.op!=='mark'||defs.get('hoti')?.op!=='var'||!same(root.sig,['e','p']))return;
+      }else if(defs.get(suffix)?.op!=='var')return;
+      return {stem,suffix};
+    }
+    for(const key of defs.keys())if(derivation(key))
+      fail(key,'Conflicts with a derived discourse form');
     // Fold metadata belongs to a surface head, not its interpretation code.
     for (const [word,def] of defs) {
       const {entry:{fold,chain},sig,mod,special}=def;
@@ -1065,7 +1079,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     }
     function build(word) {
       if(built.has(word)) return built.get(word);
-      const d=defs.get(word);
+      const d=defs.get(word)||generatedDefinition(word);
       if(!d?.sig) fail(word,'Expansion references an unknown operator or untyped word');
       if(stack.has(word)) fail(word,'Cyclic definition '+[...stack,word].join(' → '));
       if(stack.size>=64) fail(word,'Definition dependency depth exceeds 64');
@@ -1154,14 +1168,42 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       built.set(word,result);
       return result;
     }
-    for(const [word,d] of [...defs]) {
+    function record(word,d){
       const {sig,entry,special,mod,op}=d;
       const enabled=!!special&&(active.has(mod)||shared.has(op)&&mod==='logic'&&active.has('math'));
       const {value,instances}=sig?build(word):{value:null};
       const template=d.tree?format(d.tree):typeof rules[op]?.[1]==='string'?rules[op][1]:undefined;
-      dict.set(word,{sig,entry,enabled,instances,template,
-        value:!enabled&&special?ordinary(word,sig):value});
+      return {sig,entry,enabled,instances,template,
+        value:!enabled&&special?ordinary(word,sig):value};
     }
+    // Dictionary lookups and @word template references use the same definition.
+    function generatedDefinition(word){
+      const info=derivation(word);
+      if(!info)return;
+      const {stem,suffix}=info,mark=suffix==='liyu',key=stem+'nhoti';
+      const type=mark?'Q':'e',sig=signature(type);
+      const template=mark?'mark(@'+stem+',@'+key+',$1)':undefined;
+      const gloss=mark?'introduce '+stem+' as '+key:
+        stem+' label · '+suffix;
+      const entry={word,type,op:mark?'-':'var',group:defs.get('hoti')?.entry.group,gloss,mod:'logic',...(mark?{expand:template}:{})};
+      return {sig,entry,tree:mark?parse(template):null,op:entry.op,mod:'logic',special:true,derived:info};
+    }
+    // Generated forms do not inflate the word count or change exported entries.
+    const generated=new Map();
+    class Lexicon extends Map {
+      has(word){return super.has(word)||!!derivation(word);}
+      get(word){
+        if(super.has(word))return super.get(word);
+        if(generated.has(word))return generated.get(word);
+        const d=generatedDefinition(word);
+        if(!d)return;
+        const result={...record(word,d),derived:d.derived};
+        generated.set(word,result);
+        return result;
+      }
+    }
+    const dict=new Lexicon();
+    for(const [word,d] of [...defs])dict.set(word,record(word,d));
     return Object.assign(dict,{strict,mods:[...active],available:[...available]});
   }
   return Object.assign(dictionary,{unpack});
@@ -2112,10 +2154,123 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 })
 
 </script><script>
+// Select one antecedent on elaborated sentence trees. A fresh Symbol identifies
+// an otherwise unnamed witness. The ordinary resolver still checks its scope.
+(function(root,make){
+  if(typeof module==='object')module.exports=make;
+  else root.SuliAnaphora=make;
+})(globalThis,function prepare(asts,dict,layout,meta){
+  'use strict';
+  const slots=new WeakMap();
+  if(!dict.mods?.includes('logic'))return slots;
+  const item=a=>a?.kind==='word'?dict.get(a.text):undefined;
+  const op=a=>item(a)?.entry.op;
+  const plain=a=>{
+    const e=item(a)?.entry;
+    return e&&(e.op??'-')==='-'&&!e.expand&&!e.formula&&!e.symbol;
+  };
+  const property=a=>plain(a)&&item(a).sig?.join('>')==='e>p';
+  const people=new Set(['hereI','hereYou','hereWe','hereExclusive','hereYouPlural']);
+  const word=(text,a)=>({kind:'word',text,start:a.start,end:a.end});
+  const app=(a,h,...args)=>({kind:'apply',start:a.start,end:a.end,head:typeof h==='string'?word(h,a):h,args});
+  const put=(a,value,internal=false)=>slots.set(a,{enabled:true,sig:['e'],value,internal});
+  let serial=0;
+  function binder(label,a){
+    const w=word('ξ'+(++serial),a);
+    put(w,Object.assign(c=>meta.lookup(c,label)||{op:'ref',label},{key:label}),true);
+    return w;
+  }
+  function read(a,source){
+    if(a.kind==='apply'){
+      read(a.head,source);
+      for(const x of a.args)read(x,source);
+    }else if(op(a)==='previous'&&item(a).enabled){
+      if(!source?.candidate){
+        put(a,()=>{throw Error(source?.why||'hupu has no eligible antecedent in the preceding sentence of this block')});
+        return;
+      }
+      const c=source.candidate;
+      if(c.some){
+        // Only an actual reference promotes the preceding existential.
+        const q=c.some;
+        c.key=Symbol('witness');
+        q.head=word('liyu',q.head);
+        q.args=[q.args[0],binder(c.key,q)];
+        delete c.some;
+      }
+      // Do not capture a simultaneous lambda parameter with the same spelling.
+      put(a,c.name||(()=>({op:'ref',label:c.key})));
+    }
+  }
+  function classify(x,previous){
+    if(x.kind==='word'){
+      if(people.has(op(x)))return 'person';
+      if(op(x)==='previous')return previous?.candidate;
+      if(op(x)==='var')return {key:x.text};
+      const form=item(x)?.derived;
+      if(form?.suffix==='liyu')return {key:form.stem+'nhoti'};
+    }
+    if(x.kind!=='apply')return;
+    const [a,b]=x.args;
+    if(op(x.head)==='some'&&x.args.length===1)return {some:x};
+    if(op(x.head)==='mark'&&x.args.length===2&&op(b)==='var')return {key:b.text};
+    if(x.head.text==='famo'&&a.kind==='text'&&x.args.length===1)
+      return {name:item(x.head).value(()=>({op:'text',sort:'e',value:a.value}))};
+    if(op(x.head)==='topic'&&item(x.head).enabled&&x.args.length===1){
+      const target=classify(a,previous);
+      if(target&&target!=='person'&&!target.some)return {selected:target};
+    }
+  }
+  function direct(a){
+    if(a.kind!=='apply'||!plain(a.head))return false;
+    const s=item(a.head).sig;
+    return s&&s.length===a.args.length+1&&s.at(-1)==='p'&&s.slice(0,-1).every(t=>t==='e');
+  }
+  function select(a,previous){
+    let core=a;
+    while(core.kind==='apply'&&core.args.length===1&&!core.pointwise&&item(core.head)?.sig?.join('>')==='p>p')
+      core=core.args[0];
+    if(!direct(core))return;
+    const xs=core.args.map(x=>classify(x,previous)).filter(x=>x!=='person');
+    if(xs.some(x=>!x))return;
+    const marked=xs.filter(x=>x.selected);
+    const candidate=marked.length===1?marked[0].selected:xs.length===1?xs[0]:null;
+    if(!candidate)return xs.length>1?{why:'Ambiguous hupu. Mark one topic with moma or use an explicit label'}:undefined;
+    // A unary operator must actually export this witness. Closed scopes
+    // will fail the private reference lookup during discourse resolution.
+    if(core===a||candidate.some)return {candidate};
+  }
+  function topic(a,i){
+    if(!direct(a)||item(a.head).entry.target)return;
+    const n=a.args.findIndex(x=>x.kind==='apply'&&op(x.head)==='topic'&&item(x.head).enabled&&
+      x.args.length===1&&property(x.args[0]));
+    if(n<0)return;
+    const safe=x=>x.kind==='word'&&(people.has(op(x))||['var','previous'].includes(op(x)))||
+      x.kind==='apply'&&x.args.length===1&&(op(x.head)==='some'&&property(x.args[0])||
+      x.head.text==='famo'&&x.args[0].kind==='text');
+    if(a.args.some((x,j)=>j!==n&&!safe(x)))throw Error('N moma needs a single topic and simple existential, personal, named or labeled arguments');
+    // N moma takes scope only over independent simple arguments.
+    const noun=a.args[n].args[0],local=binder(Symbol('topic'),noun);
+    const rel={...a,args:a.args.map((x,j)=>j===n?app(x,x.head,local):x)};
+    const some=app(noun,'tomi',noun);
+    asts[i]=app(a,app(a,'tete',local,rel),some);
+    return {candidate:{some}};
+  }
+  let previous;
+  for(const i of layout||asts.keys()){
+    if(typeof i!=='number'){previous=undefined;continue;}
+    const a=asts[i];
+    read(a,previous);
+    previous=topic(a,i)||select(a,previous);
+  }
+  return slots;
+});
+
+</script><script>
 (function (root, build) {
-  if (typeof module === 'object') module.exports = build(require('./terms'),require('./syntax'),require('./operators'),require('./discourse'),require('./registry'),require('./metalanguage'),require('./domains'),require('./speech'));
-  else root.SuliKernel = build(root.SuliTerms,root.SuliSyntax,root.SuliOperators,root.SuliDiscourse,root.SuliRegistry,root.SuliMeta,root.SuliDomains,root.SuliSpeech);
-})(globalThis, (terms,syntax,operators,resolve,registry,meta,installDomains,installSpeech) => (packs,standard) => {
+  if (typeof module === 'object') module.exports = build(require('./terms'),require('./syntax'),require('./operators'),require('./discourse'),require('./registry'),require('./metalanguage'),require('./domains'),require('./speech'),require('./anaphora'));
+  else root.SuliKernel = build(root.SuliTerms,root.SuliSyntax,root.SuliOperators,root.SuliDiscourse,root.SuliRegistry,root.SuliMeta,root.SuliDomains,root.SuliSpeech,root.SuliAnaphora);
+})(globalThis, (terms,syntax,operators,resolve,registry,meta,installDomains,installSpeech,prepare) => (packs,standard) => {
   'use strict';
   const {signature,typeName,node,name,call,fixed,curry,apply,instance,close,use,attach,expose,quote,ordinary,freshener}=terms;
   // Sibling arguments are fixed before substituting into the final complement.
@@ -2148,6 +2303,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     eq:['e>e>p',a=>b=>c=>node('eq',a(c),b(c))],
     modify:['p>N>p',p=>q=>attach(p,q)],
     expose:['p>N',expose],
+    previous:['e',()=>{throw Error('hupu needs an antecedent')}],
     var:['e',null]
   };
   for (const op of ['and','or','if','iff'])
@@ -2163,8 +2319,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 
   // Each occurrence receives its own principal default. Head groups contribute
   // all their arguments, without changing the order of actual applications.
-  function plan(asts,dict) {
-    const inferred=[], slots=new WeakMap(), expanded=new Set();
+  function plan(asts,dict,slots) {
+    const inferred=[], expanded=new Set();
     function visit(ast,want,sentence) {
       let head=ast, args=[];
       while(head.kind==='apply'&&!head.pointwise) {
@@ -2178,8 +2334,8 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
         args.forEach((x,i)=>visit(x,i===0?'e':undefined,sentence));
         return args.length===0?'N':args.length===1?'p':'?';
       }
-      const entry=head.kind==='text'?{sig:['e']}:dict.get(head.text);
-      if(entry?.enabled) expanded.add(head.text);
+      const entry=head.kind==='text'?{sig:['e']}:slots.get(head)||dict.get(head.text);
+      if(entry?.enabled&&!entry.internal) expanded.add(head.text);
       const known=head.series?.sig||entry?.sig;
       if(!known && dict.strict && head.loan===undefined) throw Error('Position '+(head.start+1)+' — unregistered word '+head.text+' or missing type');
       const inputs=args.map((arg,i)=>{
@@ -2430,7 +2586,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       if(a.kind==='text')return {ast:a,sig:['e']};
       if(a.kind==='word'){
         const item=dict.get(a.text);
-        return {ast:a,sig:item?.sig,op:item?.entry.op,chain:item?.entry.chain,
+        return {ast:item?.entry.op==='previous'?{...a}:a,sig:item?.sig,op:item?.entry.op,chain:item?.entry.chain,
           fold:item?.entry.fold??(item?.entry.op==='intersectMany'?{min:2}:undefined),
           target:item?.entry.target?{slot:1,word:item.entry.target}:null};
       }
@@ -2486,12 +2642,12 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   function interpret(asts,dict=dictionary(),fragment=false,options={}) {
     if(!asts.length) throw Error('At least one sentence is required');
     asts=asts.map(t=>elaborate(t,dict));
-    const {slots,inferred,expanded}=plan(asts,dict);
+    const {slots,inferred,expanded}=plan(asts,dict,prepare(asts,dict,options.layout,meta));
     if(dict.strict){
       const result=compile(asts,dict,fragment,slots,false,options);
       return inferred.length?{...result,inferred}:result;
     }
-    const meta={inferred,mods:dict.mods||[],expanded:[],warnings:[],status:'general'};
+    const summary={inferred,mods:dict.mods||[],expanded:[],warnings:[],status:'general'};
     let general;
     try {
       general=compile(asts,dict,true,slots,true,options);
@@ -2505,14 +2661,14 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
       }
       const logic=asts.length===1?symbolic(asts[0]):node('sequence',...asts.map(symbolic));
       const formula=render(logic);
-      return {...meta,type:'?',status:'unresolved',warnings:[error.message],logic,referents:{},general:formula,formula,compact:formula};
+      return {...summary,type:'?',status:'unresolved',warnings:[error.message],logic,referents:{},general:formula,formula,compact:formula};
     }
-    meta.general=general.compact;
-    if(!expanded.length&&!dict.mods?.includes('speech')) return {...general,...meta};
+    summary.general=general.compact;
+    if(!expanded.length&&!dict.mods?.includes('speech')) return {...general,...summary};
     try {
-      return {...compile(asts,dict,true,slots,false,options),...meta,status:expanded.length?'expanded':'general',expanded};
+      return {...compile(asts,dict,true,slots,false,options),...summary,status:expanded.length?'expanded':'general',expanded};
     } catch(error) {
-      return {...general,...meta,status:'unresolved',warnings:[error.message]};
+      return {...general,...summary,status:'unresolved',warnings:[error.message]};
     }
   }
   const translate=(ast,dict,options={})=>interpret([ast],dict,!!options.fragment,options);
@@ -3200,6 +3356,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
 'use strict';
 (function(root){
   const symbols={
+  "hupu": "prev",
   "hoti": "ref",
   "hofu": "ref",
   "hoki": "ref",
@@ -3704,6 +3861,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   "paku": "Explicit basis, final u for necessity. Pair with bali",
   "tafi": "Known information, shared af, final i for possibility. Pair with kafu",
   "kafu": "Known information, shared af, final u for necessity. Pair with tafi",
+  "hupu": "Memory cue · hu picks up the last sentence, ho labels can last longer",
   "hoti": "Pronoun A. ho + initial of tame (1) + i for odd",
   "hofu": "Pronoun B. ho + initial of fagi (2) + u for even",
   "hoki": "Pronoun C. ho + initial of kayo (3) + i for odd",
@@ -4380,6 +4538,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"hiyu","type":"e","op":"hereWe","group":"Personal pronouns","gloss":"we, including the addressee"},
     {"word":"hiwi","type":"e","op":"hereExclusive","group":"Personal pronouns","gloss":"we, excluding the addressee"},
     {"word":"huyu","type":"e","op":"hereYouPlural","group":"Personal pronouns","gloss":"you, plural group centered on the addressee"},
+    {"word":"hupu","type":"e","op":"previous","group":"Variables, binding and anaphora","gloss":"it or they (the selected topic or sole eligible participant in the preceding sentence, never a binding label)"},
     {"word":"hoti","type":"e","op":"var","group":"Variables, binding and anaphora","gloss":"bound or anaphoric pronoun A"},
     {"word":"hofu","type":"e","op":"var","group":"Variables, binding and anaphora","gloss":"bound or anaphoric pronoun B"},
     {"word":"hoki","type":"e","op":"var","group":"Variables, binding and anaphora","gloss":"bound or anaphoric pronoun C"},
@@ -4704,7 +4863,7 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
     {"word":"lewo","type":"a>a","op":"formal","group":"Discourse and modifiers","gloss":"formally"},
     {"word":"tiwi","type":"a>a","op":"respectful","group":"Discourse and modifiers","gloss":"respectfully"},
     {"word":"miho","type":"a>a","op":"joking","group":"Discourse and modifiers","gloss":"in jest"},
-    {"word":"moma","type":"e>e","op":"topic","group":"Discourse and modifiers","gloss":"mark a topic"},
+    {"word":"moma","type":"e>e","op":"topic","group":"Discourse and modifiers","gloss":"mark a topic (preserve reference and give it priority for the next hupu)"},
     {"word":"letu","type":"e>e","op":"focus","group":"Discourse and modifiers","gloss":"mark focus"},
     {"word":"maha","type":"p>a>a","op":"aside","group":"Discourse and modifiers","gloss":"as an aside"},
     {"word":"felu","type":"a","op":"surprise","group":"Exclamations","gloss":"surprise"},
@@ -6116,7 +6275,14 @@ footer.wrap{flex-direction:column;gap:4px}footer span:first-child{font-size:14px
   ["I intend to buy a vehicle","wi pedo na wi bowo tukendoye","Basics"],
   ["I am building a computer","wi hada mapunwe ni dofu","Basics"]
  ];
- examples.blocks=[["Local labels · a cat in one block and a dog in the next","Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.","Discourse"]];
+ examples.blocks=[
+   ["Local labels · a cat in one block and a dog in the next","Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.","Discourse"],
+   ["Continuing a reference · I see a cat. It is asleep. It is happy.","Wi poda gatu. Hupu biye. Hupu huho.","Discourse"],
+   ["Selecting the cat · A cat chases a dog. The cat is running.","Gatuimoma hole foyo. Hupu taye.","Conversation"],
+   ["Selecting the dog · A cat chases a dog. The dog is running.","Gatu hole foyoimoma. Hupu taye.","Conversation"],
+   ["Derived labels · I see a cat and then a dog. The cat is asleep.","Wi poda gatunliyu. Wi poda foyonliyu. Gatunhoti biye.","Discourse"],
+   ["Two labels · two distinct cats see each other","Gatunliyu poda na gatu liyu gatunhofu. Gatunhoti losa gatunhofu ni goko. Gatunhofu poda gatunhoti.","Discourse"]
+ ];
  examples.passages = [
   ["A farmer owns a donkey and feeds it","na fama liyu hoti ni dofi na dagi liyu hofu. hoti fibo hofu.","Discourse"],
   ["I see a cat. It is awake and happy.","wi poda na gatu liyu hoti ne hoti biye ni goko. hoti huho.","Discourse"],
@@ -6662,7 +6828,10 @@ function SuliEditor({$,L,S,refresh,example}) {
     const q = $('query').value.trim(),symbol=symbolQuery(q);
     $('words').replaceChildren();
     $('backToParse').hidden=!lookup;
-    const visible = lookup ? words.filter(x=>x.word===lookup.word) : words.filter(x=>(!$('withHint').checked||Object.hasOwn(SuliHints,x.word)) && (!group.value||x.group===group.value) &&
+    // Derived forms are available by exact spelling or a token click.
+    const match=dict.get((lookup?.word||q).toLowerCase());
+    const entries=match?.derived?[match.entry]:words;
+    const visible = lookup ? entries.filter(x=>x.word===lookup.word) : entries.filter(x=>(!$('withHint').checked||Object.hasOwn(SuliHints,x.word)) && (!group.value||x.group===group.value) &&
       (signOf(x).includes(symbol) || x.word.includes(q.toLowerCase()) || (Object.hasOwn(SuliHints,x.word)?SuliHints[x.word]:'').toLowerCase().includes(q.toLowerCase()) || (x.gloss||'').includes(q) || x.type===q || x.op===q || x.mod===q || x.formula?.includes(q) || x.expand?.includes(q)));
     $('count').textContent = visible.length+' / '+words.length;
     for (const x of visible) {

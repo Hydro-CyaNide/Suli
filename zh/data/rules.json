@@ -131,6 +131,22 @@
     "definition": "λr.D_X(r) · 需单一实例接口"
   },
   {
+    "id": "previous",
+    "type": "e",
+    "flat": [
+      "e"
+    ],
+    "mod": "logic",
+    "enabledBy": [
+      "logic"
+    ],
+    "owners": [
+      "hupu"
+    ],
+    "kind": "native",
+    "definition": "读取上句唯一可及候选或指定话题 §4.2"
+  },
+  {
     "id": "var",
     "type": "e",
     "flat": [

@@ -2,16 +2,18 @@
 
 [Specification](SULI.md) · [Examples](EXAMPLES.md) · [Importable dictionary](data/words.json)
 
-Built-in words 1561, ordinary 1227, special 334, operator codes 334, examples and discourses 313. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
+Built-in words 1562, ordinary 1227, special 335, operator codes 335, examples and discourses 318. Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.
 
 ## Overview by use
 
 The ordinary lexicon has 600 core and 625 extended entries plus two term interfaces. Special words are classified by interpretation. Filter the [TSV](LEXICON.tsv) to explore them. Related entries are adjacent. The level column gives the module for special words. Syllable counts refer to the full spelling. Shared logic+math entries count once.
 
+Derived labels are generated on demand. Append n and hoti, hofu, hoki, hosu, homi or hobu to an ordinary word. An ordinary property can also take nliyu to introduce a witness. For example, gatunliyu means gatu liyu gatunhoti. Look up the complete form in the parser dictionary.
+
 | Topic | Total | Ordinary | logic | logic+math | math | speech | One beat | Two beats | Compound |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Personal pronouns | 5 | 0 | 0 | 0 | 0 | 5 | 2 | 3 | 0 |
-| Variables, binding and anaphora | 8 | 0 | 1 | 7 | 0 | 0 | 0 | 8 | 0 |
+| Variables, binding and anaphora | 9 | 0 | 2 | 7 | 0 | 0 | 0 | 9 | 0 |
 | Quantification and definiteness | 19 | 1 | 18 | 0 | 0 | 0 | 0 | 19 | 0 |
 | Truth and identity | 13 | 0 | 12 | 1 | 0 | 0 | 0 | 13 | 0 |
 | Operations on properties and relations | 17 | 0 | 17 | 0 | 0 | 0 | 0 | 17 | 0 |
@@ -68,7 +70,7 @@ The ordinary lexicon has 600 core and 625 extended entries plus two term interfa
 | Travel and shopping | 39 | 39 | 0 | 0 | 0 | 0 | 0 | 0 | 39 |
 | Groups and distribution | 3 | 0 | 3 | 0 | 0 | 0 | 0 | 3 | 0 |
 | Abstract relations | 7 | 7 | 0 | 0 | 0 | 0 | 0 | 7 | 0 |
-| Total | 1561 | 1227 | 145 | 8 | 121 | 60 | 8 | 1198 | 355 |
+| Total | 1562 | 1227 | 146 | 8 | 121 | 60 | 8 | 1199 | 355 |
 
 ## Browse by topic
 
@@ -82,10 +84,11 @@ The ordinary lexicon has 600 core and 625 extended entries plus two term interfa
 | **hiwi** | Special · speech | e | we, excluding the addressee | i + wi · our side excluding you |
 | **huyu** | Special · speech | e | you, plural group centered on the addressee | u + yu · your side, centered on the addressee |
 
-### Variables, binding and anaphora（8）
+### Variables, binding and anaphora（9）
 
 | Word | Level | Type | Symbol | Definition and arguments | Mnemonic |
 |---|---|---|---|---|---|
+| **hupu** | Special · logic | e | prev | it or they (the selected topic or sole eligible participant in the preceding sentence, never a binding label) | Memory cue · hu picks up the last sentence, ho labels can last longer |
 | **hoti** | Special · logic+math | e | ref | bound or anaphoric pronoun A | Pronoun A. ho + initial of tame (1) + i for odd |
 | **hofu** | Special · logic+math | e | ref | bound or anaphoric pronoun B | Pronoun B. ho + initial of fagi (2) + u for even |
 | **hoki** | Special · logic+math | e | ref | bound or anaphoric pronoun C | Pronoun C. ho + initial of kayo (3) + i for odd |
@@ -505,7 +508,7 @@ The ordinary lexicon has 600 core and 625 extended entries plus two term interfa
 | **lewo** | Special · speech | a>a | formally | — |
 | **tiwi** | Special · speech | a>a | respectfully | — |
 | **miho** | Special · speech | a>a | in jest | — |
-| **moma** | Special · speech | e>e | mark a topic | — |
+| **moma** | Special · speech | e>e | mark a topic (preserve reference and give it priority for the next hupu) | — |
 | **letu** | Special · speech | e>e | mark focus | — |
 | **maha** | Special · speech | p>a>a | as an aside | — |
 

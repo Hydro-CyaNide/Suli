@@ -172,7 +172,14 @@
     ["我打算买车","wi pedo na wi bowo tukendoye","基础"],
     ["我正在造电脑","wi hada mapunwe ni dofu","基础"]
   ];
-  examples.blocks=[["段落 · 两段中的甲分别指猫和狗","Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.","语篇"]];
+  examples.blocks=[
+    ["段落 · 两段中的甲分别指猫和狗","Na. Wi poda na gatu liyu hoti. Hoti biye. Ni. Na. Wi poda na foyo liyu hoti. Hoti taye. Ni.","语篇"],
+    ["接续上句 · 我看见一只猫。它在睡觉。它很开心。","Wi poda gatu. Hupu biye. Hupu huho.","语篇"],
+    ["选定话题 · 猫追狗。猫在跑。","Gatuimoma hole foyo. Hupu taye.","交际"],
+    ["选定话题 · 猫追狗。狗在跑。","Gatu hole foyoimoma. Hupu taye.","交际"],
+    ["派生回指 · 看见猫，随后看见狗，再提那只猫","Wi poda gatunliyu. Wi poda foyonliyu. Gatunhoti biye.","语篇"],
+    ["同类标签 · 两只不同的猫互相看见","Gatunliyu poda na gatu liyu gatunhofu. Gatunhoti losa gatunhofu ni goko. Gatunhofu poda gatunhoti.","语篇"]
+  ];
   examples.passages=[
  [
   "跨句 · 一名农夫有一头驴。他喂它。",

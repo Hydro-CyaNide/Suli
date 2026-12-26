@@ -184,6 +184,17 @@ ne 标明句界，效果与句号相同。口语也可以用长停顿结束一�
 
 liyu 引入满足条件的个体，并用 hoti 标记它。下一句的 hoti 取回同一只猫。若第一句改用 gatu tomi，存在量化仍然成立，但没有给第二句留下这个标记。严格模式会指出找不到绑定者。更多作用域边界见规范 §4。
 
+**只接着说一句，用 hupu。** `Wi poda gatu. Hupu biye.` 我看见一只猫。它在睡觉。再说 `Hupu huho.` 仍指这只猫。插入其他话题或跨过段界，就不能跳回去找它。
+
+**有两个候选，用 moma 指定。** 开启 logic 和 speech。两句都说猫追狗，换个位置就能换掉跑者。
+
+~~~text
+Gatuimoma hole foyo. Hupu taye.    猫在跑。
+Gatu hole foyoimoma. Hupu taye.    狗在跑。
+~~~
+
+**隔几句再提，用带提示的标签。** `Wi poda gatunliyu. Wi poda foyonliyu. Gatunhoti biye.` 我看见一只猫，又看见一条狗。那只猫在睡觉。这里的 `gatunliyu` 等于 `gatu liyu gatunhoti`。要标记另一只猫，可说 `gatu liyu gatunhofu`。六个标签都能这样接在普通实词后面。
+
 **讲完一段，收回标签。** 在解析器里选“语篇”，试读下面两段。第一段的甲是猫，第二段的甲是狗。
 
 ~~~text

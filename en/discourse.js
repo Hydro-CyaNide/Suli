@@ -52,6 +52,7 @@
       case 'scope':
         return isolated(walk(a),env);
       case 'ref':
+        if(typeof n.label==='symbol'&&!lookup(env,n.label))throw Error('The antecedent of hupu is outside its accessible scope');
         if (!lookup(env,n.label)) throw Error('Pronoun '+n.label+' has no accessible binder or antecedent');
         return isolated(lookup(env,n.label),env);
       case 'intro': {
@@ -77,6 +78,6 @@
     }
   }
   const box=visit(raw,{frames:[]});
-  const referents=Object.fromEntries(box.env.frames.flatMap(f=>[...f]).reverse().map(([k,v])=>[k,v.value]));
+  const referents=Object.fromEntries(box.env.frames.flatMap(f=>[...f]).filter(([k])=>typeof k==='string').reverse().map(([k,v])=>[k,v.value]));
   return {logic:close(box),referents};
 });

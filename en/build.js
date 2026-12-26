@@ -65,7 +65,7 @@ const abbreviations={
   eq:'=',and:'∧',or:'∨',not:'¬',if:'→',iff:'↔',unless:'¬Y → X',
   complement:'¬A(x)',intersect:'A(x) ∧ B(x)',intersectMany:'P₁(x) ∧ … ∧ Pₙ(x)  (n ≥ 2)',unionProp:'A(x) ∨ B(x)',diffProp:'A(x) ∧ ¬B(x)',
   flip:'R(y,x)',restrictRel:'A(x) ∧ Q(R(x))',relAnd:'R(x,y) ∧ T(x,y)',relThen:'∃z (R(x,z) ∧ T(z,y))',self:'R(x,x)',
-  modify:'D(r) ∧ B(r)',relate:'D(r) ∧ H(r,z)',expose:'λr.D(r)',mark:'intro',bind:'with',var:'ref',
+  modify:'D(r) ∧ B(r)',relate:'D(r) ∧ H(r,z)',expose:'λr.D(r)',mark:'intro',bind:'with',var:'ref',previous:'prev',
   possible:'◇',necessary:'□',mayOn:'◇[X]',mustOn:'□[X]',epistemic:'◇ᴱ',certain:'□ᴱ',permit:'◇ᴰ',oblige:'□ᴰ',
   forbid:'□ᴰ¬',optional:'◇ᴰP ∧ ◇ᴰ¬P',circumstantial:'◇ᶜ',unavoidable:'□ᶜ',
   at:'@[t]',now:'@[S]',origin:'S',refTime:'T',past:'∃t < T',future:'∃t > T',alwaysPast:'∀t < T',alwaysFuture:'∀t > T',
@@ -163,6 +163,7 @@ const catalog=['# Suli · Dictionary','[Specification](SULI.md) · [Examples](EX
   counts+' Browse by topic. Symbols and shorthand describe operations and argument order. Use the actual words in sentences. For example, X! renders fact(X). See [Usage](USAGE.md) for full inputs and outputs and [Mnemonics](SOURCES.md) for sound correspondences, patterns and associations. A dash means none recorded.'];
 const cell=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('[','&#91;').replaceAll('|','&#124;').replaceAll('\n','<br>');
 catalog.push('## Overview by use','The ordinary lexicon has 600 core and 625 extended entries plus two term interfaces. Special words are classified by interpretation. Filter the [TSV](LEXICON.tsv) to explore them. Related entries are adjacent. The level column gives the module for special words. Syllable counts refer to the full spelling. Shared logic+math entries count once.');
+catalog.push('Derived labels are generated on demand. Append n and hoti, hofu, hoki, hosu, homi or hobu to an ordinary word. An ordinary property can also take nliyu to introduce a witness. For example, gatunliyu means gatu liyu gatunhoti. Look up the complete form in the parser dictionary.');
 const overview=['| Topic | Total | Ordinary | logic | logic+math | math | speech | One beat | Two beats | Compound |','|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|'];
 for(const [topic,rows] of [...topics,['Total',words]]){
   const counts=['-','logic','logic+math','math','speech'].map(key=>rows.filter(w=>owner(w)===key).length);

@@ -18,6 +18,7 @@
 
 | 词形 | 解释码或模板 | 输入 | 输出 |
 |---|---|---|---|
+| hupu | previous | wi poda gatu. hupu biye. | ∃x1:e.(((gatu°(x1) ∧ poda°(wi°, x1)) ∧ biye°(x1))) |
 | hoti | var | ye tehu na hoti tete na hoti biye | ∀x1:e.((ye°(x1) → biye°(x1))) |
 | hofu | var | ye tehu na hofu tete na hofu biye | ∀x1:e.((ye°(x1) → biye°(x1))) |
 | hoki | var | ye tehu na hoki tete na hoki biye | ∀x1:e.((ye°(x1) → biye°(x1))) |

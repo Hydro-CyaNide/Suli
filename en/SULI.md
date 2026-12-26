@@ -28,7 +28,7 @@ Starting from the first sentence. wi and yu provide two objects, and poda means 
 
 **Notation**　w is a word form, id an operator code or metalanguage identifier. φ and ψ denote propositions, A and B usually properties, H the head and D an instance description. ≔ introduces a definition, ≡ an equivalence of interpretation and ⇒ a construction step. Use §7 input syntax to register the formulas shown here. X, Y and Z stand for the first three arguments after flattening. Bound variables are equivalent up to α-renaming.
 
-Built-in words 1561, ordinary 1227, special 334, operator codes 334, examples and discourses 313. Optional packages are excluded.
+Built-in words 1562, ordinary 1227, special 335, operator codes 335, examples and discourses 318. Optional packages are excluded.
 
 ## 1　Sounds and word forms
 
@@ -375,6 +375,16 @@ gatuikayo lufu fisaifagi Counts per cat, exactly three cats each ate exactly two
 `hoti hofu hoki hosu homi hobu` are all var:e. Additional labels can be registered as the same type of var. Lexical binding takes precedence. Local frames with the same name shadow outer ones. When there is no local binding, `ref(label)` is usually generated and given to Γ. Only when opening math without opening logic, a var without lexical binding becomes a named mathematical term. `tete` forms N by combining a label and a proposition, and `sefi` forms U by combining a label and a term, both using `with`. `tomi` does not leave a label when quantifying. `liyu` produces labeled witnesses and does not allow overwriting an accessible witness with the same name or an existing named grammatical binding at this location. |
 
 When remembering from A to F, first say 'ho', then take the initial consonants t, f, k, s, m, b from one to six. Odd numbers end with i, and even numbers end with u. These six labels have no fixed order of use. Using 'ding' alone is also perfectly fine. |
+
+**Derived labels.** Let X be a registered, typed ordinary word, including a compound. Let H be one of the six labels above. Write X-n-H as a single word. Its entire spelling is the var key, so `gatunhoti` and `hoti` are independent. X is a memory aid. It asserts no property and triggers no search for the nearest X. For X of type N, `Xnliyu` is a Q equivalent to `X liyu Xnhoti`. Supply other labels explicitly, as in `gatu liyu gatunhofu`. Different labels need not denote distinct entities. Derivation cannot iterate. A dictionary entry cannot occupy a derivable form.
+
+**Adjacent reference.** With logic enabled, `hupu` has type e and reads the participant selected in the immediately preceding sentence. It cannot serve as a binding key. All occurrences in one sentence read the same source. Selection starts afresh after each sentence and resets at both edges of a block. A chain such as `Hupu biye. Hupu huho.` can continue one sentence at a time. It cannot skip a sentence without a candidate.
+
+Consider direct assertions with a fully applied ordinary predicate taking entity arguments only. Ignore the five personal pronouns. Eligible positions include accessible labels, names, marked existentials, properties quantified by tomi and a continuing hupu. If any other argument cannot be classified, selection fails. Prefer a single marked topic, otherwise require exactly one eligible position. Two positions count separately even if they might denote the same entity. This condition imposes no uniqueness requirement on the world.
+
+**Selecting a topic.** With speech also enabled, `e moma` preserves reference. In the direct assertions above, excluding predicates with a target slot, a single ordinary property word can appear as `N moma`. Bind its witness with an outer existential and put that same entity, marked with moma, in the original position. For example, `Gatu hole foyoimoma.` gives ∃y [Dog(y) ∧ ∃x (Cat(x) ∧ Chase(x,Topic(y)))]. Other positions must contain simple existentials, personal pronouns, known labels, hupu or names. This form cannot cross universals, counts or other complex quantifiers. Topic priority lasts for the next sentence only.
+
+An ordinary existential gets a private witness only when hupu reads it. Private keys never enter the public referents. Accessibility still follows §4.3. Under a unary propositional operator only a single ordinary existential that actually projects can be resumed, as with febi. Objects internal to negations, questions, reports, quotations or search targets cannot escape this way. Names reuse the same naming expression and require a stable naming context.
 
 ### 4.3　Resolution Algorithm
 
@@ -794,7 +804,7 @@ Abbreviations only fold local instances, graph relation output, and specified no
 | Type, Minimal Inference, Instance, Quantification, Combination, Rendering | terms.js · kernel.js · semantics.js |
 | terms.js supplies types and instance slots. kernel.js composes expressions. semantics.js installs standard definitions. Data specify evaluation dimensions, reference points and ranges. Bare propositions have no automatic present tense. | domains.js · tam.js |
 | Wordpack, Template Compilation, Infix, Context, and Spelling | registry.js, infix.js, metalanguage.js |
-| Logic, Mathematics, Temporal Modality, Speech Act, Dynamic Anaphora | operators.js, domains.js, tam.js, speech.js, discourse.js |
+| Logic, Mathematics, Temporal Modality, Speech Act, Dynamic Anaphora | operators.js, domains.js, tam.js, speech.js, anaphora.js, discourse.js |
 | Examples and Tests | examples.js, each *.test.js, context-fixtures.json, spec/reading.json |
 | Frontend | cli.js, index.html, style.css, app.js, editor.js |
 | Current Material and Generation | spec/01…05 are the main text, spec/native.json is the engine operation explanation, spec/levels.json is the vocabulary stratification, grouping follows lexicon.js. build.js generates symbols.js (symbols and abbreviations for dictionary display), spec/topics.json, compiled book, classification vocabulary, data, examples, and single-file web pages |
@@ -809,7 +819,7 @@ Tab-separated fields give code, signature, default module and definition. logic+
 presuppose intersectMany generalBase epistemicBase normBase circumstanceBase closeTo highRate lowPositiveRate isTime timeBefore timeIn nearTime farTime otherOccasion priorStage negativeDuration elapsedAt dayBefore dayAfter previously someTime everyTime joint
 ~~~
 
-### A.1　Native definitions. The right column describes their interpretation, with w denoting the current word.（52）
+### A.1　Native definitions. The right column describes their interpretation, with w denoting the current word.（53）
 
 ~~~text
 all	N>Q	logic	∀x.(X(x) → Y(x))
@@ -852,6 +862,7 @@ one	N>Q	logic	∃!x.(X(x) ∧ Y(x))
 or	p>p>p	logic	X ∨ Y
 origin	e	logic	S or Time(uᵢ)
 presuppose	p>p>p	logic	PRE[X](Y)
+previous	e	logic	read the sole eligible antecedent or selected topic from the preceding sentence §4.2
 report	e>p>p	logic	∃r.w(r,X,⟨Y⟩ᵣ) · listener Addressee(r), report frame §6.1
 reportAct	e>a>p	speech	∃r.Perform(r,Yᵣ) · actor X, inner act frame §6.1
 sameDay	e>e	logic	SameDay(X)
@@ -1235,9 +1246,10 @@ hiwi	e	hereExclusive	Personal pronouns	we, excluding the addressee							i + wi 
 huyu	e	hereYouPlural	Personal pronouns	you, plural group centered on the addressee							u + yu · your side, centered on the addressee
 ~~~
 
-### B.2　Variables, binding and anaphora（8）
+### B.2　Variables, binding and anaphora（9）
 
 ~~~text
+hupu	e	previous	Variables, binding and anaphora	it or they (the selected topic or sole eligible participant in the preceding sentence, never a binding label)							Memory cue · hu picks up the last sentence, ho labels can last longer
 hoti	e	var	Variables, binding and anaphora	bound or anaphoric pronoun A							Pronoun A. ho + initial of tame (1) + i for odd
 hofu	e	var	Variables, binding and anaphora	bound or anaphoric pronoun B							Pronoun B. ho + initial of fagi (2) + u for even
 hoki	e	var	Variables, binding and anaphora	bound or anaphoric pronoun C							Pronoun C. ho + initial of kayo (3) + i for odd
@@ -1657,7 +1669,7 @@ loya	a>a	urgent	Discourse and modifiers	urgently							—
 lewo	a>a	formal	Discourse and modifiers	formally							—
 tiwi	a>a	respectful	Discourse and modifiers	respectfully							—
 miho	a>a	joking	Discourse and modifiers	in jest							—
-moma	e>e	topic	Discourse and modifiers	mark a topic							—
+moma	e>e	topic	Discourse and modifiers	mark a topic (preserve reference and give it priority for the next hupu)							—
 letu	e>e	focus	Discourse and modifiers	mark focus							—
 maha	p>a>a	aside	Discourse and modifiers	as an aside							—
 ~~~

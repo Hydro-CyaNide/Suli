@@ -1,6 +1,7 @@
 'use strict';
 (function(root){
   const symbols={
+  "hupu": "prev",
   "hoti": "ref",
   "hofu": "ref",
   "hoki": "ref",

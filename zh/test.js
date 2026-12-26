@@ -24,7 +24,7 @@ test('每个基础词至少放入一个闭句，并检查每个变量的辖域',
   }
   for (const {word,type,op} of words) {
     const frame = frameFor({word,type,op});
-    const item = result(frame,dict,true);
+    const item = op==='previous'?L.discourse(frame,dict):result(frame,dict,true);
     const r = item.type==='e'?result('na '+S.spell(S.parse(frame))+' ni losa bobe'):item.type==='U'?result('na na '+S.spell(S.parse(frame))+' ni mobe tame ni losa tame'):item;
     assert.equal(r.type,type.endsWith('a')?'a':'p',word);
     check(r.logic);

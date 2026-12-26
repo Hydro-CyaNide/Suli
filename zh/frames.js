@@ -1,5 +1,6 @@
 'use strict';
 const samples={
+  "hupu": "wi poda gatu. hupu biye.",
   "muwenpihu": "wi soma muwenpihu",
   "dewonmihi": "wi kobuntowa dewonmihi",
   "fatinleso": "wi topa fatinleso",
@@ -711,7 +712,7 @@ const samples={
   "guwa": "gatu guwa na biye kitu ni",
   "kitu": "gatu guwa na biye kitu ni"
 };
-const dialogue=new Set(["fimo","lewe","gihu","muwi","lagu","dola","situ","guyu","foso","dube","piwi","gasa","pada","masi","gume","foka","sati","fasu"]);
+const dialogue=new Set(["hupu","fimo","lewe","gihu","muwi","lagu","dola","situ","guyu","foso","dube","piwi","gasa","pada","masi","gume","foka","sati","fasu"]);
 const isolated={
  "fimo": "fimo",
  "lewe": "lewe",

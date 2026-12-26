@@ -35,7 +35,7 @@ hoti biye.                       它在睡觉。</code></pre>
 <tr><td>解释</td><td>逻辑树与模型 → 指称或真值</td><td>解析器负责构造表达式。世界知识、语境选取与求值由模型提供</td></tr>
 </table></div>
 <p><strong>记法</strong>　w 为词形，id 为解释码或元语言标识符。φ、ψ 为命题，A、B 常为性质，H 为中心项，D 为实例描述。≔ 给出定义，≡ 表示释义等价，⇒ 表示构造步骤。逻辑式供阅读，登记时使用 §7 的输入语法。模板中的 X、Y、Z 对应展平后的前三项。绑定变量按 α 改名等价。</p>
-<p>内置实词 1561，普通 1227，特殊 334，解释码 334，例句与语篇 313。 可选词包不计入内置词表。</p>
+<p>内置实词 1562，普通 1227，特殊 335，解释码 335，例句与语篇 318。 可选词包不计入内置词表。</p>
 <h2 id="s2">1　音系与词形</h2>
 <h3 id="s3">1.1　音位与读法</h3>
 <p>Suli /ˈsu.li/。本土音系有五个元音 a e i o u，十四个辅音 p b t d k g m n s f h l w y。无词汇声调或元音长短对立。本土词每个元音自成一拍。实词首拍重读，组界助词通常轻读。非重读元音仍保留音质。</p>
@@ -268,6 +268,11 @@ most(A,B) = C(A,B) &gt; C(A,λx.¬Bx)</code></pre>
 </table></div>
 <p><code>hoti hofu hoki hosu homi hobu</code> 均为 var:e。额外标签可登记为同类型 var。词法绑定优先，同名局部帧遮蔽外层。没有局部绑定时，通常生成 ref(label) 交给 Γ。仅开 math 未开 logic 时，无词法绑定的 var 作为具名数学项。<code>tete</code> 将标签与命题构成 N，<code>sefi</code> 将标签与项构成 U，均以 with 实现。<code>tomi</code> 存在量化不留下标签。<code>liyu</code> 产生带标签见证，不允许覆盖可及的同名见证或本处已有的同名词法绑定。</p>
 <p>记忆甲到己时，先念 ho，再取一至六的首辅音 t、f、k、s、m、b。奇数收 i，偶数收 u。这六个标签没有固定的使用次序，单独用丁也完全可以。</p>
+<p><strong>按词形派生标签。</strong> 令 X 为已登记且有类型的普通实词，可以是复合词。H 取上述六个标签之一。X-n-H 连写为一个词，整个词形是 var 的键。例如 <code>gatunhoti</code> 与 <code>hoti</code> 相互独立。X 只帮助记忆，标签本身不增加性质断言，也不自动寻找最近的 X。若 X 为 N，<code>Xnliyu</code> 是 Q，等价于 <code>X liyu Xnhoti</code>。其他标签须明确给出，如 <code>gatu liyu gatunhofu</code>。不同标签不保证对象不同。不得在派生结果上继续派生，或登记与可派生词形重名的词条。</p>
+<p><strong>接续上句。</strong> 开启 logic 时，<code>hupu</code> 为 e，只读紧邻上句选出的对象。它不能充当绑定键。同句的多次使用都读同一来源。新句重新选取，段首和段尾清空接续。连续的 <code>Hupu biye. Hupu huho.</code> 可以逐句接力，不能越过无候选的句子。</p>
+<p>在普通谓词填满且各项均要求 e 的直接陈述中，略过五个人称词。已知标签、名称、带标签的存在项、按 tomi 解释的性质或接续的 hupu 可作候选。其他参数无法判定时不猜测。一个明确话题优先，否则须恰有一个候选位置。即使两个位置可能同指，也不合并。这里的唯一性只涉及位置，不要求全世界只有一个满足性质的对象。</p>
+<p><strong>指定话题。</strong> 同时开启 speech 时，<code>e moma</code> 保持指称。对上述不含目标位的直接谓述，还可用单个普通性质词 <code>N moma</code>。把该项写为外层存在量化，原位置放入带 moma 的同一对象。如 <code>Gatu hole foyoimoma.</code> 对应 ∃y [Dog(y) ∧ ∃x (Cat(x) ∧ Chase(x,Topic(y)))]。其余位置限简单存在项、人称、已知标签、hupu 或名称，不跨越全称、计数或其他复杂量化。话题优先权仅供下一句使用。</p>
+<p>上句普通存在项只有被 hupu 读取时才使用私有见证。这些键不会进入公开的 referents。可及性仍按 §4.3 判断。一元命题算子包住直接陈述时，只允许接续实际导出的单一普通存在项，例如 febi 下的见证。否定、问句、转述、引文和寻找目标内部的对象不能据此引出。名称复用同一名称表达式，前后须在相同命名语境下理解。</p>
 <h3 id="s17">4.3　消解算法</h3>
 <p>设 V(n,Γ)=(F,X,Γ′)，F 为尚未闭合的测试，X 为按引入顺序排列的新变量。Cl(F,X)=∃X.F，W(n,Γ)=Cl(V(n,Γ))。未显式说明时新变量不向父节点导出。普通命题语篇最外层作 Cl。下列规则中的 fresh 变量不与现有变量冲突。</p>
 <p>对纯命题段，把段内各句按顺序合取为 P，再用下表的 <code>scope(P)</code>。进入时可读外层标签，不能覆盖仍可及的同名标签。退出时闭合段内新引入的变量，恢复原来的 Γ。段后可重新使用同一标签，这不要求两次所指相同或不同。对话中同样恢复标签表，保留话轮、承诺和问答记录。段界本身不会切换说者。</p>
@@ -558,7 +563,7 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 <tr><td>类型、最简推断、实例、量化、组合、渲染</td><td>terms.js · kernel.js · semantics.js</td></tr>
 <tr><td>签名与实例槽由 terms.js 提供，kernel.js 负责通用组合。semantics.js 装配标准定义。评价维度、参照点与范围由数据声明，裸命题不自动定位现在。</td><td>domains.js · tam.js</td></tr>
 <tr><td>词包、模板编译、中缀、语境及拼写</td><td>registry.js、infix.js、metalanguage.js</td></tr>
-<tr><td>逻辑、数学、时间情态、言语行为、动态回指</td><td>operators.js、domains.js、tam.js、speech.js、discourse.js</td></tr>
+<tr><td>逻辑、数学、时间情态、言语行为、动态回指</td><td>operators.js、domains.js、tam.js、speech.js、anaphora.js, discourse.js</td></tr>
 <tr><td>例句和测试</td><td>examples.js、各 *.test.js、context-fixtures.json、spec/reading.json</td></tr>
 <tr><td>前端</td><td>cli.js、index.html、style.css、app.js、editor.js</td></tr>
 <tr><td>现行材料和生成</td><td>spec/01…05 为正文，spec/native.json 为引擎操作释义，spec/levels.json 为词汇分层，分组以 lexicon.js 为准。build.js 生成 symbols.js（词典显示用的符号与简式）、spec/topics.json、合订本、分类词表、数据、例句和单文件网页</td></tr>
@@ -567,7 +572,7 @@ Turn ::= {id,kind,[speaker,addressee,content,question,replyTo,answeredBy,
 <h2 id="s36">附录 A　解释码全集</h2>
 <p>每行依次为解释码、签名、默认模组、定义。字段以制表符分隔。logic+math 表示两个模组任开一个均激活，登记时默认所属为 logic。取词形见附录 B。无直属词形的内部操作同样可在模板中引用，共 24 个。</p>
 <pre tabindex="0"><code>presuppose intersectMany generalBase epistemicBase normBase circumstanceBase closeTo highRate lowPositiveRate isTime timeBefore timeIn nearTime farTime otherOccasion priorStage negativeDuration elapsedAt dayBefore dayAfter previously someTime everyTime joint</code></pre>
-<h3 id="s37">A.1　引擎定义，右侧为形式释义，w 表示当前词形（52）</h3>
+<h3 id="s37">A.1　引擎定义，右侧为形式释义，w 表示当前词形（53）</h3>
 <pre tabindex="0"><code>all	N&gt;Q	logic	∀x.(X(x) → Y(x))
 and	p&gt;p&gt;p	logic	X ∧ Y · 环境从左传至右
 aside	p&gt;a&gt;a	speech	Aside(X,Y) · 旁注 X，主行为 Y
@@ -608,6 +613,7 @@ one	N&gt;Q	logic	∃!x.(X(x) ∧ Y(x))
 or	p&gt;p&gt;p	logic	X ∨ Y
 origin	e	logic	S 或 Time(uᵢ)
 presuppose	p&gt;p&gt;p	logic	PRE[X](Y)
+previous	e	logic	读取上句唯一可及候选或指定话题 §4.2
 report	e&gt;p&gt;p	logic	∃r.w(r,X,⟨Y⟩ᵣ) · 听者 Addressee(r)，报告帧 §6.1
 reportAct	e&gt;a&gt;p	speech	∃r.Perform(r,Yᵣ) · 行为者 X，内层行为帧 §6.1
 sameDay	e&gt;e	logic	SameDay(X)
@@ -966,8 +972,9 @@ yu	e	hereYou	交际人称	你，直接行为的受话者，转述中取根听者
 hiyu	e	hereWe	交际人称	我们，包含说者和听者							i＋yu · 我方也有你，包含听者
 hiwi	e	hereExclusive	交际人称	我们，包含说者，排除听者							i＋wi · 我方，不含听者
 huyu	e	hereYouPlural	交际人称	你们，以听者为中心的复数群体							u＋yu · 你方，以听者为中心</code></pre>
-<h3 id="s42">B.2　变量、绑定与回指（8）</h3>
-<pre tabindex="0"><code>hoti	e	var	变量、绑定与回指	绑定或回指代词甲							回指甲 · ho 加 tame（1）的首辅音 t，奇数收 i
+<h3 id="s42">B.2　变量、绑定与回指（9）</h3>
+<pre tabindex="0"><code>hupu	e	previous	变量、绑定与回指	它／其人（接续上句唯一候选或明确话题，不能作绑定标签）							联想 · hu 接上句，ho 系标签可多句复用
+hoti	e	var	变量、绑定与回指	绑定或回指代词甲							回指甲 · ho 加 tame（1）的首辅音 t，奇数收 i
 hofu	e	var	变量、绑定与回指	绑定或回指代词乙							回指乙 · ho 加 fagi（2）的首辅音 f，偶数收 u
 hoki	e	var	变量、绑定与回指	绑定或回指代词丙							回指丙 · ho 加 kayo（3）的首辅音 k，奇数收 i
 hosu	e	var	变量、绑定与回指	绑定或回指代词丁							回指丁 · ho 加 sahu（4）的首辅音 s，偶数收 u
@@ -1310,7 +1317,7 @@ loya	a&gt;a	urgent	话语与修饰	紧急地							—
 lewo	a&gt;a	formal	话语与修饰	正式地							—
 tiwi	a&gt;a	respectful	话语与修饰	恭敬地							—
 miho	a&gt;a	joking	话语与修饰	开玩笑地							—
-moma	e&gt;e	topic	话语与修饰	话题，保持原项指称							—
+moma	e&gt;e	topic	话语与修饰	标出话题（保持指称，优先供下句 hupu 接续）							—
 letu	e&gt;e	focus	话语与修饰	焦点，保持原项指称							—
 maha	p&gt;a&gt;a	aside	话语与修饰	顺带说明，旁注命题／主行为							—</code></pre>
 <h3 id="s62">B.22　感叹（10）</h3>
