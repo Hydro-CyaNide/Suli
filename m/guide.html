@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语义脚本指南 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=3"></head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
+<nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<main class="wrap">
+<div class="bookhead row spread"><div class="tag">语义脚本指南</div><a href="lex.html?new=pugeyo">试填示例 →</a></div>
+<div class="bookgrid"><aside id="toc" aria-label="目录"><a href="#s1">先决定要填几个位置</a>
+<a href="#s2">动手写第一个定义</a>
+<a href="#s3">参数、顺序与组合</a>
+<a href="#s4">可用词与检查</a>
+<a href="#s5">保存与迁移</a></aside>
+<article id="pages"><h1>给新词写语义脚本</h1>
+<h2 id="s1">先决定要填几个位置</h2>
+<p>在词典里点「添加词条」。词形用 2 至 4 个部件连写，联想字每拍一个，留空就沿用部件的核心字。释义给人读，类型告诉解析器这个词接几项。位置说明按顺序写，例如“听者 → 声源”。</p>
+<div class="wide"><table>
+<tr><th>所选类型</th><th>填写顺序</th><th>结果</th></tr>
+<tr><td>N</td><td>$1 实体</td><td>命题，例如“正在睡觉”</td></tr>
+<tr><td>R</td><td>$1 实体，$2 实体</td><td>命题，例如“听见”</td></tr>
+<tr><td>e&gt;e&gt;e&gt;p</td><td>$1、$2、$3 都是实体</td><td>命题，例如“把某物交给某人”</td></tr>
+<tr><td>e 或 p</td><td>不取参数</td><td>实体或命题</td></tr>
+<tr><td>e&gt;e 或 e&gt;e&gt;e</td><td>一个或两个实体</td><td>实体</td></tr>
+</table></div>
+<p>不写脚本也能用。新词按独立词义解析，命题会有自己的实例变量 r。所有个人词都能派生标签，N 还可用 nkiho 引入对象。</p>
+<h2 id="s2">动手写第一个定义</h2>
+<p>给 pugeyo 填上“没在睡觉”，选 N。在脚本栏直接写下面这一行，不用写等号、词形定义或分号。</p>
+<div class="wide"><table>
+<tr><th>脚本</th><th>意思</th></tr>
+<tr><td>pufe(geyo($1))</td><td>否定“第一个对象在睡觉”</td></tr>
+</table></div>
+<p>先点「检查脚本」，再保存。点词条里的「在解析器试用」，输入 yu pugeyo，结果为 ¬(∃r1.geyo(r1, yu))。否定作用于整个睡觉命题。删除脚本并保存，同一句改为 ∃r1.pugeyo(r1, yu)。</p>
+<h2 id="s3">参数、顺序与组合</h2>
+<p>句子里中心在第二项，脚本里中心写在括号前。wi pumigu yu 中，wi 填 $1，yu 填 $2。先把最里面的组合读成一个值，再把它放进外层。</p>
+<div class="wide"><table>
+<tr><th>类型</th><th>脚本</th><th>解释</th></tr>
+<tr><td>R</td><td>pufe(migu($1,$2))</td><td>第一项没听见第二项</td></tr>
+<tr><td>R</td><td>migu($2,$1)</td><td>第二项听见第一项</td></tr>
+<tr><td>N</td><td>dafe(geka($1),geyo($1))</td><td>同一对象是鸟且在睡觉</td></tr>
+<tr><td>p</td><td>geyo(yu)</td><td>你在睡觉</td></tr>
+<tr><td>e</td><td>wi</td><td>当前说话人</td></tr>
+</table></div>
+<p>每个参数都要出现，可以换序、重复。一个位置上的量词只提升一次。比如把“有鸟”填入第三个示例的 $1，两处指同一只鸟。</p>
+<h2 id="s4">可用词与检查</h2>
+<p>可用上表类型的内置普通词，以及下列专用词。无参数的词直接写词形。用英文括号和逗号，空格和换行可选。检查从每个参数的类型一直核到最外层的返回值。</p>
+<div class="wide"><table>
+<tr><th>写法</th><th>含义</th></tr>
+<tr><td>wi、yu</td><td>我、你，返回实体</td></tr>
+<tr><td>dafese、dasepu</td><td>恒真、恒假，返回命题</td></tr>
+<tr><td>pufe(P)</td><td>否定一个命题</td></tr>
+<tr><td>dafe(P,Q)、sofe(P,Q)、mefe(P,Q)</td><td>两个命题的合取、析取、等价</td></tr>
+<tr><td>meti(x,y)、pume(x,y)</td><td>两个实体相等、不等</td></tr>
+</table></div>
+<p>P、Q、x、y 只表示上表中的位置，实际要填词、参数或完整表达式。比如 pufe($1) 用在 N 里会报错，因为 $1 是实体，pufe 需要命题。改写成 pufe(geyo($1)) 即可。</p>
+<p>脚本只表达词义，不运行 JavaScript。每条最多 512 字、嵌套 12 层，不调用个人词、派生标签或绑定算子。需要引入对象或调整量词范围时，在句子里写。</p>
+<h2 id="s5">保存与迁移</h2>
+<p>词条保存在当前浏览器的本站数据中，词典和解析器共用。已打开的页面重新载入后可读到更新。清除网站数据或结束隐私浏览可能丢失词条，本地文件的存储也可能相互隔离。</p>
+<p>用「导出个人词典」保存 JSON 备份，在另一台设备上点「导入」选取文件。导入会逐条检查，同名且内容相同的会跳过，冲突或错误会取消整批导入。TSV 用于阅读和制表。</p><br><a class="go" href="lex.html">回到词典 →</a></article></div>
+</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

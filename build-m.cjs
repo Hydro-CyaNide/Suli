@@ -1,24 +1,111 @@
 'use strict'
-// 首页的教学入口必须在脚本不可用时也能阅读。正文和站内旧链接共用同一个渲染函数。
 const fs=require('node:fs'),path=require('node:path')
-const {renderBook}=require('./m/material.js')
-function lessonPage(){
- const home=fs.readFileSync(path.join(__dirname,'m/index.html'),'utf8').replace(/\r\n/g,'\n')
+const {Words,Parts}=require('./m/words')
+const Logic=require('./m/meaning'),personal=require('./m/personal')
+const {learn,renderBook,escapeBook:esc,example}=require('./m/material')
+const file=name=>path.join(__dirname,'m',name)
+const read=name=>fs.readFileSync(file(name),'utf8').replace(/\r\n/g,'\n').replace(/^\uFEFF/,'')
+const home=read('index.html')
+const entries=[...Words.values()]
+function page(name,title,body,script=''){
  const head=home.slice(0,home.indexOf('<main'))
-  .replace('<title>','<title>八课入门 · ')
-  .replace('href="learn.html"','aria-current="page" href="#top"')
-  .replaceAll('href="#','href="index.html#')
-  .replace('href="index.html#top"','href="#top"')
+  .replace('<title>','<title>'+title+' · ')
+  .replace('href="'+name+'.html"','aria-current="page" href="'+name+'.html"')
   .replace('<body>','<body id="top">')
- const view=renderBook('learn','index.html')
  return head+`<main class="wrap">
-<div class="bookhead row spread"><div class="tag">简明教材　/　八课入门</div><a href="#s9">查看速记 ↓</a></div>
-<div class="bookgrid"><aside id="toc" aria-label="目录">${view.toc}</aside>
-<article id="pages">${view.body}</article></div>
-</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到目录 ↑</a></footer>
-</body></html>
+${body}
+</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
+${script}</body></html>
 `
 }
-function build(){fs.writeFileSync(path.join(__dirname,'m/learn.html'),lessonPage())}
-module.exports={build,lessonPage}
+function book(name,title){
+ const view=renderBook(name)
+ const action=name==='learn'?'<a href="#s9">查看速记 ↓</a>':name==='guide'?'<a href="lex.html?new=pugeyo">试填示例 →</a>':'<a href="#s1">开始阅读 ↓</a>'
+ return page(name,title,`<div class="bookhead row spread"><div class="tag">${title}</div>${action}</div>
+<div class="bookgrid"><aside id="toc" aria-label="目录">${view.toc}</aside>
+<article id="pages">${view.body}</article></div>`)
+}
+function parts(){
+ const keys=[...'pbtdkgmsfhlwy'].map(c=>[...'aeiou'].map(v=>{
+  const f=c+v
+  return Parts[f]?`<a href="#p-${f}"><b>${f}</b>${Parts[f][0]}</a>`:'<span></span>'
+ }).join('')).join('\n')
+ // 默认显示 mi。其他部件通过原生锚点和 :target 切换，关闭脚本也能查词族。
+ const units=Object.entries(Parts).sort(([a],[b])=>Number(a==='mi')-Number(b==='mi')).map(([f,[core,label,note]])=>{
+  const family=entries.filter(x=>x.word.match(/../g).includes(f))
+  const links=family.map(x=>`<a href="lex.html?word=${x.word}#w-${x.word}" title="${esc(x.meaning)}">${x.word}</a>`).join(' ')
+  return `<section id="p-${f}"><div class="row spread"><h2>${f} · ${core}</h2><a href="#keys">返回部件表 ↑</a></div>
+<h3>${esc(label)}</h3><p>${esc(note)}</p><a class="link" href="lex.html?cv=${f}">在词典中筛选 →</a>
+<details open><summary>${family.length} 个内置词</summary><div class="row family">${links}</div></details></section>`
+ }).join('\n')
+ return page('parts','部件表',`<div class="title"><div class="tag">13 组声母　/　5 个元音</div><h1>63 个部件</h1><p>选一拍，查看核心概念、联想和词族。点击词形可查阅完整词条。</p></div>
+<div class="workspace"><div class="panel" id="keys">${keys}</div><div class="panel" id="parts">${units}</div></div>`)
+}
+// 将交互工具与同一次构建的词表打包，避免读取到缓存中的旧版解析脚本。
+function bundle(name,values){
+ const data=Object.entries(values).map(([k,v])=>'const '+k+'='+JSON.stringify(v)+';').join('\n')
+ const code=['words','parse','meaning','personal','site'].map(f=>read(f+'.js')).join('\n;\n')
+ const js=`(function(module){'use strict';\nconst tool="${name}";\n${data}\n${code}\n})();`
+ return '<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>\n'
+}
+function reader(){
+ const samples=[
+  ['简单关系','yu migu wi'],['全称量词','geka i dagi mifepi'],['精确计数','na geka dupa ni mifepi'],
+  ['从没唱过','yu mifepi ni suse ni pufe'],['有时没唱','yu mifepi ni pufe ni suse'],
+  ['引入与回指','wi migu gekankiho. gekanhoti mifepi.'],['转述','oMira lale yu na howi gado tule'],
+  ['目标描述','wi bapo na geka dupa'],['算式','dupa heta dumu ni meti dudo'],['话轮','yu gado tule ni bafe. fefe.']
+ ]
+ const fallback=samples.map(([label,s])=>{
+  const r=Logic.analyze(s)
+  return `<details><summary>${label} · ${esc(s)}</summary><code>${esc(r.steps.map(x=>x.tree).join(' / '))}</code><div class="formula">${esc(r.formula)}</div></details>`
+ }).join('\n')
+ return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>空格分词。句号、换行或 ne 分句。按 Ctrl + Enter 解析。</p><p id="notice" role="status"></p></div>
+<div id="interactive" hidden class="workspace"><div class="panel"><textarea id="input" rows="4" spellcheck="false" aria-label="输入句子">yu migu wi</textarea>
+<div class="row spread opts"><div class="row"><label><input type="checkbox" id="fragment">允许片段</label><label><input type="checkbox" id="alternate">双人轮换</label></div><button class="go" id="analyze">解析 →</button></div>
+<div id="out" aria-live="polite"></div></div>
+<aside class="panel"><b>试读例句</b><div id="samples"></div><p class="muted">点选下划线词形可查词。解析结果保留词典中的算子，不计算现实真值。</p></aside></div>
+<div id="fallback" class="panel"><p>实时解析需要 JavaScript。当前可展开以下例句查看分组和逻辑式。</p>${fallback}</div>`,bundle('read',{samples}))
+}
+function dictionary(){
+ const examples={}
+ for(const line of learn.split('\n').filter(s=>s[0]==='>')){
+  const [s,label,mode]=line.slice(1).split('|').map(x=>x.trim())
+  for(const w of s.split(/[ .]+/))if(Words.has(w)&&!examples[w])examples[w]=example(s,label,mode==='片段')
+ }
+ const fallback=entries.map((x,i)=>(!i||entries[i-1].topic!==x.topic?'<h2>'+esc(x.topic)+'</h2>':'')+
+  `<p id="w-${x.word}"><b>${x.word}</b>　${esc(x.type)}　${x.hint}　${esc(x.meaning)}${x.roles?' · '+esc(x.roles):''}</p>`).join('\n')
+ const labels=['性质','二元关系','三元关系','实体','命题','一元函数','二元函数']
+ const options=personal.types.map((t,i)=>`<option value="${esc(t)}">${esc(t)} · ${labels[i]}</option>`).join('')
+ return page('lex','词典与部件',`<div class="title"><div class="tag">1,562 个内置词　/　58 个主题</div>
+<div class="row spread"><h1>词典</h1><div class="row"><a href="parts.html">63 个部件 ↗</a><button class="go" id="add" hidden>＋ 添加词条</button><a class="link" href="guide.html">语义脚本指南 →</a></div></div>
+<p id="notice" role="status"></p></div>
+<div id="interactive" hidden>
+<form id="editor" class="panel" hidden>
+<div class="row spread"><h2 id="editTitle">添加词条</h2><button type="button" id="demo">填入示例</button></div>
+<div class="fields">
+<label>词形<input id="word" maxlength="8" required placeholder="pugeyo" spellcheck="false"></label>
+<label>类型<select id="type">${options}</select></label>
+<label>释义<input id="meaning" maxlength="160" required placeholder="没在睡觉"></label>
+<label>联想字（可留空）<input id="hint" maxlength="16" placeholder="每拍一个字"></label>
+<label>位置说明（可选）<input id="roles" maxlength="120" placeholder="按填入顺序描述"></label>
+</div>
+<label>语义脚本（可选）<textarea id="script" rows="2" maxlength="512" spellcheck="false" placeholder="pufe(geyo($1))"></textarea></label>
+<p id="signature"></p>
+<small>留空时按独立词义解析。词条只保存在本浏览器中。<a href="guide.html" target="_blank" rel="noopener">打开编写指南 ↗</a></small>
+<p id="feedback" role="status"></p>
+<div class="row"><button class="go" type="submit">保存词条</button><button type="button" id="check">检查脚本</button><button type="button" id="cancel">取消</button></div>
+</form>
+<div class="workspace dict"><div class="panel"><div class="row"><input id="q" type="search" placeholder="查词、释义、部件" aria-label="查词"><select id="category" aria-label="主题"><option value="">全部主题</option></select></div><div class="row spread stats"><span id="hits"></span><button id="reset">重置</button><button id="save">导出 TSV</button></div><div id="matches"></div></div><div class="panel" id="entry"></div></div>
+<div class="row backups"><button id="mine">个人词条</button><button id="export">导出个人词典</button><button id="import">导入</button><input type="file" hidden id="file" accept=".json,application/json"><small>用 JSON 备份和迁移个人词条。</small></div></div>
+<div id="fallback" class="panel"><p>可用浏览器的页内查找检索全表。动态搜索、添加词条与导入导出需要 JavaScript。</p>
+${fallback}</div>`,bundle('lex',{examples}))
+}
+function pages(){
+ return {learn:book('learn','简明教材　/　八课入门'),spec:book('spec','语言设定'),logic:book('logic','形式语义'),
+  guide:book('guide','语义脚本指南'),parts:parts(),read:reader(),lex:dictionary()}
+}
+function build(){
+ for(const [name,content] of Object.entries(pages()))fs.writeFileSync(file(name+'.html'),content)
+}
+module.exports={build,pages}
 if(require.main===module)build()

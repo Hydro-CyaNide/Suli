@@ -1,0 +1,89 @@
+'use strict';
+// 本地词表只存可编辑字段。每次载入时重建并检查表达式树。
+const Personal=(()=>{
+ const dict=typeof module==='undefined'?{Words,Parts}:require('./words');
+ const logic=typeof module==='undefined'?Logic:require('./meaning');
+ const core=new Map(dict.Words);
+ const key='suli.mneme.user.v1';
+ const types=['N','R','e>e>e>p','e','p','e>e','e>e>e'];
+ const operators=['pufe','dafe','sofe','mefe','meti','pume','wi','yu','dafese','dasepu'];
+ const fail=s=>{throw Error(s)};
+ function definition(script,type){
+  const signature=logic.slots(type),result=signature.pop(),used=new Set();
+  let i=0;
+  function skip(){while(/\s/.test(script[i]||''))i++}
+  function take(ch){skip();if(script[i]===ch){i++;return true}return false}
+  function need(s){fail('脚本第 '+(i+1)+' 位需要'+s)}
+  function expression(expected,depth){
+   if(depth>12)fail('脚本嵌套最多 12 层');
+   skip();
+   const match=/^(\$[1-9]|[a-z]+)/.exec(script.slice(i));
+   if(!match)need('词形或参数');
+   const word=match[1];i+=word.length;
+   if(word[0]==='$'){
+    const slot=+word[1]-1;
+    if(!signature[slot])fail('该签名没有参数 '+word);
+    if(signature[slot]!==expected)fail(word+' 是 '+signature[slot]+'，此处需要 '+expected);
+    used.add(slot);return {slot}
+   }
+   const entry=core.get(word);
+   if(!entry||!(operators.includes(word)||(!entry.special&&types.includes(entry.type))))
+    fail('脚本不能调用 '+word+'，请使用指南中允许的内置词');
+   const args=logic.slots(entry.type),output=args.pop();
+   if(output!==expected)fail(word+' 返回 '+output+'，此处需要 '+expected);
+   const children=[];
+   if(args.length){
+    if(!take('('))need('左括号 (');
+    args.forEach((t,j)=>{
+     if(j&&!take(','))need('逗号和第 '+(j+1)+' 项');
+     children.push(expression(t,depth+1))
+    });
+    if(!take(')'))need('右括号 )')
+   }
+   return {word,children}
+  }
+  const tree=expression(result,1);
+  skip();if(i!==script.length)fail('脚本第 '+(i+1)+' 位有多余内容');
+  signature.forEach((t,j)=>{if(!used.has(j))fail('缺少参数 $'+(j+1))});
+  return tree
+ }
+ function check(data){
+  if(!data||typeof data!=='object')fail('词条格式不正确');
+  function field(k,n){
+   const s=data[k]===undefined?'':data[k];
+   if(typeof s!=='string'||s.length>n||/[\x00-\x1f]/.test(s)&&k!=='script')fail(k+' 格式有误或超过 '+n+' 字');
+   return s.trim()
+  }
+  const word=field('word',8).toLowerCase(),type=field('type',16),meaning=field('meaning',160);
+  const units=word.match(/../g);
+  if(!/^(?:[a-z]{2}){2,4}$/.test(word)||!units.every(f=>dict.Parts[f]))fail('请用部件表中的 2 至 4 个音节拼写，不加空格或 -n-');
+  if(core.has(word))fail(word+' 已收录在内置词典中');
+  if(!meaning)fail('请填写释义');
+  if(!types.includes(type))fail('请选择指南中列出的类型');
+  const hint=field('hint',16)||units.map(f=>dict.Parts[f][0]).join('');
+  if(Array.from(hint).length!==units.length)fail('联想字须每拍一个字，留空可自动生成');
+  const roles=field('roles',120),script=field('script',512);
+  const tree=script?definition(script,type):null;
+  return {word,type,meaning,hint,roles,script,definition:tree,topic:'个人词条',special:false,personal:true}
+ }
+ function decode(json){
+  let rows;
+  try{rows=JSON.parse(json)}catch(e){fail('请使用个人词典导出的 JSON 文件')}
+  if(!Array.isArray(rows)||rows.length>2000)fail('请使用最多 2000 条的个人词条数组');
+  const seen=new Set();
+  return rows.map(row=>{
+   const item=check(row);
+   if(seen.has(item.word))fail('词条重复 · '+item.word);
+   seen.add(item.word);return item
+  })
+ }
+ function encode(rows){
+  return JSON.stringify(rows,['word','type','meaning','hint','roles','script'],2)
+ }
+ function install(rows){
+  for(const [w,item] of dict.Words)if(item.personal)dict.Words.delete(w);
+  rows.forEach(item=>dict.Words.set(item.word,item))
+ }
+ return {check,decode,encode,install,key,types}
+})();
+if(typeof module!=='undefined')module.exports=Personal;

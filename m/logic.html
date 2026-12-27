@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>形式语义 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=3"></head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
+<nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a aria-current="page" href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<main class="wrap">
+<div class="bookhead row spread"><div class="tag">形式语义</div><a href="#s1">开始阅读 ↓</a></div>
+<div class="bookgrid"><aside id="toc" aria-label="目录"><a href="#s1">类型和应用</a>
+<a href="#s2">量词与辖域</a>
+<a href="#s3">逻辑连接与缺位</a>
+<a href="#s4">谓述与实例</a>
+<a href="#s5">绑定、条件与段落</a>
+<a href="#s6">时间、体与情态</a>
+<a href="#s7">名称、转述与话轮</a>
+<a href="#s8">数量、集合和函数</a></aside>
+<article id="pages"><h1>从分组到逻辑式</h1>
+<p>解析器输出带类型的组合结果。公式里的词形按词典解释。字母 x、r、t 后的数码只负责区分变量。这里约定单独写“鸟(x)”时，省略了它所依附的实例。</p>
+<h2 id="s1">类型和应用</h2>
+<div class="wide"><table>
+<tr><th>记号</th><th>定义</th><th>例</th></tr>
+<tr><td>e</td><td>对象，也包括文本、数、集合、事件实例等</td><td>yu</td></tr>
+<tr><td>p</td><td>可判断真假的命题</td><td>wolo</td></tr>
+<tr><td>a</td><td>一次交际行为</td><td>hale</td></tr>
+<tr><td>N</td><td>e → p，性质</td><td>geka</td></tr>
+<tr><td>R</td><td>e → e → p，二元关系</td><td>migu</td></tr>
+<tr><td>Q</td><td>N → p，广义量词</td><td>geka i doti</td></tr>
+<tr><td>U</td><td>e → e，单参函数</td><td>tudu</td></tr>
+</table></div>
+<p>箭头向右结合。中心先接左侧项，再按书写顺序接右侧各项。每接一次，删去签名最左边的参数位。缺参时保留后面的函数，参数过多或类型不合时报错。实体的细分类别由词义约束，类型检查不会替你判定一条鱼能否读书。</p>
+<a class="example" href="read.html?text=wi%20migu&amp;fragment=1"><code>wi migu</code><small>片段，R 接受 wi 后剩 N。</small></a>
+<a class="example" href="read.html?text=na%20wi%20migu%20ni%20gafuta"><code>na wi migu ni gafuta</code><small>有一个我听见的对象在跳。</small></a>
+<p>如果性质被一元命题算子 F 修饰，所得性质为 λx.F(P(x))。例如“曾经是教师”仍可用于指人。这个规则要求两边已能定型。</p>
+<h2 id="s2">量词与辖域</h2>
+<p>只有本组填完得到 p 时，e 位才会接纳 N 或 Q。把 N 转为“某个 N”，把 Q 放到接收它的谓述之外。按参数次序从外到内套入，已经封闭的组不会被稍后加入的量词重新排序。</p>
+<div class="wide"><table>
+<tr><th>词</th><th>A 为限制，B 为主述</th></tr>
+<tr><td>dagi</td><td>∀x(A(x) → B(x))，A 为空也成立</td></tr>
+<tr><td>doti</td><td>∃x(A(x) ∧ B(x))</td></tr>
+<tr><td>puti</td><td>¬∃x(A(x) ∧ B(x))</td></tr>
+<tr><td>titi</td><td>恰有一个 x 同时满足 A 和 B</td></tr>
+<tr><td>tapa</td><td>满足 B 的 A 比不满足的 A 多</td></tr>
+<tr><td>gida</td><td>对该类作概括，容许例外</td></tr>
+<tr><td>tiho</td><td>ιx.A(x)，要求语境能确定唯一对象</td></tr>
+<tr><td>medu / loli / tali</td><td>交集的大小等于、至少、至多指定数量</td></tr>
+<tr><td>tadu / lodu</td><td>交集的大小严格大于、小于给定数</td></tr>
+<tr><td>tahe / lohe</td><td>语境标准下数量大、非零且数量小</td></tr>
+<tr><td>dutihe / taheso</td><td>把恰有 n 个或至少两个 A 组成的子集作为一个对象</td></tr>
+</table></div>
+<p>数词在中心位置可直接表达精确数量。tidegi 不限制对象的种类。damaye 对域中的任何对象都真。</p>
+<a class="example" href="read.html?text=na%20geka%20dupa%20ni%20mifepi"><code>na geka dupa ni mifepi</code><small>恰好两只鸟唱歌。</small></a>
+<a class="example" href="read.html?text=wi%20bapo%20na%20geka%20dupa"><code>wi bapo na geka dupa</code><small>我在找两只鸟。计数留在目标描述中。</small></a>
+<p>bapo、bado、maba、tebegi、hite、besuhi、baluhi 的目标位把量词封装成 dula 描述。这里的对象可以只存在于设想中。直接给 e 时按该项取指。luhu 调序时目标位随之移动。</p>
+<h2 id="s3">逻辑连接与缺位</h2>
+<div class="wide"><table>
+<tr><th>词</th><th>读法</th></tr>
+<tr><td>pufe</td><td>¬P</td></tr>
+<tr><td>dafe / sofe</td><td>各项全真 / 至少一项真</td></tr>
+<tr><td>suke / mefe</td><td>P → Q / P ↔ Q</td></tr>
+<tr><td>tiso / hepu / sopu</td><td>异或 / 与非 / 或非</td></tr>
+<tr><td>pukeko / soko</td><td>¬Q → P / 反事实条件</td></tr>
+<tr><td>gidahe / gidaso</td><td>同一对象具备全部 / 至少一种性质</td></tr>
+<tr><td>ludahe / ludaso</td><td>同一对对象满足全部 / 至少一种关系</td></tr>
+<tr><td>luhu / luwi</td><td>R(y,x) / R(x,x)</td></tr>
+<tr><td>lufolu</td><td>∃z(R(x,z) ∧ S(z,y))</td></tr>
+<tr><td>giluli</td><td>A(x) ∧ Q(λy.R(x,y))</td></tr>
+<tr><td>daluko</td><td>∀y((B(y) ∧ R(x,y)) → S(x,y))</td></tr>
+</table></div>
+<p>heho 令一个主项统管多组关系和宾语。只有主项共享，动作的实例各自独立。holugi 以一个局部标签标出要留空的位置。同名的外层标签在局部暂时不可见。</p>
+<a class="example" href="read.html?text=na%20ye%20titi%20ni%20heho%20gado%20tule%20migu%20geka"><code>na ye titi ni heho gado tule migu geka</code><small>恰有一个人既带着信又听见鸟。</small></a>
+<a class="example" href="read.html?text=ye%20u%20dagi%20na%20hoti%20holugi%20na%20hoti%20safu%20hoti"><code>ye u dagi na hoti holugi na hoti safu hoti</code><small>人人都帮助自己。</small></a>
+<h2 id="s4">谓述与实例</h2>
+<p>普通谓述包含一次由 r 标记的成立实例。wi dosa kiya 可读作 ∃x(门(x) ∧ ∃r 打开(r,我,x))。两个谓述共享参与者并不保证共享 r。</p>
+<a class="example" href="read.html?text=wi%20dosa%20togi%20ni%20pisalu%20dowafi%20yo"><code>wi dosa togi ni pisalu dowafi yo</code><small>我打开了这个东西，动作发生在某个房间。</small></a>
+<p>gipili 给同一个 r 加性质。pisalu 把 r 填入角色关系的首位。piho 把谓述变成以 r 为参数的性质，便于计数、引入或定指。否定与普通合取本身没有可取出的单一实例。helidu 分别统计关系两端，ludupi 额外要求共享 r。</p>
+<h2 id="s5">绑定、条件与段落</h2>
+<p>kiho 把满足限制的对象绑定到标签。公式可写成 ∃x(A(x) ∧ B(x) ∧ …)，后续可及范围内该标签均读为 x。不得覆盖仍然有效的标签。普通 doti 不分配公开标签。suho 只尝试接续上句直接谓述的单一候选，人称项不参与竞争。可用 lataho 选定话题，段界清空候选。</p>
+<a class="example" href="read.html?text=na%20geka%20kiho%20hoti%20ni%20mifepi%20ni%20suke%20na%20wi%20migu%20hoti"><code>na geka kiho hoti ni mifepi ni suke na wi migu hoti</code><small>若一只鸟唱歌，我就听见它。</small></a>
+<p>合取从左向右传递标签。条件前件引入的对象可在后件使用，离开条件后失效。若前件引入 x，整句读作 ∀x(前件 → 后件)。否定、析取、模态、转述和普通量词的内部标签在各自边界收回。全称限制里引入的见证在强读法下逐一检验。dahedo 允许为每个限制对象选择一组使主述成立的见证。语篇最外层用存在量词闭合留下的引入项。</p>
+<h2 id="s6">时间、体与情态</h2>
+<p>发话基点为 S，当前参照点为 T。lase 和 tose 分别取二者。suse 与 kese 在 T 之前或之后引入一刻，并在该刻评价正文。dasuse、dakese 要求每一刻成立。tiseso 指定时点，sefoti 和 sefoda 分别取区间中某时与所有时刻。存在时间内可引入标签到下文。</p>
+<a class="example" href="read.html?text=na%20yu%20mifepi%20ni%20pifo%20ni%20suse"><code>na yu mifepi ni pifo ni suse</code><small>过去有一刻你正在唱歌。</small></a>
+<p>体算子区分事件的观察方式。pidade 整体观察，pifo 观察其过程，guse 关心已有完成，gukepi 关心结果延续。pubo 表示先前成立、现在不成立。用嵌套顺序区分观察点和事件。</p>
+<p>fupi 与 koti 读作 ◇ 和 □。kosafu 与 kosako 显式指定依据。知识、规范、愿望与环境提供不同的可能情况。来源标记只说明依据。其余具名算子以词典的意义作为解释条件，保留在公式中。</p>
+<h2 id="s7">名称、转述与话轮</h2>
+<p>oMira 指 tutiho 作用于文本 Mira 的结果。eMira 只取这串字符。a 前缀在应用时按位置获得签名。借词和本土词分开取义。引号中的内容不作句法分析。</p>
+<p>lahu 开一层转述，lale 还指明听者。howi、hoyu、hose、hositi、hosapi 在最近一层取说者、听者、时间、地点和发话实例。hotabo 外移一层。转述不直接改变本轮的 wi 和 yu。</p>
+<a class="example" href="read.html?text=oMira%20lale%20yu%20na%20howi%20gado%20tule"><code>oMira lale yu na howi gado tule</code><small>米拉告诉你，她带着一封信。</small></a>
+<p>bafe 问真假，bagi 问对象，bahelu 问一对对象，baso 问选择。bayu 请求，koyu 命令，wiko 承诺。a 的结果作为话轮排列，不能直接当真值合取。解析器提示常见应答的对应轮次。勾选轮换时，双人对话的偶数轮互换 wi 和 yu 的解释。</p>
+<a class="example" href="read.html?text=yu%20gado%20tule%20ni%20bafe.%20fefe."><code>yu gado tule ni bafe. fefe.</code><small>你带信了吗？带了。</small></a>
+<h2 id="s8">数量、集合和函数</h2>
+<p>十进数字依次是 duge、duti、dupa、dumu、dufo、dudo、duhe、duku、dusa、dubi。dulufi 顺序拼接，tutidu 插入小数点。heta、hegu 可接多项。比较链共享相邻项，pume 检查任意两个不同位置。figihe 枚举集合，gikihe 从性质建集，hegi 把集合转回成员性质。</p>
+<a class="example" href="read.html?text=dupa%20heta%20dumu%20ni%20meti%20dudo"><code>dupa heta dumu ni meti dudo</code><small>二加三等于五。</small></a>
+<a class="example" href="read.html?text=duti%20dulo%20dupa%20lome%20dufo"><code>duti dulo dupa lome dufo</code><small>一小于二，二不大于四。</small></a>
+<a class="example" href="read.html?text=na%20hoti%20hohu%20na%20hoti%20heta%20duti%20ni%20ni%20hudomo%20dupa%20ni%20meti%20dumu"><code>na hoti hohu na hoti heta duti ni ni hudomo dupa ni meti dumu</code><small>把加一函数用于二。</small></a>
+<p>hohu 把表达式中标签的位置抽成 U，hudomo 执行函数应用，keluhu 复合函数。公式展示组合和辖域，数值、真值与现实指称留给模型判定。</p><br><a class="go" href="read.html">试写一句话 →</a></article></div>
+</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

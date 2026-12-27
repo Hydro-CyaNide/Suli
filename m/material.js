@@ -214,14 +214,51 @@ bafe 问真假，bagi 问对象，bahelu 问一对对象，baso 问选择。bayu
 >dupa heta dumu ni meti dudo | 二加三等于五。
 >duti dulo dupa lome dufo | 一小于二，二不大于四。
 >na hoti hohu na hoti heta duti ni ni hudomo dupa ni meti dumu | 把加一函数用于二。
-hohu 把表达式中标签的位置抽成 U，hudomo 执行函数应用，keluhu 复合函数。公式展示组合和辖域，数值、真值与现实指称留给模型判定。`
+hohu 把表达式中标签的位置抽成 U，hudomo 执行函数应用，keluhu 复合函数。公式展示组合和辖域，数值、真值与现实指称留给模型判定。`,
+guide:`#给新词写语义脚本
+##先决定要填几个位置
+在词典里点「添加词条」。词形用 2 至 4 个部件连写，联想字每拍一个，留空就沿用部件的核心字。释义给人读，类型告诉解析器这个词接几项。位置说明按顺序写，例如“听者 → 声源”。
+|所选类型|填写顺序|结果
+|N|$1 实体|命题，例如“正在睡觉”
+|R|$1 实体，$2 实体|命题，例如“听见”
+|e>e>e>p|$1、$2、$3 都是实体|命题，例如“把某物交给某人”
+|e 或 p|不取参数|实体或命题
+|e>e 或 e>e>e|一个或两个实体|实体
+不写脚本也能用。新词按独立词义解析，命题会有自己的实例变量 r。所有个人词都能派生标签，N 还可用 nkiho 引入对象。
+##动手写第一个定义
+给 pugeyo 填上“没在睡觉”，选 N。在脚本栏直接写下面这一行，不用写等号、词形定义或分号。
+|脚本|意思
+|pufe(geyo($1))|否定“第一个对象在睡觉”
+先点「检查脚本」，再保存。点词条里的「在解析器试用」，输入 yu pugeyo，结果为 ¬(∃r1.geyo(r1, yu))。否定作用于整个睡觉命题。删除脚本并保存，同一句改为 ∃r1.pugeyo(r1, yu)。
+##参数、顺序与组合
+句子里中心在第二项，脚本里中心写在括号前。wi pumigu yu 中，wi 填 $1，yu 填 $2。先把最里面的组合读成一个值，再把它放进外层。
+|类型|脚本|解释
+|R|pufe(migu($1,$2))|第一项没听见第二项
+|R|migu($2,$1)|第二项听见第一项
+|N|dafe(geka($1),geyo($1))|同一对象是鸟且在睡觉
+|p|geyo(yu)|你在睡觉
+|e|wi|当前说话人
+每个参数都要出现，可以换序、重复。一个位置上的量词只提升一次。比如把“有鸟”填入第三个示例的 $1，两处指同一只鸟。
+##可用词与检查
+可用上表类型的内置普通词，以及下列专用词。无参数的词直接写词形。用英文括号和逗号，空格和换行可选。检查从每个参数的类型一直核到最外层的返回值。
+|写法|含义
+|wi、yu|我、你，返回实体
+|dafese、dasepu|恒真、恒假，返回命题
+|pufe(P)|否定一个命题
+|dafe(P,Q)、sofe(P,Q)、mefe(P,Q)|两个命题的合取、析取、等价
+|meti(x,y)、pume(x,y)|两个实体相等、不等
+P、Q、x、y 只表示上表中的位置，实际要填词、参数或完整表达式。比如 pufe($1) 用在 N 里会报错，因为 $1 是实体，pufe 需要命题。改写成 pufe(geyo($1)) 即可。
+脚本只表达词义，不运行 JavaScript。每条最多 512 字、嵌套 12 层，不调用个人词、派生标签或绑定算子。需要引入对象或调整量词范围时，在句子里写。
+##保存与迁移
+词条保存在当前浏览器的本站数据中，词典和解析器共用。已打开的页面重新载入后可读到更新。清除网站数据或结束隐私浏览可能丢失词条，本地文件的存储也可能相互隔离。
+用「导出个人词典」保存 JSON 备份，在另一台设备上点「导入」选取文件。导入会逐条检查，同名且内容相同的会跳过，冲突或错误会取消整批导入。TSV 用于阅读和制表。`
 };
 const escapeBook=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const readURL=(s,f=false)=>'#read/'+(f?'f':'s')+'/'+encodeURIComponent(s);
-function example(s,label,frag=false,base=''){
- return '<a class="example" href="'+base+readURL(s,frag)+'"><code>'+escapeBook(s)+'</code><small>'+escapeBook(label)+'</small></a>'
+const readURL=(s,f=false)=>'read.html?text='+encodeURIComponent(s)+(f?'&fragment=1':'');
+function example(s,label,frag=false){
+ return '<a class="example" href="'+escapeBook(readURL(s,frag))+'"><code>'+escapeBook(s)+'</code><small>'+escapeBook(label)+'</small></a>'
 }
-function renderBook(page,base=''){
+function renderBook(page){
  const esc=escapeBook;
  const toc=[],body=[];let table=false;
  for(const line of Material[page].split('\n').concat('')){
@@ -229,21 +266,21 @@ function renderBook(page,base=''){
   if(table&&!line.startsWith('|')){body.push('</table></div>');table=false}
   if(line.startsWith('##')){
    const i='s'+(toc.length+1);
-   toc.push('<a href="#'+(base?'':page+'/')+i+'">'+esc(a.slice(1))+'</a>');
+   toc.push('<a href="#'+i+'">'+esc(a.slice(1))+'</a>');
    body.push('<h2 id="'+i+'">'+esc(a.slice(1))+'</h2>')
   }else if(line[0]==='#')body.push('<h1>'+esc(a)+'</h1>');
-  else if(line[0]==='>')body.push(example(a,b,c==='片段',base));
-  else if(line[0]==='?')body.push('<details class="exercise"><summary>练习　'+esc(a)+'</summary>'+example(b,c,false,base)+'</details>');
+  else if(line[0]==='>')body.push(example(a,b,c==='片段'));
+  else if(line[0]==='?')body.push('<details class="exercise"><summary>练习　'+esc(a)+'</summary>'+example(b,c)+'</details>');
   else if(line[0]==='|'){
    const tag=table?'td':'th';
    if(!table)body.push('<div class="wide"><table>');
    body.push('<tr>'+line.slice(1).split('|').map(x=>'<'+tag+'>'+esc(x)+'</'+tag+'>').join('')+'</tr>');table=true
   }else if(line)body.push('<p>'+esc(line)+'</p>')
  }
- const next={learn:['spec','查阅语言设定'],spec:['logic','读懂形式语义'],logic:['read','试写一句话']}[page];
- return {toc:toc.join('\n'),body:body.join('\n')+'<br><a class="go" href="'+base+'#'+next[0]+'">'+next[1]+' →</a>'}
+ const next={learn:['spec','查阅语言设定'],spec:['logic','读懂形式语义'],logic:['read','试写一句话'],guide:['lex','回到词典']}[page];
+ return {toc:toc.join('\n'),body:body.join('\n')+'<br><a class="go" href="'+next[0]+'.html">'+next[1]+' →</a>'}
 }
 if(typeof module!=='undefined'){
  module.exports=Material;
- Object.defineProperty(module.exports,'renderBook',{value:renderBook});
+ Object.defineProperties(module.exports,{renderBook:{value:renderBook},escapeBook:{value:escapeBook},example:{value:example}});
 }

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语言设定 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=3"></head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
+<nav><a href="learn.html">教材</a><a aria-current="page" href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<main class="wrap">
+<div class="bookhead row spread"><div class="tag">语言设定</div><a href="#s1">开始阅读 ↓</a></div>
+<div class="bookgrid"><aside id="toc" aria-label="目录"><a href="#s1">音段和读法</a>
+<a href="#s2">词与部件</a>
+<a href="#s3">有规则的词内派生</a>
+<a href="#s4">音译与引用</a>
+<a href="#s5">组合程序</a>
+<a href="#s6">句界、段界与感叹</a>
+<a href="#s7">形式速查</a></aside>
+<article id="pages"><h1>语音、词形与句法</h1>
+<p>素理语·记形差分以重音标记口语词首，以空白标记书面词界。词汇取义、规则派生、句法分组分别处理。以下规定以小写拼写示例。</p>
+<h2 id="s1">音段和读法</h2>
+<div class="wide"><table>
+<tr><th>拼写</th><th>推荐音值</th></tr>
+<tr><td>a e i o u</td><td>/a e i o u/，各自清晰，非重读拍不省元音</td></tr>
+<tr><td>p b　t d　k g</td><td>/p b　t d　k ɡ/，成对区分清浊</td></tr>
+<tr><td>m n　s f h l</td><td>/m n　s f h l/，l 为边音</td></tr>
+<tr><td>w y</td><td>/w j/，只放在元音前</td></tr>
+<tr><td>外来 z r v j</td><td>/z r v dʒ/，r 可以闪音或近音实现</td></tr>
+<tr><td>外来 ts sh ch</td><td>/ts ʃ tʃ/，优先读为一个音</td></tr>
+</table></div>
+<p>本土音节为辅音加元音。wu 和 yi 不用。n 起首的五拍留给结构层，余下 63 拍见部件表。辅音前的 n 可随发音部位读成 [n]、[ŋ] 或 [ɲ]。紧邻的元音分别读出，必要时以轻微喉塞分开。</p>
+<p>每个词首拍重读，其余各拍完整轻读。结构标记轻读。相邻词如容易听混，可在词间短停。ˈwi.yu 表示包括听者的我们，ˈwi ˈyu 是两个位置。教学用的点与重音号不输入解析器。</p>
+<h2 id="s2">词与部件</h2>
+<p>词典里的词长一至四拍。只有 wa 地方、we 机器、wi 我、wo 水、ya 工具、ye 人、yo 房间、yu 你可以单拍出现。多拍词连写，整词取义。每一拍有核心概念，词条另给出一字提示。部件组合不自动赋予一个新词资格。</p>
+<div class="wide"><table>
+<tr><th>通道</th><th>主动 pi</th><th>结果 gu</th><th>器官 de</th></tr>
+<tr><td>po 光</td><td>popi 看向</td><td>pogu 看见</td><td>pode 眼睛</td></tr>
+<tr><td>mi 声</td><td>mipi 聆听</td><td>migu 听见</td><td>mide 耳朵</td></tr>
+<tr><td>fa 气</td><td>fapi 嗅闻</td><td>fagu 闻到</td><td>fade 鼻子</td></tr>
+<tr><td>bu 口</td><td>bupi 品尝</td><td>bugu 尝出</td><td>bude 嘴</td></tr>
+</table></div>
+<p>具象联想只帮助回忆。例如 poya 眼镜、lopoya 显微镜、lupoya 浏览器共享视觉和器具这两拍。词义与论元顺序查整词。看见不要求有意注视。</p>
+<h2 id="s3">有规则的词内派生</h2>
+<p>普通登记词 X 可接 n 和一个标签。n 贴着前词读，后缀不另起重音。派生结果可以超过四拍。结构词、专用算子、借词与派生结果不再接后缀。词典详情列出每个词可用的派生。</p>
+<div class="wide"><table>
+<tr><th>序位</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr>
+<tr><td>标签</td><td>hoti</td><td>hopa</td><td>homu</td><td>hofo</td><td>hodo</td><td>hohe</td></tr>
+<tr><td>数词</td><td>duti</td><td>dupa</td><td>dumu</td><td>dufo</td><td>dudo</td><td>duhe</td></tr>
+</table></div>
+<p>Xnhoti 是完整的标签名。X 若为性质，可以用 Xnkiho 代替 na X kiho Xnhoti ni。只有这条引入规则会自动选择第一标签。Xnhopa 等须显式引入。两个标签不蕴含两个对象互异。</p>
+<a class="example" href="read.html?text=wi%20pogu%20na%20geka%20kiho%20gekanhomu.%20gekanhomu%20gafuta."><code>wi pogu na geka kiho gekanhomu. gekanhomu gafuta.</code><small>我看见一只鸟。它跳了起来。</small></a>
+<h2 id="s4">音译与引用</h2>
+<div class="wide"><table>
+<tr><th>前缀</th><th>用途</th><th>音译</th><th>原样</th></tr>
+<tr><td>o</td><td>由名取指</td><td>oMira</td><td>nuo「Mira Lee」</td></tr>
+<tr><td>a</td><td>借作实词</td><td>aLumi</td><td>nua「lumi+」</td></tr>
+<tr><td>e</td><td>指向字面文本</td><td>eMira</td><td>nue「Mira」 或 「Mira」</td></tr>
+</table></div>
+<p>用途元音占一拍并重读，后面的音译体至少有一个音节核，不设拍数上限，整词连续写到词界。首核前可无辅音。两核之间至少一个辅音，允许辅音连缀，y、w 只紧邻核。核为单元音或 ai、au、ei、eu、iu、oi、ou、ui。双元音算一拍。尾辅音可补 e。t-s、s-h 用短横分读。n 在音译中属于词体。</p>
+<a class="example" href="read.html?text=oMalika%20gado%20tule"><code>oMalika gado tule</code><small>马莉卡带着一封信。</small></a>
+<a class="example" href="read.html?text=wi%20aLumi%20yu"><code>wi aLumi yu</code><small>在句中借用一个二元关系。</small></a>
+<p>空格有意义。wi aLumiyu 会借入另一项一元性质。需要保留拼写、空白和标点时用 nu 系列。普通词不分大小写，专用串保留大小写。引号按层配对，反斜线转义引号和反斜线本身。只有文本可空。</p>
+<p>口引把八个单拍词之一独立读两次作界标，选择正文中未独立出现的词。每边只去掉一个分隔空白。界标匹配忽略大小写。正文中的句号、ne 和换行都不切句。</p>
+<a class="example" href="read.html?text=nuo%20wo%20Mina%20Lin%20wo%20mifepi"><code>nuo wo Mina Lin wo mifepi</code><small>用 wo 围出含空格的名字。</small></a>
+<h2 id="s5">组合程序</h2>
+<div class="wide"><table>
+<tr><th>形式</th><th>作用</th></tr>
+<tr><td>A B C D</td><td>以 B 为中心，依次接受 A、C、D</td></tr>
+<tr><td>na A B ni</td><td>显式组，算一个位置</td></tr>
+<tr><td>A B ni F</td><td>回括为 na A B ni F</td></tr>
+<tr><td>A i B</td><td>A 收 a、o 或 u 时紧缩</td></tr>
+<tr><td>A u B</td><td>A 收 e 或 i 时紧缩</td></tr>
+</table></div>
+<p>分组从左至右。na 开一层，ni 先闭最近一层。无层可闭时收拢句首至此的全部顶层项，至少两项，且后面必须有新项。到句末自动闭合尚开的组。显式组容许一项，空组非法。组的结果可以再作另一组的中心。紧缩元音单独写，只接两个本土实词，不能连用或连接引文。</p>
+<a class="example" href="read.html?text=na%20geka%20dagi%20ni%20mifepi"><code>na geka dagi ni mifepi</code><small>显式分组。</small></a>
+<a class="example" href="read.html?text=geka%20i%20dagi%20mifepi"><code>geka i dagi mifepi</code><small>紧缩得到同一组。</small></a>
+<a class="example" href="read.html?text=wi%20gado%20tule%20ni%20kese"><code>wi gado tule ni kese</code><small>先合成命题，再标将来。</small></a>
+<h2 id="s6">句界、段界与感叹</h2>
+<p>句号、叹号、换行和独立的 ne 切句。问句用疑问算子，输入时不用问号。单独成句的 Na. 开一段，Ni. 结束一段。段内可以读取外层仍可见的标签，离段即收回本段标签。段界自身不增加话轮。</p>
+<p>ha! 笑，a! 惊讶，ya! 恍然，wa! 赞叹。只有紧跟句号或叹号且独立成句才取短式义。句中 ya 与 wa 仍是工具与地点。</p>
+<a class="example" href="read.html?text=Na.%20gekankiho%20gafuta.%20gekanhoti%20mifepi.%20Ni."><code>Na. gekankiho gafuta. gekanhoti mifepi. Ni.</code><small>离开这一段后可复用标签。</small></a>
+<h2 id="s7">形式速查</h2>
+<div class="wide"><table>
+<tr><th>单位</th><th>允许的构成</th></tr>
+<tr><td>本土词</td><td>登记词，或一次合格的 n 派生</td></tr>
+<tr><td>原子</td><td>本土词、音译词、原样串、紧缩或显式组</td></tr>
+<tr><td>组</td><td>一个或多个原子，依回括规则补全</td></tr>
+<tr><td>句</td><td>组加可选句界，结果为 p 或 a</td></tr>
+<tr><td>篇</td><td>一句以上，允许嵌套段落</td></tr>
+</table></div>
+<p>解释时先确定词界与分组，再查签名和作用域。语调、联想、世界知识都不能改写分组。</p><br><a class="go" href="logic.html">读懂形式语义 →</a></article></div>
+</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

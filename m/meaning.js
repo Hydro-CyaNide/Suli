@@ -18,7 +18,7 @@ const node=(w,t,a=[],more={})=>({w,t:short(t),a,...more});
 function atom(w){
  const e=R.entry(w);
  if(e.end==='kiho')return node('kiho','Q',[atom(e.stem),atom(e.stem+'nhoti')]);
- return node(w,e.type,[],{tag:R.labels.includes(w)||!!e.end,target:R.targets.has(w)?1:-1,plain:!e.special})
+ return node(w,e.type,[],{definition:e.definition,tag:R.labels.includes(w)||!!e.end,target:R.targets.has(w)?1:-1,plain:!e.special})
 }
 function compile(raw,log,want='p'){
  if(raw.w){
@@ -153,6 +153,15 @@ function render(z,c,r){
   if(t==='p'&&w!=='heho'&&!quant.has(w)){
    const i=a.findIndex((x,k)=>x.t==='Q'&&!(w==='giluli'&&k===2));
    if(i>=0)return quantify(a[i],c,(x,d)=>render({...z,a:a.map((v,k)=>k===i?x:v)},d,r))
+  }
+  // 先提升外层量词，再把已绑定的项代入经类型检查的个人词义。
+  if(z.definition){
+   const fill=x=>{
+    if(x.slot!==undefined)return a[x.slot];
+    const base=atom(x.word),args=x.children.map(fill);
+    return {...base,a:args,t:slots(base.t).pop(),ops:cmp.has(x.word)?[x.word]:undefined}
+   };
+   return render(fill(z.definition),c,r)
   }
   if(w==='holugi'||w==='hohu'){
    const d=local(c),x=C||lit(fresh());

@@ -1,0 +1,3980 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>词典与部件 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=3"></head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
+<nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a aria-current="page" href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<main class="wrap">
+<div class="title"><div class="tag">1,562 个内置词　/　58 个主题</div>
+<div class="row spread"><h1>词典</h1><div class="row"><a href="parts.html">63 个部件 ↗</a><button class="go" id="add" hidden>＋ 添加词条</button><a class="link" href="guide.html">语义脚本指南 →</a></div></div>
+<p id="notice" role="status"></p></div>
+<div id="interactive" hidden>
+<form id="editor" class="panel" hidden>
+<div class="row spread"><h2 id="editTitle">添加词条</h2><button type="button" id="demo">填入示例</button></div>
+<div class="fields">
+<label>词形<input id="word" maxlength="8" required placeholder="pugeyo" spellcheck="false"></label>
+<label>类型<select id="type"><option value="N">N · 性质</option><option value="R">R · 二元关系</option><option value="e&gt;e&gt;e&gt;p">e&gt;e&gt;e&gt;p · 三元关系</option><option value="e">e · 实体</option><option value="p">p · 命题</option><option value="e&gt;e">e&gt;e · 一元函数</option><option value="e&gt;e&gt;e">e&gt;e&gt;e · 二元函数</option></select></label>
+<label>释义<input id="meaning" maxlength="160" required placeholder="没在睡觉"></label>
+<label>联想字（可留空）<input id="hint" maxlength="16" placeholder="每拍一个字"></label>
+<label>位置说明（可选）<input id="roles" maxlength="120" placeholder="按填入顺序描述"></label>
+</div>
+<label>语义脚本（可选）<textarea id="script" rows="2" maxlength="512" spellcheck="false" placeholder="pufe(geyo($1))"></textarea></label>
+<p id="signature"></p>
+<small>留空时按独立词义解析。词条只保存在本浏览器中。<a href="guide.html" target="_blank" rel="noopener">打开编写指南 ↗</a></small>
+<p id="feedback" role="status"></p>
+<div class="row"><button class="go" type="submit">保存词条</button><button type="button" id="check">检查脚本</button><button type="button" id="cancel">取消</button></div>
+</form>
+<div class="workspace dict"><div class="panel"><div class="row"><input id="q" type="search" placeholder="查词、释义、部件" aria-label="查词"><select id="category" aria-label="主题"><option value="">全部主题</option></select></div><div class="row spread stats"><span id="hits"></span><button id="reset">重置</button><button id="save">导出 TSV</button></div><div id="matches"></div></div><div class="panel" id="entry"></div></div>
+<div class="row backups"><button id="mine">个人词条</button><button id="export">导出个人词典</button><button id="import">导入</button><input type="file" hidden id="file" accept=".json,application/json"><small>用 JSON 备份和迁移个人词条。</small></div></div>
+<div id="fallback" class="panel"><p>可用浏览器的页内查找检索全表。动态搜索、添加词条与导入导出需要 JavaScript。</p>
+<h2>交际人称</h2><p id="w-heyu"><b>heyu</b>　e　群你　你们，听者一方</p>
+<p id="w-wi"><b>wi</b>　e　我　我，本轮发话人</p>
+<p id="w-wihe"><b>wihe</b>　e　我群　我们，不含听者</p>
+<p id="w-wiyu"><b>wiyu</b>　e　我你　我们，包括听者</p>
+<p id="w-yu"><b>yu</b>　e　你　你，本轮受话人</p>
+<h2>变量、绑定与回指</h2><p id="w-hodo"><b>hodo</b>　e　指5　标签五</p>
+<p id="w-hofo"><b>hofo</b>　e　指4　标签四</p>
+<p id="w-hohe"><b>hohe</b>　e　指6　标签六</p>
+<p id="w-holugi"><b>holugi</b>　e&gt;p&gt;N　指绑性　把命题里的标签抽成空位 · 局部标签 → 要抽象的命题</p>
+<p id="w-homu"><b>homu</b>　e　指3　标签三</p>
+<p id="w-hopa"><b>hopa</b>　e　指2　标签二</p>
+<p id="w-hoti"><b>hoti</b>　e　指1　标签一</p>
+<p id="w-kiho"><b>kiho</b>　N&gt;e&gt;Q　入指　依性质引入对象并赋予标签 · 限制性质 → 可用标签</p>
+<p id="w-suho"><b>suho</b>　e　前指　沿用前一句选出的对象 · 接续上句唯一候选或明确话题，不能作绑定标签</p>
+<h2>量化与定指</h2><p id="w-dagi"><b>dagi</b>　N&gt;Q　每物　所有 A 都满足后述条件</p>
+<p id="w-dahedo"><b>dahedo</b>　N&gt;Q　每群有　对每个 A 只要求存在一组适当见证</p>
+<p id="w-damaye"><b>damaye</b>　N　任意者　对域内任一对象都成立</p>
+<p id="w-doti"><b>doti</b>　N&gt;Q　有一　有 A 满足条件</p>
+<p id="w-gida"><b>gida</b>　N&gt;Q　类全　就 A 这一类作一般陈述</p>
+<p id="w-helidu"><b>helidu</b>　N&gt;e&gt;R&gt;N&gt;e&gt;p　两端数　分别数关系两侧的参与者 · 左类 → 左数 → 关系 → 右类 → 右数</p>
+<p id="w-lodu"><b>lodu</b>　N&gt;e&gt;Q　少数　符合条件的 A 不足 n · 限制性质 → 数量 n</p>
+<p id="w-lohe"><b>lohe</b>　N&gt;Q　少群　符合条件的 A 有，但不多</p>
+<p id="w-loli"><b>loli</b>　N&gt;e&gt;Q　低限　符合条件的 A 不少于 n · 限制性质 → 数量 n</p>
+<p id="w-ludupi"><b>ludupi</b>　N&gt;e&gt;R&gt;N&gt;e&gt;p　对数事　在同一实例中数两侧参与者 · 左类 → 左数 → 关系 → 右类 → 右数</p>
+<p id="w-medu"><b>medu</b>　N&gt;e&gt;Q　等数　符合条件的 A 数量等于 n · 限制性质 → 数量 n</p>
+<p id="w-puti"><b>puti</b>　N&gt;Q　无单　满足条件的 A 为零个</p>
+<p id="w-tadu"><b>tadu</b>　N&gt;e&gt;Q　多数　符合条件的 A 超过 n · 限制性质 → 数量 n</p>
+<p id="w-tahe"><b>tahe</b>　N&gt;Q　多群　符合条件的 A 很多</p>
+<p id="w-tali"><b>tali</b>　N&gt;e&gt;Q　高限　符合条件的 A 不超过 n · 限制性质 → 数量 n</p>
+<p id="w-tapa"><b>tapa</b>　N&gt;Q　上半　满足条件的 A 多于不满足的 A</p>
+<p id="w-tidegi"><b>tidegi</b>　Q　单体物　有某个对象，不限类别</p>
+<p id="w-tiho"><b>tiho</b>　N&gt;e　独指　取唯一的 A</p>
+<p id="w-titi"><b>titi</b>　N&gt;Q　单定　仅一个 A 满足条件</p>
+<h2>真值与同一性</h2><p id="w-dafe"><b>dafe</b>　p&gt;p&gt;p　全真　合取，要求每项都真</p>
+<p id="w-dafese"><b>dafese</b>　p　恒真时　真常量</p>
+<p id="w-dasepu"><b>dasepu</b>　p　全时否　假常量</p>
+<p id="w-hepu"><b>hepu</b>　p&gt;p&gt;p　合非　排除两项同真</p>
+<p id="w-mefe"><b>mefe</b>　p&gt;p&gt;p　同真　等价，两边真值相同</p>
+<p id="w-meti"><b>meti</b>　e&gt;e&gt;p　同点　两项同指</p>
+<p id="w-pufe"><b>pufe</b>　p&gt;p　非真　否定命题</p>
+<p id="w-pukeko"><b>pukeko</b>　p&gt;p&gt;p　非后则　除非乙，否则甲</p>
+<p id="w-sofe"><b>sofe</b>　p&gt;p&gt;p　或真　相容析取，允许多项真</p>
+<p id="w-soko"><b>soko</b>　p&gt;p&gt;p　反则　反事实条件句</p>
+<p id="w-sopu"><b>sopu</b>　p&gt;p&gt;p　或非　两边都假</p>
+<p id="w-suke"><b>suke</b>　p&gt;p&gt;p　前后　蕴涵，前件为真则后件为真</p>
+<p id="w-tiso"><b>tiso</b>　p&gt;p&gt;p　独或　互斥析取，恰有一边真</p>
+<h2>性质与关系操作</h2><p id="w-daluko"><b>daluko</b>　R&gt;N&gt;R&gt;N　每关则　对所有符合关系和类别的对象检验另一关系 · 筛选关系 → 候选性质 → 检验关系</p>
+<p id="w-gidahe"><b>gidahe</b>　N&gt;N&gt;N　性全合　把多种性质都加到同一对象</p>
+<p id="w-gidaso"><b>gidaso</b>　N&gt;N&gt;N　性全选　多种性质至少具备一种</p>
+<p id="w-giluhe"><b>giluhe</b>　N&gt;N&gt;N　性对合　两种性质的交</p>
+<p id="w-giluli"><b>giluli</b>　N&gt;R&gt;Q&gt;N　性关限　用关系及宾语量词限制主项 · 主项性质 → 关系 → 宾语量词</p>
+<p id="w-giluso"><b>giluso</b>　N&gt;N&gt;N　性对或　两种性质的并</p>
+<p id="w-gimo"><b>gimo</b>　N&gt;N&gt;N　类值　以所属类别为基准评价 · 类别 → 评价性质 → 对象</p>
+<p id="w-gipu"><b>gipu</b>　N&gt;N　性非　取性质的反面</p>
+<p id="w-gipuke"><b>gipuke</b>　N&gt;N&gt;N　性非后　有前一种性质且无后一种</p>
+<p id="w-gisa"><b>gisa</b>　N&gt;R&gt;N　类首　类别内没有排在它前面的成员 · 类别 → 严格优先关系 → 对象</p>
+<p id="w-heho"><b>heho</b>　e&gt;R&gt;e&gt;p　共指　为同一主项连接多组关系和宾语 · 主项 → 关系 → 宾语，可追加成对参数</p>
+<p id="w-heluhe"><b>heluhe</b>　R&gt;R&gt;R　双关合　两种关系的交</p>
+<p id="w-ludahe"><b>ludahe</b>　R&gt;R&gt;R　关全合　同一对参与者兼有各关系</p>
+<p id="w-ludaso"><b>ludaso</b>　R&gt;R&gt;R　关全选　同一对参与者满足至少一种关系</p>
+<p id="w-lufolu"><b>lufolu</b>　R&gt;R&gt;R　关中连　经由中间对象串联两关系</p>
+<p id="w-luhu"><b>luhu</b>　R&gt;R　对转　互换关系的前后位置</p>
+<p id="w-luwi"><b>luwi</b>　R&gt;N　关己　将关系的两个位置填上同一对象</p>
+<h2>实例操作</h2><p id="w-gipili"><b>gipili</b>　p&gt;N&gt;p　性事限　给实例加性质 · 谓述 → 实例性质</p>
+<p id="w-piho"><b>piho</b>　p&gt;N　事指　抽出满足谓述的实例性质</p>
+<p id="w-pisalu"><b>pisalu</b>　p&gt;R&gt;e&gt;p　事首关　给实例添一个角色及其值 · 谓述 → 角色关系 → 参与对象</p>
+<h2>命题报告</h2><p id="w-bafela"><b>bafela</b>　e&gt;p&gt;p　问真言　报告某人提出是非问 · 提问者 → 内容</p>
+<p id="w-bapila"><b>bapila</b>　e&gt;p&gt;p　求行言　报告请求 · 请求者 → 内容</p>
+<p id="w-kowila"><b>kowila</b>　e&gt;p&gt;p　约我言　报告承诺 · 承诺者 → 内容</p>
+<p id="w-koyula"><b>koyula</b>　e&gt;e&gt;p&gt;p　令你言　报告命令 · 发令者 → 听者 → 内容</p>
+<p id="w-lahu"><b>lahu</b>　e&gt;p&gt;p　言转　转述陈述 · 说者 → 内容</p>
+<p id="w-lale"><b>lale</b>　e&gt;e&gt;p&gt;p　言给　转述对听者说的话 · 说者 → 听者 → 内容</p>
+<h2>转述与指称</h2><p id="w-hokepo"><b>hokepo</b>　p&gt;p　引后日　原发话后一日</p>
+<p id="w-hosapi"><b>hosapi</b>　e　引原事　该次发话本身</p>
+<p id="w-hose"><b>hose</b>　e　引时　该次发话时间</p>
+<p id="w-hositi"><b>hositi</b>　e　引地点　该次发话地点</p>
+<p id="w-hosupo"><b>hosupo</b>　p&gt;p　引前日　原发话前一日</p>
+<p id="w-hotabo"><b>hotabo</b>　e&gt;e　引上层　到外一层解释所给项</p>
+<p id="w-hotopo"><b>hotopo</b>　p&gt;p　引近日　原发话当日</p>
+<p id="w-howi"><b>howi</b>　e　引我　转述内的说者</p>
+<p id="w-hoyu"><b>hoyu</b>　e　引你　转述内的听者</p>
+<p id="w-lapise"><b>lapise</b>　e&gt;e　言事时　由发话取时间</p>
+<p id="w-lapiwi"><b>lapiwi</b>　e&gt;e　言事我　由发话取说者</p>
+<p id="w-lapiyu"><b>lapiyu</b>　e&gt;e　言事你　由发话取受话人</p>
+<p id="w-lawasa"><b>lawasa</b>　e&gt;e　言场源　由发话取地点</p>
+<h2>时间对象与实例</h2><p id="w-dasefo"><b>dasefo</b>　p&gt;e&gt;p　全时内　实例完全落在区间内 · 谓述 → 区间</p>
+<p id="w-hekepo"><b>hekepo</b>　N　双后日　在后天</p>
+<p id="w-hesupo"><b>hesupo</b>　N　双前日　在前天</p>
+<p id="w-hoseho"><b>hoseho</b>　N　标时参　参照时刻</p>
+<p id="w-kepoti"><b>kepoti</b>　e　明日点　明日某时</p>
+<p id="w-libose"><b>libose</b>　p&gt;e&gt;p　已续时　到参照点已历时长 · 谓述 → 时长</p>
+<p id="w-pise"><b>pise</b>　e&gt;e　事时　实例占据的时间段</p>
+<p id="w-seboku"><b>seboku</b>　N　时长线　时间区间</p>
+<p id="w-sekega"><b>sekega</b>　e&gt;e&gt;e　时后移　时点加上时长</p>
+<p id="w-sele"><b>sele</b>　e&gt;e&gt;e　时退　时点减去时长</p>
+<p id="w-sepo"><b>sepo</b>　e&gt;e　时日　时刻所在的日历日</p>
+<p id="w-sesali"><b>sesali</b>　e&gt;e&gt;e　时起止　从起点算到终点之前</p>
+<p id="w-sesu"><b>sesu</b>　R　时前　早于 · 时间参照甲 → 时间参照乙</p>
+<p id="w-seti"><b>seti</b>　N　时点　时间点</p>
+<p id="w-supoti"><b>supoti</b>　e　昨日点　昨日某时</p>
+<p id="w-tokepo"><b>tokepo</b>　N　在后日　在明天</p>
+<p id="w-tosupo"><b>tosupo</b>　N　在前日　在昨天</p>
+<p id="w-totopo"><b>totopo</b>　N　在今日　在今天</p>
+<h2>时态与时序</h2><p id="w-boli"><b>boli</b>　p&gt;p&gt;p　续止　甲维持到乙</p>
+<p id="w-dakese"><b>dakese</b>　p&gt;p　全后时　未来每一刻</p>
+<p id="w-dasuse"><b>dasuse</b>　p&gt;p　全前时　过去每一刻</p>
+<p id="w-keduse"><b>keduse</b>　e&gt;p&gt;p　后量时　向后推移所给时长 · 时长 → 命题</p>
+<p id="w-kepose"><b>kepose</b>　p&gt;p　明日时　明天某时成立</p>
+<p id="w-kese"><b>kese</b>　p&gt;p　后时　未来将有一刻</p>
+<p id="w-lase"><b>lase</b>　e　言时　发话时间 S</p>
+<p id="w-latoso"><b>latoso</b>　p&gt;p　言今判　在发话时刻评价</p>
+<p id="w-pekese"><b>pekese</b>　p&gt;p　远后时　很久以后</p>
+<p id="w-pesuse"><b>pesuse</b>　p&gt;p　远前时　很久以前</p>
+<p id="w-sabo"><b>sabo</b>　p&gt;p&gt;p　始续　自乙起甲一直维持</p>
+<p id="w-sefoda"><b>sefoda</b>　e&gt;p&gt;p　时内遍　贯穿给定区间 · 区间 → 命题</p>
+<p id="w-sefoti"><b>sefoti</b>　e&gt;p&gt;p　时内一　区间中至少一刻 · 区间 → 命题</p>
+<p id="w-suduse"><b>suduse</b>　e&gt;p&gt;p　前量时　回推所给时长 · 时长 → 命题</p>
+<p id="w-supose"><b>supose</b>　p&gt;p　昨日时　昨天某时成立</p>
+<p id="w-suse"><b>suse</b>　p&gt;p　先时　过去曾有一刻</p>
+<p id="w-tiseso"><b>tiseso</b>　e&gt;p&gt;p　定时判　以第一项为参照时间 · 时点 → 命题</p>
+<p id="w-tokese"><b>tokese</b>　p&gt;p　近后时　不久后</p>
+<p id="w-topose"><b>topose</b>　p&gt;p　今日时　今天某时成立</p>
+<p id="w-tose"><b>tose</b>　e　此时　局部参照时间 T</p>
+<p id="w-tosuse"><b>tosuse</b>　p&gt;p　近前时　不久前</p>
+<h2>体与阶段</h2><p id="w-bibo"><b>bibo</b>　p&gt;p　回续　停过又继续</p>
+<p id="w-bifi"><b>bifi</b>　p&gt;p　复次　多次反复发生</p>
+<p id="w-bisadi"><b>bisadi</b>　p&gt;p　再发生　先前发生过，又一次发生</p>
+<p id="w-bomesu"><b>bomesu</b>　p&gt;p　仍如前　以前如此，仍如此</p>
+<p id="w-bopi"><b>bopi</b>　p&gt;p　续行　继续维持</p>
+<p id="w-fidupa"><b>fidupa</b>　p&gt;e　次数率　满足命题的相关场合占比</p>
+<p id="w-gukepi"><b>gukepi</b>　p&gt;p　得后态　先前事件的结果仍在</p>
+<p id="w-guse"><b>guse</b>　p&gt;p　成时　到参照点已有完成记录</p>
+<p id="w-kepi"><b>kepi</b>　p&gt;p　将行　即将发生</p>
+<p id="w-lipi"><b>lipi</b>　p&gt;p　止动　停止维持</p>
+<p id="w-lisu"><b>lisu</b>　p&gt;p　已前　预期发生，现已如此</p>
+<p id="w-lofise"><b>lofise</b>　p&gt;p　少次时　成立场合占比低</p>
+<p id="w-mase"><b>mase</b>　p&gt;p　惯时　惯常如此</p>
+<p id="w-pidade"><b>pidade</b>　p&gt;p　事全体　整体看一次事件</p>
+<p id="w-pifo"><b>pifo</b>　p&gt;p　事中　正在进行</p>
+<p id="w-pigu"><b>pigu</b>　p&gt;p　事成　做到终点</p>
+<p id="w-pubo"><b>pubo</b>　p&gt;p　否续　以前如此，现在已非如此</p>
+<p id="w-pudapi"><b>pudapi</b>　p&gt;p　非全事　从事件内部看</p>
+<p id="w-puguto"><b>puguto</b>　p&gt;p　未及今　预期发生，至今尚未</p>
+<p id="w-sapi"><b>sapi</b>　p&gt;p　始行　进入该状态或活动</p>
+<p id="w-subopi"><b>subopi</b>　p&gt;p　前历事　有过相应经历</p>
+<p id="w-tafise"><b>tafise</b>　p&gt;p　多次时　成立场合占比高</p>
+<p id="w-togu"><b>togu</b>　p&gt;p　近成　接近成真却未成真</p>
+<h2>情态与证据</h2><p id="w-fupi"><b>fupi</b>　p&gt;p　可行　存在可行情况</p>
+<p id="w-hefe"><b>hefe</b>　p&gt;p　双许　做与不做都许可</p>
+<p id="w-hifofu"><b>hifofu</b>　p&gt;p　知中可　据所知尚有可能</p>
+<p id="w-hifoko"><b>hifoko</b>　p&gt;p　知中必　据所知可以确定</p>
+<p id="w-hipiko"><b>hipiko</b>　e&gt;e　知为据　以某人的知识为依据</p>
+<p id="w-kiko"><b>kiko</b>　e&gt;p&gt;p　来据　标明信息来源 · 来源 → 命题</p>
+<p id="w-kobapi"><b>kobapi</b>　p&gt;p　法需行　规范要求</p>
+<p id="w-kofe"><b>kofe</b>　p&gt;p　规允　规范容许</p>
+<p id="w-kohifu"><b>kohifu</b>　p&gt;p　据思推　依线索推得</p>
+<p id="w-kohula"><b>kohula</b>　p&gt;p　据转述　据他人所言</p>
+<p id="w-komapo"><b>komapo</b>　p&gt;p　据亲视　据亲历所见</p>
+<p id="w-kopu"><b>kopu</b>　p&gt;p　法否　规范排除</p>
+<p id="w-kosafu"><b>kosafu</b>　e&gt;p&gt;p　据源可　依据第一项，有可能 · 情态依据 → 命题</p>
+<p id="w-kosako"><b>kosako</b>　e&gt;p&gt;p　据源必　依据第一项，有必要 · 情态依据 → 命题</p>
+<p id="w-koti"><b>koti</b>　p&gt;p　必定　所有可行情况中都成立</p>
+<p id="w-makoko"><b>makoko</b>　p&gt;p　愿循法　按标准建议如此</p>
+<p id="w-mapiko"><b>mapiko</b>　p&gt;e　愿为据　以达成命题为目标选择依据</p>
+<p id="w-tafupa"><b>tafupa</b>　p&gt;p　高可率　有较高可能</p>
+<p id="w-wafu"><b>wafu</b>　p&gt;p　境可　客观条件容许</p>
+<p id="w-wako"><b>wako</b>　p&gt;p　境必　受客观条件所迫</p>
+<h2>数字与数制</h2><p id="w-dubi"><b>dubi</b>　e　数9　九</p>
+<p id="w-dudo"><b>dudo</b>　e　数5　五</p>
+<p id="w-dufo"><b>dufo</b>　e　数4　四</p>
+<p id="w-duge"><b>duge</b>　e　数0　零</p>
+<p id="w-duhe"><b>duhe</b>　e　数6　六</p>
+<p id="w-duku"><b>duku</b>　e　数7　七</p>
+<p id="w-dulufi"><b>dulufi</b>　e&gt;e&gt;e　数连序　按序拼接数字串</p>
+<p id="w-dumu"><b>dumu</b>　e　数3　三</p>
+<p id="w-dupa"><b>dupa</b>　e　数2　二</p>
+<p id="w-dusa"><b>dusa</b>　e　数8　八</p>
+<p id="w-duti"><b>duti</b>　e　数1　一</p>
+<p id="w-fidu"><b>fidu</b>　e&gt;e　序数　把数转为次序</p>
+<p id="w-padu"><b>padu</b>　e&gt;e　率数　每一百份中所占份数</p>
+<p id="w-taheku"><b>taheku</b>　e　十6幂　百万</p>
+<p id="w-taki"><b>taki</b>　e　十进　十</p>
+<p id="w-tamuku"><b>tamuku</b>　e　十3幂　千</p>
+<p id="w-tapaku"><b>tapaku</b>　e　十2幂　百</p>
+<p id="w-tutidu"><b>tutidu</b>　e&gt;e&gt;e　文点数　两项分别为整数与小数部分 · 整数部分 → 小数部分</p>
+<h2>算术与比较</h2><p id="w-dahe"><b>dahe</b>　N　整双　偶整数</p>
+<p id="w-dufe"><b>dufe</b>　e&gt;e　数正　绝对值</p>
+<p id="w-dugu"><b>dugu</b>　e&gt;e&gt;e　数余　模 · 被除数 → 模数</p>
+<p id="w-duguku"><b>duguku</b>　e&gt;e&gt;e　数乘幂　幂 · 底数 → 指数</p>
+<p id="w-duheso"><b>duheso</b>　e&gt;e&gt;e　数群选　组合数 · 总数 n → 选取数 k</p>
+<p id="w-dulo"><b>dulo</b>　e&gt;e&gt;p　比小　前小后大</p>
+<p id="w-duludu"><b>duludu</b>　e&gt;e&gt;e　量对量　比</p>
+<p id="w-duta"><b>duta</b>　e&gt;e&gt;p　比大　前大后小</p>
+<p id="w-figu"><b>figu</b>　e&gt;e　序乘　阶乘</p>
+<p id="w-hegu"><b>hegu</b>　e&gt;e&gt;e　合乘　乘</p>
+<p id="w-heli"><b>heli</b>　N　集限　有限集</p>
+<p id="w-heta"><b>heta</b>　e&gt;e&gt;e　合增　加</p>
+<p id="w-kitamo"><b>kitamo</b>　e&gt;e&gt;e　取大值　较大值</p>
+<p id="w-kusa"><b>kusa</b>　e&gt;e&gt;e　幂根　n 次根 · 根指数 → 被开方数</p>
+<p id="w-loda"><b>loda</b>　e&gt;e　下整　向下取整</p>
+<p id="w-lohegu"><b>lohegu</b>　e&gt;e&gt;e　小共乘　最小公倍数</p>
+<p id="w-lome"><b>lome</b>　e&gt;e&gt;p　下等　前不大于后</p>
+<p id="w-mepa"><b>mepa</b>　e&gt;e&gt;e　均分　除 · 分子 → 分母</p>
+<p id="w-pafisa"><b>pafisa</b>　e&gt;e　2次根　平方根</p>
+<p id="w-pagu"><b>pagu</b>　N　2余　奇整数</p>
+<p id="w-palo"><b>palo</b>　e&gt;e&gt;e　分减　减 · 被减数 → 减数</p>
+<p id="w-pugupa"><b>pugupa</b>　e&gt;e&gt;p　无余分　后一数是前一数的整倍数</p>
+<p id="w-pume"><b>pume</b>　e&gt;e&gt;p　非等　每两个位置的值都不同</p>
+<p id="w-sodu"><b>sodu</b>　e&gt;e　反数　取相反数</p>
+<p id="w-solo"><b>solo</b>　e&gt;e&gt;e　选小　较小值</p>
+<p id="w-sopa"><b>sopa</b>　e&gt;e　反率　取倒数</p>
+<p id="w-tada"><b>tada</b>　e&gt;e　上整　向上取整</p>
+<p id="w-tahepa"><b>tahepa</b>　e&gt;e&gt;e　大共分　最大公因数</p>
+<p id="w-tame"><b>tame</b>　e&gt;e&gt;p　上等　前不小于后</p>
+<p id="w-tipadu"><b>tipadu</b>　N　独分数　素数</p>
+<p id="w-tomedu"><b>tomedu</b>　e&gt;e&gt;p　近等数　近似相等</p>
+<h2>集合与数域</h2><p id="w-daduhe"><b>daduhe</b>　e　全数集　整数集</p>
+<p id="w-dalise"><b>dalise</b>　e&gt;e&gt;e　整闭段　整数闭区间</p>
+<p id="w-dugehe"><b>dugehe</b>　e　数虚集　复数集</p>
+<p id="w-dupahe"><b>dupahe</b>　e　数率集　有理数集</p>
+<p id="w-figihe"><b>figihe</b>　e&gt;e　列项集　把各项列为集合元素</p>
+<p id="w-filu"><b>filu</b>　e&gt;e&gt;e　序对　有序对</p>
+<p id="w-fosohe"><b>fosohe</b>　e&gt;e&gt;p　内异集　真子集</p>
+<p id="w-gehe"><b>gehe</b>　e　空集　空集</p>
+<p id="w-gesaduhe"><b>gesaduhe</b>　e　0始数集　自然数集，含零</p>
+<p id="w-gidadu"><b>gidadu</b>　N&gt;e　性总数　满足性质的对象总数</p>
+<p id="w-gikihe"><b>gikihe</b>　N&gt;e　性入集　收集满足性质的所有对象</p>
+<p id="w-hedaso"><b>hedaso</b>　e&gt;e　集全选　幂集</p>
+<p id="w-hefilu"><b>hefilu</b>　e&gt;e&gt;e　集序对　笛卡尔积</p>
+<p id="w-hefo"><b>hefo</b>　e&gt;e&gt;p　集内　子集，容许两集合相等 · 子集 → 包含它的集合</p>
+<p id="w-hegi"><b>hegi</b>　e&gt;N　集性　属于给定集合的性质</p>
+<p id="w-helise"><b>helise</b>　e&gt;e&gt;e　双闭段　闭区间</p>
+<p id="w-heme"><b>heme</b>　e&gt;e&gt;e　集同　交集</p>
+<p id="w-hesoki"><b>hesoki</b>　e&gt;e&gt;e　集或入　并集</p>
+<p id="w-hetidu"><b>hetidu</b>　e&gt;e　集点数　集合中不同元素的个数</p>
+<p id="w-kihe"><b>kihe</b>　e&gt;e&gt;p　入集　属于集合 · 元素 → 集合</p>
+<p id="w-kuduhe"><b>kuduhe</b>　e　线数集　实数集</p>
+<p id="w-luke"><b>luke</b>　e&gt;e　对后　有序对的第二项</p>
+<p id="w-lusu"><b>lusu</b>　e&gt;e　对前　有序对的第一项</p>
+<p id="w-sase"><b>sase</b>　e&gt;e&gt;e　开段　开区间</p>
+<p id="w-sohepa"><b>sohepa</b>　e&gt;e&gt;e　异集分　集合差</p>
+<h2>函数与分析</h2><p id="w-bidu"><b>bidu</b>　e　圆比　圆周率</p>
+<p id="w-dagu"><b>dagu</b>　e&gt;e&gt;U&gt;e　总乘　有限连乘 · 整数下界 → 整数上界 → 函数</p>
+<p id="w-data"><b>data</b>　e&gt;e&gt;U&gt;e　总增　有限求和 · 整数下界 → 整数上界 → 函数</p>
+<p id="w-feku"><b>feku</b>　e&gt;e　正弦　正弦</p>
+<p id="w-geduti"><b>geduti</b>　e　虚数单　虚数单位</p>
+<p id="w-guku"><b>guku</b>　e&gt;e　余弦　余弦</p>
+<p id="w-hohu"><b>hohu</b>　e&gt;e&gt;U　指变　对标签作抽象，得到单参函数 · 局部标签 → 实体表达式</p>
+<p id="w-hudomo"><b>hudomo</b>　U&gt;e&gt;e　变用值　将函数作用到给定项 · 函数 → 输入值</p>
+<p id="w-hufo"><b>hufo</b>　e　变底　自然对数的底</p>
+<p id="w-hupa"><b>hupa</b>　U&gt;U　变率　导函数</p>
+<p id="w-husoku"><b>husoku</b>　e&gt;e　变反幂　自然对数</p>
+<p id="w-keluhu"><b>keluhu</b>　U&gt;U&gt;U　后接变　复合两个函数</p>
+<p id="w-kuso"><b>kuso</b>　e&gt;e&gt;e　幂反　对数 · 底数 → 真数</p>
+<p id="w-kutahu"><b>kutahu</b>　e&gt;e　幂升变　自然指数函数</p>
+<p id="w-lukudu"><b>lukudu</b>　e&gt;e　对边比　正切</p>
+<p id="w-pulita"><b>pulita</b>　e　无止上　正无穷</p>
+<p id="w-sedadu"><b>sedadu</b>　e&gt;e&gt;U&gt;e　段总量　定积分 · 积分下限 → 积分上限 → 函数</p>
+<p id="w-somo"><b>somo</b>　p&gt;e&gt;e&gt;e　选值　条件为真取第二项，否则取第三项</p>
+<p id="w-tato"><b>tato</b>　U&gt;e&gt;e　极近　极限 · 函数 → 趋近点</p>
+<p id="w-tipa"><b>tipa</b>　U&gt;e&gt;e　点率　某点导数 · 函数 → 取值点</p>
+<h2>线性代数与统计</h2><p id="w-fifo"><b>fifo</b>　e&gt;e　序中　中位数</p>
+<p id="w-fiki"><b>fiki</b>　e&gt;e&gt;e　序取　索引</p>
+<p id="w-fupa"><b>fupa</b>　p&gt;e　可率　命题的概率</p>
+<p id="w-hekuhu"><b>hekuhu</b>　e&gt;e　阵轴转　矩阵转置</p>
+<p id="w-hemo"><b>hemo</b>　e&gt;e　阵值　行列式</p>
+<p id="w-hepa"><b>hepa</b>　e&gt;e　群差　总体标准差</p>
+<p id="w-hepigu"><b>hepigu</b>　e&gt;e&gt;e　阵行乘　矩阵乘法</p>
+<p id="w-kopa"><b>kopa</b>　p&gt;p&gt;e　据率　条件概率 · 事件 → 给定条件</p>
+<p id="w-kubodu"><b>kubodu</b>　e&gt;e　线长量　范数</p>
+<p id="w-kufehe"><b>kufehe</b>　e&gt;e&gt;p　线正交　垂直</p>
+<p id="w-kufogu"><b>kufogu</b>　e&gt;e&gt;e　线内乘　向量内积</p>
+<p id="w-kume"><b>kume</b>　e&gt;e&gt;p　线同　平行</p>
+<p id="w-medumo"><b>medumo</b>　e&gt;e　平数值　算术平均数</p>
+<p id="w-pakohe"><b>pakohe</b>　e&gt;e　差方群　总体方差</p>
+<p id="w-tipe"><b>tipe</b>　e&gt;e&gt;e　点距　两点距离</p>
+<h2>量与单位</h2><p id="w-bikudu"><b>bikudu</b>　e&gt;e　圆角量　弧度数转角度</p>
+<p id="w-bipa"><b>bipa</b>　e&gt;e&gt;e　复率　频率量 · 次数 → 时长</p>
+<p id="w-bipobo"><b>bipobo</b>　e&gt;e　月光长　月数转日历时长</p>
+<p id="w-bodu"><b>bodu</b>　e&gt;e　长量　米数转长度</p>
+<p id="w-kuhudu"><b>kuhudu</b>　e&gt;e　角转量　度数转角度</p>
+<p id="w-kupobo"><b>kupobo</b>　e&gt;e　7日长　周数转时长</p>
+<p id="w-loseti"><b>loseti</b>　e&gt;e　短时点　秒数转时长</p>
+<p id="w-pasebo"><b>pasebo</b>　e&gt;e　分时长　分钟数转时长</p>
+<p id="w-pobibo"><b>pobibo</b>　e&gt;e　日环长　年数转日历时长</p>
+<p id="w-podabo"><b>podabo</b>　e&gt;e　日全长　日数转时长</p>
+<p id="w-setabo"><b>setabo</b>　e&gt;e　时大长　小时数转时长</p>
+<p id="w-sidu"><b>sidu</b>　e&gt;e　重量　千克数转质量</p>
+<h2>询问与施为</h2><p id="w-bafe"><b>bafe</b>　p&gt;a　问是　问一句话是真是假</p>
+<p id="w-bagi"><b>bagi</b>　N&gt;a　问物　问哪些对象满足性质</p>
+<p id="w-bahelu"><b>bahelu</b>　R&gt;a　问双对　问哪些有序对满足关系</p>
+<p id="w-baso"><b>baso</b>　p&gt;p&gt;a　问选　请在两个命题中选择</p>
+<p id="w-bayu"><b>bayu</b>　N&gt;a　求你　请听者做某事</p>
+<p id="w-hema"><b>hema</b>　N&gt;a　合愿　建议双方一起行动</p>
+<p id="w-koyu"><b>koyu</b>　N&gt;a　令你　要求听者执行</p>
+<p id="w-lapi"><b>lapi</b>　e&gt;a&gt;p　言行　报告某人的言语行为 · 行动者 → 言语行为</p>
+<p id="w-mayufe"><b>mayufe</b>　p&gt;a　愿你真　表达愿望</p>
+<p id="w-tiyu"><b>tiyu</b>　e&gt;a&gt;a　定你　点明接收人 · 受话者 → 行为</p>
+<p id="w-wiko"><b>wiko</b>　N&gt;a　我约　说者承担行动承诺</p>
+<h2>交际与回应</h2><p id="w-babila"><b>babila</b>　a　求再言　请对方再说一遍</p>
+<p id="w-bipo"><b>bipo</b>　a　复见　道别</p>
+<p id="w-fefe"><b>fefe</b>　a　答是　肯定前问或赞成前述</p>
+<p id="w-fepu"><b>fepu</b>　a　答否　否定前问或反对前述</p>
+<p id="w-feso"><b>feso</b>　e&gt;e&gt;a　答选　按次序回答两个位置</p>
+<p id="w-habi"><b>habi</b>　a　礼回　回应感谢</p>
+<p id="w-hafepi"><b>hafepi</b>　a　礼好事　向对方道喜</p>
+<p id="w-hale"><b>hale</b>　a　感给　向人致谢</p>
+<p id="w-hapuwi"><b>hapuwi</b>　a　礼错我　致歉</p>
+<p id="w-hayu"><b>hayu</b>　a　礼你　打招呼</p>
+<p id="w-hofe"><b>hofe</b>　e&gt;a　指答　给出所问对象</p>
+<p id="w-kife"><b>kife</b>　a　入许　同意执行请求</p>
+<p id="w-kimi"><b>kimi</b>　a　收声　表示收到</p>
+<p id="w-puhi"><b>puhi</b>　a　无知　表示不知答案</p>
+<p id="w-puko"><b>puko</b>　a　拒令　不接受请求</p>
+<p id="w-pulupu"><b>pulupu</b>　a　无关碍　宽慰对方</p>
+<p id="w-soke"><b>soke</b>　a　选后　选择第二项</p>
+<p id="w-sosu"><b>sosu</b>　a　选前　选择第一项</p>
+<h2>话语与修饰</h2><p id="w-bila"><b>bila</b>　e&gt;a&gt;a　回言　指明本次回应针对的话轮 · 目标话轮 → 回应</p>
+<p id="w-fela"><b>fela</b>　p&gt;a　真述　实施一次断言</p>
+<p id="w-filaho"><b>filaho</b>　e&gt;e　序话标　按编号取话轮</p>
+<p id="w-gola"><b>gola</b>　a&gt;a　急言　催促，表示紧迫</p>
+<p id="w-hala"><b>hala</b>　a&gt;a　礼言　用礼貌口吻</p>
+<p id="w-koha"><b>koha</b>　a&gt;a　规礼　采用正式口吻</p>
+<p id="w-kula"><b>kula</b>　p&gt;a&gt;a　旁话　给话语附加说明 · 补充命题 → 言语行为</p>
+<p id="w-lafo"><b>lafo</b>　e&gt;p　言内　取得所指话轮表达的命题</p>
+<p id="w-lataho"><b>lataho</b>　e&gt;e　话主标　突出谈论对象 · 保持指称，优先供下句 suho 接续</p>
+<p id="w-mahala"><b>mahala</b>　a&gt;a　玩笑言　用玩笑口吻</p>
+<p id="w-siti"><b>siti</b>　e&gt;e　重点　突出对比焦点</p>
+<p id="w-subala"><b>subala</b>　e　前问话　最近的问题</p>
+<p id="w-subapi"><b>subapi</b>　e　前求行　最近的请求</p>
+<p id="w-sufela"><b>sufela</b>　e　前真话　最近的陈述</p>
+<p id="w-sutila"><b>sutila</b>　e　前一句　紧邻的前一轮</p>
+<p id="w-talaha"><b>talaha</b>　a&gt;a　高言礼　表达敬意</p>
+<h2>感叹</h2><p id="w-habama"><b>habama</b>　a　叹疑心　表示存疑</p>
+<p id="w-haha"><b>haha</b>　a　叹叹　笑声</p>
+<p id="w-hakehi"><b>hakehi</b>　a　叹明知　表示突然明白</p>
+<p id="w-halo"><b>halo</b>　a　叹迟　犹豫声</p>
+<p id="w-hapu"><b>hapu</b>　a　叹坏　表示反感</p>
+<p id="w-hatafe"><b>hatafe</b>　a　叹大好　表示赞叹</p>
+<p id="w-lofaha"><b>lofaha</b>　a　松气叹　表示如释重负</p>
+<p id="w-pudeha"><b>pudeha</b>　a　伤身叹　痛呼</p>
+<p id="w-soha"><b>soha</b>　a　异叹　表示吃惊</p>
+<p id="w-sopiha"><b>sopiha</b>　p&gt;a　异事叹　对命题内容感到惊讶</p>
+<h2>对象与处所指示</h2><p id="w-pegi"><b>pegi</b>　e　远物　那个对象</p>
+<p id="w-pewa"><b>pewa</b>　e　彼场　那里</p>
+<p id="w-togi"><b>togi</b>　e　近物　这个对象</p>
+<p id="w-towa"><b>towa</b>　e　此场　这里</p>
+<h2>引用、名称与概念</h2><p id="w-dotu"><b>dotu</b>　R　有名　具有这个名字 · 对象 → 名称文本</p>
+<p id="w-dula"><b>dula</b>　Q&gt;e　量述　将量化条件封装为描述</p>
+<p id="w-gihi"><b>gihi</b>　N&gt;e　性念　将性质本身当作对象</p>
+<p id="w-kogi"><b>kogi</b>　e&gt;N　术性　按术语键建立性质</p>
+<p id="w-kolu"><b>kolu</b>　e&gt;R　术关　按术语键建立有向关系</p>
+<p id="w-lafohi"><b>lafohi</b>　p&gt;e　言内念　把命题当作内容对象</p>
+<p id="w-lafotu"><b>lafotu</b>　e&gt;e&gt;e&gt;p　语中名　在指定语言里具有这个名字 · 对象 → 名称文本 → 语言</p>
+<p id="w-lasatu"><b>lasatu</b>　R　言原文　说出给定文本的原话 · 说者 → 文本</p>
+<p id="w-luhi"><b>luhi</b>　R&gt;e　关念　将二元关系本身当作对象</p>
+<p id="w-tudu"><b>tudu</b>　e&gt;e　文数　统计文本的 Unicode 码点</p>
+<p id="w-tugi"><b>tugi</b>　N　文物　按符号序列区分的文本</p>
+<p id="w-tuho"><b>tuho</b>　N　名号　供称呼用的名称形式</p>
+<p id="w-tutiho"><b>tutiho</b>　e&gt;e　名定指　按名字取语境唯一所指</p>
+<p id="w-yutula"><b>yutula</b>　N&gt;N　受名言　以某类别相称，不保证属实 · 类别 → 对象</p>
+<h2>实物、工具与建筑</h2><p id="w-beyo"><b>beyo</b>　N　造室　建筑物</p>
+<p id="w-bibufo"><b>bibufo</b>　N　圆食容　碗</p>
+<p id="w-bimagi"><b>bimagi</b>　N　圆玩物　球</p>
+<p id="w-bukiya"><b>bukiya</b>　N　食取具　勺子</p>
+<p id="w-buwoya"><b>buwoya</b>　N　饮水具　杯子</p>
+<p id="w-debo"><b>debo</b>　N　身带　腰带</p>
+<p id="w-dete"><b>dete</b>　N　身外　衣服</p>
+<p id="w-deyoya"><b>deyoya</b>　N　卧休具　床</p>
+<p id="w-diyo"><b>diyo</b>　N　健室　医院，提供诊疗的机构</p>
+<p id="w-dobi"><b>dobi</b>　N　手环　戒指</p>
+<p id="w-dokufo"><b>dokufo</b>　N　编条容　篮子</p>
+<p id="w-doteya"><b>doteya</b>　N　扫毛具　刷子</p>
+<p id="w-duwe"><b>duwe</b>　N　算机　电脑</p>
+<p id="w-fogiya"><b>fogiya</b>　N　盛物具　容器</p>
+<p id="w-fosi"><b>fosi</b>　N　箱固　箱子</p>
+<p id="w-fudeya"><b>fudeya</b>　N　攻器具　武器</p>
+<p id="w-goleya"><b>goleya</b>　N　火出械　枪</p>
+<p id="w-hega"><b>hega</b>　N　群路　街道</p>
+<p id="w-hiwa"><b>hiwa</b>　N　学场　学校，指机构</p>
+<p id="w-hiyeyo"><b>hiyeyo</b>　N　学人室　校舍，供学校使用的建筑</p>
+<p id="w-kiya"><b>kiya</b>　N　入具　门</p>
+<p id="w-kuhete"><b>kuhete</b>　N　线群面　布料</p>
+<p id="w-kulo"><b>kulo</b>　N　线细　线</p>
+<p id="w-kutiya"><b>kutiya</b>　N　线点具　缝针</p>
+<p id="w-likiya"><b>likiya</b>　N　止入具　锁具</p>
+<p id="w-lomeya"><b>lomeya</b>　N　坐平具　椅子</p>
+<p id="w-lotefo"><b>lotefo</b>　N　软布容　袋子</p>
+<p id="w-luga"><b>luga</b>　N　连路　桥</p>
+<p id="w-metupa"><b>metupa</b>　N　平文片　纸</p>
+<p id="w-meya"><b>meya</b>　N　平具　桌子</p>
+<p id="w-pahelu"><b>pahelu</b>　R　分合关　是组成部分 · 部分 → 整体</p>
+<p id="w-paya"><b>paya</b>　N　切具　刀</p>
+<p id="w-pelawe"><b>pelawe</b>　N　远言机　电话</p>
+<p id="w-pobu"><b>pobu</b>　N　光口　窗</p>
+<p id="w-semiya"><b>semiya</b>　N　时声具　钟</p>
+<p id="w-taku"><b>taku</b>　N　粗线　绳</p>
+<p id="w-takuyo"><b>takuyo</b>　N　高线室　塔</p>
+<p id="w-tateya"><b>tateya</b>　N　头盖具　帽子</p>
+<p id="w-tigide"><b>tigide</b>　N　单物体　物件</p>
+<p id="w-tuhe"><b>tuhe</b>　N　文合　书，按部或按册计</p>
+<p id="w-tuleya"><b>tuleya</b>　N　文出具　笔</p>
+<p id="w-we"><b>we</b>　N　机　机器</p>
+<p id="w-wofo"><b>wofo</b>　N　水容　瓶子</p>
+<p id="w-ya"><b>ya</b>　N　具　工具</p>
+<p id="w-yeyowa"><b>yeyowa</b>　N　人住处　房屋</p>
+<p id="w-yo"><b>yo</b>　N　室　房间</p>
+<p id="w-yoli"><b>yoli</b>　N　室界　墙</p>
+<p id="w-yolosi"><b>yolosi</b>　N　室下板　地板</p>
+<p id="w-yota"><b>yota</b>　N　室上　屋顶</p>
+<h2>操作、交易与人际行为</h2><p id="w-bagu"><b>bagu</b>　R　找得　找到 · 发现者 → 对象</p>
+<p id="w-bapo"><b>bapo</b>　R　求见　寻找，未必找到 · 搜寻者 → 目标</p>
+<p id="w-dedo"><b>dedo</b>　R　器用　使用 · 使用者 → 所用物</p>
+<p id="w-dobe"><b>dobe</b>　R　手造　制作 · 制作者 → 制品</p>
+<p id="w-dogi"><b>dogi</b>　R　持物　拥有 · 所有者 → 所有物</p>
+<p id="w-doliki"><b>doliki</b>　R　手止入　关闭 · 操作者 → 对象</p>
+<p id="w-dosa"><b>dosa</b>　R　手开　打开 · 操作者 → 对象</p>
+<p id="w-fefu"><b>fefu</b>　e&gt;p&gt;p　许可　允许 · 授权者 → 获准的事</p>
+<p id="w-feyepi"><b>feyepi</b>　R　益人行　服务 · 服务者 → 接受者</p>
+<p id="w-gado"><b>gado</b>　R　移持　携带 · 携带者 → 携带物</p>
+<p id="w-gifoki"><b>gifoki</b>　R　物藏入　藏起 · 藏匿者 → 被藏物</p>
+<p id="w-hileye"><b>hileye</b>　e&gt;e&gt;e&gt;p　知给人　教授 · 教师 → 内容 → 学生</p>
+<p id="w-kida"><b>kida</b>　R　填全　填满 · 施事 → 容器</p>
+<p id="w-ledope"><b>ledope</b>　R　出手远　投掷 · 投掷者 → 被掷物</p>
+<p id="w-lefudo"><b>lefudo</b>　R　给可用　提供 · 提供者 → 可得物或服务</p>
+<p id="w-leki"><b>leki</b>　e&gt;e&gt;e&gt;p　送入　给，完成交接 · 给予者 → 转交物 → 接收者</p>
+<p id="w-ligi"><b>ligi</b>　N　闭物　关着 · 可开闭的对象</p>
+<p id="w-moho"><b>moho</b>　R　价标　有标价 · 商品或服务 → 金额对象</p>
+<p id="w-moki"><b>moki</b>　R　钱入　买 · 买方 → 标的物</p>
+<p id="w-molegi"><b>molegi</b>　R　卖给物　卖 · 卖方 → 标的物</p>
+<p id="w-papi"><b>papi</b>　R　分行　切 · 切割者 → 被切物</p>
+<p id="w-safu"><b>safu</b>　R　助力　帮助 · 帮助者 → 受助者</p>
+<p id="w-sagi"><b>sagi</b>　N　开物　开着 · 可开闭的对象</p>
+<h2>事件角色</h2><p id="w-pidepa"><b>pidepa</b>　R　事部分　事件部分 · 局部实例 → 整体实例</p>
+<p id="w-pidofe"><b>pidofe</b>　R　事有利　受益 · 实例 → 受益者</p>
+<p id="w-pidopu"><b>pidopu</b>　R　事有损　受损 · 实例 → 受损者</p>
+<p id="w-pidoya"><b>pidoya</b>　R　事用具　本次使用的工具 · 实例 → 实用工具</p>
+<p id="w-pifogi"><b>pifogi</b>　R　事中物　主题角色 · 实例 → 主题物</p>
+<p id="w-pifusa"><b>pifusa</b>　R　事可开　使能 · 条件 → 目标实例</p>
+<p id="w-pigako"><b>pigako</b>　R　事达法　手段 · 实例 → 方式</p>
+<p id="w-pigugi"><b>pigugi</b>　R　事成物　产物 · 实例 → 输出物</p>
+<p id="w-pihasa"><b>pihasa</b>　R　事感源　刺激 · 实例 → 刺激源</p>
+<p id="w-pihisu"><b>pihisu</b>　R　事理由　理由 · 实例 → 依据</p>
+<p id="w-pikepi"><b>pikepi</b>　R　事后态　结果状态 · 实例 → 状态实例</p>
+<p id="w-piki"><b>piki</b>　R　事收　接收角色 · 实例 → 接收者</p>
+<p id="w-pimaha"><b>pimaha</b>　R　事心感　经历者 · 实例 → 经历者</p>
+<p id="w-pimali"><b>pimali</b>　R　事意终　目的 · 实例 → 目的对象</p>
+<p id="w-pimelu"><b>pimelu</b>　R　事同伴　伴随 · 实例 → 同行参与者</p>
+<p id="w-pipale"><b>pipale</b>　R　事间传　媒介 · 实例 → 媒介</p>
+<p id="w-pipoye"><b>pipoye</b>　R　事视人　观察者 · 实例 → 观察者</p>
+<p id="w-pisafu"><b>pisafu</b>　R　事源力　动力 · 实例 → 能源</p>
+<p id="w-pisasi"><b>pisasi</b>　R　事原材　材料 · 实例 → 原料</p>
+<p id="w-pitapi"><b>pitapi</b>　R　事主动　施事 · 实例 → 主动实施者</p>
+<p id="w-piyuye"><b>piyuye</b>　R　事受者　受事 · 实例 → 受影响者</p>
+<p id="w-sagu"><b>sagu</b>　R　源果　导致 · 致因 → 结果实例</p>
+<h2>时间空间与事件结构</h2><p id="w-fipa"><b>fipa</b>　R　次率　事件重复的频率 · 实例 → 频率</p>
+<p id="w-gafoti"><b>gafoti</b>　R　路中点　途经 · 运动实例 → 途经地</p>
+<p id="w-gaho"><b>gaho</b>　R　路标　运动所指方向 · 运动实例 → 方向</p>
+<p id="w-gaku"><b>gaku</b>　R　路线　线路 · 运动实例 → 路线</p>
+<p id="w-gali"><b>gali</b>　R　路终　终点 · 运动实例 → 路径终点</p>
+<p id="w-gasa"><b>gasa</b>　R　路始　起点 · 运动实例 → 来源地点</p>
+<p id="w-hepi"><b>hepi</b>　N　共做　共同实施</p>
+<p id="w-keto"><b>keto</b>　R　后近　紧接 · 实例甲 → 实例乙</p>
+<p id="w-lidopi"><b>lidopi</b>　N　终有动　有终点过程</p>
+<p id="w-ligu"><b>ligu</b>　N　终得　终点已达</p>
+<p id="w-lihupi"><b>lihupi</b>　N　止变态　状态</p>
+<p id="w-mapi"><b>mapi</b>　N　意做　有意实施</p>
+<p id="w-meli"><b>meli</b>　R　同终　同止 · 实例甲 → 实例乙</p>
+<p id="w-mesa"><b>mesa</b>　R　同始　同起 · 实例甲 → 实例乙</p>
+<p id="w-mesali"><b>mesali</b>　R　同起终　同区间 · 实例甲 → 实例乙</p>
+<p id="w-mesehe"><b>mesehe</b>　R　同时交　重叠 · 实例甲 → 实例乙</p>
+<p id="w-pibose"><b>pibose</b>　R　事历时　发生区间 · 实例 → 区间</p>
+<p id="w-pidobo"><b>pidobo</b>　N　事持续　活动</p>
+<p id="w-pili"><b>pili</b>　R　事终　结束 · 实例 → 时刻</p>
+<p id="w-piwa"><b>piwa</b>　R　事场　发生于 · 实例 → 时刻</p>
+<p id="w-pumapi"><b>pumapi</b>　N　无意事　非故意发生</p>
+<p id="w-satipi"><b>satipi</b>　R　始点事　起始 · 实例 → 时刻</p>
+<p id="w-sebodu"><b>sebodu</b>　R　时延量　时长 · 实例 → 时长</p>
+<p id="w-sefo"><b>sefo</b>　R　时内　严格期间 · 实例甲 → 实例乙</p>
+<p id="w-seke"><b>seke</b>　R　时后　晚于 · 实例甲 → 实例乙</p>
+<p id="w-selu"><b>selu</b>　R　时接　接续 · 实例甲 → 实例乙</p>
+<p id="w-tipi"><b>tipi</b>　N　瞬行　单次瞬时动作</p>
+<p id="w-tisegu"><b>tisegu</b>　N　点时得　瞬时达成</p>
+<h2>人物、亲属与社会关系</h2><p id="w-bimesa"><b>bimesa</b>　N　阴同源　姐妹</p>
+<p id="w-biye"><b>biye</b>　N　阴人　女性</p>
+<p id="w-bota"><b>bota</b>　N　长辈　家长</p>
+<p id="w-dobeye"><b>dobeye</b>　N　手工人　工人</p>
+<p id="w-felu"><b>felu</b>　N　好伴　朋友</p>
+<p id="w-feluye"><b>feluye</b>　R　好关人　是朋友 · 关系人 → 对方</p>
+<p id="w-fufoye"><b>fufoye</b>　N　武卫人　士兵</p>
+<p id="w-fuhe"><b>fuhe</b>　N　力群　军队</p>
+<p id="w-gahe"><b>gahe</b>　R　路合　相遇 · 参与者甲 → 参与者乙</p>
+<p id="w-guye"><b>guye</b>　N　成人　成人</p>
+<p id="w-heki"><b>heki</b>　R　群入　加入 · 加入者 → 团体</p>
+<p id="w-hifoye"><b>hifoye</b>　N　学中人　学生</p>
+<p id="w-lehiye"><b>lehiye</b>　N　传知人　教师</p>
+<p id="w-lodiye"><b>lodiye</b>　N　小生人　儿童</p>
+<p id="w-lubi"><b>lubi</b>　N　伴阴　妻子</p>
+<p id="w-luheko"><b>luheko</b>　R　伴合约　结婚 · 配偶甲 → 配偶乙</p>
+<p id="w-lukoye"><b>lukoye</b>　R　伴约人　是配偶 · 配偶甲 → 配偶乙</p>
+<p id="w-lupo"><b>lupo</b>　N　伴阳　丈夫</p>
+<p id="w-makebi"><b>makebi</b>　N　亲后阴　女儿</p>
+<p id="w-makepo"><b>makepo</b>　N　亲后阳　儿子</p>
+<p id="w-mehe"><b>mehe</b>　N　平合　和平 · 指定群体或局势</p>
+<p id="w-memasa"><b>memasa</b>　R　同亲源　手足关系 · 手足甲 → 手足乙</p>
+<p id="w-mogi"><b>mogi</b>　N　钱物　钱</p>
+<p id="w-mubeye"><b>mubeye</b>　N　田工人　农夫</p>
+<p id="w-pekiye"><b>pekiye</b>　N　远来人　宾客</p>
+<p id="w-pogiye"><b>pogiye</b>　N　阳性人　男性</p>
+<p id="w-pomesa"><b>pomesa</b>　N　阳同源　兄弟</p>
+<p id="w-pudotu"><b>pudotu</b>　N&gt;N　假用名　冒充 · 身份 → 冒充者</p>
+<p id="w-sabi"><b>sabi</b>　N　源阴　母亲</p>
+<p id="w-sadiye"><b>sadiye</b>　N　初生人　婴儿</p>
+<p id="w-sake"><b>sake</b>　R　源后　亲子 · 家长 → 子女</p>
+<p id="w-sapo"><b>sapo</b>　N　源阳　父亲</p>
+<p id="w-sasaye"><b>sasaye</b>　N　源源人　祖辈</p>
+<p id="w-sokoyo"><b>sokoyo</b>　N　判法室　法庭</p>
+<p id="w-tisabi"><b>tisabi</b>　e&gt;e　定源阴　唯一母亲</p>
+<p id="w-tisapo"><b>tisapo</b>　e&gt;e　定源阳　唯一父亲</p>
+<p id="w-tute"><b>tute</b>　N&gt;N　名外　名义上 · 身份 → 持有者</p>
+<p id="w-ye"><b>ye</b>　N　人　人</p>
+<p id="w-yedibe"><b>yedibe</b>　N　人医治　医生</p>
+<p id="w-yemehe"><b>yemehe</b>　N　人同群　团体</p>
+<p id="w-yohe"><b>yohe</b>　N　居群　家庭</p>
+<p id="w-yoheye"><b>yoheye</b>　N　居群人　家人</p>
+<p id="w-yowa"><b>yowa</b>　N　居处　家</p>
+<h2>动物与植物</h2><p id="w-bibogu"><b>bibogu</b>　N　弯长果　香蕉</p>
+<p id="w-bigika"><b>bigika</b>　N　阴性兽　雌性动物</p>
+<p id="w-bitimu"><b>bitimu</b>　N　圆粒植　豆类</p>
+<p id="w-bokuka"><b>bokuka</b>　N　长线兽　蛇</p>
+<p id="w-bomika"><b>bomika</b>　N　长耳兽　兔</p>
+<p id="w-bomu"><b>bomu</b>　N　长木　树</p>
+<p id="w-bubika"><b>bubika</b>　N　食圆畜　猪</p>
+<p id="w-dewoka"><b>dewoka</b>　N　牙水兽　鳄鱼</p>
+<p id="w-digi"><b>digi</b>　N　生类　物种</p>
+<p id="w-disati"><b>disati</b>　N　生始粒　种子</p>
+<p id="w-dita"><b>dita</b>　N　生增　生长 · 生物</p>
+<p id="w-dogeka"><b>dogeka</b>　N　爪夜兽　猫</p>
+<p id="w-faboka"><b>faboka</b>　N　云长兽　龙</p>
+<p id="w-fabomu"><b>fabomu</b>　N　嗅层植　洋葱</p>
+<p id="w-folika"><b>folika</b>　N　守门兽　狗</p>
+<p id="w-gasika"><b>gasika</b>　N　爬土兽　蜥蜴</p>
+<p id="w-gataka"><b>gataka</b>　N　走快兽　马</p>
+<p id="w-geka"><b>geka</b>　N　空禽　鸟</p>
+<p id="w-gemika"><b>gemika</b>　N　洞耳兽　鼠</p>
+<p id="w-getapa"><b>getapa</b>　N　空飞片　翅膀</p>
+<p id="w-hegaka"><b>hegaka</b>　N　群走虫　蚂蚁</p>
+<p id="w-hikeka"><b>hikeka</b>　N　巧尾兽　狐</p>
+<p id="w-kadi"><b>kadi</b>　N　兽生　动物</p>
+<p id="w-kake"><b>kake</b>　N　兽后　尾巴</p>
+<p id="w-kata"><b>kata</b>　N　兽王　狮</p>
+<p id="w-lodi"><b>lodi</b>　N　微生　微生物</p>
+<p id="w-loditi"><b>loditi</b>　N　微生单　细菌</p>
+<p id="w-lofuka"><b>lofuka</b>　N　小负兽　驴</p>
+<p id="w-lomuhe"><b>lomuhe</b>　N　小树群　灌木</p>
+<p id="w-lopomu"><b>lopomu</b>　N　软白花　棉花</p>
+<p id="w-loseka"><b>loseka</b>　N　微节虫　昆虫</p>
+<p id="w-mubomu"><b>mubomu</b>　N　谷长穗　小麦</p>
+<p id="w-mudi"><b>mudi</b>　N　木生　植物</p>
+<p id="w-mudotaka"><b>mudotaka</b>　N　田用大兽　家牛</p>
+<p id="w-mufeka"><b>mufeka</b>　N　花甜虫　蜂</p>
+<p id="w-mugaka"><b>mugaka</b>　N　树跳兽　猴</p>
+<p id="w-mukuka"><b>mukuka</b>　N　树角兽　鹿</p>
+<p id="w-mulo"><b>mulo</b>　N　木下　树根</p>
+<p id="w-mupa"><b>mupa</b>　N　木片　叶</p>
+<p id="w-mutateka"><b>mutateka</b>　N　花翼色虫　蝴蝶</p>
+<p id="w-pogika"><b>pogika</b>　N　阳性兽　雄性动物</p>
+<p id="w-sigaka"><b>sigaka</b>　N　山爬畜　山羊</p>
+<p id="w-sigumu"><b>sigumu</b>　N　土果植　马铃薯</p>
+<p id="w-sikuka"><b>sikuka</b>　N　土线虫　蠕虫</p>
+<p id="w-simu"><b>simu</b>　N　地植　草</p>
+<p id="w-sumika"><b>sumika</b>　N　早鸣禽　鸡</p>
+<p id="w-tafaka"><b>tafaka</b>　N　大鼻兽　象</p>
+<p id="w-tamika"><b>tamika</b>　N　飞声虫　苍蝇</p>
+<p id="w-tapoka"><b>tapoka</b>　N　高视禽　鹰</p>
+<p id="w-tateka"><b>tateka</b>　N　厚毛兽　熊</p>
+<p id="w-teloka"><b>teloka</b>　N　毛软畜　绵羊</p>
+<p id="w-temu"><b>temu</b>　N　色花　花</p>
+<p id="w-titakuka"><b>titakuka</b>　N　独头角兽　独角兽</p>
+<p id="w-tutaka"><b>tutaka</b>　N　纹强兽　虎</p>
+<p id="w-wogaka"><b>wogaka</b>　N　水足禽　鸭</p>
+<p id="w-woka"><b>woka</b>　N　水兽　鱼</p>
+<p id="w-wotadi"><b>wotadi</b>　N　海巨生　鲸</p>
+<h2>饮食</h2><p id="w-bigu"><b>bigu</b>　N　圆果　苹果</p>
+<p id="w-budogi"><b>budogi</b>　N　口用物　食物</p>
+<p id="w-bugobe"><b>bugobe</b>　R　食热造　烹调 · 烹调者 → 食材</p>
+<p id="w-bugogu"><b>bugogu</b>　N　食热成　熟食</p>
+<p id="w-bugowo"><b>bugowo</b>　N　食热水　汤</p>
+<p id="w-buha"><b>buha</b>　N　味感　味道</p>
+<p id="w-buki"><b>buki</b>　R　食入　吃 · 进食者 → 食物</p>
+<p id="w-bumowa"><b>bumowa</b>　N　餐卖场　餐馆</p>
+<p id="w-bupube"><b>bupube</b>　N　食未造　生食</p>
+<p id="w-buse"><b>buse</b>　N　餐时　餐</p>
+<p id="w-busoha"><b>busoha</b>　N　味异感　酸味</p>
+<p id="w-defebu"><b>defebu</b>　N　肉好味　有鲜味 · 样品</p>
+<p id="w-depa"><b>depa</b>　R　牙切　咬 · 咬者 → 被咬物</p>
+<p id="w-dipowo"><b>dipowo</b>　N　乳白水　牛奶</p>
+<p id="w-febu"><b>febu</b>　N　好味　甜 · 味源或味觉性质</p>
+<p id="w-fehuwo"><b>fehuwo</b>　N　甜流水　蜂蜜</p>
+<p id="w-fepusi"><b>fepusi</b>　N　甜苦块　巧克力</p>
+<p id="w-feti"><b>feti</b>　N　甜粒　食用糖</p>
+<p id="w-gobu"><b>gobu</b>　N　火味　辛辣 · 味源</p>
+<p id="w-gopuwo"><b>gopuwo</b>　N　热苦水　咖啡</p>
+<p id="w-gotimu"><b>gotimu</b>　N　黄粒植　玉米</p>
+<p id="w-guwo"><b>guwo</b>　N　果液　果汁</p>
+<p id="w-kabi"><b>kabi</b>　N　禽圆　蛋</p>
+<p id="w-kade"><b>kade</b>　N　兽肉　肉</p>
+<p id="w-lepebu"><b>lepebu</b>　R　给他食　喂养 · 喂养者 → 被喂者</p>
+<p id="w-mugiti"><b>mugiti</b>　N　谷实粒　谷粒</p>
+<p id="w-mugu"><b>mugu</b>　N　植果　水果</p>
+<p id="w-musabu"><b>musabu</b>　N　麦发食　面包</p>
+<p id="w-pubu"><b>pubu</b>　N　苦味　苦 · 样品</p>
+<p id="w-sitibu"><b>sitibu</b>　N　盐粒食　食盐</p>
+<p id="w-sobugi"><b>sobugi</b>　N　异味性　酸，形容口味 · 样品</p>
+<p id="w-tibu"><b>tibu</b>　N　粒食　米饭</p>
+<p id="w-wo"><b>wo</b>　N　水　水</p>
+<p id="w-wogodo"><b>wogodo</b>　N　油热用　食用油</p>
+<p id="w-woki"><b>woki</b>　R　水入　喝 · 饮用者 → 饮用物</p>
+<p id="w-womahu"><b>womahu</b>　N　酒心变　醉 · 酒醉者</p>
+<p id="w-womu"><b>womu</b>　N　水叶　茶</p>
+<p id="w-wosibu"><b>wosibu</b>　N　海盐味　咸 · 样品</p>
+<h2>地理、自然与天气</h2><p id="w-biwo"><b>biwo</b>　N　围水　湖</p>
+<p id="w-dawa"><b>dawa</b>　N　全场　世界</p>
+<p id="w-fahu"><b>fahu</b>　N　气流　风</p>
+<p id="w-fatawo"><b>fatawo</b>　N　风强水　风暴</p>
+<p id="w-fuhufu"><b>fuhufu</b>　N　电流力　电</p>
+<p id="w-gagi"><b>gagi</b>　N　路物　道路</p>
+<p id="w-gebi"><b>gebi</b>　N　夜圆　月亮</p>
+<p id="w-gefade"><b>gefade</b>　N　空气体　空气</p>
+<p id="w-gehu"><b>gehu</b>　N　天变　天气</p>
+<p id="w-geloti"><b>geloti</b>　N　天冷粒　雪</p>
+<p id="w-geta"><b>geta</b>　N　天上　天空</p>
+<p id="w-gewo"><b>gewo</b>　N　天水　雨</p>
+<p id="w-godu"><b>godu</b>　N　温度　温度</p>
+<p id="w-goga"><b>goga</b>　N　热向　南方</p>
+<p id="w-gopo"><b>gopo</b>　N　热光　火</p>
+<p id="w-gosi"><b>gosi</b>　N　火山　火山</p>
+<p id="w-gosiwa"><b>gosiwa</b>　N　旱沙场　沙漠</p>
+<p id="w-huwo"><b>huwo</b>　N　流水　河</p>
+<p id="w-kusi"><b>kusi</b>　N　直山　陡崖</p>
+<p id="w-lipoga"><b>lipoga</b>　N　终日向　西方</p>
+<p id="w-logega"><b>logega</b>　N　冷空向　北方</p>
+<p id="w-lohuwo"><b>lohuwo</b>　N　小流水　小溪</p>
+<p id="w-lositi"><b>lositi</b>　N　微硬粒　沙子</p>
+<p id="w-lotasi"><b>lotasi</b>　N　小高土　小山</p>
+<p id="w-lowosi"><b>lowosi</b>　N　冷水固　冰</p>
+<p id="w-muhe"><b>muhe</b>　N　木群　森林</p>
+<p id="w-musibo"><b>musibo</b>　N　植土层　土壤</p>
+<p id="w-pogasi"><b>pogasi</b>　N　光通固　玻璃</p>
+<p id="w-pogeti"><b>pogeti</b>　N　光空点　星</p>
+<p id="w-pogo"><b>pogo</b>　N　光火　太阳</p>
+<p id="w-polepo"><b>polepo</b>　N　光给视　光</p>
+<p id="w-popu"><b>popu</b>　N　光否　阴影</p>
+<p id="w-posase"><b>posase</b>　p　日始时　天亮，无需主语 · 零元</p>
+<p id="w-sapoga"><b>sapoga</b>　N　始日向　东方</p>
+<p id="w-sifo"><b>sifo</b>　N　山内　山谷</p>
+<p id="w-sifupi"><b>sifupi</b>　N　地震动　地震</p>
+<p id="w-sige"><b>sige</b>　N　土空　洞</p>
+<p id="w-sigisi"><b>sigisi</b>　N　坚实块　石头</p>
+<p id="w-silofa"><b>silofa</b>　N　土微气　灰尘</p>
+<p id="w-sitate"><b>sitate</b>　N　土上面　地面</p>
+<p id="w-siwa"><b>siwa</b>　N　土场　陆地</p>
+<p id="w-siwowa"><b>siwowa</b>　N　沙海场　海滩</p>
+<p id="w-tasi"><b>tasi</b>　N　高土　山</p>
+<p id="w-tayewa"><b>tayewa</b>　N　大人场　城市</p>
+<p id="w-wa"><b>wa</b>　N　场　地方</p>
+<p id="w-wapa"><b>wapa</b>　N　场分　地区</p>
+<p id="w-wobisi"><b>wobisi</b>　N　水围土　岛屿</p>
+<p id="w-woda"><b>woda</b>　N　海广　海</p>
+<p id="w-wofahe"><b>wofahe</b>　N　水气团　云</p>
+<p id="w-wofato"><b>wofato</b>　N　湿气近　雾</p>
+<p id="w-wohesi"><b>wohesi</b>　N　水合土　泥</p>
+<p id="w-wohusa"><b>wohusa</b>　N　水波起　波浪</p>
+<p id="w-woku"><b>woku</b>　N　水边　岸</p>
+<p id="w-wolo"><b>wolo</b>　p　水落　下雨，无需主语 · 零元</p>
+<p id="w-wosito"><b>wosito</b>　N　水地近　湿地</p>
+<p id="w-wotali"><b>wotali</b>　N　水过界　洪水</p>
+<p id="w-yewa"><b>yewa</b>　N　人场　城镇</p>
+<h2>语言、符号与交流</h2><p id="w-baba"><b>baba</b>　N　难问　难题</p>
+<p id="w-bapi"><b>bapi</b>　N　问事　问题</p>
+<p id="w-botu"><b>botu</b>　N　长文　文章</p>
+<p id="w-bumi"><b>bumi</b>　N　口声　嗓音</p>
+<p id="w-dupi"><b>dupi</b>　N　数行　数</p>
+<p id="w-febala"><b>febala</b>　N　答问题　回答</p>
+<p id="w-feko"><b>feko</b>　N　真据　证据</p>
+<p id="w-feme"><b>feme</b>　N　真同　属实 · 陈述或内容</p>
+<p id="w-fetupi"><b>fetupi</b>　N　真记事　事实</p>
+<p id="w-fitu"><b>fitu</b>　N　列文　清单</p>
+<p id="w-gihogi"><b>gihogi</b>　N　样指物　例子</p>
+<p id="w-gitela"><b>gitela</b>　N　物色言　形容词</p>
+<p id="w-hama"><b>hama</b>　R　谢心　感谢 · 致谢者 → 被感谢者</p>
+<p id="w-hato"><b>hato</b>　R　礼近　问候 · 问候者 → 被问候者</p>
+<p id="w-haye"><b>haye</b>　R　呼人　呼叫 · 呼叫者 → 被呼叫者</p>
+<p id="w-hela"><b>hela</b>　R　共言　讨论 · 参与者 → 议题</p>
+<p id="w-hifeko"><b>hifeko</b>　e&gt;e&gt;e&gt;p　证真法　证明 · 论证者 → 命题内容 → 论证依据</p>
+<p id="w-higufe"><b>higufe</b>　R　查验真　核查 · 核查者 → 待核事项或对象</p>
+<p id="w-himale"><b>himale</b>　R　思意给　建议 · 提出者 → 建议内容</p>
+<p id="w-kola"><b>kola</b>　N　术言　术语</p>
+<p id="w-lafemi"><b>lafemi</b>　N　言乐声　歌曲</p>
+<p id="w-lagutu"><b>lagutu</b>　N　言解书　词典</p>
+<p id="w-lahe"><b>lahe</b>　N　言群　短语</p>
+<p id="w-lako"><b>lako</b>　N　言法　语法</p>
+<p id="w-lalu"><b>lalu</b>　N　语系　语言</p>
+<p id="w-lamili"><b>lamili</b>　N　辅声阻　辅音</p>
+<p id="w-lamisa"><b>lamisa</b>　N　元声开　元音</p>
+<p id="w-lati"><b>lati</b>　N　言单　词</p>
+<p id="w-lehi"><b>lehi</b>　N　传信　消息</p>
+<p id="w-lotula"><b>lotula</b>　N　小文言　缩写</p>
+<p id="w-maso"><b>maso</b>　N　意异　意见分歧</p>
+<p id="w-mihu"><b>mihu</b>　N　声波　声音</p>
+<p id="w-pila"><b>pila</b>　N　行言　动词</p>
+<p id="w-pomi"><b>pomi</b>　R　读声　发音为 · 词或表达 → 读音</p>
+<p id="w-sofepu"><b>sofepu</b>　e&gt;p&gt;p　判真伪　判定是否 · 判断者 → 待定命题</p>
+<p id="w-solahu"><b>solahu</b>　e&gt;e&gt;e&gt;p　异语变　翻译 · 译者 → 原文或原话 → 目标语言</p>
+<p id="w-suba"><b>suba</b>　N　因问　原因问题</p>
+<p id="w-tepila"><b>tepila</b>　N　饰行言　副词</p>
+<p id="w-tube"><b>tube</b>　R　文造　写下 · 书写者 → 所写内容</p>
+<p id="w-tufitu"><b>tufitu</b>　R　字序文　拼写 · 书写者 → 词</p>
+<p id="w-tula"><b>tula</b>　N　名言　名词</p>
+<p id="w-tupo"><b>tupo</b>　R　文看　阅读 · 阅读者 → 读物</p>
+<p id="w-tusatu"><b>tusatu</b>　N　篇首名　标题</p>
+<p id="w-tuti"><b>tuti</b>　N　文单　字母</p>
+<p id="w-wate"><b>wate</b>　N　场图　地图</p>
+<h2>属性、尺度与颜色</h2><p id="w-bamo"><b>bamo</b>　N　要值　重要 · 对象</p>
+<p id="w-bepita"><b>bepita</b>　N　忙事多　忙碌 · 忙碌者</p>
+<p id="w-biku"><b>biku</b>　N　弯线　弯曲 · 对象</p>
+<p id="w-bikute"><b>bikute</b>　N　圆线形　圆形 · 几何图形</p>
+<p id="w-bokugi"><b>bokugi</b>　N　长线物　长 · 延展物</p>
+<p id="w-dapo"><b>dapo</b>　N　常见　常见 · 类别或现象</p>
+<p id="w-dapote"><b>dapote</b>　N　全光色　白 · 对象</p>
+<p id="w-dedu"><b>dedu</b>　N　体量　尺寸</p>
+<p id="w-delo"><b>delo</b>　N　身弱　体弱 · 生物</p>
+<p id="w-desiku"><b>desiku</b>　N　身固直　僵硬 · 对象</p>
+<p id="w-detafu"><b>detafu</b>　N　身强力　力量</p>
+<p id="w-dibose"><b>dibose</b>　N　生长时　年老 · 生物</p>
+<p id="w-dilu"><b>dilu</b>　N　生对　与性有关 · 对象</p>
+<p id="w-disedu"><b>disedu</b>　N　生年量　年龄</p>
+<p id="w-dotamo"><b>dotamo</b>　N　有多钱　富裕 · 人或群体</p>
+<p id="w-dudedu"><b>dudedu</b>　R　比体量　更大 · 较大者 → 较小者</p>
+<p id="w-duki"><b>duki</b>　R　量取　测量 · 测量者 → 测量对象</p>
+<p id="w-dumo"><b>dumo</b>　R　量值　量值为 · 被量对象 → 数值或带单位的量</p>
+<p id="w-fegi"><b>fegi</b>　N　好性　好 · 评价对象</p>
+<p id="w-fepo"><b>fepo</b>　N　好看　美 · 对象</p>
+<p id="w-feta"><b>feta</b>　R　好上　更好 · 较优者 → 比较对象</p>
+<p id="w-fodumo"><b>fodumo</b>　R　深度值　深度为 · 对象 → 深度量</p>
+<p id="w-fofo"><b>fofo</b>　N　深内　深 · 对象</p>
+<p id="w-foku"><b>foku</b>　N　4边　正方形 · 几何图形</p>
+<p id="w-fuba"><b>fuba</b>　N　力需　困难 · 任务</p>
+<p id="w-fugade"><b>fugade</b>　N　力足身　强壮 · 生物</p>
+<p id="w-fusilo"><b>fusilo</b>　N　力重小　轻 · 受测物</p>
+<p id="w-fusita"><b>fusita</b>　N　力重大　重 · 受测物</p>
+<p id="w-gasemo"><b>gasemo</b>　R　路时值　速度为 · 移动者 → 速率</p>
+<p id="w-gegohete"><b>gegohete</b>　N　夜火混色　紫色 · 物体</p>
+<p id="w-gihe"><b>gihe</b>　N　类群　类别</p>
+<p id="w-gimodu"><b>gimodu</b>　N&gt;N&gt;N　类值比　在给定类别中衡量某项性质 · 参照类别 → 评价性质 → 对象</p>
+<p id="w-gogi"><b>gogi</b>　N　热性　热 · 受测物</p>
+<p id="w-golo"><b>golo</b>　N　热少　冷 · 受测物</p>
+<p id="w-gopote"><b>gopote</b>　N　火亮色　红 · 对象</p>
+<p id="w-gugote"><b>gugote</b>　N　果暖色　橙色 · 物体</p>
+<p id="w-hado"><b>hado</b>　N　礼有　礼貌 · 人</p>
+<p id="w-hapuye"><b>hapuye</b>　N　礼缺人　粗鲁 · 人</p>
+<p id="w-hotu"><b>hotu</b>　N　标记　标记物</p>
+<p id="w-kubomo"><b>kubomo</b>　R　线长值　长度为 · 对象 → 长度量</p>
+<p id="w-kuku"><b>kuku</b>　N　直线　直 · 线或对象</p>
+<p id="w-kutadu"><b>kutadu</b>　N　横宽量　宽 · 对象</p>
+<p id="w-kute"><b>kute</b>　N　侧面　侧面</p>
+<p id="w-lafema"><b>lafema</b>　N　言真心　诚实 · 人</p>
+<p id="w-lobafu"><b>lobafu</b>　N　少需力　容易 · 任务</p>
+<p id="w-lobo"><b>lobo</b>　N　短长　短 · 延展物</p>
+<p id="w-lofigi"><b>lofigi</b>　N　低位物　低 · 对象</p>
+<p id="w-lofodu"><b>lofodu</b>　N　低内度　浅 · 受测物</p>
+<p id="w-logase"><b>logase</b>　N　慢移时　慢 · 运动物或过程</p>
+<p id="w-lolemi"><b>lolemi</b>　N　弱出声　声弱 · 声音</p>
+<p id="w-lomiku"><b>lomiku</b>　N　软曲线　易弯 · 材料</p>
+<p id="w-lomofi"><b>lomofi</b>　N　下价位　便宜 · 商品或服务</p>
+<p id="w-lomute"><b>lomute</b>　N　浅花色　粉色 · 物体</p>
+<p id="w-lopa"><b>lopa</b>　N　少隔　稀疏 · 分布对象</p>
+<p id="w-lopilu"><b>lopilu</b>　N　松动连　松动 · 结合部或物体</p>
+<p id="w-lopogi"><b>lopogi</b>　N　罕见物　稀有 · 类别或现象</p>
+<p id="w-losi"><b>losi</b>　N　弱固　软 · 材料</p>
+<p id="w-lotadu"><b>lotadu</b>　N　小宽度　窄 · 对象</p>
+<p id="w-lote"><b>lote</b>　N　小形　小 · 对象</p>
+<p id="w-lufu"><b>lufu</b>　N　连力　黏 · 对象</p>
+<p id="w-mafote"><b>mafote</b>　N　心藏色　害羞 · 感受者</p>
+<p id="w-masi"><b>masi</b>　N　心固　固执 · 人</p>
+<p id="w-mehu"><b>mehu</b>　N　平滑　平滑 · 表面</p>
+<p id="w-memete"><b>memete</b>　N　平如面　平坦 · 表面</p>
+<p id="w-mopedu"><b>mopedu</b>　e&gt;e&gt;e&gt;p　值远量　距离为 · 地点甲 → 地点乙 → 距离量</p>
+<p id="w-mopulo"><b>mopulo</b>　N　钱缺少　贫穷 · 人或群体</p>
+<p id="w-mosidu"><b>mosidu</b>　R　值重量　重量为 · 对象 → 量值</p>
+<p id="w-mota"><b>mota</b>　N　价上　昂贵 · 商品或服务</p>
+<p id="w-musate"><b>musate</b>　N　草原色　绿 · 对象</p>
+<p id="w-pafulo"><b>pafulo</b>　N　切力低　钝 · 边刃或尖端</p>
+<p id="w-pakufu"><b>pakufu</b>　N　切锐力　锋利 · 边刃或尖端</p>
+<p id="w-pepe"><b>pepe</b>　R　远距　远 · 对象甲 → 对象乙</p>
+<p id="w-pofote"><b>pofote</b>　N　日中色　黄 · 对象</p>
+<p id="w-potegi"><b>potegi</b>　N　视色类　颜色</p>
+<p id="w-pudu"><b>pudu</b>　R　坏比　更差 · 较差者 → 比较对象</p>
+<p id="w-pufele"><b>pufele</b>　R　失益给　有害于 · 条件或事物 → 受害者</p>
+<p id="w-pufoda"><b>pufoda</b>　N　不安全　危险 · 对象</p>
+<p id="w-pugi"><b>pugi</b>　N　坏性　坏 · 评价对象</p>
+<p id="w-pulefu"><b>pulefu</b>　N　厌出力　懒惰 · 人</p>
+<p id="w-puma"><b>puma</b>　N　坏心　残忍 · 人</p>
+<p id="w-pupote"><b>pupote</b>　N　无光色　黑 · 对象</p>
+<p id="w-puwo"><b>puwo</b>　N　无水　干燥 · 对象</p>
+<p id="w-sadi"><b>sadi</b>　N　初生　新鲜 · 对象</p>
+<p id="w-safe"><b>safe</b>　R　助益　有益于 · 条件或事物 → 受益者</p>
+<p id="w-salegi"><b>salegi</b>　N　初出物　新 · 对象</p>
+<p id="w-sifu"><b>sifu</b>　N　固力　硬 · 材料</p>
+<p id="w-site"><b>site</b>　N　土色　棕 · 对象</p>
+<p id="w-sudise"><b>sudise</b>　N　早生期　年轻 · 生物</p>
+<p id="w-sudogi"><b>sudogi</b>　N　前用物　旧 · 对象</p>
+<p id="w-taduta"><b>taduta</b>　N&gt;e&gt;p　高度强　很 · 可分程度的性质 → 对象</p>
+<p id="w-tafidu"><b>tafidu</b>　N&gt;R　上程度　更 · 可分程度的性质 → 前项 → 后项</p>
+<p id="w-tafigi"><b>tafigi</b>　N　高位物　高 · 对象</p>
+<p id="w-tafimo"><b>tafimo</b>　R　高位值　高度为 · 对象 → 高度量</p>
+<p id="w-tagase"><b>tagase</b>　N　快移时　快 · 运动物或过程</p>
+<p id="w-tahi"><b>tahi</b>　N　快知　机灵 · 人或动物</p>
+<p id="w-takumo"><b>takumo</b>　R　宽线值　宽度为 · 对象 → 宽度量</p>
+<p id="w-talemi"><b>talemi</b>　N　大出声　响亮 · 声音</p>
+<p id="w-talode"><b>talode</b>　N　最下部　底部</p>
+<p id="w-tamole"><b>tamole</b>　N　多钱给　慷慨 · 人</p>
+<p id="w-tapadu"><b>tapadu</b>　N　厚片量　厚 · 受测物</p>
+<p id="w-tate"><b>tate</b>　N　大形　大 · 对象</p>
+<p id="w-tatohe"><b>tatohe</b>　N　多近合　稠密 · 分布对象</p>
+<p id="w-tebi"><b>tebi</b>　N　形圆　圆的 · 对象</p>
+<p id="w-tefate"><b>tefate</b>　N　灰烟色　灰色 · 物体</p>
+<p id="w-tekugi"><b>tekugi</b>　N　形线样　形状</p>
+<p id="w-teloku"><b>teloku</b>　N　形细线　线状物</p>
+<p id="w-telopa"><b>telopa</b>　N　面薄片　薄 · 对象</p>
+<p id="w-tepu"><b>tepu</b>　N　面污　脏 · 对象</p>
+<p id="w-tepupu"><b>tepupu</b>　N　面无污　清洁 · 对象</p>
+<p id="w-teso"><b>teso</b>　N　面异　粗糙 · 表面</p>
+<p id="w-tidagi"><b>tidagi</b>　N　单纯性　纯净 · 物质</p>
+<p id="w-tima"><b>tima</b>　N　独心　孤独 · 感受者</p>
+<p id="w-tome"><b>tome</b>　R　近同　相似 · 对象甲 → 对象乙</p>
+<p id="w-wimata"><b>wimata</b>　N　己心上　自豪 · 感受者</p>
+<p id="w-wogete"><b>wogete</b>　N　水天色　蓝 · 对象</p>
+<p id="w-wowo"><b>wowo</b>　N　湿水　湿 · 对象</p>
+<h2>感受、生命与健康</h2><p id="w-bugipu"><b>bugipu</b>　N　食物缺　饥饿 · 饥饿者</p>
+<p id="w-buta"><b>buta</b>　N　食满　饱 · 进食者</p>
+<p id="w-detago"><b>detago</b>　N　身上热　发烧 · 发热者</p>
+<p id="w-deto"><b>deto</b>　N　卧在　躺着 · 身体主体</p>
+<p id="w-didefe"><b>didefe</b>　N　生身好　健康 · 生物</p>
+<p id="w-dilise"><b>dilise</b>　N　命止时　死亡 · 生物</p>
+<p id="w-dipi"><b>dipi</b>　N　活行　活着 · 生物</p>
+<p id="w-dipose"><b>dipose</b>　N　生日期　生日</p>
+<p id="w-disa"><b>disa</b>　N　命始　出生 · 新生者</p>
+<p id="w-famile"><b>famile</b>　N　气声出　咳嗽 · 咳嗽者</p>
+<p id="w-fopupu"><b>fopupu</b>　N　护无危　安全 · 对象</p>
+<p id="w-fulo"><b>fulo</b>　N　力少　疲累 · 疲劳者</p>
+<p id="w-gehi"><b>gehi</b>　N　夜思　做梦 · 梦者</p>
+<p id="w-geyo"><b>geyo</b>　N　夜休　睡觉 · 睡者</p>
+<p id="w-goma"><b>goma</b>　N　火心　生气 · 感受者</p>
+<p id="w-haki"><b>haki</b>　R　感入　感受到 · 经历者 → 感受对象</p>
+<p id="w-hilo"><b>hilo</b>　N　知少　愚笨</p>
+<p id="w-hipufi"><b>hipufi</b>　N　知失序　失去理智 · 经历者</p>
+<p id="w-hiti"><b>hiti</b>　N　思点　主意</p>
+<p id="w-lema"><b>lema</b>　R　放怨　原谅 · 原谅者 → 被原谅者</p>
+<p id="w-lomili"><b>lomili</b>　N　低声静　安静</p>
+<p id="w-madugo"><b>madugo</b>　N　心比火　嫉妒 · 感受者</p>
+<p id="w-mafe"><b>mafe</b>　N　心乐　开心 · 感受者</p>
+<p id="w-mahi"><b>mahi</b>　R　心思　思考 · 思考者 → 话题</p>
+<p id="w-makeki"><b>makeki</b>　R　忧将来　担心 · 主体 → 所忧对象</p>
+<p id="w-malo"><b>malo</b>　N　愿落　失望 · 感受者</p>
+<p id="w-mapu"><b>mapu</b>　N　心坏　悲伤 · 感受者</p>
+<p id="w-muwa"><b>muwa</b>　N　植场　农场</p>
+<p id="w-posapi"><b>posapi</b>　N　眼开态　醒着 · 清醒者</p>
+<p id="w-pudi"><b>pudi</b>　N　病生　生病 · 患病者</p>
+<p id="w-pufema"><b>pufema</b>　R　不喜心　讨厌 · 体验者 → 厌恶对象</p>
+<p id="w-puha"><b>puha</b>　N　伤感　感到身体疼痛</p>
+<p id="w-pukide"><b>pukide</b>　N　病入身　感染 · 生物体</p>
+<p id="w-pulede"><b>pulede</b>　R　病传身　传染 · 传染源 → 被传染者</p>
+<p id="w-pumaha"><b>pumaha</b>　R　危心感　害怕 · 体验者 → 畏惧对象</p>
+<p id="w-putuhi"><b>putuhi</b>　R　无记忆　忘记 · 遗忘者 → 内容</p>
+<p id="w-telofe"><b>telofe</b>　N　面小乐　微笑 · 表情发出者</p>
+<p id="w-tudo"><b>tudo</b>　R　记有　记得 · 记忆者 → 内容</p>
+<p id="w-wopu"><b>wopu</b>　N　水缺　口渴 · 口渴者</p>
+<h2>活动与姿态</h2><p id="w-bebe"><b>bebe</b>　N　劳作　工作 · 工作者</p>
+<p id="w-beya"><b>beya</b>　R　修具　维修 · 维修者 → 待修物</p>
+<p id="w-delofi"><b>delofi</b>　N　身低位　坐着 · 坐者</p>
+<p id="w-dibe"><b>dibe</b>　R　健修　治疗 · 治疗者 → 患者</p>
+<p id="w-femi"><b>femi</b>　N　乐声　笑 · 发笑者</p>
+<p id="w-hegapi"><b>hegapi</b>　N　两足行　步行 · 行走者</p>
+<p id="w-kude"><b>kude</b>　N　直身　站立 · 站立者</p>
+<p id="w-mifepi"><b>mifepi</b>　N　声乐行　唱歌 · 歌唱者</p>
+<p id="w-mokibi"><b>mokibi</b>　R　借入回　借入 · 借入者 → 借入物</p>
+<p id="w-mube"><b>mube</b>　R　植造　栽培 · 栽培者 → 植物</p>
+<p id="w-pumami"><b>pumami</b>　N　坏心声　哭 · 哭者</p>
+<p id="w-siki"><b>siki</b>　R　土取　挖 · 挖掘者 → 地面或材料</p>
+<p id="w-tagapi"><b>tagapi</b>　N　快足行　跑 · 跑者</p>
+<p id="w-wopi"><b>wopi</b>　N　水行　游泳 · 游泳者</p>
+<p id="w-yobe"><b>yobe</b>　R　屋造　建造 · 建造者 → 所建对象</p>
+<h2>感知、认知与态度</h2><p id="w-bado"><b>bado</b>　R　需有　需要，未必已经拥有 · 需要者 → 所需对象</p>
+<p id="w-bose"><b>bose</b>　R　待时　等待 · 等候者 → 所等对象</p>
+<p id="w-bugu"><b>bugu</b>　R　味得　尝出，辨得味道 · 品尝者 → 感知到的味道</p>
+<p id="w-bupi"><b>bupi</b>　R　味行　品尝，主动尝试 · 品尝者 → 食物或样品</p>
+<p id="w-fagu"><b>fagu</b>　R　嗅得　闻到，嗅觉感知成立 · 感知者 → 气味来源</p>
+<p id="w-fapi"><b>fapi</b>　R　嗅行　主动嗅闻 · 嗅闻者 → 对象</p>
+<p id="w-feha"><b>feha</b>　R　好感　喜欢 · 喜欢者 → 对象</p>
+<p id="w-fudo"><b>fudo</b>　e&gt;p&gt;p　能有　有能力 · 能力主体 → 能实现的命题</p>
+<p id="w-guhima"><b>guhima</b>　R　得知意　理解 · 理解者 → 内容</p>
+<p id="w-gupo"><b>gupo</b>　R　曾见　认识 · 认识者 → 人</p>
+<p id="w-hido"><b>hido</b>　e&gt;p&gt;p　知有　知道 · 知情者 → 所知命题</p>
+<p id="w-hiki"><b>hiki</b>　R　学入　学习 · 学习者 → 内容</p>
+<p id="w-maba"><b>maba</b>　R　心求　想要，目标可以不存在 · 意愿者 → 目标</p>
+<p id="w-mafehi"><b>mafehi</b>　e&gt;p&gt;p　心真知　相信 · 相信者 → 所信命题</p>
+<p id="w-maluhi"><b>maluhi</b>　R　心依信　信赖 · 信赖者 → 依靠的人或系统</p>
+<p id="w-mamafe"><b>mamafe</b>　e&gt;p&gt;p　心愿许　愿意 · 意愿主体 → 愿望内容</p>
+<p id="w-mamelu"><b>mamelu</b>　R　心相连　爱 · 爱者 → 所爱对象</p>
+<p id="w-masu"><b>masu</b>　e&gt;p&gt;p　意前　打算 · 计划者 → 计划内容</p>
+<p id="w-migu"><b>migu</b>　R　听得　听见，声音已被感知 · 感知者 → 所听见的声音或声源</p>
+<p id="w-mipi"><b>mipi</b>　R　听行　听，主动聆听 · 聆听者 → 声音或声源</p>
+<p id="w-pitifi"><b>pitifi</b>　e&gt;p&gt;p　试一次　尝试 · 尝试者 → 拟实现命题</p>
+<p id="w-pogu"><b>pogu</b>　R　视得　看见，视觉感知成立 · 感知者 → 所见物</p>
+<p id="w-popi"><b>popi</b>　R　视行　看向，主动注视 · 观察者 → 目标</p>
+<p id="w-sofeto"><b>sofeto</b>　p&gt;p　或真近　疑似 · 命题</p>
+<p id="w-soma"><b>soma</b>　e&gt;p&gt;p　希愿　希望 · 希望者 → 期望内容</p>
+<p id="w-suhi"><b>suhi</b>　e&gt;p&gt;p　预思　预期 · 预期者 → 预期内容</p>
+<h2>运动、路径与位置</h2><p id="w-bibi"><b>bibi</b>　R　环绕　围绕 · 围绕者 → 中心物</p>
+<p id="w-bufami"><b>bufami</b>　N　口风声　吹口哨 · 吹哨者</p>
+<p id="w-busole"><b>busole</b>　N　食反出　呕吐 · 经历者</p>
+<p id="w-debipi"><b>debipi</b>　N　身复动　颤抖 · 经历者</p>
+<p id="w-dotaga"><b>dotaga</b>　R　手上爬　攀爬 · 攀爬者 → 所攀物</p>
+<p id="w-dowafi"><b>dowafi</b>　R　占场位　位于 · 对象或实例 → 地点</p>
+<p id="w-fabusa"><b>fabusa</b>　N　气口开　打呵欠 · 经历者</p>
+<p id="w-fagole"><b>fagole</b>　N　鼻急出　打喷嚏 · 经历者</p>
+<p id="w-fali"><b>fali</b>　N　气阻　呼吸受阻 · 经历者</p>
+<p id="w-foti"><b>foti</b>　N　中点　中心</p>
+<p id="w-fowa"><b>fowa</b>　R　内处　在里面 · 定位物 → 容纳物</p>
+<p id="w-gafuta"><b>gafuta</b>　N　足力上　跳跃 · 跳跃者</p>
+<p id="w-gahoku"><b>gahoku</b>　N　向标线　方向</p>
+<p id="w-gakiga"><b>gakiga</b>　N　路到达　到达 · 到达者</p>
+<p id="w-gale"><b>gale</b>　R　走出　离开 · 移动者 → 来源地</p>
+<p id="w-galibi"><b>galibi</b>　N　脚止倒　绊倒 · 经历者</p>
+<p id="w-galoko"><b>galoko</b>　N　向下方　朝下</p>
+<p id="w-gapi"><b>gapi</b>　e&gt;e&gt;e&gt;p　移行　移动 · 使动者 → 移动物 → 目标地</p>
+<p id="w-gawa"><b>gawa</b>　R　向场　前往 · 移动者 → 目标地点</p>
+<p id="w-gipa"><b>gipa</b>　N　物片　一块</p>
+<p id="w-gitebo"><b>gitebo</b>　N　物外层　表面</p>
+<p id="w-hatami"><b>hatami</b>　N　呼强声　尖叫 · 发声者</p>
+<p id="w-huga"><b>huga</b>　N　滑移　滑动 · 滑动物</p>
+<p id="w-kedete"><b>kedete</b>　N　背身面　背面</p>
+<p id="w-kefi"><b>kefi</b>　R　后位　在后方 · 定位物 → 参照物</p>
+<p id="w-kiwa"><b>kiwa</b>　R　入处　进入 · 移动者 → 目标区域</p>
+<p id="w-kukefi"><b>kukefi</b>　R　边后位　在右侧 · 定位物 → 参照物</p>
+<p id="w-kusufi"><b>kusufi</b>　R　边前位　在左侧 · 定位物 → 参照物</p>
+<p id="w-liku"><b>liku</b>　N　界线　界线</p>
+<p id="w-liti"><b>liti</b>　N　末点　末端</p>
+<p id="w-lofi"><b>lofi</b>　R　下位　在下方 · 定位物 → 参照物</p>
+<p id="w-loga"><b>loga</b>　N　小路　小径</p>
+<p id="w-lolo"><b>lolo</b>　N　落下　坠落 · 坠落物</p>
+<p id="w-lugagi"><b>lugagi</b>　R　对向物　朝向 · 定向物 → 目标</p>
+<p id="w-milola"><b>milola</b>　N　声小言　低声说话 · 说者</p>
+<p id="w-pafofi"><b>pafofi</b>　e&gt;e&gt;e&gt;p　间中位　在两者之间 · 定位物 → 端点甲 → 端点乙</p>
+<p id="w-pega"><b>pega</b>　N　远走　旅行 · 旅行者</p>
+<p id="w-peki"><b>peki</b>　R　客到　访问 · 访问者 → 到访地点</p>
+<p id="w-sakiwa"><b>sakiwa</b>　R　原来处　来自 · 对象 → 来源地</p>
+<p id="w-siga"><b>siga</b>　N　土爬　爬行 · 爬行者</p>
+<p id="w-sogapi"><b>sogapi</b>　N　异路行　漫游 · 漫游者</p>
+<p id="w-sufi"><b>sufi</b>　R　前位　在前方 · 定位物 → 参照物</p>
+<p id="w-tafi"><b>tafi</b>　R　上位　在上方 · 定位物 → 参照物</p>
+<p id="w-taga"><b>taga</b>　N　上向　朝上</p>
+<p id="w-tagepi"><b>tagepi</b>　N　上空行　飞行 · 飞行者</p>
+<p id="w-talide"><b>talide</b>　N　上端部　顶部</p>
+<p id="w-teto"><b>teto</b>　R　面在　在表面上 · 物体 → 承载物</p>
+<p id="w-toki"><b>toki</b>　R　近入　向目标靠来 · 移动者 → 目标地点</p>
+<p id="w-tope"><b>tope</b>　R　近距　近 · 对象甲 → 对象乙</p>
+<p id="w-wagete"><b>wagete</b>　R　处空外　在外面 · 定位物 → 参照物</p>
+<p id="w-waku"><b>waku</b>　R　处侧　在一侧 · 物体 → 参照物</p>
+<p id="w-wata"><b>wata</b>　R　处顶　在顶上 · 物体 → 承载物</p>
+<p id="w-wopude"><b>wopude</b>　N　水没身　溺水 · 经历者</p>
+<p id="w-woteta"><b>woteta</b>　N　水表上　漂浮 · 漂浮物</p>
+<h2>身体</h2><p id="w-bude"><b>bude</b>　N　口身　嘴</p>
+<p id="w-buhude"><b>buhude</b>　N　食化身　胃</p>
+<p id="w-buku"><b>buku</b>　N　口边　嘴唇</p>
+<p id="w-bulo"><b>bulo</b>　N　口下　颌</p>
+<p id="w-bupa"><b>bupa</b>　N　味片　舌头</p>
+<p id="w-busi"><b>busi</b>　N　口固　牙</p>
+<p id="w-deda"><b>deda</b>　N　身全　身体</p>
+<p id="w-defede"><b>defede</b>　N　血净身　肝</p>
+<p id="w-defo"><b>defo</b>　N　身中　腰</p>
+<p id="w-defofo"><b>defofo</b>　N　体内容　腹部</p>
+<p id="w-deke"><b>deke</b>　N　身后　背部</p>
+<p id="w-dekiku"><b>dekiku</b>　N　血入线　静脉</p>
+<p id="w-deleku"><b>deleku</b>　N　血出线　动脉</p>
+<p id="w-delewo"><b>delewo</b>　N　身出水　汗液</p>
+<p id="w-depabu"><b>depabu</b>　N　身破口　伤口</p>
+<p id="w-depifu"><b>depifu</b>　N　血动力　心脏</p>
+<p id="w-desude"><b>desude</b>　N　身前部　胸部</p>
+<p id="w-detaku"><b>detaku</b>　N　身上侧　肩部</p>
+<p id="w-detasa"><b>detasa</b>　N　身上首　头</p>
+<p id="w-detebo"><b>detebo</b>　N　身外层　皮肤</p>
+<p id="w-diwo"><b>diwo</b>　N　生液　血液</p>
+<p id="w-diwoku"><b>diwoku</b>　N　生液线　血管</p>
+<p id="w-dobo"><b>dobo</b>　N　手长　手臂</p>
+<p id="w-dofohu"><b>dofohu</b>　N　手中转　肘部</p>
+<p id="w-dohode"><b>dohode</b>　N　手指身　手</p>
+<p id="w-dohu"><b>dohu</b>　N　手转　手腕</p>
+<p id="w-doliku"><b>doliku</b>　N　手末条　手指</p>
+<p id="w-dotali"><b>dotali</b>　N　手大末　拇指</p>
+<p id="w-dote"><b>dote</b>　N　手面　手掌</p>
+<p id="w-fade"><b>fade</b>　N　嗅身　鼻子</p>
+<p id="w-gabo"><b>gabo</b>　N　足长　腿</p>
+<p id="w-gadehu"><b>gadehu</b>　N　足身转　踝部</p>
+<p id="w-gahude"><b>gahude</b>　N　腿转部　膝盖</p>
+<p id="w-galiku"><b>galiku</b>　N　足末条　脚趾</p>
+<p id="w-galode"><b>galode</b>　N　足下部　脚</p>
+<p id="w-gamibu"><b>gamibu</b>　N　通声口　喉咙</p>
+<p id="w-gasalu"><b>gasalu</b>　N　腿根连　髋部</p>
+<p id="w-hafade"><b>hafade</b>　N　呼吸身　肺</p>
+<p id="w-hikude"><b>hikude</b>　N　知线身　神经</p>
+<p id="w-kate"><b>kate</b>　N　兽外　兽毛皮</p>
+<p id="w-keku"><b>keku</b>　N　背线　脊柱</p>
+<p id="w-kulide"><b>kulide</b>　N　支末身　指趾</p>
+<p id="w-kutede"><b>kutede</b>　N　侧面肉　脸颊</p>
+<p id="w-mide"><b>mide</b>　N　听身　耳朵</p>
+<p id="w-pifude"><b>pifude</b>　N　动力身　肌肉</p>
+<p id="w-pode"><b>pode</b>　N　视身　眼睛</p>
+<p id="w-powo"><b>powo</b>　N　视水　泪液</p>
+<p id="w-sideku"><b>sideku</b>　N　硬骨架　骨</p>
+<p id="w-tahide"><b>tahide</b>　N　头思身　大脑</p>
+<p id="w-talu"><b>talu</b>　N　头连　颈部</p>
+<p id="w-tede"><b>tede</b>　N　面身　脸</p>
+<p id="w-wopade"><b>wopade</b>　N　水分身　肾脏</p>
+<h2>时间与周期</h2><p id="w-bibose"><b>bibose</b>　N　月长时　月</p>
+<p id="w-boseda"><b>boseda</b>　N　久时全　持续很久 · 实例</p>
+<p id="w-gese"><b>gese</b>　N　夜时　夜晚</p>
+<p id="w-gopose"><b>gopose</b>　N　热日季　夏季</p>
+<p id="w-kise"><b>kise</b>　N　收季　秋季</p>
+<p id="w-kupobi"><b>kupobi</b>　N　7日轮　周</p>
+<p id="w-lipo"><b>lipo</b>　N　末光　傍晚</p>
+<p id="w-lose"><b>lose</b>　N　冰季　冬季</p>
+<p id="w-lotose"><b>lotose</b>　N　短暂时　持续很短 · 实例</p>
+<p id="w-pofoke"><b>pofoke</b>　N　日中后　下午</p>
+<p id="w-popo"><b>popo</b>　N　日光　白天</p>
+<p id="w-pota"><b>pota</b>　N　日高　正午</p>
+<p id="w-sadise"><b>sadise</b>　N　初生季　春季</p>
+<p id="w-sefose"><b>sefose</b>　N　时内段　时段</p>
+<p id="w-seloti"><b>seloti</b>　N　时小点　片刻</p>
+<p id="w-sepa"><b>sepa</b>　N　年分　季节</p>
+<p id="w-sepata"><b>sepata</b>　N　时分大　小时</p>
+<p id="w-sepotu"><b>sepotu</b>　N　时日记　日期</p>
+<p id="w-sihupo"><b>sihupo</b>　N　地转日　日</p>
+<p id="w-supo"><b>supo</b>　N　早光　早晨</p>
+<p id="w-tapobi"><b>tapobi</b>　N　大日环　年</p>
+<h2>动作与变化</h2><p id="w-bafepi"><b>bafepi</b>　R　寻乐行　玩 · 参与者 → 游戏</p>
+<p id="w-begumo"><b>begumo</b>　R　工得钱　挣得 · 获得者 → 所得报酬</p>
+<p id="w-bihu"><b>bihu</b>　N　复转　摇动 · 摇动物</p>
+<p id="w-bile"><b>bile</b>　R　倒出　倾倒 · 倾倒者 → 所倒物质</p>
+<p id="w-bipi"><b>bipi</b>　N　圆动　转动 · 旋转物</p>
+<p id="w-bufoki"><b>bufoki</b>　R　口内入　吞下 · 吞咽者 → 吞入物</p>
+<p id="w-deyupu"><b>deyupu</b>　R　身受坏　伤害 · 致害者 → 受害者</p>
+<p id="w-dofodo"><b>dofodo</b>　R　手内持　握持 · 握持者 → 所持物</p>
+<p id="w-dofu"><b>dofu</b>　R　手推　推 · 施力者 → 被推物</p>
+<p id="w-dogaki"><b>dogaki</b>　e&gt;e&gt;e&gt;p　手移来　带来 · 带来者 → 所带物 → 目标地</p>
+<p id="w-dohe"><b>dohe</b>　R　手合　拥抱 · 拥抱者 → 被抱者</p>
+<p id="w-dokido"><b>dokido</b>　R　拿入手　拿取 · 拿取者 → 物品</p>
+<p id="w-dolo"><b>dolo</b>　R　手下　按压 · 施力者 → 被按物</p>
+<p id="w-dosi"><b>dosi</b>　R　手固　抓住 · 捕捉者 → 所抓对象</p>
+<p id="w-dota"><b>dota</b>　R　手上　举起 · 举起者 → 被举物</p>
+<p id="w-dotegi"><b>dotegi</b>　R　手擦物　擦 · 拭擦者 → 表面或物体</p>
+<p id="w-faki"><b>faki</b>　N　气入　呼吸 · 呼吸者</p>
+<p id="w-fode"><b>fode</b>　R　守身　保护 · 保护者 → 保护对象</p>
+<p id="w-fosawa"><b>fosawa</b>　R　守本场　保卫 · 防守者 → 防守对象</p>
+<p id="w-fufoti"><b>fufoti</b>　R　击中点　击中 · 命中者或物 → 目标</p>
+<p id="w-fugapu"><b>fugapu</b>　R　击向敌　攻击 · 攻击者 → 攻击目标</p>
+<p id="w-fugu"><b>fugu</b>　R　争得　获胜 · 获胜者 → 比赛</p>
+<p id="w-fule"><b>fule</b>　R　力出　打击 · 击打者 → 被打对象</p>
+<p id="w-fulufu"><b>fulufu</b>　N　力对力　搏斗 · 参战者</p>
+<p id="w-fupale"><b>fupale</b>　N　力散出　爆炸 · 爆炸物</p>
+<p id="w-gafofu"><b>gafofu</b>　R　向内压　挤压 · 施力者 → 被挤物</p>
+<p id="w-gafu"><b>gafu</b>　R　足击　踢 · 踢者 → 被踢物</p>
+<p id="w-gawido"><b>gawido</b>　R　向己拉　拉 · 施力者 → 被拉物</p>
+<p id="w-geki"><b>geki</b>　R　暗取　偷取 · 偷取者 → 被偷物</p>
+<p id="w-gifo"><b>gifo</b>　R　物守　保管 · 保管者 → 所管物</p>
+<p id="w-gilu"><b>gilu</b>　R　物触　接触 · 接触者 → 所触物</p>
+<p id="w-gobugo"><b>gobugo</b>　R　火食干　烘烤 · 烘烤者 → 受热食材</p>
+<p id="w-gohuwo"><b>gohuwo</b>　N　热变液　融化 · 融化物</p>
+<p id="w-gosa"><b>gosa</b>　N　火起　燃烧 · 燃烧物</p>
+<p id="w-gowopi"><b>gowopi</b>　N　热水动　沸腾 · 沸腾物</p>
+<p id="w-gudepa"><b>gudepa</b>　R　得身份　取得身份 · 主体 → 新身份或状态对象</p>
+<p id="w-gugi"><b>gugi</b>　R　得物　获得 · 获得者 → 所得物</p>
+<p id="w-hehu"><b>hehu</b>　R　合变　混合 · 混合者 → 材料总体</p>
+<p id="w-hufu"><b>hufu</b>　R　转力　扭转 · 操作者 → 被扭物</p>
+<p id="w-huso"><b>huso</b>　N　变异　变化 · 变化物</p>
+<p id="w-kaba"><b>kaba</b>　R　兽找　狩猎 · 猎取者 → 猎物目标</p>
+<p id="w-kegato"><b>kegato</b>　R　后追近　追逐 · 追逐者 → 追逐目标</p>
+<p id="w-kesapi"><b>kesapi</b>　R　后从行　跟随 · 跟随者 → 跟随对象</p>
+<p id="w-kigi"><b>kigi</b>　N&gt;e&gt;p　入性　变得 · 性质 → 经历者</p>
+<p id="w-kube"><b>kube</b>　R　线造　缝制 · 缝制者 → 所缝物</p>
+<p id="w-kuhebe"><b>kuhebe</b>　R　线群造　编织 · 编织者 → 织物</p>
+<p id="w-kuludo"><b>kuludo</b>　R　线系手　绑 · 捆绑者 → 被绑物</p>
+<p id="w-kutage"><b>kutage</b>　R　线悬空　挂 · 悬挂者 → 悬挂物</p>
+<p id="w-lagu"><b>lagu</b>　e&gt;e&gt;e&gt;p　言解　解释 · 解释者 → 说明内容 → 受众</p>
+<p id="w-legi"><b>legi</b>　e&gt;e&gt;e&gt;p　放物　放置 · 放置者 → 放置物 → 目标位置</p>
+<p id="w-lidi"><b>lidi</b>　R　止命　杀死 · 致死者 → 死亡者</p>
+<p id="w-lidiye"><b>lidiye</b>　N　止命人　凶手</p>
+<p id="w-lifu"><b>lifu</b>　R　止力　阻止 · 阻止者 → 拟发生事项</p>
+<p id="w-lopi"><b>lopi</b>　N　下行　下降 · 下降物</p>
+<p id="w-luhe"><b>luhe</b>　e&gt;e&gt;e&gt;p　连合　连接 · 连接者 → 端点甲 → 端点乙</p>
+<p id="w-lumogi"><b>lumogi</b>　e&gt;e&gt;e&gt;p　互换物　交换 · 交换者 → 对方 → 交出物</p>
+<p id="w-mebe"><b>mebe</b>　N&gt;N　同造　仿制 · 原型类别 → 物件</p>
+<p id="w-mepi"><b>mepi</b>　R　同行　模仿 · 模仿者 → 原型</p>
+<p id="w-modoye"><b>modoye</b>　R　钱用人　雇用 · 雇用者 → 受雇者</p>
+<p id="w-mole"><b>mole</b>　e&gt;e&gt;e&gt;p　钱给　支付 · 付款人 → 支付款项 → 收款人</p>
+<p id="w-molebi"><b>molebi</b>　e&gt;e&gt;e&gt;p　借出回　借出 · 出借者 → 出借物 → 借入者</p>
+<p id="w-mopu"><b>mopu</b>　e&gt;e&gt;e&gt;p　钱缺　欠 · 债务人 → 所欠物或金额 → 债权人</p>
+<p id="w-pagi"><b>pagi</b>　R　破物　打破 · 破坏者 → 被破物</p>
+<p id="w-pale"><b>pale</b>　R　分出　分开 · 分离者 → 待分整体或群体</p>
+<p id="w-pidogi"><b>pidogi</b>　R　行用物　做 · 行动者 → 所作用的对象</p>
+<p id="w-pipu"><b>pipu</b>　N　事错　差错</p>
+<p id="w-pito"><b>pito</b>　R　事临　发生在…身上 · 事态 → 涉及者</p>
+<p id="w-pitopi"><b>pitopi</b>　N　事现态　事态</p>
+<p id="w-pudiye"><b>pudiye</b>　R　危救人　救援 · 救援者 → 救援对象</p>
+<p id="w-pudo"><b>pudo</b>　R　失有　失去 · 丧失者 → 原有对象</p>
+<p id="w-puhu"><b>puhu</b>　R　坏变　损坏 · 致损者 → 物件</p>
+<p id="w-puki"><b>puki</b>　R　拒入　拒收 · 拒收者 → 被提供物</p>
+<p id="w-pulega"><b>pulega</b>　R　危出走　逃离 · 逃离者 → 来源地点</p>
+<p id="w-pusula"><b>pusula</b>　R　危先言　警告 · 警告者 → 受警告者</p>
+<p id="w-sabegi"><b>sabegi</b>　R　创造物　创建 · 创建者 → 被创立事物</p>
+<p id="w-sado"><b>sado</b>　R　开手　放开 · 放开者 → 原受控对象</p>
+<p id="w-sidoki"><b>sidoki</b>　R　地手取　拾取 · 拾取者 → 被拾物</p>
+<p id="w-sogu"><b>sogu</b>　R　选得　选中 · 选择者 → 所选项</p>
+<p id="w-some"><b>some</b>　e&gt;e&gt;e&gt;p　异同　比较 · 比较者 → 对象甲 → 对象乙</p>
+<p id="w-soti"><b>soti</b>　R　选定　决定 · 决策者 → 事项</p>
+<p id="w-subepi"><b>subepi</b>　R　前备事　准备 · 准备者 → 所准备的对象</p>
+<p id="w-subo"><b>subo</b>　R　前带　带领 · 带领者 → 被带领者</p>
+<p id="w-tagoga"><b>tagoga</b>　N　快急走　赶忙 · 行动者</p>
+<p id="w-tapi"><b>tapi</b>　N　上行　上升 · 上升物</p>
+<p id="w-tedeta"><b>tedeta</b>　R　衣身上　穿着 · 穿着者 → 衣物</p>
+<p id="w-telipo"><b>telipo</b>　R　面止光　遮盖 · 覆盖者 → 被覆盖物</p>
+<p id="w-tepigo"><b>tepigo</b>　R　面动热　摩擦 · 摩擦者 → 被摩擦物</p>
+<p id="w-tidu"><b>tidu</b>　R　点数　点数 · 计数者 → 待点对象总体</p>
+<p id="w-tuma"><b>tuma</b>　R　符意　表示、意指 · 表达式或符号 → 所表达的意义</p>
+<p id="w-wedo"><b>wedo</b>　R　机手　操控 · 操作者 → 受控物</p>
+<p id="w-wofe"><b>wofe</b>　R　水净　洗 · 洗涤者 → 被洗物</p>
+<p id="w-woga"><b>woga</b>　N　水走　流 · 流动物</p>
+<p id="w-wolopi"><b>wolopi</b>　N　水下动　潜入水中 · 潜入者</p>
+<p id="w-yobo"><b>yobo</b>　R　居留　居住 · 居住者 → 居住地</p>
+<h2>语言知识与文化</h2><p id="w-badila"><b>badila</b>　N　求神言　祈祷 · 祈祷者</p>
+<p id="w-bahi"><b>bahi</b>　R　寻知　研究 · 研究者 → 课题对象</p>
+<p id="w-bikumi"><b>bikumi</b>　N　弓线声　小提琴</p>
+<p id="w-bulemi"><b>bulemi</b>　N　口出声　说话 · 说者</p>
+<p id="w-defepi"><b>defepi</b>　N　身乐行　体育运动</p>
+<p id="w-domi"><b>domi</b>　N　键声　钢琴</p>
+<p id="w-duhi"><b>duhi</b>　N　数学　数学</p>
+<p id="w-fedipi"><b>fedipi</b>　N　乐活动　游戏</p>
+<p id="w-fufe"><b>fufe</b>　N　争胜　比赛</p>
+<p id="w-fumi"><b>fumi</b>　N　击声　鼓</p>
+<p id="w-gabi"><b>gabi</b>　N　足圆　足球</p>
+<p id="w-gediye"><b>gediye</b>　N　空灵人　仙子</p>
+<p id="w-gekumi"><b>gekumi</b>　N　空线声　长笛</p>
+<p id="w-gela"><b>gela</b>　N　闲话　闲谈 · 说者</p>
+<p id="w-getadi"><b>getadi</b>　N　天上灵　神祇</p>
+<p id="w-halapi"><b>halapi</b>　N　笑言事　笑话</p>
+<p id="w-hefewa"><b>hefewa</b>　N　群乐场　音乐会</p>
+<p id="w-hiko"><b>hiko</b>　N　知法　科学</p>
+<p id="w-hilu"><b>hilu</b>　N　知系　理论</p>
+<p id="w-hite"><b>hite</b>　R　思图　想象，对象可以虚构 · 想象者 → 想象内容</p>
+<p id="w-kemila"><b>kemila</b>　N　新闻言　新闻</p>
+<p id="w-kigu"><b>kigu</b>　R　收得　接收 · 接收者 → 所收物</p>
+<p id="w-kopuye"><b>kopuye</b>　R　法伤人　惩罚 · 惩罚者 → 受罚者</p>
+<p id="w-kufumi"><b>kufumi</b>　N　线弹声　吉他</p>
+<p id="w-lafofe"><b>lafofe</b>　e&gt;p&gt;p　述内真　故事中成立 · 叙事 → 内容</p>
+<p id="w-lahuma"><b>lahuma</b>　e&gt;e&gt;e&gt;p　言变心　说服 · 说服者 → 对方 → 行动内容</p>
+<p id="w-lasemi"><b>lasemi</b>　N　诗节声　诗</p>
+<p id="w-lelehi"><b>lelehi</b>　e&gt;e&gt;e&gt;p　给出信　发送 · 发送者 → 发送物 → 预定接收者</p>
+<p id="w-lufubi"><b>lufubi</b>　N　网击圆　网球</p>
+<p id="w-mala"><b>mala</b>　R　怨言　抱怨 · 抱怨者 → 所怨事项</p>
+<p id="w-mibeye"><b>mibeye</b>　N　声艺人　音乐家</p>
+<p id="w-midepi"><b>midepi</b>　N　声身动　跳舞 · 舞者</p>
+<p id="w-mifi"><b>mifi</b>　N　声序　旋律</p>
+<p id="w-mihe"><b>mihe</b>　N　声合　音乐</p>
+<p id="w-mituye"><b>mituye</b>　N　曲文人　诗人</p>
+<p id="w-mubi"><b>mubi</b>　N　木圆　板球</p>
+<p id="w-pogi"><b>pogi</b>　e&gt;e&gt;e&gt;p　显物　展示 · 展示者 → 展示物 → 受众</p>
+<p id="w-pohiti"><b>pohiti</b>　N　视思点　观点</p>
+<p id="w-poteyo"><b>poteyo</b>　N　光影室　电影院</p>
+<p id="w-pugedi"><b>pugedi</b>　N　坏天灵　恶魔</p>
+<p id="w-puhile"><b>puhile</b>　R　假信给　欺骗 · 欺骗者 → 欺骗对象</p>
+<p id="w-puho"><b>puho</b>　N　危标　警示标识</p>
+<p id="w-puhola"><b>puhola</b>　e&gt;e&gt;e&gt;p　罪指言　指控 · 指控者 → 被指控者 → 所指行为</p>
+<p id="w-pula"><b>pula</b>　N　假言　说谎 · 说者</p>
+<p id="w-puluma"><b>puluma</b>　R　不关注　忽视 · 主体 → 事项</p>
+<p id="w-sitebe"><b>sitebe</b>　N　固形造　雕像</p>
+<p id="w-sofu"><b>sofu</b>　N　奇力　魔法</p>
+<p id="w-sofuye"><b>sofuye</b>　N　奇力人　魔法师</p>
+<p id="w-sola"><b>sola</b>　e&gt;e&gt;e&gt;p　异言　争论 · 争论者 → 对方 → 议题</p>
+<p id="w-supila"><b>supila</b>　N　旧事言　故事</p>
+<p id="w-sutu"><b>sutu</b>　N　旧记　历史</p>
+<p id="w-tebe"><b>tebe</b>　N　色造　绘画 · 画者</p>
+<p id="w-tebegi"><b>tebegi</b>　R　画造物　画出某一题材，题材可虚构 · 画者 → 所画内容</p>
+<p id="w-tetu"><b>tetu</b>　N　色文　图像</p>
+<p id="w-tule"><b>tule</b>　N　文送　信件</p>
+<p id="w-wedupi"><b>wedupi</b>　R　机算行　计算 · 计算者 → 题项</p>
+<p id="w-welu"><b>welu</b>　N　机系　系统</p>
+<h2>物质</h2><p id="w-besigi"><b>besigi</b>　N　造材类　材料类别</p>
+<p id="w-betasi"><b>betasi</b>　N　锻强材　钢材</p>
+<p id="w-dewo"><b>dewo</b>　N　身油　脂肪</p>
+<p id="w-difa"><b>difa</b>　N　生气　氧气</p>
+<p id="w-fafusi"><b>fafusi</b>　N　吸力金　铁</p>
+<p id="w-fagi"><b>fagi</b>　N　气物　气体</p>
+<p id="w-fudu"><b>fudu</b>　N　能量　能量</p>
+<p id="w-fulosi"><b>fulosi</b>　N　弹软材　橡胶</p>
+<p id="w-gegosi"><b>gegosi</b>　N　黑火石　煤炭</p>
+<p id="w-geku"><b>geku</b>　N　空管　管</p>
+<p id="w-gofa"><b>gofa</b>　N　火气　烟</p>
+<p id="w-gogusi"><b>gogusi</b>　N　火成材　金属</p>
+<p id="w-gotesi"><b>gotesi</b>　N　火色金　铜</p>
+<p id="w-hesigo"><b>hesigo</b>　N　混铜黄　黄铜</p>
+<p id="w-husigi"><b>husigi</b>　N　变材类　化学物质</p>
+<p id="w-logosi"><b>logosi</b>　N　软熔金　锡</p>
+<p id="w-loteku"><b>loteku</b>　N　细毛线　毛发</p>
+<p id="w-luwosi"><b>luwosi</b>　N　黏湿土　黏土</p>
+<p id="w-mosi"><b>mosi</b>　N　珍金　金</p>
+<p id="w-mubesi"><b>mubesi</b>　N　树造材　木材</p>
+<p id="w-posigi"><b>posigi</b>　N　白金属　银</p>
+<p id="w-puhugi"><b>puhugi</b>　N　伤化物　毒物</p>
+<p id="w-siposi"><b>siposi</b>　N　硬光石　金刚石</p>
+<p id="w-sitepi"><b>sitepi</b>　N　固形态　固态物</p>
+<p id="w-sohu"><b>sohu</b>　N　酸化　酸，化学物质</p>
+<p id="w-tisi"><b>tisi</b>　N　单材　原子</p>
+<p id="w-wogofa"><b>wogofa</b>　N　水热气　蒸气</p>
+<p id="w-wogogi"><b>wogogi</b>　N　液火类　醇类</p>
+<p id="w-wohupi"><b>wohupi</b>　N　液流态　液态物质</p>
+<h2>交通与运输</h2><p id="w-bide"><b>bide</b>　N　轮部　轮子</p>
+<p id="w-biya"><b>biya</b>　N　轮具　车</p>
+<p id="w-bogaku"><b>bogaku</b>　N　长轨线　轨道</p>
+<p id="w-doga"><b>doga</b>　R　控车　驾驶 · 驾驶者 → 载具</p>
+<p id="w-fubiya"><b>fubiya</b>　N　力轮具　汽车</p>
+<p id="w-gaboga"><b>gaboga</b>　N　轨长车　火车</p>
+<p id="w-gatapi"><b>gatapi</b>　R　骑上行　骑乘 · 骑乘者 → 所骑对象</p>
+<p id="w-gawoya"><b>gawoya</b>　N　移水具　船</p>
+<p id="w-gaya"><b>gaya</b>　N　移具　载具</p>
+<p id="w-gegawa"><b>gegawa</b>　N　空车场　机场</p>
+<p id="w-getaya"><b>getaya</b>　N　空飞具　航空器</p>
+<p id="w-pifuwe"><b>pifuwe</b>　N　动力机　发动机</p>
+<h2>照护</h2><p id="w-dibugi"><b>dibugi</b>　N　健食物　药物</p>
+<p id="w-fodi"><b>fodi</b>　R　护生　照料 · 照料者 → 被照料者</p>
+<h2>用途、材料与职业</h2><p id="w-bepi"><b>bepi</b>　N&gt;e&gt;p　职行　以某活动为业 · 活动性质 → 从业者</p>
+<p id="w-tabesi"><b>tabesi</b>　N&gt;e&gt;p　主造材　主要材质 · 材料性质 → 制成品</p>
+<p id="w-tidogi"><b>tidogi</b>　N&gt;e&gt;p　定用物　指定用途 · 活动性质 → 器具或设施</p>
+<p id="w-tifo"><b>tifo</b>　N&gt;e&gt;p　定容　指定容纳 · 内容物性质 → 容器</p>
+<h2>社会</h2><p id="w-bemo"><b>bemo</b>　N　工钱　薪酬</p>
+<p id="w-beyuye"><b>beyuye</b>　N　工受人　雇员</p>
+<p id="w-dibayo"><b>dibayo</b>　N　健问室　诊室</p>
+<p id="w-difoye"><b>difoye</b>　N　健护人　护理人员</p>
+<p id="w-diko"><b>diko</b>　N　神法　宗教</p>
+<p id="w-dipugi"><b>dipugi</b>　N　生病类　疾病类别</p>
+<p id="w-fokoye"><b>fokoye</b>　N　守法人　警察</p>
+<p id="w-gaheti"><b>gaheti</b>　N　路交点　路口</p>
+<p id="w-gahipo"><b>gahipo</b>　N　路信光　交通信号灯</p>
+<p id="w-galiwa"><b>galiwa</b>　N　车停场　停车场</p>
+<p id="w-gugaye"><b>gugaye</b>　N　乘车人　乘客</p>
+<p id="w-hagi"><b>hagi</b>　N　礼物　礼物</p>
+<p id="w-hefupi"><b>hefupi</b>　N　群斗事　战役</p>
+<p id="w-heko"><b>heko</b>　N　群规　社会规则</p>
+<p id="w-hepayo"><b>hepayo</b>　N　群分室　公寓</p>
+<p id="w-hikoyo"><b>hikoyo</b>　N　学习室　教室</p>
+<p id="w-hise"><b>hise</b>　N　学段　一节课</p>
+<p id="w-kofohe"><b>kofohe</b>　N　法守群　警方</p>
+<p id="w-komo"><b>komo</b>　N　法钱　税款</p>
+<p id="w-kotu"><b>kotu</b>　N　法文　法律</p>
+<p id="w-lali"><b>lali</b>　N　话终　句子</p>
+<p id="w-lohiye"><b>lohiye</b>　N　小学人　学童</p>
+<p id="w-mafo"><b>mafo</b>　N　心守　谨慎 · 行动者</p>
+<p id="w-matepi"><b>matepi</b>　N　意外事　意外事故</p>
+<p id="w-moye"><b>moye</b>　N　雇人　雇主</p>
+<p id="w-pukopi"><b>pukopi</b>　N　违法事　罪行</p>
+<p id="w-puwoyo"><b>puwoyo</b>　N　废水室　厕所</p>
+<p id="w-suko"><b>suko</b>　N　旧法　传统</p>
+<p id="w-taye"><b>taye</b>　N　飞人　飞行员</p>
+<p id="w-toyowa"><b>toyowa</b>　N　暂居场　营地</p>
+<p id="w-toyoye"><b>toyoye</b>　N　近居人　邻居</p>
+<p id="w-tuwa"><b>tuwa</b>　N　书场　图书馆</p>
+<p id="w-wakofi"><b>wakofi</b>　N　庭法序　司法程序</p>
+<p id="w-wakohe"><b>wakohe</b>　N　国令群　政府</p>
+<p id="w-wapi"><b>wapi</b>　N　营行　经营 · 经营者</p>
+<p id="w-wayewa"><b>wayewa</b>　N　国人场　国家</p>
+<p id="w-yefi"><b>yefi</b>　N　人序　队列</p>
+<p id="w-yelu"><b>yelu</b>　N　人系　社会</p>
+<p id="w-yeta"><b>yeta</b>　N　人多　人群</p>
+<h2>制度</h2><p id="w-behe"><b>behe</b>　N　工群　公司</p>
+<p id="w-desaye"><b>desaye</b>　N　部首人　部长</p>
+<p id="w-diwa"><b>diwa</b>　N　神场　宗教场所</p>
+<p id="w-felegi"><b>felegi</b>　N　好给物　奖赏</p>
+<p id="w-foye"><b>foye</b>　N　囚人　囚犯</p>
+<p id="w-gubiho"><b>gubiho</b>　N　奖圆标　奖章</p>
+<p id="w-hefu"><b>hefu</b>　N　群斗　战争</p>
+<p id="w-hekola"><b>hekola</b>　N　群法议　议会</p>
+<p id="w-heso"><b>heso</b>　N　群选　选举</p>
+<p id="w-hetiko"><b>hetiko</b>　N　双定约　条约</p>
+<p id="w-hidiye"><b>hidiye</b>　N　信神人　神职人员</p>
+<p id="w-kosaye"><b>kosaye</b>　N　法助人　律师</p>
+<p id="w-liyeyo"><b>liyeyo</b>　N　闭人室　监狱</p>
+<p id="w-meko"><b>meko</b>　N　平法　公平正义</p>
+<p id="w-mopi"><b>mopi</b>　N　偷事　盗窃行为</p>
+<p id="w-moyo"><b>moyo</b>　N　钱室　银行</p>
+<p id="w-muyewa"><b>muyewa</b>　N　田人场　村庄</p>
+<p id="w-pupiko"><b>pupiko</b>　N　骗事法　欺诈行为</p>
+<p id="w-sowa"><b>sowa</b>　N　选国　共和国</p>
+<p id="w-tabi"><b>tabi</b>　N　王阴　女王</p>
+<p id="w-tafoyo"><b>tafoyo</b>　N　王家室　王宫</p>
+<p id="w-tahiwa"><b>tahiwa</b>　N　高学场　大学</p>
+<p id="w-tapo"><b>tapo</b>　N　王阳　国王</p>
+<p id="w-tawaye"><b>tawaye</b>　N　王国人　皇帝</p>
+<p id="w-wakoye"><b>wakoye</b>　N　庭法人　法官</p>
+<p id="w-wasawa"><b>wasawa</b>　N　国首场　首都</p>
+<p id="w-wasaye"><b>wasaye</b>　N　国首人　总统</p>
+<h2>日用物品</h2><p id="w-biliku"><b>biliku</b>　N　围界线　围栏</p>
+<p id="w-bimo"><b>bimo</b>　N　圆钱　硬币</p>
+<p id="w-bute"><b>bute</b>　N　口盖　口罩</p>
+<p id="w-dego"><b>dego</b>　N　身温　体温</p>
+<p id="w-delote"><b>delote</b>　N　卧软盖　毯子</p>
+<p id="w-doseya"><b>doseya</b>　N　手时具　手表</p>
+<p id="w-fumiya"><b>fumiya</b>　N　击声具　铃</p>
+<p id="w-gefumi"><b>gefumi</b>　N　天力声　雷声</p>
+<p id="w-gefupo"><b>gefupo</b>　N　天电光　闪电</p>
+<p id="w-hehote"><b>hehote</b>　N　群标布　旗</p>
+<p id="w-lobite"><b>lobite</b>　N　下围衣　裙子</p>
+<p id="w-lofowe"><b>lofowe</b>　N　冷容机　冰箱</p>
+<p id="w-mebuya"><b>mebuya</b>　N　平食具　盘子</p>
+<p id="w-posaya"><b>posaya</b>　N　光源具　灯</p>
+<p id="w-posetu"><b>posetu</b>　N　日期文　日历</p>
+<p id="w-saliya"><b>saliya</b>　N　开锁具　钥匙</p>
+<p id="w-sibesi"><b>sibesi</b>　N　土造块　砖</p>
+<p id="w-siku"><b>siku</b>　N　金线　金属丝</p>
+<p id="w-tadete"><b>tadete</b>　N　上身衣　衬衫</p>
+<p id="w-tasite"><b>tasite</b>　N　头硬盖　头盔</p>
+<p id="w-tebote"><b>tebote</b>　N　外层衣　外套</p>
+<p id="w-teheti"><b>teheti</b>　N　衣合点　衣扣</p>
+<p id="w-tepuya"><b>tepuya</b>　N　面假具　面具</p>
+<p id="w-tewowe"><b>tewowe</b>　N　衣洗机　洗衣机</p>
+<p id="w-toseyo"><b>toseyo</b>　N　临时室　帐篷</p>
+<p id="w-tufopa"><b>tufopa</b>　N　书内片　书页</p>
+<h2>工艺与技术</h2><p id="w-belosi"><b>belosi</b>　N　造软材　塑料</p>
+<p id="w-besuhi"><b>besuhi</b>　R　造前思　设计，指向计划中的对象 · 设计者 → 设计目标</p>
+<p id="w-boya"><b>boya</b>　N　长具　尺</p>
+<p id="w-fapa"><b>fapa</b>　N　风片　船帆</p>
+<p id="w-fohedu"><b>fohedu</b>　R　容积量　容积为 · 容器或空间 → 体积量</p>
+<p id="w-fubedu"><b>fubedu</b>　N　电作量　电能</p>
+<p id="w-fufo"><b>fufo</b>　N　电容　电池</p>
+<p id="w-fuhu"><b>fuhu</b>　N　电波　电磁波</p>
+<p id="w-fukipi"><b>fukipi</b>　R　电入行　充电 · 操作者 → 设备或电池</p>
+<p id="w-fukiya"><b>fukiya</b>　N　电入具　充电器</p>
+<p id="w-gebe"><b>gebe</b>　R　孔造　钻孔 · 钻孔者 → 基材</p>
+<p id="w-hepaya"><b>hepaya</b>　N　双切具　剪刀</p>
+<p id="w-hulu"><b>hulu</b>　N　转连　铰链</p>
+<p id="w-humiwe"><b>humiwe</b>　N　波听机　收音机</p>
+<p id="w-kuhuku"><b>kuhuku</b>　N　钉转线　螺钉</p>
+<p id="w-lemihu"><b>lemihu</b>　N　传声波　无线电广播</p>
+<p id="w-lopoya"><b>lopoya</b>　N　微视具　显微镜</p>
+<p id="w-lukuya"><b>lukuya</b>　N　连线具　缆线</p>
+<p id="w-mebi"><b>mebi</b>　R　同复　复制 · 复制者 → 原件</p>
+<p id="w-pagulo"><b>pagulo</b>　R　碎成小　磨碎 · 研磨者 → 原料</p>
+<p id="w-paku"><b>paku</b>　N　切边　刃</p>
+<p id="w-pegadu"><b>pegadu</b>　N　远路量　英里</p>
+<p id="w-pibafe"><b>pibafe</b>　N　试求真　实验</p>
+<p id="w-pokitu"><b>pokitu</b>　R　光取文　扫描 · 扫描者 → 扫描源</p>
+<p id="w-pomiwe"><b>pomiwe</b>　N　光声机　电视机</p>
+<p id="w-poteya"><b>poteya</b>　N　摄图具　相机</p>
+<p id="w-potute"><b>potute</b>　N　光记图　照片</p>
+<p id="w-sifuya"><b>sifuya</b>　N　重击具　锤子</p>
+<p id="w-sipate"><b>sipate</b>　R　硬切画　雕刻 · 雕刻者 → 被刻基材</p>
+<p id="w-siya"><b>siya</b>　N　土具　铲子</p>
+<p id="w-taya"><b>taya</b>　N　登具　梯子</p>
+<p id="w-teki"><b>teki</b>　R　图取　拍摄 · 拍摄者 → 实际取景对象</p>
+<p id="w-temebe"><b>temebe</b>　R　面平造　打磨 · 打磨者 → 工件</p>
+<p id="w-tumetu"><b>tumetu</b>　R　印同文　印刷 · 印刷者 → 原稿或内容</p>
+<p id="w-tupi"><b>tupi</b>　R　记事　记录 · 记录者 → 所记内容</p>
+<p id="w-woduya"><b>woduya</b>　N　液量具　升</p>
+<p id="w-wofuwe"><b>wofuwe</b>　N　水力机　泵</p>
+<p id="w-wokifo"><b>wokifo</b>　e&gt;e&gt;e&gt;p　液入内　注入 · 注入者 → 注入物 → 目标体</p>
+<h2>饮食与起居</h2><p id="w-boloya"><b>boloya</b>　N　长坐具　长凳</p>
+<p id="w-bukuya"><b>bukuya</b>　N　食刺具　餐叉</p>
+<p id="w-buwo"><b>buwo</b>　N　味液　调味汁</p>
+<p id="w-dewofe"><b>dewofe</b>　N　身水净　洗浴</p>
+<p id="w-dide"><b>dide</b>　N　乳脂　奶油</p>
+<p id="w-disiwo"><b>disiwo</b>　N　乳固油　黄油</p>
+<p id="w-dolefo"><b>dolefo</b>　N　拉出容　抽屉</p>
+<p id="w-famu"><b>famu</b>　N　烟草　烟草</p>
+<p id="w-febusi"><b>febusi</b>　N　甜食块　糖果</p>
+<p id="w-femubu"><b>femubu</b>　N　甜麦食　蛋糕</p>
+<p id="w-fewogi"><b>fewogi</b>　N　净洗物　肥皂</p>
+<p id="w-fobu"><b>fobu</b>　N　中餐　午餐</p>
+<p id="w-fotega"><b>fotega</b>　N　内布足　袜子</p>
+<p id="w-gabote"><b>gabote</b>　N　腿长衣　裤子</p>
+<p id="w-gate"><b>gate</b>　N　足衣　鞋</p>
+<p id="w-gofo"><b>gofo</b>　N　火容　炊锅</p>
+<p id="w-gosogu"><b>gosogu</b>　N　黄酸果　柠檬</p>
+<p id="w-gumawo"><b>gumawo</b>　N　果醉水　果酒</p>
+<p id="w-kugu"><b>kugu</b>　N　刺果　菠萝</p>
+<p id="w-libu"><b>libu</b>　N　末餐　晚餐</p>
+<p id="w-lipote"><b>lipote</b>　N　遮光布　窗帘</p>
+<p id="w-lofedi"><b>lofedi</b>　N　冷甜乳　冰淇淋</p>
+<p id="w-logogu"><b>logogu</b>　N　小红果　樱桃</p>
+<p id="w-mubigu"><b>mubigu</b>　N　橙圆果　柑橘</p>
+<p id="w-mububu"><b>mububu</b>　N　菜鲜食　蔬菜</p>
+<p id="w-mulopa"><b>mulopa</b>　N　麦细粉　面粉</p>
+<p id="w-pobiya"><b>pobiya</b>　N　视回具　镜子</p>
+<p id="w-poya"><b>poya</b>　N　视具　眼镜</p>
+<p id="w-sidi"><b>sidi</b>　N　固乳　奶酪</p>
+<p id="w-silote"><b>silote</b>　N　地软盖　地毯</p>
+<p id="w-sowo"><b>sowo</b>　N　酸液　醋</p>
+<p id="w-subu"><b>subu</b>　N　早餐　早餐</p>
+<p id="w-tedaya"><b>tedaya</b>　N　毛整具　梳子</p>
+<p id="w-tiwo"><b>tiwo</b>　N　粒酒　谷物酒</p>
+<p id="w-yatemu"><b>yatemu</b>　N　伞状植　蘑菇</p>
+<h2>信息与计算</h2><p id="w-betufo"><b>betufo</b>　R　备文存　备份 · 操作者 → 数据</p>
+<p id="w-bewetu"><b>bewetu</b>　R　造机码　编程 · 编写者 → 所写程序</p>
+<p id="w-dotuya"><b>dotuya</b>　N　用码具　应用程序</p>
+<p id="w-duhifo"><b>duhifo</b>　N　数信容　数据库</p>
+<p id="w-duhihe"><b>duhihe</b>　N　数信集　数据集</p>
+<p id="w-duko"><b>duko</b>　N　算法　算法</p>
+<p id="w-hidutu"><b>hidutu</b>　N　信数记　数据</p>
+<p id="w-higi"><b>higi</b>　N　信物　信息</p>
+<p id="w-higite"><b>higite</b>　N　思样形　模型</p>
+<p id="w-kotetu"><b>kotetu</b>　N　方图码　二维码</p>
+<p id="w-lutule"><b>lutule</b>　R　连文送　附加文件 · 发送者 → 附件</p>
+<p id="w-pifiko"><b>pifiko</b>　N　行序法　操作规程</p>
+<p id="w-potugu"><b>potugu</b>　R　读码得　读码 · 读取者 → 编码标识</p>
+<p id="w-tudefo"><b>tudefo</b>　N　文件容　文件夹</p>
+<p id="w-tufo"><b>tufo</b>　R　文存　保存 · 操作者 → 数字内容</p>
+<p id="w-tuhi"><b>tuhi</b>　R　码识　识别 · 系统或人 → 输入对象</p>
+<p id="w-tuhube"><b>tuhube</b>　R　文变造　编辑 · 编辑者 → 文本</p>
+<p id="w-tuke"><b>tuke</b>　R　文新　更新 · 操作者 → 数字内容或软件</p>
+<p id="w-tulepu"><b>tulepu</b>　R　文去无　删除 · 操作者 → 所删内容</p>
+<p id="w-tulu"><b>tulu</b>　N　码系　软件</p>
+<p id="w-tupigu"><b>tupigu</b>　R　码试验　测试 · 测试者 → 被测系统或程序</p>
+<p id="w-tuputi"><b>tuputi</b>　N　码错点　程序缺陷</p>
+<p id="w-tuteko"><b>tuteko</b>　N　文形规　文件格式</p>
+<p id="w-tutide"><b>tutide</b>　N　文单件　文件</p>
+<p id="w-webe"><b>webe</b>　R　机装　安装 · 操作者 → 软件</p>
+<p id="w-wetuko"><b>wetuko</b>　N　机文令　代码</p>
+<h2>智能与自动化</h2><p id="w-dewe"><b>dewe</b>　N　身机　机器人</p>
+<p id="w-giba"><b>giba</b>　N　样问　提示词</p>
+<p id="w-gido"><b>gido</b>　e&gt;e&gt;e&gt;p　样用　运行模型 · 操作者 → 模型 → 输入</p>
+<p id="w-gihibe"><b>gihibe</b>　e&gt;e&gt;e&gt;p　样学造　训练模型 · 训练者 → 模型 → 训练数据</p>
+<p id="w-gihigu"><b>gihigu</b>　N　样学得　学习模型</p>
+<p id="w-gilegi"><b>gilegi</b>　N　样出物　模型输出</p>
+<p id="w-lagi"><b>lagi</b>　N　言样　语言模型</p>
+<p id="w-talagi"><b>talagi</b>　N　大言样　大语言模型</p>
+<p id="w-wedibe"><b>wedibe</b>　R　机生造　生成 · 系统 → 生成物</p>
+<p id="w-wehi"><b>wehi</b>　N　机知　人工智能</p>
+<p id="w-wehilu"><b>wehilu</b>　N　机知系　人工智能系统</p>
+<p id="w-wehuhi"><b>wehuhi</b>　N　机变学　机器学习</p>
+<p id="w-wela"><b>wela</b>　N　机谈　聊天机器人</p>
+<p id="w-wepiwe"><b>wepiwe</b>　N　自行机　自动运行 · 系统</p>
+<p id="w-wesaye"><b>wesaye</b>　N　机助人　智能助手</p>
+<h2>设备与网络</h2><p id="w-baluhi"><b>baluhi</b>　R　寻网信　网络检索，不预设命中 · 使用者 → 检索目标</p>
+<p id="w-dalu"><b>dalu</b>　N　全网　互联网</p>
+<p id="w-doduwe"><b>doduwe</b>　N　携算机　笔记本电脑</p>
+<p id="w-dohoya"><b>dohoya</b>　N　手指具　鼠标</p>
+<p id="w-dolowe"><b>dolowe</b>　N　手小机　手机</p>
+<p id="w-filuwa"><b>filuwa</b>　N　位网场　网址</p>
+<p id="w-fuku"><b>fuku</b>　N　电线　电源线</p>
+<p id="w-gakilu"><b>gakilu</b>　R　访入网　访问网站 · 访问者 → 站点或资源</p>
+<p id="w-gelu"><b>gelu</b>　N　空网　无线网络</p>
+<p id="w-kimiya"><b>kimiya</b>　N　收声具　麦克风</p>
+<p id="w-lelupi"><b>lelupi</b>　N　脱网态　离线 · 用户或设备</p>
+<p id="w-lokihi"><b>lokihi</b>　R　下取信　下载 · 接收方 → 所取内容</p>
+<p id="w-lugefo"><b>lugefo</b>　N　网空存　云存储</p>
+<p id="w-luheku"><b>luheku</b>　N　网合线　网络</p>
+<p id="w-luhoga"><b>luhoga</b>　N　网指向　链接</p>
+<p id="w-luki"><b>luki</b>　R　网入　接入网络 · 用户或设备 → 网络</p>
+<p id="w-lupoya"><b>lupoya</b>　N　网看具　浏览器</p>
+<p id="w-lupu"><b>lupu</b>　R　网断　断开网络 · 用户或设备 → 网络</p>
+<p id="w-lutale"><b>lutale</b>　R　网上送　上传 · 发送方 → 所传内容</p>
+<p id="w-lute"><b>lute</b>　N　网面　网页</p>
+<p id="w-luwa"><b>luwa</b>　N　网场　网站</p>
+<p id="w-meluwa"><b>meluwa</b>　N　平网场　平台</p>
+<p id="w-miya"><b>miya</b>　N　听具　耳机</p>
+<p id="w-powe"><b>powe</b>　N　视机　摄像头</p>
+<p id="w-sawe"><b>sawe</b>　N　供机　服务器</p>
+<p id="w-tolupi"><b>tolupi</b>　N　在网态　在线 · 用户或设备</p>
+<p id="w-tudoya"><b>tudoya</b>　N　字键具　键盘</p>
+<p id="w-wepote"><b>wepote</b>　N　机光面　屏幕</p>
+<h2>账号与交流</h2><p id="w-dale"><b>dale</b>　R　公出　发布 · 发布者 → 所发内容</p>
+<p id="w-depatu"><b>depatu</b>　N　身份码　账号</p>
+<p id="w-doluye"><b>doluye</b>　N　用网人　用户</p>
+<p id="w-fehi"><b>fehi</b>　e&gt;e&gt;e&gt;p　答信　回复 · 回复者 → 回复内容 → 所回应的消息</p>
+<p id="w-femaho"><b>femaho</b>　R　好意标　点赞 · 操作者 → 对象</p>
+<p id="w-fohifo"><b>fohifo</b>　N　私信藏　隐私</p>
+<p id="w-fola"><b>fola</b>　N　私言　私信</p>
+<p id="w-fotu"><b>fotu</b>　N　密码　密码</p>
+<p id="w-fuhitu"><b>fuhitu</b>　N　电信文　电子邮件</p>
+<p id="w-gapo"><b>gapo</b>　R　跟看　关注 · 关注者 → 账号或频道</p>
+<p id="w-helegi"><b>helegi</b>　e&gt;e&gt;e&gt;p　共传物　分享 · 分享者 → 资源 → 接收方</p>
+<p id="w-helula"><b>helula</b>　N　会网言　线上会议</p>
+<p id="w-hifofi"><b>hifofi</b>　N　信箱位　邮箱地址</p>
+<p id="w-hila"><b>hila</b>　e&gt;e&gt;e&gt;p　评言　评论 · 评论者 → 评论内容 → 所评对象</p>
+<p id="w-hilepi"><b>hilepi</b>　R　信送行　发消息 · 发送者 → 收件方</p>
+<p id="w-himi"><b>himi</b>　N　信铃　通知</p>
+<p id="w-ligapo"><b>ligapo</b>　R　止跟看　取消关注 · 关注者 → 账号或频道</p>
+<p id="w-lipolu"><b>lipolu</b>　R　止视连　屏蔽 · 操作者 → 来源或对象</p>
+<p id="w-ludatu"><b>ludatu</b>　N　网公文　帖子</p>
+<p id="w-lufe"><b>lufe</b>　N　网乐　网络游戏</p>
+<p id="w-luhise"><b>luhise</b>　N　网学时　网课</p>
+<p id="w-lula"><b>lula</b>　R　网言　网聊 · 交谈者 → 对方</p>
+<p id="w-lumowa"><b>lumowa</b>　N　网卖场　网店</p>
+<p id="w-luyehe"><b>luyehe</b>　N　网人群　群组</p>
+<p id="w-mate"><b>mate</b>　N　情图　表情图</p>
+<p id="w-mitu"><b>mitu</b>　N　声记　录音</p>
+<p id="w-pela"><b>pela</b>　R　远话　通话 · 通话者 → 对方</p>
+<p id="w-pite"><b>pite</b>　N　动图　视频</p>
+<p id="w-tatu"><b>tatu</b>　R　登名　注册 · 注册者 → 账号</p>
+<p id="w-tolete"><b>tolete</b>　N　现传图　直播</p>
+<p id="w-tugufe"><b>tugufe</b>　N　码验真　验证码</p>
+<p id="w-tuki"><b>tuki</b>　R　名入　登录 · 使用者 → 账号</p>
+<p id="w-tuleli"><b>tuleli</b>　R　名出止　退出登录 · 使用者 → 账号</p>
+<p id="w-tusate"><b>tusate</b>　N　名首图　头像</p>
+<p id="w-yetuho"><b>yetuho</b>　N　人名号　用户名</p>
+<h2>出行与消费</h2><p id="w-begiwa"><b>begiwa</b>　N　造物场　工厂</p>
+<p id="w-behela"><b>behela</b>　N　工会言　工作会议</p>
+<p id="w-bele"><b>bele</b>　N　造出　生产</p>
+<p id="w-bepo"><b>bepo</b>　N　工日　工作日</p>
+<p id="w-betuyo"><b>betuyo</b>　N　工文室　办公室</p>
+<p id="w-bewa"><b>bewa</b>　N　工场　工作场所</p>
+<p id="w-femo"><b>femo</b>　N　净钱　利润</p>
+<p id="w-gafuga"><b>gafuga</b>　N　足力车　自行车</p>
+<p id="w-gahehu"><b>gahehu</b>　N　车群流　车流</p>
+<p id="w-gakiwa"><b>gakiwa</b>　N　车入场　车站</p>
+<p id="w-gamodo"><b>gamodo</b>　N　车价用　出租车</p>
+<p id="w-gatali"><b>gatali</b>　N　车多阻　堵车</p>
+<p id="w-gayo"><b>gayo</b>　N　旅室　旅馆</p>
+<p id="w-gobuyo"><b>gobuyo</b>　N　火食室　厨房</p>
+<p id="w-heluga"><b>heluga</b>　N　群载车　公交车</p>
+<p id="w-kimo"><b>kimo</b>　N　入钱　收入</p>
+<p id="w-kotitu"><b>kotitu</b>　N　约定文　合同</p>
+<p id="w-lebute"><b>lebute</b>　N　送餐外　外卖</p>
+<p id="w-lefo"><b>lefo</b>　N　送包　包裹</p>
+<p id="w-lekiwa"><b>lekiwa</b>　e&gt;e&gt;e&gt;p　送到场　送达 · 递送者 → 所送物 → 接收方</p>
+<p id="w-leye"><b>leye</b>　N　送人　配送员</p>
+<p id="w-libe"><b>libe</b>　N　停工　休息</p>
+<p id="w-lumo"><b>lumo</b>　R　网买　网购 · 买方 → 商品</p>
+<p id="w-mobi"><b>mobi</b>　e&gt;e&gt;e&gt;p　钱回　退款 · 退款方 → 退回款项 → 收款方</p>
+<p id="w-modogi"><b>modogi</b>　N　卖用物　商品</p>
+<p id="w-modomo"><b>modomo</b>　N　租用钱　租金</p>
+<p id="w-modopa"><b>modopa</b>　N　钱用片　支付卡</p>
+<p id="w-modose"><b>modose</b>　R　钱用时　租用 · 租用人 → 租用物</p>
+<p id="w-mofiti"><b>mofiti</b>　N　钱列单　账单</p>
+<p id="w-mofo"><b>mofo</b>　R　钱存　存钱 · 储蓄者 → 所存款项</p>
+<p id="w-mokitu"><b>mokitu</b>　N　钱收文　收据</p>
+<p id="w-mowa"><b>mowa</b>　N　卖场　商店</p>
+<p id="w-pitu"><b>pitu</b>　N　行票　票</p>
+<p id="w-pufoko"><b>pufoko</b>　N　危保约　保险</p>
+<p id="w-seko"><b>seko</b>　N　时约　预约</p>
+<p id="w-siloga"><b>siloga</b>　N　地下车　地铁</p>
+<p id="w-timotu"><b>timotu</b>　N　定买文　订单</p>
+<p id="w-yofobe"><b>yofobe</b>　N　室内工　居家办公</p>
+<p id="w-yopo"><b>yopo</b>　N　休日　假日</p>
+<h2>群体与分配</h2><p id="w-dutihe"><b>dutihe</b>　N&gt;e&gt;Q　数定群　取满足数量要求的子集 · 成员性质 → 集合大小</p>
+<p id="w-heda"><b>heda</b>　N&gt;N　群每　全体成员都符合所给性质</p>
+<p id="w-taheso"><b>taheso</b>　N&gt;Q　多群选　取至少有两个成员的子集</p>
+<h2>抽象关系</h2><p id="w-balufu"><b>balufu</b>　R　需依力　依赖 · 依赖方 → 所依条件、资源或对象</p>
+<p id="w-bedohu"><b>bedohu</b>　R　作用变　影响 · 影响源 → 受影响者</p>
+<p id="w-domelu"><b>domelu</b>　R　有相连　有关 · 对象甲 → 对象乙</p>
+<p id="w-hefoye"><b>hefoye</b>　R　群中人　是成员 · 成员 → 团体或组织</p>
+<p id="w-hoye"><b>hoye</b>　R　代人　代表 · 代表者 → 所代表的人或团体</p>
+<p id="w-lataga"><b>lataga</b>　R　话主向　关于 · 作品、话语或议论 → 话题</p>
+<p id="w-lume"><b>lume</b>　R　对同　对应 · 待配项 → 对应项</p></div>
+</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
+<script>(function(module){'use strict';
+const tool="lex";
+const examples={"yu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","migu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","wi":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","leki":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","tule":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","mifepi":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","bafe":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","hido":"<a class=\"example\" href=\"read.html?text=wi%20hido%20na%20yu%20mifepi\"><code>wi hido na yu mifepi</code><small>我知道你唱歌。</small></a>","geka":"<a class=\"example\" href=\"read.html?text=geka%20mifepi\"><code>geka mifepi</code><small>有鸟在唱歌。</small></a>","dagi":"<a class=\"example\" href=\"read.html?text=na%20geka%20dagi%20ni%20mifepi\"><code>na geka dagi ni mifepi</code><small>每只鸟都唱歌。</small></a>","gado":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuhe%20u%20doti\"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","tuhe":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuhe%20u%20doti\"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","doti":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuhe%20u%20doti\"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","lehiye":"<a class=\"example\" href=\"read.html?text=na%20lehiye%20dagi%20ni%20gado%20na%20tuhe%20doti\"><code>na lehiye dagi ni gado na tuhe doti</code><small>每位教师都带着至少一本书。</small></a>","luhu":"<a class=\"example\" href=\"read.html?text=na%20tuhe%20doti%20ni%20na%20gado%20luhu%20ni%20na%20lehiye%20dagi\"><code>na tuhe doti ni na gado luhu ni na lehiye dagi</code><small>有一本书，每位教师都带着它。</small></a>","gidahe":"<a class=\"example\" href=\"read.html?text=na%20geka%20gidahe%20na%20wi%20migu%20ni%20ni%20mifepi\"><code>na geka gidahe na wi migu ni ni mifepi</code><small>有只被我听见的鸟在唱歌。</small></a>","suse":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","pufe":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","fupi":"<a class=\"example\" href=\"read.html?text=wi%20migu%20yu%20ni%20pufe%20ni%20fupi\"><code>wi migu yu ni pufe ni fupi</code><small>我有可能没听见你。</small></a>","suho":"<a class=\"example\" href=\"read.html?text=wi%20migu%20geka.%20suho%20mifepi.\"><code>wi migu geka. suho mifepi.</code><small>我听见一只鸟。它在唱歌。</small></a>","kegato":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","dogeka":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","lataho":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","gafuta":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","lasatu":"<a class=\"example\" href=\"read.html?text=oMira%20lasatu%20%E3%80%8Cyu%20mifepi%E3%80%8D\"><code>oMira lasatu 「yu mifepi」</code><small>米拉说出了“yu mifepi”这句话。</small></a>","lahu":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>","howi":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>"};
+const Parts={"pa":["分","分割、部分、间隔、分率","把整块切开。可想到份额、间隔和比率。数字二用“分成两份”。"],"pe":["远","远指、彼处、距离","手够不到的地方。远指、距离与远道而来的客人共享这一拍。"],"pi":["行","做、动作、事件实例","看见一件事正在做。用在感官系列提示主动行为，用在事件角色前提示所依附的那件事。"],"po":["光","光线、视觉、显现","光照到眼睛。日、看、白、显现相连。亲属表中的阳只作配对记号。"],"pu":["否","否定、缺失、不利","在原图上画一道叉。用于否定、缺失、伤损。碰到疾病词时只提示受损。"],"ba":["问","缺口、要求、寻求、提问","留一个待填的空。问题、求助、查找以及还缺什么。"],"be":["造","制造、加工、修整","把材料变成成品。动手做、加工、修补，也可联想到职业。"],"bi":["圆","圆形、回环、反复","从圆圈想到车轮，再想到回返、重复和月相。数字九看上面的圈。阴与阳配对。"],"bo":["长","持续、长度、延展","顺着一条长带继续走。既可指空间延伸，也可在时间中持续。"],"bu":["口","口、食物、味觉","从嘴到味道和餐食。与 pi、gu 相接时分别记主动品尝和尝出味道。"],"ta":["上","上升、增多、大、强","沿梯子向上。多、大、高、强，或在高处的头部。十是向上进一位的记法。"],"te":["色","表面、外观、色彩","看物体外层。颜色、外观、皮、衣物和图像都能从表面切入。"],"ti":["点","单个、局部焦点、精确","指尖点出一个。单个、定点、瞬间，数字一也用这一点。"],"to":["近","近指、当前、邻近","从自己站的位置出发。这里、此时、附近和当前。"],"tu":["文","记录、符号、文本、编码","在纸上留下痕迹。文字、名字、标记、记录、代码都可从可读的痕迹联想。"],"da":["全","全称、范围、普遍、总和","一笔圈起全部。全称、整段、整体或把所有项加在一起。"],"de":["身","整体形体、器官、身体","身体可分成许多部分。感官词尾提示器官，也可提示物件的实体部分。"],"di":["生","生命、健康、生理","从活着想到健康和生命活动。在神话词中只借有生命的形象。"],"do":["手","持有、操作、使用","伸手可以抓、拿、控制。爪子、柄、操作、掌握和拥有都借这只手。数字五看五指。"],"du":["数","数字、计算、测度","报数、测量、计算。数字 0 至 9 共用这个开头，比较词也会借它。"],"ka":["兽","动物及其行动","想象一只有动作的动物。鸟、虫、家畜都在这个宽泛的联想范围内。"],"ke":["后","之后、未来、背面","时间轴向后。可以是身后、后继者、将来或新近出现的东西。"],"ki":["入","进入、接受、获取","进入门内或收到东西。加上 ho 可记成把新标签引进语篇。"],"ko":["法","规则、规范、约束、必然","先想到一条约束。法则、规范、必然，也可指作判断时给定的依据。"],"ku":["线","线、边、细长形状、轴","画一根细线。衣线、长轴、侧边、角和尖刺。数字七看折线。幂借上扬的指数线。"],"ga":["路","路径、位移、方向","沿路前进。移动、来去、方向，脚、腿和交通工具也能借路联想。"],"ge":["空","空间、虚空、天空、空位","抬头看天空，或看未填的空位。洞、夜空和虚构都取其中一面。数字零是空位。"],"gi":["物","个体物件、性质与类别","对象和它所属的类。性质、样品、物件、种类可以共用这个提示。"],"go":["火","火、热量、加热","火焰发热。红、暖、加热、熔化，也可用急如火来记紧迫。"],"gu":["得","达成、结果、得到、完成","拿到结果。从完成动作到结出的果实。算术中的乘积同样是所得。"],"ma":["心","情感、态度、愿望","心里有个念头。情绪、意向、愿望、关系亲疏和玩心。"],"me":["同","相等、平衡、相同","把两边放平。相同、相等、平衡和平均。"],"mi":["声","听觉、声响、音乐","声波传到耳朵。既提示声音与音乐，也提示听觉。"],"mo":["值","价值、交换、经济","想象交换时标出的价格。价值、金钱、支付、租借和交易都从这里联想。"],"mu":["木","植物、木质、种植","由树木想到枝叶、庄稼、田地和植物。数字三借一根主干分出三枝的画面。"],"sa":["开","开始、源头、产生、生长","开门、起步、发源。开始、原点、祖辈和新出现的事物。"],"se":["时","时间、时刻、期间","沿时间线找一刻或一段。日期、周期、时间定位与体貌都可能借用。"],"si":["土","大地、石质、硬实材料","脚下的土与石。地形、砖、金属、矿物、重量和硬材料。"],"so":["异","区别、选择、其他、对比","两件不一样的东西摆在面前。差别、另选、反向、判断。酸味借与甜味不同来记。"],"su":["前","之前、早、正面","顺着时间回到之前。早、原先、在前。左右采用从左到右的阅读次序。"],"fa":["气","气体、呼吸、嗅觉","从空气想到鼻子、嗅闻、呼吸、风和烟云。"],"fe":["正","肯定、许可、有益、真","画勾表示肯定或许可。好、利、赞许、愉快，以及用甜味提示好感。"],"fi":["序","顺序、位置、等级","把对象排成一列。次序、名次、相对位置和层级。"],"fo":["内","内部、盛放、包含","容器里有东西。内部、深处、存放、保护、隐私。数字四看四边围起来的空间。"],"fu":["力","能力、动力、可能、能量","用力推动物体。能力、可能性、能源、打击和机器的动力。"],"ha":["叹","感受、感叹、礼节","开口发出一声感叹。问候、礼节和感觉。重叠的 haha 沿用笑声。"],"he":["合","集合、共同、聚集","把多个对象放在一起。共同、集合、合并、阵列。数字六借六面合成一个盒子。"],"hi":["知","认知、信息、推理","信息进入头脑。知道、理解、想法、消息和学习。"],"ho":["指","回指、标签、绑定、引用","给一张卡片贴标签。绑定、回指、引语中的视角或标记。只有六个指定的 ho 词是变量。"],"hu":["变","流动、改变、转化","液体改变形状。变化、转动、滑动，或函数从输入到输出的变换。"],"la":["言","语言、话语、表述","一次言说延伸到语言、交谈、主题、叙述和报告。"],"le":["出","离开、输出、给予","从里面向外。出去、给出、传送、释放和离开。"],"li":["止","终止、界限、截至","到边界停下。终点、限制、门、闭合和阻断。"],"lo":["下","下降、减少、小、弱","向下缩小。低、小、弱、短、薄、慢，或温度低。"],"lu":["连","联结、关系、网络、配对","两点连起一条线。关系、配对、依赖、伴随、传递和网络。"],"wa":["场","场所、地域、地点","站在一个场所。地理位置、范围、使用环境。可独立指地方。"],"we":["机","机器、自动化、设备","想到替人运作的设备。机器和自动化。可独立指机器。"],"wi":["我","说话者、第一人称","指向自己。单用是根话轮的说者，联想中也借作自身。"],"wo":["水","水、液态、湿润","从一滴水想到液体、潮湿、海、泪和清洗。可独立指水。"],"ya":["具","器具、工具、手段","手边的一件工具。常在末尾提示器具，独立时也指工具。"],"ye":["人","人物、社会身份、人群","一个有身份的人。常在末尾提示人物或职业。独立时指人。"],"yo":["室","房间、建筑、居住","室内是居住、休息的空间。也提示建筑、屋面。独立时指房间。"],"yu":["你","受话者、第二人称","指向听者。说话的另一端可以提示接受者。独立时指根话轮听者。"]}
+const Entries = String.raw`
+#交际人称
+heyu|e|群你|你们，听者一方||*
+wi|e|我|我，本轮发话人||*
+wihe|e|我群|我们，不含听者||*
+wiyu|e|我你|我们，包括听者||*
+yu|e|你|你，本轮受话人||*
+#变量、绑定与回指
+hodo|e|指5|标签五||*
+hofo|e|指4|标签四||*
+hohe|e|指6|标签六||*
+holugi|e>p>N|指绑性|把命题里的标签抽成空位|局部标签 → 要抽象的命题|*
+homu|e|指3|标签三||*
+hopa|e|指2|标签二||*
+hoti|e|指1|标签一||*
+kiho|N>e>Q|入指|依性质引入对象并赋予标签|限制性质 → 可用标签|*
+suho|e|前指|沿用前一句选出的对象|接续上句唯一候选或明确话题，不能作绑定标签|*
+#量化与定指
+dagi|N>Q|每物|所有 A 都满足后述条件||*
+dahedo|N>Q|每群有|对每个 A 只要求存在一组适当见证||*
+damaye|N|任意者|对域内任一对象都成立||*
+doti|N>Q|有一|有 A 满足条件||*
+gida|N>Q|类全|就 A 这一类作一般陈述
+helidu|N>e>R>N>e>p|两端数|分别数关系两侧的参与者|左类 → 左数 → 关系 → 右类 → 右数|*
+lodu|N>e>Q|少数|符合条件的 A 不足 n|限制性质 → 数量 n|*
+lohe|N>Q|少群|符合条件的 A 有，但不多||*
+loli|N>e>Q|低限|符合条件的 A 不少于 n|限制性质 → 数量 n|*
+ludupi|N>e>R>N>e>p|对数事|在同一实例中数两侧参与者|左类 → 左数 → 关系 → 右类 → 右数|*
+medu|N>e>Q|等数|符合条件的 A 数量等于 n|限制性质 → 数量 n|*
+puti|N>Q|无单|满足条件的 A 为零个||*
+tadu|N>e>Q|多数|符合条件的 A 超过 n|限制性质 → 数量 n|*
+tahe|N>Q|多群|符合条件的 A 很多||*
+tali|N>e>Q|高限|符合条件的 A 不超过 n|限制性质 → 数量 n|*
+tapa|N>Q|上半|满足条件的 A 多于不满足的 A||*
+tidegi|Q|单体物|有某个对象，不限类别||*
+tiho|N>e|独指|取唯一的 A||*
+titi|N>Q|单定|仅一个 A 满足条件||*
+#真值与同一性
+dafe|p>p>p|全真|合取，要求每项都真||*
+dafese|p|恒真时|真常量||*
+dasepu|p|全时否|假常量||*
+hepu|p>p>p|合非|排除两项同真||*
+mefe|p>p>p|同真|等价，两边真值相同||*
+meti|e>e>p|同点|两项同指||*
+pufe|p>p|非真|否定命题||*
+pukeko|p>p>p|非后则|除非乙，否则甲||*
+sofe|p>p>p|或真|相容析取，允许多项真||*
+soko|p>p>p|反则|反事实条件句||*
+sopu|p>p>p|或非|两边都假||*
+suke|p>p>p|前后|蕴涵，前件为真则后件为真||*
+tiso|p>p>p|独或|互斥析取，恰有一边真||*
+#性质与关系操作
+daluko|R>N>R>N|每关则|对所有符合关系和类别的对象检验另一关系|筛选关系 → 候选性质 → 检验关系|*
+gidahe|N>N>N|性全合|把多种性质都加到同一对象||*
+gidaso|N>N>N|性全选|多种性质至少具备一种||*
+giluhe|N>N>N|性对合|两种性质的交||*
+giluli|N>R>Q>N|性关限|用关系及宾语量词限制主项|主项性质 → 关系 → 宾语量词|*
+giluso|N>N>N|性对或|两种性质的并||*
+gimo|N>N>N|类值|以所属类别为基准评价|类别 → 评价性质 → 对象|*
+gipu|N>N|性非|取性质的反面||*
+gipuke|N>N>N|性非后|有前一种性质且无后一种||*
+gisa|N>R>N|类首|类别内没有排在它前面的成员|类别 → 严格优先关系 → 对象|*
+heho|e>R>e>p|共指|为同一主项连接多组关系和宾语|主项 → 关系 → 宾语，可追加成对参数|*
+heluhe|R>R>R|双关合|两种关系的交||*
+ludahe|R>R>R|关全合|同一对参与者兼有各关系||*
+ludaso|R>R>R|关全选|同一对参与者满足至少一种关系||*
+lufolu|R>R>R|关中连|经由中间对象串联两关系||*
+luhu|R>R|对转|互换关系的前后位置||*
+luwi|R>N|关己|将关系的两个位置填上同一对象||*
+#实例操作
+gipili|p>N>p|性事限|给实例加性质|谓述 → 实例性质|*
+piho|p>N|事指|抽出满足谓述的实例性质||*
+pisalu|p>R>e>p|事首关|给实例添一个角色及其值|谓述 → 角色关系 → 参与对象|*
+#命题报告
+bafela|e>p>p|问真言|报告某人提出是非问|提问者 → 内容|*
+bapila|e>p>p|求行言|报告请求|请求者 → 内容|*
+kowila|e>p>p|约我言|报告承诺|承诺者 → 内容|*
+koyula|e>e>p>p|令你言|报告命令|发令者 → 听者 → 内容|*
+lahu|e>p>p|言转|转述陈述|说者 → 内容|*
+lale|e>e>p>p|言给|转述对听者说的话|说者 → 听者 → 内容|*
+#转述与指称
+hokepo|p>p|引后日|原发话后一日||*
+hosapi|e|引原事|该次发话本身||*
+hose|e|引时|该次发话时间||*
+hositi|e|引地点|该次发话地点||*
+hosupo|p>p|引前日|原发话前一日||*
+hotabo|e>e|引上层|到外一层解释所给项||*
+hotopo|p>p|引近日|原发话当日||*
+howi|e|引我|转述内的说者||*
+hoyu|e|引你|转述内的听者||*
+lapise|e>e|言事时|由发话取时间||*
+lapiwi|e>e|言事我|由发话取说者||*
+lapiyu|e>e|言事你|由发话取受话人||*
+lawasa|e>e|言场源|由发话取地点||*
+#时间对象与实例
+dasefo|p>e>p|全时内|实例完全落在区间内|谓述 → 区间|*
+hekepo|N|双后日|在后天
+hesupo|N|双前日|在前天
+hoseho|N|标时参|参照时刻
+kepoti|e|明日点|明日某时
+libose|p>e>p|已续时|到参照点已历时长|谓述 → 时长|*
+pise|e>e|事时|实例占据的时间段||*
+seboku|N|时长线|时间区间
+sekega|e>e>e|时后移|时点加上时长||*
+sele|e>e>e|时退|时点减去时长||*
+sepo|e>e|时日|时刻所在的日历日||*
+sesali|e>e>e|时起止|从起点算到终点之前||*
+sesu|R|时前|早于|时间参照甲 → 时间参照乙
+seti|N|时点|时间点
+supoti|e|昨日点|昨日某时
+tokepo|N|在后日|在明天
+tosupo|N|在前日|在昨天
+totopo|N|在今日|在今天
+#时态与时序
+boli|p>p>p|续止|甲维持到乙||*
+dakese|p>p|全后时|未来每一刻||*
+dasuse|p>p|全前时|过去每一刻||*
+keduse|e>p>p|后量时|向后推移所给时长|时长 → 命题|*
+kepose|p>p|明日时|明天某时成立||*
+kese|p>p|后时|未来将有一刻||*
+lase|e|言时|发话时间 S||*
+latoso|p>p|言今判|在发话时刻评价||*
+pekese|p>p|远后时|很久以后||*
+pesuse|p>p|远前时|很久以前||*
+sabo|p>p>p|始续|自乙起甲一直维持||*
+sefoda|e>p>p|时内遍|贯穿给定区间|区间 → 命题|*
+sefoti|e>p>p|时内一|区间中至少一刻|区间 → 命题|*
+suduse|e>p>p|前量时|回推所给时长|时长 → 命题|*
+supose|p>p|昨日时|昨天某时成立||*
+suse|p>p|先时|过去曾有一刻||*
+tiseso|e>p>p|定时判|以第一项为参照时间|时点 → 命题|*
+tokese|p>p|近后时|不久后||*
+topose|p>p|今日时|今天某时成立||*
+tose|e|此时|局部参照时间 T||*
+tosuse|p>p|近前时|不久前||*
+#体与阶段
+bibo|p>p|回续|停过又继续||*
+bifi|p>p|复次|多次反复发生||*
+bisadi|p>p|再发生|先前发生过，又一次发生||*
+bomesu|p>p|仍如前|以前如此，仍如此||*
+bopi|p>p|续行|继续维持||*
+fidupa|p>e|次数率|满足命题的相关场合占比||*
+gukepi|p>p|得后态|先前事件的结果仍在||*
+guse|p>p|成时|到参照点已有完成记录||*
+kepi|p>p|将行|即将发生||*
+lipi|p>p|止动|停止维持||*
+lisu|p>p|已前|预期发生，现已如此||*
+lofise|p>p|少次时|成立场合占比低||*
+mase|p>p|惯时|惯常如此||*
+pidade|p>p|事全体|整体看一次事件||*
+pifo|p>p|事中|正在进行||*
+pigu|p>p|事成|做到终点||*
+pubo|p>p|否续|以前如此，现在已非如此||*
+pudapi|p>p|非全事|从事件内部看||*
+puguto|p>p|未及今|预期发生，至今尚未||*
+sapi|p>p|始行|进入该状态或活动||*
+subopi|p>p|前历事|有过相应经历||*
+tafise|p>p|多次时|成立场合占比高||*
+togu|p>p|近成|接近成真却未成真||*
+#情态与证据
+fupi|p>p|可行|存在可行情况||*
+hefe|p>p|双许|做与不做都许可||*
+hifofu|p>p|知中可|据所知尚有可能||*
+hifoko|p>p|知中必|据所知可以确定||*
+hipiko|e>e|知为据|以某人的知识为依据||*
+kiko|e>p>p|来据|标明信息来源|来源 → 命题|*
+kobapi|p>p|法需行|规范要求||*
+kofe|p>p|规允|规范容许||*
+kohifu|p>p|据思推|依线索推得||*
+kohula|p>p|据转述|据他人所言||*
+komapo|p>p|据亲视|据亲历所见||*
+kopu|p>p|法否|规范排除||*
+kosafu|e>p>p|据源可|依据第一项，有可能|情态依据 → 命题|*
+kosako|e>p>p|据源必|依据第一项，有必要|情态依据 → 命题|*
+koti|p>p|必定|所有可行情况中都成立||*
+makoko|p>p|愿循法|按标准建议如此||*
+mapiko|p>e|愿为据|以达成命题为目标选择依据||*
+tafupa|p>p|高可率|有较高可能||*
+wafu|p>p|境可|客观条件容许||*
+wako|p>p|境必|受客观条件所迫||*
+#数字与数制
+dubi|e|数9|九||*
+dudo|e|数5|五||*
+dufo|e|数4|四||*
+duge|e|数0|零||*
+duhe|e|数6|六||*
+duku|e|数7|七||*
+dulufi|e>e>e|数连序|按序拼接数字串||*
+dumu|e|数3|三||*
+dupa|e|数2|二||*
+dusa|e|数8|八||*
+duti|e|数1|一||*
+fidu|e>e|序数|把数转为次序||*
+padu|e>e|率数|每一百份中所占份数||*
+taheku|e|十6幂|百万||*
+taki|e|十进|十||*
+tamuku|e|十3幂|千||*
+tapaku|e|十2幂|百||*
+tutidu|e>e>e|文点数|两项分别为整数与小数部分|整数部分 → 小数部分|*
+#算术与比较
+dahe|N|整双|偶整数||*
+dufe|e>e|数正|绝对值||*
+dugu|e>e>e|数余|模|被除数 → 模数|*
+duguku|e>e>e|数乘幂|幂|底数 → 指数|*
+duheso|e>e>e|数群选|组合数|总数 n → 选取数 k|*
+dulo|e>e>p|比小|前小后大||*
+duludu|e>e>e|量对量|比||*
+duta|e>e>p|比大|前大后小||*
+figu|e>e|序乘|阶乘||*
+hegu|e>e>e|合乘|乘||*
+heli|N|集限|有限集||*
+heta|e>e>e|合增|加||*
+kitamo|e>e>e|取大值|较大值||*
+kusa|e>e>e|幂根|n 次根|根指数 → 被开方数|*
+loda|e>e|下整|向下取整||*
+lohegu|e>e>e|小共乘|最小公倍数||*
+lome|e>e>p|下等|前不大于后||*
+mepa|e>e>e|均分|除|分子 → 分母|*
+pafisa|e>e|2次根|平方根||*
+pagu|N|2余|奇整数||*
+palo|e>e>e|分减|减|被减数 → 减数|*
+pugupa|e>e>p|无余分|后一数是前一数的整倍数||*
+pume|e>e>p|非等|每两个位置的值都不同||*
+sodu|e>e|反数|取相反数||*
+solo|e>e>e|选小|较小值||*
+sopa|e>e|反率|取倒数||*
+tada|e>e|上整|向上取整||*
+tahepa|e>e>e|大共分|最大公因数||*
+tame|e>e>p|上等|前不小于后||*
+tipadu|N|独分数|素数||*
+tomedu|e>e>p|近等数|近似相等||*
+#集合与数域
+daduhe|e|全数集|整数集||*
+dalise|e>e>e|整闭段|整数闭区间||*
+dugehe|e|数虚集|复数集||*
+dupahe|e|数率集|有理数集||*
+figihe|e>e|列项集|把各项列为集合元素||*
+filu|e>e>e|序对|有序对||*
+fosohe|e>e>p|内异集|真子集||*
+gehe|e|空集|空集||*
+gesaduhe|e|0始数集|自然数集，含零||*
+gidadu|N>e|性总数|满足性质的对象总数||*
+gikihe|N>e|性入集|收集满足性质的所有对象||*
+hedaso|e>e|集全选|幂集||*
+hefilu|e>e>e|集序对|笛卡尔积||*
+hefo|e>e>p|集内|子集，容许两集合相等|子集 → 包含它的集合|*
+hegi|e>N|集性|属于给定集合的性质||*
+helise|e>e>e|双闭段|闭区间||*
+heme|e>e>e|集同|交集||*
+hesoki|e>e>e|集或入|并集||*
+hetidu|e>e|集点数|集合中不同元素的个数||*
+kihe|e>e>p|入集|属于集合|元素 → 集合|*
+kuduhe|e|线数集|实数集||*
+luke|e>e|对后|有序对的第二项||*
+lusu|e>e|对前|有序对的第一项||*
+sase|e>e>e|开段|开区间||*
+sohepa|e>e>e|异集分|集合差||*
+#函数与分析
+bidu|e|圆比|圆周率||*
+dagu|e>e>U>e|总乘|有限连乘|整数下界 → 整数上界 → 函数|*
+data|e>e>U>e|总增|有限求和|整数下界 → 整数上界 → 函数|*
+feku|e>e|正弦|正弦||*
+geduti|e|虚数单|虚数单位||*
+guku|e>e|余弦|余弦||*
+hohu|e>e>U|指变|对标签作抽象，得到单参函数|局部标签 → 实体表达式|*
+hudomo|U>e>e|变用值|将函数作用到给定项|函数 → 输入值|*
+hufo|e|变底|自然对数的底||*
+hupa|U>U|变率|导函数||*
+husoku|e>e|变反幂|自然对数||*
+keluhu|U>U>U|后接变|复合两个函数||*
+kuso|e>e>e|幂反|对数|底数 → 真数|*
+kutahu|e>e|幂升变|自然指数函数||*
+lukudu|e>e|对边比|正切||*
+pulita|e|无止上|正无穷||*
+sedadu|e>e>U>e|段总量|定积分|积分下限 → 积分上限 → 函数|*
+somo|p>e>e>e|选值|条件为真取第二项，否则取第三项||*
+tato|U>e>e|极近|极限|函数 → 趋近点|*
+tipa|U>e>e|点率|某点导数|函数 → 取值点|*
+#线性代数与统计
+fifo|e>e|序中|中位数||*
+fiki|e>e>e|序取|索引||*
+fupa|p>e|可率|命题的概率||*
+hekuhu|e>e|阵轴转|矩阵转置||*
+hemo|e>e|阵值|行列式||*
+hepa|e>e|群差|总体标准差||*
+hepigu|e>e>e|阵行乘|矩阵乘法||*
+kopa|p>p>e|据率|条件概率|事件 → 给定条件|*
+kubodu|e>e|线长量|范数||*
+kufehe|e>e>p|线正交|垂直||*
+kufogu|e>e>e|线内乘|向量内积||*
+kume|e>e>p|线同|平行||*
+medumo|e>e|平数值|算术平均数||*
+pakohe|e>e|差方群|总体方差||*
+tipe|e>e>e|点距|两点距离||*
+#量与单位
+bikudu|e>e|圆角量|弧度数转角度||*
+bipa|e>e>e|复率|频率量|次数 → 时长|*
+bipobo|e>e|月光长|月数转日历时长||*
+bodu|e>e|长量|米数转长度||*
+kuhudu|e>e|角转量|度数转角度||*
+kupobo|e>e|7日长|周数转时长||*
+loseti|e>e|短时点|秒数转时长||*
+pasebo|e>e|分时长|分钟数转时长||*
+pobibo|e>e|日环长|年数转日历时长||*
+podabo|e>e|日全长|日数转时长||*
+setabo|e>e|时大长|小时数转时长||*
+sidu|e>e|重量|千克数转质量||*
+#询问与施为
+bafe|p>a|问是|问一句话是真是假||*
+bagi|N>a|问物|问哪些对象满足性质||*
+bahelu|R>a|问双对|问哪些有序对满足关系||*
+baso|p>p>a|问选|请在两个命题中选择||*
+bayu|N>a|求你|请听者做某事||*
+hema|N>a|合愿|建议双方一起行动||*
+koyu|N>a|令你|要求听者执行||*
+lapi|e>a>p|言行|报告某人的言语行为|行动者 → 言语行为|*
+mayufe|p>a|愿你真|表达愿望||*
+tiyu|e>a>a|定你|点明接收人|受话者 → 行为|*
+wiko|N>a|我约|说者承担行动承诺||*
+#交际与回应
+babila|a|求再言|请对方再说一遍||*
+bipo|a|复见|道别||*
+fefe|a|答是|肯定前问或赞成前述||*
+fepu|a|答否|否定前问或反对前述||*
+feso|e>e>a|答选|按次序回答两个位置||*
+habi|a|礼回|回应感谢||*
+hafepi|a|礼好事|向对方道喜||*
+hale|a|感给|向人致谢||*
+hapuwi|a|礼错我|致歉||*
+hayu|a|礼你|打招呼||*
+hofe|e>a|指答|给出所问对象||*
+kife|a|入许|同意执行请求||*
+kimi|a|收声|表示收到||*
+puhi|a|无知|表示不知答案||*
+puko|a|拒令|不接受请求||*
+pulupu|a|无关碍|宽慰对方||*
+soke|a|选后|选择第二项||*
+sosu|a|选前|选择第一项||*
+#话语与修饰
+bila|e>a>a|回言|指明本次回应针对的话轮|目标话轮 → 回应|*
+fela|p>a|真述|实施一次断言||*
+filaho|e>e|序话标|按编号取话轮||*
+gola|a>a|急言|催促，表示紧迫||*
+hala|a>a|礼言|用礼貌口吻||*
+koha|a>a|规礼|采用正式口吻||*
+kula|p>a>a|旁话|给话语附加说明|补充命题 → 言语行为|*
+lafo|e>p|言内|取得所指话轮表达的命题||*
+lataho|e>e|话主标|突出谈论对象|保持指称，优先供下句 suho 接续|*
+mahala|a>a|玩笑言|用玩笑口吻||*
+siti|e>e|重点|突出对比焦点||*
+subala|e|前问话|最近的问题||*
+subapi|e|前求行|最近的请求||*
+sufela|e|前真话|最近的陈述||*
+sutila|e|前一句|紧邻的前一轮||*
+talaha|a>a|高言礼|表达敬意||*
+#感叹
+habama|a|叹疑心|表示存疑||*
+haha|a|叹叹|笑声||*
+hakehi|a|叹明知|表示突然明白||*
+halo|a|叹迟|犹豫声||*
+hapu|a|叹坏|表示反感||*
+hatafe|a|叹大好|表示赞叹||*
+lofaha|a|松气叹|表示如释重负||*
+pudeha|a|伤身叹|痛呼||*
+soha|a|异叹|表示吃惊||*
+sopiha|p>a|异事叹|对命题内容感到惊讶||*
+#对象与处所指示
+pegi|e|远物|那个对象
+pewa|e|彼场|那里
+togi|e|近物|这个对象
+towa|e|此场|这里
+#引用、名称与概念
+dotu|R|有名|具有这个名字|对象 → 名称文本
+dula|Q>e|量述|将量化条件封装为描述
+gihi|N>e|性念|将性质本身当作对象
+kogi|e>N|术性|按术语键建立性质
+kolu|e>R|术关|按术语键建立有向关系
+lafohi|p>e|言内念|把命题当作内容对象
+lafotu|e>e>e>p|语中名|在指定语言里具有这个名字|对象 → 名称文本 → 语言
+lasatu|R|言原文|说出给定文本的原话|说者 → 文本
+luhi|R>e|关念|将二元关系本身当作对象
+tudu|e>e|文数|统计文本的 Unicode 码点
+tugi|N|文物|按符号序列区分的文本
+tuho|N|名号|供称呼用的名称形式
+tutiho|e>e|名定指|按名字取语境唯一所指
+yutula|N>N|受名言|以某类别相称，不保证属实|类别 → 对象
+#实物、工具与建筑
+beyo|N|造室|建筑物
+bibufo|N|圆食容|碗
+bimagi|N|圆玩物|球
+bukiya|N|食取具|勺子
+buwoya|N|饮水具|杯子
+debo|N|身带|腰带
+dete|N|身外|衣服
+deyoya|N|卧休具|床
+diyo|N|健室|医院，提供诊疗的机构
+dobi|N|手环|戒指
+dokufo|N|编条容|篮子
+doteya|N|扫毛具|刷子
+duwe|N|算机|电脑
+fogiya|N|盛物具|容器
+fosi|N|箱固|箱子
+fudeya|N|攻器具|武器
+goleya|N|火出械|枪
+hega|N|群路|街道
+hiwa|N|学场|学校，指机构
+hiyeyo|N|学人室|校舍，供学校使用的建筑
+kiya|N|入具|门
+kuhete|N|线群面|布料
+kulo|N|线细|线
+kutiya|N|线点具|缝针
+likiya|N|止入具|锁具
+lomeya|N|坐平具|椅子
+lotefo|N|软布容|袋子
+luga|N|连路|桥
+metupa|N|平文片|纸
+meya|N|平具|桌子
+pahelu|R|分合关|是组成部分|部分 → 整体
+paya|N|切具|刀
+pelawe|N|远言机|电话
+pobu|N|光口|窗
+semiya|N|时声具|钟
+taku|N|粗线|绳
+takuyo|N|高线室|塔
+tateya|N|头盖具|帽子
+tigide|N|单物体|物件
+tuhe|N|文合|书，按部或按册计
+tuleya|N|文出具|笔
+we|N|机|机器
+wofo|N|水容|瓶子
+ya|N|具|工具
+yeyowa|N|人住处|房屋
+yo|N|室|房间
+yoli|N|室界|墙
+yolosi|N|室下板|地板
+yota|N|室上|屋顶
+#操作、交易与人际行为
+bagu|R|找得|找到|发现者 → 对象
+bapo|R|求见|寻找，未必找到|搜寻者 → 目标
+dedo|R|器用|使用|使用者 → 所用物
+dobe|R|手造|制作|制作者 → 制品
+dogi|R|持物|拥有|所有者 → 所有物
+doliki|R|手止入|关闭|操作者 → 对象
+dosa|R|手开|打开|操作者 → 对象
+fefu|e>p>p|许可|允许|授权者 → 获准的事
+feyepi|R|益人行|服务|服务者 → 接受者
+gado|R|移持|携带|携带者 → 携带物
+gifoki|R|物藏入|藏起|藏匿者 → 被藏物
+hileye|e>e>e>p|知给人|教授|教师 → 内容 → 学生
+kida|R|填全|填满|施事 → 容器
+ledope|R|出手远|投掷|投掷者 → 被掷物
+lefudo|R|给可用|提供|提供者 → 可得物或服务
+leki|e>e>e>p|送入|给，完成交接|给予者 → 转交物 → 接收者
+ligi|N|闭物|关着|可开闭的对象
+moho|R|价标|有标价|商品或服务 → 金额对象
+moki|R|钱入|买|买方 → 标的物
+molegi|R|卖给物|卖|卖方 → 标的物
+papi|R|分行|切|切割者 → 被切物
+safu|R|助力|帮助|帮助者 → 受助者
+sagi|N|开物|开着|可开闭的对象
+#事件角色
+pidepa|R|事部分|事件部分|局部实例 → 整体实例
+pidofe|R|事有利|受益|实例 → 受益者
+pidopu|R|事有损|受损|实例 → 受损者
+pidoya|R|事用具|本次使用的工具|实例 → 实用工具
+pifogi|R|事中物|主题角色|实例 → 主题物
+pifusa|R|事可开|使能|条件 → 目标实例
+pigako|R|事达法|手段|实例 → 方式
+pigugi|R|事成物|产物|实例 → 输出物
+pihasa|R|事感源|刺激|实例 → 刺激源
+pihisu|R|事理由|理由|实例 → 依据
+pikepi|R|事后态|结果状态|实例 → 状态实例
+piki|R|事收|接收角色|实例 → 接收者
+pimaha|R|事心感|经历者|实例 → 经历者
+pimali|R|事意终|目的|实例 → 目的对象
+pimelu|R|事同伴|伴随|实例 → 同行参与者
+pipale|R|事间传|媒介|实例 → 媒介
+pipoye|R|事视人|观察者|实例 → 观察者
+pisafu|R|事源力|动力|实例 → 能源
+pisasi|R|事原材|材料|实例 → 原料
+pitapi|R|事主动|施事|实例 → 主动实施者
+piyuye|R|事受者|受事|实例 → 受影响者
+sagu|R|源果|导致|致因 → 结果实例
+#时间空间与事件结构
+fipa|R|次率|事件重复的频率|实例 → 频率
+gafoti|R|路中点|途经|运动实例 → 途经地
+gaho|R|路标|运动所指方向|运动实例 → 方向
+gaku|R|路线|线路|运动实例 → 路线
+gali|R|路终|终点|运动实例 → 路径终点
+gasa|R|路始|起点|运动实例 → 来源地点
+hepi|N|共做|共同实施
+keto|R|后近|紧接|实例甲 → 实例乙
+lidopi|N|终有动|有终点过程
+ligu|N|终得|终点已达
+lihupi|N|止变态|状态
+mapi|N|意做|有意实施
+meli|R|同终|同止|实例甲 → 实例乙
+mesa|R|同始|同起|实例甲 → 实例乙
+mesali|R|同起终|同区间|实例甲 → 实例乙
+mesehe|R|同时交|重叠|实例甲 → 实例乙
+pibose|R|事历时|发生区间|实例 → 区间
+pidobo|N|事持续|活动
+pili|R|事终|结束|实例 → 时刻
+piwa|R|事场|发生于|实例 → 时刻
+pumapi|N|无意事|非故意发生
+satipi|R|始点事|起始|实例 → 时刻
+sebodu|R|时延量|时长|实例 → 时长
+sefo|R|时内|严格期间|实例甲 → 实例乙
+seke|R|时后|晚于|实例甲 → 实例乙
+selu|R|时接|接续|实例甲 → 实例乙
+tipi|N|瞬行|单次瞬时动作
+tisegu|N|点时得|瞬时达成
+#人物、亲属与社会关系
+bimesa|N|阴同源|姐妹
+biye|N|阴人|女性
+bota|N|长辈|家长
+dobeye|N|手工人|工人
+felu|N|好伴|朋友
+feluye|R|好关人|是朋友|关系人 → 对方
+fufoye|N|武卫人|士兵
+fuhe|N|力群|军队
+gahe|R|路合|相遇|参与者甲 → 参与者乙
+guye|N|成人|成人
+heki|R|群入|加入|加入者 → 团体
+hifoye|N|学中人|学生
+lehiye|N|传知人|教师
+lodiye|N|小生人|儿童
+lubi|N|伴阴|妻子
+luheko|R|伴合约|结婚|配偶甲 → 配偶乙
+lukoye|R|伴约人|是配偶|配偶甲 → 配偶乙
+lupo|N|伴阳|丈夫
+makebi|N|亲后阴|女儿
+makepo|N|亲后阳|儿子
+mehe|N|平合|和平|指定群体或局势
+memasa|R|同亲源|手足关系|手足甲 → 手足乙
+mogi|N|钱物|钱
+mubeye|N|田工人|农夫
+pekiye|N|远来人|宾客
+pogiye|N|阳性人|男性
+pomesa|N|阳同源|兄弟
+pudotu|N>N|假用名|冒充|身份 → 冒充者
+sabi|N|源阴|母亲
+sadiye|N|初生人|婴儿
+sake|R|源后|亲子|家长 → 子女
+sapo|N|源阳|父亲
+sasaye|N|源源人|祖辈
+sokoyo|N|判法室|法庭
+tisabi|e>e|定源阴|唯一母亲
+tisapo|e>e|定源阳|唯一父亲
+tute|N>N|名外|名义上|身份 → 持有者
+ye|N|人|人
+yedibe|N|人医治|医生
+yemehe|N|人同群|团体
+yohe|N|居群|家庭
+yoheye|N|居群人|家人
+yowa|N|居处|家
+#动物与植物
+bibogu|N|弯长果|香蕉
+bigika|N|阴性兽|雌性动物
+bitimu|N|圆粒植|豆类
+bokuka|N|长线兽|蛇
+bomika|N|长耳兽|兔
+bomu|N|长木|树
+bubika|N|食圆畜|猪
+dewoka|N|牙水兽|鳄鱼
+digi|N|生类|物种
+disati|N|生始粒|种子
+dita|N|生增|生长|生物
+dogeka|N|爪夜兽|猫
+faboka|N|云长兽|龙
+fabomu|N|嗅层植|洋葱
+folika|N|守门兽|狗
+gasika|N|爬土兽|蜥蜴
+gataka|N|走快兽|马
+geka|N|空禽|鸟
+gemika|N|洞耳兽|鼠
+getapa|N|空飞片|翅膀
+hegaka|N|群走虫|蚂蚁
+hikeka|N|巧尾兽|狐
+kadi|N|兽生|动物
+kake|N|兽后|尾巴
+kata|N|兽王|狮
+lodi|N|微生|微生物
+loditi|N|微生单|细菌
+lofuka|N|小负兽|驴
+lomuhe|N|小树群|灌木
+lopomu|N|软白花|棉花
+loseka|N|微节虫|昆虫
+mubomu|N|谷长穗|小麦
+mudi|N|木生|植物
+mudotaka|N|田用大兽|家牛
+mufeka|N|花甜虫|蜂
+mugaka|N|树跳兽|猴
+mukuka|N|树角兽|鹿
+mulo|N|木下|树根
+mupa|N|木片|叶
+mutateka|N|花翼色虫|蝴蝶
+pogika|N|阳性兽|雄性动物
+sigaka|N|山爬畜|山羊
+sigumu|N|土果植|马铃薯
+sikuka|N|土线虫|蠕虫
+simu|N|地植|草
+sumika|N|早鸣禽|鸡
+tafaka|N|大鼻兽|象
+tamika|N|飞声虫|苍蝇
+tapoka|N|高视禽|鹰
+tateka|N|厚毛兽|熊
+teloka|N|毛软畜|绵羊
+temu|N|色花|花
+titakuka|N|独头角兽|独角兽
+tutaka|N|纹强兽|虎
+wogaka|N|水足禽|鸭
+woka|N|水兽|鱼
+wotadi|N|海巨生|鲸
+#饮食
+bigu|N|圆果|苹果
+budogi|N|口用物|食物
+bugobe|R|食热造|烹调|烹调者 → 食材
+bugogu|N|食热成|熟食
+bugowo|N|食热水|汤
+buha|N|味感|味道
+buki|R|食入|吃|进食者 → 食物
+bumowa|N|餐卖场|餐馆
+bupube|N|食未造|生食
+buse|N|餐时|餐
+busoha|N|味异感|酸味
+defebu|N|肉好味|有鲜味|样品
+depa|R|牙切|咬|咬者 → 被咬物
+dipowo|N|乳白水|牛奶
+febu|N|好味|甜|味源或味觉性质
+fehuwo|N|甜流水|蜂蜜
+fepusi|N|甜苦块|巧克力
+feti|N|甜粒|食用糖
+gobu|N|火味|辛辣|味源
+gopuwo|N|热苦水|咖啡
+gotimu|N|黄粒植|玉米
+guwo|N|果液|果汁
+kabi|N|禽圆|蛋
+kade|N|兽肉|肉
+lepebu|R|给他食|喂养|喂养者 → 被喂者
+mugiti|N|谷实粒|谷粒
+mugu|N|植果|水果
+musabu|N|麦发食|面包
+pubu|N|苦味|苦|样品
+sitibu|N|盐粒食|食盐
+sobugi|N|异味性|酸，形容口味|样品
+tibu|N|粒食|米饭
+wo|N|水|水
+wogodo|N|油热用|食用油
+woki|R|水入|喝|饮用者 → 饮用物
+womahu|N|酒心变|醉|酒醉者
+womu|N|水叶|茶
+wosibu|N|海盐味|咸|样品
+#地理、自然与天气
+biwo|N|围水|湖
+dawa|N|全场|世界
+fahu|N|气流|风
+fatawo|N|风强水|风暴
+fuhufu|N|电流力|电
+gagi|N|路物|道路
+gebi|N|夜圆|月亮
+gefade|N|空气体|空气
+gehu|N|天变|天气
+geloti|N|天冷粒|雪
+geta|N|天上|天空
+gewo|N|天水|雨
+godu|N|温度|温度
+goga|N|热向|南方
+gopo|N|热光|火
+gosi|N|火山|火山
+gosiwa|N|旱沙场|沙漠
+huwo|N|流水|河
+kusi|N|直山|陡崖
+lipoga|N|终日向|西方
+logega|N|冷空向|北方
+lohuwo|N|小流水|小溪
+lositi|N|微硬粒|沙子
+lotasi|N|小高土|小山
+lowosi|N|冷水固|冰
+muhe|N|木群|森林
+musibo|N|植土层|土壤
+pogasi|N|光通固|玻璃
+pogeti|N|光空点|星
+pogo|N|光火|太阳
+polepo|N|光给视|光
+popu|N|光否|阴影
+posase|p|日始时|天亮，无需主语|零元
+sapoga|N|始日向|东方
+sifo|N|山内|山谷
+sifupi|N|地震动|地震
+sige|N|土空|洞
+sigisi|N|坚实块|石头
+silofa|N|土微气|灰尘
+sitate|N|土上面|地面
+siwa|N|土场|陆地
+siwowa|N|沙海场|海滩
+tasi|N|高土|山
+tayewa|N|大人场|城市
+wa|N|场|地方
+wapa|N|场分|地区
+wobisi|N|水围土|岛屿
+woda|N|海广|海
+wofahe|N|水气团|云
+wofato|N|湿气近|雾
+wohesi|N|水合土|泥
+wohusa|N|水波起|波浪
+woku|N|水边|岸
+wolo|p|水落|下雨，无需主语|零元
+wosito|N|水地近|湿地
+wotali|N|水过界|洪水
+yewa|N|人场|城镇
+#语言、符号与交流
+baba|N|难问|难题
+bapi|N|问事|问题
+botu|N|长文|文章
+bumi|N|口声|嗓音
+dupi|N|数行|数
+febala|N|答问题|回答
+feko|N|真据|证据
+feme|N|真同|属实|陈述或内容
+fetupi|N|真记事|事实
+fitu|N|列文|清单
+gihogi|N|样指物|例子
+gitela|N|物色言|形容词
+hama|R|谢心|感谢|致谢者 → 被感谢者
+hato|R|礼近|问候|问候者 → 被问候者
+haye|R|呼人|呼叫|呼叫者 → 被呼叫者
+hela|R|共言|讨论|参与者 → 议题
+hifeko|e>e>e>p|证真法|证明|论证者 → 命题内容 → 论证依据
+higufe|R|查验真|核查|核查者 → 待核事项或对象
+himale|R|思意给|建议|提出者 → 建议内容
+kola|N|术言|术语
+lafemi|N|言乐声|歌曲
+lagutu|N|言解书|词典
+lahe|N|言群|短语
+lako|N|言法|语法
+lalu|N|语系|语言
+lamili|N|辅声阻|辅音
+lamisa|N|元声开|元音
+lati|N|言单|词
+lehi|N|传信|消息
+lotula|N|小文言|缩写
+maso|N|意异|意见分歧
+mihu|N|声波|声音
+pila|N|行言|动词
+pomi|R|读声|发音为|词或表达 → 读音
+sofepu|e>p>p|判真伪|判定是否|判断者 → 待定命题
+solahu|e>e>e>p|异语变|翻译|译者 → 原文或原话 → 目标语言
+suba|N|因问|原因问题
+tepila|N|饰行言|副词
+tube|R|文造|写下|书写者 → 所写内容
+tufitu|R|字序文|拼写|书写者 → 词
+tula|N|名言|名词
+tupo|R|文看|阅读|阅读者 → 读物
+tusatu|N|篇首名|标题
+tuti|N|文单|字母
+wate|N|场图|地图
+#属性、尺度与颜色
+bamo|N|要值|重要|对象
+bepita|N|忙事多|忙碌|忙碌者
+biku|N|弯线|弯曲|对象
+bikute|N|圆线形|圆形|几何图形
+bokugi|N|长线物|长|延展物
+dapo|N|常见|常见|类别或现象
+dapote|N|全光色|白|对象
+dedu|N|体量|尺寸
+delo|N|身弱|体弱|生物
+desiku|N|身固直|僵硬|对象
+detafu|N|身强力|力量
+dibose|N|生长时|年老|生物
+dilu|N|生对|与性有关|对象
+disedu|N|生年量|年龄
+dotamo|N|有多钱|富裕|人或群体
+dudedu|R|比体量|更大|较大者 → 较小者
+duki|R|量取|测量|测量者 → 测量对象
+dumo|R|量值|量值为|被量对象 → 数值或带单位的量
+fegi|N|好性|好|评价对象
+fepo|N|好看|美|对象
+feta|R|好上|更好|较优者 → 比较对象
+fodumo|R|深度值|深度为|对象 → 深度量
+fofo|N|深内|深|对象
+foku|N|4边|正方形|几何图形
+fuba|N|力需|困难|任务
+fugade|N|力足身|强壮|生物
+fusilo|N|力重小|轻|受测物
+fusita|N|力重大|重|受测物
+gasemo|R|路时值|速度为|移动者 → 速率
+gegohete|N|夜火混色|紫色|物体
+gihe|N|类群|类别
+gimodu|N>N>N|类值比|在给定类别中衡量某项性质|参照类别 → 评价性质 → 对象
+gogi|N|热性|热|受测物
+golo|N|热少|冷|受测物
+gopote|N|火亮色|红|对象
+gugote|N|果暖色|橙色|物体
+hado|N|礼有|礼貌|人
+hapuye|N|礼缺人|粗鲁|人
+hotu|N|标记|标记物
+kubomo|R|线长值|长度为|对象 → 长度量
+kuku|N|直线|直|线或对象
+kutadu|N|横宽量|宽|对象
+kute|N|侧面|侧面
+lafema|N|言真心|诚实|人
+lobafu|N|少需力|容易|任务
+lobo|N|短长|短|延展物
+lofigi|N|低位物|低|对象
+lofodu|N|低内度|浅|受测物
+logase|N|慢移时|慢|运动物或过程
+lolemi|N|弱出声|声弱|声音
+lomiku|N|软曲线|易弯|材料
+lomofi|N|下价位|便宜|商品或服务
+lomute|N|浅花色|粉色|物体
+lopa|N|少隔|稀疏|分布对象
+lopilu|N|松动连|松动|结合部或物体
+lopogi|N|罕见物|稀有|类别或现象
+losi|N|弱固|软|材料
+lotadu|N|小宽度|窄|对象
+lote|N|小形|小|对象
+lufu|N|连力|黏|对象
+mafote|N|心藏色|害羞|感受者
+masi|N|心固|固执|人
+mehu|N|平滑|平滑|表面
+memete|N|平如面|平坦|表面
+mopedu|e>e>e>p|值远量|距离为|地点甲 → 地点乙 → 距离量
+mopulo|N|钱缺少|贫穷|人或群体
+mosidu|R|值重量|重量为|对象 → 量值
+mota|N|价上|昂贵|商品或服务
+musate|N|草原色|绿|对象
+pafulo|N|切力低|钝|边刃或尖端
+pakufu|N|切锐力|锋利|边刃或尖端
+pepe|R|远距|远|对象甲 → 对象乙
+pofote|N|日中色|黄|对象
+potegi|N|视色类|颜色
+pudu|R|坏比|更差|较差者 → 比较对象
+pufele|R|失益给|有害于|条件或事物 → 受害者
+pufoda|N|不安全|危险|对象
+pugi|N|坏性|坏|评价对象
+pulefu|N|厌出力|懒惰|人
+puma|N|坏心|残忍|人
+pupote|N|无光色|黑|对象
+puwo|N|无水|干燥|对象
+sadi|N|初生|新鲜|对象
+safe|R|助益|有益于|条件或事物 → 受益者
+salegi|N|初出物|新|对象
+sifu|N|固力|硬|材料
+site|N|土色|棕|对象
+sudise|N|早生期|年轻|生物
+sudogi|N|前用物|旧|对象
+taduta|N>e>p|高度强|很|可分程度的性质 → 对象
+tafidu|N>R|上程度|更|可分程度的性质 → 前项 → 后项
+tafigi|N|高位物|高|对象
+tafimo|R|高位值|高度为|对象 → 高度量
+tagase|N|快移时|快|运动物或过程
+tahi|N|快知|机灵|人或动物
+takumo|R|宽线值|宽度为|对象 → 宽度量
+talemi|N|大出声|响亮|声音
+talode|N|最下部|底部
+tamole|N|多钱给|慷慨|人
+tapadu|N|厚片量|厚|受测物
+tate|N|大形|大|对象
+tatohe|N|多近合|稠密|分布对象
+tebi|N|形圆|圆的|对象
+tefate|N|灰烟色|灰色|物体
+tekugi|N|形线样|形状
+teloku|N|形细线|线状物
+telopa|N|面薄片|薄|对象
+tepu|N|面污|脏|对象
+tepupu|N|面无污|清洁|对象
+teso|N|面异|粗糙|表面
+tidagi|N|单纯性|纯净|物质
+tima|N|独心|孤独|感受者
+tome|R|近同|相似|对象甲 → 对象乙
+wimata|N|己心上|自豪|感受者
+wogete|N|水天色|蓝|对象
+wowo|N|湿水|湿|对象
+#感受、生命与健康
+bugipu|N|食物缺|饥饿|饥饿者
+buta|N|食满|饱|进食者
+detago|N|身上热|发烧|发热者
+deto|N|卧在|躺着|身体主体
+didefe|N|生身好|健康|生物
+dilise|N|命止时|死亡|生物
+dipi|N|活行|活着|生物
+dipose|N|生日期|生日
+disa|N|命始|出生|新生者
+famile|N|气声出|咳嗽|咳嗽者
+fopupu|N|护无危|安全|对象
+fulo|N|力少|疲累|疲劳者
+gehi|N|夜思|做梦|梦者
+geyo|N|夜休|睡觉|睡者
+goma|N|火心|生气|感受者
+haki|R|感入|感受到|经历者 → 感受对象
+hilo|N|知少|愚笨
+hipufi|N|知失序|失去理智|经历者
+hiti|N|思点|主意
+lema|R|放怨|原谅|原谅者 → 被原谅者
+lomili|N|低声静|安静
+madugo|N|心比火|嫉妒|感受者
+mafe|N|心乐|开心|感受者
+mahi|R|心思|思考|思考者 → 话题
+makeki|R|忧将来|担心|主体 → 所忧对象
+malo|N|愿落|失望|感受者
+mapu|N|心坏|悲伤|感受者
+muwa|N|植场|农场
+posapi|N|眼开态|醒着|清醒者
+pudi|N|病生|生病|患病者
+pufema|R|不喜心|讨厌|体验者 → 厌恶对象
+puha|N|伤感|感到身体疼痛
+pukide|N|病入身|感染|生物体
+pulede|R|病传身|传染|传染源 → 被传染者
+pumaha|R|危心感|害怕|体验者 → 畏惧对象
+putuhi|R|无记忆|忘记|遗忘者 → 内容
+telofe|N|面小乐|微笑|表情发出者
+tudo|R|记有|记得|记忆者 → 内容
+wopu|N|水缺|口渴|口渴者
+#活动与姿态
+bebe|N|劳作|工作|工作者
+beya|R|修具|维修|维修者 → 待修物
+delofi|N|身低位|坐着|坐者
+dibe|R|健修|治疗|治疗者 → 患者
+femi|N|乐声|笑|发笑者
+hegapi|N|两足行|步行|行走者
+kude|N|直身|站立|站立者
+mifepi|N|声乐行|唱歌|歌唱者
+mokibi|R|借入回|借入|借入者 → 借入物
+mube|R|植造|栽培|栽培者 → 植物
+pumami|N|坏心声|哭|哭者
+siki|R|土取|挖|挖掘者 → 地面或材料
+tagapi|N|快足行|跑|跑者
+wopi|N|水行|游泳|游泳者
+yobe|R|屋造|建造|建造者 → 所建对象
+#感知、认知与态度
+bado|R|需有|需要，未必已经拥有|需要者 → 所需对象
+bose|R|待时|等待|等候者 → 所等对象
+bugu|R|味得|尝出，辨得味道|品尝者 → 感知到的味道
+bupi|R|味行|品尝，主动尝试|品尝者 → 食物或样品
+fagu|R|嗅得|闻到，嗅觉感知成立|感知者 → 气味来源
+fapi|R|嗅行|主动嗅闻|嗅闻者 → 对象
+feha|R|好感|喜欢|喜欢者 → 对象
+fudo|e>p>p|能有|有能力|能力主体 → 能实现的命题
+guhima|R|得知意|理解|理解者 → 内容
+gupo|R|曾见|认识|认识者 → 人
+hido|e>p>p|知有|知道|知情者 → 所知命题
+hiki|R|学入|学习|学习者 → 内容
+maba|R|心求|想要，目标可以不存在|意愿者 → 目标
+mafehi|e>p>p|心真知|相信|相信者 → 所信命题
+maluhi|R|心依信|信赖|信赖者 → 依靠的人或系统
+mamafe|e>p>p|心愿许|愿意|意愿主体 → 愿望内容
+mamelu|R|心相连|爱|爱者 → 所爱对象
+masu|e>p>p|意前|打算|计划者 → 计划内容
+migu|R|听得|听见，声音已被感知|感知者 → 所听见的声音或声源
+mipi|R|听行|听，主动聆听|聆听者 → 声音或声源
+pitifi|e>p>p|试一次|尝试|尝试者 → 拟实现命题
+pogu|R|视得|看见，视觉感知成立|感知者 → 所见物
+popi|R|视行|看向，主动注视|观察者 → 目标
+sofeto|p>p|或真近|疑似|命题
+soma|e>p>p|希愿|希望|希望者 → 期望内容
+suhi|e>p>p|预思|预期|预期者 → 预期内容
+#运动、路径与位置
+bibi|R|环绕|围绕|围绕者 → 中心物
+bufami|N|口风声|吹口哨|吹哨者
+busole|N|食反出|呕吐|经历者
+debipi|N|身复动|颤抖|经历者
+dotaga|R|手上爬|攀爬|攀爬者 → 所攀物
+dowafi|R|占场位|位于|对象或实例 → 地点
+fabusa|N|气口开|打呵欠|经历者
+fagole|N|鼻急出|打喷嚏|经历者
+fali|N|气阻|呼吸受阻|经历者
+foti|N|中点|中心
+fowa|R|内处|在里面|定位物 → 容纳物
+gafuta|N|足力上|跳跃|跳跃者
+gahoku|N|向标线|方向
+gakiga|N|路到达|到达|到达者
+gale|R|走出|离开|移动者 → 来源地
+galibi|N|脚止倒|绊倒|经历者
+galoko|N|向下方|朝下
+gapi|e>e>e>p|移行|移动|使动者 → 移动物 → 目标地
+gawa|R|向场|前往|移动者 → 目标地点
+gipa|N|物片|一块
+gitebo|N|物外层|表面
+hatami|N|呼强声|尖叫|发声者
+huga|N|滑移|滑动|滑动物
+kedete|N|背身面|背面
+kefi|R|后位|在后方|定位物 → 参照物
+kiwa|R|入处|进入|移动者 → 目标区域
+kukefi|R|边后位|在右侧|定位物 → 参照物
+kusufi|R|边前位|在左侧|定位物 → 参照物
+liku|N|界线|界线
+liti|N|末点|末端
+lofi|R|下位|在下方|定位物 → 参照物
+loga|N|小路|小径
+lolo|N|落下|坠落|坠落物
+lugagi|R|对向物|朝向|定向物 → 目标
+milola|N|声小言|低声说话|说者
+pafofi|e>e>e>p|间中位|在两者之间|定位物 → 端点甲 → 端点乙
+pega|N|远走|旅行|旅行者
+peki|R|客到|访问|访问者 → 到访地点
+sakiwa|R|原来处|来自|对象 → 来源地
+siga|N|土爬|爬行|爬行者
+sogapi|N|异路行|漫游|漫游者
+sufi|R|前位|在前方|定位物 → 参照物
+tafi|R|上位|在上方|定位物 → 参照物
+taga|N|上向|朝上
+tagepi|N|上空行|飞行|飞行者
+talide|N|上端部|顶部
+teto|R|面在|在表面上|物体 → 承载物
+toki|R|近入|向目标靠来|移动者 → 目标地点
+tope|R|近距|近|对象甲 → 对象乙
+wagete|R|处空外|在外面|定位物 → 参照物
+waku|R|处侧|在一侧|物体 → 参照物
+wata|R|处顶|在顶上|物体 → 承载物
+wopude|N|水没身|溺水|经历者
+woteta|N|水表上|漂浮|漂浮物
+#身体
+bude|N|口身|嘴
+buhude|N|食化身|胃
+buku|N|口边|嘴唇
+bulo|N|口下|颌
+bupa|N|味片|舌头
+busi|N|口固|牙
+deda|N|身全|身体
+defede|N|血净身|肝
+defo|N|身中|腰
+defofo|N|体内容|腹部
+deke|N|身后|背部
+dekiku|N|血入线|静脉
+deleku|N|血出线|动脉
+delewo|N|身出水|汗液
+depabu|N|身破口|伤口
+depifu|N|血动力|心脏
+desude|N|身前部|胸部
+detaku|N|身上侧|肩部
+detasa|N|身上首|头
+detebo|N|身外层|皮肤
+diwo|N|生液|血液
+diwoku|N|生液线|血管
+dobo|N|手长|手臂
+dofohu|N|手中转|肘部
+dohode|N|手指身|手
+dohu|N|手转|手腕
+doliku|N|手末条|手指
+dotali|N|手大末|拇指
+dote|N|手面|手掌
+fade|N|嗅身|鼻子
+gabo|N|足长|腿
+gadehu|N|足身转|踝部
+gahude|N|腿转部|膝盖
+galiku|N|足末条|脚趾
+galode|N|足下部|脚
+gamibu|N|通声口|喉咙
+gasalu|N|腿根连|髋部
+hafade|N|呼吸身|肺
+hikude|N|知线身|神经
+kate|N|兽外|兽毛皮
+keku|N|背线|脊柱
+kulide|N|支末身|指趾
+kutede|N|侧面肉|脸颊
+mide|N|听身|耳朵
+pifude|N|动力身|肌肉
+pode|N|视身|眼睛
+powo|N|视水|泪液
+sideku|N|硬骨架|骨
+tahide|N|头思身|大脑
+talu|N|头连|颈部
+tede|N|面身|脸
+wopade|N|水分身|肾脏
+#时间与周期
+bibose|N|月长时|月
+boseda|N|久时全|持续很久|实例
+gese|N|夜时|夜晚
+gopose|N|热日季|夏季
+kise|N|收季|秋季
+kupobi|N|7日轮|周
+lipo|N|末光|傍晚
+lose|N|冰季|冬季
+lotose|N|短暂时|持续很短|实例
+pofoke|N|日中后|下午
+popo|N|日光|白天
+pota|N|日高|正午
+sadise|N|初生季|春季
+sefose|N|时内段|时段
+seloti|N|时小点|片刻
+sepa|N|年分|季节
+sepata|N|时分大|小时
+sepotu|N|时日记|日期
+sihupo|N|地转日|日
+supo|N|早光|早晨
+tapobi|N|大日环|年
+#动作与变化
+bafepi|R|寻乐行|玩|参与者 → 游戏
+begumo|R|工得钱|挣得|获得者 → 所得报酬
+bihu|N|复转|摇动|摇动物
+bile|R|倒出|倾倒|倾倒者 → 所倒物质
+bipi|N|圆动|转动|旋转物
+bufoki|R|口内入|吞下|吞咽者 → 吞入物
+deyupu|R|身受坏|伤害|致害者 → 受害者
+dofodo|R|手内持|握持|握持者 → 所持物
+dofu|R|手推|推|施力者 → 被推物
+dogaki|e>e>e>p|手移来|带来|带来者 → 所带物 → 目标地
+dohe|R|手合|拥抱|拥抱者 → 被抱者
+dokido|R|拿入手|拿取|拿取者 → 物品
+dolo|R|手下|按压|施力者 → 被按物
+dosi|R|手固|抓住|捕捉者 → 所抓对象
+dota|R|手上|举起|举起者 → 被举物
+dotegi|R|手擦物|擦|拭擦者 → 表面或物体
+faki|N|气入|呼吸|呼吸者
+fode|R|守身|保护|保护者 → 保护对象
+fosawa|R|守本场|保卫|防守者 → 防守对象
+fufoti|R|击中点|击中|命中者或物 → 目标
+fugapu|R|击向敌|攻击|攻击者 → 攻击目标
+fugu|R|争得|获胜|获胜者 → 比赛
+fule|R|力出|打击|击打者 → 被打对象
+fulufu|N|力对力|搏斗|参战者
+fupale|N|力散出|爆炸|爆炸物
+gafofu|R|向内压|挤压|施力者 → 被挤物
+gafu|R|足击|踢|踢者 → 被踢物
+gawido|R|向己拉|拉|施力者 → 被拉物
+geki|R|暗取|偷取|偷取者 → 被偷物
+gifo|R|物守|保管|保管者 → 所管物
+gilu|R|物触|接触|接触者 → 所触物
+gobugo|R|火食干|烘烤|烘烤者 → 受热食材
+gohuwo|N|热变液|融化|融化物
+gosa|N|火起|燃烧|燃烧物
+gowopi|N|热水动|沸腾|沸腾物
+gudepa|R|得身份|取得身份|主体 → 新身份或状态对象
+gugi|R|得物|获得|获得者 → 所得物
+hehu|R|合变|混合|混合者 → 材料总体
+hufu|R|转力|扭转|操作者 → 被扭物
+huso|N|变异|变化|变化物
+kaba|R|兽找|狩猎|猎取者 → 猎物目标
+kegato|R|后追近|追逐|追逐者 → 追逐目标
+kesapi|R|后从行|跟随|跟随者 → 跟随对象
+kigi|N>e>p|入性|变得|性质 → 经历者
+kube|R|线造|缝制|缝制者 → 所缝物
+kuhebe|R|线群造|编织|编织者 → 织物
+kuludo|R|线系手|绑|捆绑者 → 被绑物
+kutage|R|线悬空|挂|悬挂者 → 悬挂物
+lagu|e>e>e>p|言解|解释|解释者 → 说明内容 → 受众
+legi|e>e>e>p|放物|放置|放置者 → 放置物 → 目标位置
+lidi|R|止命|杀死|致死者 → 死亡者
+lidiye|N|止命人|凶手
+lifu|R|止力|阻止|阻止者 → 拟发生事项
+lopi|N|下行|下降|下降物
+luhe|e>e>e>p|连合|连接|连接者 → 端点甲 → 端点乙
+lumogi|e>e>e>p|互换物|交换|交换者 → 对方 → 交出物
+mebe|N>N|同造|仿制|原型类别 → 物件
+mepi|R|同行|模仿|模仿者 → 原型
+modoye|R|钱用人|雇用|雇用者 → 受雇者
+mole|e>e>e>p|钱给|支付|付款人 → 支付款项 → 收款人
+molebi|e>e>e>p|借出回|借出|出借者 → 出借物 → 借入者
+mopu|e>e>e>p|钱缺|欠|债务人 → 所欠物或金额 → 债权人
+pagi|R|破物|打破|破坏者 → 被破物
+pale|R|分出|分开|分离者 → 待分整体或群体
+pidogi|R|行用物|做|行动者 → 所作用的对象
+pipu|N|事错|差错
+pito|R|事临|发生在…身上|事态 → 涉及者
+pitopi|N|事现态|事态
+pudiye|R|危救人|救援|救援者 → 救援对象
+pudo|R|失有|失去|丧失者 → 原有对象
+puhu|R|坏变|损坏|致损者 → 物件
+puki|R|拒入|拒收|拒收者 → 被提供物
+pulega|R|危出走|逃离|逃离者 → 来源地点
+pusula|R|危先言|警告|警告者 → 受警告者
+sabegi|R|创造物|创建|创建者 → 被创立事物
+sado|R|开手|放开|放开者 → 原受控对象
+sidoki|R|地手取|拾取|拾取者 → 被拾物
+sogu|R|选得|选中|选择者 → 所选项
+some|e>e>e>p|异同|比较|比较者 → 对象甲 → 对象乙
+soti|R|选定|决定|决策者 → 事项
+subepi|R|前备事|准备|准备者 → 所准备的对象
+subo|R|前带|带领|带领者 → 被带领者
+tagoga|N|快急走|赶忙|行动者
+tapi|N|上行|上升|上升物
+tedeta|R|衣身上|穿着|穿着者 → 衣物
+telipo|R|面止光|遮盖|覆盖者 → 被覆盖物
+tepigo|R|面动热|摩擦|摩擦者 → 被摩擦物
+tidu|R|点数|点数|计数者 → 待点对象总体
+tuma|R|符意|表示、意指|表达式或符号 → 所表达的意义
+wedo|R|机手|操控|操作者 → 受控物
+wofe|R|水净|洗|洗涤者 → 被洗物
+woga|N|水走|流|流动物
+wolopi|N|水下动|潜入水中|潜入者
+yobo|R|居留|居住|居住者 → 居住地
+#语言知识与文化
+badila|N|求神言|祈祷|祈祷者
+bahi|R|寻知|研究|研究者 → 课题对象
+bikumi|N|弓线声|小提琴
+bulemi|N|口出声|说话|说者
+defepi|N|身乐行|体育运动
+domi|N|键声|钢琴
+duhi|N|数学|数学
+fedipi|N|乐活动|游戏
+fufe|N|争胜|比赛
+fumi|N|击声|鼓
+gabi|N|足圆|足球
+gediye|N|空灵人|仙子
+gekumi|N|空线声|长笛
+gela|N|闲话|闲谈|说者
+getadi|N|天上灵|神祇
+halapi|N|笑言事|笑话
+hefewa|N|群乐场|音乐会
+hiko|N|知法|科学
+hilu|N|知系|理论
+hite|R|思图|想象，对象可以虚构|想象者 → 想象内容
+kemila|N|新闻言|新闻
+kigu|R|收得|接收|接收者 → 所收物
+kopuye|R|法伤人|惩罚|惩罚者 → 受罚者
+kufumi|N|线弹声|吉他
+lafofe|e>p>p|述内真|故事中成立|叙事 → 内容
+lahuma|e>e>e>p|言变心|说服|说服者 → 对方 → 行动内容
+lasemi|N|诗节声|诗
+lelehi|e>e>e>p|给出信|发送|发送者 → 发送物 → 预定接收者
+lufubi|N|网击圆|网球
+mala|R|怨言|抱怨|抱怨者 → 所怨事项
+mibeye|N|声艺人|音乐家
+midepi|N|声身动|跳舞|舞者
+mifi|N|声序|旋律
+mihe|N|声合|音乐
+mituye|N|曲文人|诗人
+mubi|N|木圆|板球
+pogi|e>e>e>p|显物|展示|展示者 → 展示物 → 受众
+pohiti|N|视思点|观点
+poteyo|N|光影室|电影院
+pugedi|N|坏天灵|恶魔
+puhile|R|假信给|欺骗|欺骗者 → 欺骗对象
+puho|N|危标|警示标识
+puhola|e>e>e>p|罪指言|指控|指控者 → 被指控者 → 所指行为
+pula|N|假言|说谎|说者
+puluma|R|不关注|忽视|主体 → 事项
+sitebe|N|固形造|雕像
+sofu|N|奇力|魔法
+sofuye|N|奇力人|魔法师
+sola|e>e>e>p|异言|争论|争论者 → 对方 → 议题
+supila|N|旧事言|故事
+sutu|N|旧记|历史
+tebe|N|色造|绘画|画者
+tebegi|R|画造物|画出某一题材，题材可虚构|画者 → 所画内容|*
+tetu|N|色文|图像
+tule|N|文送|信件
+wedupi|R|机算行|计算|计算者 → 题项
+welu|N|机系|系统
+#物质
+besigi|N|造材类|材料类别
+betasi|N|锻强材|钢材
+dewo|N|身油|脂肪
+difa|N|生气|氧气
+fafusi|N|吸力金|铁
+fagi|N|气物|气体
+fudu|N|能量|能量
+fulosi|N|弹软材|橡胶
+gegosi|N|黑火石|煤炭
+geku|N|空管|管
+gofa|N|火气|烟
+gogusi|N|火成材|金属
+gotesi|N|火色金|铜
+hesigo|N|混铜黄|黄铜
+husigi|N|变材类|化学物质
+logosi|N|软熔金|锡
+loteku|N|细毛线|毛发
+luwosi|N|黏湿土|黏土
+mosi|N|珍金|金
+mubesi|N|树造材|木材
+posigi|N|白金属|银
+puhugi|N|伤化物|毒物
+siposi|N|硬光石|金刚石
+sitepi|N|固形态|固态物
+sohu|N|酸化|酸，化学物质
+tisi|N|单材|原子
+wogofa|N|水热气|蒸气
+wogogi|N|液火类|醇类
+wohupi|N|液流态|液态物质
+#交通与运输
+bide|N|轮部|轮子
+biya|N|轮具|车
+bogaku|N|长轨线|轨道
+doga|R|控车|驾驶|驾驶者 → 载具
+fubiya|N|力轮具|汽车
+gaboga|N|轨长车|火车
+gatapi|R|骑上行|骑乘|骑乘者 → 所骑对象
+gawoya|N|移水具|船
+gaya|N|移具|载具
+gegawa|N|空车场|机场
+getaya|N|空飞具|航空器
+pifuwe|N|动力机|发动机
+#照护
+dibugi|N|健食物|药物
+fodi|R|护生|照料|照料者 → 被照料者
+#用途、材料与职业
+bepi|N>e>p|职行|以某活动为业|活动性质 → 从业者
+tabesi|N>e>p|主造材|主要材质|材料性质 → 制成品
+tidogi|N>e>p|定用物|指定用途|活动性质 → 器具或设施
+tifo|N>e>p|定容|指定容纳|内容物性质 → 容器
+#社会
+bemo|N|工钱|薪酬
+beyuye|N|工受人|雇员
+dibayo|N|健问室|诊室
+difoye|N|健护人|护理人员
+diko|N|神法|宗教
+dipugi|N|生病类|疾病类别
+fokoye|N|守法人|警察
+gaheti|N|路交点|路口
+gahipo|N|路信光|交通信号灯
+galiwa|N|车停场|停车场
+gugaye|N|乘车人|乘客
+hagi|N|礼物|礼物
+hefupi|N|群斗事|战役
+heko|N|群规|社会规则
+hepayo|N|群分室|公寓
+hikoyo|N|学习室|教室
+hise|N|学段|一节课
+kofohe|N|法守群|警方
+komo|N|法钱|税款
+kotu|N|法文|法律
+lali|N|话终|句子
+lohiye|N|小学人|学童
+mafo|N|心守|谨慎|行动者
+matepi|N|意外事|意外事故
+moye|N|雇人|雇主
+pukopi|N|违法事|罪行
+puwoyo|N|废水室|厕所
+suko|N|旧法|传统
+taye|N|飞人|飞行员
+toyowa|N|暂居场|营地
+toyoye|N|近居人|邻居
+tuwa|N|书场|图书馆
+wakofi|N|庭法序|司法程序
+wakohe|N|国令群|政府
+wapi|N|营行|经营|经营者
+wayewa|N|国人场|国家
+yefi|N|人序|队列
+yelu|N|人系|社会
+yeta|N|人多|人群
+#制度
+behe|N|工群|公司
+desaye|N|部首人|部长
+diwa|N|神场|宗教场所
+felegi|N|好给物|奖赏
+foye|N|囚人|囚犯
+gubiho|N|奖圆标|奖章
+hefu|N|群斗|战争
+hekola|N|群法议|议会
+heso|N|群选|选举
+hetiko|N|双定约|条约
+hidiye|N|信神人|神职人员
+kosaye|N|法助人|律师
+liyeyo|N|闭人室|监狱
+meko|N|平法|公平正义
+mopi|N|偷事|盗窃行为
+moyo|N|钱室|银行
+muyewa|N|田人场|村庄
+pupiko|N|骗事法|欺诈行为
+sowa|N|选国|共和国
+tabi|N|王阴|女王
+tafoyo|N|王家室|王宫
+tahiwa|N|高学场|大学
+tapo|N|王阳|国王
+tawaye|N|王国人|皇帝
+wakoye|N|庭法人|法官
+wasawa|N|国首场|首都
+wasaye|N|国首人|总统
+#日用物品
+biliku|N|围界线|围栏
+bimo|N|圆钱|硬币
+bute|N|口盖|口罩
+dego|N|身温|体温
+delote|N|卧软盖|毯子
+doseya|N|手时具|手表
+fumiya|N|击声具|铃
+gefumi|N|天力声|雷声
+gefupo|N|天电光|闪电
+hehote|N|群标布|旗
+lobite|N|下围衣|裙子
+lofowe|N|冷容机|冰箱
+mebuya|N|平食具|盘子
+posaya|N|光源具|灯
+posetu|N|日期文|日历
+saliya|N|开锁具|钥匙
+sibesi|N|土造块|砖
+siku|N|金线|金属丝
+tadete|N|上身衣|衬衫
+tasite|N|头硬盖|头盔
+tebote|N|外层衣|外套
+teheti|N|衣合点|衣扣
+tepuya|N|面假具|面具
+tewowe|N|衣洗机|洗衣机
+toseyo|N|临时室|帐篷
+tufopa|N|书内片|书页
+#工艺与技术
+belosi|N|造软材|塑料
+besuhi|R|造前思|设计，指向计划中的对象|设计者 → 设计目标
+boya|N|长具|尺
+fapa|N|风片|船帆
+fohedu|R|容积量|容积为|容器或空间 → 体积量
+fubedu|N|电作量|电能
+fufo|N|电容|电池
+fuhu|N|电波|电磁波
+fukipi|R|电入行|充电|操作者 → 设备或电池
+fukiya|N|电入具|充电器
+gebe|R|孔造|钻孔|钻孔者 → 基材
+hepaya|N|双切具|剪刀
+hulu|N|转连|铰链
+humiwe|N|波听机|收音机
+kuhuku|N|钉转线|螺钉
+lemihu|N|传声波|无线电广播
+lopoya|N|微视具|显微镜
+lukuya|N|连线具|缆线
+mebi|R|同复|复制|复制者 → 原件
+pagulo|R|碎成小|磨碎|研磨者 → 原料
+paku|N|切边|刃
+pegadu|N|远路量|英里
+pibafe|N|试求真|实验
+pokitu|R|光取文|扫描|扫描者 → 扫描源
+pomiwe|N|光声机|电视机
+poteya|N|摄图具|相机
+potute|N|光记图|照片
+sifuya|N|重击具|锤子
+sipate|R|硬切画|雕刻|雕刻者 → 被刻基材
+siya|N|土具|铲子
+taya|N|登具|梯子
+teki|R|图取|拍摄|拍摄者 → 实际取景对象
+temebe|R|面平造|打磨|打磨者 → 工件
+tumetu|R|印同文|印刷|印刷者 → 原稿或内容
+tupi|R|记事|记录|记录者 → 所记内容
+woduya|N|液量具|升
+wofuwe|N|水力机|泵
+wokifo|e>e>e>p|液入内|注入|注入者 → 注入物 → 目标体
+#饮食与起居
+boloya|N|长坐具|长凳
+bukuya|N|食刺具|餐叉
+buwo|N|味液|调味汁
+dewofe|N|身水净|洗浴
+dide|N|乳脂|奶油
+disiwo|N|乳固油|黄油
+dolefo|N|拉出容|抽屉
+famu|N|烟草|烟草
+febusi|N|甜食块|糖果
+femubu|N|甜麦食|蛋糕
+fewogi|N|净洗物|肥皂
+fobu|N|中餐|午餐
+fotega|N|内布足|袜子
+gabote|N|腿长衣|裤子
+gate|N|足衣|鞋
+gofo|N|火容|炊锅
+gosogu|N|黄酸果|柠檬
+gumawo|N|果醉水|果酒
+kugu|N|刺果|菠萝
+libu|N|末餐|晚餐
+lipote|N|遮光布|窗帘
+lofedi|N|冷甜乳|冰淇淋
+logogu|N|小红果|樱桃
+mubigu|N|橙圆果|柑橘
+mububu|N|菜鲜食|蔬菜
+mulopa|N|麦细粉|面粉
+pobiya|N|视回具|镜子
+poya|N|视具|眼镜
+sidi|N|固乳|奶酪
+silote|N|地软盖|地毯
+sowo|N|酸液|醋
+subu|N|早餐|早餐
+tedaya|N|毛整具|梳子
+tiwo|N|粒酒|谷物酒
+yatemu|N|伞状植|蘑菇
+#信息与计算
+betufo|R|备文存|备份|操作者 → 数据
+bewetu|R|造机码|编程|编写者 → 所写程序
+dotuya|N|用码具|应用程序
+duhifo|N|数信容|数据库
+duhihe|N|数信集|数据集
+duko|N|算法|算法
+hidutu|N|信数记|数据
+higi|N|信物|信息
+higite|N|思样形|模型
+kotetu|N|方图码|二维码
+lutule|R|连文送|附加文件|发送者 → 附件
+pifiko|N|行序法|操作规程
+potugu|R|读码得|读码|读取者 → 编码标识
+tudefo|N|文件容|文件夹
+tufo|R|文存|保存|操作者 → 数字内容
+tuhi|R|码识|识别|系统或人 → 输入对象
+tuhube|R|文变造|编辑|编辑者 → 文本
+tuke|R|文新|更新|操作者 → 数字内容或软件
+tulepu|R|文去无|删除|操作者 → 所删内容
+tulu|N|码系|软件
+tupigu|R|码试验|测试|测试者 → 被测系统或程序
+tuputi|N|码错点|程序缺陷
+tuteko|N|文形规|文件格式
+tutide|N|文单件|文件
+webe|R|机装|安装|操作者 → 软件
+wetuko|N|机文令|代码
+#智能与自动化
+dewe|N|身机|机器人
+giba|N|样问|提示词
+gido|e>e>e>p|样用|运行模型|操作者 → 模型 → 输入
+gihibe|e>e>e>p|样学造|训练模型|训练者 → 模型 → 训练数据
+gihigu|N|样学得|学习模型
+gilegi|N|样出物|模型输出
+lagi|N|言样|语言模型
+talagi|N|大言样|大语言模型
+wedibe|R|机生造|生成|系统 → 生成物
+wehi|N|机知|人工智能
+wehilu|N|机知系|人工智能系统
+wehuhi|N|机变学|机器学习
+wela|N|机谈|聊天机器人
+wepiwe|N|自行机|自动运行|系统
+wesaye|N|机助人|智能助手
+#设备与网络
+baluhi|R|寻网信|网络检索，不预设命中|使用者 → 检索目标
+dalu|N|全网|互联网
+doduwe|N|携算机|笔记本电脑
+dohoya|N|手指具|鼠标
+dolowe|N|手小机|手机
+filuwa|N|位网场|网址
+fuku|N|电线|电源线
+gakilu|R|访入网|访问网站|访问者 → 站点或资源
+gelu|N|空网|无线网络
+kimiya|N|收声具|麦克风
+lelupi|N|脱网态|离线|用户或设备
+lokihi|R|下取信|下载|接收方 → 所取内容
+lugefo|N|网空存|云存储
+luheku|N|网合线|网络
+luhoga|N|网指向|链接
+luki|R|网入|接入网络|用户或设备 → 网络
+lupoya|N|网看具|浏览器
+lupu|R|网断|断开网络|用户或设备 → 网络
+lutale|R|网上送|上传|发送方 → 所传内容
+lute|N|网面|网页
+luwa|N|网场|网站
+meluwa|N|平网场|平台
+miya|N|听具|耳机
+powe|N|视机|摄像头
+sawe|N|供机|服务器
+tolupi|N|在网态|在线|用户或设备
+tudoya|N|字键具|键盘
+wepote|N|机光面|屏幕
+#账号与交流
+dale|R|公出|发布|发布者 → 所发内容
+depatu|N|身份码|账号
+doluye|N|用网人|用户
+fehi|e>e>e>p|答信|回复|回复者 → 回复内容 → 所回应的消息
+femaho|R|好意标|点赞|操作者 → 对象
+fohifo|N|私信藏|隐私
+fola|N|私言|私信
+fotu|N|密码|密码
+fuhitu|N|电信文|电子邮件
+gapo|R|跟看|关注|关注者 → 账号或频道
+helegi|e>e>e>p|共传物|分享|分享者 → 资源 → 接收方
+helula|N|会网言|线上会议
+hifofi|N|信箱位|邮箱地址
+hila|e>e>e>p|评言|评论|评论者 → 评论内容 → 所评对象
+hilepi|R|信送行|发消息|发送者 → 收件方
+himi|N|信铃|通知
+ligapo|R|止跟看|取消关注|关注者 → 账号或频道
+lipolu|R|止视连|屏蔽|操作者 → 来源或对象
+ludatu|N|网公文|帖子
+lufe|N|网乐|网络游戏
+luhise|N|网学时|网课
+lula|R|网言|网聊|交谈者 → 对方
+lumowa|N|网卖场|网店
+luyehe|N|网人群|群组
+mate|N|情图|表情图
+mitu|N|声记|录音
+pela|R|远话|通话|通话者 → 对方
+pite|N|动图|视频
+tatu|R|登名|注册|注册者 → 账号
+tolete|N|现传图|直播
+tugufe|N|码验真|验证码
+tuki|R|名入|登录|使用者 → 账号
+tuleli|R|名出止|退出登录|使用者 → 账号
+tusate|N|名首图|头像
+yetuho|N|人名号|用户名
+#出行与消费
+begiwa|N|造物场|工厂
+behela|N|工会言|工作会议
+bele|N|造出|生产
+bepo|N|工日|工作日
+betuyo|N|工文室|办公室
+bewa|N|工场|工作场所
+femo|N|净钱|利润
+gafuga|N|足力车|自行车
+gahehu|N|车群流|车流
+gakiwa|N|车入场|车站
+gamodo|N|车价用|出租车
+gatali|N|车多阻|堵车
+gayo|N|旅室|旅馆
+gobuyo|N|火食室|厨房
+heluga|N|群载车|公交车
+kimo|N|入钱|收入
+kotitu|N|约定文|合同
+lebute|N|送餐外|外卖
+lefo|N|送包|包裹
+lekiwa|e>e>e>p|送到场|送达|递送者 → 所送物 → 接收方
+leye|N|送人|配送员
+libe|N|停工|休息
+lumo|R|网买|网购|买方 → 商品
+mobi|e>e>e>p|钱回|退款|退款方 → 退回款项 → 收款方
+modogi|N|卖用物|商品
+modomo|N|租用钱|租金
+modopa|N|钱用片|支付卡
+modose|R|钱用时|租用|租用人 → 租用物
+mofiti|N|钱列单|账单
+mofo|R|钱存|存钱|储蓄者 → 所存款项
+mokitu|N|钱收文|收据
+mowa|N|卖场|商店
+pitu|N|行票|票
+pufoko|N|危保约|保险
+seko|N|时约|预约
+siloga|N|地下车|地铁
+timotu|N|定买文|订单
+yofobe|N|室内工|居家办公
+yopo|N|休日|假日
+#群体与分配
+dutihe|N>e>Q|数定群|取满足数量要求的子集|成员性质 → 集合大小|*
+heda|N>N|群每|全体成员都符合所给性质||*
+taheso|N>Q|多群选|取至少有两个成员的子集||*
+#抽象关系
+balufu|R|需依力|依赖|依赖方 → 所依条件、资源或对象
+bedohu|R|作用变|影响|影响源 → 受影响者
+domelu|R|有相连|有关|对象甲 → 对象乙
+hefoye|R|群中人|是成员|成员 → 团体或组织
+hoye|R|代人|代表|代表者 → 所代表的人或团体
+lataga|R|话主向|关于|作品、话语或议论 → 话题
+lume|R|对同|对应|待配项 → 对应项
+`.trim().split("\n");
+const Words=new Map();
+{ let topic; for(const row of Entries){
+ if(row[0]==="#"){topic=row.slice(1);continue}
+ const [word,type,hint,meaning,roles,special]=row.split("|");
+ Words.set(word,{word,type,hint,meaning,roles,topic,special:!!special})
+}}
+if(typeof module!=="undefined")module.exports={Parts,Words};
+
+;
+'use strict';
+const Reader=(()=>{
+const lex=typeof module==='undefined'?Words:require('./words').Words;
+function error(m,i){throw Error((i===undefined?'':'第 '+(i+1)+' 位　')+m)}
+const stop=c=>!c||/[\s.!。！]/u.test(c);
+const labels='hoti hopa homu hofo hodo hohe'.split(' ');
+const targets=new Set('bapo bado maba tebegi hite besuhi baluhi'.split(' '));
+function entry(word){
+ if(lex.has(word))return lex.get(word);
+ const [stem,end,...rest]=word.split('n'),base=lex.get(stem);
+ if(!base||base.special||rest.length)return;
+ if(labels.includes(end))return {word,stem,end,type:'e',meaning:'派生标签 · '+base.meaning};
+ if(end==='kiho'&&['N','e>p'].includes(base.type))return {word,stem,end,type:'Q',meaning:'引入 · '+base.meaning};
+}
+function adapted(s){
+ let i=0,k=0;
+ while(i<s.length){
+  const j=i;
+  while(i<s.length){
+   if(s[i]==='-'){
+    if(!['t-s','s-h'].includes(s.slice(i-1,i+2)))return false;
+    i++;
+   }else if(s.slice(i,i+2)==='ch')i+=2;
+   else if(/[ptkmnslbdgfhzrvj]/.test(s[i]))i++;
+   else break;
+  }
+  if(['w','y'].includes(s[i])){
+   if(['wu','yi'].includes(s.slice(i,i+2)))return false;
+   i++;
+  }
+  if(k&&i===j||i>=s.length||!/[aeiou]/.test(s[i]))return false;
+  const v=s[i++];if((s[i]==='i'||s[i]==='u')&&s[i]!==v)i++;
+  k++;
+ }
+ return k>0;
+}
+function scan(s){
+ const out=[];let items=[],i=0;
+ const finish=()=>{if(items.length)out.push(items);items=[]};
+ while(i<s.length){
+  const at=i,ch=s[i];
+  if(/[.!。！\r\n]/.test(ch)){finish();i++;continue}
+  if(/\s/u.test(ch)){i++;continue}
+  const short=!items.length&&/^(ha|a|ya|wa)[!！。.]/i.exec(s.slice(i,i+3));
+  if(short){items.push({w:({ha:'haha',a:'soha',ya:'hakehi',wa:'hatafe'})[short[1].toLowerCase()],at});i+=short[0].length;finish();continue}
+  if(ch==='「'||s.slice(i,i+2).toLowerCase()==='nu'){
+   let kind='e',v='';
+   if(ch!=='「'){
+    kind=(s[i+2]||'').toLowerCase();if(!['a','o','e'].includes(kind))error('用 nua、nuo 或 nue 引入原样串',i);
+    i+=3;while(/[ \t]/.test(s[i]))i++;
+   }
+   if(s[i]==='「'){
+    i++;let level=1;
+    while(i<s.length&&level){
+     const c=s[i++];
+     if(c==='\\'&&['\\','「','」'].includes(s[i])){v+=s[i++];continue}
+     if(c==='「')level++;if(c==='」')level--;
+     if(level)v+=c;
+    }
+    if(level)error('引号尚未闭合',at)
+   }else{
+    const d=s.slice(i,i+2).toLowerCase();
+    if(!lex.has(d)||d.length!==2||!/\s/.test(s[i+2]))error('口引需用单拍词作界标',i);
+    const start=i+3;i=start;
+    while(i<s.length&&!(s.slice(i,i+2).toLowerCase()===d&&/\s/.test(s[i-1])&&stop(s[i+2])))i++;
+    if(i===s.length)error('缺少结束界标 '+d,at);
+    v=s.slice(start,Math.max(start,i-1));i+=2;
+   }
+   if(!stop(s[i]))error('引文后请分词',i);
+   if(!v&&kind!=='e')error('名称或借词不能为空',at);
+   items.push({kind,v,w:s.slice(at,i),at});continue;
+  }
+  while(!stop(s[i]))i++;
+  const raw=s.slice(at,i),w=raw.toLowerCase();
+  if(w==='ne'){finish();continue}
+  if(['na','ni','i','u'].includes(w)){items.push({w,at});continue}
+  if(/^[aoe]/.test(w)){
+   if(!adapted(w.slice(1)))error('音译词体不合音系，保留原文可用 nu'+w[0]+'「…」',at);
+   items.push({kind:w[0],v:raw.slice(1),w:raw,at});continue;
+  }
+  if(!entry(w))error('未登记的词形「'+raw+'」，请检查词界或 -n- 后缀',at);
+  items.push({w,at});
+ }
+ finish();
+ if(!out.length)error('请写一句话');
+ return out;
+}
+function group(ts){
+ if(ts.length===1&&['na','ni'].includes(ts[0].w))return {edge:ts[0].w};
+ const stack=[[]];
+ function node(row){
+  if(!row.length)error('空组没有中心');
+  if(row.length===1)return row[0];
+  const [left,head,...right]=row;
+  const depth=1+Math.max(...row.map(x=>x.depth||0));
+  if(depth>128)error('分组超过 128 层');
+  return {head,args:[left,...right],depth,at:left.at};
+ }
+ for(let k=0;k<ts.length;k++){
+  const x=ts[k],row=stack[stack.length-1];
+  if(x.w==='na'){stack.push([]);continue}
+  if(x.w==='ni'){
+   if(stack.length>1){stack.pop();stack[stack.length-1].push(node(row));continue}
+   if(row.length<2||k===ts.length-1)error('回括要收拢至少两项，后面还要有新项',x.at);
+   stack[0]=[node(row)];continue
+  }
+  if(x.w==='i'||x.w==='u'){
+   const a=row.pop(),b=ts[++k];
+   if(!a||!a.w||a.kind||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
+   const link='aou'.includes(a.w.slice(-1))?'i':'u';
+   if(link!==x.w)error('这里需要紧缩元音 '+link,x.at);
+   row.push(node([a,b]));continue
+  }
+  row.push(x)
+ }
+ while(stack.length>1){const inner=stack.pop();stack[stack.length-1].push(node(inner))}
+ return node(stack[0]);
+}
+const tree=n=>n.edge||n.w||'('+[n.head,...n.args].map(tree).join(' ')+')';
+return {entry,labels,targets,error,scan,group,tree,parse:s=>scan(s).map(group)};
+})();
+if(typeof module!=='undefined')module.exports=Reader;
+
+;
+'use strict';
+// 每个节点保留自己的剩余签名。短式 N、R、Q、U 只在填槽时展开。
+const Logic=(()=>{
+const R=typeof module==='undefined'?Reader:require('./parse'),fail=R.error;
+const set=s=>new Set(s.split(' ')),digits='duge duti dupa dumu dufo dudo duhe duku dusa dubi'.split(' ');
+const fold=set('gidahe gidaso ludahe ludaso dafe sofe heta hegu hesoki heme figihe'),cmp=set('meti dulo duta tame lome pume');
+const compare={meti:'=',dulo:'<',duta:'>',tame:'≥',lome:'≤',pume:'≠'};
+const constants={dafese:'⊤',dasepu:'⊥',taki:'10',tapaku:'100',tamuku:'1000',taheku:'1000000',gehe:'∅',gesaduhe:'ℕ',daduhe:'ℤ',dupahe:'ℚ',kuduhe:'ℝ',dugehe:'ℂ',bidu:'π',hufo:'ℯ',geduti:'ⅈ',pulita:'∞'};
+digits.forEach((w,i)=>constants[w]=String(i));
+const symbols={...compare,heta:'+',palo:'−',hegu:'×',mepa:'÷',duguku:'^',dugu:'mod',duludu:':',pugupa:'∣',tomedu:'≈',kihe:'∈',hefo:'⊆',fosohe:'⊊',hesoki:'∪',heme:'∩',sohepa:'∖',hefilu:'×',keluhu:'∘',kume:'∥',kufehe:'⊥',mefe:'↔',soko:'□→',tiso:'⊻',hepu:'↑',sopu:'↓',sofe:'∨'};
+function latest(items,predicate){
+ for(let i=items.length-1;i>=0;i--)if(predicate(items[i]))return items[i]
+}
+const expand=t=>({N:'e>p',R:'e>e>p',Q:'N>p',U:'e>e'})[t]||t;
+function slots(t){const a=t.split('>');return [...a.slice(0,-1),...expand(a[a.length-1]).split('>')]}
+const short=t=>({'e>p':'N','e>e>p':'R','N>p':'Q','e>e':'U'})[t]||t;
+const node=(w,t,a=[],more={})=>({w,t:short(t),a,...more});
+function atom(w){
+ const e=R.entry(w);
+ if(e.end==='kiho')return node('kiho','Q',[atom(e.stem),atom(e.stem+'nhoti')]);
+ return node(w,e.type,[],{definition:e.definition,tag:R.labels.includes(w)||!!e.end,target:R.targets.has(w)?1:-1,plain:!e.special})
+}
+function compile(raw,log,want='p'){
+ if(raw.w){
+  if(raw.kind==='a')return node('借['+JSON.stringify(raw.v)+']',want,[],{loan:true,plain:true});
+  if(raw.kind)return node(raw.kind==='e'?'文本':'tutiho','e',[],{literal:JSON.stringify(raw.v),name:raw.kind==='o'});
+  return atom(raw.w)
+ }
+ const H=raw.head,A=raw.args;
+ const h=compile(H,log,Array(A.length).fill('e').concat(want).join('>')),w=h.w;
+ let sig=slots(h.t),inputs=A.slice(),result,extra={},n=inputs.length;
+ const bare=h.a.length===0;
+ if(bare&&digits.includes(w)){
+  if(n>2)fail('数词作中心时接性质和可选的主述性质',raw.at);
+  sig=['N','N','p'];extra.number=h;
+ }else if(bare&&w==='heho'){
+  if(n===1){
+   const rel=compile(A[0],log,'R');
+   if(rel.t!=='R')fail('在 heho 前填入一个二元关系',raw.at);
+   return node('共用','e>e>e>p',[rel])
+  }
+  if(n%2===0)fail('共享主项后须写成对的关系与宾语',raw.at);
+  sig=['e',...Array.from({length:n-1},(_,i)=>i%2?'e':'R'),'p'];
+ }else if(w==='共用'){
+  if(n<3)fail('重复关系需要至少两个宾语',raw.at);
+  return compile({head:{w:'heho'},args:[A[0],...[].concat(...A.slice(1).map(x=>[{ready:h.a[0]},x]))]},log,want)
+ }else if(bare&&cmp.has(w)&&n>=2){
+  const ops=[w];
+  if(A.some((x,i)=>i>=2&&cmp.has(x.w))){
+   if(n%2||w==='pume')fail('混合比较须逐段写比较词',raw.at);
+   inputs=A.slice(0,2);
+   for(let i=2;i<n;i+=2){
+    if(!cmp.has(A[i].w)||A[i].w==='pume')fail('不能在比较链中插入此项',A[i].at);
+    ops.push(A[i].w);inputs.push(A[i+1]);
+   }
+   n=inputs.length
+  }
+  sig=Array(n).fill('e').concat('p');extra.ops=ops
+ }else if(bare&&fold.has(w)&&(n>=2||w==='figihe')){
+  sig=Array(n).fill(sig[0]).concat(w==='figihe'?'e':h.t.split('>').pop())
+ }
+ const args=inputs.map((v,i)=>v.ready||compile(v,log,sig[i]||'e'));
+ if(h.t==='p>p'&&n===1&&args[0].t==='N'&&!h.loan){
+  log.push('将 '+w+' 逐个作用到性质上，仍得 N');return node('逐个','N',[h,args[0]])
+ }
+ if(sig.length<=n)fail(w+' 缺少可接收的参数位，收到 '+n+' 项',raw.at);
+ result=short(sig.slice(n).join('>'));
+ if(extra.number&&n===1)result='Q';
+ if(w==='luhu'&&bare)extra.target=args[0].target>=0?1-args[0].target:-1;
+ else extra.target=h.target>=n?h.target-n:-1;
+ for(let i=0;i<n;i++){
+  const t=sig[i],x=args[i];
+  if(w==='lataho'&&x.t==='N'&&n===1)return node('话题','N',[x]);
+  if(t==='e'&&result==='p'&&(x.t==='N'||x.t==='Q')){
+   const focus=x.w==='话题',z=focus?x.a[0]:x;
+   let q=z.t==='N'?node('doti','Q',[z]):z;
+   if(focus)q.focus=true;
+   if(h.target===i||w==='heho'&&i>0&&args[i-1].target===1){
+    q=node('dula','e',[q]);log.push(w+' 的目标保留为描述，不引入实际对象')
+   }else log.push(w+' 第 '+(i+1)+' 项'+(z.t==='N'?'补 doti 后':'')+'提升量词');
+   args[i]=q;
+  }else if(short(t)!==x.t)fail(w+' 第 '+(i+1)+' 项需要 '+t+'，实际为 '+x.t,inputs[i].at);
+ }
+ if(['kiho','holugi','hohu'].includes(w)&&!([...h.a,...args][w==='kiho'?1:0]||{}).tag&&n+h.a.length>(w==='kiho'?1:0))fail(w+' 的绑定位需要标签',raw.at);
+ const z=extra.number?node('medu',result,[args[0],extra.number,...args.slice(1)]):{...h,...extra,t:result,a:h.a.concat(args)};
+ log.push(w+'　'+args.map(x=>x.t).join(' · ')+' → '+result);
+ return z
+}
+const people=set('wi yu heyu wiyu wihe');
+const temporal={suse:'∃<',kese:'∃>',dasuse:'∀<',dakese:'∀>',tosuse:'∃近<',tokese:'∃近>',pesuse:'∃远<',pekese:'∃远>',supose:'∃昨天',topose:'∃今天',kepose:'∃明天',sefoti:'∃∈',sefoda:'∀∈',hosupo:'∃前日',hotopo:'∃当日',hokepo:'∃次日'};
+const quant=set('dagi gida tapa doti puti titi dahedo medu loli tali tadu lodu kiho lohe tahe dutihe taheso tidegi');
+const count={medu:'=',loli:'≥',tali:'≤',tadu:'>',lodu:'<'};
+const report=set('lahu lale bafela bapila kowila koyula lapi');
+function analyze(text,{fragment=false,alternate=false}={}){
+ const raw=R.parse(text),log=[],alerts=[],steps=[],turns=[];
+ let serial=0,budget=24000;
+ const fresh=(s='x')=>s+(++serial);
+ const lit=(v,t='e')=>node('',t,[],{value:v});
+ const local=c=>({...c,env:new Map(c.env),vars:[]});
+ const close=(c,s,q='∃')=>c.vars.length?q+c.vars.join(',')+'.('+s+')':s;
+ const isolated=(c,f)=>{const d=local(c);return close(d,f(d))};
+ const join=(a,op='∧')=>'('+a.join(' '+op+' ')+')';
+ const call=(w,a)=>a.length?w+'('+a.join(', ')+')':w;
+ function label(c,k){if(!c.env.has(k))fail('标签 '+k+' 未绑定或已离开作用域');return c.env.get(k)}
+ function mark(c,k,x){if(c.env.has(k))fail('标签 '+k+' 已经可及，请换一个标签');c.vars.push(x);c.env.set(k,x)}
+ function apply(z,c,...tail){return render({...z,a:z.a.concat(tail),t:slots(z.t).slice(tail.length).join('>')},c)}
+ function lambda(z,c){
+  const vars=slots(z.t).slice(0,-1).map(t=>lit(fresh(t==='e'?'x':'P'),t));
+  return 'λ'+vars.map(x=>x.value).join(',')+'.'+isolated(c,d=>apply(z,d,...vars))
+ }
+ function quantify(q,c,body){
+  const w=q.w,[p,b]=q.a,x=lit(fresh()),v=x.value;
+  if(q.value)return call(q.value,['λ'+v+'.'+isolated(c,d=>body(x,d))]);
+  if(w==='doti'&&!q.keep&&q.pass){
+   const restrict=isolated(c,d=>apply(p,d,x));c.vars.push(v);return join([restrict,body(x,c)])
+  }
+  if(w==='kiho'||q.keep){
+   if(!q.keep&&!(b&&b.w))return '引入('+render(p,c)+', '+(b&&b.value||'标签')+', λ'+v+'.'+body(x,local(c))+')';
+   const key=q.keep||b.w,restrict=isolated(c,d=>apply(p,d,x));
+   mark(c,key,v);return join([restrict,body(x,c)])
+  }
+  if(w==='tidegi')return '∃'+v+'.'+isolated(c,d=>body(x,d));
+  if(!quant.has(w))return call(w,[...q.a.map(a=>render(a,c)),'λ'+v+'.'+isolated(c,d=>body(x,d))]);
+  const d=local(c),left=apply(p,d,x);
+  if(w==='taheso'||w==='dutihe'){
+   const u=fresh('y'),G=v+' ⊆ {'+u+' | '+close(d,left).replace(new RegExp('\\b'+v+'\\b','g'),u)+'}';
+   return '∃'+v+'.'+join([G,'|'+v+'| '+(w==='dutihe'?'= '+render(b,c):'≥ 2'),isolated(c,f=>body(x,f))])
+  }
+  const right=isolated(d,f=>body(x,f));
+  if(w==='dagi')return '∀'+v+'.'+close(d,join([left,right],'→'),'∀');
+  if(w==='dahedo')return '∀'+v+'.'+join([close(d,left),close(d,join([left,right]))],'→');
+  const both=close(d,join([left,right]));
+  if(w==='doti'||w==='puti'||w==='titi')return ({doti:'∃',puti:'¬∃',titi:'∃!'})[w]+v+'.'+both;
+  const card='|{'+v+' | '+both+'}|';
+  if(count[w])return card+' '+count[w]+' '+render(b,c);
+  if(w==='tahe')return 'tate('+card+')';
+  if(w==='lohe')return join([card+' > 0','lote('+card+')']);
+  if(w==='tapa')return card+' > |{'+v+' | '+close(d,join([left,'¬('+right+')']))+'}|';
+  return 'gida('+v+' | '+close(d,left)+' ; '+right+')'
+ }
+function render(z,c,r){
+  if(--budget<0)fail('展开过长，请把推导分成几个小组');
+  const {w,a,t}=z,[A,B,C,D,E]=a;
+  if(z.value!==undefined)return call(z.value,a.map(x=>render(x,c)));
+  if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
+  if(z.tag)return label(c,w);
+  if(w==='suho'){if(!c.prev)fail('上句缺少唯一可接续对象，请用明确标签');return c.prev.key?label(c,c.prev.key):c.prev.v}
+  if(t==='Q')return 'λP.'+isolated(c,d=>quantify(z,d,x=>'P('+x.value+')'));
+  if(!['p','a','e'].includes(t))return lambda(z,c);
+  if(w==='kiho'&&!(B&&B.w))return call('kiho',a.map(x=>render(x,c)));
+  const sub=x=>isolated(c,d=>render(x,d)),val=()=>a.map(sub);
+  // 只提升实体槽。先定外层辖域，再展开调序、抽象或关系操作。
+  if(t==='p'&&w!=='heho'&&!quant.has(w)){
+   const i=a.findIndex((x,k)=>x.t==='Q'&&!(w==='giluli'&&k===2));
+   if(i>=0)return quantify(a[i],c,(x,d)=>render({...z,a:a.map((v,k)=>k===i?x:v)},d,r))
+  }
+  // 先提升外层量词，再把已绑定的项代入经类型检查的个人词义。
+  if(z.definition){
+   const fill=x=>{
+    if(x.slot!==undefined)return a[x.slot];
+    const base=atom(x.word),args=x.children.map(fill);
+    return {...base,a:args,t:slots(base.t).pop(),ops:cmp.has(x.word)?[x.word]:undefined}
+   };
+   return render(fill(z.definition),c,r)
+  }
+  if(w==='holugi'||w==='hohu'){
+   const d=local(c),x=C||lit(fresh());
+   d.env.set(A.w,render(x,c));return close(d,render(B,d,r))
+  }
+  if(w==='逐个')return apply(A,c,{...B,t:'p',a:[...B.a,C]});
+  if(w==='话题')return apply(A,c,B);
+  if(w==='luhu')return render({...A,t:'p',a:[...A.a,C,B]},c,r);
+  if(w==='共用'){
+   return join(a.slice(2).map(y=>apply(A,c,B,y)))
+  }
+  if(w==='heho'){
+   function per(x,d){
+    const results=[];
+    for(let k=1;k<a.length;k+=2)results.push(apply(a[k],d,x,a[k+1]));
+    return join(results)
+   }
+   return A.t==='Q'?quantify(A,c,per):per(A,c)
+  }
+  if(w==='giluli')return join([apply(A,c,D),quantify(C,c,(x,d)=>apply(B,d,D,x))]);
+  if(w==='gisa')return join([apply(A,c,C),'¬'+quantify(node('doti','Q',[A]),local(c),(x,d)=>apply(B,d,x,C))]);
+  if(w==='daluko')return quantify(node('dagi','Q',[node('giluhe','N',[B,{...A,a:A.a.concat(D),t:'N'}])]),c,(x,d)=>apply(C,d,D,x));
+  if(w==='gimo')return join([apply(A,c,C),call('gimodu',val())]);
+  if(w==='heda')return quantify(node('dagi','Q',[node('hegi','N',[B])]),c,(x,d)=>apply(A,d,x));
+  if(w==='dula')return call(w,[sub(A)]);
+  if(quant.has(w))return quantify({...z,t:'Q',a:a.slice(0,-1)},c,(x,d)=>apply(a[a.length-1],d,x));
+
+  if(w==='damaye')return sub(A)+' = '+sub(A);
+  if(w==='tiho'){const x=lit(fresh());return 'ι'+x.value+'.'+isolated(c,d=>apply(A,d,x))}
+  if(w==='dafe')return join(a.map(x=>render(x,c)));
+  if(w==='suke'){
+   const d=local(c),p=render(A,d);return close(d,join([p,isolated(d,e=>render(B,e))],'→'),'∀')
+  }
+  if(w==='pufe')return '¬('+sub(A)+')';
+  if(w==='pukeko')return join(['¬('+sub(B)+')',sub(A)],'→');
+  if(['gidahe','gidaso','giluhe','giluso','gipuke','ludahe','ludaso','heluhe'].includes(w)){
+   const n=['ludahe','ludaso','heluhe'].includes(w)?2:1,or=['gidaso','giluso','ludaso'].includes(w);
+   return join(a.slice(0,-n).map((p,i)=>or||w==='gipuke'&&i?' '+(or?'':'¬')+isolated(c,d=>apply(p,d,...a.slice(-n))):apply(p,c,...a.slice(-n))),or?'∨':'∧')
+  }
+  if(w==='gipu')return '¬'+isolated(c,d=>apply(A,d,B));
+  if(w==='luwi')return apply(A,c,B,B);
+  if(w==='lufolu'){const x=lit(fresh());return '∃'+x.value+'.'+isolated(c,d=>join([apply(A,d,C,x),apply(B,d,x,D)]))}
+  if(w==='helidu'||w==='ludupi'){
+   const same=w==='ludupi'?fresh('r'):null;
+   function side(p,q,n,flip){
+    const x=lit(fresh()),y=lit(fresh());
+    const rel=render({...C,t:'p',a:C.a.concat(flip?[y,x]:[x,y])},c,same);
+    return '|{'+x.value+' | '+join([apply(p,c,x),'∃'+y.value+'.'+join([apply(q,c,y),rel])])+'}| = '+sub(n)
+   }
+   return (same?'∃'+same+'.':'')+join([side(A,D,B,false),side(D,A,E,true)])
+  }
+  if(w==='piho')return render(A,c,sub(B));
+  if(['gipili','pisalu','dasefo','libose'].includes(w)){
+   const event=r||fresh('r'),u=lit(event),p=render(A,c,event);
+   const role=w==='gipili'?apply(B,c,u):w==='pisalu'?apply(B,c,u,C):call(w,[event,sub(B)]);
+   return (r?'':'∃'+event+'.')+join([p,role])
+  }
+  if(w==='tebegi')return render(node('pisalu','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r);
+  if(report.has(w)){
+   const e=r||fresh('r'),participants=a.slice(0,-1).map(sub);
+   const ctx={...local(c),talk:[...c.talk,{who:participants[0],to:participants[1]||'lapiyu('+e+')',e}],time:'lapise('+e+')'};
+   return (r?'':'∃'+e+'.')+call(w,[e,...participants,close(ctx,render(a[a.length-1],ctx))])
+  }
+  const speech=c.talk[c.talk.length-1];
+  if(['howi','hoyu','hose','hositi','hosapi','hotabo','hosupo','hotopo','hokepo'].includes(w)&&!speech)fail(w+' 要在转述内容中使用');
+  if(w==='hotabo')return render(A,{...c,talk:c.talk.slice(0,-1)});
+  if(speech){
+   if(w==='howi')return speech.who;if(w==='hoyu')return speech.to;
+   if(w==='hose')return 'lapise('+speech.e+')';if(w==='hositi')return 'lawasa('+speech.e+')';if(w==='hosapi')return speech.e
+  }
+  if(w==='lase')return 'S';if(w==='tose')return c.time;
+  if(['tiseso','latoso','suduse','keduse'].includes(w)){
+   const time=w==='latoso'?'S':w==='tiseso'?sub(A):c.time+(w==='suduse'?'−':'+')+sub(A);
+   return '@['+time+']('+render(a[a.length-1],{...c,time})+')'
+  }
+  if(temporal[w]){
+   const op=temporal[w],x=fresh('t'),source=op.endsWith('∈')?sub(A):w.startsWith('ho')?'lapise('+speech.e+')':c.time;
+   const d={...(op[0]==='∀'?local(c):c),time:x};
+   const inside=render(a[a.length-1],d);
+   return op[0]+x+op.slice(1)+source+'.@['+x+']('+(op[0]==='∀'?close(d,inside):inside)+')'
+  }
+  if(['fupi','koti','kosafu','kosako'].includes(w))return (w==='koti'||w==='kosako'?'□':'◇')+(B?'['+sub(A)+']':'')+'('+sub(B||A)+')';
+  if(z.ops){
+   const parts=val(),tests=[];
+   for(let i=1;i<a.length;i++)for(let j=w==='pume'?0:i-1;j<i;j++){
+    if(tests.length>2000)fail('比较链过长');
+    tests.push(parts[j]+' '+compare[z.ops[i-1]||w]+' '+parts[i])
+   }
+   return tests.length===1?tests[0]:join(tests)
+  }
+  if(constants[w])return constants[w];
+  if(symbols[w])return join(val(),symbols[w]);
+  if(w==='figihe')return '{'+val().join(', ')+'}';
+  if(w==='gikihe'||w==='gidadu'){const x=lit(fresh()),s='{'+x.value+' | '+isolated(c,d=>apply(A,d,x))+'}';return w==='gikihe'?s:'|'+s+'|'}
+  if(w==='hegi')return sub(B)+' ∈ '+sub(A);
+  if(w==='hetidu')return '|'+sub(A)+'|';
+  if(w==='dulufi'||w==='tutidu'){const d=val();if(d.every(x=>/^\d+$/.test(x)))return d.join(w==='dulufi'?'':'.')}
+  if(w==='lataho'||w==='siti')return sub(A);
+  if(people.has(w)&&alternate&&turns.length%2&&['wi','yu'].includes(w))return w==='wi'?'yu':'wi';
+  if(['sutila','subala','sufela','subapi'].includes(w)){
+   const turn=latest(turns,x=>w==='sutila'||x.mode===({subala:'问',sufela:'述',subapi:'请'})[w]);
+   if(!turn)fail(w+' 没有可取的话轮');return '话轮'+turn.i
+  }
+  if(t==='p'&&z.plain){
+   const e=r||fresh('r');
+   return (r?'':'∃'+e+'.')+call(w,[e,...val()])
+  }
+  if(r&&t==='p')fail(w+' 没有可提取的单一实例');
+  return call(w,val())
+ }
+function select(z,c){
+  while(z.t==='p'&&z.a.length===1&&z.a[0].t==='p')z=z.a[0];
+  if(!z.plain||z.t!=='p')return;
+  const a=z.a.filter(x=>!people.has(x.w)),b=a.filter(x=>x.focus||x.w==='lataho');
+  if(b.length!==1&&a.length!==1)return;
+  let x=b[0]||a[0];if(!x)return;
+  if(x.w==='lataho')x=x.a[0];
+  if(x.w==='doti'){for(const y of a)if(y.w==='doti')y.pass=true;x.keep='·'+fresh('s');return {key:x.keep}}
+  if(x.w==='kiho')return {key:x.a[1].w};
+  if(x.tag)return {key:x.w};
+  if(x.w==='suho')return c.prev;
+  if(x.name||x.w==='tutiho')return {v:render(x,c)}
+ }
+ const callsPrevious=z=>z.w==='suho'||z.a.some(callsPrevious);
+ const root={env:new Map(),time:'T',talk:[],vars:[],lines:[]};
+ const frames=[root];
+ const next=raw.map((v,i)=>v.edge?null:compile(v,log));
+ for(let i=0;i<raw.length;i++){
+  const item=raw[i],c=frames[frames.length-1],z=next[i];
+  if(item.edge){
+   c.prev=null;
+   if(item.edge==='na'){frames.push({...local(c),lines:[]});continue}
+   if(frames.length===1||!c.lines.length)fail('段尾缺少有内容的段首');
+   frames.pop();frames[frames.length-1].lines.push(close(c,join(c.lines)));frames[frames.length-1].prev=null;continue
+  }
+  if(!['p','a'].includes(z.t)&&(!fragment||raw.length>1))fail('当前得到 '+z.t+'，整句需要 p 或 a。可改用片段模式');
+  const prev=next[i+1]&&callsPrevious(next[i+1])?select(z,c):null;
+  const act=z.t==='a',base=act?local(c):c;
+  const result=render(z,base);
+  const f=act?close(base,result):result;
+  c.lines.push(f);c.prev=prev;
+  let main=z;
+  while(main.t==='a'&&main.a.length&&['hala','gola','koha','talaha','mahala','tiyu','bila'].includes(main.w))main=main.a[main.a.length-1];
+  const mode=['bafe','bagi','bahelu','baso'].includes(main.w)?'问':['bayu','koyu','hema'].includes(main.w)?'请':!act||main.w==='fela'?'述':'行为';
+  const answer={fefe:'bafe',fepu:'bafe',hofe:'bagi',feso:'bahelu',sosu:'baso',soke:'baso',kife:'请',puko:'请'}[main.w];
+  const turn={i:turns.length+1,mode,w:main.w};
+  if(answer){
+   let to=latest(turns,x=>x.mode!=='行为');
+   if(z.w==='bila'&&z.a[0].w==='filaho')to=turns[Number(render(z.a[0].a[0],c))-1];
+   if(to&&(to.w===answer||to.mode===answer||answer==='bafe'&&to.mode==='述'))turn.reply=to.i;
+   else alerts.push('第 '+turn.i+' 轮缺少匹配的前文，回应暂不落实')
+  }
+  turns.push(turn);steps.push({tree:R.tree(item),type:z.t,formula:f,head:z.w,reply:turn.reply})
+ }
+ if(frames.length>1)fail('尚有段落未用 Ni. 闭合');
+ const dialogue=steps.some(x=>x.type==='a');
+ const labels={};
+ for(const [key,value] of root.env)if(!key.startsWith('·'))labels[key]=value;
+ return {steps,turns,log,alerts,formula:close(root,root.lines.length===1?root.lines[0]:join(root.lines,dialogue?'；':'∧')),labels}
+}
+return {analyze,slots,compile,symbols,constants};
+})();
+if(typeof module!=='undefined')module.exports=Logic;
+
+;
+'use strict';
+// 本地词表只存可编辑字段。每次载入时重建并检查表达式树。
+const Personal=(()=>{
+ const dict=typeof module==='undefined'?{Words,Parts}:require('./words');
+ const logic=typeof module==='undefined'?Logic:require('./meaning');
+ const core=new Map(dict.Words);
+ const key='suli.mneme.user.v1';
+ const types=['N','R','e>e>e>p','e','p','e>e','e>e>e'];
+ const operators=['pufe','dafe','sofe','mefe','meti','pume','wi','yu','dafese','dasepu'];
+ const fail=s=>{throw Error(s)};
+ function definition(script,type){
+  const signature=logic.slots(type),result=signature.pop(),used=new Set();
+  let i=0;
+  function skip(){while(/\s/.test(script[i]||''))i++}
+  function take(ch){skip();if(script[i]===ch){i++;return true}return false}
+  function need(s){fail('脚本第 '+(i+1)+' 位需要'+s)}
+  function expression(expected,depth){
+   if(depth>12)fail('脚本嵌套最多 12 层');
+   skip();
+   const match=/^(\$[1-9]|[a-z]+)/.exec(script.slice(i));
+   if(!match)need('词形或参数');
+   const word=match[1];i+=word.length;
+   if(word[0]==='$'){
+    const slot=+word[1]-1;
+    if(!signature[slot])fail('该签名没有参数 '+word);
+    if(signature[slot]!==expected)fail(word+' 是 '+signature[slot]+'，此处需要 '+expected);
+    used.add(slot);return {slot}
+   }
+   const entry=core.get(word);
+   if(!entry||!(operators.includes(word)||(!entry.special&&types.includes(entry.type))))
+    fail('脚本不能调用 '+word+'，请使用指南中允许的内置词');
+   const args=logic.slots(entry.type),output=args.pop();
+   if(output!==expected)fail(word+' 返回 '+output+'，此处需要 '+expected);
+   const children=[];
+   if(args.length){
+    if(!take('('))need('左括号 (');
+    args.forEach((t,j)=>{
+     if(j&&!take(','))need('逗号和第 '+(j+1)+' 项');
+     children.push(expression(t,depth+1))
+    });
+    if(!take(')'))need('右括号 )')
+   }
+   return {word,children}
+  }
+  const tree=expression(result,1);
+  skip();if(i!==script.length)fail('脚本第 '+(i+1)+' 位有多余内容');
+  signature.forEach((t,j)=>{if(!used.has(j))fail('缺少参数 $'+(j+1))});
+  return tree
+ }
+ function check(data){
+  if(!data||typeof data!=='object')fail('词条格式不正确');
+  function field(k,n){
+   const s=data[k]===undefined?'':data[k];
+   if(typeof s!=='string'||s.length>n||/[\x00-\x1f]/.test(s)&&k!=='script')fail(k+' 格式有误或超过 '+n+' 字');
+   return s.trim()
+  }
+  const word=field('word',8).toLowerCase(),type=field('type',16),meaning=field('meaning',160);
+  const units=word.match(/../g);
+  if(!/^(?:[a-z]{2}){2,4}$/.test(word)||!units.every(f=>dict.Parts[f]))fail('请用部件表中的 2 至 4 个音节拼写，不加空格或 -n-');
+  if(core.has(word))fail(word+' 已收录在内置词典中');
+  if(!meaning)fail('请填写释义');
+  if(!types.includes(type))fail('请选择指南中列出的类型');
+  const hint=field('hint',16)||units.map(f=>dict.Parts[f][0]).join('');
+  if(Array.from(hint).length!==units.length)fail('联想字须每拍一个字，留空可自动生成');
+  const roles=field('roles',120),script=field('script',512);
+  const tree=script?definition(script,type):null;
+  return {word,type,meaning,hint,roles,script,definition:tree,topic:'个人词条',special:false,personal:true}
+ }
+ function decode(json){
+  let rows;
+  try{rows=JSON.parse(json)}catch(e){fail('请使用个人词典导出的 JSON 文件')}
+  if(!Array.isArray(rows)||rows.length>2000)fail('请使用最多 2000 条的个人词条数组');
+  const seen=new Set();
+  return rows.map(row=>{
+   const item=check(row);
+   if(seen.has(item.word))fail('词条重复 · '+item.word);
+   seen.add(item.word);return item
+  })
+ }
+ function encode(rows){
+  return JSON.stringify(rows,['word','type','meaning','hint','roles','script'],2)
+ }
+ function install(rows){
+  for(const [w,item] of dict.Words)if(item.personal)dict.Words.delete(w);
+  rows.forEach(item=>dict.Words.set(item.word,item))
+ }
+ return {check,decode,encode,install,key,types}
+})();
+if(typeof module!=='undefined')module.exports=Personal;
+
+;
+'use strict';
+(()=>{
+// 仍缓存着旧首页的浏览器可能单独请求 site.js。
+if(typeof tool==='undefined'){
+ if(document.getElementById('page-home')&&location.search!=='?v=3')location.replace('index.html?v=3'+location.hash);
+ return
+}
+const id=x=>document.getElementById(x),html=(k,s)=>id(k).innerHTML=s;
+const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const entryLink=w=>'<a href="lex.html?word='+w+'#w-'+w+'">'+w+'</a>';
+const args=new URLSearchParams(location.search);
+const message=s=>id('notice').textContent=s;
+let mine=[],source=null,locked=false;
+try{
+ source=localStorage.getItem(Personal.key);
+ if(source)mine=Personal.decode(source);
+ Personal.install(mine)
+}catch(e){locked=true;message('无法读取个人词典，内置功能仍可用。'+e.message)}
+function ready(){
+ id('fallback').hidden=true;id('interactive').hidden=false
+}
+if(tool==='read'){
+ if(mine.length)message('已载入 '+mine.length+' 个个人词条');
+html('samples',samples.map(([label,s],i)=>'<button data-sample="'+i+'"><small>'+label+'</small><code>'+esc(s)+'</code></button>').join(''));
+function analyze(){
+ const s=id('input').value;
+ try{
+  const r=Logic.analyze(s,{fragment:id('fragment').checked,alternate:id('alternate').checked});
+  const tokens=[...new Set([].concat(...Reader.scan(s)).filter(x=>!x.kind&&Reader.entry(x.w)).map(x=>x.w))];
+  let out='<div class="formula"><small>逻辑式</small>'+esc(r.formula)+'</div>';
+  for(const alert of r.alerts)out+='<p class="err">'+esc(alert)+'</p>';
+  out+='<h3>分组树　<small>中心在括号内排第一</small></h3>'+r.steps.map((x,i)=>'<div class="tree"><small>'+(i+1)+'　/　'+esc(x.type)+(x.reply?'　回应第 '+x.reply+' 轮':'')+'</small><code>'+esc(x.tree)+'</code></div>').join('');
+  if(r.log.length)out+='<details open><summary>组合步骤</summary><ol>'+r.log.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details>';
+  const labels=Object.entries(r.labels);if(labels.length)out+='<p>可及标签　'+labels.map(([w,v])=>entryLink(w)+' = '+esc(v)).join('　')+'</p>';
+  out+='<div class="row"><small>查词</small>'+tokens.map(entryLink).join('')+'</div>';
+  html('out',out)
+ }catch(e){html('out','<div class="err">'+esc(e.message)+'</div>')}
+}
+id('analyze').onclick=analyze;id('fragment').onchange=id('alternate').onchange=analyze;
+id('input').oninput=()=>html('out','');id('input').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')analyze()};
+function loadText(s,fragment=false){id('input').value=s;id('fragment').checked=fragment;analyze()}
+
+ id('samples').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  loadText(samples[b.dataset.sample][1]);if(innerWidth<941)id('input').scrollIntoView()
+ };
+ loadText(args.get('text')||id('input').value,args.get('fragment')==='1');
+ ready();return
+}
+const forms=w=>w.match(/../g);
+let all=[...Words.values()];
+const cats=id('category'),q=id('q');
+for(const t of new Set(all.map(x=>x.topic)))cats.add(new Option(t,t));
+cats.add(new Option('个人词条','个人词条'));
+const hit=x=>'<button class="hit" data-word="'+x.word+'"><b>'+x.word+'</b><span>'+esc(x.meaning)+'</span><small>'+esc(x.type)+'</small></button>';
+let list=[],limit=60,cv='';
+function matches(){
+ html('matches',list.slice(0,limit).map(hit).join('')+(list.length>limit?'<button id="more">再显示 60 条</button>':''));
+ id('hits').textContent=list.length+' 词'+(cv?' · 含 '+cv:'')
+}
+function select(w,focus=false){
+ const x=Reader.entry(w);
+ if(!x&&cats.value==='个人词条'&&!mine.length){html('entry','<h2>还没有个人词条</h2><p>点「添加词条」新建，或从 JSON 备份导入。</p>');return}
+ if(!x){html('entry','<h2>未找到</h2><p>试试输入一拍，或清空主题筛选。</p>');return}
+ document.querySelectorAll('#matches .hit').forEach(b=>b.classList.toggle('active',b.dataset.word===w));
+ if(x.stem){html('entry','<small>规则派生</small><h2>'+x.stem+'<span style="color:#a34724">n</span>'+x.end+'</h2><p>'+esc(x.meaning)+'</p><p>词干 '+entryLink(x.stem)+'　后缀 '+entryLink(x.end)+'</p><p>'+(x.type==='Q'?'引入后用 '+entryLink(x.stem+'nhoti')+' 接续。':'整个词形作一个独立标签，使用前需要绑定。')+'</p>');if(focus&&innerWidth<941)id('entry').scrollIntoView();return}
+ const sign=Logic.symbols[w]||Logic.constants[w]||'';
+ const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(Array.from(x.hint)[i])+'」</small></a>').join('');
+ const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
+ const ex=examples[w];
+ html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
+ '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
+ (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
+ (ex||'')+(aff.length?'<details><summary>可用派生</summary><div class="row">'+aff.join('')+'</div></details>':'')+
+ '<p><a href="logic.html#s1">读懂类型 →</a></p>'+(x.personal?actions(x):''));
+ if(focus&&matchMedia('(max-width:940px)').matches)id('entry').scrollIntoView()
+}
+function search(word=''){
+ const term=q.value.trim().toLowerCase(),d=Reader.entry(term);
+ list=all.filter(x=>(!cv||forms(x.word).includes(cv))&&(!cats.value||x.topic===cats.value)&&
+ (!term||[x.word,x.meaning,x.hint,x.roles||'',forms(x.word).map(v=>Parts[v][0]).join('')].some(s=>s.includes(term))));
+ if(term)list.sort((a,b)=>Number(b.word===term)-Number(a.word===term)||Number(b.word.startsWith(term))-Number(a.word.startsWith(term)));
+ if(d&&d.stem&&!cv&&!cats.value)list.unshift(d);
+ limit=60;matches();id('matches').scrollTop=0;select(word||(list[0]||{}).word||'')
+}
+q.oninput=()=>{cv='';search()};cats.onchange=()=>search();
+id('reset').onclick=()=>{cv=cats.value=q.value='';search('wi')};
+id('save').onclick=()=>{
+ const rows=[['词','释义','类型','主题','部件','联想','参数或说明'],...list.map(x=>[x.word,x.meaning,x.type,x.topic,x.stem||forms(x.word).map(f=>Parts[f][0]).join(''),x.hint,x.roles])];
+const cell=x=>String(x||'').replace(/^\s*[=+@-]/,"'$&");
+ download('Mneme.tsv','\ufeff'+rows.map(row=>row.map(cell).join('\t')).join('\n'),'text/tab-separated-values')
+};
+function download(name,data,type){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));a.download=name;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+id('matches').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.word)select(b.dataset.word,true);
+ if(b.id==='more'){const scroll=id('matches').scrollTop;limit+=60;matches();id('matches').scrollTop=scroll}
+};
+function trial(x){
+ const n=Logic.slots(x.type).length-1;
+ return (n?'wi ':'')+x.word+(n>1?' yu':'')+(n>2?' wi':'')
+}
+function actions(x){
+ const text=trial(x);
+ return (x.script?'<div class="tree">语义脚本<code>'+esc(x.script)+'</code></div>':'')+
+ '<div class="row"><a href="read.html?text='+encodeURIComponent(text)+'&amp;fragment=1">在解析器试用 →</a>'+
+ '<button data-edit="'+x.word+'">编辑</button><button data-delete="'+x.word+'">删除</button></div>'
+}
+let editing='';
+const editor=id('editor'),fields=['word','type','meaning','hint','roles','script'];
+function signature(){
+ const sig=Logic.slots(id('type').value),out=sig.pop();
+ id('signature').textContent=(sig.map((t,i)=>'$'+(i+1)+' 为实体').join('，')||'无参数')+'　→　'+(out==='p'?'命题':'实体')
+}
+function feedback(s,error=false){
+ id('feedback').textContent=s;id('feedback').className=error?'err':''
+}
+function edit(item={}){
+ editing=item.personal?item.word:'';
+ fields.forEach(k=>id(k).value=item[k]||(k==='type'?'N':''));
+ id('word').readOnly=!!editing;id('demo').hidden=!!editing;
+ id('editTitle').textContent=editing?'编辑 '+editing:'添加词条';
+ editor.hidden=false;signature();feedback('');editor.scrollIntoView();id(editing?'meaning':'word').focus()
+}
+function validate(){
+ const data={};fields.forEach(k=>data[k]=id(k).value);
+ const item=Personal.check(data);
+ if(Words.has(item.word)&&item.word!==editing)throw Error('已有同名个人词条，请从词条详情编辑');
+ return item
+}
+function store(rows){
+ if(locked)throw Error('本地词典不可写，请检查浏览器的网站数据权限和已存词条');
+ if(localStorage.getItem(Personal.key)!==source)throw Error('其他页面已修改词典，请刷新后重试');
+ const next=Personal.encode(rows),checked=Personal.decode(next);
+ localStorage.setItem(Personal.key,next);
+ source=next;mine=checked;Personal.install(mine);all=[...Words.values()];updateCount()
+}
+function updateCount(){id('mine').textContent='个人词条 · '+mine.length}
+id('type').onchange=signature;
+id('add').onclick=()=>edit();
+id('cancel').onclick=()=>editor.hidden=true;
+id('demo').onclick=()=>edit({word:'pugeyo',meaning:'没在睡觉',hint:'非夜休',roles:'睡者',script:'pufe(geyo($1))'});
+editor.oninput=()=>feedback('');
+id('check').onclick=()=>{
+ try{
+  const x=validate();
+  Words.set(x.word,x);
+  try{
+   const s=trial(x);
+   feedback('检查通过　'+s+'　→　'+Logic.analyze(s,{fragment:true}).formula)
+  }finally{Personal.install(mine)}
+ }catch(e){feedback(e.message,true)}
+};
+editor.onsubmit=e=>{
+ e.preventDefault();
+ try{
+  const x=validate();store(mine.filter(y=>y.word!==editing).concat(x));
+  editor.hidden=true;cv=cats.value='';q.value=x.word;search();
+  message('已保存 '+x.word+'，可在解析器中试用。');id('entry').scrollIntoView({block:'nearest'})
+ }catch(err){feedback(err.message,true)}
+};
+id('entry').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.edit)edit(Words.get(b.dataset.edit));
+ const w=b.dataset.delete;
+ if(w&&confirm('从个人词典中删除 '+w+'？')){
+  try{
+   store(mine.filter(x=>x.word!==w));if(editing===w)editor.hidden=true;
+   id('reset').click();message('已删除 '+w)
+  }catch(err){message(err.message)}
+ }
+};
+id('mine').onclick=()=>{cv=q.value='';cats.value='个人词条';search()};
+id('export').onclick=()=>download('Mneme-personal.json',Personal.encode(mine),'application/json');
+id('import').onclick=()=>id('file').click();
+id('file').onchange=()=>{
+ const f=id('file').files[0];if(!f)return;
+ id('file').value='';
+ if(f.size>8000000){message('请选择 8 MB 以内的个人词典');return}
+ const reader=new FileReader();
+ reader.onerror=()=>message('无法读取文件');
+ reader.onload=()=>{
+  try{
+   const extra=Personal.decode(reader.result).filter(x=>{
+    const old=Words.get(x.word);
+    if(old&&Personal.encode([old])!==Personal.encode([x]))throw Error(x.word+' 与现有词条冲突');
+    return !old
+   });
+   if(extra.length)store(mine.concat(extra));
+   id('mine').click();message('导入完成，新增 '+extra.length+' 条。')
+  }catch(err){message('未导入。'+err.message)}
+  id('notice').scrollIntoView({block:'nearest'})
+ };
+ reader.readAsText(f)
+};
+const requested=args.get('word')||'';
+if(owns(Parts,args.get('cv')))cv=args.get('cv');
+else if(Reader.entry(requested))q.value=requested;
+search(q.value||cv?'':'wi');updateCount();ready();id('add').hidden=false;
+if(args.get('new')==='pugeyo')id('demo').click();
+else if(q.value&&innerWidth<941)id('entry').scrollIntoView()
+})();
+
+})();</script>
+</body></html>

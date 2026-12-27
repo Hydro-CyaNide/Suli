@@ -1,30 +1,48 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=2"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=3"></head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="#home"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
-<nav><a href="learn.html">教材</a><a href="#spec">设定</a><a href="#logic">语义</a><a href="#read">解析器</a><a href="#lex">词典</a><a href="#parts">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
+<nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
 <main class="wrap">
-<noscript>可直接阅读<a href="learn.html">八课教材</a>。解析器和查词功能需要 JavaScript。</noscript>
 <section id="page-home">
 <div class="hero"><div><div class="tag">SULI　 /　 MNEME</div><h1>从一拍到一句</h1>
 <p>用音节记住词，用位置读懂句子。<br>在这里，每个词都有线索，每个组都从第二项开始读。</p>
-<div class="row"><a class="go" href="learn.html">开始第一课　→</a><a class="link" href="#spec">阅读设定</a></div></div>
-<div class="demo"><div class="row spread"><small>试试换一个音节</small><span class="dot">●　感知</span></div><div class="phrase"><a href="#lex/wi">wi<small>我</small></a><button id="pivot"></button><a href="#lex/yu">yu<small>你</small></a></div><div id="tune" class="row"></div><a id="live" class="link"></a></div></div>
+<div class="row"><a class="go" href="learn.html">开始第一课　→</a><a class="link" href="spec.html">阅读设定</a></div></div>
+<div class="demo"><div class="row spread"><small>感知动词对照</small><span class="dot">●　感知</span></div><div class="phrase"><a href="lex.html?word=wi#w-wi">wi<small>我</small></a><button id="pivot" disabled>migu<small>听见</small></button><a href="lex.html?word=yu#w-yu">yu<small>你</small></a></div><div id="tune" class="row"></div><a id="live" class="link" href="read.html?text=wi%20migu%20yu">我听见你　·　查看推导 →</a></div></div>
 <section class="landing"><div class="tag">学习与查阅</div><div class="cards">
 <a href="learn.html"><i>01</i><b>简明教材</b>八课，从填位置到跨句回指。每课一道练习。<em>翻开教材 →</em></a>
-<a href="#logic"><i>02</i><b>形式语义</b>读懂 λ、∃ 和 ∀，看清一个算子管到哪里。<em>查看语义 →</em></a>
-<a href="#read"><i>03</i><b>句子解析器</b>输入词组或整段话，检查分组、类型和逻辑式。<em>试写一句 →</em></a>
-<a href="#lex"><i>04</i><b>词典与部件</b>从中文、拼写或提示字查找 1,562 个词。<em>打开词典 →</em></a>
+<a href="logic.html"><i>02</i><b>形式语义</b>读懂 λ、∃ 和 ∀，看清一个算子管到哪里。<em>查看语义 →</em></a>
+<a href="read.html"><i>03</i><b>句子解析器</b>输入词组或整段话，检查分组、类型和逻辑式。<em>试写一句 →</em></a>
+<a href="lex.html"><i>04</i><b>词典与部件</b>从中文、拼写或提示字查找 1,562 个词。<em>打开词典 →</em></a>
 </div></section></section>
-<section id="page-book" hidden><div class="bookhead row spread"><div class="tag" id="bookname"></div><button id="print">打印 / 存为 PDF</button></div><div class="bookgrid"><aside id="toc"></aside><article id="pages"></article></div></section>
-<section id="page-read" hidden><div class="title"><div class="tag">句法　/　语义</div><h1>解析器</h1><p>空格分词。句号、换行或 ne 分句。按 Ctrl + Enter 解析。</p></div>
-<div class="workspace"><div class="panel"><textarea id="input" rows="4" spellcheck="false" aria-label="输入句子">yu migu wi</textarea>
-<div class="row spread opts"><div class="row"><label><input type="checkbox" id="fragment">允许片段</label><label><input type="checkbox" id="alternate">双人轮换</label></div><button class="go" id="analyze">解析 →</button></div>
-<div id="out" aria-live="polite"></div></div>
-<aside class="panel"><b>试读例句</b><div id="samples"></div><p class="muted">点选下划线词形可查词。解析结果保留词典中的算子，不计算现实真值。</p></aside></div></section>
-<section id="page-lex" hidden><div class="title"><div class="tag">1,562 个词　/　58 个主题</div><h1>词典</h1></div>
-<div class="workspace dict"><div class="panel"><div class="row"><input id="q" type="search" placeholder="查词形、汉义、部件或标签" aria-label="查词"><select id="category" aria-label="主题"><option value="">全部主题</option></select></div><div class="row spread stats"><span id="hits"></span><button id="reset">重置</button><button id="save">导出 TSV</button></div><div id="matches"></div></div><div class="panel" id="entry"></div></div></section>
-<section id="page-parts" hidden><div class="title"><div class="tag">13 组声母　/　5 个元音</div><h1>63 个部件</h1><p>选一拍，看看它在不同词里的联想。格中的字只提示核心概念。</p></div>
-<div class="workspace"><div class="panel" id="keys"></div><div id="part" class="panel"></div></div></section>
-</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="#home">首页</a><a href="#spec">设定</a><a href="#parts">部件表</a></footer>
-<script src="words.js"></script><script src="parse.js?v=2"></script><script src="meaning.js?v=2"></script><script src="material.js?v=2"></script><script src="site.js?v=2"></script></body></html>
+</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="spec.html">设定</a><a href="parts.html">部件表</a></footer>
+<script>
+(function(){
+ function legacy(){
+  var a=location.hash.slice(1).split('/'),name=a[0],p=a[1]||'',q=a[2]||'',suffix='';
+  if(!/^(learn|spec|logic|lex|read|parts)$/.test(name))return;
+  if(name==='read'&&q)suffix='?text='+encodeURIComponent(decodeURIComponent(q))+(p==='f'?'&fragment=1':'');
+  else if(name==='parts'&&/^[a-z]{2}$/.test(p))suffix='#p-'+p;
+  else if(name==='lex'&&p==='part'&&/^[a-z]{2}$/.test(q))suffix='?cv='+q;
+  else if(name==='lex'&&/^[a-z]+$/.test(p))suffix='?word='+p+'#w-'+p;
+  else if(/^s\d+$/.test(p))suffix='#'+p;
+  location.replace(name+'.html'+suffix)
+ }
+ window.onhashchange=legacy;legacy()
+})();
+(function(){
+ var pivot=document.getElementById('pivot'),live=document.getElementById('live'),bar=document.getElementById('tune');
+ var words=['migu','mipi','pogu','popi'],labels=['听见','聆听','看见','看向'];
+ function tune(i){
+  pivot.innerHTML=words[i]+'<small>'+labels[i]+'</small>';
+  pivot.onclick=function(){tune((i+1)%words.length)};
+  live.href='read.html?text='+encodeURIComponent('wi '+words[i]+' yu');
+  live.textContent='我'+labels[i]+'你　·　查看推导 →';
+  for(var j=0;j<bar.children.length;j++)bar.children[j].className=j===i?'active':''
+ }
+ labels.forEach(function(label,i){
+  var b=document.createElement('button');b.textContent=label;b.onclick=function(){tune(i)};bar.appendChild(b)
+ });
+ pivot.disabled=false;tune(0)
+})();
+</script></body></html>
