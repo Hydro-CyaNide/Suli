@@ -21,7 +21,9 @@
 
 [下载完整双语包 · Download both editions](https://github.com/Hydro-CyaNide/Suli/archive/refs/heads/main.zip)
 
-解压后打开 `index.html`。中英文材料分别放在 `zh/` 和 `en/`，每版都可独立使用。自定义词典与教材学习记录按语言分开保存在本机。
+打开 [版本选择页](index.html) 后可进入 [原版 Suli](classic.html) 或 [记形差分](m/index.html)。差分的简明教材、设定、语义、词典及解析器均在 `m/` 中，可离线使用。
+
+原版中英文材料分别放在 `zh/` 和 `en/`，每版都可独立使用。自定义词典与教材学习记录按语言分开保存在本机。
 
 Open `index.html` after extracting the archive. Each language directory works independently. Custom dictionaries and reading progress are stored locally and separately for each language.
 
