@@ -53,3 +53,4 @@ ${body.join('\n')}
  }
 }
 })()
+require('./build-m.cjs').build()

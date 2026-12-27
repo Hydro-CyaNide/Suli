@@ -56,7 +56,34 @@ assert.equal(formula('a!'),formula('soha'))
 for(const s of ['na ni','yu ni migu wi','geka u dagi mifepi','oMa i dagi','oMira i geyo','aLumi n hoti','migu n kiho','gekanhotinhopa','wi migu','wi wi yu','wi migu gekankiho. hoti mifepi.','wi migu gekankiho ni pufe. gekanhoti mifepi.','na wi migu gekankiho ni sofe na gekanhoti mifepi','Na. gekankiho mifepi. Ni. gekanhoti gafuta.','na geka kiho wi ni mifepi','oMalik mifepi','nuo「」 mifepi','wi lasatu 「未闭合','oYi geyo','oWu geyo','geka i dagi u mifepi','na geka kiho hoti ni mifepi. na geka kiho hoti ni gafuta.']){
  assert.throws(()=>parse(s),Error,s)
 }
-for(const file of ['index.html','classic.html','m/index.html']){
+// 检查三个入口及无脚本提示链接，保证用户即使禁用 JS 也能阅读课程。
+const lesson=read('m/learn.html').replace(/\r\n/g,'\n').replace(/^\uFEFF/,'')
+assert.equal(lesson,require('./build-m.cjs').lessonPage(),'请用 node build-m.cjs 更新教材')
+assert.doesNotMatch(lesson,/<script\b/i)
+assert.equal(lesson.match(/class="exercise"/g).length,8)
+assert.equal(read('m/index.html').match(/href="learn\.html(?:#s1)?"/g).length,4)
+for(const [,id] of lesson.matchAll(/href="#([^"]+)"/g))assert.ok(lesson.includes('id="'+id+'"'))
+for(const [,mode,s] of lesson.matchAll(/href="index\.html#read\/(s|f)\/([^"]+)"/g)){
+ assert.ok(M.analyze(decodeURIComponent(s),{fragment:mode==='f'}).formula)
+}
+for(const [left,link,right] of [['geka','i','dagi'],['wo','i','doti'],['yu','i','migu'],['tuhe','u','doti'],['wi','u','migu']]){
+ const pair=R.tree(R.parse(left+' '+link+' '+right)[0])
+ assert.equal(pair,R.tree(R.parse('na '+left+' '+right+' ni')[0]))
+ assert.throws(()=>R.parse(left+(link==='i'?' u ':' i ')+right))
+}
+assert.equal(formula('wi u migu mifepi'),formula('na wi migu ni mifepi'))
+assert.equal(formula('wi gado tuhe u doti'),formula('wi gado na tuhe doti ni'))
+const vm=require('node:vm'),context=vm.createContext({})
+vm.runInContext('Object.hasOwn=Object.fromEntries=String.prototype.replaceAll=Array.prototype.flat=Array.prototype.flatMap=Array.prototype.at=Array.prototype.with=Array.prototype.findLast=undefined',context)
+for(const f of ['words','parse','meaning','material']){
+ vm.runInContext(read('m/'+f+'.js'),context,{filename:f+'.js'})
+}
+assert.equal(vm.runInContext("renderBook('learn').body",context),books.renderBook('learn').body)
+for(const s of ['geka i dagi mifepi','wi gado tuhe u doti','yu gado tule ni bafe. fefe.','wi migu gekankiho. gekanhoti mifepi.']){
+ assert.equal(vm.runInContext('Logic.analyze('+JSON.stringify(s)+').formula',context),formula(s))
+}
+assert.doesNotMatch(read('m/site.js'),/Object\.hasOwn\(|\.replaceAll\(|\.flatMap\(|\.flat\(/)
+for(const file of ['index.html','classic.html','m/index.html','m/learn.html']){
  const page=read(file)
  for(const [,s] of page.matchAll(/(?:src|href)="([^"]+)"/g)){
   if(/^(#|\?|https?:)/.test(s)||file==='classic.html'&&!s.startsWith('zh/')&&!s.startsWith('en/'))continue

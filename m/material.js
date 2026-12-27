@@ -1,61 +1,85 @@
 'use strict';
 const Material={
 learn:`#从一句话开始
-把词分开写，先找第二项。学会这两个动作，就能读第一句。每课一道练习，先试着写，再打开答案。选中绿色例句可以查看推导。
+词间留空格，开口时重读每个词的第一拍。先读绿色例句，再对照下方的规则。点例句可以查看推导，点练习可以展开答案。
 ##一　谁对谁做什么
 >yu migu wi | 你听见我。
-wi 是我，yu 是你。migu（听见）放在第二位，左边是听者，右边是听见的对象。把双方交换，关系的方向也随之改变。
+wi 是我，yu 是你。两项以上的组以第二项为中心。先读中心 migu（听见），再把左边的 yu 放进“谁听见”，把右边的 wi 放进“听见谁”。
+>wi migu yu | 我听见你。
+migu 要两个对象。词典记作 R，即 e → e → p。e 表示一个对象，p 表示可以判断真假的命题。每填一个位置，就沿箭头前进一步。
 >wi leki tule yu | 我把一封信给你。
-leki 需要三项。先读中心左边的给予者，再往右依次读物品、接收者。换一个词，先查它要几个位置。
-?写出“你把一本书给我”。书是 tuhe。|yu leki tuhe wi|依次填入给予者、物品、接收者。
+leki（给）要三个对象，依次是给予者、物品、接收者。中心仍在第二位，三个对象按从左到右的顺序填入。tule 表示信件，这里读成“一封信”，第三课会说明原因。
+?写出“你把一本书给我”。书是 tuhe。|yu leki tuhe wi|先填 yu，再依次填 tuhe 和 wi。把后两项交换就改变了谁收到什么。
 ##二　一组只占一个位置
 >na yu mifepi ni bafe | 你唱歌吗？
-na 到 ni 相当于一对括号。先组成“你唱歌”，再把整个命题交给 bafe 提问。外面那一组只有两项，第二项依然是中心。
+mifepi 是唱歌。na 开组，ni 闭合最近一层。里面的 yu mifepi 是一个命题，外面只剩两项。中心 bafe 把这个命题变成是非问，结果属于交际行为 a。问句也用句号收尾。
 >yu mifepi ni bafe | 你唱歌吗？
-句首开始的组可省去开头的 na。读到没有对应开头的 ni，就把前面已经读完的内容合为一项。
-?把“我听见你”变成问题。|wi migu yu ni bafe|先写陈述，在后面补 ni bafe。
-##三　还缺几个位置
+没有未闭合的 na 时，ni 把句首到这里的全部顶层项收为一组。这个动作叫回括，前面至少要有两项，后面还要有新项。
+>wi hido na yu mifepi | 我知道你唱歌。
+hido（知道）接知情者和命题。到句末，未闭合的组自动收尾，所以上句末尾可补 ni。句号、换行、独立的 ne 都能结束一句话。
+?把“我听见你”变成问题。|wi migu yu ni bafe|先写陈述，再回括提问。完整写法为 na wi migu yu ni bafe。
+##三　性质、量词与两词紧缩
 >geka mifepi | 有鸟在唱歌。
-geka 和 mifepi 都是性质，分别表示“是鸟”和“在唱歌”。把鸟放在唱歌者的位置，读作有某个对象兼具两种性质。写成逻辑式就是 ∃x(鸟(x) ∧ 唱歌(x))。
->geka i dagi mifepi | 每只鸟都唱歌。
-两词之间的 i 把它们合成一组。geka 末尾是 a，所以选 i。
-?怎样明确说“没有一只鸟唱歌”？|na geka puti ni mifepi|puti 把符合条件的数量限定为零。
+geka（是鸟）和 mifepi（唱歌）都属于性质 N，即 e → p。这里唱歌者的位置要求一个对象，填完又正好得到命题，便给 geka 补上表示存在的 doti。读作 ∃x(鸟(x) ∧ 唱歌(x))。∃ 表示至少有一个，∧ 表示两项都成立。
+>na geka dagi ni mifepi | 每只鸟都唱歌。
+dagi 表示每个。geka dagi 得到量词 Q，接一个性质便成为命题。这里读作 ∀x(鸟(x) → 唱歌(x))，即任取一个对象，只要它是鸟，它就唱歌。
+>geka i dagi mifepi | 每只鸟都唱歌。与上句完全同义。
+两词组 na A B ni 可缩写为 A i B 或 A u B。B 仍是中心。只看前词 A 最后一个元音，后词的读音和意思都不影响选择。
+|A 的词尾|连接元音|紧缩写法|展开写法
+|a、o、u|i|geka i dagi|na geka dagi ni
+|e、i|u|tuhe u doti|na tuhe doti ni
+>wi gado tuhe u doti | 我带着一本书。tuhe 以 e 结尾，选 u。
+连接元音轻读、单独写，两侧都留空格。A、B 必须各是一个本土实词，可以是合规的派生词。不能直接接名字、借词、引文或整组，不能把同一个词夹在两个连接元音之间。要收三项就用 na … ni。
+?教师是 lehiye。用紧缩写“每位教师都唱歌”。|lehiye u dagi mifepi|lehiye 以 e 结尾，选 u。展开就是 na lehiye dagi ni mifepi。换成 puti 则表示没有一位教师唱歌。
 ##四　哪一个量词管哪一段
->na lehiye dagi ni gado na tuhe doti | 每位教师都带着一本书。
-先选一位教师，再给这位教师找一本书。换教师时，可以换书。写成 ∀x ∃y。
+>na lehiye dagi ni gado na tuhe doti | 每位教师都带着至少一本书。
+gado（携带）先接携带者，再接物品。第一个量词管得最宽。先选教师，再给这位教师找书，换人时可以换书。用 x 指教师、y 指书，量词顺序为 ∀x ∃y。
 >na tuhe doti ni na gado luhu ni na lehiye dagi | 有一本书，每位教师都带着它。
-先定一本书，再看所有教师。luhu 交换携带者与物品的位置，量词次序变成 ∃y ∀x。
-?若两位教师各带一本不同的书，哪句为真？|na lehiye dagi ni gado na tuhe doti|只有第一句为真。第二句需要一本共同的书。
+luhu 交换二元关系的两个位置。中心现在是整组 gado luhu，先接物品，再接携带者。于是先定一本书，再看所有教师，得到 ∃y ∀x。
+doti 允许多于一个。puti 表示零个，titi 表示恰好一个。把“没有人唱歌”和“并非每人都唱歌”分开，后一句仍容许有人唱歌。
+?若恰有两位教师，各只带一本书且两本不同，哪句为真？|na lehiye dagi ni gado na tuhe doti|只有第一句为真。第二句需要一本共同的书。
 ##五　从关系得到性质
+>wi migu | 我听见的……（片段）|片段
+migu 需要两个对象。填入 wi 后只剩宾语位置，得到性质 λx.听见(我,x)。λx 表示留下一个位置，稍后把传入的对象放到每个 x 处。
 >na wi migu ni mifepi | 我听见的某个对象在唱歌。
-wi migu 还差一个宾语，整体可以看成“被我听见的”。它已经可以像一个性质那样使用。
+>wi u migu mifepi | 和上一句相同。wi 以 i 结尾，选 u。
 >na geka gidahe na wi migu ni ni mifepi | 有只被我听见的鸟在唱歌。
-gidahe 把“是鸟”和“被我听见”加在同一个对象上。填完宾语就得到可判断真假的命题。
-?怎样说“有只黑鸟在唱歌”？黑是 pupote。|na geka gidahe pupote ni mifepi|颜色和类别共享一个对象。
+gidahe 让两个或更多性质共用同一个对象。这里要求同一个 x 是鸟、被我听见、正在唱歌。两个 ni 分别关闭 wi migu 和外面的性质组。
+?怎样说“有只黑鸟在唱歌”？黑是 pupote。|na geka gidahe pupote ni mifepi|黑和鸟共同描述唱歌者。这里组内有三项，不能用一个连接元音包住整组。
 ##六　否定放在哪里
 >yu mifepi ni suse ni pufe | 过去没有一刻你在唱歌。
 >yu mifepi ni pufe ni suse | 过去有一刻你没有唱歌。
-从内往外读。第一句否定“曾经唱过”，即 ¬∃t。第二句寻找一个没唱歌的时刻，即 ∃t ¬。把 suse 换为 fupi（可能），同样要分清“可能不”和“不可能”。
-?怎样表达“我不可能听见你”？|wi migu yu ni fupi ni pufe|否定包住可能。
+suse 表示在参照时间以前的某一刻成立，pufe 否定它接到的命题。每个 ni 都把已经读完的部分收起来。第一句是 ¬∃t，第二句是 ∃t ¬。如果昨天你上午唱歌、下午没唱，第一句假，第二句真。
+>wi migu yu ni pufe ni fupi | 我有可能没听见你。
+fupi 表示可能，koti 表示必然。和时间一样，最后套上的算子管到整个内层。先否定再说可能，得到 ◇¬P。
+?怎样表达“我不可能听见你”？|wi migu yu ni fupi ni pufe|否定包住可能，得到 ¬◇P。两句都用了同样的词，区别在作用次序。
 ##七　跨句还说同一个
->wi migu gekankiho. gekanhoti mifepi. | 我听见一只鸟。那只鸟在唱歌。
-geka 是鸟。接上 nkiho 会引入一个对象，留给后文的标签是 gekanhoti。单说 hoti 是另一个标签。重复类别词只会再次提出存在要求。
 >wi migu geka. suho mifepi. | 我听见一只鸟。它在唱歌。
-上句只留下一个明显候选时，可以用 suho。若出现两只鸟，最好直接绑定两个标签。
-?第一句明确使用第二个标签，下一句怎么写？|wi migu na geka kiho gekanhopa. gekanhopa mifepi.|引入时给出完整标签，后面照写。
+suho 只接续紧邻上句。这里跳过人称词 wi，留下鸟。若有多个候选，给想继续谈的对象加 lataho，或用明确标签。段界会清空接续。
+>geka kegato dogeka i lataho. suho gafuta. | 鸟追猫。猫跳了起来。
+>wi migu gekankiho. gekanhoti mifepi. | 我听见一只鸟。那只鸟在唱歌。
+普通性质 X 接 nkiho 会引入一个对象。Xnkiho 等于 na X kiho Xnhoti ni。词干、n 和后缀连写，整个 Xnhoti 是标签。单说 hoti 指另一个标签。
+六个标签依次为 hoti、hopa、homu、hofo、hodo、hohe。只有第一个有上述引入简写。不同标签可以碰巧指向同一对象。独立的 Na. 和 Ni. 围出一段，段内新标签在段尾失效。
+?为鸟明确使用第二个标签，再说它唱歌。|wi migu na geka kiho gekanhopa. gekanhopa mifepi.|引入时写 kiho 和完整标签。第二句照写标签，不能简写成 hopa。
 ##八　名字、原话与转述
+o、e、a 各自占一拍，和后面的音译词体连写到词界。oMira 指名叫米拉的对象，eMira 指文本 Mira，aMira 把 Mira 借作实词，由所在位置决定用法。
 >oMira lasatu 「yu mifepi」 | 米拉说出了“yu mifepi”这句话。
+lasatu 直接接原话。引号里的词不作语法分析。需要保留空格和拼写时，用 nuo「Mira Lin」取名、nua「Mira Lin」借用、nue「Mira Lin」取文本，最后一种也可只写引号。
 >oMira lahu na howi mifepi | 米拉说自己唱歌。
-引号保存字面，转述则把一个命题作为内容。howi 回到被转述的说者，wi 始终指当前说话的人。报告说法不保证内容为真。
-?怎样问“米拉说她自己唱歌吗”？|oMira lahu na howi mifepi ni ni bafe|第一个 ni 结束被引内容，第二个 ni 回括整个报告。
+>oMira lahu na wi mifepi | 米拉说我唱歌。
+lahu 接说者和命题。howi 回到最近一层被转述的说者，hoyu 指该层听者。wi、yu 仍指当前话轮的双方。报告某人说过一句话，不保证话的内容为真。
+?怎样问“米拉说她自己唱歌吗”？|oMira lahu na howi mifepi ni ni bafe|第一个 ni 结束被引内容，第二个 ni 回括整个报告，再用 bafe 提问。
 ##速记
 |读到|先做什么
-|一个组|找第二项，再从左到右填位置
+|两项以上的组|找第二项，再从左到右填位置
+|na 和 ni|先闭最近一层，无层可闭时才回括
+|两词紧缩|前词尾 a、o、u 用 i，尾 e、i 用 u。元音单写
 |缺一个对象的关系|当作性质
-|实体位置上的性质|整组得到命题时补存在量化
-|两个量词|先出现的管得更宽
+|实体位置上的性质|整组得到命题时补存在量化，目标位保留描述
+|两个量词|同组中先出现的管得更宽
 |句尾接 ni 和算子|把算子作用到前面的整组
-|需要再次提到同一对象|引入并复用同一个标签`,
+|需要接续对象|上句唯一候选用 suho，跨多句用标签
+|转述中的人称|wi、yu 看当前话轮，howi、hoyu 看最近一次转述`,
 spec:`#语音、词形与句法
 素理语·记形差分以重音标记口语词首，以空白标记书面词界。词汇取义、规则派生、句法分组分别处理。以下规定以小写拼写示例。
 ##音段和读法
@@ -192,4 +216,34 @@ bafe 问真假，bagi 问对象，bahelu 问一对对象，baso 问选择。bayu
 >na hoti hohu na hoti heta duti ni ni hudomo dupa ni meti dumu | 把加一函数用于二。
 hohu 把表达式中标签的位置抽成 U，hudomo 执行函数应用，keluhu 复合函数。公式展示组合和辖域，数值、真值与现实指称留给模型判定。`
 };
-if(typeof module!=='undefined')module.exports=Material;
+const escapeBook=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const readURL=(s,f=false)=>'#read/'+(f?'f':'s')+'/'+encodeURIComponent(s);
+function example(s,label,frag=false,base=''){
+ return '<a class="example" href="'+base+readURL(s,frag)+'"><code>'+escapeBook(s)+'</code><small>'+escapeBook(label)+'</small></a>'
+}
+function renderBook(page,base=''){
+ const esc=escapeBook;
+ const toc=[],body=[];let table=false;
+ for(const line of Material[page].split('\n').concat('')){
+  const [a,b,c]=line.slice(1).split('|').map(x=>x.trim());
+  if(table&&!line.startsWith('|')){body.push('</table></div>');table=false}
+  if(line.startsWith('##')){
+   const i='s'+(toc.length+1);
+   toc.push('<a href="#'+(base?'':page+'/')+i+'">'+esc(a.slice(1))+'</a>');
+   body.push('<h2 id="'+i+'">'+esc(a.slice(1))+'</h2>')
+  }else if(line[0]==='#')body.push('<h1>'+esc(a)+'</h1>');
+  else if(line[0]==='>')body.push(example(a,b,c==='片段',base));
+  else if(line[0]==='?')body.push('<details class="exercise"><summary>练习　'+esc(a)+'</summary>'+example(b,c,false,base)+'</details>');
+  else if(line[0]==='|'){
+   const tag=table?'td':'th';
+   if(!table)body.push('<div class="wide"><table>');
+   body.push('<tr>'+line.slice(1).split('|').map(x=>'<'+tag+'>'+esc(x)+'</'+tag+'>').join('')+'</tr>');table=true
+  }else if(line)body.push('<p>'+esc(line)+'</p>')
+ }
+ const next={learn:['spec','查阅语言设定'],spec:['logic','读懂形式语义'],logic:['read','试写一句话']}[page];
+ return {toc:toc.join('\n'),body:body.join('\n')+'<br><a class="go" href="'+base+'#'+next[0]+'">'+next[1]+' →</a>'}
+}
+if(typeof module!=='undefined'){
+ module.exports=Material;
+ Object.defineProperty(module.exports,'renderBook',{value:renderBook});
+}

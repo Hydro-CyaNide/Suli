@@ -46,7 +46,7 @@ function scan(s){
   if(ch==='「'||s.slice(i,i+2).toLowerCase()==='nu'){
    let kind='e',v='';
    if(ch!=='「'){
-    kind=s[i+2]?.toLowerCase();if(!['a','o','e'].includes(kind))error('用 nua、nuo 或 nue 引入原样串',i);
+    kind=(s[i+2]||'').toLowerCase();if(!['a','o','e'].includes(kind))error('用 nua、nuo 或 nue 引入原样串',i);
     i+=3;while(/[ \t]/.test(s[i]))i++;
    }
    if(s[i]==='「'){
@@ -97,23 +97,23 @@ function group(ts){
   return {head,args:[left,...right],depth,at:left.at};
  }
  for(let k=0;k<ts.length;k++){
-  const x=ts[k],row=stack.at(-1);
+  const x=ts[k],row=stack[stack.length-1];
   if(x.w==='na'){stack.push([]);continue}
   if(x.w==='ni'){
-   if(stack.length>1){stack.pop();stack.at(-1).push(node(row));continue}
+   if(stack.length>1){stack.pop();stack[stack.length-1].push(node(row));continue}
    if(row.length<2||k===ts.length-1)error('回括要收拢至少两项，后面还要有新项',x.at);
    stack[0]=[node(row)];continue
   }
   if(x.w==='i'||x.w==='u'){
    const a=row.pop(),b=ts[++k];
-   if(!a?.w||a.kind||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
-   const link='aou'.includes(a.w.at(-1))?'i':'u';
+   if(!a||!a.w||a.kind||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
+   const link='aou'.includes(a.w.slice(-1))?'i':'u';
    if(link!==x.w)error('这里需要紧缩元音 '+link,x.at);
    row.push(node([a,b]));continue
   }
   row.push(x)
  }
- while(stack.length>1){const inner=stack.pop();stack.at(-1).push(node(inner))}
+ while(stack.length>1){const inner=stack.pop();stack[stack.length-1].push(node(inner))}
  return node(stack[0]);
 }
 const tree=n=>n.edge||n.w||'('+[n.head,...n.args].map(tree).join(' ')+')';

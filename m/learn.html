@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>八课入门 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=2"></head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="index.html#home"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
+<nav><a aria-current="page" href="#top">教材</a><a href="index.html#spec">设定</a><a href="index.html#logic">语义</a><a href="index.html#read">解析器</a><a href="index.html#lex">词典</a><a href="index.html#parts">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<main class="wrap">
+<div class="bookhead row spread"><div class="tag">简明教材　/　八课入门</div><a href="#s9">查看速记 ↓</a></div>
+<div class="bookgrid"><aside id="toc" aria-label="目录"><a href="#s1">一　谁对谁做什么</a>
+<a href="#s2">二　一组只占一个位置</a>
+<a href="#s3">三　性质、量词与两词紧缩</a>
+<a href="#s4">四　哪一个量词管哪一段</a>
+<a href="#s5">五　从关系得到性质</a>
+<a href="#s6">六　否定放在哪里</a>
+<a href="#s7">七　跨句还说同一个</a>
+<a href="#s8">八　名字、原话与转述</a>
+<a href="#s9">速记</a></aside>
+<article id="pages"><h1>从一句话开始</h1>
+<p>词间留空格，开口时重读每个词的第一拍。先读绿色例句，再对照下方的规则。点例句可以查看推导，点练习可以展开答案。</p>
+<h2 id="s1">一　谁对谁做什么</h2>
+<a class="example" href="index.html#read/s/yu%20migu%20wi"><code>yu migu wi</code><small>你听见我。</small></a>
+<p>wi 是我，yu 是你。两项以上的组以第二项为中心。先读中心 migu（听见），再把左边的 yu 放进“谁听见”，把右边的 wi 放进“听见谁”。</p>
+<a class="example" href="index.html#read/s/wi%20migu%20yu"><code>wi migu yu</code><small>我听见你。</small></a>
+<p>migu 要两个对象。词典记作 R，即 e → e → p。e 表示一个对象，p 表示可以判断真假的命题。每填一个位置，就沿箭头前进一步。</p>
+<a class="example" href="index.html#read/s/wi%20leki%20tule%20yu"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>
+<p>leki（给）要三个对象，依次是给予者、物品、接收者。中心仍在第二位，三个对象按从左到右的顺序填入。tule 表示信件，这里读成“一封信”，第三课会说明原因。</p>
+<details class="exercise"><summary>练习　写出“你把一本书给我”。书是 tuhe。</summary><a class="example" href="index.html#read/s/yu%20leki%20tuhe%20wi"><code>yu leki tuhe wi</code><small>先填 yu，再依次填 tuhe 和 wi。把后两项交换就改变了谁收到什么。</small></a></details>
+<h2 id="s2">二　一组只占一个位置</h2>
+<a class="example" href="index.html#read/s/na%20yu%20mifepi%20ni%20bafe"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>
+<p>mifepi 是唱歌。na 开组，ni 闭合最近一层。里面的 yu mifepi 是一个命题，外面只剩两项。中心 bafe 把这个命题变成是非问，结果属于交际行为 a。问句也用句号收尾。</p>
+<a class="example" href="index.html#read/s/yu%20mifepi%20ni%20bafe"><code>yu mifepi ni bafe</code><small>你唱歌吗？</small></a>
+<p>没有未闭合的 na 时，ni 把句首到这里的全部顶层项收为一组。这个动作叫回括，前面至少要有两项，后面还要有新项。</p>
+<a class="example" href="index.html#read/s/wi%20hido%20na%20yu%20mifepi"><code>wi hido na yu mifepi</code><small>我知道你唱歌。</small></a>
+<p>hido（知道）接知情者和命题。到句末，未闭合的组自动收尾，所以上句末尾可补 ni。句号、换行、独立的 ne 都能结束一句话。</p>
+<details class="exercise"><summary>练习　把“我听见你”变成问题。</summary><a class="example" href="index.html#read/s/wi%20migu%20yu%20ni%20bafe"><code>wi migu yu ni bafe</code><small>先写陈述，再回括提问。完整写法为 na wi migu yu ni bafe。</small></a></details>
+<h2 id="s3">三　性质、量词与两词紧缩</h2>
+<a class="example" href="index.html#read/s/geka%20mifepi"><code>geka mifepi</code><small>有鸟在唱歌。</small></a>
+<p>geka（是鸟）和 mifepi（唱歌）都属于性质 N，即 e → p。这里唱歌者的位置要求一个对象，填完又正好得到命题，便给 geka 补上表示存在的 doti。读作 ∃x(鸟(x) ∧ 唱歌(x))。∃ 表示至少有一个，∧ 表示两项都成立。</p>
+<a class="example" href="index.html#read/s/na%20geka%20dagi%20ni%20mifepi"><code>na geka dagi ni mifepi</code><small>每只鸟都唱歌。</small></a>
+<p>dagi 表示每个。geka dagi 得到量词 Q，接一个性质便成为命题。这里读作 ∀x(鸟(x) → 唱歌(x))，即任取一个对象，只要它是鸟，它就唱歌。</p>
+<a class="example" href="index.html#read/s/geka%20i%20dagi%20mifepi"><code>geka i dagi mifepi</code><small>每只鸟都唱歌。与上句完全同义。</small></a>
+<p>两词组 na A B ni 可缩写为 A i B 或 A u B。B 仍是中心。只看前词 A 最后一个元音，后词的读音和意思都不影响选择。</p>
+<div class="wide"><table>
+<tr><th>A 的词尾</th><th>连接元音</th><th>紧缩写法</th><th>展开写法</th></tr>
+<tr><td>a、o、u</td><td>i</td><td>geka i dagi</td><td>na geka dagi ni</td></tr>
+<tr><td>e、i</td><td>u</td><td>tuhe u doti</td><td>na tuhe doti ni</td></tr>
+</table></div>
+<a class="example" href="index.html#read/s/wi%20gado%20tuhe%20u%20doti"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>
+<p>连接元音轻读、单独写，两侧都留空格。A、B 必须各是一个本土实词，可以是合规的派生词。不能直接接名字、借词、引文或整组，不能把同一个词夹在两个连接元音之间。要收三项就用 na … ni。</p>
+<details class="exercise"><summary>练习　教师是 lehiye。用紧缩写“每位教师都唱歌”。</summary><a class="example" href="index.html#read/s/lehiye%20u%20dagi%20mifepi"><code>lehiye u dagi mifepi</code><small>lehiye 以 e 结尾，选 u。展开就是 na lehiye dagi ni mifepi。换成 puti 则表示没有一位教师唱歌。</small></a></details>
+<h2 id="s4">四　哪一个量词管哪一段</h2>
+<a class="example" href="index.html#read/s/na%20lehiye%20dagi%20ni%20gado%20na%20tuhe%20doti"><code>na lehiye dagi ni gado na tuhe doti</code><small>每位教师都带着至少一本书。</small></a>
+<p>gado（携带）先接携带者，再接物品。第一个量词管得最宽。先选教师，再给这位教师找书，换人时可以换书。用 x 指教师、y 指书，量词顺序为 ∀x ∃y。</p>
+<a class="example" href="index.html#read/s/na%20tuhe%20doti%20ni%20na%20gado%20luhu%20ni%20na%20lehiye%20dagi"><code>na tuhe doti ni na gado luhu ni na lehiye dagi</code><small>有一本书，每位教师都带着它。</small></a>
+<p>luhu 交换二元关系的两个位置。中心现在是整组 gado luhu，先接物品，再接携带者。于是先定一本书，再看所有教师，得到 ∃y ∀x。</p>
+<p>doti 允许多于一个。puti 表示零个，titi 表示恰好一个。把“没有人唱歌”和“并非每人都唱歌”分开，后一句仍容许有人唱歌。</p>
+<details class="exercise"><summary>练习　若恰有两位教师，各只带一本书且两本不同，哪句为真？</summary><a class="example" href="index.html#read/s/na%20lehiye%20dagi%20ni%20gado%20na%20tuhe%20doti"><code>na lehiye dagi ni gado na tuhe doti</code><small>只有第一句为真。第二句需要一本共同的书。</small></a></details>
+<h2 id="s5">五　从关系得到性质</h2>
+<a class="example" href="index.html#read/f/wi%20migu"><code>wi migu</code><small>我听见的……（片段）</small></a>
+<p>migu 需要两个对象。填入 wi 后只剩宾语位置，得到性质 λx.听见(我,x)。λx 表示留下一个位置，稍后把传入的对象放到每个 x 处。</p>
+<a class="example" href="index.html#read/s/na%20wi%20migu%20ni%20mifepi"><code>na wi migu ni mifepi</code><small>我听见的某个对象在唱歌。</small></a>
+<a class="example" href="index.html#read/s/wi%20u%20migu%20mifepi"><code>wi u migu mifepi</code><small>和上一句相同。wi 以 i 结尾，选 u。</small></a>
+<a class="example" href="index.html#read/s/na%20geka%20gidahe%20na%20wi%20migu%20ni%20ni%20mifepi"><code>na geka gidahe na wi migu ni ni mifepi</code><small>有只被我听见的鸟在唱歌。</small></a>
+<p>gidahe 让两个或更多性质共用同一个对象。这里要求同一个 x 是鸟、被我听见、正在唱歌。两个 ni 分别关闭 wi migu 和外面的性质组。</p>
+<details class="exercise"><summary>练习　怎样说“有只黑鸟在唱歌”？黑是 pupote。</summary><a class="example" href="index.html#read/s/na%20geka%20gidahe%20pupote%20ni%20mifepi"><code>na geka gidahe pupote ni mifepi</code><small>黑和鸟共同描述唱歌者。这里组内有三项，不能用一个连接元音包住整组。</small></a></details>
+<h2 id="s6">六　否定放在哪里</h2>
+<a class="example" href="index.html#read/s/yu%20mifepi%20ni%20suse%20ni%20pufe"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>
+<a class="example" href="index.html#read/s/yu%20mifepi%20ni%20pufe%20ni%20suse"><code>yu mifepi ni pufe ni suse</code><small>过去有一刻你没有唱歌。</small></a>
+<p>suse 表示在参照时间以前的某一刻成立，pufe 否定它接到的命题。每个 ni 都把已经读完的部分收起来。第一句是 ¬∃t，第二句是 ∃t ¬。如果昨天你上午唱歌、下午没唱，第一句假，第二句真。</p>
+<a class="example" href="index.html#read/s/wi%20migu%20yu%20ni%20pufe%20ni%20fupi"><code>wi migu yu ni pufe ni fupi</code><small>我有可能没听见你。</small></a>
+<p>fupi 表示可能，koti 表示必然。和时间一样，最后套上的算子管到整个内层。先否定再说可能，得到 ◇¬P。</p>
+<details class="exercise"><summary>练习　怎样表达“我不可能听见你”？</summary><a class="example" href="index.html#read/s/wi%20migu%20yu%20ni%20fupi%20ni%20pufe"><code>wi migu yu ni fupi ni pufe</code><small>否定包住可能，得到 ¬◇P。两句都用了同样的词，区别在作用次序。</small></a></details>
+<h2 id="s7">七　跨句还说同一个</h2>
+<a class="example" href="index.html#read/s/wi%20migu%20geka.%20suho%20mifepi."><code>wi migu geka. suho mifepi.</code><small>我听见一只鸟。它在唱歌。</small></a>
+<p>suho 只接续紧邻上句。这里跳过人称词 wi，留下鸟。若有多个候选，给想继续谈的对象加 lataho，或用明确标签。段界会清空接续。</p>
+<a class="example" href="index.html#read/s/geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta."><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>
+<a class="example" href="index.html#read/s/wi%20migu%20gekankiho.%20gekanhoti%20mifepi."><code>wi migu gekankiho. gekanhoti mifepi.</code><small>我听见一只鸟。那只鸟在唱歌。</small></a>
+<p>普通性质 X 接 nkiho 会引入一个对象。Xnkiho 等于 na X kiho Xnhoti ni。词干、n 和后缀连写，整个 Xnhoti 是标签。单说 hoti 指另一个标签。</p>
+<p>六个标签依次为 hoti、hopa、homu、hofo、hodo、hohe。只有第一个有上述引入简写。不同标签可以碰巧指向同一对象。独立的 Na. 和 Ni. 围出一段，段内新标签在段尾失效。</p>
+<details class="exercise"><summary>练习　为鸟明确使用第二个标签，再说它唱歌。</summary><a class="example" href="index.html#read/s/wi%20migu%20na%20geka%20kiho%20gekanhopa.%20gekanhopa%20mifepi."><code>wi migu na geka kiho gekanhopa. gekanhopa mifepi.</code><small>引入时写 kiho 和完整标签。第二句照写标签，不能简写成 hopa。</small></a></details>
+<h2 id="s8">八　名字、原话与转述</h2>
+<p>o、e、a 各自占一拍，和后面的音译词体连写到词界。oMira 指名叫米拉的对象，eMira 指文本 Mira，aMira 把 Mira 借作实词，由所在位置决定用法。</p>
+<a class="example" href="index.html#read/s/oMira%20lasatu%20%E3%80%8Cyu%20mifepi%E3%80%8D"><code>oMira lasatu 「yu mifepi」</code><small>米拉说出了“yu mifepi”这句话。</small></a>
+<p>lasatu 直接接原话。引号里的词不作语法分析。需要保留空格和拼写时，用 nuo「Mira Lin」取名、nua「Mira Lin」借用、nue「Mira Lin」取文本，最后一种也可只写引号。</p>
+<a class="example" href="index.html#read/s/oMira%20lahu%20na%20howi%20mifepi"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>
+<a class="example" href="index.html#read/s/oMira%20lahu%20na%20wi%20mifepi"><code>oMira lahu na wi mifepi</code><small>米拉说我唱歌。</small></a>
+<p>lahu 接说者和命题。howi 回到最近一层被转述的说者，hoyu 指该层听者。wi、yu 仍指当前话轮的双方。报告某人说过一句话，不保证话的内容为真。</p>
+<details class="exercise"><summary>练习　怎样问“米拉说她自己唱歌吗”？</summary><a class="example" href="index.html#read/s/oMira%20lahu%20na%20howi%20mifepi%20ni%20ni%20bafe"><code>oMira lahu na howi mifepi ni ni bafe</code><small>第一个 ni 结束被引内容，第二个 ni 回括整个报告，再用 bafe 提问。</small></a></details>
+<h2 id="s9">速记</h2>
+<div class="wide"><table>
+<tr><th>读到</th><th>先做什么</th></tr>
+<tr><td>两项以上的组</td><td>找第二项，再从左到右填位置</td></tr>
+<tr><td>na 和 ni</td><td>先闭最近一层，无层可闭时才回括</td></tr>
+<tr><td>两词紧缩</td><td>前词尾 a、o、u 用 i，尾 e、i 用 u。元音单写</td></tr>
+<tr><td>缺一个对象的关系</td><td>当作性质</td></tr>
+<tr><td>实体位置上的性质</td><td>整组得到命题时补存在量化，目标位保留描述</td></tr>
+<tr><td>两个量词</td><td>同组中先出现的管得更宽</td></tr>
+<tr><td>句尾接 ni 和算子</td><td>把算子作用到前面的整组</td></tr>
+<tr><td>需要接续对象</td><td>上句唯一候选用 suho，跨多句用标签</td></tr>
+<tr><td>转述中的人称</td><td>wi、yu 看当前话轮，howi、hoyu 看最近一次转述</td></tr>
+</table></div><br><a class="go" href="index.html#spec">查阅语言设定 →</a></article></div>
+</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到目录 ↑</a></footer>
+</body></html>
