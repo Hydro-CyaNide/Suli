@@ -1,0 +1,122 @@
+'use strict';
+const Reader=(()=>{
+const lex=typeof module==='undefined'?Words:require('./words').Words;
+function error(m,i){throw Error((i===undefined?'':'第 '+(i+1)+' 位　')+m)}
+const stop=c=>!c||/[\s.!。！]/u.test(c);
+const labels='hoti hopa homu hofo hodo hohe'.split(' ');
+const targets=new Set('bapo bado maba tebegi hite besuhi baluhi'.split(' '));
+function entry(word){
+ if(lex.has(word))return lex.get(word);
+ const [stem,end,...rest]=word.split('n'),base=lex.get(stem);
+ if(!base||base.special||rest.length)return;
+ if(labels.includes(end))return {word,stem,end,type:'e',meaning:'派生标签 · '+base.meaning};
+ if(end==='kiho'&&['N','e>p'].includes(base.type))return {word,stem,end,type:'Q',meaning:'引入 · '+base.meaning};
+}
+function adapted(s){
+ let i=0,k=0;
+ while(i<s.length){
+  const j=i;
+  while(i<s.length){
+   if(s[i]==='-'){
+    if(!['t-s','s-h'].includes(s.slice(i-1,i+2)))return false;
+    i++;
+   }else if(s.slice(i,i+2)==='ch')i+=2;
+   else if(/[ptkmnslbdgfhzrvj]/.test(s[i]))i++;
+   else break;
+  }
+  if(['w','y'].includes(s[i])){
+   if(['wu','yi'].includes(s.slice(i,i+2)))return false;
+   i++;
+  }
+  if(k&&i===j||i>=s.length||!/[aeiou]/.test(s[i]))return false;
+  const v=s[i++];if((s[i]==='i'||s[i]==='u')&&s[i]!==v)i++;
+  k++;
+ }
+ return k>0;
+}
+function scan(s){
+ const out=[];let items=[],i=0;
+ const finish=()=>{if(items.length)out.push(items);items=[]};
+ while(i<s.length){
+  const at=i,ch=s[i];
+  if(/[.!。！\r\n]/.test(ch)){finish();i++;continue}
+  if(/\s/u.test(ch)){i++;continue}
+  const short=!items.length&&/^(ha|a|ya|wa)[!！。.]/i.exec(s.slice(i,i+3));
+  if(short){items.push({w:({ha:'haha',a:'soha',ya:'hakehi',wa:'hatafe'})[short[1].toLowerCase()],at});i+=short[0].length;finish();continue}
+  if(ch==='「'||s.slice(i,i+2).toLowerCase()==='nu'){
+   let kind='e',v='';
+   if(ch!=='「'){
+    kind=s[i+2]?.toLowerCase();if(!['a','o','e'].includes(kind))error('用 nua、nuo 或 nue 引入原样串',i);
+    i+=3;while(/[ \t]/.test(s[i]))i++;
+   }
+   if(s[i]==='「'){
+    i++;let level=1;
+    while(i<s.length&&level){
+     const c=s[i++];
+     if(c==='\\'&&['\\','「','」'].includes(s[i])){v+=s[i++];continue}
+     if(c==='「')level++;if(c==='」')level--;
+     if(level)v+=c;
+    }
+    if(level)error('引号尚未闭合',at)
+   }else{
+    const d=s.slice(i,i+2).toLowerCase();
+    if(!lex.has(d)||d.length!==2||!/\s/.test(s[i+2]))error('口引需用单拍词作界标',i);
+    const start=i+3;i=start;
+    while(i<s.length&&!(s.slice(i,i+2).toLowerCase()===d&&/\s/.test(s[i-1])&&stop(s[i+2])))i++;
+    if(i===s.length)error('缺少结束界标 '+d,at);
+    v=s.slice(start,Math.max(start,i-1));i+=2;
+   }
+   if(!stop(s[i]))error('引文后请分词',i);
+   if(!v&&kind!=='e')error('名称或借词不能为空',at);
+   items.push({kind,v,w:s.slice(at,i),at});continue;
+  }
+  while(!stop(s[i]))i++;
+  const raw=s.slice(at,i),w=raw.toLowerCase();
+  if(w==='ne'){finish();continue}
+  if(['na','ni','i','u'].includes(w)){items.push({w,at});continue}
+  if(/^[aoe]/.test(w)){
+   if(!adapted(w.slice(1)))error('音译词体不合音系，保留原文可用 nu'+w[0]+'「…」',at);
+   items.push({kind:w[0],v:raw.slice(1),w:raw,at});continue;
+  }
+  if(!entry(w))error('未登记的词形「'+raw+'」，请检查词界或 -n- 后缀',at);
+  items.push({w,at});
+ }
+ finish();
+ if(!out.length)error('请写一句话');
+ return out;
+}
+function group(ts){
+ if(ts.length===1&&['na','ni'].includes(ts[0].w))return {edge:ts[0].w};
+ const stack=[[]];
+ function node(row){
+  if(!row.length)error('空组没有中心');
+  if(row.length===1)return row[0];
+  const [left,head,...right]=row;
+  const depth=1+Math.max(...row.map(x=>x.depth||0));
+  if(depth>128)error('分组超过 128 层');
+  return {head,args:[left,...right],depth,at:left.at};
+ }
+ for(let k=0;k<ts.length;k++){
+  const x=ts[k],row=stack.at(-1);
+  if(x.w==='na'){stack.push([]);continue}
+  if(x.w==='ni'){
+   if(stack.length>1){stack.pop();stack.at(-1).push(node(row));continue}
+   if(row.length<2||k===ts.length-1)error('回括要收拢至少两项，后面还要有新项',x.at);
+   stack[0]=[node(row)];continue
+  }
+  if(x.w==='i'||x.w==='u'){
+   const a=row.pop(),b=ts[++k];
+   if(!a?.w||a.kind||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
+   const link='aou'.includes(a.w.at(-1))?'i':'u';
+   if(link!==x.w)error('这里需要紧缩元音 '+link,x.at);
+   row.push(node([a,b]));continue
+  }
+  row.push(x)
+ }
+ while(stack.length>1){const inner=stack.pop();stack.at(-1).push(node(inner))}
+ return node(stack[0]);
+}
+const tree=n=>n.edge||n.w||'('+[n.head,...n.args].map(tree).join(' ')+')';
+return {entry,labels,targets,error,scan,group,tree,parse:s=>scan(s).map(group)};
+})();
+if(typeof module!=='undefined')module.exports=Reader;

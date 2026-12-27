@@ -1,0 +1,309 @@
+'use strict';
+// 每个节点保留自己的剩余签名。短式 N、R、Q、U 只在填槽时展开。
+const Logic=(()=>{
+const R=typeof module==='undefined'?Reader:require('./parse'),fail=R.error;
+const set=s=>new Set(s.split(' ')),digits='duge duti dupa dumu dufo dudo duhe duku dusa dubi'.split(' ');
+const fold=set('gidahe gidaso ludahe ludaso dafe sofe heta hegu hesoki heme figihe'),cmp=set('meti dulo duta tame lome pume');
+const compare={meti:'=',dulo:'<',duta:'>',tame:'≥',lome:'≤',pume:'≠'};
+const constants={dafese:'⊤',dasepu:'⊥',taki:'10',tapaku:'100',tamuku:'1000',taheku:'1000000',gehe:'∅',gesaduhe:'ℕ',daduhe:'ℤ',dupahe:'ℚ',kuduhe:'ℝ',dugehe:'ℂ',bidu:'π',hufo:'ℯ',geduti:'ⅈ',pulita:'∞'};
+digits.forEach((w,i)=>constants[w]=String(i));
+const symbols={...compare,heta:'+',palo:'−',hegu:'×',mepa:'÷',duguku:'^',dugu:'mod',duludu:':',pugupa:'∣',tomedu:'≈',kihe:'∈',hefo:'⊆',fosohe:'⊊',hesoki:'∪',heme:'∩',sohepa:'∖',hefilu:'×',keluhu:'∘',kume:'∥',kufehe:'⊥',mefe:'↔',soko:'□→',tiso:'⊻',hepu:'↑',sopu:'↓',sofe:'∨'};
+const expand=t=>({N:'e>p',R:'e>e>p',Q:'N>p',U:'e>e'})[t]||t;
+function slots(t){const a=t.split('>');return [...a.slice(0,-1),...expand(a.at(-1)).split('>')]}
+const short=t=>({'e>p':'N','e>e>p':'R','N>p':'Q','e>e':'U'})[t]||t;
+const node=(w,t,a=[],more={})=>({w,t:short(t),a,...more});
+function atom(w){
+ const e=R.entry(w);
+ if(e.end==='kiho')return node('kiho','Q',[atom(e.stem),atom(e.stem+'nhoti')]);
+ return node(w,e.type,[],{tag:R.labels.includes(w)||!!e.end,target:R.targets.has(w)?1:-1,plain:!e.special})
+}
+function compile(raw,log,want='p'){
+ if(raw.w){
+  if(raw.kind==='a')return node('借['+JSON.stringify(raw.v)+']',want,[],{loan:true,plain:true});
+  if(raw.kind)return node(raw.kind==='e'?'文本':'tutiho','e',[],{literal:JSON.stringify(raw.v),name:raw.kind==='o'});
+  return atom(raw.w)
+ }
+ const H=raw.head,A=raw.args;
+ const h=compile(H,log,Array(A.length).fill('e').concat(want).join('>')),w=h.w;
+ let sig=slots(h.t),inputs=A.slice(),result,extra={},n=inputs.length;
+ const bare=h.a.length===0;
+ if(bare&&digits.includes(w)){
+  if(n>2)fail('数词作中心时接性质和可选的主述性质',raw.at);
+  sig=['N','N','p'];extra.number=h;
+ }else if(bare&&w==='heho'){
+  if(n===1){
+   const rel=compile(A[0],log,'R');
+   if(rel.t!=='R')fail('在 heho 前填入一个二元关系',raw.at);
+   return node('共用','e>e>e>p',[rel])
+  }
+  if(n%2===0)fail('共享主项后须写成对的关系与宾语',raw.at);
+  sig=['e',...Array.from({length:(n-1)/2},()=>['R','e']).flat(),'p'];
+ }else if(w==='共用'){
+  if(n<3)fail('重复关系需要至少两个宾语',raw.at);
+  return compile({head:{w:'heho'},args:[A[0],...A.slice(1).flatMap(x=>[{ready:h.a[0]},x])]},log,want)
+ }else if(bare&&cmp.has(w)&&n>=2){
+  const ops=[w];
+  if(A.some((x,i)=>i>=2&&cmp.has(x.w))){
+   if(n%2||w==='pume')fail('混合比较须逐段写比较词',raw.at);
+   inputs=A.slice(0,2);
+   for(let i=2;i<n;i+=2){
+    if(!cmp.has(A[i].w)||A[i].w==='pume')fail('不能在比较链中插入此项',A[i].at);
+    ops.push(A[i].w);inputs.push(A[i+1]);
+   }
+   n=inputs.length
+  }
+  sig=Array(n).fill('e').concat('p');extra.ops=ops
+ }else if(bare&&fold.has(w)&&(n>=2||w==='figihe')){
+  sig=Array(n).fill(sig[0]).concat(w==='figihe'?'e':h.t.split('>').at(-1))
+ }
+ const args=inputs.map((v,i)=>v.ready||compile(v,log,sig[i]||'e'));
+ if(h.t==='p>p'&&n===1&&args[0].t==='N'&&!h.loan){
+  log.push('将 '+w+' 逐个作用到性质上，仍得 N');return node('逐个','N',[h,args[0]])
+ }
+ if(sig.length<=n)fail(w+' 缺少可接收的参数位，收到 '+n+' 项',raw.at);
+ result=short(sig.slice(n).join('>'));
+ if(extra.number&&n===1)result='Q';
+ if(w==='luhu'&&bare)extra.target=args[0].target>=0?1-args[0].target:-1;
+ else extra.target=h.target>=n?h.target-n:-1;
+ for(let i=0;i<n;i++){
+  const t=sig[i],x=args[i];
+  if(w==='lataho'&&x.t==='N'&&n===1)return node('话题','N',[x]);
+  if(t==='e'&&result==='p'&&(x.t==='N'||x.t==='Q')){
+   const focus=x.w==='话题',z=focus?x.a[0]:x;
+   let q=z.t==='N'?node('doti','Q',[z]):z;
+   if(focus)q.focus=true;
+   if(h.target===i||w==='heho'&&i>0&&args[i-1].target===1){
+    q=node('dula','e',[q]);log.push(w+' 的目标保留为描述，不引入实际对象')
+   }else log.push(w+' 第 '+(i+1)+' 项'+(z.t==='N'?'补 doti 后':'')+'提升量词');
+   args[i]=q;
+  }else if(short(t)!==x.t)fail(w+' 第 '+(i+1)+' 项需要 '+t+'，实际为 '+x.t,inputs[i].at);
+ }
+ if(['kiho','holugi','hohu'].includes(w)&&![...h.a,...args][w==='kiho'?1:0]?.tag&&n+h.a.length>(w==='kiho'?1:0))fail(w+' 的绑定位需要标签',raw.at);
+ const z=extra.number?node('medu',result,[args[0],extra.number,...args.slice(1)]):{...h,...extra,t:result,a:h.a.concat(args)};
+ log.push(w+'　'+args.map(x=>x.t).join(' · ')+' → '+result);
+ return z
+}
+const people=set('wi yu heyu wiyu wihe');
+const temporal={suse:'∃<',kese:'∃>',dasuse:'∀<',dakese:'∀>',tosuse:'∃近<',tokese:'∃近>',pesuse:'∃远<',pekese:'∃远>',supose:'∃昨天',topose:'∃今天',kepose:'∃明天',sefoti:'∃∈',sefoda:'∀∈',hosupo:'∃前日',hotopo:'∃当日',hokepo:'∃次日'};
+const quant=set('dagi gida tapa doti puti titi dahedo medu loli tali tadu lodu kiho lohe tahe dutihe taheso tidegi');
+const count={medu:'=',loli:'≥',tali:'≤',tadu:'>',lodu:'<'};
+const report=set('lahu lale bafela bapila kowila koyula lapi');
+function analyze(text,{fragment=false,alternate=false}={}){
+ const raw=R.parse(text),log=[],alerts=[],steps=[],turns=[];
+ let serial=0,budget=24000;
+ const fresh=(s='x')=>s+(++serial);
+ const lit=(v,t='e')=>node('',t,[],{value:v});
+ const local=c=>({...c,env:new Map(c.env),vars:[]});
+ const close=(c,s,q='∃')=>c.vars.length?q+c.vars.join(',')+'.('+s+')':s;
+ const isolated=(c,f)=>{const d=local(c);return close(d,f(d))};
+ const join=(a,op='∧')=>'('+a.join(' '+op+' ')+')';
+ const call=(w,a)=>a.length?w+'('+a.join(', ')+')':w;
+ function label(c,k){if(!c.env.has(k))fail('标签 '+k+' 未绑定或已离开作用域');return c.env.get(k)}
+ function mark(c,k,x){if(c.env.has(k))fail('标签 '+k+' 已经可及，请换一个标签');c.vars.push(x);c.env.set(k,x)}
+ function apply(z,c,...tail){return render({...z,a:z.a.concat(tail),t:slots(z.t).slice(tail.length).join('>')},c)}
+ function lambda(z,c){
+  const vars=slots(z.t).slice(0,-1).map(t=>lit(fresh(t==='e'?'x':'P'),t));
+  return 'λ'+vars.map(x=>x.value).join(',')+'.'+isolated(c,d=>apply(z,d,...vars))
+ }
+ function quantify(q,c,body){
+  const w=q.w,[p,b]=q.a,x=lit(fresh()),v=x.value;
+  if(q.value)return call(q.value,['λ'+v+'.'+isolated(c,d=>body(x,d))]);
+  if(w==='doti'&&!q.keep&&q.pass){
+   const restrict=isolated(c,d=>apply(p,d,x));c.vars.push(v);return join([restrict,body(x,c)])
+  }
+  if(w==='kiho'||q.keep){
+   if(!q.keep&&!b?.w)return '引入('+render(p,c)+', '+(b?.value||'标签')+', λ'+v+'.'+body(x,local(c))+')';
+   const key=q.keep||b.w,restrict=isolated(c,d=>apply(p,d,x));
+   mark(c,key,v);return join([restrict,body(x,c)])
+  }
+  if(w==='tidegi')return '∃'+v+'.'+isolated(c,d=>body(x,d));
+  if(!quant.has(w))return call(w,[...q.a.map(a=>render(a,c)),'λ'+v+'.'+isolated(c,d=>body(x,d))]);
+  const d=local(c),left=apply(p,d,x);
+  if(w==='taheso'||w==='dutihe'){
+   const u=fresh('y'),G=v+' ⊆ {'+u+' | '+close(d,left).replace(new RegExp('\\b'+v+'\\b','g'),u)+'}';
+   return '∃'+v+'.'+join([G,'|'+v+'| '+(w==='dutihe'?'= '+render(b,c):'≥ 2'),isolated(c,f=>body(x,f))])
+  }
+  const right=isolated(d,f=>body(x,f));
+  if(w==='dagi')return '∀'+v+'.'+close(d,join([left,right],'→'),'∀');
+  if(w==='dahedo')return '∀'+v+'.'+join([close(d,left),close(d,join([left,right]))],'→');
+  const both=close(d,join([left,right]));
+  if(w==='doti'||w==='puti'||w==='titi')return ({doti:'∃',puti:'¬∃',titi:'∃!'})[w]+v+'.'+both;
+  const card='|{'+v+' | '+both+'}|';
+  if(count[w])return card+' '+count[w]+' '+render(b,c);
+  if(w==='tahe')return 'tate('+card+')';
+  if(w==='lohe')return join([card+' > 0','lote('+card+')']);
+  if(w==='tapa')return card+' > |{'+v+' | '+close(d,join([left,'¬('+right+')']))+'}|';
+  return 'gida('+v+' | '+close(d,left)+' ; '+right+')'
+ }
+function render(z,c,r){
+  if(--budget<0)fail('展开过长，请把推导分成几个小组');
+  const {w,a,t}=z,[A,B,C,D,E]=a;
+  if(z.value!==undefined)return call(z.value,a.map(x=>render(x,c)));
+  if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
+  if(z.tag)return label(c,w);
+  if(w==='suho'){if(!c.prev)fail('上句缺少唯一可接续对象，请用明确标签');return c.prev.key?label(c,c.prev.key):c.prev.v}
+  if(t==='Q')return 'λP.'+isolated(c,d=>quantify(z,d,x=>'P('+x.value+')'));
+  if(!['p','a','e'].includes(t))return lambda(z,c);
+  if(w==='kiho'&&!B?.w)return call('kiho',a.map(x=>render(x,c)));
+  const sub=x=>isolated(c,d=>render(x,d)),val=()=>a.map(sub);
+  // 只提升实体槽。先定外层辖域，再展开调序、抽象或关系操作。
+  if(t==='p'&&w!=='heho'&&!quant.has(w)){
+   const i=a.findIndex((x,k)=>x.t==='Q'&&!(w==='giluli'&&k===2));
+   if(i>=0)return quantify(a[i],c,(x,d)=>render({...z,a:a.with(i,x)},d,r))
+  }
+  if(w==='holugi'||w==='hohu'){
+   const d=local(c),x=C||lit(fresh());
+   d.env.set(A.w,render(x,c));return close(d,render(B,d,r))
+  }
+  if(w==='逐个')return apply(A,c,{...B,t:'p',a:[...B.a,C]});
+  if(w==='话题')return apply(A,c,B);
+  if(w==='luhu')return render({...A,t:'p',a:[...A.a,C,B]},c,r);
+  if(w==='共用'){
+   return join(a.slice(2).map(y=>apply(A,c,B,y)))
+  }
+  if(w==='heho'){
+   const per=x=>join(a.slice(1).flatMap((v,i)=>i%2?[]:[apply(v,c,x,a[i+2])]));
+   return A.t==='Q'?quantify(A,c,(x,d)=>join(a.slice(1).flatMap((v,i)=>i%2?[]:[apply(v,d,x,a[i+2])]))):per(A)
+  }
+  if(w==='giluli')return join([apply(A,c,D),quantify(C,c,(x,d)=>apply(B,d,D,x))]);
+  if(w==='gisa')return join([apply(A,c,C),'¬'+quantify(node('doti','Q',[A]),local(c),(x,d)=>apply(B,d,x,C))]);
+  if(w==='daluko')return quantify(node('dagi','Q',[node('giluhe','N',[B,{...A,a:A.a.concat(D),t:'N'}])]),c,(x,d)=>apply(C,d,D,x));
+  if(w==='gimo')return join([apply(A,c,C),call('gimodu',val())]);
+  if(w==='heda')return quantify(node('dagi','Q',[node('hegi','N',[B])]),c,(x,d)=>apply(A,d,x));
+  if(w==='dula')return call(w,[sub(A)]);
+  if(quant.has(w))return quantify({...z,t:'Q',a:a.slice(0,-1)},c,(x,d)=>apply(a.at(-1),d,x));
+
+  if(w==='damaye')return sub(A)+' = '+sub(A);
+  if(w==='tiho'){const x=lit(fresh());return 'ι'+x.value+'.'+isolated(c,d=>apply(A,d,x))}
+  if(w==='dafe')return join(a.map(x=>render(x,c)));
+  if(w==='suke'){
+   const d=local(c),p=render(A,d);return close(d,join([p,isolated(d,e=>render(B,e))],'→'),'∀')
+  }
+  if(w==='pufe')return '¬('+sub(A)+')';
+  if(w==='pukeko')return join(['¬('+sub(B)+')',sub(A)],'→');
+  if(['gidahe','gidaso','giluhe','giluso','gipuke','ludahe','ludaso','heluhe'].includes(w)){
+   const n=['ludahe','ludaso','heluhe'].includes(w)?2:1,or=['gidaso','giluso','ludaso'].includes(w);
+   return join(a.slice(0,-n).map((p,i)=>or||w==='gipuke'&&i?' '+(or?'':'¬')+isolated(c,d=>apply(p,d,...a.slice(-n))):apply(p,c,...a.slice(-n))),or?'∨':'∧')
+  }
+  if(w==='gipu')return '¬'+isolated(c,d=>apply(A,d,B));
+  if(w==='luwi')return apply(A,c,B,B);
+  if(w==='lufolu'){const x=lit(fresh());return '∃'+x.value+'.'+isolated(c,d=>join([apply(A,d,C,x),apply(B,d,x,D)]))}
+  if(w==='helidu'||w==='ludupi'){
+   const same=w==='ludupi'?fresh('r'):null;
+   function side(p,q,n,flip){
+    const x=lit(fresh()),y=lit(fresh());
+    const rel=render({...C,t:'p',a:C.a.concat(flip?[y,x]:[x,y])},c,same);
+    return '|{'+x.value+' | '+join([apply(p,c,x),'∃'+y.value+'.'+join([apply(q,c,y),rel])])+'}| = '+sub(n)
+   }
+   return (same?'∃'+same+'.':'')+join([side(A,D,B,false),side(D,A,E,true)])
+  }
+  if(w==='piho')return render(A,c,sub(B));
+  if(['gipili','pisalu','dasefo','libose'].includes(w)){
+   const event=r||fresh('r'),u=lit(event),p=render(A,c,event);
+   const role=w==='gipili'?apply(B,c,u):w==='pisalu'?apply(B,c,u,C):call(w,[event,sub(B)]);
+   return (r?'':'∃'+event+'.')+join([p,role])
+  }
+  if(w==='tebegi')return render(node('pisalu','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r);
+  if(report.has(w)){
+   const e=r||fresh('r'),participants=a.slice(0,-1).map(sub);
+   const ctx={...local(c),talk:[...c.talk,{who:participants[0],to:participants[1]||'lapiyu('+e+')',e}],time:'lapise('+e+')'};
+   return (r?'':'∃'+e+'.')+call(w,[e,...participants,close(ctx,render(a.at(-1),ctx))])
+  }
+  const speech=c.talk.at(-1);
+  if(['howi','hoyu','hose','hositi','hosapi','hotabo','hosupo','hotopo','hokepo'].includes(w)&&!speech)fail(w+' 要在转述内容中使用');
+  if(w==='hotabo')return render(A,{...c,talk:c.talk.slice(0,-1)});
+  if(speech){
+   if(w==='howi')return speech.who;if(w==='hoyu')return speech.to;
+   if(w==='hose')return 'lapise('+speech.e+')';if(w==='hositi')return 'lawasa('+speech.e+')';if(w==='hosapi')return speech.e
+  }
+  if(w==='lase')return 'S';if(w==='tose')return c.time;
+  if(['tiseso','latoso','suduse','keduse'].includes(w)){
+   const time=w==='latoso'?'S':w==='tiseso'?sub(A):c.time+(w==='suduse'?'−':'+')+sub(A);
+   return '@['+time+']('+render(a.at(-1),{...c,time})+')'
+  }
+  if(temporal[w]){
+   const op=temporal[w],x=fresh('t'),source=op.endsWith('∈')?sub(A):w.startsWith('ho')?'lapise('+speech.e+')':c.time;
+   const d={...(op[0]==='∀'?local(c):c),time:x};
+   const inside=render(a.at(-1),d);
+   return op[0]+x+op.slice(1)+source+'.@['+x+']('+(op[0]==='∀'?close(d,inside):inside)+')'
+  }
+  if(['fupi','koti','kosafu','kosako'].includes(w))return (w==='koti'||w==='kosako'?'□':'◇')+(B?'['+sub(A)+']':'')+'('+sub(B||A)+')';
+  if(z.ops){
+   const parts=val(),tests=[];
+   for(let i=1;i<a.length;i++)for(let j=w==='pume'?0:i-1;j<i;j++){
+    if(tests.length>2000)fail('比较链过长');
+    tests.push(parts[j]+' '+compare[z.ops[i-1]||w]+' '+parts[i])
+   }
+   return tests.length===1?tests[0]:join(tests)
+  }
+  if(constants[w])return constants[w];
+  if(symbols[w])return join(val(),symbols[w]);
+  if(w==='figihe')return '{'+val().join(', ')+'}';
+  if(w==='gikihe'||w==='gidadu'){const x=lit(fresh()),s='{'+x.value+' | '+isolated(c,d=>apply(A,d,x))+'}';return w==='gikihe'?s:'|'+s+'|'}
+  if(w==='hegi')return sub(B)+' ∈ '+sub(A);
+  if(w==='hetidu')return '|'+sub(A)+'|';
+  if(w==='dulufi'||w==='tutidu'){const d=val();if(d.every(x=>/^\d+$/.test(x)))return d.join(w==='dulufi'?'':'.')}
+  if(w==='lataho'||w==='siti')return sub(A);
+  if(people.has(w)&&alternate&&turns.length%2&&['wi','yu'].includes(w))return w==='wi'?'yu':'wi';
+  if(['sutila','subala','sufela','subapi'].includes(w)){
+   const turn=turns.findLast(x=>w==='sutila'||x.mode===({subala:'问',sufela:'述',subapi:'请'})[w]);
+   if(!turn)fail(w+' 没有可取的话轮');return '话轮'+turn.i
+  }
+  if(t==='p'&&z.plain){
+   const e=r||fresh('r');
+   return (r?'':'∃'+e+'.')+call(w,[e,...val()])
+  }
+  if(r&&t==='p')fail(w+' 没有可提取的单一实例');
+  return call(w,val())
+ }
+function select(z,c){
+  while(z.t==='p'&&z.a.length===1&&z.a[0].t==='p')z=z.a[0];
+  if(!z.plain||z.t!=='p')return;
+  const a=z.a.filter(x=>!people.has(x.w)),b=a.filter(x=>x.focus||x.w==='lataho');
+  if(b.length!==1&&a.length!==1)return;
+  let x=b[0]||a[0];if(!x)return;
+  if(x.w==='lataho')x=x.a[0];
+  if(x.w==='doti'){for(const y of a)if(y.w==='doti')y.pass=true;x.keep='·'+fresh('s');return {key:x.keep}}
+  if(x.w==='kiho')return {key:x.a[1].w};
+  if(x.tag)return {key:x.w};
+  if(x.w==='suho')return c.prev;
+  if(x.name||x.w==='tutiho')return {v:render(x,c)}
+ }
+ const callsPrevious=z=>z.w==='suho'||z.a.some(callsPrevious);
+ const root={env:new Map(),time:'T',talk:[],vars:[],lines:[]};
+ const frames=[root];
+ const next=raw.map((v,i)=>v.edge?null:compile(v,log));
+ for(let i=0;i<raw.length;i++){
+  const item=raw[i],c=frames.at(-1),z=next[i];
+  if(item.edge){
+   c.prev=null;
+   if(item.edge==='na'){frames.push({...local(c),lines:[]});continue}
+   if(frames.length===1||!c.lines.length)fail('段尾缺少有内容的段首');
+   frames.pop();frames.at(-1).lines.push(close(c,join(c.lines)));frames.at(-1).prev=null;continue
+  }
+  if(!['p','a'].includes(z.t)&&(!fragment||raw.length>1))fail('当前得到 '+z.t+'，整句需要 p 或 a。可改用片段模式');
+  const prev=next[i+1]&&callsPrevious(next[i+1])?select(z,c):null;
+  const act=z.t==='a',base=act?local(c):c;
+  const result=render(z,base);
+  const f=act?close(base,result):result;
+  c.lines.push(f);c.prev=prev;
+  let main=z;
+  while(main.t==='a'&&main.a.length&&['hala','gola','koha','talaha','mahala','tiyu','bila'].includes(main.w))main=main.a.at(-1);
+  const mode=['bafe','bagi','bahelu','baso'].includes(main.w)?'问':['bayu','koyu','hema'].includes(main.w)?'请':!act||main.w==='fela'?'述':'行为';
+  const answer={fefe:'bafe',fepu:'bafe',hofe:'bagi',feso:'bahelu',sosu:'baso',soke:'baso',kife:'请',puko:'请'}[main.w];
+  const turn={i:turns.length+1,mode,w:main.w};
+  if(answer){
+   let to=turns.findLast(x=>x.mode!=='行为');
+   if(z.w==='bila'&&z.a[0].w==='filaho')to=turns[Number(render(z.a[0].a[0],c))-1];
+   if(to&&(to.w===answer||to.mode===answer||answer==='bafe'&&to.mode==='述'))turn.reply=to.i;
+   else alerts.push('第 '+turn.i+' 轮缺少匹配的前文，回应暂不落实')
+  }
+  turns.push(turn);steps.push({tree:R.tree(item),type:z.t,formula:f,head:z.w,reply:turn.reply})
+ }
+ if(frames.length>1)fail('尚有段落未用 Ni. 闭合');
+ const dialogue=steps.some(x=>x.type==='a');
+ return {steps,turns,log,alerts,formula:close(root,root.lines.length===1?root.lines[0]:join(root.lines,dialogue?'；':'∧')),labels:Object.fromEntries([...root.env].filter(([k])=>!k.startsWith('·')))}
+}
+return {analyze,slots,compile,symbols,constants};
+})();
+if(typeof module!=='undefined')module.exports=Logic;

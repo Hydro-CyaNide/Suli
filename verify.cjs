@@ -45,3 +45,4 @@ for(const lang of ['zh','en']){
 }
 console.log('Dictionary entries, examples, textbook sentences and reading links verified.')
 
+require('./verify-m.cjs')
