@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>词典与部件 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=3"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>词典 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=4"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a aria-current="page" href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
@@ -10,9 +10,10 @@
 <div id="interactive" hidden>
 <form id="editor" class="panel" hidden>
 <div class="row spread"><h2 id="editTitle">添加词条</h2><button type="button" id="demo">填入示例</button></div>
+<div class="presets row"><label>词义范式 <select id="pattern"><option value="">普通词或组合脚本</option></select></label><a id="patternDoc" href="special.html" target="_blank" rel="noopener">特殊实词详解 ↗</a></div>
 <div class="fields">
 <label>词形<input id="word" maxlength="8" required placeholder="pugeyo" spellcheck="false"></label>
-<label>类型<select id="type"><option value="N">N · 性质</option><option value="R">R · 二元关系</option><option value="e&gt;e&gt;e&gt;p">e&gt;e&gt;e&gt;p · 三元关系</option><option value="e">e · 实体</option><option value="p">p · 命题</option><option value="e&gt;e">e&gt;e · 一元函数</option><option value="e&gt;e&gt;e">e&gt;e&gt;e · 二元函数</option></select></label>
+<label>类型<select id="type"><option value="N">N · 性质</option><option value="R">R · 二元关系</option><option value="e&gt;e&gt;e&gt;p">e&gt;e&gt;e&gt;p · 三元关系</option><option value="e">e · 实体</option><option value="p">p · 命题</option><option value="e&gt;e">e&gt;e · 一元函数</option><option value="e&gt;e&gt;e">e&gt;e&gt;e · 二元函数</option><option value="e&gt;p&gt;N">e&gt;p&gt;N · 特殊范式</option><option value="N&gt;e&gt;Q">N&gt;e&gt;Q · 特殊范式</option><option value="N&gt;Q">N&gt;Q · 特殊范式</option><option value="N&gt;e">N&gt;e · 特殊范式</option><option value="Q">Q · 特殊范式</option><option value="N&gt;e&gt;R&gt;N&gt;e&gt;p">N&gt;e&gt;R&gt;N&gt;e&gt;p · 特殊范式</option><option value="e&gt;e&gt;p">e&gt;e&gt;p · 特殊范式</option><option value="p&gt;p">p&gt;p · 特殊范式</option><option value="p&gt;p&gt;p">p&gt;p&gt;p · 特殊范式</option><option value="N&gt;N&gt;N">N&gt;N&gt;N · 特殊范式</option><option value="R&gt;R&gt;R">R&gt;R&gt;R · 特殊范式</option><option value="e&gt;R&gt;e&gt;p">e&gt;R&gt;e&gt;p · 特殊范式</option><option value="R&gt;R">R&gt;R · 特殊范式</option><option value="N&gt;N">N&gt;N · 特殊范式</option><option value="N&gt;R&gt;Q&gt;N">N&gt;R&gt;Q&gt;N · 特殊范式</option><option value="R&gt;N&gt;R&gt;N">R&gt;N&gt;R&gt;N · 特殊范式</option><option value="N&gt;R&gt;N">N&gt;R&gt;N · 特殊范式</option><option value="R&gt;N">R&gt;N · 特殊范式</option><option value="p&gt;N&gt;p">p&gt;N&gt;p · 特殊范式</option><option value="p&gt;R&gt;e&gt;p">p&gt;R&gt;e&gt;p · 特殊范式</option><option value="p&gt;N">p&gt;N · 特殊范式</option><option value="e&gt;p&gt;p">e&gt;p&gt;p · 特殊范式</option><option value="e&gt;e&gt;p&gt;p">e&gt;e&gt;p&gt;p · 特殊范式</option><option value="p&gt;e&gt;p">p&gt;e&gt;p · 特殊范式</option><option value="p&gt;e">p&gt;e · 特殊范式</option><option value="e&gt;N">e&gt;N · 特殊范式</option><option value="e&gt;e&gt;U">e&gt;e&gt;U · 特殊范式</option><option value="U&gt;e&gt;e">U&gt;e&gt;e · 特殊范式</option><option value="U&gt;U&gt;U">U&gt;U&gt;U · 特殊范式</option><option value="p&gt;e&gt;e&gt;e">p&gt;e&gt;e&gt;e · 特殊范式</option><option value="e&gt;e&gt;U&gt;e">e&gt;e&gt;U&gt;e · 特殊范式</option><option value="U&gt;U">U&gt;U · 特殊范式</option><option value="p&gt;p&gt;e">p&gt;p&gt;e · 特殊范式</option><option value="p&gt;a">p&gt;a · 特殊范式</option><option value="N&gt;a">N&gt;a · 特殊范式</option><option value="R&gt;a">R&gt;a · 特殊范式</option><option value="p&gt;p&gt;a">p&gt;p&gt;a · 特殊范式</option><option value="e&gt;a&gt;a">e&gt;a&gt;a · 特殊范式</option><option value="e&gt;a&gt;p">e&gt;a&gt;p · 特殊范式</option><option value="a">a · 特殊范式</option><option value="e&gt;a">e&gt;a · 特殊范式</option><option value="e&gt;e&gt;a">e&gt;e&gt;a · 特殊范式</option><option value="e&gt;p">e&gt;p · 特殊范式</option><option value="a&gt;a">a&gt;a · 特殊范式</option><option value="p&gt;a&gt;a">p&gt;a&gt;a · 特殊范式</option></select></label>
 <label>释义<input id="meaning" maxlength="160" required placeholder="没在睡觉"></label>
 <label>联想字（可留空）<input id="hint" maxlength="16" placeholder="每拍一个字"></label>
 <label>位置说明（可选）<input id="roles" maxlength="120" placeholder="按填入顺序描述"></label>
@@ -3260,15 +3261,20 @@ function adapted(s){
  }
  return k>0;
 }
-function scan(s){
+function scan(s,stream){
  const out=[];let items=[],i=0;
- const finish=()=>{if(items.length)out.push(items);items=[]};
+ const flush=row=>{
+  if(!row.length)return;
+  out.push(row);
+  if(stream)for(const t of row)stream.push(t)
+ };
+ const finish=()=>{flush(items);items=[]};
  while(i<s.length){
   const at=i,ch=s[i];
   if(/[.!。！\r\n]/.test(ch)){finish();i++;continue}
   if(/\s/u.test(ch)){i++;continue}
   const short=!items.length&&/^(ha|a|ya|wa)[!！。.]/i.exec(s.slice(i,i+3));
-  if(short){items.push({w:({ha:'haha',a:'soha',ya:'hakehi',wa:'hatafe'})[short[1].toLowerCase()],at});i+=short[0].length;finish();continue}
+  if(short){items.push({w:({ha:'haha',a:'soha',ya:'hakehi',wa:'hatafe'})[short[1].toLowerCase()],short:short[1],at});i+=short[0].length;finish();continue}
   if(ch==='「'||s.slice(i,i+2).toLowerCase()==='nu'){
    let kind='e',v='';
    if(ch!=='「'){
@@ -3298,11 +3304,12 @@ function scan(s){
   }
   while(!stop(s[i]))i++;
   const raw=s.slice(at,i),w=raw.toLowerCase();
-  if(w==='ne'){finish();continue}
+  if(w==='ne'){finish();if(stream)stream.push({w,at});continue}
+  if(w==='nane'||w==='neni'){finish();flush([{w,at}]);continue}
   if(['na','ni','i','u'].includes(w)){items.push({w,at});continue}
   if(/^[aoe]/.test(w)){
    if(!adapted(w.slice(1)))error('音译词体不合音系，保留原文可用 nu'+w[0]+'「…」',at);
-   items.push({kind:w[0],v:raw.slice(1),w:raw,at});continue;
+   items.push({kind:w[0],v:raw.slice(1),w:raw,at,stress:raw[0]+'ˈ'+raw.slice(1)});continue;
   }
   if(!entry(w))error('未登记的词形「'+raw+'」，请检查词界或 -n- 后缀',at);
   items.push({w,at});
@@ -3312,7 +3319,8 @@ function scan(s){
  return out;
 }
 function group(ts){
- if(ts.length===1&&['na','ni'].includes(ts[0].w))return {edge:ts[0].w};
+ if(ts.length===1&&['nane','neni'].includes(ts[0].w))return {edge:ts[0].w};
+ if(ts.length===1&&['na','ni'].includes(ts[0].w))error('na、ni 只作句内分组，段界请用 nane、neni',ts[0].at);
  const stack=[[]];
  function node(row){
   if(!row.length)error('空组没有中心');
@@ -3343,7 +3351,18 @@ function group(ts){
  return node(stack[0]);
 }
 const tree=n=>n.edge||n.w||'('+[n.head,...n.args].map(tree).join(' ')+')';
-return {entry,labels,targets,error,scan,group,tree,parse:s=>scan(s).map(group)};
+function groupText(rows){
+ const groups=rows.map(group),starts=[];
+ for(let i=0;i<groups.length;i++){
+  if(groups[i].edge==='nane')starts.push(i);
+  if(groups[i].edge==='neni'){
+   if(!starts.length||starts.pop()===i-1)error('neni 之前需要 nane 和一段非空内容',rows[i][0].at)
+  }
+ }
+ if(starts.length)error('尚有段落未用 neni 闭合',rows[starts.pop()][0].at);
+ return groups
+}
+return {entry,labels,targets,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
 })();
 if(typeof module!=='undefined')module.exports=Reader;
 
@@ -3367,8 +3386,10 @@ const short=t=>({'e>p':'N','e>e>p':'R','N>p':'Q','e>e':'U'})[t]||t;
 const node=(w,t,a=[],more={})=>({w,t:short(t),a,...more});
 function atom(w){
  const e=R.entry(w);
+ const tag=R.labels.includes(e.primitive||w)||!!e.end;
+ if(e.primitive&&!tag)w=e.primitive;
  if(e.end==='kiho')return node('kiho','Q',[atom(e.stem),atom(e.stem+'nhoti')]);
- return node(w,e.type,[],{definition:e.definition,tag:R.labels.includes(w)||!!e.end,target:R.targets.has(w)?1:-1,plain:!e.special})
+ return node(w,e.type,[],{definition:e.definition,tag,target:R.targets.has(w)?1:-1,plain:!e.special})
 }
 function compile(raw,log,want='p'){
  if(raw.w){
@@ -3395,13 +3416,13 @@ function compile(raw,log,want='p'){
   if(n<3)fail('重复关系需要至少两个宾语',raw.at);
   return compile({head:{w:'heho'},args:[A[0],...[].concat(...A.slice(1).map(x=>[{ready:h.a[0]},x]))]},log,want)
  }else if(bare&&cmp.has(w)&&n>=2){
-  const ops=[w];
-  if(A.some((x,i)=>i>=2&&cmp.has(x.w))){
+  const ops=[w],op=x=>x.w&&!x.kind?(R.entry(x.w).primitive||x.w):x.w;
+  if(A.some((x,i)=>i>=2&&cmp.has(op(x)))){
    if(n%2||w==='pume')fail('混合比较须逐段写比较词',raw.at);
    inputs=A.slice(0,2);
    for(let i=2;i<n;i+=2){
-    if(!cmp.has(A[i].w)||A[i].w==='pume')fail('不能在比较链中插入此项',A[i].at);
-    ops.push(A[i].w);inputs.push(A[i+1]);
+    if(!cmp.has(op(A[i]))||op(A[i])==='pume')fail('不能在比较链中插入此项',A[i].at);
+    ops.push(op(A[i]));inputs.push(A[i+1]);
    }
    n=inputs.length
   }
@@ -3643,8 +3664,7 @@ function select(z,c){
   const item=raw[i],c=frames[frames.length-1],z=next[i];
   if(item.edge){
    c.prev=null;
-   if(item.edge==='na'){frames.push({...local(c),lines:[]});continue}
-   if(frames.length===1||!c.lines.length)fail('段尾缺少有内容的段首');
+   if(item.edge==='nane'){frames.push({...local(c),lines:[]});continue}
    frames.pop();frames[frames.length-1].lines.push(close(c,join(c.lines)));frames[frames.length-1].prev=null;continue
   }
   if(!['p','a'].includes(z.t)&&(!fragment||raw.length>1))fail('当前得到 '+z.t+'，整句需要 p 或 a。可改用片段模式');
@@ -3666,7 +3686,6 @@ function select(z,c){
   }
   turns.push(turn);steps.push({tree:R.tree(item),type:z.t,formula:f,head:z.w,reply:turn.reply})
  }
- if(frames.length>1)fail('尚有段落未用 Ni. 闭合');
  const dialogue=steps.some(x=>x.type==='a');
  const labels={};
  for(const [key,value] of root.env)if(!key.startsWith('·'))labels[key]=value;
@@ -3678,13 +3697,367 @@ if(typeof module!=='undefined')module.exports=Logic;
 
 ;
 'use strict';
+// 词形 → 语义指令、带语境的试用句、是否轮换说话人。
+const Patterns={
+ wi:["hereI","wi",true],
+ yu:["hereYou","yu",true],
+ wiyu:["hereWe","wiyu",true],
+ wihe:["hereExclusive","wihe",true],
+ heyu:["hereYouPlural","heyu",true],
+ suho:["previous","wi pogu dogeka. suho geyo."],
+ hoti:["var","ye dagi na hoti holugi na hoti geyo"],
+ hopa:["var","ye dagi na hopa holugi na hopa geyo"],
+ homu:["var","ye dagi na homu holugi na homu geyo"],
+ hofo:["var","ye dagi na hofo holugi na hofo geyo"],
+ hodo:["var","ye dagi na hodo holugi na hodo geyo"],
+ hohe:["var","ye dagi na hohe holugi na hohe geyo"],
+ holugi:["bind","ye dagi na hoti holugi na hoti geyo"],
+ kiho:["mark","na dogeka kiho hoti ni geyo"],
+ dagi:["all","ye dagi geyo"],
+ tapa:["most","hifoye tapa bebe"],
+ doti:["some","ye doti geyo"],
+ puti:["none","ye puti geyo"],
+ titi:["one","ye titi geyo"],
+ dahedo:["weakAll","na mubeye giluli dogi na lofuka kiho hopa ni ni dahedo na hopa na lepebu luhu"],
+ tiho:["the","dogeka tiho"],
+ damaye:["universe","damaye dagi na meti luwi"],
+ tidegi:["someEntity","wi buki tidegi"],
+ medu:["exact","hifoye medu dumu bebe"],
+ loli:["atLeast","hifoye loli dumu bebe"],
+ tali:["atMost","hifoye tali dumu bebe"],
+ tadu:["more","hifoye tadu dumu bebe"],
+ lodu:["fewer","hifoye lodu dumu bebe"],
+ tahe:["many","dogeka tahe geyo"],
+ lohe:["few","dogeka lohe geyo"],
+ helidu:["countBoth","dogeka helidu dumu buki woka dupa"],
+ ludupi:["countSameEvent","dogeka ludupi dumu buki woka dupa"],
+ meti:["eq","duti meti na dupa palo duti"],
+ pufe:["not","na wi tupo togi ni pufe"],
+ dafe:["and","posase dafe wolo"],
+ sofe:["or","posase sofe wolo"],
+ suke:["if","posase suke wolo"],
+ mefe:["iff","posase mefe wolo"],
+ dafese:["truth","dafese"],
+ dasepu:["falsehood","dasepu"],
+ tiso:["xor","posase tiso wolo"],
+ hepu:["nand","posase hepu wolo"],
+ sopu:["nor","posase sopu wolo"],
+ pukeko:["unless","posase pukeko wolo"],
+ soko:["counter","posase soko wolo"],
+ giluhe:["intersect","wi na ye giluhe lehiye"],
+ gidahe:["allProperties","dogeka gidahe pupote fepo ni geyo"],
+ gidaso:["anyProperty","togi na dogeka gidaso woka ye"],
+ ludahe:["allRelations","wi na pogu ludahe dohe mepi ni yu"],
+ ludaso:["anyRelation","wi na pogu ludaso dohe mepi ni yu"],
+ heho:["share","wi heho buki bigu woki wo tupo tuhe"],
+ luhu:["flip","wi na pogu luhu ni yu"],
+ gipu:["complement","togi na bigu gipu"],
+ giluli:["restrictRel","na mubeye giluli dogi na lofuka doti ni ni dagi bebe"],
+ daluko:["everyRelated","ye u dagi na yobe daluko tayewa yobo"],
+ gimo:["relativeTo","dogeka gimo lote ni geyo"],
+ gisa:["maximal","dogeka gisa dudedu ni geyo"],
+ giluso:["unionProp","wi na ye giluso lehiye"],
+ gipuke:["diffProp","wi na ye gipuke lehiye"],
+ heluhe:["relAnd","wi na gupo heluhe mamelu ni yu"],
+ lufolu:["relThen","wi na gupo lufolu mamelu ni yu"],
+ luwi:["self","wi na mamelu luwi"],
+ gipili:["modify","na wi hegapi ni gipili logase"],
+ pisalu:["relate","na wi bebe ni pisalu dowafi towa"],
+ piho:["expose","na wolo piho ni doti tosupo"],
+ lahu:["report","togi lahu na howi geyo"],
+ lale:["tell","togi lale pegi na howi pogu hoyu"],
+ bafela:["reportQuestion","togi bafela na howi geyo"],
+ bapila:["reportRequest","togi bapila na howi geyo"],
+ kowila:["reportPromise","togi kowila na howi geyo"],
+ koyula:["reportCommand","togi koyula pegi na howi pogu hoyu"],
+ howi:["speaker","togi lahu na howi geyo"],
+ hoyu:["listener","togi lale pegi na hoyu geyo"],
+ hose:["speechTime","togi lahu na hose tiseso na togi geyo"],
+ hositi:["speechPlace","togi lahu na howi dowafi hositi"],
+ hosapi:["speechEvent","togi lahu na hosapi dowafi towa"],
+ hotabo:["outerSpeech","togi lahu na pegi lahu na na howi hotabo ni geyo"],
+ hosupo:["onDayBefore","togi lahu na posase hosupo"],
+ hotopo:["onSameDay","togi lahu na posase hotopo"],
+ hokepo:["onDayAfter","togi lahu na posase hokepo"],
+ lapiwi:["ofSpeaker","na na na togi lasatu 「hi」 ni piho ni tiho ni lapiwi"],
+ lapiyu:["ofAddressee","na na na togi lasatu 「hi」 ni piho ni tiho ni lapiyu"],
+ lapise:["ofTime","na na na togi lasatu 「hi」 ni piho ni tiho ni lapise"],
+ lawasa:["ofPlace","na na na togi lasatu 「hi」 ni piho ni tiho ni lawasa"],
+ pise:["spanOf","na na na wi bebe ni piho ni tiho ni pise"],
+ sesali:["interval","supoti sesali kepoti"],
+ sepo:["sameDay","lase sepo"],
+ sele:["shiftBack","tose sele na dumu podabo"],
+ sekega:["shift","lase sekega na dupa setabo"],
+ dasefo:["inInterval","na wi wopi ni dasefo na lase sepo"],
+ libose:["elapsed","na wi bebe ni libose na dumu setabo"],
+ suse:["past","na wi tupo togi ni suse"],
+ kese:["future","na wi tupo togi ni kese"],
+ latoso:["now","na wi tupo togi ni latoso"],
+ tiseso:["at","supoti tiseso na wi bebe"],
+ lase:["origin","lase"],
+ tose:["refTime","tose"],
+ dasuse:["alwaysPast","na wi tupo togi ni dasuse"],
+ dakese:["alwaysFuture","na wi tupo togi ni dakese"],
+ tosuse:["recent","na wi tupo togi ni tosuse"],
+ tokese:["soon","na wi tupo togi ni tokese"],
+ pesuse:["remotePast","na wi tupo togi ni pesuse"],
+ pekese:["remoteFuture","na wi tupo togi ni pekese"],
+ supose:["yesterday","na wi tupo togi ni supose"],
+ topose:["today","na wi tupo togi ni topose"],
+ kepose:["tomorrow","na wi tupo togi ni kepose"],
+ suduse:["ago","na dumu podabo ni suduse na wi wopi"],
+ keduse:["hence","na dupa setabo ni keduse na wi bebe"],
+ sefoti:["during","na lase sepo ni sefoti na wi geyo"],
+ sefoda:["throughout","na supoti sesali kepoti ni sefoda na wi bebe"],
+ boli:["until","na wi bose yu ni boli posase"],
+ sabo:["since","posase sabo wolo"],
+ pidade:["perfective","na wi tupo togi ni pidade"],
+ pudapi:["imperfective","na wi tupo togi ni pudapi"],
+ pifo:["progressive","na wi tupo togi ni pifo"],
+ guse:["perfect","na wi tupo togi ni guse"],
+ subopi:["experiential","na wi tupo togi ni subopi"],
+ gukepi:["resultative","na wi tupo togi ni gukepi"],
+ mase:["habitual","na wi tupo togi ni mase"],
+ bifi:["iterative","na wi tupo togi ni bifi"],
+ kepi:["prospective","na wi tupo togi ni kepi"],
+ sapi:["onset","na wi bebe ni sapi"],
+ bopi:["continue","na wi tupo togi ni bopi"],
+ lipi:["cease","na wi tupo togi ni lipi"],
+ pigu:["complete","na wi tupo togi ni pigu"],
+ bibo:["resume","na wi tupo togi ni bibo"],
+ bomesu:["still","na wi tupo togi ni bomesu"],
+ puguto:["notYet","na wi tupo togi ni puguto"],
+ lisu:["already","na wi tupo togi ni lisu"],
+ pubo:["noLonger","na wi tupo togi ni pubo"],
+ bisadi:["again","na wi tupo togi ni bisadi"],
+ togu:["almost","na wi tupo togi ni togu"],
+ tafise:["often","na wi tupo togi ni tafise"],
+ lofise:["rarely","na wi tupo togi ni lofise"],
+ fidupa:["occasionRate","na wi wopi ni fidupa"],
+ fupi:["possible","na wi tupo togi ni fupi"],
+ koti:["necessary","na wi tupo togi ni koti"],
+ kosafu:["mayOn","na togi hipiko ni kosafu posase"],
+ kosako:["mustOn","na na wi gale towa ni mapiko ni kosako na wi bebe"],
+ hipiko:["knowledgeOf","togi hipiko"],
+ mapiko:["goalBase","na wi gale towa ni mapiko"],
+ hifofu:["epistemic","na wi tupo togi ni hifofu"],
+ hifoko:["certain","na wi tupo togi ni hifoko"],
+ tafupa:["probable","na wi tupo togi ni tafupa"],
+ kobapi:["oblige","na wi tupo togi ni kobapi"],
+ kofe:["permit","na wi tupo togi ni kofe"],
+ kopu:["forbid","na wi gale towa ni kopu"],
+ makoko:["recommend","na wi tupo togi ni makoko"],
+ wafu:["circumstantial","na wi tupo togi ni wafu"],
+ wako:["unavoidable","na wi tupo togi ni wako"],
+ hefe:["optional","na wi tupo togi ni hefe"],
+ kiko:["evidenceFrom","togi kiko posase"],
+ kohula:["reported","na wi tupo togi ni kohula"],
+ kohifu:["inferred","na wi tupo togi ni kohifu"],
+ komapo:["witnessed","na wi tupo togi ni komapo"],
+ duge:["d0","duge"],
+ duti:["d1","duti"],
+ dupa:["d2","dupa"],
+ dumu:["d3","dumu"],
+ dufo:["d4","dufo"],
+ dudo:["d5","dudo"],
+ duhe:["d6","duhe"],
+ duku:["d7","duku"],
+ dusa:["d8","dusa"],
+ dubi:["d9","dubi"],
+ dulufi:["concat","dumu dulufi duge"],
+ tutidu:["decimal","dumu tutidu dudo"],
+ taki:["ten","taki"],
+ tapaku:["hundred","tapaku"],
+ tamuku:["thousand","tamuku"],
+ taheku:["million","taheku"],
+ fidu:["ordinal","dumu fidu"],
+ padu:["percent","dumu padu"],
+ heta:["add","dupa heta dumu"],
+ palo:["sub","dupa palo dumu"],
+ hegu:["mul","dupa hegu dumu"],
+ mepa:["div","dupa mepa dumu"],
+ duguku:["pow","dupa duguku dumu"],
+ sodu:["neg","dumu sodu"],
+ sopa:["recip","dumu sopa"],
+ pafisa:["sqrt","dumu pafisa"],
+ kusa:["root","dupa kusa dumu"],
+ dufe:["abs","dumu dufe"],
+ figu:["factorial","dumu figu"],
+ loda:["floor","dumu loda"],
+ tada:["ceil","dumu tada"],
+ dugu:["mod","dupa dugu dumu"],
+ duludu:["ratio","dupa duludu dumu"],
+ solo:["min","dupa solo dumu"],
+ kitamo:["max","dupa kitamo dumu"],
+ tahepa:["gcd","dupa tahepa dumu"],
+ lohegu:["lcm","dupa lohegu dumu"],
+ duheso:["choose","dudo duheso dupa"],
+ pume:["neq","dupa pume dumu"],
+ dulo:["lt","dupa dulo dumu"],
+ duta:["gt","dumu duta dupa"],
+ lome:["le","dupa lome dumu"],
+ tame:["ge","dumu tame dupa"],
+ tomedu:["approx","bidu tomedu na dumu tutidu na duti dulufi dufo"],
+ pugupa:["divides","dupa pugupa dufo"],
+ dahe:["even","dupa dahe"],
+ pagu:["odd","dumu pagu"],
+ tipadu:["prime","dupa tipadu"],
+ heli:["finite","gesaduhe heli"],
+ gehe:["empty","gehe"],
+ gesaduhe:["naturals","gesaduhe"],
+ daduhe:["integers","daduhe"],
+ dupahe:["rationals","dupahe"],
+ kuduhe:["reals","kuduhe"],
+ dugehe:["complex","dugehe"],
+ kihe:["member","dupa kihe gesaduhe"],
+ hefo:["subset","gesaduhe hefo daduhe"],
+ fosohe:["proper","gesaduhe fosohe daduhe"],
+ hesoki:["union","gesaduhe hesoki daduhe"],
+ heme:["intersection","gesaduhe heme daduhe"],
+ sohepa:["difference","daduhe sohepa gesaduhe"],
+ hefilu:["cartesian","gesaduhe hefilu daduhe"],
+ hedaso:["powerSet","gesaduhe hedaso"],
+ figihe:["singleton","dupa figihe"],
+ hetidu:["card","gesaduhe hetidu"],
+ gikihe:["setOf","dahe gikihe"],
+ hegi:["members","dupa na gesaduhe hegi"],
+ gidadu:["sizeOf","bigu gidadu"],
+ filu:["pair","dupa filu dumu"],
+ lusu:["first","na dupa filu dumu ni lusu"],
+ luke:["second","na dupa filu dumu ni luke"],
+ helise:["closedInterval","dupa helise dumu"],
+ sase:["openInterval","dupa sase dumu"],
+ dalise:["range","dupa dalise dumu"],
+ hohu:["abstract","hoti hohu na hoti duguku dupa"],
+ hudomo:["apply","feku hudomo duge"],
+ keluhu:["compose","na feku keluhu pafisa ni hudomo duge"],
+ somo:["ite","posase somo duti duge"],
+ bidu:["pi","bidu"],
+ hufo:["euler","hufo"],
+ geduti:["imag","geduti"],
+ pulita:["infinity","pulita"],
+ feku:["sin","dumu feku"],
+ guku:["cos","dumu guku"],
+ lukudu:["tan","dumu lukudu"],
+ husoku:["ln","dumu husoku"],
+ kutahu:["exp","dumu kutahu"],
+ kuso:["log","dupa kuso dumu"],
+ data:["sum","duti data dumu na hoti hohu na hoti duguku dupa"],
+ dagu:["product","duti dagu dumu na hoti hohu na hoti duguku dupa"],
+ sedadu:["integral","duti sedadu dumu na hoti hohu na hoti duguku dupa"],
+ tato:["limit","feku tato duge"],
+ hupa:["derivative","na feku hupa ni hudomo duge"],
+ tipa:["diffAt","feku tipa duge"],
+ fiki:["index","togi fiki dupa"],
+ kufogu:["dot","togi kufogu pegi"],
+ kubodu:["norm","togi kubodu"],
+ hepigu:["matrixMul","togi hepigu pegi"],
+ hekuhu:["transpose","togi hekuhu"],
+ hemo:["det","togi hemo"],
+ kume:["parallel","togi kume pegi"],
+ kufehe:["perpendicular","togi kufehe pegi"],
+ tipe:["distance","togi tipe pegi"],
+ medumo:["mean","togi medumo"],
+ fifo:["median","togi fifo"],
+ pakohe:["variance","togi pakohe"],
+ hepa:["sd","togi hepa"],
+ fupa:["probability","wolo fupa"],
+ kopa:["conditionalProb","wolo kopa posase"],
+ loseti:["secondUnit","dumu loseti"],
+ pasebo:["minuteUnit","dumu pasebo"],
+ setabo:["hourUnit","dumu setabo"],
+ podabo:["dayUnit","dumu podabo"],
+ kupobo:["weekUnit","dumu kupobo"],
+ bipobo:["monthUnit","dumu bipobo"],
+ pobibo:["yearUnit","dumu pobibo"],
+ bodu:["meterUnit","dumu bodu"],
+ sidu:["kilogramUnit","dumu sidu"],
+ kuhudu:["degreeUnit","dumu kuhudu"],
+ bikudu:["radianUnit","dumu bikudu"],
+ bipa:["frequency","dupa bipa na duti kupobo"],
+ bafe:["askWhether","na yu geyo ni bafe",true],
+ bagi:["askWhich","geyo bagi",true],
+ bahelu:["askPair","mamelu bahelu",true],
+ baso:["askChoice","na yu geyo ni baso na yu bebe",true],
+ bayu:["request","geyo bayu",true],
+ koyu:["command","geyo koyu",true],
+ wiko:["promise","geyo wiko",true],
+ hema:["propose","geyo hema",true],
+ mayufe:["wish","na yu geyo ni mayufe",true],
+ tiyu:["address","pegi tiyu na geyo koyu",true],
+ lapi:["reportAct","togi lapi na pegi tiyu na geyo koyu",true],
+ hayu:["greet","hayu",true],
+ bipo:["farewell","bipo",true],
+ hale:["thank","hale",true],
+ hapuwi:["apologize","hapuwi",true],
+ hafepi:["congratulate","hafepi",true],
+ habi:["welcomeReply","habi",true],
+ pulupu:["reassure","pulupu",true],
+ kimi:["acknowledge","geyo bayu. kimi",true],
+ fefe:["affirm","posase bafe. fefe",true],
+ fepu:["deny","posase bafe. fepu",true],
+ kife:["accept","geyo bayu. kife",true],
+ puko:["decline","geyo bayu. puko",true],
+ hofe:["answer","geyo bagi. togi hofe",true],
+ feso:["answerPair","mamelu bahelu. togi feso pegi",true],
+ sosu:["firstChoice","posase baso wolo. sosu",true],
+ soke:["secondChoice","posase baso wolo. soke",true],
+ puhi:["unknown","posase bafe. puhi",true],
+ babila:["repeatRequest","posase bafe. babila",true],
+ bila:["respondTo","posase bafe. subala bila fefe",true],
+ filaho:["turnNumber","posase bafe. na duti filaho ni bila fefe",true],
+ sutila:["previousTurn","posase. sutila bila kimi",true],
+ subala:["previousQuestion","posase bafe. subala bila fefe",true],
+ sufela:["previousAssertion","posase. sufela bila fepu",true],
+ subapi:["previousRequest","geyo bayu. subapi bila kife",true],
+ lafo:["contentOf","posase. wi mafehi na sufela lafo",true],
+ fela:["state","na yu geyo ni fela",true],
+ hala:["polite","hayu hala",true],
+ gola:["urgent","hayu gola",true],
+ koha:["formal","hayu koha",true],
+ talaha:["respectful","hayu talaha",true],
+ mahala:["joking","hayu mahala",true],
+ lataho:["topic","togi lataho",true],
+ siti:["focus","togi siti",true],
+ kula:["aside","na togi bebe ni kula hayu",true],
+ soha:["surprise","soha",true],
+ hakehi:["realization","hakehi",true],
+ pudeha:["pain","pudeha",true],
+ hapu:["disgust","hapu",true],
+ haha:["amusement","haha",true],
+ halo:["hesitation","halo",true],
+ habama:["doubt","habama",true],
+ lofaha:["relief","lofaha",true],
+ hatafe:["admiration","hatafe",true],
+ sopiha:["expressSurprise","na yu geyo ni sopiha",true],
+ tebegi:["drawAbout","wi tebegi mutateka i dupa"],
+ dutihe:["groupOf","dogeka dutihe dumu na geyo heda ni"],
+ heda:["eachMember","dogeka taheso na geyo heda ni"],
+ taheso:["pluralGroup","dogeka taheso na geyo heda ni"]
+};
+if(typeof module!=='undefined')module.exports=Patterns;
+
+;
+'use strict';
 // 本地词表只存可编辑字段。每次载入时重建并检查表达式树。
 const Personal=(()=>{
  const dict=typeof module==='undefined'?{Words,Parts}:require('./words');
  const logic=typeof module==='undefined'?Logic:require('./meaning');
  const core=new Map(dict.Words);
  const key='suli.mneme.user.v1';
+ const patterns=typeof module==='undefined'?Patterns:require('./patterns');
+ const commands=new Map();
+ for(const [w,[code]] of Object.entries(patterns)){
+  if(!commands.has('@'+code))commands.set('@'+code,w)
+ }
  const types=['N','R','e>e>e>p','e','p','e>e','e>e>e'];
+ const signatures=[...new Set(types.concat([...commands.values()].map(w=>core.get(w).type)))];
+ function trial(item){
+  const base=item.primitive;
+  if(!base)return null;
+  const [,text,alternate]=patterns[base];
+  return {text:text.replace(new RegExp('\\b'+base+'\\b','gi'),item.word),alternate:!!alternate}
+ }
  const operators=['pufe','dafe','sofe','mefe','meti','pume','wi','yu','dafese','dasepu'];
  const fail=s=>{throw Error(s)};
  function definition(script,type){
@@ -3738,10 +4111,18 @@ const Personal=(()=>{
   if(!/^(?:[a-z]{2}){2,4}$/.test(word)||!units.every(f=>dict.Parts[f]))fail('请用部件表中的 2 至 4 个音节拼写，不加空格或 -n-');
   if(core.has(word))fail(word+' 已收录在内置词典中');
   if(!meaning)fail('请填写释义');
-  if(!types.includes(type))fail('请选择指南中列出的类型');
+  if(!signatures.includes(type))fail('请选择指南中列出的类型');
   const hint=field('hint',16)||units.map(f=>dict.Parts[f][0]).join('');
   if(Array.from(hint).length!==units.length)fail('联想字须每拍一个字，留空可自动生成');
   const roles=field('roles',120),script=field('script',512);
+  if(script.startsWith('@')){
+   const primitive=commands.get(script);
+   if(!primitive)fail('未知范式，请从特殊实词表中选取一条 @ 指令');
+   const expected=core.get(primitive).type;
+   if(type!==expected)fail(script+' 需要类型 '+expected);
+   return {word,type,meaning,hint,roles,script,primitive,topic:'个人词条',special:true,personal:true}
+  }
+  if(!types.includes(type))fail('此签名需要相应的 @ 范式');
   const tree=script?definition(script,type):null;
   return {word,type,meaning,hint,roles,script,definition:tree,topic:'个人词条',special:false,personal:true}
  }
@@ -3763,7 +4144,7 @@ const Personal=(()=>{
   for(const [w,item] of dict.Words)if(item.personal)dict.Words.delete(w);
   rows.forEach(item=>dict.Words.set(item.word,item))
  }
- return {check,decode,encode,install,key,types}
+ return {check,decode,encode,install,key,types,signatures,commands,trial,patterns}
 })();
 if(typeof module!=='undefined')module.exports=Personal;
 
@@ -3792,31 +4173,7 @@ function ready(){
 }
 if(tool==='read'){
  if(mine.length)message('已载入 '+mine.length+' 个个人词条');
-html('samples',samples.map(([label,s],i)=>'<button data-sample="'+i+'"><small>'+label+'</small><code>'+esc(s)+'</code></button>').join(''));
-function analyze(){
- const s=id('input').value;
- try{
-  const r=Logic.analyze(s,{fragment:id('fragment').checked,alternate:id('alternate').checked});
-  const tokens=[...new Set([].concat(...Reader.scan(s)).filter(x=>!x.kind&&Reader.entry(x.w)).map(x=>x.w))];
-  let out='<div class="formula"><small>逻辑式</small>'+esc(r.formula)+'</div>';
-  for(const alert of r.alerts)out+='<p class="err">'+esc(alert)+'</p>';
-  out+='<h3>分组树　<small>中心在括号内排第一</small></h3>'+r.steps.map((x,i)=>'<div class="tree"><small>'+(i+1)+'　/　'+esc(x.type)+(x.reply?'　回应第 '+x.reply+' 轮':'')+'</small><code>'+esc(x.tree)+'</code></div>').join('');
-  if(r.log.length)out+='<details open><summary>组合步骤</summary><ol>'+r.log.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details>';
-  const labels=Object.entries(r.labels);if(labels.length)out+='<p>可及标签　'+labels.map(([w,v])=>entryLink(w)+' = '+esc(v)).join('　')+'</p>';
-  out+='<div class="row"><small>查词</small>'+tokens.map(entryLink).join('')+'</div>';
-  html('out',out)
- }catch(e){html('out','<div class="err">'+esc(e.message)+'</div>')}
-}
-id('analyze').onclick=analyze;id('fragment').onchange=id('alternate').onchange=analyze;
-id('input').oninput=()=>html('out','');id('input').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')analyze()};
-function loadText(s,fragment=false){id('input').value=s;id('fragment').checked=fragment;analyze()}
-
- id('samples').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  loadText(samples[b.dataset.sample][1]);if(innerWidth<941)id('input').scrollIntoView()
- };
- loadText(args.get('text')||id('input').value,args.get('fragment')==='1');
- ready();return
+ readerUI({id,html,esc,args,ready});return
 }
 const forms=w=>w.match(/../g);
 let all=[...Words.values()];
@@ -3835,13 +4192,14 @@ function select(w,focus=false){
  if(!x){html('entry','<h2>未找到</h2><p>试试输入一拍，或清空主题筛选。</p>');return}
  document.querySelectorAll('#matches .hit').forEach(b=>b.classList.toggle('active',b.dataset.word===w));
  if(x.stem){html('entry','<small>规则派生</small><h2>'+x.stem+'<span style="color:#a34724">n</span>'+x.end+'</h2><p>'+esc(x.meaning)+'</p><p>词干 '+entryLink(x.stem)+'　后缀 '+entryLink(x.end)+'</p><p>'+(x.type==='Q'?'引入后用 '+entryLink(x.stem+'nhoti')+' 接续。':'整个词形作一个独立标签，使用前需要绑定。')+'</p>');if(focus&&innerWidth<941)id('entry').scrollIntoView();return}
- const sign=Logic.symbols[w]||Logic.constants[w]||'';
+ const op=x.primitive||w,sign=Logic.symbols[op]||Logic.constants[op]||'';
  const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(Array.from(x.hint)[i])+'」</small></a>').join('');
  const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
  const ex=examples[w];
  html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
  '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
  (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
+ (x.special?'<p><a href="special.html#op-'+op+'">特殊实词详解 · @'+Patterns[op][0]+'</a></p>':'')+
  (ex||'')+(aff.length?'<details><summary>可用派生</summary><div class="row">'+aff.join('')+'</div></details>':'')+
  '<p><a href="logic.html#s1">读懂类型 →</a></p>'+(x.personal?actions(x):''));
  if(focus&&matchMedia('(max-width:940px)').matches)id('entry').scrollIntoView()
@@ -3872,20 +4230,53 @@ id('matches').onclick=e=>{
  if(b.id==='more'){const scroll=id('matches').scrollTop;limit+=60;matches();id('matches').scrollTop=scroll}
 };
 function trial(x){
+ if(x.primitive)return Personal.trial(x).text;
  const n=Logic.slots(x.type).length-1;
  return (n?'wi ':'')+x.word+(n>1?' yu':'')+(n>2?' wi':'')
 }
 function actions(x){
  const text=trial(x);
  return (x.script?'<div class="tree">语义脚本<code>'+esc(x.script)+'</code></div>':'')+
- '<div class="row"><a href="read.html?text='+encodeURIComponent(text)+'&amp;fragment=1">在解析器试用 →</a>'+
+ '<div class="row"><a href="read.html?text='+encodeURIComponent(text)+'&amp;fragment=1'+(x.primitive&&Personal.trial(x).alternate?'&amp;alternate=1':'')+'">在解析器试用 →</a>'+
  '<button data-edit="'+x.word+'">编辑</button><button data-delete="'+x.word+'">删除</button></div>'
 }
 let editing='';
 const editor=id('editor'),fields=['word','type','meaning','hint','roles','script'];
+const pattern=id('pattern');
+const topicGroups=new Map();
+for(const [w,[code]] of Object.entries(Patterns)){
+ const {topic,meaning}=Words.get(w);
+ if(!topicGroups.has(topic)){
+  const group=document.createElement('optgroup');group.label=topic;
+  pattern.appendChild(group);topicGroups.set(topic,group)
+ }
+ topicGroups.get(topic).appendChild(new Option(w+' · '+meaning+' · @'+code,w))
+}
+function preset(w){
+ pattern.value=w||'';
+ id('patternDoc').href='special.html'+(w?'#op-'+w:'');
+ id('type').disabled=!!w;
+ id('word').placeholder=w?'请填新的词形':'pugeyo';
+ if(w)id('type').value=Words.get(w).type;
+ signature()
+}
+pattern.onchange=()=>{
+ const w=pattern.value;
+ if(w){
+  id('script').value='@'+Patterns[w][0];
+  if(!id('meaning').value||id('meaning').value===id('meaning').dataset.auto){
+   id('meaning').value=Words.get(w).meaning;id('meaning').dataset.auto=id('meaning').value
+  }
+ }else{
+  if(id('meaning').value===id('meaning').dataset.auto)id('meaning').value='';
+  id('script').value='';id('type').value='N'
+ }
+ preset(w);feedback('')
+};
+id('script').oninput=()=>preset(Personal.commands.get(id('script').value.trim()));
 function signature(){
  const sig=Logic.slots(id('type').value),out=sig.pop();
- id('signature').textContent=(sig.map((t,i)=>'$'+(i+1)+' 为实体').join('，')||'无参数')+'　→　'+(out==='p'?'命题':'实体')
+ id('signature').textContent=(sig.map((t,i)=>'$'+(i+1)+' '+t).join('，')||'无参数')+'　→　'+({p:'命题',e:'实体',a:'交际行为'}[out]||out)
 }
 function feedback(s,error=false){
  id('feedback').textContent=s;id('feedback').className=error?'err':''
@@ -3895,7 +4286,7 @@ function edit(item={}){
  fields.forEach(k=>id(k).value=item[k]||(k==='type'?'N':''));
  id('word').readOnly=!!editing;id('demo').hidden=!!editing;
  id('editTitle').textContent=editing?'编辑 '+editing:'添加词条';
- editor.hidden=false;signature();feedback('');editor.scrollIntoView();id(editing?'meaning':'word').focus()
+ id('meaning').dataset.auto='';editor.hidden=false;preset(item.primitive);feedback('');editor.scrollIntoView();id(editing?'meaning':'word').focus()
 }
 function validate(){
  const data={};fields.forEach(k=>data[k]=id(k).value);
@@ -3922,7 +4313,7 @@ id('check').onclick=()=>{
   Words.set(x.word,x);
   try{
    const s=trial(x);
-   feedback('检查通过　'+s+'　→　'+Logic.analyze(s,{fragment:true}).formula)
+   feedback('检查通过　'+s+'　→　'+Logic.analyze(s,{fragment:true,alternate:!!(x.primitive&&Personal.trial(x).alternate)}).formula)
   }finally{Personal.install(mine)}
  }catch(e){feedback(e.message,true)}
 };
@@ -3972,7 +4363,9 @@ const requested=args.get('word')||'';
 if(owns(Parts,args.get('cv')))cv=args.get('cv');
 else if(Reader.entry(requested))q.value=requested;
 search(q.value||cv?'':'wi');updateCount();ready();id('add').hidden=false;
-if(args.get('new')==='pugeyo')id('demo').click();
+if(owns(Patterns,args.get('pattern'))){
+ edit();pattern.value=args.get('pattern');pattern.onchange()
+}else if(args.get('new')==='pugeyo')id('demo').click();
 else if(q.value&&innerWidth<941)id('entry').scrollIntoView()
 })();
 

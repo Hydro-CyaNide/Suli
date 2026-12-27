@@ -41,7 +41,7 @@ assert.match(formula('yu mifepi ni suse ni pufe'),/^¬\(∃t/)
 assert.match(formula('yu mifepi ni pufe ni suse'),/^∃t.*¬/)
 assert.match(formula('wi bapo na geka dupa'),/^∃r.*dula/)
 assert.equal(formula('wi migu gekankiho. gekanhoti mifepi.'),formula('wi migu na geka kiho gekanhoti. gekanhoti mifepi.'))
-assert.deepEqual(parse('Na. wi migu gekankiho. gekanhoti mifepi. Ni.').labels,{})
+assert.deepEqual(parse('nane. wi migu gekankiho. gekanhoti mifepi. neni.').labels,{})
 assert.match(formula('wi migu geka. suho mifepi.'),/mifepi\(r\d+, x\d+\)/)
 assert.match(formula('na geka kiho hoti ni mifepi ni suke na wi migu hoti'),/^∀x/)
 assert.match(formula('oMalika mifepi'),/tutiho\("Malika"\)/)
@@ -53,7 +53,7 @@ assert.equal(parse('yu gado tule ni bafe. fefe.').steps[1].reply,1)
 assert.equal(formula('duti dulo dupa lome dufo'),'(1 < 2 ∧ 2 ≤ 4)')
 assert.equal(formula('duti heta dupa ni meti dumu'),'(1 + 2) = 3')
 assert.equal(formula('a!'),formula('soha'))
-for(const s of ['na ni','yu ni migu wi','geka u dagi mifepi','oMa i dagi','oMira i geyo','aLumi n hoti','migu n kiho','gekanhotinhopa','wi migu','wi wi yu','wi migu gekankiho. hoti mifepi.','wi migu gekankiho ni pufe. gekanhoti mifepi.','na wi migu gekankiho ni sofe na gekanhoti mifepi','Na. gekankiho mifepi. Ni. gekanhoti gafuta.','na geka kiho wi ni mifepi','oMalik mifepi','nuo「」 mifepi','wi lasatu 「未闭合','oYi geyo','oWu geyo','geka i dagi u mifepi','na geka kiho hoti ni mifepi. na geka kiho hoti ni gafuta.']){
+for(const s of ['na ni','yu ni migu wi','geka u dagi mifepi','oMa i dagi','oMira i geyo','aLumi n hoti','migu n kiho','gekanhotinhopa','wi migu','wi wi yu','wi migu gekankiho. hoti mifepi.','wi migu gekankiho ni pufe. gekanhoti mifepi.','na wi migu gekankiho ni sofe na gekanhoti mifepi','nane. gekankiho mifepi. neni. gekanhoti gafuta.','na geka kiho wi ni mifepi','oMalik mifepi','nuo「」 mifepi','wi lasatu 「未闭合','oYi geyo','oWu geyo','geka i dagi u mifepi','na geka kiho hoti ni mifepi. na geka kiho hoti ni gafuta.']){
  assert.throws(()=>parse(s),Error,s)
 }
 // 所有内容页都必须有独立地址，解析器和词典在脚本不可用时也有正文。
@@ -68,7 +68,7 @@ for(const [route,source] of Object.entries(outputs)){
  }else assert.doesNotMatch(source,/<script\b/i)
  if(route!=='guide')assert.ok(home.includes('href="'+route+'.html"'))
 }
-for(const route of ['logic','read','lex','learn'])assert.ok(home.split('class="cards">')[1].includes('href="'+route+'.html"'))
+for(const route of ['logic','read','lex','learn','special','parts'])assert.ok(home.split('class="cards">')[1].includes('href="'+route+'.html"'))
 assert.equal(lesson.match(/class="exercise"/g).length,8)
 assert.equal(staticHTML(outputs.lex).match(/id="w-/g).length,Words.size)
 assert.equal(outputs.parts.match(/id="p-/g).length,Object.keys(Parts).length)
@@ -107,9 +107,67 @@ for(const [left,link,right] of [['geka','i','dagi'],['wo','i','doti'],['yu','i',
 }
 assert.equal(formula('wi u migu mifepi'),formula('na wi migu ni mifepi'))
 assert.equal(formula('wi gado tuhe u doti'),formula('wi gado na tuhe doti ni'))
+
+const corpus=require('./m/corpus.json'),math=require('./m/math'),patterns=require('./m/patterns')
+assert.equal(corpus.length,318)
+assert.equal(new Set(corpus.map(x=>x[1])).size,23)
+for(const [i,[number,group,label,s,alternate]] of corpus.entries()){
+ assert.equal(number,i+1)
+ assert.ok(label&&group)
+ const result=M.analyze(s,{alternate})
+ assert.deepEqual(result.alerts,[],s)
+ assert.doesNotMatch(result.formula,/undefined|NaN|null/,s)
+ const notation=math.analyze(R.parse(s))
+ if(group==='数字'||group==='数学')assert.ok(notation.length,s)
+ assert.doesNotMatch(notation.join(''),/undefined|NaN|null/,s)
+}
+assert.deepEqual(math.analyze(R.parse('dupa heta dumu')),['(2 + 3) = 5'])
+assert.deepEqual(math.analyze(R.parse('duti mepa duge')),['(1 ÷ 0)'])
+assert.equal(math.analyze(R.parse(corpus[82][3]))[0],'3.05 = (305 ÷ 100)')
+for(const s of ['na. wi geyo. ni.', 'nane neni','neni','nane. wi geyo.','nane. dogekankiho geyo. neni. dogekanhoti mafe.'])assert.throws(()=>parse(s))
+assert.equal(formula('nane wi geyo neni'),'('+formula('wi geyo')+')')
+assert.equal(parse('nane. wi geyo. nane. yu geyo. neni. neni.').turns.length,2)
+assert.equal(formula('wi lasatu 「nane. ni. neni.」'),'∃r1.lasatu(r1, wi, "nane. ni. neni.")')
+assert.deepEqual(R.scan('aLumi oAmi eMira')[0].map(t=>t.stress),['aˈLumi','oˈAmi','eˈMira'])
+assert.throws(()=>R.scan('oAea'))
+const stream=[]
+R.scan('nane wi geyo ne yu geyo neni',stream)
+assert.deepEqual(stream.map(t=>t.w),['nane','wi','geyo','ne','yu','geyo','neni'])
+const detail=require('./m/special.json')
+assert.deepEqual(Object.keys(patterns).sort(),[...Words.values()].filter(x=>x.special).map(x=>x.word).sort())
+assert.deepEqual(Object.keys(patterns).sort(),Object.keys(detail).sort())
+assert.equal(Object.keys(patterns).length,335)
+for(const [word,[code,sample,alternate]] of Object.entries(patterns)){
+ const {type,meaning}=Words.get(word),word2='bubububu'
+ assert.ok(outputs.special.includes('id="op-'+word+'"')&&detail[word].length>=12,word)
+ assert.ok(outputs.special.includes('lex.html?pattern='+word+'"'),word)
+ const entry=P.check({word:word2,type,meaning,script:'@'+code})
+ const restored=P.decode(P.encode([entry]))
+ assert.deepEqual(restored,[entry])
+ const base=M.analyze(sample,{fragment:true,alternate})
+ const next=sample.replace(new RegExp('\\b'+word+'\\b','gi'),word2)
+ assert.notEqual(next,sample,word)
+ try{
+  P.install(restored)
+  assert.equal(R.entry(word2+'nhoti'),undefined)
+  const alt=M.analyze(next,{fragment:true,alternate})
+  assert.equal(alt.formula,base.formula,word)
+  assert.deepEqual(alt.steps.map(x=>[x.type,x.reply]),base.steps.map(x=>[x.type,x.reply]),word)
+  assert.deepEqual(alt.alerts,base.alerts,word)
+  const trial=P.trial(entry)
+  assert.ok(M.analyze(trial.text,{fragment:true,alternate:trial.alternate}).formula)
+ }finally{P.install([])}
+}
+assert.throws(()=>P.check({...base,script:'@all'}))
+assert.throws(()=>P.check({...base,script:'@unknown'}))
+P.install([P.check({...base,type:'e',script:'@var'})])
+assert.deepEqual(Object.keys(parse('na geka kiho hoti ni mifepi. na dogeka kiho pugeyo ni geyo.').labels),['hoti','pugeyo'])
+P.install([])
+console.log('Mneme corpus and patterns OK',corpus.length,'examples',Object.keys(patterns).length,'special entries')
+
 const vm=require('node:vm'),context=vm.createContext({})
 vm.runInContext('Object.hasOwn=Object.fromEntries=String.prototype.replaceAll=Array.prototype.flat=Array.prototype.flatMap=Array.prototype.at=Array.prototype.with=Array.prototype.findLast=undefined',context)
-for(const f of ['words','parse','meaning','material','personal']){
+for(const f of ['words','parse','meaning','material','patterns','personal','math']){
  vm.runInContext(read('m/'+f+'.js'),context,{filename:f+'.js'})
 }
 assert.equal(vm.runInContext("renderBook('learn').body",context),books.renderBook('learn').body)

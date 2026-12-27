@@ -17,8 +17,10 @@ const short=t=>({'e>p':'N','e>e>p':'R','N>p':'Q','e>e':'U'})[t]||t;
 const node=(w,t,a=[],more={})=>({w,t:short(t),a,...more});
 function atom(w){
  const e=R.entry(w);
+ const tag=R.labels.includes(e.primitive||w)||!!e.end;
+ if(e.primitive&&!tag)w=e.primitive;
  if(e.end==='kiho')return node('kiho','Q',[atom(e.stem),atom(e.stem+'nhoti')]);
- return node(w,e.type,[],{definition:e.definition,tag:R.labels.includes(w)||!!e.end,target:R.targets.has(w)?1:-1,plain:!e.special})
+ return node(w,e.type,[],{definition:e.definition,tag,target:R.targets.has(w)?1:-1,plain:!e.special})
 }
 function compile(raw,log,want='p'){
  if(raw.w){
@@ -45,13 +47,13 @@ function compile(raw,log,want='p'){
   if(n<3)fail('重复关系需要至少两个宾语',raw.at);
   return compile({head:{w:'heho'},args:[A[0],...[].concat(...A.slice(1).map(x=>[{ready:h.a[0]},x]))]},log,want)
  }else if(bare&&cmp.has(w)&&n>=2){
-  const ops=[w];
-  if(A.some((x,i)=>i>=2&&cmp.has(x.w))){
+  const ops=[w],op=x=>x.w&&!x.kind?(R.entry(x.w).primitive||x.w):x.w;
+  if(A.some((x,i)=>i>=2&&cmp.has(op(x)))){
    if(n%2||w==='pume')fail('混合比较须逐段写比较词',raw.at);
    inputs=A.slice(0,2);
    for(let i=2;i<n;i+=2){
-    if(!cmp.has(A[i].w)||A[i].w==='pume')fail('不能在比较链中插入此项',A[i].at);
-    ops.push(A[i].w);inputs.push(A[i+1]);
+    if(!cmp.has(op(A[i]))||op(A[i])==='pume')fail('不能在比较链中插入此项',A[i].at);
+    ops.push(op(A[i]));inputs.push(A[i+1]);
    }
    n=inputs.length
   }
@@ -293,8 +295,7 @@ function select(z,c){
   const item=raw[i],c=frames[frames.length-1],z=next[i];
   if(item.edge){
    c.prev=null;
-   if(item.edge==='na'){frames.push({...local(c),lines:[]});continue}
-   if(frames.length===1||!c.lines.length)fail('段尾缺少有内容的段首');
+   if(item.edge==='nane'){frames.push({...local(c),lines:[]});continue}
    frames.pop();frames[frames.length-1].lines.push(close(c,join(c.lines)));frames[frames.length-1].prev=null;continue
   }
   if(!['p','a'].includes(z.t)&&(!fragment||raw.length>1))fail('当前得到 '+z.t+'，整句需要 p 或 a。可改用片段模式');
@@ -316,7 +317,6 @@ function select(z,c){
   }
   turns.push(turn);steps.push({tree:R.tree(item),type:z.t,formula:f,head:z.w,reply:turn.reply})
  }
- if(frames.length>1)fail('尚有段落未用 Ni. 闭合');
  const dialogue=steps.some(x=>x.type==='a');
  const labels={};
  for(const [key,value] of root.env)if(!key.startsWith('·'))labels[key]=value;

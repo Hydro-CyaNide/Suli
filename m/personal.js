@@ -5,7 +5,19 @@ const Personal=(()=>{
  const logic=typeof module==='undefined'?Logic:require('./meaning');
  const core=new Map(dict.Words);
  const key='suli.mneme.user.v1';
+ const patterns=typeof module==='undefined'?Patterns:require('./patterns');
+ const commands=new Map();
+ for(const [w,[code]] of Object.entries(patterns)){
+  if(!commands.has('@'+code))commands.set('@'+code,w)
+ }
  const types=['N','R','e>e>e>p','e','p','e>e','e>e>e'];
+ const signatures=[...new Set(types.concat([...commands.values()].map(w=>core.get(w).type)))];
+ function trial(item){
+  const base=item.primitive;
+  if(!base)return null;
+  const [,text,alternate]=patterns[base];
+  return {text:text.replace(new RegExp('\\b'+base+'\\b','gi'),item.word),alternate:!!alternate}
+ }
  const operators=['pufe','dafe','sofe','mefe','meti','pume','wi','yu','dafese','dasepu'];
  const fail=s=>{throw Error(s)};
  function definition(script,type){
@@ -59,10 +71,18 @@ const Personal=(()=>{
   if(!/^(?:[a-z]{2}){2,4}$/.test(word)||!units.every(f=>dict.Parts[f]))fail('请用部件表中的 2 至 4 个音节拼写，不加空格或 -n-');
   if(core.has(word))fail(word+' 已收录在内置词典中');
   if(!meaning)fail('请填写释义');
-  if(!types.includes(type))fail('请选择指南中列出的类型');
+  if(!signatures.includes(type))fail('请选择指南中列出的类型');
   const hint=field('hint',16)||units.map(f=>dict.Parts[f][0]).join('');
   if(Array.from(hint).length!==units.length)fail('联想字须每拍一个字，留空可自动生成');
   const roles=field('roles',120),script=field('script',512);
+  if(script.startsWith('@')){
+   const primitive=commands.get(script);
+   if(!primitive)fail('未知范式，请从特殊实词表中选取一条 @ 指令');
+   const expected=core.get(primitive).type;
+   if(type!==expected)fail(script+' 需要类型 '+expected);
+   return {word,type,meaning,hint,roles,script,primitive,topic:'个人词条',special:true,personal:true}
+  }
+  if(!types.includes(type))fail('此签名需要相应的 @ 范式');
   const tree=script?definition(script,type):null;
   return {word,type,meaning,hint,roles,script,definition:tree,topic:'个人词条',special:false,personal:true}
  }
@@ -84,6 +104,6 @@ const Personal=(()=>{
   for(const [w,item] of dict.Words)if(item.personal)dict.Words.delete(w);
   rows.forEach(item=>dict.Words.set(item.word,item))
  }
- return {check,decode,encode,install,key,types}
+ return {check,decode,encode,install,key,types,signatures,commands,trial,patterns}
 })();
 if(typeof module!=='undefined')module.exports=Personal;

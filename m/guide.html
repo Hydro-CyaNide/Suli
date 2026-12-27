@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语义脚本指南 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=3"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语义脚本指南 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=4"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
@@ -9,7 +9,8 @@
 <a href="#s2">动手写第一个定义</a>
 <a href="#s3">参数、顺序与组合</a>
 <a href="#s4">可用词与检查</a>
-<a href="#s5">保存与迁移</a></aside>
+<a href="#s5">特殊实词范式</a>
+<a href="#s6">保存与迁移</a></aside>
 <article id="pages"><h1>给新词写语义脚本</h1>
 <h2 id="s1">先决定要填几个位置</h2>
 <p>在词典里点「添加词条」。词形用 2 至 4 个部件连写，联想字每拍一个，留空就沿用部件的核心字。释义给人读，类型告诉解析器这个词接几项。位置说明按顺序写，例如“听者 → 声源”。</p>
@@ -51,8 +52,19 @@
 <tr><td>meti(x,y)、pume(x,y)</td><td>两个实体相等、不等</td></tr>
 </table></div>
 <p>P、Q、x、y 只表示上表中的位置，实际要填词、参数或完整表达式。比如 pufe($1) 用在 N 里会报错，因为 $1 是实体，pufe 需要命题。改写成 pufe(geyo($1)) 即可。</p>
-<p>脚本只表达词义，不运行 JavaScript。每条最多 512 字、嵌套 12 层，不调用个人词、派生标签或绑定算子。需要引入对象或调整量词范围时，在句子里写。</p>
-<h2 id="s5">保存与迁移</h2>
+<p>组合表达式只表达词义，不运行 JavaScript。每条最多 512 字、嵌套 12 层，不调用个人词、派生标签或绑定算子。需要引入对象或调整量词范围时，在句子里写。</p>
+<h2 id="s5">特殊实词范式</h2>
+<p>在「词义范式」下拉栏按类别选词，或在《特殊实词详解》里点「套用范式」。系统填好释义、类型和以 @ 开头的指令。换成一个未登记的词形，按需修改联想字、释义和位置说明，再点「检查脚本」。系统将新词放进相应例句，连同必要的上下文一起解析。</p>
+<div class="wide"><table>
+<tr><th>范式</th><th>类型与用法</th></tr>
+<tr><td>@all</td><td>N&gt;Q。沿用 dagi 的全称量化规则</td></tr>
+<tr><td>@var</td><td>e。以新词形创建独立的可绑定标签</td></tr>
+<tr><td>@not</td><td>p&gt;p。整体否定，也能逐个否定性质</td></tr>
+<tr><td>@add</td><td>e&gt;e&gt;e。两个或多个数相加</td></tr>
+<tr><td>@askWhether</td><td>p&gt;a。提出是非问，允许后续应答</td></tr>
+</table></div>
+<p>每条 @ 指令单独占满脚本栏，大小写有别。它继承完整的填参、作用域与话轮规则，改中文释义不会改运算。六个内置标签共用 @var，各以自己的词形绑定。范式词不能再接 -n-。要改用普通表达式，先选「普通词或组合脚本」。</p>
+<h2 id="s6">保存与迁移</h2>
 <p>词条保存在当前浏览器的本站数据中，词典和解析器共用。已打开的页面重新载入后可读到更新。清除网站数据或结束隐私浏览可能丢失词条，本地文件的存储也可能相互隔离。</p>
 <p>用「导出个人词典」保存 JSON 备份，在另一台设备上点「导入」选取文件。导入会逐条检查，同名且内容相同的会跳过，冲突或错误会取消整批导入。TSV 用于阅读和制表。</p><br><a class="go" href="lex.html">回到词典 →</a></article></div>
 </main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>

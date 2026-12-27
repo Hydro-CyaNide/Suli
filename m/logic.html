@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>形式语义 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=3"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>形式语义 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=4"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a aria-current="page" href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
@@ -73,6 +73,7 @@
 <a class="example" href="read.html?text=wi%20dosa%20togi%20ni%20pisalu%20dowafi%20yo"><code>wi dosa togi ni pisalu dowafi yo</code><small>我打开了这个东西，动作发生在某个房间。</small></a>
 <p>gipili 给同一个 r 加性质。pisalu 把 r 填入角色关系的首位。piho 把谓述变成以 r 为参数的性质，便于计数、引入或定指。否定与普通合取本身没有可取出的单一实例。helidu 分别统计关系两端，ludupi 额外要求共享 r。</p>
 <h2 id="s5">绑定、条件与段落</h2>
+<p>nane 与 neni 成对建立局部语篇。段内新标签在 neni 处闭合，外层标签仍可使用。段界本身不计入话轮。</p>
 <p>kiho 把满足限制的对象绑定到标签。公式可写成 ∃x(A(x) ∧ B(x) ∧ …)，后续可及范围内该标签均读为 x。不得覆盖仍然有效的标签。普通 doti 不分配公开标签。suho 只尝试接续上句直接谓述的单一候选，人称项不参与竞争。可用 lataho 选定话题，段界清空候选。</p>
 <a class="example" href="read.html?text=na%20geka%20kiho%20hoti%20ni%20mifepi%20ni%20suke%20na%20wi%20migu%20hoti"><code>na geka kiho hoti ni mifepi ni suke na wi migu hoti</code><small>若一只鸟唱歌，我就听见它。</small></a>
 <p>合取从左向右传递标签。条件前件引入的对象可在后件使用，离开条件后失效。若前件引入 x，整句读作 ∀x(前件 → 后件)。否定、析取、模态、转述和普通量词的内部标签在各自边界收回。全称限制里引入的见证在强读法下逐一检验。dahedo 允许为每个限制对象选择一组使主述成立的见证。语篇最外层用存在量词闭合留下的引入项。</p>

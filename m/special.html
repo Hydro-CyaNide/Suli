@@ -1,0 +1,2046 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>特殊实词详解 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=4"></head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
+<nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<main class="wrap">
+<div class="bookhead row spread"><div class="tag">335 个特殊实词　/　24 类</div><a href="guide.html">语义脚本指南 →</a></div>
+<div class="bookgrid"><aside id="toc" aria-label="分类"><a href="#s1">交际人称 · 5</a>
+<a href="#s2">变量、绑定与回指 · 9</a>
+<a href="#s3">量化与定指 · 18</a>
+<a href="#s4">真值与同一性 · 13</a>
+<a href="#s5">性质与关系操作 · 17</a>
+<a href="#s6">实例操作 · 3</a>
+<a href="#s7">命题报告 · 6</a>
+<a href="#s8">转述与指称 · 13</a>
+<a href="#s9">时间对象与实例 · 7</a>
+<a href="#s10">时态与时序 · 21</a>
+<a href="#s11">体与阶段 · 23</a>
+<a href="#s12">情态与证据 · 20</a>
+<a href="#s13">数字与数制 · 18</a>
+<a href="#s14">算术与比较 · 31</a>
+<a href="#s15">集合与数域 · 25</a>
+<a href="#s16">函数与分析 · 20</a>
+<a href="#s17">线性代数与统计 · 15</a>
+<a href="#s18">量与单位 · 12</a>
+<a href="#s19">询问与施为 · 11</a>
+<a href="#s20">交际与回应 · 18</a>
+<a href="#s21">话语与修饰 · 16</a>
+<a href="#s22">感叹 · 10</a>
+<a href="#s23">语言知识与文化 · 1</a>
+<a href="#s24">群体与分配 · 3</a></aside>
+<article id="pages"><h1>特殊实词详解</h1>
+<p>每条先读词义，再按 $1、$2 的顺序填位置。e 是实体，p 是命题，a 是交际行为。N 是性质，R 是二元关系，Q 是量词，U 是一元实体函数。箭头右侧的函数可继续填参，也可作为整体传给别的词。</p>
+<p>点例句查看解析。单词和缺参的组用片段模式读。公式中保留的具名算子按本页释义解释。点「套用范式」，填入新词形后即可用同样的语义规则试读。@var 会分配独立标签。</p>
+<h2 id="s1">交际人称</h2><section id="op-wi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=wi#w-wi">wi</a>　我，本轮发话人</h3><code>e</code></div>
+<p>当前发话人。双人轮换时随轮次交换，进入转述后仍以外层说话者为准。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=wi&amp;alternate=1&amp;fragment=1"><code>wi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@hereI</code><a href="lex.html?pattern=wi">套用范式 →</a></div></section>
+<section id="op-yu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=yu#w-yu">yu</a>　你，本轮受话人</h3><code>e</code></div>
+<p>当前听者。在转述内要指原发话的听者，改用 hoyu。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=yu&amp;alternate=1&amp;fragment=1"><code>yu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@hereYou</code><a href="lex.html?pattern=yu">套用范式 →</a></div></section>
+<section id="op-wiyu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=wiyu#w-wiyu">wiyu</a>　我们，包括听者</h3><code>e</code></div>
+<p>说者与听者都在集合中。整个词只占一个实体位。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=wiyu&amp;alternate=1&amp;fragment=1"><code>wiyu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@hereWe</code><a href="lex.html?pattern=wiyu">套用范式 →</a></div></section>
+<section id="op-wihe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=wihe#w-wihe">wihe</a>　我们，不含听者</h3><code>e</code></div>
+<p>说者在内，听者在外。用来排除“我们也包括你”的读法。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=wihe&amp;alternate=1&amp;fragment=1"><code>wihe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@hereExclusive</code><a href="lex.html?pattern=wihe">套用范式 →</a></div></section>
+<section id="op-heyu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=heyu#w-heyu">heyu</a>　你们，听者一方</h3><code>e</code></div>
+<p>指听者一方的多人，可放在 tiyu 前指定受话者。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=heyu&amp;alternate=1&amp;fragment=1"><code>heyu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@hereYouPlural</code><a href="lex.html?pattern=heyu">套用范式 →</a></div></section>
+<h2 id="s2">变量、绑定与回指</h2><section id="op-suho" class="op">
+<div class="row spread"><h3><a href="lex.html?word=suho#w-suho">suho</a>　沿用前一句选出的对象</h3><code>e</code></div>
+<p>只取紧邻上句的唯一候选，段界会切断接续。候选不唯一时先用 lataho 标明话题。</p>
+<small>无显式参数 → e　接续上句唯一候选或明确话题，不能作绑定标签</small>
+<a class="example" href="read.html?text=wi%20pogu%20dogeka.%20suho%20geyo.&amp;fragment=1"><code>wi pogu dogeka. suho geyo.</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@previous</code><a href="lex.html?pattern=suho">套用范式 →</a></div></section>
+<section id="op-hoti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hoti#w-hoti">hoti</a>　标签一</h3><code>e</code></div>
+<p>可用 kiho 引入第1个独立标签，或用 holugi 局部绑定它。重用同名标签前先离开其作用域。普通性质接 nkiho 时，对应的回指形式是词干加 nhoti。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=ye%20dagi%20na%20hoti%20holugi%20na%20hoti%20geyo&amp;fragment=1"><code>ye dagi na hoti holugi na hoti geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@var</code><a href="lex.html?pattern=hoti">套用范式 →</a></div></section>
+<section id="op-hopa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hopa#w-hopa">hopa</a>　标签二</h3><code>e</code></div>
+<p>可用 kiho 引入第2个独立标签，或用 holugi 局部绑定它。重用同名标签前先离开其作用域。与 hoti 是不同的名字，两个名字仍可指同一对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=ye%20dagi%20na%20hopa%20holugi%20na%20hopa%20geyo&amp;fragment=1"><code>ye dagi na hopa holugi na hopa geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@var</code><a href="lex.html?pattern=hopa">套用范式 →</a></div></section>
+<section id="op-homu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=homu#w-homu">homu</a>　标签三</h3><code>e</code></div>
+<p>可用 kiho 引入第3个独立标签，或用 holugi 局部绑定它。重用同名标签前先离开其作用域。与 hoti 是不同的名字，两个名字仍可指同一对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=ye%20dagi%20na%20homu%20holugi%20na%20homu%20geyo&amp;fragment=1"><code>ye dagi na homu holugi na homu geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@var</code><a href="lex.html?pattern=homu">套用范式 →</a></div></section>
+<section id="op-hofo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hofo#w-hofo">hofo</a>　标签四</h3><code>e</code></div>
+<p>可用 kiho 引入第4个独立标签，或用 holugi 局部绑定它。重用同名标签前先离开其作用域。与 hoti 是不同的名字，两个名字仍可指同一对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=ye%20dagi%20na%20hofo%20holugi%20na%20hofo%20geyo&amp;fragment=1"><code>ye dagi na hofo holugi na hofo geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@var</code><a href="lex.html?pattern=hofo">套用范式 →</a></div></section>
+<section id="op-hodo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hodo#w-hodo">hodo</a>　标签五</h3><code>e</code></div>
+<p>可用 kiho 引入第5个独立标签，或用 holugi 局部绑定它。重用同名标签前先离开其作用域。与 hoti 是不同的名字，两个名字仍可指同一对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=ye%20dagi%20na%20hodo%20holugi%20na%20hodo%20geyo&amp;fragment=1"><code>ye dagi na hodo holugi na hodo geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@var</code><a href="lex.html?pattern=hodo">套用范式 →</a></div></section>
+<section id="op-hohe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hohe#w-hohe">hohe</a>　标签六</h3><code>e</code></div>
+<p>可用 kiho 引入第6个独立标签，或用 holugi 局部绑定它。重用同名标签前先离开其作用域。与 hoti 是不同的名字，两个名字仍可指同一对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=ye%20dagi%20na%20hohe%20holugi%20na%20hohe%20geyo&amp;fragment=1"><code>ye dagi na hohe holugi na hohe geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@var</code><a href="lex.html?pattern=hohe">套用范式 →</a></div></section>
+<section id="op-holugi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=holugi#w-holugi">holugi</a>　把命题里的标签抽成空位</h3><code>e&gt;p&gt;N</code></div>
+<p>第一项必须是标签。把第二项命题中该标签的自由出现抽为一个实体空位，所得性质可交给量词。</p>
+<small>$1 e　$2 p　$3 e → p　局部标签 → 要抽象的命题</small>
+<a class="example" href="read.html?text=ye%20dagi%20na%20hoti%20holugi%20na%20hoti%20geyo&amp;fragment=1"><code>ye dagi na hoti holugi na hoti geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@bind</code><a href="lex.html?pattern=holugi">套用范式 →</a></div></section>
+<section id="op-kiho" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kiho#w-kiho">kiho</a>　依性质引入对象并赋予标签</h3><code>N&gt;e&gt;Q</code></div>
+<p>先给性质，再给标签。后续在同一可及范围内按该标签取回对象，否定和段落会限制可及范围。</p>
+<small>$1 N　$2 e　$3 N → p　限制性质 → 可用标签</small>
+<a class="example" href="read.html?text=na%20dogeka%20kiho%20hoti%20ni%20geyo&amp;fragment=1"><code>na dogeka kiho hoti ni geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@mark</code><a href="lex.html?pattern=kiho">套用范式 →</a></div></section>
+<h2 id="s3">量化与定指</h2><section id="op-dagi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dagi#w-dagi">dagi</a>　所有 A 都满足后述条件</h3><code>N&gt;Q</code></div>
+<p>限制性质作第一项，主述作第二项。逐个检验所有满足限制的对象，限制为空时全称成立。</p>
+<small>$1 N　$2 N → p</small>
+<a class="example" href="read.html?text=ye%20dagi%20geyo&amp;fragment=1"><code>ye dagi geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@all</code><a href="lex.html?pattern=dagi">套用范式 →</a></div></section>
+<section id="op-tapa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tapa#w-tapa">tapa</a>　满足条件的 A 多于不满足的 A</h3><code>N&gt;Q</code></div>
+<p>有限范围内，满足主述者必须严格多于其余成员。恰好一半不够。</p>
+<small>$1 N　$2 N → p</small>
+<a class="example" href="read.html?text=hifoye%20tapa%20bebe&amp;fragment=1"><code>hifoye tapa bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@most</code><a href="lex.html?pattern=tapa">套用范式 →</a></div></section>
+<section id="op-doti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=doti#w-doti">doti</a>　有 A 满足条件</h3><code>N&gt;Q</code></div>
+<p>只要求限制与主述有共同成员。需要后文点名同一成员时用 kiho。</p>
+<small>$1 N　$2 N → p</small>
+<a class="example" href="read.html?text=ye%20doti%20geyo&amp;fragment=1"><code>ye doti geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@some</code><a href="lex.html?pattern=doti">套用范式 →</a></div></section>
+<section id="op-puti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=puti#w-puti">puti</a>　满足条件的 A 为零个</h3><code>N&gt;Q</code></div>
+<p>不存在兼具两个性质的对象。否定管整个存在量化。</p>
+<small>$1 N　$2 N → p</small>
+<a class="example" href="read.html?text=ye%20puti%20geyo&amp;fragment=1"><code>ye puti geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@none</code><a href="lex.html?pattern=puti">套用范式 →</a></div></section>
+<section id="op-titi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=titi#w-titi">titi</a>　仅一个 A 满足条件</h3><code>N&gt;Q</code></div>
+<p>只数同时符合限制与主述的对象，必须恰有一个。</p>
+<small>$1 N　$2 N → p</small>
+<a class="example" href="read.html?text=ye%20titi%20geyo&amp;fragment=1"><code>ye titi geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@one</code><a href="lex.html?pattern=titi">套用范式 →</a></div></section>
+<section id="op-dahedo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dahedo#w-dahedo">dahedo</a>　对每个 A 只要求存在一组适当见证</h3><code>N&gt;Q</code></div>
+<p>每个对象可选择一组适当的见证使主述成立。与 dagi 对全部见证逐一检验的强读法对照。</p>
+<small>$1 N　$2 N → p</small>
+<a class="example" href="read.html?text=na%20mubeye%20giluli%20dogi%20na%20lofuka%20kiho%20hopa%20ni%20ni%20dahedo%20na%20hopa%20na%20lepebu%20luhu&amp;fragment=1"><code>na mubeye giluli dogi na lofuka kiho hopa ni ni dahedo na hopa na lepebu luhu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@weakAll</code><a href="lex.html?pattern=dahedo">套用范式 →</a></div></section>
+<section id="op-tiho" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tiho#w-tiho">tiho</a>　取唯一的 A</h3><code>N&gt;e</code></div>
+<p>从性质取得唯一对象，可直接放进实体位。使用时预设存在且唯一。</p>
+<small>$1 N → e</small>
+<a class="example" href="read.html?text=dogeka%20tiho&amp;fragment=1"><code>dogeka tiho</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@the</code><a href="lex.html?pattern=tiho">套用范式 →</a></div></section>
+<section id="op-damaye" class="op">
+<div class="row spread"><h3><a href="lex.html?word=damaye#w-damaye">damaye</a>　对域内任一对象都成立</h3><code>N</code></div>
+<p>可作全称限制，范围包含论域中每个对象，不增加类别条件。</p>
+<small>$1 e → p</small>
+<a class="example" href="read.html?text=damaye%20dagi%20na%20meti%20luwi&amp;fragment=1"><code>damaye dagi na meti luwi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@universe</code><a href="lex.html?pattern=damaye">套用范式 →</a></div></section>
+<section id="op-tidegi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tidegi#w-tidegi">tidegi</a>　有某个对象，不限类别</h3><code>Q</code></div>
+<p>可直接占量化位置，隐含限制为整个论域。</p>
+<small>$1 N → p</small>
+<a class="example" href="read.html?text=wi%20buki%20tidegi&amp;fragment=1"><code>wi buki tidegi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@someEntity</code><a href="lex.html?pattern=tidegi">套用范式 →</a></div></section>
+<section id="op-medu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=medu#w-medu">medu</a>　符合条件的 A 数量等于 n</h3><code>N&gt;e&gt;Q</code></div>
+<p>先给限制与数目，再给主述。数的是同时满足二者的不同对象。</p>
+<small>$1 N　$2 e　$3 N → p　限制性质 → 数量 n</small>
+<a class="example" href="read.html?text=hifoye%20medu%20dumu%20bebe&amp;fragment=1"><code>hifoye medu dumu bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@exact</code><a href="lex.html?pattern=medu">套用范式 →</a></div></section>
+<section id="op-loli" class="op">
+<div class="row spread"><h3><a href="lex.html?word=loli#w-loli">loli</a>　符合条件的 A 不少于 n</h3><code>N&gt;e&gt;Q</code></div>
+<p>实际数目可以正好达到给出的下界。</p>
+<small>$1 N　$2 e　$3 N → p　限制性质 → 数量 n</small>
+<a class="example" href="read.html?text=hifoye%20loli%20dumu%20bebe&amp;fragment=1"><code>hifoye loli dumu bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@atLeast</code><a href="lex.html?pattern=loli">套用范式 →</a></div></section>
+<section id="op-tali" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tali#w-tali">tali</a>　符合条件的 A 不超过 n</h3><code>N&gt;e&gt;Q</code></div>
+<p>允许实际数目恰好等于上界，也允许零个。</p>
+<small>$1 N　$2 e　$3 N → p　限制性质 → 数量 n</small>
+<a class="example" href="read.html?text=hifoye%20tali%20dumu%20bebe&amp;fragment=1"><code>hifoye tali dumu bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@atMost</code><a href="lex.html?pattern=tali">套用范式 →</a></div></section>
+<section id="op-tadu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tadu#w-tadu">tadu</a>　符合条件的 A 超过 n</h3><code>N&gt;e&gt;Q</code></div>
+<p>严格超过所给数目，等于界值不算。</p>
+<small>$1 N　$2 e　$3 N → p　限制性质 → 数量 n</small>
+<a class="example" href="read.html?text=hifoye%20tadu%20dumu%20bebe&amp;fragment=1"><code>hifoye tadu dumu bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@more</code><a href="lex.html?pattern=tadu">套用范式 →</a></div></section>
+<section id="op-lodu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lodu#w-lodu">lodu</a>　符合条件的 A 不足 n</h3><code>N&gt;e&gt;Q</code></div>
+<p>严格少于所给数目，等于界值不算。</p>
+<small>$1 N　$2 e　$3 N → p　限制性质 → 数量 n</small>
+<a class="example" href="read.html?text=hifoye%20lodu%20dumu%20bebe&amp;fragment=1"><code>hifoye lodu dumu bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@fewer</code><a href="lex.html?pattern=lodu">套用范式 →</a></div></section>
+<section id="op-tahe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tahe#w-tahe">tahe</a>　符合条件的 A 很多</h3><code>N&gt;Q</code></div>
+<p>把交集基数交给语境中的“大量”标准，不能直接推得过半。</p>
+<small>$1 N　$2 N → p</small>
+<a class="example" href="read.html?text=dogeka%20tahe%20geyo&amp;fragment=1"><code>dogeka tahe geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@many</code><a href="lex.html?pattern=tahe">套用范式 →</a></div></section>
+<section id="op-lohe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lohe#w-lohe">lohe</a>　符合条件的 A 有，但不多</h3><code>N&gt;Q</code></div>
+<p>除了符合少量标准，还要求至少一个。零个请用 puti。</p>
+<small>$1 N　$2 N → p</small>
+<a class="example" href="read.html?text=dogeka%20lohe%20geyo&amp;fragment=1"><code>dogeka lohe geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@few</code><a href="lex.html?pattern=lohe">套用范式 →</a></div></section>
+<section id="op-helidu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=helidu#w-helidu">helidu</a>　分别数关系两侧的参与者</h3><code>N&gt;e&gt;R&gt;N&gt;e&gt;p</code></div>
+<p>依次给左类、左数、关系、右类、右数。按至少参加一次的不同对象计数，允许涉及多次实例。</p>
+<small>$1 N　$2 e　$3 R　$4 N　$5 e → p　左类 → 左数 → 关系 → 右类 → 右数</small>
+<a class="example" href="read.html?text=dogeka%20helidu%20dumu%20buki%20woka%20dupa&amp;fragment=1"><code>dogeka helidu dumu buki woka dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@countBoth</code><a href="lex.html?pattern=helidu">套用范式 →</a></div></section>
+<section id="op-ludupi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=ludupi#w-ludupi">ludupi</a>　在同一实例中数两侧参与者</h3><code>N&gt;e&gt;R&gt;N&gt;e&gt;p</code></div>
+<p>位置与 helidu 相同，但两侧必须参加同一次实例。不能把不同场次的人数相加。</p>
+<small>$1 N　$2 e　$3 R　$4 N　$5 e → p　左类 → 左数 → 关系 → 右类 → 右数</small>
+<a class="example" href="read.html?text=dogeka%20ludupi%20dumu%20buki%20woka%20dupa&amp;fragment=1"><code>dogeka ludupi dumu buki woka dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@countSameEvent</code><a href="lex.html?pattern=ludupi">套用范式 →</a></div></section>
+<h2 id="s4">真值与同一性</h2><section id="op-meti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=meti#w-meti">meti</a>　两项同指</h3><code>e&gt;e&gt;p</code></div>
+<p>比较两个实体是否同一。多项比较中连续检验相邻项。命题等价请用 mefe。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=duti%20meti%20na%20dupa%20palo%20duti&amp;fragment=1"><code>duti meti na dupa palo duti</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@eq</code><a href="lex.html?pattern=meti">套用范式 →</a></div></section>
+<section id="op-pufe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pufe#w-pufe">pufe</a>　否定命题</h3><code>p&gt;p</code></div>
+<p>取一个命题的反面。接性质时逐个否定，接量化命题时否定整个量化。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20pufe&amp;fragment=1"><code>na wi tupo togi ni pufe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@not</code><a href="lex.html?pattern=pufe">套用范式 →</a></div></section>
+<section id="op-dafe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dafe#w-dafe">dafe</a>　合取，要求每项都真</h3><code>p&gt;p&gt;p</code></div>
+<p>各项必须全真。允许多项，左边引入的标签可供右边使用。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20dafe%20wolo&amp;fragment=1"><code>posase dafe wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@and</code><a href="lex.html?pattern=dafe">套用范式 →</a></div></section>
+<section id="op-sofe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sofe#w-sofe">sofe</a>　相容析取，允许多项真</h3><code>p&gt;p&gt;p</code></div>
+<p>至少一项为真，也允许多项同真。各分支的局部绑定分别闭合。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20sofe%20wolo&amp;fragment=1"><code>posase sofe wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@or</code><a href="lex.html?pattern=sofe">套用范式 →</a></div></section>
+<section id="op-suke" class="op">
+<div class="row spread"><h3><a href="lex.html?word=suke#w-suke">suke</a>　蕴涵，前件为真则后件为真</h3><code>p&gt;p&gt;p</code></div>
+<p>先前件再后件。前件引入的见证可供后件使用，条件外不保留。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20suke%20wolo&amp;fragment=1"><code>posase suke wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@if</code><a href="lex.html?pattern=suke">套用范式 →</a></div></section>
+<section id="op-mefe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=mefe#w-mefe">mefe</a>　等价，两边真值相同</h3><code>p&gt;p&gt;p</code></div>
+<p>两个命题同真或同假时成立，参数位要求命题。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20mefe%20wolo&amp;fragment=1"><code>posase mefe wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@iff</code><a href="lex.html?pattern=mefe">套用范式 →</a></div></section>
+<section id="op-dafese" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dafese#w-dafese">dafese</a>　真常量</h3><code>p</code></div>
+<p>恒真命题，单独即可成句，合取时不改变另一项的真值。</p>
+<small>无显式参数 → p</small>
+<a class="example" href="read.html?text=dafese&amp;fragment=1"><code>dafese</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@truth</code><a href="lex.html?pattern=dafese">套用范式 →</a></div></section>
+<section id="op-dasepu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dasepu#w-dasepu">dasepu</a>　假常量</h3><code>p</code></div>
+<p>恒假命题，单独即可成句，析取时不改变另一项的真值。</p>
+<small>无显式参数 → p</small>
+<a class="example" href="read.html?text=dasepu&amp;fragment=1"><code>dasepu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@falsehood</code><a href="lex.html?pattern=dasepu">套用范式 →</a></div></section>
+<section id="op-tiso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tiso#w-tiso">tiso</a>　互斥析取，恰有一边真</h3><code>p&gt;p&gt;p</code></div>
+<p>两命题恰有一项真，两者同真时不成立。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20tiso%20wolo&amp;fragment=1"><code>posase tiso wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@xor</code><a href="lex.html?pattern=tiso">套用范式 →</a></div></section>
+<section id="op-hepu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hepu#w-hepu">hepu</a>　排除两项同真</h3><code>p&gt;p&gt;p</code></div>
+<p>只排除两项都真的情形，相当于否定合取。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20hepu%20wolo&amp;fragment=1"><code>posase hepu wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@nand</code><a href="lex.html?pattern=hepu">套用范式 →</a></div></section>
+<section id="op-sopu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sopu#w-sopu">sopu</a>　两边都假</h3><code>p&gt;p&gt;p</code></div>
+<p>要求两项都假，相当于否定相容析取。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20sopu%20wolo&amp;fragment=1"><code>posase sopu wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@nor</code><a href="lex.html?pattern=sopu">套用范式 →</a></div></section>
+<section id="op-pukeko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pukeko#w-pukeko">pukeko</a>　除非乙，否则甲</h3><code>p&gt;p&gt;p</code></div>
+<p>先给主张再给例外。例外不成立时要求主张成立，不排除二者同真。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20pukeko%20wolo&amp;fragment=1"><code>posase pukeko wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@unless</code><a href="lex.html?pattern=pukeko">套用范式 →</a></div></section>
+<section id="op-soko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=soko#w-soko">soko</a>　反事实条件句</h3><code>p&gt;p&gt;p</code></div>
+<p>先给假设再给结果，按相关反事实情境评价，不能仅凭现实中前件为假就断定成立。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20soko%20wolo&amp;fragment=1"><code>posase soko wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@counter</code><a href="lex.html?pattern=soko">套用范式 →</a></div></section>
+<h2 id="s5">性质与关系操作</h2><section id="op-giluhe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=giluhe#w-giluhe">giluhe</a>　两种性质的交</h3><code>N&gt;N&gt;N</code></div>
+<p>把两个性质交给同一对象检验，所得仍可作量词限制。</p>
+<small>$1 N　$2 N　$3 e → p</small>
+<a class="example" href="read.html?text=wi%20na%20ye%20giluhe%20lehiye&amp;fragment=1"><code>wi na ye giluhe lehiye</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@intersect</code><a href="lex.html?pattern=giluhe">套用范式 →</a></div></section>
+<section id="op-gidahe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gidahe#w-gidahe">gidahe</a>　把多种性质都加到同一对象</h3><code>N&gt;N&gt;N</code></div>
+<p>可连续给多个性质。先把性质列成组，再用一个对象填所得性质。</p>
+<small>$1 N　$2 N　$3 e → p</small>
+<a class="example" href="read.html?text=dogeka%20gidahe%20pupote%20fepo%20ni%20geyo&amp;fragment=1"><code>dogeka gidahe pupote fepo ni geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@allProperties</code><a href="lex.html?pattern=gidahe">套用范式 →</a></div></section>
+<section id="op-gidaso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gidaso#w-gidaso">gidaso</a>　多种性质至少具备一种</h3><code>N&gt;N&gt;N</code></div>
+<p>可连续给多个性质，任一成立即可。各项共用同一对象。</p>
+<small>$1 N　$2 N　$3 e → p</small>
+<a class="example" href="read.html?text=togi%20na%20dogeka%20gidaso%20woka%20ye&amp;fragment=1"><code>togi na dogeka gidaso woka ye</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@anyProperty</code><a href="lex.html?pattern=gidaso">套用范式 →</a></div></section>
+<section id="op-ludahe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=ludahe#w-ludahe">ludahe</a>　同一对参与者兼有各关系</h3><code>R&gt;R&gt;R</code></div>
+<p>把同一对对象按相同顺序交给所有关系，允许两项以上。</p>
+<small>$1 R　$2 R　$3 e　$4 e → p</small>
+<a class="example" href="read.html?text=wi%20na%20pogu%20ludahe%20dohe%20mepi%20ni%20yu&amp;fragment=1"><code>wi na pogu ludahe dohe mepi ni yu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@allRelations</code><a href="lex.html?pattern=ludahe">套用范式 →</a></div></section>
+<section id="op-ludaso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=ludaso#w-ludaso">ludaso</a>　同一对参与者满足至少一种关系</h3><code>R&gt;R&gt;R</code></div>
+<p>同一对对象满足列出的任一关系即可，允许多项。</p>
+<small>$1 R　$2 R　$3 e　$4 e → p</small>
+<a class="example" href="read.html?text=wi%20na%20pogu%20ludaso%20dohe%20mepi%20ni%20yu&amp;fragment=1"><code>wi na pogu ludaso dohe mepi ni yu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@anyRelation</code><a href="lex.html?pattern=ludaso">套用范式 →</a></div></section>
+<section id="op-heho" class="op">
+<div class="row spread"><h3><a href="lex.html?word=heho#w-heho">heho</a>　为同一主项连接多组关系和宾语</h3><code>e&gt;R&gt;e&gt;p</code></div>
+<p>共享左项后成对给出关系与宾语。也可把一个关系与 heho 先成组，再接两个以上宾语。</p>
+<small>$1 e　$2 R　$3 e → p　主项 → 关系 → 宾语，可追加成对参数</small>
+<a class="example" href="read.html?text=wi%20heho%20buki%20bigu%20woki%20wo%20tupo%20tuhe&amp;fragment=1"><code>wi heho buki bigu woki wo tupo tuhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@share</code><a href="lex.html?pattern=heho">套用范式 →</a></div></section>
+<section id="op-luhu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=luhu#w-luhu">luhu</a>　互换关系的前后位置</h3><code>R&gt;R</code></div>
+<p>先接一个关系，再把它的两项倒过来。可用于把宾语量词放到外层。</p>
+<small>$1 R　$2 e　$3 e → p</small>
+<a class="example" href="read.html?text=wi%20na%20pogu%20luhu%20ni%20yu&amp;fragment=1"><code>wi na pogu luhu ni yu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@flip</code><a href="lex.html?pattern=luhu">套用范式 →</a></div></section>
+<section id="op-gipu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gipu#w-gipu">gipu</a>　取性质的反面</h3><code>N&gt;N</code></div>
+<p>补集相对于当前论域。先得性质，随后才填被检验的对象。</p>
+<small>$1 N　$2 e → p</small>
+<a class="example" href="read.html?text=togi%20na%20bigu%20gipu&amp;fragment=1"><code>togi na bigu gipu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@complement</code><a href="lex.html?pattern=gipu">套用范式 →</a></div></section>
+<section id="op-giluli" class="op">
+<div class="row spread"><h3><a href="lex.html?word=giluli#w-giluli">giluli</a>　用关系及宾语量词限制主项</h3><code>N&gt;R&gt;Q&gt;N</code></div>
+<p>给主项性质、关系、宾语量词，所得性质要求主项还满足这条带量化宾语的关系。</p>
+<small>$1 N　$2 R　$3 Q　$4 e → p　主项性质 → 关系 → 宾语量词</small>
+<a class="example" href="read.html?text=na%20mubeye%20giluli%20dogi%20na%20lofuka%20doti%20ni%20ni%20dagi%20bebe&amp;fragment=1"><code>na mubeye giluli dogi na lofuka doti ni ni dagi bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@restrictRel</code><a href="lex.html?pattern=giluli">套用范式 →</a></div></section>
+<section id="op-daluko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=daluko#w-daluko">daluko</a>　对所有符合关系和类别的对象检验另一关系</h3><code>R&gt;N&gt;R&gt;N</code></div>
+<p>给关系 R、类别 B、关系 S。对每个既属于 B 又与主项有 R 关系的对象要求 S 成立。</p>
+<small>$1 R　$2 N　$3 R　$4 e → p　筛选关系 → 候选性质 → 检验关系</small>
+<a class="example" href="read.html?text=ye%20u%20dagi%20na%20yobe%20daluko%20tayewa%20yobo&amp;fragment=1"><code>ye u dagi na yobe daluko tayewa yobo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@everyRelated</code><a href="lex.html?pattern=daluko">套用范式 →</a></div></section>
+<section id="op-gimo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gimo#w-gimo">gimo</a>　以所属类别为基准评价</h3><code>N&gt;N&gt;N</code></div>
+<p>先定类别再给评价性质。对象既须属于该类，又须按类内标准达到要求。</p>
+<small>$1 N　$2 N　$3 e → p　类别 → 评价性质 → 对象</small>
+<a class="example" href="read.html?text=dogeka%20gimo%20lote%20ni%20geyo&amp;fragment=1"><code>dogeka gimo lote ni geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@relativeTo</code><a href="lex.html?pattern=gimo">套用范式 →</a></div></section>
+<section id="op-gisa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gisa#w-gisa">gisa</a>　类别内没有排在它前面的成员</h3><code>N&gt;R&gt;N</code></div>
+<p>先给类别，再给严格优先关系。类内没有成员排在对象之前，允许并列。</p>
+<small>$1 N　$2 R　$3 e → p　类别 → 严格优先关系 → 对象</small>
+<a class="example" href="read.html?text=dogeka%20gisa%20dudedu%20ni%20geyo&amp;fragment=1"><code>dogeka gisa dudedu ni geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@maximal</code><a href="lex.html?pattern=gisa">套用范式 →</a></div></section>
+<section id="op-giluso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=giluso#w-giluso">giluso</a>　两种性质的并</h3><code>N&gt;N&gt;N</code></div>
+<p>两个性质取并，允许同一对象同时符合两项。</p>
+<small>$1 N　$2 N　$3 e → p</small>
+<a class="example" href="read.html?text=wi%20na%20ye%20giluso%20lehiye&amp;fragment=1"><code>wi na ye giluso lehiye</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@unionProp</code><a href="lex.html?pattern=giluso">套用范式 →</a></div></section>
+<section id="op-gipuke" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gipuke#w-gipuke">gipuke</a>　有前一种性质且无后一种</h3><code>N&gt;N&gt;N</code></div>
+<p>从第一性质中排除满足第二性质的成员。次序不能交换。</p>
+<small>$1 N　$2 N　$3 e → p</small>
+<a class="example" href="read.html?text=wi%20na%20ye%20gipuke%20lehiye&amp;fragment=1"><code>wi na ye gipuke lehiye</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@diffProp</code><a href="lex.html?pattern=gipuke">套用范式 →</a></div></section>
+<section id="op-heluhe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=heluhe#w-heluhe">heluhe</a>　两种关系的交</h3><code>R&gt;R&gt;R</code></div>
+<p>二项关系取交，两端对象在两个关系中的顺序相同。</p>
+<small>$1 R　$2 R　$3 e　$4 e → p</small>
+<a class="example" href="read.html?text=wi%20na%20gupo%20heluhe%20mamelu%20ni%20yu&amp;fragment=1"><code>wi na gupo heluhe mamelu ni yu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@relAnd</code><a href="lex.html?pattern=heluhe">套用范式 →</a></div></section>
+<section id="op-lufolu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lufolu#w-lufolu">lufolu</a>　经由中间对象串联两关系</h3><code>R&gt;R&gt;R</code></div>
+<p>两端之间须存在中间对象，先满足第一关系，再满足第二关系。</p>
+<small>$1 R　$2 R　$3 e　$4 e → p</small>
+<a class="example" href="read.html?text=wi%20na%20gupo%20lufolu%20mamelu%20ni%20yu&amp;fragment=1"><code>wi na gupo lufolu mamelu ni yu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@relThen</code><a href="lex.html?pattern=lufolu">套用范式 →</a></div></section>
+<section id="op-luwi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=luwi#w-luwi">luwi</a>　将关系的两个位置填上同一对象</h3><code>R&gt;N</code></div>
+<p>把同一个对象同时放到关系的两个位置，结果是一元性质。</p>
+<small>$1 R　$2 e → p</small>
+<a class="example" href="read.html?text=wi%20na%20mamelu%20luwi&amp;fragment=1"><code>wi na mamelu luwi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@self</code><a href="lex.html?pattern=luwi">套用范式 →</a></div></section>
+<h2 id="s6">实例操作</h2><section id="op-gipili" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gipili#w-gipili">gipili</a>　给实例加性质</h3><code>p&gt;N&gt;p</code></div>
+<p>先给能提取实例的命题，再以性质修饰这个实例。连用时沿用同一实例。</p>
+<small>$1 p　$2 N → p　谓述 → 实例性质</small>
+<a class="example" href="read.html?text=na%20wi%20hegapi%20ni%20gipili%20logase&amp;fragment=1"><code>na wi hegapi ni gipili logase</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@modify</code><a href="lex.html?pattern=gipili">套用范式 →</a></div></section>
+<section id="op-pisalu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pisalu#w-pisalu">pisalu</a>　给实例添一个角色及其值</h3><code>p&gt;R&gt;e&gt;p</code></div>
+<p>依次给命题、角色关系和值。关系第一位由命题的实例补入。</p>
+<small>$1 p　$2 R　$3 e → p　谓述 → 角色关系 → 参与对象</small>
+<a class="example" href="read.html?text=na%20wi%20bebe%20ni%20pisalu%20dowafi%20towa&amp;fragment=1"><code>na wi bebe ni pisalu dowafi towa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@relate</code><a href="lex.html?pattern=pisalu">套用范式 →</a></div></section>
+<section id="op-piho" class="op">
+<div class="row spread"><h3><a href="lex.html?word=piho#w-piho">piho</a>　抽出满足谓述的实例性质</h3><code>p&gt;N</code></div>
+<p>将可提取实例的命题转成实例性质，随后能量化、定指或给该实例分配标签。</p>
+<small>$1 p　$2 e → p</small>
+<a class="example" href="read.html?text=na%20wolo%20piho%20ni%20doti%20tosupo&amp;fragment=1"><code>na wolo piho ni doti tosupo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@expose</code><a href="lex.html?pattern=piho">套用范式 →</a></div></section>
+<h2 id="s7">命题报告</h2><section id="op-lahu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lahu#w-lahu">lahu</a>　转述陈述</h3><code>e&gt;p&gt;p</code></div>
+<p>给说者与被报告的命题。报告成立不保证内容为真。</p>
+<small>$1 e　$2 p → p　说者 → 内容</small>
+<a class="example" href="read.html?text=togi%20lahu%20na%20howi%20geyo&amp;fragment=1"><code>togi lahu na howi geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@report</code><a href="lex.html?pattern=lahu">套用范式 →</a></div></section>
+<section id="op-lale" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lale#w-lale">lale</a>　转述对听者说的话</h3><code>e&gt;e&gt;p&gt;p</code></div>
+<p>在说者和内容之间加听者。内容内 hoyu 指该听者。</p>
+<small>$1 e　$2 e　$3 p → p　说者 → 听者 → 内容</small>
+<a class="example" href="read.html?text=togi%20lale%20pegi%20na%20howi%20pogu%20hoyu&amp;fragment=1"><code>togi lale pegi na howi pogu hoyu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@tell</code><a href="lex.html?pattern=lale">套用范式 →</a></div></section>
+<section id="op-bafela" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bafela#w-bafela">bafela</a>　报告某人提出是非问</h3><code>e&gt;p&gt;p</code></div>
+<p>报告某人提出是非问，内容给待判定命题。实际向对方提问用 bafe。</p>
+<small>$1 e　$2 p → p　提问者 → 内容</small>
+<a class="example" href="read.html?text=togi%20bafela%20na%20howi%20geyo&amp;fragment=1"><code>togi bafela na howi geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@reportQuestion</code><a href="lex.html?pattern=bafela">套用范式 →</a></div></section>
+<section id="op-bapila" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bapila#w-bapila">bapila</a>　报告请求</h3><code>e&gt;p&gt;p</code></div>
+<p>报告说者要求实现的命题，报告本身不向当前听者提出请求。</p>
+<small>$1 e　$2 p → p　请求者 → 内容</small>
+<a class="example" href="read.html?text=togi%20bapila%20na%20howi%20geyo&amp;fragment=1"><code>togi bapila na howi geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@reportRequest</code><a href="lex.html?pattern=bapila">套用范式 →</a></div></section>
+<section id="op-kowila" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kowila#w-kowila">kowila</a>　报告承诺</h3><code>e&gt;p&gt;p</code></div>
+<p>报告说者作出的承诺，内容是承诺要实现的命题。</p>
+<small>$1 e　$2 p → p　承诺者 → 内容</small>
+<a class="example" href="read.html?text=togi%20kowila%20na%20howi%20geyo&amp;fragment=1"><code>togi kowila na howi geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@reportPromise</code><a href="lex.html?pattern=kowila">套用范式 →</a></div></section>
+<section id="op-koyula" class="op">
+<div class="row spread"><h3><a href="lex.html?word=koyula#w-koyula">koyula</a>　报告命令</h3><code>e&gt;e&gt;p&gt;p</code></div>
+<p>依次给命令者、受命者与内容。受命者可在内容里用 hoyu 回指。</p>
+<small>$1 e　$2 e　$3 p → p　发令者 → 听者 → 内容</small>
+<a class="example" href="read.html?text=togi%20koyula%20pegi%20na%20howi%20pogu%20hoyu&amp;fragment=1"><code>togi koyula pegi na howi pogu hoyu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@reportCommand</code><a href="lex.html?pattern=koyula">套用范式 →</a></div></section>
+<h2 id="s8">转述与指称</h2><section id="op-howi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=howi#w-howi">howi</a>　转述内的说者</h3><code>e</code></div>
+<p>在最近的转述里取说者。离开转述后不再有这个局部指称。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=togi%20lahu%20na%20howi%20geyo&amp;fragment=1"><code>togi lahu na howi geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@speaker</code><a href="lex.html?pattern=howi">套用范式 →</a></div></section>
+<section id="op-hoyu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hoyu#w-hoyu">hoyu</a>　转述内的听者</h3><code>e</code></div>
+<p>优先取显式受话人，若未指明则保留为该次发话的听者。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=togi%20lale%20pegi%20na%20hoyu%20geyo&amp;fragment=1"><code>togi lale pegi na hoyu geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@listener</code><a href="lex.html?pattern=hoyu">套用范式 →</a></div></section>
+<section id="op-hose" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hose#w-hose">hose</a>　该次发话时间</h3><code>e</code></div>
+<p>直接指最近被报告的发话时刻，可作 tiseso 的参照点。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=togi%20lahu%20na%20hose%20tiseso%20na%20togi%20geyo&amp;fragment=1"><code>togi lahu na hose tiseso na togi geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@speechTime</code><a href="lex.html?pattern=hose">套用范式 →</a></div></section>
+<section id="op-hositi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hositi#w-hositi">hositi</a>　该次发话地点</h3><code>e</code></div>
+<p>指被报告的说话地点，随嵌套转述改变。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=togi%20lahu%20na%20howi%20dowafi%20hositi&amp;fragment=1"><code>togi lahu na howi dowafi hositi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@speechPlace</code><a href="lex.html?pattern=hositi">套用范式 →</a></div></section>
+<section id="op-hosapi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hosapi#w-hosapi">hosapi</a>　该次发话本身</h3><code>e</code></div>
+<p>取最近的发话实例，可继续查问其地点、时间或参与者。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=togi%20lahu%20na%20hosapi%20dowafi%20towa&amp;fragment=1"><code>togi lahu na hosapi dowafi towa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@speechEvent</code><a href="lex.html?pattern=hosapi">套用范式 →</a></div></section>
+<section id="op-hotabo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hotabo#w-hotabo">hotabo</a>　到外一层解释所给项</h3><code>e&gt;e</code></div>
+<p>把所给项放到外一层语境解释。若该项依赖转述，外层也必须有相应发话。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20lahu%20na%20pegi%20lahu%20na%20na%20howi%20hotabo%20ni%20geyo&amp;fragment=1"><code>togi lahu na pegi lahu na na howi hotabo ni geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@outerSpeech</code><a href="lex.html?pattern=hotabo">套用范式 →</a></div></section>
+<section id="op-hosupo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hosupo#w-hosupo">hosupo</a>　原发话前一日</h3><code>p&gt;p</code></div>
+<p>相对于原发话日往前一天，在该日内某时评价命题。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=togi%20lahu%20na%20posase%20hosupo&amp;fragment=1"><code>togi lahu na posase hosupo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@onDayBefore</code><a href="lex.html?pattern=hosupo">套用范式 →</a></div></section>
+<section id="op-hotopo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hotopo#w-hotopo">hotopo</a>　原发话当日</h3><code>p&gt;p</code></div>
+<p>在原发话所在日内找一个时刻评价命题。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=togi%20lahu%20na%20posase%20hotopo&amp;fragment=1"><code>togi lahu na posase hotopo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@onSameDay</code><a href="lex.html?pattern=hotopo">套用范式 →</a></div></section>
+<section id="op-hokepo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hokepo#w-hokepo">hokepo</a>　原发话后一日</h3><code>p&gt;p</code></div>
+<p>相对于原发话日往后一天，在该日内某时评价命题。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=togi%20lahu%20na%20posase%20hokepo&amp;fragment=1"><code>togi lahu na posase hokepo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@onDayAfter</code><a href="lex.html?pattern=hokepo">套用范式 →</a></div></section>
+<section id="op-lapiwi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lapiwi#w-lapiwi">lapiwi</a>　由发话取说者</h3><code>e&gt;e</code></div>
+<p>输入已给出的发话实例，取发出这次话语的人。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=na%20na%20na%20togi%20lasatu%20%E3%80%8Chi%E3%80%8D%20ni%20piho%20ni%20tiho%20ni%20lapiwi&amp;fragment=1"><code>na na na togi lasatu 「hi」 ni piho ni tiho ni lapiwi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ofSpeaker</code><a href="lex.html?pattern=lapiwi">套用范式 →</a></div></section>
+<section id="op-lapiyu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lapiyu#w-lapiyu">lapiyu</a>　由发话取受话人</h3><code>e&gt;e</code></div>
+<p>从指定发话实例取听者，与当前听者可不同。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=na%20na%20na%20togi%20lasatu%20%E3%80%8Chi%E3%80%8D%20ni%20piho%20ni%20tiho%20ni%20lapiyu&amp;fragment=1"><code>na na na togi lasatu 「hi」 ni piho ni tiho ni lapiyu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ofAddressee</code><a href="lex.html?pattern=lapiyu">套用范式 →</a></div></section>
+<section id="op-lapise" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lapise#w-lapise">lapise</a>　由发话取时间</h3><code>e&gt;e</code></div>
+<p>从指定发话实例取时刻，可再用 sepo 确定日期。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=na%20na%20na%20togi%20lasatu%20%E3%80%8Chi%E3%80%8D%20ni%20piho%20ni%20tiho%20ni%20lapise&amp;fragment=1"><code>na na na togi lasatu 「hi」 ni piho ni tiho ni lapise</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ofTime</code><a href="lex.html?pattern=lapise">套用范式 →</a></div></section>
+<section id="op-lawasa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lawasa#w-lawasa">lawasa</a>　由发话取地点</h3><code>e&gt;e</code></div>
+<p>从指定发话实例取地点，与转述者所在处可不同。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=na%20na%20na%20togi%20lasatu%20%E3%80%8Chi%E3%80%8D%20ni%20piho%20ni%20tiho%20ni%20lawasa&amp;fragment=1"><code>na na na togi lasatu 「hi」 ni piho ni tiho ni lawasa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ofPlace</code><a href="lex.html?pattern=lawasa">套用范式 →</a></div></section>
+<h2 id="s9">时间对象与实例</h2><section id="op-pise" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pise#w-pise">pise</a>　实例占据的时间段</h3><code>e&gt;e</code></div>
+<p>给事件实例，返回其占据的时间范围。可与区间关系组合。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=na%20na%20na%20wi%20bebe%20ni%20piho%20ni%20tiho%20ni%20pise&amp;fragment=1"><code>na na na wi bebe ni piho ni tiho ni pise</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@spanOf</code><a href="lex.html?pattern=pise">套用范式 →</a></div></section>
+<section id="op-sesali" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sesali#w-sesali">sesali</a>　从起点算到终点之前</h3><code>e&gt;e&gt;e</code></div>
+<p>先起点后终点。区间包括起点而排除终点，便于拼接相邻时段。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=supoti%20sesali%20kepoti&amp;fragment=1"><code>supoti sesali kepoti</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@interval</code><a href="lex.html?pattern=sesali">套用范式 →</a></div></section>
+<section id="op-sepo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sepo#w-sepo">sepo</a>　时刻所在的日历日</h3><code>e&gt;e</code></div>
+<p>输入时刻，得到包含它的整个日历日。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=lase%20sepo&amp;fragment=1"><code>lase sepo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@sameDay</code><a href="lex.html?pattern=sepo">套用范式 →</a></div></section>
+<section id="op-sele" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sele#w-sele">sele</a>　时点减去时长</h3><code>e&gt;e&gt;e</code></div>
+<p>给基准时刻和时长，结果为更早的时刻。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=tose%20sele%20na%20dumu%20podabo&amp;fragment=1"><code>tose sele na dumu podabo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@shiftBack</code><a href="lex.html?pattern=sele">套用范式 →</a></div></section>
+<section id="op-sekega" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sekega#w-sekega">sekega</a>　时点加上时长</h3><code>e&gt;e&gt;e</code></div>
+<p>给基准时刻和时长，结果为更晚的时刻。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=lase%20sekega%20na%20dupa%20setabo&amp;fragment=1"><code>lase sekega na dupa setabo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@shift</code><a href="lex.html?pattern=sekega">套用范式 →</a></div></section>
+<section id="op-dasefo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dasefo#w-dasefo">dasefo</a>　实例完全落在区间内</h3><code>p&gt;e&gt;p</code></div>
+<p>命题在前、区间在后，要求实例从头到尾落在其中，仅有交叠不够。</p>
+<small>$1 p　$2 e → p　谓述 → 区间</small>
+<a class="example" href="read.html?text=na%20wi%20wopi%20ni%20dasefo%20na%20lase%20sepo&amp;fragment=1"><code>na wi wopi ni dasefo na lase sepo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@inInterval</code><a href="lex.html?pattern=dasefo">套用范式 →</a></div></section>
+<section id="op-libose" class="op">
+<div class="row spread"><h3><a href="lex.html?word=libose#w-libose">libose</a>　到参照点已历时长</h3><code>p&gt;e&gt;p</code></div>
+<p>给命题和时长，衡量实例截至当前参照点已经持续多久。</p>
+<small>$1 p　$2 e → p　谓述 → 时长</small>
+<a class="example" href="read.html?text=na%20wi%20bebe%20ni%20libose%20na%20dumu%20setabo&amp;fragment=1"><code>na wi bebe ni libose na dumu setabo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@elapsed</code><a href="lex.html?pattern=libose">套用范式 →</a></div></section>
+<h2 id="s10">时态与时序</h2><section id="op-suse" class="op">
+<div class="row spread"><h3><a href="lex.html?word=suse#w-suse">suse</a>　过去曾有一刻</h3><code>p&gt;p</code></div>
+<p>在参照点之前找一个时刻。把否定放在外面才表示从未发生。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20suse&amp;fragment=1"><code>na wi tupo togi ni suse</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@past</code><a href="lex.html?pattern=suse">套用范式 →</a></div></section>
+<section id="op-kese" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kese#w-kese">kese</a>　未来将有一刻</h3><code>p&gt;p</code></div>
+<p>在参照点之后找一个时刻。否定未来可能成立的整句与将来某时不成立含义不同。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20kese&amp;fragment=1"><code>na wi tupo togi ni kese</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@future</code><a href="lex.html?pattern=kese">套用范式 →</a></div></section>
+<section id="op-latoso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=latoso#w-latoso">latoso</a>　在发话时刻评价</h3><code>p&gt;p</code></div>
+<p>把内部命题锚定在发话时刻，可从偏移后的时间回到现在。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20latoso&amp;fragment=1"><code>na wi tupo togi ni latoso</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@now</code><a href="lex.html?pattern=latoso">套用范式 →</a></div></section>
+<section id="op-tiseso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tiseso#w-tiseso">tiseso</a>　以第一项为参照时间</h3><code>e&gt;p&gt;p</code></div>
+<p>给时刻再给命题，只改变内部的参照点。</p>
+<small>$1 e　$2 p → p　时点 → 命题</small>
+<a class="example" href="read.html?text=supoti%20tiseso%20na%20wi%20bebe&amp;fragment=1"><code>supoti tiseso na wi bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@at</code><a href="lex.html?pattern=tiseso">套用范式 →</a></div></section>
+<section id="op-lase" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lase#w-lase">lase</a>　发话时间 S</h3><code>e</code></div>
+<p>指发话时间 S，可用作时移计算的起点。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=lase&amp;fragment=1"><code>lase</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@origin</code><a href="lex.html?pattern=lase">套用范式 →</a></div></section>
+<section id="op-tose" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tose#w-tose">tose</a>　局部参照时间 T</h3><code>e</code></div>
+<p>指当前参照时间 T。受外层时间算子影响。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=tose&amp;fragment=1"><code>tose</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@refTime</code><a href="lex.html?pattern=tose">套用范式 →</a></div></section>
+<section id="op-dasuse" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dasuse#w-dasuse">dasuse</a>　过去每一刻</h3><code>p&gt;p</code></div>
+<p>过去的每一个相关时刻都要成立，一个反例即可推翻。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20dasuse&amp;fragment=1"><code>na wi tupo togi ni dasuse</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@alwaysPast</code><a href="lex.html?pattern=dasuse">套用范式 →</a></div></section>
+<section id="op-dakese" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dakese#w-dakese">dakese</a>　未来每一刻</h3><code>p&gt;p</code></div>
+<p>未来的每一个相关时刻都要成立，强于 kese。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20dakese&amp;fragment=1"><code>na wi tupo togi ni dakese</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@alwaysFuture</code><a href="lex.html?pattern=dakese">套用范式 →</a></div></section>
+<section id="op-tosuse" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tosuse#w-tosuse">tosuse</a>　不久前</h3><code>p&gt;p</code></div>
+<p>取近过去的某时，近的范围由语境限定。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20tosuse&amp;fragment=1"><code>na wi tupo togi ni tosuse</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@recent</code><a href="lex.html?pattern=tosuse">套用范式 →</a></div></section>
+<section id="op-tokese" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tokese#w-tokese">tokese</a>　不久后</h3><code>p&gt;p</code></div>
+<p>取近将来的某时，适合表达不久之后。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20tokese&amp;fragment=1"><code>na wi tupo togi ni tokese</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@soon</code><a href="lex.html?pattern=tokese">套用范式 →</a></div></section>
+<section id="op-pesuse" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pesuse#w-pesuse">pesuse</a>　很久以前</h3><code>p&gt;p</code></div>
+<p>取远过去的某时，不指定具体日期。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20pesuse&amp;fragment=1"><code>na wi tupo togi ni pesuse</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@remotePast</code><a href="lex.html?pattern=pesuse">套用范式 →</a></div></section>
+<section id="op-pekese" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pekese#w-pekese">pekese</a>　很久以后</h3><code>p&gt;p</code></div>
+<p>取远将来的某时，不指定具体日期。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20pekese&amp;fragment=1"><code>na wi tupo togi ni pekese</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@remoteFuture</code><a href="lex.html?pattern=pekese">套用范式 →</a></div></section>
+<section id="op-supose" class="op">
+<div class="row spread"><h3><a href="lex.html?word=supose#w-supose">supose</a>　昨天某时成立</h3><code>p&gt;p</code></div>
+<p>在参照日前一天的某时成立，不要求整日持续。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20supose&amp;fragment=1"><code>na wi tupo togi ni supose</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@yesterday</code><a href="lex.html?pattern=supose">套用范式 →</a></div></section>
+<section id="op-topose" class="op">
+<div class="row spread"><h3><a href="lex.html?word=topose#w-topose">topose</a>　今天某时成立</h3><code>p&gt;p</code></div>
+<p>在参照日内的某时成立，不要求就是参照时刻。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20topose&amp;fragment=1"><code>na wi tupo togi ni topose</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@today</code><a href="lex.html?pattern=topose">套用范式 →</a></div></section>
+<section id="op-kepose" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kepose#w-kepose">kepose</a>　明天某时成立</h3><code>p&gt;p</code></div>
+<p>在参照日后一天的某时成立。强调明天这个日期，经过整整一天则可用 keduse 指定时移。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20kepose&amp;fragment=1"><code>na wi tupo togi ni kepose</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@tomorrow</code><a href="lex.html?pattern=kepose">套用范式 →</a></div></section>
+<section id="op-suduse" class="op">
+<div class="row spread"><h3><a href="lex.html?word=suduse#w-suduse">suduse</a>　回推所给时长</h3><code>e&gt;p&gt;p</code></div>
+<p>先给时长，再把命题移到参照点之前相应距离处。</p>
+<small>$1 e　$2 p → p　时长 → 命题</small>
+<a class="example" href="read.html?text=na%20dumu%20podabo%20ni%20suduse%20na%20wi%20wopi&amp;fragment=1"><code>na dumu podabo ni suduse na wi wopi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ago</code><a href="lex.html?pattern=suduse">套用范式 →</a></div></section>
+<section id="op-keduse" class="op">
+<div class="row spread"><h3><a href="lex.html?word=keduse#w-keduse">keduse</a>　向后推移所给时长</h3><code>e&gt;p&gt;p</code></div>
+<p>先给时长，再把命题移到参照点之后相应距离处。</p>
+<small>$1 e　$2 p → p　时长 → 命题</small>
+<a class="example" href="read.html?text=na%20dupa%20setabo%20ni%20keduse%20na%20wi%20bebe&amp;fragment=1"><code>na dupa setabo ni keduse na wi bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@hence</code><a href="lex.html?pattern=keduse">套用范式 →</a></div></section>
+<section id="op-sefoti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sefoti#w-sefoti">sefoti</a>　区间中至少一刻</h3><code>e&gt;p&gt;p</code></div>
+<p>给区间和命题，只需其中至少一个时刻成立。</p>
+<small>$1 e　$2 p → p　区间 → 命题</small>
+<a class="example" href="read.html?text=na%20lase%20sepo%20ni%20sefoti%20na%20wi%20geyo&amp;fragment=1"><code>na lase sepo ni sefoti na wi geyo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@during</code><a href="lex.html?pattern=sefoti">套用范式 →</a></div></section>
+<section id="op-sefoda" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sefoda#w-sefoda">sefoda</a>　贯穿给定区间</h3><code>e&gt;p&gt;p</code></div>
+<p>给区间和命题，要求其中每一时刻成立。</p>
+<small>$1 e　$2 p → p　区间 → 命题</small>
+<a class="example" href="read.html?text=na%20supoti%20sesali%20kepoti%20ni%20sefoda%20na%20wi%20bebe&amp;fragment=1"><code>na supoti sesali kepoti ni sefoda na wi bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@throughout</code><a href="lex.html?pattern=sefoda">套用范式 →</a></div></section>
+<section id="op-boli" class="op">
+<div class="row spread"><h3><a href="lex.html?word=boli#w-boli">boli</a>　甲维持到乙</h3><code>p&gt;p&gt;p</code></div>
+<p>第一命题持续到第二命题所示的界点，次序决定哪项是终点。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20bose%20yu%20ni%20boli%20posase&amp;fragment=1"><code>na wi bose yu ni boli posase</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@until</code><a href="lex.html?pattern=boli">套用范式 →</a></div></section>
+<section id="op-sabo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sabo#w-sabo">sabo</a>　自乙起甲一直维持</h3><code>p&gt;p&gt;p</code></div>
+<p>第二命题给出起始界点，第一命题从那时持续到参照点。</p>
+<small>$1 p　$2 p → p</small>
+<a class="example" href="read.html?text=posase%20sabo%20wolo&amp;fragment=1"><code>posase sabo wolo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@since</code><a href="lex.html?pattern=sabo">套用范式 →</a></div></section>
+<h2 id="s11">体与阶段</h2><section id="op-pidade" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pidade#w-pidade">pidade</a>　整体看一次事件</h3><code>p&gt;p</code></div>
+<p>把一次事件从整体看，时间在过去还是未来由外层指定。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20pidade&amp;fragment=1"><code>na wi tupo togi ni pidade</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@perfective</code><a href="lex.html?pattern=pidade">套用范式 →</a></div></section>
+<section id="op-pudapi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pudapi#w-pudapi">pudapi</a>　从事件内部看</h3><code>p&gt;p</code></div>
+<p>从事件内部观察，不单独断言其终点已到达。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20pudapi&amp;fragment=1"><code>na wi tupo togi ni pudapi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@imperfective</code><a href="lex.html?pattern=pudapi">套用范式 →</a></div></section>
+<section id="op-pifo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pifo#w-pifo">pifo</a>　正在进行</h3><code>p&gt;p</code></div>
+<p>参照点落在进程之中，不能推出事件最终完成。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20pifo&amp;fragment=1"><code>na wi tupo togi ni pifo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@progressive</code><a href="lex.html?pattern=pifo">套用范式 →</a></div></section>
+<section id="op-guse" class="op">
+<div class="row spread"><h3><a href="lex.html?word=guse#w-guse">guse</a>　到参照点已有完成记录</h3><code>p&gt;p</code></div>
+<p>到参照点已有一次完成记录，结果状态是否持续另说。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20guse&amp;fragment=1"><code>na wi tupo togi ni guse</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@perfect</code><a href="lex.html?pattern=guse">套用范式 →</a></div></section>
+<section id="op-subopi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=subopi#w-subopi">subopi</a>　有过相应经历</h3><code>p&gt;p</code></div>
+<p>要求先前有相关经历，不要求当前仍在进行。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20subopi&amp;fragment=1"><code>na wi tupo togi ni subopi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@experiential</code><a href="lex.html?pattern=subopi">套用范式 →</a></div></section>
+<section id="op-gukepi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gukepi#w-gukepi">gukepi</a>　先前事件的结果仍在</h3><code>p&gt;p</code></div>
+<p>较早事件造成的结果一直保留到参照点。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20gukepi&amp;fragment=1"><code>na wi tupo togi ni gukepi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@resultative</code><a href="lex.html?pattern=gukepi">套用范式 →</a></div></section>
+<section id="op-mase" class="op">
+<div class="row spread"><h3><a href="lex.html?word=mase#w-mase">mase</a>　惯常如此</h3><code>p&gt;p</code></div>
+<p>陈述有规律的倾向，不要求每一次场合都发生。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20mase&amp;fragment=1"><code>na wi tupo togi ni mase</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@habitual</code><a href="lex.html?pattern=mase">套用范式 →</a></div></section>
+<section id="op-bifi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bifi#w-bifi">bifi</a>　多次反复发生</h3><code>p&gt;p</code></div>
+<p>强调同类事件重复发生，区别于一个实例持续较久。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20bifi&amp;fragment=1"><code>na wi tupo togi ni bifi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@iterative</code><a href="lex.html?pattern=bifi">套用范式 →</a></div></section>
+<section id="op-kepi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kepi#w-kepi">kepi</a>　即将发生</h3><code>p&gt;p</code></div>
+<p>参照点靠近预期开始处，尚不能据此推出已经发生。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20kepi&amp;fragment=1"><code>na wi tupo togi ni kepi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@prospective</code><a href="lex.html?pattern=kepi">套用范式 →</a></div></section>
+<section id="op-sapi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sapi#w-sapi">sapi</a>　进入该状态或活动</h3><code>p&gt;p</code></div>
+<p>标出由未发生到开始发生的边界。只关心起点，结束时刻另行给出。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20bebe%20ni%20sapi&amp;fragment=1"><code>na wi bebe ni sapi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@onset</code><a href="lex.html?pattern=sapi">套用范式 →</a></div></section>
+<section id="op-bopi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bopi#w-bopi">bopi</a>　继续维持</h3><code>p&gt;p</code></div>
+<p>先前已在进行，当前沿着同一进程延续。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20bopi&amp;fragment=1"><code>na wi tupo togi ni bopi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@continue</code><a href="lex.html?pattern=bopi">套用范式 →</a></div></section>
+<section id="op-lipi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lipi#w-lipi">lipi</a>　停止维持</h3><code>p&gt;p</code></div>
+<p>过程在此停止，未必达到预定目标。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20lipi&amp;fragment=1"><code>na wi tupo togi ni lipi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@cease</code><a href="lex.html?pattern=lipi">套用范式 →</a></div></section>
+<section id="op-pigu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pigu#w-pigu">pigu</a>　做到终点</h3><code>p&gt;p</code></div>
+<p>强调过程达到了完成条件，强于单纯停止。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20pigu&amp;fragment=1"><code>na wi tupo togi ni pigu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@complete</code><a href="lex.html?pattern=pigu">套用范式 →</a></div></section>
+<section id="op-bibo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bibo#w-bibo">bibo</a>　停过又继续</h3><code>p&gt;p</code></div>
+<p>先前做过，中断后在参照点重启。若过程从未中断，则用 bopi。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20bibo&amp;fragment=1"><code>na wi tupo togi ni bibo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@resume</code><a href="lex.html?pattern=bibo">套用范式 →</a></div></section>
+<section id="op-bomesu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bomesu#w-bomesu">bomesu</a>　以前如此，仍如此</h3><code>p&gt;p</code></div>
+<p>先前成立，参照点仍成立。可与表示阶段结束的 pubo 对读。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20bomesu&amp;fragment=1"><code>na wi tupo togi ni bomesu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@still</code><a href="lex.html?pattern=bomesu">套用范式 →</a></div></section>
+<section id="op-puguto" class="op">
+<div class="row spread"><h3><a href="lex.html?word=puguto#w-puguto">puguto</a>　预期发生，至今尚未</h3><code>p&gt;p</code></div>
+<p>先前未成立，参照点也未成立，带有预期。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20puguto&amp;fragment=1"><code>na wi tupo togi ni puguto</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@notYet</code><a href="lex.html?pattern=puguto">套用范式 →</a></div></section>
+<section id="op-lisu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lisu#w-lisu">lisu</a>　预期发生，现已如此</h3><code>p&gt;p</code></div>
+<p>先前未成立，参照点已成立。强调越过了预期的变化界点。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20lisu&amp;fragment=1"><code>na wi tupo togi ni lisu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@already</code><a href="lex.html?pattern=lisu">套用范式 →</a></div></section>
+<section id="op-pubo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pubo#w-pubo">pubo</a>　以前如此，现在已非如此</h3><code>p&gt;p</code></div>
+<p>先前成立，参照点已不成立。若从来没有成立过，改用 puguto。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20pubo&amp;fragment=1"><code>na wi tupo togi ni pubo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@noLonger</code><a href="lex.html?pattern=pubo">套用范式 →</a></div></section>
+<section id="op-bisadi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bisadi#w-bisadi">bisadi</a>　先前发生过，又一次发生</h3><code>p&gt;p</code></div>
+<p>本次以外还预设至少一次更早的同类事件。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20bisadi&amp;fragment=1"><code>na wi tupo togi ni bisadi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@again</code><a href="lex.html?pattern=bisadi">套用范式 →</a></div></section>
+<section id="op-togu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=togu#w-togu">togu</a>　接近成真却未成真</h3><code>p&gt;p</code></div>
+<p>接近实现但本次未实现，不能从接近推出完成。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20togu&amp;fragment=1"><code>na wi tupo togi ni togu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@almost</code><a href="lex.html?pattern=togu">套用范式 →</a></div></section>
+<section id="op-tafise" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tafise#w-tafise">tafise</a>　成立场合占比高</h3><code>p&gt;p</code></div>
+<p>在相关场合中占比较高，阈值由语境给出。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20tafise&amp;fragment=1"><code>na wi tupo togi ni tafise</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@often</code><a href="lex.html?pattern=tafise">套用范式 →</a></div></section>
+<section id="op-lofise" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lofise#w-lofise">lofise</a>　成立场合占比低</h3><code>p&gt;p</code></div>
+<p>在相关场合中占比较低但非零，与从不区分。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20lofise&amp;fragment=1"><code>na wi tupo togi ni lofise</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@rarely</code><a href="lex.html?pattern=lofise">套用范式 →</a></div></section>
+<section id="op-fidupa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fidupa#w-fidupa">fidupa</a>　满足命题的相关场合占比</h3><code>p&gt;e</code></div>
+<p>输入命题，得到成立场合的比例，可与其他数值作比较。</p>
+<small>$1 p → e</small>
+<a class="example" href="read.html?text=na%20wi%20wopi%20ni%20fidupa&amp;fragment=1"><code>na wi wopi ni fidupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@occasionRate</code><a href="lex.html?pattern=fidupa">套用范式 →</a></div></section>
+<h2 id="s12">情态与证据</h2><section id="op-fupi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fupi#w-fupi">fupi</a>　存在可行情况</h3><code>p&gt;p</code></div>
+<p>至少有一个相关可能情境使内容成立。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20fupi&amp;fragment=1"><code>na wi tupo togi ni fupi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@possible</code><a href="lex.html?pattern=fupi">套用范式 →</a></div></section>
+<section id="op-koti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=koti#w-koti">koti</a>　所有可行情况中都成立</h3><code>p&gt;p</code></div>
+<p>所有相关可能情境都使内容成立。对前缀否定和对内部命题否定会得到不同的范围。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20koti&amp;fragment=1"><code>na wi tupo togi ni koti</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@necessary</code><a href="lex.html?pattern=koti">套用范式 →</a></div></section>
+<section id="op-kosafu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kosafu#w-kosafu">kosafu</a>　依据第一项，有可能</h3><code>e&gt;p&gt;p</code></div>
+<p>第一项给依据，第二项在该依据允许的至少一种情境中成立。</p>
+<small>$1 e　$2 p → p　情态依据 → 命题</small>
+<a class="example" href="read.html?text=na%20togi%20hipiko%20ni%20kosafu%20posase&amp;fragment=1"><code>na togi hipiko ni kosafu posase</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@mayOn</code><a href="lex.html?pattern=kosafu">套用范式 →</a></div></section>
+<section id="op-kosako" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kosako#w-kosako">kosako</a>　依据第一项，有必要</h3><code>e&gt;p&gt;p</code></div>
+<p>第一项给依据，第二项须在其允许的全部情境中成立。</p>
+<small>$1 e　$2 p → p　情态依据 → 命题</small>
+<a class="example" href="read.html?text=na%20na%20wi%20gale%20towa%20ni%20mapiko%20ni%20kosako%20na%20wi%20bebe&amp;fragment=1"><code>na na wi gale towa ni mapiko ni kosako na wi bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@mustOn</code><a href="lex.html?pattern=kosako">套用范式 →</a></div></section>
+<section id="op-hipiko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hipiko#w-hipiko">hipiko</a>　以某人的知识为依据</h3><code>e&gt;e</code></div>
+<p>把主体的知识转成依据，再交给 kosafu 或 kosako。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20hipiko&amp;fragment=1"><code>togi hipiko</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@knowledgeOf</code><a href="lex.html?pattern=hipiko">套用范式 →</a></div></section>
+<section id="op-mapiko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=mapiko#w-mapiko">mapiko</a>　以达成命题为目标选择依据</h3><code>p&gt;e</code></div>
+<p>把目标命题转成依据，适合讨论为达到目标必须怎样做。</p>
+<small>$1 p → e</small>
+<a class="example" href="read.html?text=na%20wi%20gale%20towa%20ni%20mapiko&amp;fragment=1"><code>na wi gale towa ni mapiko</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@goalBase</code><a href="lex.html?pattern=mapiko">套用范式 →</a></div></section>
+<section id="op-hifofu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hifofu#w-hifofu">hifofu</a>　据所知尚有可能</h3><code>p&gt;p</code></div>
+<p>已有信息不能排除所给命题。适合提出一种与已知事实相容的解释。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20hifofu&amp;fragment=1"><code>na wi tupo togi ni hifofu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@epistemic</code><a href="lex.html?pattern=hifofu">套用范式 →</a></div></section>
+<section id="op-hifoko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hifoko#w-hifoko">hifoko</a>　据所知可以确定</h3><code>p&gt;p</code></div>
+<p>按已有信息所给命题必定成立。信息变化以后须重新判断结论。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20hifoko&amp;fragment=1"><code>na wi tupo togi ni hifoko</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@certain</code><a href="lex.html?pattern=hifoko">套用范式 →</a></div></section>
+<section id="op-tafupa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tafupa#w-tafupa">tafupa</a>　有较高可能</h3><code>p&gt;p</code></div>
+<p>相关情境中概率超过语境阈值，仍可能为假。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20tafupa&amp;fragment=1"><code>na wi tupo togi ni tafupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@probable</code><a href="lex.html?pattern=tafupa">套用范式 →</a></div></section>
+<section id="op-kobapi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kobapi#w-kobapi">kobapi</a>　规范要求</h3><code>p&gt;p</code></div>
+<p>规范要求实现命题。实际是否履行另行陈述。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20kobapi&amp;fragment=1"><code>na wi tupo togi ni kobapi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@oblige</code><a href="lex.html?pattern=kobapi">套用范式 →</a></div></section>
+<section id="op-kofe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kofe#w-kofe">kofe</a>　规范容许</h3><code>p&gt;p</code></div>
+<p>规范许可实现命题，未必同时许可不做。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20kofe&amp;fragment=1"><code>na wi tupo togi ni kofe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@permit</code><a href="lex.html?pattern=kofe">套用范式 →</a></div></section>
+<section id="op-kopu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kopu#w-kopu">kopu</a>　规范排除</h3><code>p&gt;p</code></div>
+<p>规范排除实现命题，可与对反面负有义务对照。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20gale%20towa%20ni%20kopu&amp;fragment=1"><code>na wi gale towa ni kopu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@forbid</code><a href="lex.html?pattern=kopu">套用范式 →</a></div></section>
+<section id="op-makoko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=makoko#w-makoko">makoko</a>　按标准建议如此</h3><code>p&gt;p</code></div>
+<p>给出建议，强度低于明示义务。和请求行为 bayu 不同，建议的内容在这里仍是命题。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20makoko&amp;fragment=1"><code>na wi tupo togi ni makoko</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@recommend</code><a href="lex.html?pattern=makoko">套用范式 →</a></div></section>
+<section id="op-wafu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=wafu#w-wafu">wafu</a>　客观条件容许</h3><code>p&gt;p</code></div>
+<p>在现实条件允许的一种发展中可以实现。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20wafu&amp;fragment=1"><code>na wi tupo togi ni wafu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@circumstantial</code><a href="lex.html?pattern=wafu">套用范式 →</a></div></section>
+<section id="op-wako" class="op">
+<div class="row spread"><h3><a href="lex.html?word=wako#w-wako">wako</a>　受客观条件所迫</h3><code>p&gt;p</code></div>
+<p>现有条件下各种发展都无法避开。依据来自现实条件，和规范上的必须分开。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20wako&amp;fragment=1"><code>na wi tupo togi ni wako</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@unavoidable</code><a href="lex.html?pattern=wako">套用范式 →</a></div></section>
+<section id="op-hefe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hefe#w-hefe">hefe</a>　做与不做都许可</h3><code>p&gt;p</code></div>
+<p>做与不做都获准，比仅许可做更强。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20hefe&amp;fragment=1"><code>na wi tupo togi ni hefe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@optional</code><a href="lex.html?pattern=hefe">套用范式 →</a></div></section>
+<section id="op-kiko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kiko#w-kiko">kiko</a>　标明信息来源</h3><code>e&gt;p&gt;p</code></div>
+<p>先给证据来源，再给据此提出的命题。来源本身不保证内容真实。</p>
+<small>$1 e　$2 p → p　来源 → 命题</small>
+<a class="example" href="read.html?text=togi%20kiko%20posase&amp;fragment=1"><code>togi kiko posase</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@evidenceFrom</code><a href="lex.html?pattern=kiko">套用范式 →</a></div></section>
+<section id="op-kohula" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kohula#w-kohula">kohula</a>　据他人所言</h3><code>p&gt;p</code></div>
+<p>指出信息来自转述，不在这里指明说者。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20kohula&amp;fragment=1"><code>na wi tupo togi ni kohula</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@reported</code><a href="lex.html?pattern=kohula">套用范式 →</a></div></section>
+<section id="op-kohifu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kohifu#w-kohifu">kohifu</a>　依线索推得</h3><code>p&gt;p</code></div>
+<p>说明内容由迹象推得，保留推断与观察的区别。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20kohifu&amp;fragment=1"><code>na wi tupo togi ni kohifu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@inferred</code><a href="lex.html?pattern=kohifu">套用范式 →</a></div></section>
+<section id="op-komapo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=komapo#w-komapo">komapo</a>　据亲历所见</h3><code>p&gt;p</code></div>
+<p>标出直接观察这一证据来源，不改变被观察命题的参数。</p>
+<small>$1 p → p</small>
+<a class="example" href="read.html?text=na%20wi%20tupo%20togi%20ni%20komapo&amp;fragment=1"><code>na wi tupo togi ni komapo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@witnessed</code><a href="lex.html?pattern=komapo">套用范式 →</a></div></section>
+<h2 id="s13">数字与数制</h2><section id="op-duge" class="op">
+<div class="row spread"><h3><a href="lex.html?word=duge#w-duge">duge</a>　零</h3><code>e</code></div>
+<p>独用表示 0。接在 dulufi 的右位时追加数字 0；作中心时可数出恰有 0 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=duge&amp;fragment=1"><code>duge</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d0</code><a href="lex.html?pattern=duge">套用范式 →</a></div></section>
+<section id="op-duti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=duti#w-duti">duti</a>　一</h3><code>e</code></div>
+<p>独用表示 1。接在 dulufi 的右位时追加数字 1；作中心时可数出恰有 1 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=duti&amp;fragment=1"><code>duti</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d1</code><a href="lex.html?pattern=duti">套用范式 →</a></div></section>
+<section id="op-dupa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dupa#w-dupa">dupa</a>　二</h3><code>e</code></div>
+<p>独用表示 2。接在 dulufi 的右位时追加数字 2；作中心时可数出恰有 2 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=dupa&amp;fragment=1"><code>dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d2</code><a href="lex.html?pattern=dupa">套用范式 →</a></div></section>
+<section id="op-dumu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dumu#w-dumu">dumu</a>　三</h3><code>e</code></div>
+<p>独用表示 3。接在 dulufi 的右位时追加数字 3；作中心时可数出恰有 3 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=dumu&amp;fragment=1"><code>dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d3</code><a href="lex.html?pattern=dumu">套用范式 →</a></div></section>
+<section id="op-dufo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dufo#w-dufo">dufo</a>　四</h3><code>e</code></div>
+<p>独用表示 4。接在 dulufi 的右位时追加数字 4；作中心时可数出恰有 4 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=dufo&amp;fragment=1"><code>dufo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d4</code><a href="lex.html?pattern=dufo">套用范式 →</a></div></section>
+<section id="op-dudo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dudo#w-dudo">dudo</a>　五</h3><code>e</code></div>
+<p>独用表示 5。接在 dulufi 的右位时追加数字 5；作中心时可数出恰有 5 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=dudo&amp;fragment=1"><code>dudo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d5</code><a href="lex.html?pattern=dudo">套用范式 →</a></div></section>
+<section id="op-duhe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=duhe#w-duhe">duhe</a>　六</h3><code>e</code></div>
+<p>独用表示 6。接在 dulufi 的右位时追加数字 6；作中心时可数出恰有 6 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=duhe&amp;fragment=1"><code>duhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d6</code><a href="lex.html?pattern=duhe">套用范式 →</a></div></section>
+<section id="op-duku" class="op">
+<div class="row spread"><h3><a href="lex.html?word=duku#w-duku">duku</a>　七</h3><code>e</code></div>
+<p>独用表示 7。接在 dulufi 的右位时追加数字 7；作中心时可数出恰有 7 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=duku&amp;fragment=1"><code>duku</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d7</code><a href="lex.html?pattern=duku">套用范式 →</a></div></section>
+<section id="op-dusa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dusa#w-dusa">dusa</a>　八</h3><code>e</code></div>
+<p>独用表示 8。接在 dulufi 的右位时追加数字 8；作中心时可数出恰有 8 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=dusa&amp;fragment=1"><code>dusa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d8</code><a href="lex.html?pattern=dusa">套用范式 →</a></div></section>
+<section id="op-dubi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dubi#w-dubi">dubi</a>　九</h3><code>e</code></div>
+<p>独用表示 9。接在 dulufi 的右位时追加数字 9；作中心时可数出恰有 9 个同时满足限制和主述的对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=dubi&amp;fragment=1"><code>dubi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@d9</code><a href="lex.html?pattern=dubi">套用范式 →</a></div></section>
+<section id="op-dulufi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dulufi#w-dulufi">dulufi</a>　按序拼接数字串</h3><code>e&gt;e&gt;e</code></div>
+<p>按书写顺序拼接数字。要保留 05 的零，先把零和五成组，再接入更大的数词。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dumu%20dulufi%20duge&amp;fragment=1"><code>dumu dulufi duge</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@concat</code><a href="lex.html?pattern=dulufi">套用范式 →</a></div></section>
+<section id="op-tutidu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tutidu#w-tutidu">tutidu</a>　两项分别为整数与小数部分</h3><code>e&gt;e&gt;e</code></div>
+<p>第一项给整数部分，第二项逐位读作小数部分。保留右边的前导零。</p>
+<small>$1 e　$2 e → e　整数部分 → 小数部分</small>
+<a class="example" href="read.html?text=dumu%20tutidu%20dudo&amp;fragment=1"><code>dumu tutidu dudo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@decimal</code><a href="lex.html?pattern=tutidu">套用范式 →</a></div></section>
+<section id="op-taki" class="op">
+<div class="row spread"><h3><a href="lex.html?word=taki#w-taki">taki</a>　十</h3><code>e</code></div>
+<p>数值为 10，乘一个数可将十进位向左推进一位。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=taki&amp;fragment=1"><code>taki</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ten</code><a href="lex.html?pattern=taki">套用范式 →</a></div></section>
+<section id="op-tapaku" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tapaku#w-tapaku">tapaku</a>　百</h3><code>e</code></div>
+<p>数值为 100，可用来构造整百或百分比。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=tapaku&amp;fragment=1"><code>tapaku</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@hundred</code><a href="lex.html?pattern=tapaku">套用范式 →</a></div></section>
+<section id="op-tamuku" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tamuku#w-tamuku">tamuku</a>　千</h3><code>e</code></div>
+<p>数值为 1000，与系数用 hegu 相乘。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=tamuku&amp;fragment=1"><code>tamuku</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@thousand</code><a href="lex.html?pattern=tamuku">套用范式 →</a></div></section>
+<section id="op-taheku" class="op">
+<div class="row spread"><h3><a href="lex.html?word=taheku#w-taheku">taheku</a>　百万</h3><code>e</code></div>
+<p>数值为 1000000，即一千个一千。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=taheku&amp;fragment=1"><code>taheku</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@million</code><a href="lex.html?pattern=taheku">套用范式 →</a></div></section>
+<section id="op-fidu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fidu#w-fidu">fidu</a>　把数转为次序</h3><code>e&gt;e</code></div>
+<p>输入基数，输出按该数定位的次序项。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20fidu&amp;fragment=1"><code>dumu fidu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ordinal</code><a href="lex.html?pattern=fidu">套用范式 →</a></div></section>
+<section id="op-padu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=padu#w-padu">padu</a>　每一百份中所占份数</h3><code>e&gt;e</code></div>
+<p>把输入除以一百。二十五后接 padu 表示四分之一。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20padu&amp;fragment=1"><code>dumu padu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@percent</code><a href="lex.html?pattern=padu">套用范式 →</a></div></section>
+<h2 id="s14">算术与比较</h2><section id="op-heta" class="op">
+<div class="row spread"><h3><a href="lex.html?word=heta#w-heta">heta</a>　加</h3><code>e&gt;e&gt;e</code></div>
+<p>从左到右把各项相加，允许连续输入多项。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20heta%20dumu&amp;fragment=1"><code>dupa heta dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@add</code><a href="lex.html?pattern=heta">套用范式 →</a></div></section>
+<section id="op-palo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=palo#w-palo">palo</a>　减</h3><code>e&gt;e&gt;e</code></div>
+<p>从第一项中扣除第二项，交换次序通常会改变符号。</p>
+<small>$1 e　$2 e → e　被减数 → 减数</small>
+<a class="example" href="read.html?text=dupa%20palo%20dumu&amp;fragment=1"><code>dupa palo dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@sub</code><a href="lex.html?pattern=palo">套用范式 →</a></div></section>
+<section id="op-hegu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hegu#w-hegu">hegu</a>　乘</h3><code>e&gt;e&gt;e</code></div>
+<p>连乘各项。用 na 和 ni 显式指定与加法的组合顺序。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20hegu%20dumu&amp;fragment=1"><code>dupa hegu dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@mul</code><a href="lex.html?pattern=hegu">套用范式 →</a></div></section>
+<section id="op-mepa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=mepa#w-mepa">mepa</a>　除</h3><code>e&gt;e&gt;e</code></div>
+<p>分子在前，分母在后，分母不能为零。</p>
+<small>$1 e　$2 e → e　分子 → 分母</small>
+<a class="example" href="read.html?text=dupa%20mepa%20dumu&amp;fragment=1"><code>dupa mepa dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@div</code><a href="lex.html?pattern=mepa">套用范式 →</a></div></section>
+<section id="op-duguku" class="op">
+<div class="row spread"><h3><a href="lex.html?word=duguku#w-duguku">duguku</a>　幂</h3><code>e&gt;e&gt;e</code></div>
+<p>底数在前，指数在后。连续乘方需标明分组。</p>
+<small>$1 e　$2 e → e　底数 → 指数</small>
+<a class="example" href="read.html?text=dupa%20duguku%20dumu&amp;fragment=1"><code>dupa duguku dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@pow</code><a href="lex.html?pattern=duguku">套用范式 →</a></div></section>
+<section id="op-sodu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sodu#w-sodu">sodu</a>　取相反数</h3><code>e&gt;e</code></div>
+<p>一项运算，结果与输入相加为零。减去一个数相当于加上它的相反数。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20sodu&amp;fragment=1"><code>dumu sodu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@neg</code><a href="lex.html?pattern=sodu">套用范式 →</a></div></section>
+<section id="op-sopa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sopa#w-sopa">sopa</a>　取倒数</h3><code>e&gt;e</code></div>
+<p>取一除以输入的值，输入不可为零。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20sopa&amp;fragment=1"><code>dumu sopa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@recip</code><a href="lex.html?pattern=sopa">套用范式 →</a></div></section>
+<section id="op-pafisa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pafisa#w-pafisa">pafisa</a>　平方根</h3><code>e&gt;e</code></div>
+<p>取非负实主平方根。解平方方程时另考虑负根。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20pafisa&amp;fragment=1"><code>dumu pafisa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@sqrt</code><a href="lex.html?pattern=pafisa">套用范式 →</a></div></section>
+<section id="op-kusa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kusa#w-kusa">kusa</a>　n 次根</h3><code>e&gt;e&gt;e</code></div>
+<p>次数在前，被开方数在后。偶次实根要求被开方数非负。</p>
+<small>$1 e　$2 e → e　根指数 → 被开方数</small>
+<a class="example" href="read.html?text=dupa%20kusa%20dumu&amp;fragment=1"><code>dupa kusa dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@root</code><a href="lex.html?pattern=kusa">套用范式 →</a></div></section>
+<section id="op-dufe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dufe#w-dufe">dufe</a>　绝对值</h3><code>e&gt;e</code></div>
+<p>给出实数到零的距离，结果非负。输入相反数不会改变结果。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20dufe&amp;fragment=1"><code>dumu dufe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@abs</code><a href="lex.html?pattern=dufe">套用范式 →</a></div></section>
+<section id="op-figu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=figu#w-figu">figu</a>　阶乘</h3><code>e&gt;e</code></div>
+<p>对非负整数取阶乘，零的阶乘为一。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20figu&amp;fragment=1"><code>dumu figu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@factorial</code><a href="lex.html?pattern=figu">套用范式 →</a></div></section>
+<section id="op-loda" class="op">
+<div class="row spread"><h3><a href="lex.html?word=loda#w-loda">loda</a>　向下取整</h3><code>e&gt;e</code></div>
+<p>返回不超过输入的最大整数，负数也向下取。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20loda&amp;fragment=1"><code>dumu loda</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@floor</code><a href="lex.html?pattern=loda">套用范式 →</a></div></section>
+<section id="op-tada" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tada#w-tada">tada</a>　向上取整</h3><code>e&gt;e</code></div>
+<p>返回不小于输入的最小整数，负数也向上取。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20tada&amp;fragment=1"><code>dumu tada</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ceil</code><a href="lex.html?pattern=tada">套用范式 →</a></div></section>
+<section id="op-dugu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dugu#w-dugu">dugu</a>　模</h3><code>e&gt;e&gt;e</code></div>
+<p>按第二项作模数取非负余数，模数不可为零。</p>
+<small>$1 e　$2 e → e　被除数 → 模数</small>
+<a class="example" href="read.html?text=dupa%20dugu%20dumu&amp;fragment=1"><code>dupa dugu dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@mod</code><a href="lex.html?pattern=dugu">套用范式 →</a></div></section>
+<section id="op-duludu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=duludu#w-duludu">duludu</a>　比</h3><code>e&gt;e&gt;e</code></div>
+<p>按第一项比第二项书写，保留两量顺序。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20duludu%20dumu&amp;fragment=1"><code>dupa duludu dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ratio</code><a href="lex.html?pattern=duludu">套用范式 →</a></div></section>
+<section id="op-solo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=solo#w-solo">solo</a>　较小值</h3><code>e&gt;e&gt;e</code></div>
+<p>从两个可比较值中取较小者。两值相同则返回共同的值，可继续参与运算。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20solo%20dumu&amp;fragment=1"><code>dupa solo dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@min</code><a href="lex.html?pattern=solo">套用范式 →</a></div></section>
+<section id="op-kitamo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kitamo#w-kitamo">kitamo</a>　较大值</h3><code>e&gt;e&gt;e</code></div>
+<p>从两个可比较值中取较大者。两值相同则返回共同的值，与 solo 对读。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20kitamo%20dumu&amp;fragment=1"><code>dupa kitamo dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@max</code><a href="lex.html?pattern=kitamo">套用范式 →</a></div></section>
+<section id="op-tahepa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tahepa#w-tahepa">tahepa</a>　最大公因数</h3><code>e&gt;e&gt;e</code></div>
+<p>对两个整数取共同正因数中最大者。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20tahepa%20dumu&amp;fragment=1"><code>dupa tahepa dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@gcd</code><a href="lex.html?pattern=tahepa">套用范式 →</a></div></section>
+<section id="op-lohegu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lohegu#w-lohegu">lohegu</a>　最小公倍数</h3><code>e&gt;e&gt;e</code></div>
+<p>对两个整数取共同倍数的最小正值，零参与时结果为零。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20lohegu%20dumu&amp;fragment=1"><code>dupa lohegu dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@lcm</code><a href="lex.html?pattern=lohegu">套用范式 →</a></div></section>
+<section id="op-duheso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=duheso#w-duheso">duheso</a>　组合数</h3><code>e&gt;e&gt;e</code></div>
+<p>从 n 个对象选出 k 个，不考虑排列次序。</p>
+<small>$1 e　$2 e → e　总数 n → 选取数 k</small>
+<a class="example" href="read.html?text=dudo%20duheso%20dupa&amp;fragment=1"><code>dudo duheso dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@choose</code><a href="lex.html?pattern=duheso">套用范式 →</a></div></section>
+<section id="op-pume" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pume#w-pume">pume</a>　每两个位置的值都不同</h3><code>e&gt;e&gt;p</code></div>
+<p>多项时逐对检查不等，首尾相等也不通过。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=dupa%20pume%20dumu&amp;fragment=1"><code>dupa pume dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@neq</code><a href="lex.html?pattern=pume">套用范式 →</a></div></section>
+<section id="op-dulo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dulo#w-dulo">dulo</a>　前小后大</h3><code>e&gt;e&gt;p</code></div>
+<p>左项须严格小于右项，允许与弱不等号连成链。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=dupa%20dulo%20dumu&amp;fragment=1"><code>dupa dulo dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@lt</code><a href="lex.html?pattern=dulo">套用范式 →</a></div></section>
+<section id="op-duta" class="op">
+<div class="row spread"><h3><a href="lex.html?word=duta#w-duta">duta</a>　前大后小</h3><code>e&gt;e&gt;p</code></div>
+<p>左项须严格大于右项，可用于降序链。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=dumu%20duta%20dupa&amp;fragment=1"><code>dumu duta dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@gt</code><a href="lex.html?pattern=duta">套用范式 →</a></div></section>
+<section id="op-lome" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lome#w-lome">lome</a>　前不大于后</h3><code>e&gt;e&gt;p</code></div>
+<p>允许左项与右项相等，也允许更小。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=dupa%20lome%20dumu&amp;fragment=1"><code>dupa lome dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@le</code><a href="lex.html?pattern=lome">套用范式 →</a></div></section>
+<section id="op-tame" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tame#w-tame">tame</a>　前不小于后</h3><code>e&gt;e&gt;p</code></div>
+<p>允许左项与右项相等，也允许更大。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=dumu%20tame%20dupa&amp;fragment=1"><code>dumu tame dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ge</code><a href="lex.html?pattern=tame">套用范式 →</a></div></section>
+<section id="op-tomedu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tomedu#w-tomedu">tomedu</a>　近似相等</h3><code>e&gt;e&gt;p</code></div>
+<p>先约定容差，再比较差距。不能直接当作同一性替换。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=bidu%20tomedu%20na%20dumu%20tutidu%20na%20duti%20dulufi%20dufo&amp;fragment=1"><code>bidu tomedu na dumu tutidu na duti dulufi dufo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@approx</code><a href="lex.html?pattern=tomedu">套用范式 →</a></div></section>
+<section id="op-pugupa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pugupa#w-pugupa">pugupa</a>　后一数是前一数的整倍数</h3><code>e&gt;e&gt;p</code></div>
+<p>第一项是除数，第二项是被除数，要求存在整数商。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=dupa%20pugupa%20dufo&amp;fragment=1"><code>dupa pugupa dufo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@divides</code><a href="lex.html?pattern=pugupa">套用范式 →</a></div></section>
+<section id="op-dahe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dahe#w-dahe">dahe</a>　偶整数</h3><code>N</code></div>
+<p>检验是否为二的整数倍，零为偶数。</p>
+<small>$1 e → p</small>
+<a class="example" href="read.html?text=dupa%20dahe&amp;fragment=1"><code>dupa dahe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@even</code><a href="lex.html?pattern=dahe">套用范式 →</a></div></section>
+<section id="op-pagu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pagu#w-pagu">pagu</a>　奇整数</h3><code>N</code></div>
+<p>检验整数除二的余数是否为一。正负奇数都符合这一条件。</p>
+<small>$1 e → p</small>
+<a class="example" href="read.html?text=dumu%20pagu&amp;fragment=1"><code>dumu pagu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@odd</code><a href="lex.html?pattern=pagu">套用范式 →</a></div></section>
+<section id="op-tipadu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tipadu#w-tipadu">tipadu</a>　素数</h3><code>N</code></div>
+<p>检验是否为大于一且只有两个正因数的整数。</p>
+<small>$1 e → p</small>
+<a class="example" href="read.html?text=dupa%20tipadu&amp;fragment=1"><code>dupa tipadu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@prime</code><a href="lex.html?pattern=tipadu">套用范式 →</a></div></section>
+<section id="op-heli" class="op">
+<div class="row spread"><h3><a href="lex.html?word=heli#w-heli">heli</a>　有限集</h3><code>N</code></div>
+<p>作用于集合，检验其元素数量是否有限。</p>
+<small>$1 e → p</small>
+<a class="example" href="read.html?text=gesaduhe%20heli&amp;fragment=1"><code>gesaduhe heli</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@finite</code><a href="lex.html?pattern=heli">套用范式 →</a></div></section>
+<h2 id="s15">集合与数域</h2><section id="op-gehe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gehe#w-gehe">gehe</a>　空集</h3><code>e</code></div>
+<p>无元素的集合，是任意集合的子集。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=gehe&amp;fragment=1"><code>gehe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@empty</code><a href="lex.html?pattern=gehe">套用范式 →</a></div></section>
+<section id="op-gesaduhe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gesaduhe#w-gesaduhe">gesaduhe</a>　自然数集，含零</h3><code>e</code></div>
+<p>包含零及全部正整数，可用 hegi 转为自然数性质。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=gesaduhe&amp;fragment=1"><code>gesaduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@naturals</code><a href="lex.html?pattern=gesaduhe">套用范式 →</a></div></section>
+<section id="op-daduhe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=daduhe#w-daduhe">daduhe</a>　整数集</h3><code>e</code></div>
+<p>包括负整数、零和正整数。与 hegi 组合可作量词的限制。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=daduhe&amp;fragment=1"><code>daduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@integers</code><a href="lex.html?pattern=daduhe">套用范式 →</a></div></section>
+<section id="op-dupahe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dupahe#w-dupahe">dupahe</a>　有理数集</h3><code>e</code></div>
+<p>可表示为整数比且分母非零的数所成的集合。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=dupahe&amp;fragment=1"><code>dupahe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@rationals</code><a href="lex.html?pattern=dupahe">套用范式 →</a></div></section>
+<section id="op-kuduhe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kuduhe#w-kuduhe">kuduhe</a>　实数集</h3><code>e</code></div>
+<p>数轴上的全部实数，包含有理数和无理数。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=kuduhe&amp;fragment=1"><code>kuduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@reals</code><a href="lex.html?pattern=kuduhe">套用范式 →</a></div></section>
+<section id="op-dugehe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dugehe#w-dugehe">dugehe</a>　复数集</h3><code>e</code></div>
+<p>形如 a + bi 的数所成的集合，a、b 为实数。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=dugehe&amp;fragment=1"><code>dugehe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@complex</code><a href="lex.html?pattern=dugehe">套用范式 →</a></div></section>
+<section id="op-kihe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kihe#w-kihe">kihe</a>　属于集合</h3><code>e&gt;e&gt;p</code></div>
+<p>先给元素再给集合。检验一个集合是否包含于另一个集合时用 hefo。</p>
+<small>$1 e　$2 e → p　元素 → 集合</small>
+<a class="example" href="read.html?text=dupa%20kihe%20gesaduhe&amp;fragment=1"><code>dupa kihe gesaduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@member</code><a href="lex.html?pattern=kihe">套用范式 →</a></div></section>
+<section id="op-hefo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hefo#w-hefo">hefo</a>　子集，容许两集合相等</h3><code>e&gt;e&gt;p</code></div>
+<p>第一集合的每个元素都属于第二集合，允许相等。</p>
+<small>$1 e　$2 e → p　子集 → 包含它的集合</small>
+<a class="example" href="read.html?text=gesaduhe%20hefo%20daduhe&amp;fragment=1"><code>gesaduhe hefo daduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@subset</code><a href="lex.html?pattern=hefo">套用范式 →</a></div></section>
+<section id="op-fosohe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fosohe#w-fosohe">fosohe</a>　真子集</h3><code>e&gt;e&gt;p</code></div>
+<p>要求包含关系成立且两集合不相等。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=gesaduhe%20fosohe%20daduhe&amp;fragment=1"><code>gesaduhe fosohe daduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@proper</code><a href="lex.html?pattern=fosohe">套用范式 →</a></div></section>
+<section id="op-hesoki" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hesoki#w-hesoki">hesoki</a>　并集</h3><code>e&gt;e&gt;e</code></div>
+<p>并入各集合中出现过的元素，重复只计一次。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=gesaduhe%20hesoki%20daduhe&amp;fragment=1"><code>gesaduhe hesoki daduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@union</code><a href="lex.html?pattern=hesoki">套用范式 →</a></div></section>
+<section id="op-heme" class="op">
+<div class="row spread"><h3><a href="lex.html?word=heme#w-heme">heme</a>　交集</h3><code>e&gt;e&gt;e</code></div>
+<p>只保留每个所给集合中都有的元素。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=gesaduhe%20heme%20daduhe&amp;fragment=1"><code>gesaduhe heme daduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@intersection</code><a href="lex.html?pattern=heme">套用范式 →</a></div></section>
+<section id="op-sohepa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sohepa#w-sohepa">sohepa</a>　集合差</h3><code>e&gt;e&gt;e</code></div>
+<p>从第一集合移除第二集合中的元素，顺序影响结果。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=daduhe%20sohepa%20gesaduhe&amp;fragment=1"><code>daduhe sohepa gesaduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@difference</code><a href="lex.html?pattern=sohepa">套用范式 →</a></div></section>
+<section id="op-hefilu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hefilu#w-hefilu">hefilu</a>　笛卡尔积</h3><code>e&gt;e&gt;e</code></div>
+<p>从两集合各选一项按顺序组成有序对。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=gesaduhe%20hefilu%20daduhe&amp;fragment=1"><code>gesaduhe hefilu daduhe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@cartesian</code><a href="lex.html?pattern=hefilu">套用范式 →</a></div></section>
+<section id="op-hedaso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hedaso#w-hedaso">hedaso</a>　幂集</h3><code>e&gt;e</code></div>
+<p>给一个集合，取其所有子集组成的新集合。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=gesaduhe%20hedaso&amp;fragment=1"><code>gesaduhe hedaso</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@powerSet</code><a href="lex.html?pattern=hedaso">套用范式 →</a></div></section>
+<section id="op-figihe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=figihe#w-figihe">figihe</a>　把各项列为集合元素</h3><code>e&gt;e</code></div>
+<p>给一个或多个元素构造集合，重复元素不增加基数。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dupa%20figihe&amp;fragment=1"><code>dupa figihe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@singleton</code><a href="lex.html?pattern=figihe">套用范式 →</a></div></section>
+<section id="op-hetidu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hetidu#w-hetidu">hetidu</a>　集合中不同元素的个数</h3><code>e&gt;e</code></div>
+<p>给集合返回基数，有限时就是不同元素的个数。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=gesaduhe%20hetidu&amp;fragment=1"><code>gesaduhe hetidu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@card</code><a href="lex.html?pattern=hetidu">套用范式 →</a></div></section>
+<section id="op-gikihe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gikihe#w-gikihe">gikihe</a>　收集满足性质的所有对象</h3><code>N&gt;e</code></div>
+<p>给一个性质，收集恰好满足它的全部对象。</p>
+<small>$1 N → e</small>
+<a class="example" href="read.html?text=dahe%20gikihe&amp;fragment=1"><code>dahe gikihe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@setOf</code><a href="lex.html?pattern=gikihe">套用范式 →</a></div></section>
+<section id="op-hegi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hegi#w-hegi">hegi</a>　属于给定集合的性质</h3><code>e&gt;N</code></div>
+<p>把集合转成一个性质，成员满足该性质。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=dupa%20na%20gesaduhe%20hegi&amp;fragment=1"><code>dupa na gesaduhe hegi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@members</code><a href="lex.html?pattern=hegi">套用范式 →</a></div></section>
+<section id="op-gidadu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gidadu#w-gidadu">gidadu</a>　满足性质的对象总数</h3><code>N&gt;e</code></div>
+<p>直接数出满足给定性质的不同对象。</p>
+<small>$1 N → e</small>
+<a class="example" href="read.html?text=bigu%20gidadu&amp;fragment=1"><code>bigu gidadu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@sizeOf</code><a href="lex.html?pattern=gidadu">套用范式 →</a></div></section>
+<section id="op-filu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=filu#w-filu">filu</a>　有序对</h3><code>e&gt;e&gt;e</code></div>
+<p>合成有序对，第一与第二分量可相同。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20filu%20dumu&amp;fragment=1"><code>dupa filu dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@pair</code><a href="lex.html?pattern=filu">套用范式 →</a></div></section>
+<section id="op-lusu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lusu#w-lusu">lusu</a>　有序对的第一项</h3><code>e&gt;e</code></div>
+<p>从有序对中取左分量。即使两分量相等也按第一位置取值。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=na%20dupa%20filu%20dumu%20ni%20lusu&amp;fragment=1"><code>na dupa filu dumu ni lusu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@first</code><a href="lex.html?pattern=lusu">套用范式 →</a></div></section>
+<section id="op-luke" class="op">
+<div class="row spread"><h3><a href="lex.html?word=luke#w-luke">luke</a>　有序对的第二项</h3><code>e&gt;e</code></div>
+<p>从有序对中取右分量。对调有序对的两项后，所取的值也随位置变化。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=na%20dupa%20filu%20dumu%20ni%20luke&amp;fragment=1"><code>na dupa filu dumu ni luke</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@second</code><a href="lex.html?pattern=luke">套用范式 →</a></div></section>
+<section id="op-helise" class="op">
+<div class="row spread"><h3><a href="lex.html?word=helise#w-helise">helise</a>　闭区间</h3><code>e&gt;e&gt;e</code></div>
+<p>从下界到上界，两个端点均包括。相等的端点给出只含一个点的区间。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20helise%20dumu&amp;fragment=1"><code>dupa helise dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@closedInterval</code><a href="lex.html?pattern=helise">套用范式 →</a></div></section>
+<section id="op-sase" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sase#w-sase">sase</a>　开区间</h3><code>e&gt;e&gt;e</code></div>
+<p>只取两端之间的数，端点均不包括。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20sase%20dumu&amp;fragment=1"><code>dupa sase dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@openInterval</code><a href="lex.html?pattern=sase">套用范式 →</a></div></section>
+<section id="op-dalise" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dalise#w-dalise">dalise</a>　整数闭区间</h3><code>e&gt;e&gt;e</code></div>
+<p>只取给定闭区间里的整数，包含整数端点。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=dupa%20dalise%20dumu&amp;fragment=1"><code>dupa dalise dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@range</code><a href="lex.html?pattern=dalise">套用范式 →</a></div></section>
+<h2 id="s16">函数与分析</h2><section id="op-hohu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hohu#w-hohu">hohu</a>　对标签作抽象，得到单参函数</h3><code>e&gt;e&gt;U</code></div>
+<p>第一位填标签，第二位填含该标签的实体表达式，得到一元函数。与抽象命题的 holugi 对照。</p>
+<small>$1 e　$2 e　$3 e → e　局部标签 → 实体表达式</small>
+<a class="example" href="read.html?text=hoti%20hohu%20na%20hoti%20duguku%20dupa&amp;fragment=1"><code>hoti hohu na hoti duguku dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@abstract</code><a href="lex.html?pattern=hohu">套用范式 →</a></div></section>
+<section id="op-hudomo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hudomo#w-hudomo">hudomo</a>　将函数作用到给定项</h3><code>U&gt;e&gt;e</code></div>
+<p>输入函数和自变量，得到函数在该点的值。</p>
+<small>$1 U　$2 e → e　函数 → 输入值</small>
+<a class="example" href="read.html?text=feku%20hudomo%20duge&amp;fragment=1"><code>feku hudomo duge</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@apply</code><a href="lex.html?pattern=hudomo">套用范式 →</a></div></section>
+<section id="op-keluhu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=keluhu#w-keluhu">keluhu</a>　复合两个函数</h3><code>U&gt;U&gt;U</code></div>
+<p>先执行右侧函数，再将结果交给左侧函数。</p>
+<small>$1 U　$2 U　$3 e → e</small>
+<a class="example" href="read.html?text=na%20feku%20keluhu%20pafisa%20ni%20hudomo%20duge&amp;fragment=1"><code>na feku keluhu pafisa ni hudomo duge</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@compose</code><a href="lex.html?pattern=keluhu">套用范式 →</a></div></section>
+<section id="op-somo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=somo#w-somo">somo</a>　条件为真取第二项，否则取第三项</h3><code>p&gt;e&gt;e&gt;e</code></div>
+<p>给条件、真时的取值、假时的取值。两个分支都须返回实体。</p>
+<small>$1 p　$2 e　$3 e → e</small>
+<a class="example" href="read.html?text=posase%20somo%20duti%20duge&amp;fragment=1"><code>posase somo duti duge</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ite</code><a href="lex.html?pattern=somo">套用范式 →</a></div></section>
+<section id="op-bidu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bidu#w-bidu">bidu</a>　圆周率</h3><code>e</code></div>
+<p>圆的周长与直径之比，在角度换算时常与弧度配合。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=bidu&amp;fragment=1"><code>bidu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@pi</code><a href="lex.html?pattern=bidu">套用范式 →</a></div></section>
+<section id="op-hufo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hufo#w-hufo">hufo</a>　自然对数的底</h3><code>e</code></div>
+<p>自然指数的底数，取自然对数后为一。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=hufo&amp;fragment=1"><code>hufo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@euler</code><a href="lex.html?pattern=hufo">套用范式 →</a></div></section>
+<section id="op-geduti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=geduti#w-geduti">geduti</a>　虚数单位</h3><code>e</code></div>
+<p>平方为负一的虚数单位。注意和轻读的连接元音 i 区分。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=geduti&amp;fragment=1"><code>geduti</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@imag</code><a href="lex.html?pattern=geduti">套用范式 →</a></div></section>
+<section id="op-pulita" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pulita#w-pulita">pulita</a>　正无穷</h3><code>e</code></div>
+<p>表示正无穷，可作趋近方向，不当作普通有限实数。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=pulita&amp;fragment=1"><code>pulita</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@infinity</code><a href="lex.html?pattern=pulita">套用范式 →</a></div></section>
+<section id="op-feku" class="op">
+<div class="row spread"><h3><a href="lex.html?word=feku#w-feku">feku</a>　正弦</h3><code>e&gt;e</code></div>
+<p>以弧度为默认输入，取单位圆上的纵坐标。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20feku&amp;fragment=1"><code>dumu feku</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@sin</code><a href="lex.html?pattern=feku">套用范式 →</a></div></section>
+<section id="op-guku" class="op">
+<div class="row spread"><h3><a href="lex.html?word=guku#w-guku">guku</a>　余弦</h3><code>e&gt;e</code></div>
+<p>以弧度为默认输入，取单位圆上的横坐标。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20guku&amp;fragment=1"><code>dumu guku</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@cos</code><a href="lex.html?pattern=guku">套用范式 →</a></div></section>
+<section id="op-lukudu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lukudu#w-lukudu">lukudu</a>　正切</h3><code>e&gt;e</code></div>
+<p>取正弦与余弦之比，余弦为零时无定义。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20lukudu&amp;fragment=1"><code>dumu lukudu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@tan</code><a href="lex.html?pattern=lukudu">套用范式 →</a></div></section>
+<section id="op-husoku" class="op">
+<div class="row spread"><h3><a href="lex.html?word=husoku#w-husoku">husoku</a>　自然对数</h3><code>e&gt;e</code></div>
+<p>以自然常数为底，实数输入须为正。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20husoku&amp;fragment=1"><code>dumu husoku</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@ln</code><a href="lex.html?pattern=husoku">套用范式 →</a></div></section>
+<section id="op-kutahu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kutahu#w-kutahu">kutahu</a>　自然指数函数</h3><code>e&gt;e</code></div>
+<p>以自然常数为底取指数，和自然对数互逆。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20kutahu&amp;fragment=1"><code>dumu kutahu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@exp</code><a href="lex.html?pattern=kutahu">套用范式 →</a></div></section>
+<section id="op-kuso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kuso#w-kuso">kuso</a>　对数</h3><code>e&gt;e&gt;e</code></div>
+<p>给底数再给真数。实数域下二者为正且底数不等于一。</p>
+<small>$1 e　$2 e → e　底数 → 真数</small>
+<a class="example" href="read.html?text=dupa%20kuso%20dumu&amp;fragment=1"><code>dupa kuso dumu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@log</code><a href="lex.html?pattern=kuso">套用范式 →</a></div></section>
+<section id="op-data" class="op">
+<div class="row spread"><h3><a href="lex.html?word=data#w-data">data</a>　有限求和</h3><code>e&gt;e&gt;U&gt;e</code></div>
+<p>整数下界、上界、函数依次给出，把各整数处的值相加。</p>
+<small>$1 e　$2 e　$3 U → e　整数下界 → 整数上界 → 函数</small>
+<a class="example" href="read.html?text=duti%20data%20dumu%20na%20hoti%20hohu%20na%20hoti%20duguku%20dupa&amp;fragment=1"><code>duti data dumu na hoti hohu na hoti duguku dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@sum</code><a href="lex.html?pattern=data">套用范式 →</a></div></section>
+<section id="op-dagu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dagu#w-dagu">dagu</a>　有限连乘</h3><code>e&gt;e&gt;U&gt;e</code></div>
+<p>整数下界、上界、函数依次给出，把各整数处的值相乘。</p>
+<small>$1 e　$2 e　$3 U → e　整数下界 → 整数上界 → 函数</small>
+<a class="example" href="read.html?text=duti%20dagu%20dumu%20na%20hoti%20hohu%20na%20hoti%20duguku%20dupa&amp;fragment=1"><code>duti dagu dumu na hoti hohu na hoti duguku dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@product</code><a href="lex.html?pattern=dagu">套用范式 →</a></div></section>
+<section id="op-sedadu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sedadu#w-sedadu">sedadu</a>　定积分</h3><code>e&gt;e&gt;U&gt;e</code></div>
+<p>先给上下界，再给被积函数。交换上下界会使积分变号。</p>
+<small>$1 e　$2 e　$3 U → e　积分下限 → 积分上限 → 函数</small>
+<a class="example" href="read.html?text=duti%20sedadu%20dumu%20na%20hoti%20hohu%20na%20hoti%20duguku%20dupa&amp;fragment=1"><code>duti sedadu dumu na hoti hohu na hoti duguku dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@integral</code><a href="lex.html?pattern=sedadu">套用范式 →</a></div></section>
+<section id="op-tato" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tato#w-tato">tato</a>　极限</h3><code>U&gt;e&gt;e</code></div>
+<p>先给函数再给趋近点。极限若存在也不必等于该点函数值。</p>
+<small>$1 U　$2 e → e　函数 → 趋近点</small>
+<a class="example" href="read.html?text=feku%20tato%20duge&amp;fragment=1"><code>feku tato duge</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@limit</code><a href="lex.html?pattern=tato">套用范式 →</a></div></section>
+<section id="op-hupa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hupa#w-hupa">hupa</a>　导函数</h3><code>U&gt;U</code></div>
+<p>给函数返回导函数，还需应用到具体点才得到数值。</p>
+<small>$1 U　$2 e → e</small>
+<a class="example" href="read.html?text=na%20feku%20hupa%20ni%20hudomo%20duge&amp;fragment=1"><code>na feku hupa ni hudomo duge</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@derivative</code><a href="lex.html?pattern=hupa">套用范式 →</a></div></section>
+<section id="op-tipa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tipa#w-tipa">tipa</a>　某点导数</h3><code>U&gt;e&gt;e</code></div>
+<p>给函数和求导点，直接取该点的导数，要求在该点可导。</p>
+<small>$1 U　$2 e → e　函数 → 取值点</small>
+<a class="example" href="read.html?text=feku%20tipa%20duge&amp;fragment=1"><code>feku tipa duge</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@diffAt</code><a href="lex.html?pattern=tipa">套用范式 →</a></div></section>
+<h2 id="s17">线性代数与统计</h2><section id="op-fiki" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fiki#w-fiki">fiki</a>　索引</h3><code>e&gt;e&gt;e</code></div>
+<p>序列在前，下标在后，第一个位置从一开始。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=togi%20fiki%20dupa&amp;fragment=1"><code>togi fiki dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@index</code><a href="lex.html?pattern=fiki">套用范式 →</a></div></section>
+<section id="op-kufogu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kufogu#w-kufogu">kufogu</a>　向量内积</h3><code>e&gt;e&gt;e</code></div>
+<p>两个向量须处在同一内积空间，结果为标量。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=togi%20kufogu%20pegi&amp;fragment=1"><code>togi kufogu pegi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@dot</code><a href="lex.html?pattern=kufogu">套用范式 →</a></div></section>
+<section id="op-kubodu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kubodu#w-kubodu">kubodu</a>　范数</h3><code>e&gt;e</code></div>
+<p>输入向量，返回给定范数下的长度。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20kubodu&amp;fragment=1"><code>togi kubodu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@norm</code><a href="lex.html?pattern=kubodu">套用范式 →</a></div></section>
+<section id="op-hepigu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hepigu#w-hepigu">hepigu</a>　矩阵乘法</h3><code>e&gt;e&gt;e</code></div>
+<p>左矩阵列数须与右矩阵行数相同。次序通常不可交换。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=togi%20hepigu%20pegi&amp;fragment=1"><code>togi hepigu pegi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@matrixMul</code><a href="lex.html?pattern=hepigu">套用范式 →</a></div></section>
+<section id="op-hekuhu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hekuhu#w-hekuhu">hekuhu</a>　矩阵转置</h3><code>e&gt;e</code></div>
+<p>把行与列交换，再转置一次恢复输入。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20hekuhu&amp;fragment=1"><code>togi hekuhu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@transpose</code><a href="lex.html?pattern=hekuhu">套用范式 →</a></div></section>
+<section id="op-hemo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hemo#w-hemo">hemo</a>　行列式</h3><code>e&gt;e</code></div>
+<p>输入方阵，返回标量，值为零表示矩阵不可逆。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20hemo&amp;fragment=1"><code>togi hemo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@det</code><a href="lex.html?pattern=hemo">套用范式 →</a></div></section>
+<section id="op-kume" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kume#w-kume">kume</a>　平行</h3><code>e&gt;e&gt;p</code></div>
+<p>用两个几何对象检验方向是否平行。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=togi%20kume%20pegi&amp;fragment=1"><code>togi kume pegi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@parallel</code><a href="lex.html?pattern=kume">套用范式 →</a></div></section>
+<section id="op-kufehe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kufehe#w-kufehe">kufehe</a>　垂直</h3><code>e&gt;e&gt;p</code></div>
+<p>检验两个方向是否正交，在欧氏空间可看内积是否为零。</p>
+<small>$1 e　$2 e → p</small>
+<a class="example" href="read.html?text=togi%20kufehe%20pegi&amp;fragment=1"><code>togi kufehe pegi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@perpendicular</code><a href="lex.html?pattern=kufehe">套用范式 →</a></div></section>
+<section id="op-tipe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tipe#w-tipe">tipe</a>　两点距离</h3><code>e&gt;e&gt;e</code></div>
+<p>先后给两个点，返回当前度量下的距离。</p>
+<small>$1 e　$2 e → e</small>
+<a class="example" href="read.html?text=togi%20tipe%20pegi&amp;fragment=1"><code>togi tipe pegi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@distance</code><a href="lex.html?pattern=tipe">套用范式 →</a></div></section>
+<section id="op-medumo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=medumo#w-medumo">medumo</a>　算术平均数</h3><code>e&gt;e</code></div>
+<p>输入非空数据列，取总和除以项数。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20medumo&amp;fragment=1"><code>togi medumo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@mean</code><a href="lex.html?pattern=medumo">套用范式 →</a></div></section>
+<section id="op-fifo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fifo#w-fifo">fifo</a>　中位数</h3><code>e&gt;e</code></div>
+<p>先排序再取中间位置，偶数项通常取中间两项的均值。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20fifo&amp;fragment=1"><code>togi fifo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@median</code><a href="lex.html?pattern=fifo">套用范式 →</a></div></section>
+<section id="op-pakohe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pakohe#w-pakohe">pakohe</a>　总体方差</h3><code>e&gt;e</code></div>
+<p>按总体项数平均各项与均值之差的平方。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20pakohe&amp;fragment=1"><code>togi pakohe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@variance</code><a href="lex.html?pattern=pakohe">套用范式 →</a></div></section>
+<section id="op-hepa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hepa#w-hepa">hepa</a>　总体标准差</h3><code>e&gt;e</code></div>
+<p>取总体方差的非负平方根，单位与数据一致。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20hepa&amp;fragment=1"><code>togi hepa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@sd</code><a href="lex.html?pattern=hepa">套用范式 →</a></div></section>
+<section id="op-fupa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fupa#w-fupa">fupa</a>　命题的概率</h3><code>p&gt;e</code></div>
+<p>给命题，在给定概率模型下取其成立的概率。</p>
+<small>$1 p → e</small>
+<a class="example" href="read.html?text=wolo%20fupa&amp;fragment=1"><code>wolo fupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@probability</code><a href="lex.html?pattern=fupa">套用范式 →</a></div></section>
+<section id="op-kopa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kopa#w-kopa">kopa</a>　条件概率</h3><code>p&gt;p&gt;e</code></div>
+<p>先给所求事件，再给条件事件。常规比值定义要求条件概率的分母非零。</p>
+<small>$1 p　$2 p → e　事件 → 给定条件</small>
+<a class="example" href="read.html?text=wolo%20kopa%20posase&amp;fragment=1"><code>wolo kopa posase</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@conditionalProb</code><a href="lex.html?pattern=kopa">套用范式 →</a></div></section>
+<h2 id="s18">量与单位</h2><section id="op-loseti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=loseti#w-loseti">loseti</a>　秒数转时长</h3><code>e&gt;e</code></div>
+<p>把输入数视为秒数，可交给时间偏移算子。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20loseti&amp;fragment=1"><code>dumu loseti</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@secondUnit</code><a href="lex.html?pattern=loseti">套用范式 →</a></div></section>
+<section id="op-pasebo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pasebo#w-pasebo">pasebo</a>　分钟数转时长</h3><code>e&gt;e</code></div>
+<p>每分钟折合六十秒，结果为时长。与秒数比较时要先统一单位。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20pasebo&amp;fragment=1"><code>dumu pasebo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@minuteUnit</code><a href="lex.html?pattern=pasebo">套用范式 →</a></div></section>
+<section id="op-setabo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=setabo#w-setabo">setabo</a>　小时数转时长</h3><code>e&gt;e</code></div>
+<p>每小时折合六十分钟，结果为时长。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20setabo&amp;fragment=1"><code>dumu setabo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@hourUnit</code><a href="lex.html?pattern=setabo">套用范式 →</a></div></section>
+<section id="op-podabo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=podabo#w-podabo">podabo</a>　日数转时长</h3><code>e&gt;e</code></div>
+<p>按日计量时长，区别于指示某个日历日。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20podabo&amp;fragment=1"><code>dumu podabo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@dayUnit</code><a href="lex.html?pattern=podabo">套用范式 →</a></div></section>
+<section id="op-kupobo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kupobo#w-kupobo">kupobo</a>　周数转时长</h3><code>e&gt;e</code></div>
+<p>按每周七日计量时长。可作为 bipa 的第二项表示每周频率。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20kupobo&amp;fragment=1"><code>dumu kupobo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@weekUnit</code><a href="lex.html?pattern=kupobo">套用范式 →</a></div></section>
+<section id="op-bipobo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bipobo#w-bipobo">bipobo</a>　月数转日历时长</h3><code>e&gt;e</code></div>
+<p>以日历月计，换算成日数需知道具体月份。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20bipobo&amp;fragment=1"><code>dumu bipobo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@monthUnit</code><a href="lex.html?pattern=bipobo">套用范式 →</a></div></section>
+<section id="op-pobibo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pobibo#w-pobibo">pobibo</a>　年数转日历时长</h3><code>e&gt;e</code></div>
+<p>以日历年计，需要结合闰年规则才能确定日数。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20pobibo&amp;fragment=1"><code>dumu pobibo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@yearUnit</code><a href="lex.html?pattern=pobibo">套用范式 →</a></div></section>
+<section id="op-bodu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bodu#w-bodu">bodu</a>　米数转长度</h3><code>e&gt;e</code></div>
+<p>把数值解释为米数，要求后续比较同为长度。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20bodu&amp;fragment=1"><code>dumu bodu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@meterUnit</code><a href="lex.html?pattern=bodu">套用范式 →</a></div></section>
+<section id="op-sidu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sidu#w-sidu">sidu</a>　千克数转质量</h3><code>e&gt;e</code></div>
+<p>把数值解释为千克数，后续比较按质量理解。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20sidu&amp;fragment=1"><code>dumu sidu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@kilogramUnit</code><a href="lex.html?pattern=sidu">套用范式 →</a></div></section>
+<section id="op-kuhudu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kuhudu#w-kuhudu">kuhudu</a>　度数转角度</h3><code>e&gt;e</code></div>
+<p>角度用度给出，一百八十度等于 π 弧度。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20kuhudu&amp;fragment=1"><code>dumu kuhudu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@degreeUnit</code><a href="lex.html?pattern=kuhudu">套用范式 →</a></div></section>
+<section id="op-bikudu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bikudu#w-bikudu">bikudu</a>　弧度数转角度</h3><code>e&gt;e</code></div>
+<p>直接把数值解释为弧度，适用于三角函数。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=dumu%20bikudu&amp;fragment=1"><code>dumu bikudu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@radianUnit</code><a href="lex.html?pattern=bikudu">套用范式 →</a></div></section>
+<section id="op-bipa" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bipa#w-bipa">bipa</a>　频率量</h3><code>e&gt;e&gt;e</code></div>
+<p>先给次数再给时长，按单位时间计算频率。</p>
+<small>$1 e　$2 e → e　次数 → 时长</small>
+<a class="example" href="read.html?text=dupa%20bipa%20na%20duti%20kupobo&amp;fragment=1"><code>dupa bipa na duti kupobo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@frequency</code><a href="lex.html?pattern=bipa">套用范式 →</a></div></section>
+<h2 id="s19">询问与施为</h2><section id="op-bafe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bafe#w-bafe">bafe</a>　问一句话是真是假</h3><code>p&gt;a</code></div>
+<p>把整个命题交给是非问，否定若已在内部，答复针对含否定的整个命题。</p>
+<small>$1 p → a</small>
+<a class="example" href="read.html?text=na%20yu%20geyo%20ni%20bafe&amp;alternate=1&amp;fragment=1"><code>na yu geyo ni bafe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@askWhether</code><a href="lex.html?pattern=bafe">套用范式 →</a></div></section>
+<section id="op-bagi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bagi#w-bagi">bagi</a>　问哪些对象满足性质</h3><code>N&gt;a</code></div>
+<p>给一个带空位的性质，回答者用 hofe 补一个对象。</p>
+<small>$1 N → a</small>
+<a class="example" href="read.html?text=geyo%20bagi&amp;alternate=1&amp;fragment=1"><code>geyo bagi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@askWhich</code><a href="lex.html?pattern=bagi">套用范式 →</a></div></section>
+<section id="op-bahelu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bahelu#w-bahelu">bahelu</a>　问哪些有序对满足关系</h3><code>R&gt;a</code></div>
+<p>给一个二元关系，回答用 feso 按关系次序给出两个对象。</p>
+<small>$1 R → a</small>
+<a class="example" href="read.html?text=mamelu%20bahelu&amp;alternate=1&amp;fragment=1"><code>mamelu bahelu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@askPair</code><a href="lex.html?pattern=bahelu">套用范式 →</a></div></section>
+<section id="op-baso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=baso#w-baso">baso</a>　请在两个命题中选择</h3><code>p&gt;p&gt;a</code></div>
+<p>按先后给两个命题，分别用 sosu 和 soke 选择。</p>
+<small>$1 p　$2 p → a</small>
+<a class="example" href="read.html?text=na%20yu%20geyo%20ni%20baso%20na%20yu%20bebe&amp;alternate=1&amp;fragment=1"><code>na yu geyo ni baso na yu bebe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@askChoice</code><a href="lex.html?pattern=baso">套用范式 →</a></div></section>
+<section id="op-bayu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bayu#w-bayu">bayu</a>　请听者做某事</h3><code>N&gt;a</code></div>
+<p>把性质中缺少的执行者理解为听者，请对方行动。</p>
+<small>$1 N → a</small>
+<a class="example" href="read.html?text=geyo%20bayu&amp;alternate=1&amp;fragment=1"><code>geyo bayu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@request</code><a href="lex.html?pattern=bayu">套用范式 →</a></div></section>
+<section id="op-koyu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=koyu#w-koyu">koyu</a>　要求听者执行</h3><code>N&gt;a</code></div>
+<p>由受话者充当性质的执行者，带有指令语力。</p>
+<small>$1 N → a</small>
+<a class="example" href="read.html?text=geyo%20koyu&amp;alternate=1&amp;fragment=1"><code>geyo koyu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@command</code><a href="lex.html?pattern=koyu">套用范式 →</a></div></section>
+<section id="op-wiko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=wiko#w-wiko">wiko</a>　说者承担行动承诺</h3><code>N&gt;a</code></div>
+<p>说者承诺由自己实现该性质。和 bayu 对读时注意执行者由听者换成了说者。</p>
+<small>$1 N → a</small>
+<a class="example" href="read.html?text=geyo%20wiko&amp;alternate=1&amp;fragment=1"><code>geyo wiko</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@promise</code><a href="lex.html?pattern=wiko">套用范式 →</a></div></section>
+<section id="op-hema" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hema#w-hema">hema</a>　建议双方一起行动</h3><code>N&gt;a</code></div>
+<p>提议双方共同完成性质所述的行动。</p>
+<small>$1 N → a</small>
+<a class="example" href="read.html?text=geyo%20hema&amp;alternate=1&amp;fragment=1"><code>geyo hema</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@propose</code><a href="lex.html?pattern=hema">套用范式 →</a></div></section>
+<section id="op-mayufe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=mayufe#w-mayufe">mayufe</a>　表达愿望</h3><code>p&gt;a</code></div>
+<p>给出希望实现的命题，不断言它已经成立。</p>
+<small>$1 p → a</small>
+<a class="example" href="read.html?text=na%20yu%20geyo%20ni%20mayufe&amp;alternate=1&amp;fragment=1"><code>na yu geyo ni mayufe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@wish</code><a href="lex.html?pattern=mayufe">套用范式 →</a></div></section>
+<section id="op-tiyu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tiyu#w-tiyu">tiyu</a>　点明接收人</h3><code>e&gt;a&gt;a</code></div>
+<p>受话者在前，完整交际行为在后，只为该行为改定听者。</p>
+<small>$1 e　$2 a → a　受话者 → 行为</small>
+<a class="example" href="read.html?text=pegi%20tiyu%20na%20geyo%20koyu&amp;alternate=1&amp;fragment=1"><code>pegi tiyu na geyo koyu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@address</code><a href="lex.html?pattern=tiyu">套用范式 →</a></div></section>
+<section id="op-lapi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lapi#w-lapi">lapi</a>　报告某人的言语行为</h3><code>e&gt;a&gt;p</code></div>
+<p>给行为执行者和交际行为。所得为关于此次行为的命题，可再否定或转述。</p>
+<small>$1 e　$2 a → p　行动者 → 言语行为</small>
+<a class="example" href="read.html?text=togi%20lapi%20na%20pegi%20tiyu%20na%20geyo%20koyu&amp;alternate=1&amp;fragment=1"><code>togi lapi na pegi tiyu na geyo koyu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@reportAct</code><a href="lex.html?pattern=lapi">套用范式 →</a></div></section>
+<h2 id="s20">交际与回应</h2><section id="op-hayu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hayu#w-hayu">hayu</a>　打招呼</h3><code>a</code></div>
+<p>单独成轮，用于开始交谈。可以在前面指定受话者，或在后面加礼貌修饰。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=hayu&amp;alternate=1&amp;fragment=1"><code>hayu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@greet</code><a href="lex.html?pattern=hayu">套用范式 →</a></div></section>
+<section id="op-bipo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bipo#w-bipo">bipo</a>　道别</h3><code>a</code></div>
+<p>单独成轮，用于告别或结束一轮交谈。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=bipo&amp;alternate=1&amp;fragment=1"><code>bipo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@farewell</code><a href="lex.html?pattern=bipo">套用范式 →</a></div></section>
+<section id="op-hale" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hale#w-hale">hale</a>　向人致谢</h3><code>a</code></div>
+<p>向当前听者致谢，可用 tiyu 指定对象。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=hale&amp;alternate=1&amp;fragment=1"><code>hale</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@thank</code><a href="lex.html?pattern=hale">套用范式 →</a></div></section>
+<section id="op-hapuwi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hapuwi#w-hapuwi">hapuwi</a>　致歉</h3><code>a</code></div>
+<p>说者向听者道歉，可接受礼貌修饰。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=hapuwi&amp;alternate=1&amp;fragment=1"><code>hapuwi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@apologize</code><a href="lex.html?pattern=hapuwi">套用范式 →</a></div></section>
+<section id="op-hafepi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hafepi#w-hafepi">hafepi</a>　向对方道喜</h3><code>a</code></div>
+<p>向听者祝贺，具体缘由由话题提供。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=hafepi&amp;alternate=1&amp;fragment=1"><code>hafepi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@congratulate</code><a href="lex.html?pattern=hafepi">套用范式 →</a></div></section>
+<section id="op-habi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=habi#w-habi">habi</a>　回应感谢</h3><code>a</code></div>
+<p>通常接在对方致谢之后。它回应的是交际行为，不承诺执行任何动作。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=habi&amp;alternate=1&amp;fragment=1"><code>habi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@welcomeReply</code><a href="lex.html?pattern=habi">套用范式 →</a></div></section>
+<section id="op-pulupu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pulupu#w-pulupu">pulupu</a>　宽慰对方</h3><code>a</code></div>
+<p>通常接在道歉或表达担忧之后。用于安抚听者，不依赖前一句的真假。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=pulupu&amp;alternate=1&amp;fragment=1"><code>pulupu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@reassure</code><a href="lex.html?pattern=pulupu">套用范式 →</a></div></section>
+<section id="op-kimi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kimi#w-kimi">kimi</a>　表示收到</h3><code>a</code></div>
+<p>仅确认已收到，不表示同意命题或接受请求。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=geyo%20bayu.%20kimi&amp;alternate=1&amp;fragment=1"><code>geyo bayu. kimi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@acknowledge</code><a href="lex.html?pattern=kimi">套用范式 →</a></div></section>
+<section id="op-fefe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fefe#w-fefe">fefe</a>　肯定前问或赞成前述</h3><code>a</code></div>
+<p>肯定前一是非问的整个命题，或赞同断言。否定问句的否定也在内。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=posase%20bafe.%20fefe&amp;alternate=1&amp;fragment=1"><code>posase bafe. fefe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@affirm</code><a href="lex.html?pattern=fefe">套用范式 →</a></div></section>
+<section id="op-fepu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fepu#w-fepu">fepu</a>　否定前问或反对前述</h3><code>a</code></div>
+<p>否定前面的完整命题，或反驳对方断言。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=posase%20bafe.%20fepu&amp;alternate=1&amp;fragment=1"><code>posase bafe. fepu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@deny</code><a href="lex.html?pattern=fepu">套用范式 →</a></div></section>
+<section id="op-kife" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kife#w-kife">kife</a>　同意执行请求</h3><code>a</code></div>
+<p>接在请求、命令或提议后，表示同意行动。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=geyo%20bayu.%20kife&amp;alternate=1&amp;fragment=1"><code>geyo bayu. kife</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@accept</code><a href="lex.html?pattern=kife">套用范式 →</a></div></section>
+<section id="op-puko" class="op">
+<div class="row spread"><h3><a href="lex.html?word=puko#w-puko">puko</a>　不接受请求</h3><code>a</code></div>
+<p>拒绝前一行动安排，不用于否定普通事实。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=geyo%20bayu.%20puko&amp;alternate=1&amp;fragment=1"><code>geyo bayu. puko</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@decline</code><a href="lex.html?pattern=puko">套用范式 →</a></div></section>
+<section id="op-hofe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hofe#w-hofe">hofe</a>　给出所问对象</h3><code>e&gt;a</code></div>
+<p>给一个实体，填入前一特指问的空位。</p>
+<small>$1 e → a</small>
+<a class="example" href="read.html?text=geyo%20bagi.%20togi%20hofe&amp;alternate=1&amp;fragment=1"><code>geyo bagi. togi hofe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@answer</code><a href="lex.html?pattern=hofe">套用范式 →</a></div></section>
+<section id="op-feso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=feso#w-feso">feso</a>　按次序回答两个位置</h3><code>e&gt;e&gt;a</code></div>
+<p>按前一双项问的关系次序给出两个实体，交换会改变答案。</p>
+<small>$1 e　$2 e → a</small>
+<a class="example" href="read.html?text=mamelu%20bahelu.%20togi%20feso%20pegi&amp;alternate=1&amp;fragment=1"><code>mamelu bahelu. togi feso pegi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@answerPair</code><a href="lex.html?pattern=feso">套用范式 →</a></div></section>
+<section id="op-sosu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sosu#w-sosu">sosu</a>　选择第一项</h3><code>a</code></div>
+<p>选择两项问题的第一项。先行话轮应为 baso，选项次序以提问时为准。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=posase%20baso%20wolo.%20sosu&amp;alternate=1&amp;fragment=1"><code>posase baso wolo. sosu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@firstChoice</code><a href="lex.html?pattern=sosu">套用范式 →</a></div></section>
+<section id="op-soke" class="op">
+<div class="row spread"><h3><a href="lex.html?word=soke#w-soke">soke</a>　选择第二项</h3><code>a</code></div>
+<p>选择两项问题的第二项。若要否定一个是非问的整个命题，改用 fepu。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=posase%20baso%20wolo.%20soke&amp;alternate=1&amp;fragment=1"><code>posase baso wolo. soke</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@secondChoice</code><a href="lex.html?pattern=soke">套用范式 →</a></div></section>
+<section id="op-puhi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=puhi#w-puhi">puhi</a>　表示不知答案</h3><code>a</code></div>
+<p>表示不知答案，不能由此推出所问命题为假。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=posase%20bafe.%20puhi&amp;alternate=1&amp;fragment=1"><code>posase bafe. puhi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@unknown</code><a href="lex.html?pattern=puhi">套用范式 →</a></div></section>
+<section id="op-babila" class="op">
+<div class="row spread"><h3><a href="lex.html?word=babila#w-babila">babila</a>　请对方再说一遍</h3><code>a</code></div>
+<p>请求对方复述，不对上一句话的真值表态。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=posase%20bafe.%20babila&amp;alternate=1&amp;fragment=1"><code>posase bafe. babila</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@repeatRequest</code><a href="lex.html?pattern=babila">套用范式 →</a></div></section>
+<h2 id="s21">话语与修饰</h2><section id="op-bila" class="op">
+<div class="row spread"><h3><a href="lex.html?word=bila#w-bila">bila</a>　指明本次回应针对的话轮</h3><code>e&gt;a&gt;a</code></div>
+<p>先给目标话轮，再给回应行为，可越过中间插话。</p>
+<small>$1 e　$2 a → a　目标话轮 → 回应</small>
+<a class="example" href="read.html?text=posase%20bafe.%20subala%20bila%20fefe&amp;alternate=1&amp;fragment=1"><code>posase bafe. subala bila fefe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@respondTo</code><a href="lex.html?pattern=bila">套用范式 →</a></div></section>
+<section id="op-filaho" class="op">
+<div class="row spread"><h3><a href="lex.html?word=filaho#w-filaho">filaho</a>　按编号取话轮</h3><code>e&gt;e</code></div>
+<p>给出从一开始的轮次序号，得到可交给 bila 的话轮。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=posase%20bafe.%20na%20duti%20filaho%20ni%20bila%20fefe&amp;alternate=1&amp;fragment=1"><code>posase bafe. na duti filaho ni bila fefe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@turnNumber</code><a href="lex.html?pattern=filaho">套用范式 →</a></div></section>
+<section id="op-sutila" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sutila#w-sutila">sutila</a>　紧邻的前一轮</h3><code>e</code></div>
+<p>取紧前话轮，不区分提问或断言。若要回应更早的发话，可用 filaho 指定序号。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=posase.%20sutila%20bila%20kimi&amp;alternate=1&amp;fragment=1"><code>posase. sutila bila kimi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@previousTurn</code><a href="lex.html?pattern=sutila">套用范式 →</a></div></section>
+<section id="op-subala" class="op">
+<div class="row spread"><h3><a href="lex.html?word=subala#w-subala">subala</a>　最近的问题</h3><code>e</code></div>
+<p>向前寻找最近的问题，可跨过中间的陈述。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=posase%20bafe.%20subala%20bila%20fefe&amp;alternate=1&amp;fragment=1"><code>posase bafe. subala bila fefe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@previousQuestion</code><a href="lex.html?pattern=subala">套用范式 →</a></div></section>
+<section id="op-sufela" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sufela#w-sufela">sufela</a>　最近的陈述</h3><code>e</code></div>
+<p>回找最近一次陈述的发话实例。得到的是发话本身，再接 lafo 才取命题内容。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=posase.%20sufela%20bila%20fepu&amp;alternate=1&amp;fragment=1"><code>posase. sufela bila fepu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@previousAssertion</code><a href="lex.html?pattern=sufela">套用范式 →</a></div></section>
+<section id="op-subapi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=subapi#w-subapi">subapi</a>　最近的请求</h3><code>e</code></div>
+<p>回找最近一次请求类行为。用于在插话后指明回应对象。</p>
+<small>无显式参数 → e</small>
+<a class="example" href="read.html?text=geyo%20bayu.%20subapi%20bila%20kife&amp;alternate=1&amp;fragment=1"><code>geyo bayu. subapi bila kife</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@previousRequest</code><a href="lex.html?pattern=subapi">套用范式 →</a></div></section>
+<section id="op-lafo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lafo#w-lafo">lafo</a>　取得所指话轮表达的命题</h3><code>e&gt;p</code></div>
+<p>输入可取得命题内容的话轮，输出它所表达的命题。</p>
+<small>$1 e → p</small>
+<a class="example" href="read.html?text=posase.%20wi%20mafehi%20na%20sufela%20lafo&amp;alternate=1&amp;fragment=1"><code>posase. wi mafehi na sufela lafo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@contentOf</code><a href="lex.html?pattern=lafo">套用范式 →</a></div></section>
+<section id="op-fela" class="op">
+<div class="row spread"><h3><a href="lex.html?word=fela#w-fela">fela</a>　实施一次断言</h3><code>p&gt;a</code></div>
+<p>将命题转为一次明确的断言行为，方便再加语力修饰。</p>
+<small>$1 p → a</small>
+<a class="example" href="read.html?text=na%20yu%20geyo%20ni%20fela&amp;alternate=1&amp;fragment=1"><code>na yu geyo ni fela</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@state</code><a href="lex.html?pattern=fela">套用范式 →</a></div></section>
+<section id="op-hala" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hala#w-hala">hala</a>　用礼貌口吻</h3><code>a&gt;a</code></div>
+<p>作用于整个交际行为，使其读作礼貌表达。</p>
+<small>$1 a → a</small>
+<a class="example" href="read.html?text=hayu%20hala&amp;alternate=1&amp;fragment=1"><code>hayu hala</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@polite</code><a href="lex.html?pattern=hala">套用范式 →</a></div></section>
+<section id="op-gola" class="op">
+<div class="row spread"><h3><a href="lex.html?word=gola#w-gola">gola</a>　催促，表示紧迫</h3><code>a&gt;a</code></div>
+<p>突出行为需尽快得到响应。先组成请求等完整行为，再把整个行为交给它。</p>
+<small>$1 a → a</small>
+<a class="example" href="read.html?text=hayu%20gola&amp;alternate=1&amp;fragment=1"><code>hayu gola</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@urgent</code><a href="lex.html?pattern=gola">套用范式 →</a></div></section>
+<section id="op-koha" class="op">
+<div class="row spread"><h3><a href="lex.html?word=koha#w-koha">koha</a>　采用正式口吻</h3><code>a&gt;a</code></div>
+<p>把行为置于正式语体。可修饰问候或请求，内容仍由内部行为给出。</p>
+<small>$1 a → a</small>
+<a class="example" href="read.html?text=hayu%20koha&amp;alternate=1&amp;fragment=1"><code>hayu koha</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@formal</code><a href="lex.html?pattern=koha">套用范式 →</a></div></section>
+<section id="op-talaha" class="op">
+<div class="row spread"><h3><a href="lex.html?word=talaha#w-talaha">talaha</a>　表达敬意</h3><code>a&gt;a</code></div>
+<p>突出对听者的敬意。可与 tiyu 连用，单独标出敬意所向的受话人。</p>
+<small>$1 a → a</small>
+<a class="example" href="read.html?text=hayu%20talaha&amp;alternate=1&amp;fragment=1"><code>hayu talaha</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@respectful</code><a href="lex.html?pattern=talaha">套用范式 →</a></div></section>
+<section id="op-mahala" class="op">
+<div class="row spread"><h3><a href="lex.html?word=mahala#w-mahala">mahala</a>　用玩笑口吻</h3><code>a&gt;a</code></div>
+<p>将交际行为标作玩笑语气。把行为先组成一组，避免误把它加在命题内部。</p>
+<small>$1 a → a</small>
+<a class="example" href="read.html?text=hayu%20mahala&amp;alternate=1&amp;fragment=1"><code>hayu mahala</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@joking</code><a href="lex.html?pattern=mahala">套用范式 →</a></div></section>
+<section id="op-lataho" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lataho#w-lataho">lataho</a>　突出谈论对象</h3><code>e&gt;e</code></div>
+<p>标在希望下句 suho 接续的对象上，同句只选一个话题。</p>
+<small>$1 e → e　保持指称，优先供下句 suho 接续</small>
+<a class="example" href="read.html?text=togi%20lataho&amp;alternate=1&amp;fragment=1"><code>togi lataho</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@topic</code><a href="lex.html?pattern=lataho">套用范式 →</a></div></section>
+<section id="op-siti" class="op">
+<div class="row spread"><h3><a href="lex.html?word=siti#w-siti">siti</a>　突出对比焦点</h3><code>e&gt;e</code></div>
+<p>突出与备选项对比的焦点，指称本身保持不变。</p>
+<small>$1 e → e</small>
+<a class="example" href="read.html?text=togi%20siti&amp;alternate=1&amp;fragment=1"><code>togi siti</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@focus</code><a href="lex.html?pattern=siti">套用范式 →</a></div></section>
+<section id="op-kula" class="op">
+<div class="row spread"><h3><a href="lex.html?word=kula#w-kula">kula</a>　给话语附加说明</h3><code>p&gt;a&gt;a</code></div>
+<p>先给旁注命题，再给主要交际行为，结果仍为行为。</p>
+<small>$1 p　$2 a → a　补充命题 → 言语行为</small>
+<a class="example" href="read.html?text=na%20togi%20bebe%20ni%20kula%20hayu&amp;alternate=1&amp;fragment=1"><code>na togi bebe ni kula hayu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@aside</code><a href="lex.html?pattern=kula">套用范式 →</a></div></section>
+<h2 id="s22">感叹</h2><section id="op-soha" class="op">
+<div class="row spread"><h3><a href="lex.html?word=soha#w-soha">soha</a>　表示吃惊</h3><code>a</code></div>
+<p>可作独立话轮。短式 a! 只在独立感叹时使用，与借词前缀 a 分开读。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=soha&amp;alternate=1&amp;fragment=1"><code>soha</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@surprise</code><a href="lex.html?pattern=soha">套用范式 →</a></div></section>
+<section id="op-hakehi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hakehi#w-hakehi">hakehi</a>　表示突然明白</h3><code>a</code></div>
+<p>表示突然明白，短式 ya! 独立成句，句内 ya 是工具。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=hakehi&amp;alternate=1&amp;fragment=1"><code>hakehi</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@realization</code><a href="lex.html?pattern=hakehi">套用范式 →</a></div></section>
+<section id="op-pudeha" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pudeha#w-pudeha">pudeha</a>　痛呼</h3><code>a</code></div>
+<p>表达说者的痛感，可单独成轮。描述别人的疼痛时另用普通谓述。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=pudeha&amp;alternate=1&amp;fragment=1"><code>pudeha</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@pain</code><a href="lex.html?pattern=pudeha">套用范式 →</a></div></section>
+<section id="op-hapu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hapu#w-hapu">hapu</a>　表示反感</h3><code>a</code></div>
+<p>表达厌恶，不等于逻辑否定。单独成轮，无需给出引起它的对象。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=hapu&amp;alternate=1&amp;fragment=1"><code>hapu</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@disgust</code><a href="lex.html?pattern=hapu">套用范式 →</a></div></section>
+<section id="op-haha" class="op">
+<div class="row spread"><h3><a href="lex.html?word=haha#w-haha">haha</a>　笑声</h3><code>a</code></div>
+<p>发出笑声，可缩为独立的 ha!。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=haha&amp;alternate=1&amp;fragment=1"><code>haha</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@amusement</code><a href="lex.html?pattern=haha">套用范式 →</a></div></section>
+<section id="op-halo" class="op">
+<div class="row spread"><h3><a href="lex.html?word=halo#w-halo">halo</a>　犹豫声</h3><code>a</code></div>
+<p>表达停顿犹豫，可单独成轮。不引入实体标签，也不要求对方给出答案。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=halo&amp;alternate=1&amp;fragment=1"><code>halo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@hesitation</code><a href="lex.html?pattern=halo">套用范式 →</a></div></section>
+<section id="op-habama" class="op">
+<div class="row spread"><h3><a href="lex.html?word=habama#w-habama">habama</a>　表示存疑</h3><code>a</code></div>
+<p>表达疑惑。若要求对方判定一个命题，改用 bafe。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=habama&amp;alternate=1&amp;fragment=1"><code>habama</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@doubt</code><a href="lex.html?pattern=habama">套用范式 →</a></div></section>
+<section id="op-lofaha" class="op">
+<div class="row spread"><h3><a href="lex.html?word=lofaha#w-lofaha">lofaha</a>　表示如释重负</h3><code>a</code></div>
+<p>表示说者在担忧后松了一口气。可接在好消息之后，独立构成一次反应。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=lofaha&amp;alternate=1&amp;fragment=1"><code>lofaha</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@relief</code><a href="lex.html?pattern=lofaha">套用范式 →</a></div></section>
+<section id="op-hatafe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=hatafe#w-hatafe">hatafe</a>　表示赞叹</h3><code>a</code></div>
+<p>表达赞叹。短式 wa! 独立成句，句内 wa 指地方。</p>
+<small>无显式参数 → a</small>
+<a class="example" href="read.html?text=hatafe&amp;alternate=1&amp;fragment=1"><code>hatafe</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@admiration</code><a href="lex.html?pattern=hatafe">套用范式 →</a></div></section>
+<section id="op-sopiha" class="op">
+<div class="row spread"><h3><a href="lex.html?word=sopiha#w-sopiha">sopiha</a>　对命题内容感到惊讶</h3><code>p&gt;a</code></div>
+<p>先给造成惊讶的命题，随后表达对此内容的反应。</p>
+<small>$1 p → a</small>
+<a class="example" href="read.html?text=na%20yu%20geyo%20ni%20sopiha&amp;alternate=1&amp;fragment=1"><code>na yu geyo ni sopiha</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@expressSurprise</code><a href="lex.html?pattern=sopiha">套用范式 →</a></div></section>
+<h2 id="s23">语言知识与文化</h2><section id="op-tebegi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=tebegi#w-tebegi">tebegi</a>　画出某一题材，题材可虚构</h3><code>R</code></div>
+<p>画者在前、题材在后。量化目标在画面内解释，画一只鸟不要求现实中有对应的鸟。画的动作与题材共用一个实例。</p>
+<small>$1 e　$2 e → p　画者 → 所画内容</small>
+<a class="example" href="read.html?text=wi%20tebegi%20mutateka%20i%20dupa&amp;fragment=1"><code>wi tebegi mutateka i dupa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@drawAbout</code><a href="lex.html?pattern=tebegi">套用范式 →</a></div></section>
+<h2 id="s24">群体与分配</h2><section id="op-dutihe" class="op">
+<div class="row spread"><h3><a href="lex.html?word=dutihe#w-dutihe">dutihe</a>　取满足数量要求的子集</h3><code>N&gt;e&gt;Q</code></div>
+<p>先给成员性质和人数，选出恰有此人数的子集。主述落在整个群体上。</p>
+<small>$1 N　$2 e　$3 N → p　成员性质 → 集合大小</small>
+<a class="example" href="read.html?text=dogeka%20dutihe%20dumu%20na%20geyo%20heda%20ni&amp;fragment=1"><code>dogeka dutihe dumu na geyo heda ni</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@groupOf</code><a href="lex.html?pattern=dutihe">套用范式 →</a></div></section>
+<section id="op-heda" class="op">
+<div class="row spread"><h3><a href="lex.html?word=heda#w-heda">heda</a>　全体成员都符合所给性质</h3><code>N&gt;N</code></div>
+<p>给定性质后逐一检验群体成员，将个体谓述转成对群体的要求。</p>
+<small>$1 N　$2 e → p</small>
+<a class="example" href="read.html?text=dogeka%20taheso%20na%20geyo%20heda%20ni&amp;fragment=1"><code>dogeka taheso na geyo heda ni</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@eachMember</code><a href="lex.html?pattern=heda">套用范式 →</a></div></section>
+<section id="op-taheso" class="op">
+<div class="row spread"><h3><a href="lex.html?word=taheso#w-taheso">taheso</a>　取至少有两个成员的子集</h3><code>N&gt;Q</code></div>
+<p>选出至少有两名成员的群体，具体人数未定。与给定确数的 dutihe 对比。</p>
+<small>$1 N　$2 N → p</small>
+<a class="example" href="read.html?text=dogeka%20taheso%20na%20geyo%20heda%20ni&amp;fragment=1"><code>dogeka taheso na geyo heda ni</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@pluralGroup</code><a href="lex.html?pattern=taheso">套用范式 →</a></div></section></article></div>
+</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
+</body></html>

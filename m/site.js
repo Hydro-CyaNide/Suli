@@ -22,31 +22,7 @@ function ready(){
 }
 if(tool==='read'){
  if(mine.length)message('已载入 '+mine.length+' 个个人词条');
-html('samples',samples.map(([label,s],i)=>'<button data-sample="'+i+'"><small>'+label+'</small><code>'+esc(s)+'</code></button>').join(''));
-function analyze(){
- const s=id('input').value;
- try{
-  const r=Logic.analyze(s,{fragment:id('fragment').checked,alternate:id('alternate').checked});
-  const tokens=[...new Set([].concat(...Reader.scan(s)).filter(x=>!x.kind&&Reader.entry(x.w)).map(x=>x.w))];
-  let out='<div class="formula"><small>逻辑式</small>'+esc(r.formula)+'</div>';
-  for(const alert of r.alerts)out+='<p class="err">'+esc(alert)+'</p>';
-  out+='<h3>分组树　<small>中心在括号内排第一</small></h3>'+r.steps.map((x,i)=>'<div class="tree"><small>'+(i+1)+'　/　'+esc(x.type)+(x.reply?'　回应第 '+x.reply+' 轮':'')+'</small><code>'+esc(x.tree)+'</code></div>').join('');
-  if(r.log.length)out+='<details open><summary>组合步骤</summary><ol>'+r.log.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details>';
-  const labels=Object.entries(r.labels);if(labels.length)out+='<p>可及标签　'+labels.map(([w,v])=>entryLink(w)+' = '+esc(v)).join('　')+'</p>';
-  out+='<div class="row"><small>查词</small>'+tokens.map(entryLink).join('')+'</div>';
-  html('out',out)
- }catch(e){html('out','<div class="err">'+esc(e.message)+'</div>')}
-}
-id('analyze').onclick=analyze;id('fragment').onchange=id('alternate').onchange=analyze;
-id('input').oninput=()=>html('out','');id('input').onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')analyze()};
-function loadText(s,fragment=false){id('input').value=s;id('fragment').checked=fragment;analyze()}
-
- id('samples').onclick=e=>{
-  const b=e.target.closest('button');if(!b)return;
-  loadText(samples[b.dataset.sample][1]);if(innerWidth<941)id('input').scrollIntoView()
- };
- loadText(args.get('text')||id('input').value,args.get('fragment')==='1');
- ready();return
+ readerUI({id,html,esc,args,ready});return
 }
 const forms=w=>w.match(/../g);
 let all=[...Words.values()];
@@ -65,13 +41,14 @@ function select(w,focus=false){
  if(!x){html('entry','<h2>未找到</h2><p>试试输入一拍，或清空主题筛选。</p>');return}
  document.querySelectorAll('#matches .hit').forEach(b=>b.classList.toggle('active',b.dataset.word===w));
  if(x.stem){html('entry','<small>规则派生</small><h2>'+x.stem+'<span style="color:#a34724">n</span>'+x.end+'</h2><p>'+esc(x.meaning)+'</p><p>词干 '+entryLink(x.stem)+'　后缀 '+entryLink(x.end)+'</p><p>'+(x.type==='Q'?'引入后用 '+entryLink(x.stem+'nhoti')+' 接续。':'整个词形作一个独立标签，使用前需要绑定。')+'</p>');if(focus&&innerWidth<941)id('entry').scrollIntoView();return}
- const sign=Logic.symbols[w]||Logic.constants[w]||'';
+ const op=x.primitive||w,sign=Logic.symbols[op]||Logic.constants[op]||'';
  const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(Array.from(x.hint)[i])+'」</small></a>').join('');
  const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
  const ex=examples[w];
  html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
  '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
  (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
+ (x.special?'<p><a href="special.html#op-'+op+'">特殊实词详解 · @'+Patterns[op][0]+'</a></p>':'')+
  (ex||'')+(aff.length?'<details><summary>可用派生</summary><div class="row">'+aff.join('')+'</div></details>':'')+
  '<p><a href="logic.html#s1">读懂类型 →</a></p>'+(x.personal?actions(x):''));
  if(focus&&matchMedia('(max-width:940px)').matches)id('entry').scrollIntoView()
@@ -102,20 +79,53 @@ id('matches').onclick=e=>{
  if(b.id==='more'){const scroll=id('matches').scrollTop;limit+=60;matches();id('matches').scrollTop=scroll}
 };
 function trial(x){
+ if(x.primitive)return Personal.trial(x).text;
  const n=Logic.slots(x.type).length-1;
  return (n?'wi ':'')+x.word+(n>1?' yu':'')+(n>2?' wi':'')
 }
 function actions(x){
  const text=trial(x);
  return (x.script?'<div class="tree">语义脚本<code>'+esc(x.script)+'</code></div>':'')+
- '<div class="row"><a href="read.html?text='+encodeURIComponent(text)+'&amp;fragment=1">在解析器试用 →</a>'+
+ '<div class="row"><a href="read.html?text='+encodeURIComponent(text)+'&amp;fragment=1'+(x.primitive&&Personal.trial(x).alternate?'&amp;alternate=1':'')+'">在解析器试用 →</a>'+
  '<button data-edit="'+x.word+'">编辑</button><button data-delete="'+x.word+'">删除</button></div>'
 }
 let editing='';
 const editor=id('editor'),fields=['word','type','meaning','hint','roles','script'];
+const pattern=id('pattern');
+const topicGroups=new Map();
+for(const [w,[code]] of Object.entries(Patterns)){
+ const {topic,meaning}=Words.get(w);
+ if(!topicGroups.has(topic)){
+  const group=document.createElement('optgroup');group.label=topic;
+  pattern.appendChild(group);topicGroups.set(topic,group)
+ }
+ topicGroups.get(topic).appendChild(new Option(w+' · '+meaning+' · @'+code,w))
+}
+function preset(w){
+ pattern.value=w||'';
+ id('patternDoc').href='special.html'+(w?'#op-'+w:'');
+ id('type').disabled=!!w;
+ id('word').placeholder=w?'请填新的词形':'pugeyo';
+ if(w)id('type').value=Words.get(w).type;
+ signature()
+}
+pattern.onchange=()=>{
+ const w=pattern.value;
+ if(w){
+  id('script').value='@'+Patterns[w][0];
+  if(!id('meaning').value||id('meaning').value===id('meaning').dataset.auto){
+   id('meaning').value=Words.get(w).meaning;id('meaning').dataset.auto=id('meaning').value
+  }
+ }else{
+  if(id('meaning').value===id('meaning').dataset.auto)id('meaning').value='';
+  id('script').value='';id('type').value='N'
+ }
+ preset(w);feedback('')
+};
+id('script').oninput=()=>preset(Personal.commands.get(id('script').value.trim()));
 function signature(){
  const sig=Logic.slots(id('type').value),out=sig.pop();
- id('signature').textContent=(sig.map((t,i)=>'$'+(i+1)+' 为实体').join('，')||'无参数')+'　→　'+(out==='p'?'命题':'实体')
+ id('signature').textContent=(sig.map((t,i)=>'$'+(i+1)+' '+t).join('，')||'无参数')+'　→　'+({p:'命题',e:'实体',a:'交际行为'}[out]||out)
 }
 function feedback(s,error=false){
  id('feedback').textContent=s;id('feedback').className=error?'err':''
@@ -125,7 +135,7 @@ function edit(item={}){
  fields.forEach(k=>id(k).value=item[k]||(k==='type'?'N':''));
  id('word').readOnly=!!editing;id('demo').hidden=!!editing;
  id('editTitle').textContent=editing?'编辑 '+editing:'添加词条';
- editor.hidden=false;signature();feedback('');editor.scrollIntoView();id(editing?'meaning':'word').focus()
+ id('meaning').dataset.auto='';editor.hidden=false;preset(item.primitive);feedback('');editor.scrollIntoView();id(editing?'meaning':'word').focus()
 }
 function validate(){
  const data={};fields.forEach(k=>data[k]=id(k).value);
@@ -152,7 +162,7 @@ id('check').onclick=()=>{
   Words.set(x.word,x);
   try{
    const s=trial(x);
-   feedback('检查通过　'+s+'　→　'+Logic.analyze(s,{fragment:true}).formula)
+   feedback('检查通过　'+s+'　→　'+Logic.analyze(s,{fragment:true,alternate:!!(x.primitive&&Personal.trial(x).alternate)}).formula)
   }finally{Personal.install(mine)}
  }catch(e){feedback(e.message,true)}
 };
@@ -202,6 +212,8 @@ const requested=args.get('word')||'';
 if(owns(Parts,args.get('cv')))cv=args.get('cv');
 else if(Reader.entry(requested))q.value=requested;
 search(q.value||cv?'':'wi');updateCount();ready();id('add').hidden=false;
-if(args.get('new')==='pugeyo')id('demo').click();
+if(owns(Patterns,args.get('pattern'))){
+ edit();pattern.value=args.get('pattern');pattern.onchange()
+}else if(args.get('new')==='pugeyo')id('demo').click();
 else if(q.value&&innerWidth<941)id('entry').scrollIntoView()
 })();

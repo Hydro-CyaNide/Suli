@@ -34,15 +34,20 @@ function adapted(s){
  }
  return k>0;
 }
-function scan(s){
+function scan(s,stream){
  const out=[];let items=[],i=0;
- const finish=()=>{if(items.length)out.push(items);items=[]};
+ const flush=row=>{
+  if(!row.length)return;
+  out.push(row);
+  if(stream)for(const t of row)stream.push(t)
+ };
+ const finish=()=>{flush(items);items=[]};
  while(i<s.length){
   const at=i,ch=s[i];
   if(/[.!。！\r\n]/.test(ch)){finish();i++;continue}
   if(/\s/u.test(ch)){i++;continue}
   const short=!items.length&&/^(ha|a|ya|wa)[!！。.]/i.exec(s.slice(i,i+3));
-  if(short){items.push({w:({ha:'haha',a:'soha',ya:'hakehi',wa:'hatafe'})[short[1].toLowerCase()],at});i+=short[0].length;finish();continue}
+  if(short){items.push({w:({ha:'haha',a:'soha',ya:'hakehi',wa:'hatafe'})[short[1].toLowerCase()],short:short[1],at});i+=short[0].length;finish();continue}
   if(ch==='「'||s.slice(i,i+2).toLowerCase()==='nu'){
    let kind='e',v='';
    if(ch!=='「'){
@@ -72,11 +77,12 @@ function scan(s){
   }
   while(!stop(s[i]))i++;
   const raw=s.slice(at,i),w=raw.toLowerCase();
-  if(w==='ne'){finish();continue}
+  if(w==='ne'){finish();if(stream)stream.push({w,at});continue}
+  if(w==='nane'||w==='neni'){finish();flush([{w,at}]);continue}
   if(['na','ni','i','u'].includes(w)){items.push({w,at});continue}
   if(/^[aoe]/.test(w)){
    if(!adapted(w.slice(1)))error('音译词体不合音系，保留原文可用 nu'+w[0]+'「…」',at);
-   items.push({kind:w[0],v:raw.slice(1),w:raw,at});continue;
+   items.push({kind:w[0],v:raw.slice(1),w:raw,at,stress:raw[0]+'ˈ'+raw.slice(1)});continue;
   }
   if(!entry(w))error('未登记的词形「'+raw+'」，请检查词界或 -n- 后缀',at);
   items.push({w,at});
@@ -86,7 +92,8 @@ function scan(s){
  return out;
 }
 function group(ts){
- if(ts.length===1&&['na','ni'].includes(ts[0].w))return {edge:ts[0].w};
+ if(ts.length===1&&['nane','neni'].includes(ts[0].w))return {edge:ts[0].w};
+ if(ts.length===1&&['na','ni'].includes(ts[0].w))error('na、ni 只作句内分组，段界请用 nane、neni',ts[0].at);
  const stack=[[]];
  function node(row){
   if(!row.length)error('空组没有中心');
@@ -117,6 +124,17 @@ function group(ts){
  return node(stack[0]);
 }
 const tree=n=>n.edge||n.w||'('+[n.head,...n.args].map(tree).join(' ')+')';
-return {entry,labels,targets,error,scan,group,tree,parse:s=>scan(s).map(group)};
+function groupText(rows){
+ const groups=rows.map(group),starts=[];
+ for(let i=0;i<groups.length;i++){
+  if(groups[i].edge==='nane')starts.push(i);
+  if(groups[i].edge==='neni'){
+   if(!starts.length||starts.pop()===i-1)error('neni 之前需要 nane 和一段非空内容',rows[i][0].at)
+  }
+ }
+ if(starts.length)error('尚有段落未用 neni 闭合',rows[starts.pop()][0].at);
+ return groups
+}
+return {entry,labels,targets,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
 })();
 if(typeof module!=='undefined')module.exports=Reader;

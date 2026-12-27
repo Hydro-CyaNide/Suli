@@ -1,0 +1,121 @@
+'use strict';
+function readerUI({id,html,esc,args,ready}){
+ const group=id('group'),example=id('example'),input=id('input'),plugins=[];
+ const structural={na:'开组',ni:'闭组或回括',ne:'分句',nane:'开始语篇段落',neni:'结束语篇段落',i:'轻读，紧缩前后两词',u:'轻读，紧缩前后两词'};
+ const gloss=t=>{
+  const x=Reader.entry(t.w),word=esc(t.w);
+  if(t.kind){
+   const role={o:'由名取指',a:'借作实词',e:'字面文本'}[t.kind];
+   return '<div><code>'+word+'</code><span>'+role+(t.stress?' · '+esc(t.stress):' · 原样串')+'</span></div>'
+  }
+  if(!x)return '<div><code>'+word+'</code><span>'+esc(structural[t.w])+'</span></div>';
+  return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(x.type)+'</small></span></div>'
+ };
+ function render(){
+  const s=input.value,stream=[];
+  let raw,out='';
+  html('gloss','');
+  try{
+   const rows=Reader.scan(s,stream);
+   html('gloss',stream.map(gloss).join(''));
+   raw=Reader.groupText(rows)
+  }catch(err){html('out','<div class="err">'+esc(err.message)+'</div>');return}
+  const fragment=id('fragment').checked,alternate=id('alternate').checked;
+  let r;
+  if(id('logicPlugin').checked){
+   try{
+    r=Logic.analyze(s,{fragment,alternate});
+    out+='<div class="formula"><small>逻辑式</small>'+esc(r.formula)+'</div>';
+    for(const alert of r.alerts)out+='<p class="err">'+esc(alert)+'</p>'
+   }catch(err){out+='<div class="err">逻辑解析 · '+esc(err.message)+'</div>'}
+  }
+  if(id('mathPlugin').checked){
+   try{
+    const lines=MathView.analyze(raw);
+    if(lines.length)out+='<div class="tree math"><small>数学解析 · 数值仅供参考</small>'+lines.map(line=>'<code>'+esc(line)+'</code>').join('')+'</div>';
+    else if(!id('logicPlugin').checked)out+='<small>没有识别到数学表达式。</small>'
+   }catch(err){if(!id('logicPlugin').checked||r)out+='<p class="err">数学解析 · '+esc(err.message)+'</p>'}
+  }
+  for(const plug of plugins){
+   if(!plug.box.checked)continue;
+   const matches=stream.filter(t=>!t.kind&&plug.notes.has(t.w));
+   out+='<div class="tree"><small>'+esc(plug.name)+'</small>'+
+    (matches.length?matches.map(t=>'<p>'+esc(t.w)+' · '+esc(plug.notes.get(t.w))+'</p>').join(''):'没有匹配的词。')+'</div>'
+  }
+  let n=0;
+  out+='<h3>分组树　<small>中心在括号内排第一</small></h3>';
+  for(const row of raw){
+   if(row.edge){out+='<p class="boundary">'+row.edge+' · '+structural[row.edge]+'</p>';continue}
+   const step=r&&r.steps[n++];
+   out+='<div class="tree">'+(step?'<small>'+n+'　/　'+esc(step.type)+(step.reply?'　回应第 '+step.reply+' 轮':'')+'</small>':'')+'<code>'+esc(Reader.tree(row))+'</code></div>'
+  }
+  if(r){
+   if(r.log.length)out+='<details open><summary>组合步骤</summary><ol>'+r.log.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol></details>';
+   const labels=Object.entries(r.labels);
+   if(labels.length)out+='<p>可及标签　'+labels.map(([w,v])=>esc(w)+' = '+esc(v)).join('　')+'</p>'
+  }
+  html('out',out)
+ }
+ function choices(){
+  example.options.length=0;example.add(new Option('选择例句或自行输入',''));
+  let last,section;
+  for(const [number,topic,label] of corpus){
+   if(group.value&&group.value!==topic)continue;
+   if(last!==topic){
+    section=document.createElement('optgroup');section.label=topic;example.appendChild(section);last=topic
+   }
+   section.appendChild(new Option(number+' · '+label,String(number)))
+  }
+ }
+ const groups=new Map();
+ for(const [,topic] of corpus)groups.set(topic,(groups.get(topic)||0)+1);
+ for(const [name,count] of groups)group.add(new Option(name+' · '+count,name));
+ group.onchange=choices;choices();
+ function load(s,fragment,alternate,label){
+  input.value=s;id('fragment').checked=!!fragment;id('alternate').checked=!!alternate;
+  id('caption').textContent=label||'';render()
+ }
+ example.onchange=()=>{
+  const item=corpus.find(x=>x[0]===+example.value);
+  if(item)load(item[3],false,item[4],item[1]+' · '+item[2])
+ };
+ html('samples',samples.map(([label,s],i)=>'<button data-sample="'+i+'"><small>'+label+'</small><code>'+esc(s)+'</code></button>').join(''));
+ id('samples').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const [label,s]=samples[b.dataset.sample];example.value='';load(s,false,false,label);
+  if(innerWidth<941)input.scrollIntoView()
+ };
+ id('install').onclick=()=>id('pluginFile').click();
+ id('pluginFile').onchange=()=>{
+  const file=id('pluginFile').files[0],status=id('pluginStatus');
+  if(!file)return;
+  id('pluginFile').value='';
+  if(file.size>250000){status.textContent='插件最大为 250 KB';return}
+  const reader=new FileReader();
+  reader.onerror=()=>status.textContent='文件读取失败';
+  reader.onload=()=>{
+   try{
+    const {name,notes}=JSON.parse(reader.result);
+    if(typeof name!=='string'||!name.trim()||name.length>50||!notes||typeof notes!=='object'||Array.isArray(notes))throw Error('请按样例填写 name 和 notes');
+    const entries=Object.entries(notes);
+    if(!entries.length||entries.some(([w,v])=>!/^([a-z]+)$/.test(w)||typeof v!=='string'||v.length>500))throw Error('批注需由小写词形和文字组成');
+    if(plugins.some(p=>p.name===name))throw Error('已载入同名插件');
+    const label=document.createElement('label'),box=document.createElement('input');
+    box.type='checkbox';box.checked=true;box.onchange=render;
+    label.appendChild(box);label.appendChild(document.createTextNode(name));id('extensions').appendChild(label);
+    plugins.push({name,notes:new Map(entries),box});status.textContent='已载入 '+entries.length+' 条批注';render()
+   }catch(err){status.textContent=err.message}
+  };
+  reader.readAsText(file)
+ };
+ for(const k of ['logicPlugin','mathPlugin','fragment','alternate'])id(k).onchange=render;
+ document.addEventListener('click',e=>{if(!id('plugins').contains(e.target))id('plugins').open=false});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')id('plugins').open=false});
+ id('analyze').onclick=render;
+ input.oninput=()=>{html('out','');html('gloss','');example.value='';id('caption').textContent=''};
+ input.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')render()};
+ if(args.has('example'))example.value=args.get('example');
+ if(example.value&&!args.has('text'))example.onchange();
+ else load(args.get('text')||input.value,args.get('fragment')==='1',args.get('alternate')==='1');
+ ready()
+}
