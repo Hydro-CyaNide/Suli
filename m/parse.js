@@ -1,6 +1,7 @@
 'use strict';
 const Reader=(()=>{
 const numbers=typeof module==='undefined'?Numerals:require('./numbers');
+const spelling=typeof module==='undefined'?Spelling:require('./spell');
 const lex=typeof module==='undefined'?Words:require('./words').Words;
 function error(m,i){throw Error((i===undefined?'':'第 '+(i+1)+' 位　')+m)}
 const stop=c=>!c||/[\s.!。！]/u.test(c);
@@ -14,10 +15,19 @@ function entry(word){
   if(num)return lex.get(num.word)||numbers.entry(num);
   return
  }
- const [stem,end,...rest]=word.split('n'),base=lex.get(stem);
- if(!base||base.special||rest.length)return;
+ // 只剥掉末尾的派生后缀。词干自己可以带有多个 -n-。
+ const match=/^(.+)n(hoti|hopa|homu|hofo|hodo|hohe|kiho)$/.exec(word);
+ if(!match)return;
+ const [,stem,end]=match,base=lex.get(stem);
+ if(!base||base.special)return;
  if(labels.includes(end))return {word,stem,end,type:'e',meaning:'派生标签 · '+base.meaning};
  if(end==='kiho'&&['N','e>p'].includes(base.type))return {word,stem,end,type:'Q',meaning:'引入 · '+base.meaning};
+}
+function units(word){return word.split('-n-').join('').match(/../g)||[]}
+function stress(word){
+ const x=entry(word),stem=x&&x.stem||word;
+ const segments=stem.split('-n-').map(part=>units(part).join('.'));
+ return 'ˈ'+segments.join('n.ˌ')+(x&&x.end?'n.'+units(x.end).join('.'):'')
 }
 function adapted(s){
  let i=0,k=0;
@@ -65,6 +75,33 @@ function scan(s,stream){
   if(ch==='.'&&/[0-9]/.test(s[i+1])&&(!i||/\s/.test(s[i-1])))error('小数点前要写整数部分，如 0.5',at);
   if(/[.!。！\r\n]/.test(ch)){finish();i++;continue}
   if(/\s/u.test(ch)){i++;continue}
+  // 方括号内的点、大小写、前导零都是字符，优先于分句和数词。
+  if(ch==='['||(/[aeo]/i.test(ch)&&s[i+1]==='[')){
+   const end=s.indexOf(']',i);
+   if(end<0)error('字母串缺少 ]',at);
+   i=end+1;
+   if(!stop(s[i]))error('字母串后请分词',i);
+   const w=s.slice(at,i);
+   let v;
+   try{v=spelling.parse(w)}catch(e){error(e.message,at)}
+   items.push({w,kind:v.kind,v:v.text,at,spelling:v});continue
+  }
+  // 接受完整拼读转写。裸字母名只在拼读器中解码，保留旧音译词的解释。
+  if((ch==='n'||ch==='N')&&/^(?:nu[ao][ \t]+)?nau(?=[\s.!。！]|$)/i.test(s.slice(i))){
+   let closed=false;
+   while(i<s.length&&!/[\r\n.!。！]/.test(s[i])){
+    const start=i;
+    while(!stop(s[i]))i++;
+    if(s.slice(start,i).toLowerCase()==='noi'){closed=true;break}
+    while(/[ \t]/.test(s[i]))i++;
+    if(i===start)error('拼读单元之间请用空格',i)
+   }
+   if(!closed)error('完整拼读缺少 noi',at);
+   const w=s.slice(at,i);
+   let v;
+   try{v=spelling.parse(spelling.decode(w))}catch(e){error(e.message,at)}
+   items.push({w,kind:v.kind,v:v.text,at,spelling:v});continue
+  }
   const short=!items.length&&/^(ha|a|ya|wa)[!！。.]/i.exec(s.slice(i,i+3));
   if(short){items.push({w:({ha:'haha',a:'soha',ya:'hakehi',wa:'hatafe'})[short[1].toLowerCase()],short:short[1],at});i+=short[0].length;finish();continue}
   if(ch==='「'||s.slice(i,i+2).toLowerCase()==='nu'){
@@ -101,8 +138,9 @@ function scan(s,stream){
   if(w==='nane'||w==='neni'){finish();flush([{w,at}]);continue}
   if(['na','ni','no','i','u'].includes(w)){items.push({w,at});continue}
   if(/^[aoe]/.test(w)){
-   if(!adapted(w.slice(1)))error('音译词体不合音系，保留原文可用 nu'+w[0]+'「…」',at);
-   items.push({kind:w[0],v:raw.slice(1),w:raw,at,stress:raw[0]+'ˈ'+raw.slice(1)});continue;
+   const pieces=raw.slice(1).split(/-u-/i);
+   if(pieces.some(part=>!part||!adapted(part.toLowerCase())))error('音译词体不合音系，保留原文可用 nu'+w[0]+'「…」',at);
+   items.push({kind:w[0],v:pieces.join(' '),w:raw,at,phonetic:true,stress:raw[0]+'ˈ'+pieces.join('.ʔu.ˌ')});continue;
   }
   const cut=w.search(/[aeiou0-9][iu]/)+1;
   if(cut){
@@ -153,6 +191,11 @@ function group(ts){
   }
   if(x.w==='i'||x.w==='u'){
    const a=row.pop(),b=ts[++k];
+   if(a&&a.phonetic){
+    if(x.w!=='i'||x.joined||!b||!b.w||(!b.phonetic&&(b.kind||!entry(b.w))))error('音译词在左时用独立的 i，右侧接一个本土实词或音译词',x.at);
+    x.foreign=true;
+    row.push(node([a,b]));continue
+   }
    if(!a||!a.w||a.kind||a.w==='no'||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
    const link='aou'.includes(a.w.slice(-1))?'i':'u';
    if(link!==x.w)error('这里需要紧缩元音 '+link,x.at);
@@ -175,6 +218,6 @@ function groupText(rows){
  if(starts.length)error('尚有段落未用 neni 闭合',rows[starts.pop()][0].at);
  return groups
 }
-return {entry,numbers,labels,targets,modifiers,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
+return {entry,numbers,spelling,units,stress,labels,targets,modifiers,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
 })();
 if(typeof module!=='undefined')module.exports=Reader;

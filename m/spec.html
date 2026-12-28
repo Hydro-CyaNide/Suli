@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语言设定 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=7"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语言设定 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=8"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
-<nav><a href="learn.html">教材</a><a aria-current="page" href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<nav><a href="learn.html">教材</a><a aria-current="page" href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a><a href="spell.html">拼读</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
 <main class="wrap">
 <div class="bookhead row spread"><div class="tag">语言设定</div><a href="#s1">开始阅读 ↓</a></div>
 <div class="bookgrid"><aside id="toc" aria-label="目录"><a href="#s1">音段和读法</a>
@@ -13,7 +13,8 @@
 <a href="#s6">同一项的连续修饰</a>
 <a href="#s7">句界、段界与感叹</a>
 <a href="#s8">数字与序数的词形</a>
-<a href="#s9">形式速查</a></aside>
+<a href="#s9">形式速查</a>
+<a href="#s10">字母、简称与编号</a></aside>
 <article id="pages"><h1>语音、词形与句法</h1>
 <p>素理语·记形差分以重音标记口语实词的词体起点，以空白标记书面词界。词汇取义、规则派生、句法分组分别处理。以下规定以小写拼写示例。</p>
 <h2 id="s1">音段和读法</h2>
@@ -29,7 +30,7 @@
 <p>本土音节为辅音加元音。wu 和 yi 不用。n 起首的五拍留给结构层，余下 63 拍见部件表。辅音前的 n 可随发音部位读成 [n]、[ŋ] 或 [ɲ]。紧邻的元音分别读出，必要时以轻微喉塞分开。</p>
 <p>本土实词首拍重读，其余各拍完整轻读。结构标记和 a、o、e 前缀永不重读。相邻词如容易听混，可在词间短停。ˈwi.yu 表示包括听者的我们，ˈwi ˈyu 是两个位置。教学用的点与重音号不输入解析器。</p>
 <h2 id="s2">词与部件</h2>
-<p>普通登记词长一至四拍。只有 wa 地方、we 机器、wi 我、wo 水、ya 工具、ye 人、yo 房间、yu 你可以单拍出现。多拍词连写，整词取义。每一拍有核心概念，词条另给出一字提示。部件组合不自动赋予一个新词资格。</p>
+<p>单段本土词长一至四拍。只有 wa 地方、we 机器、wi 我、wo 水、ya 工具、ye 人、yo 房间、yu 你可以单拍出现。多拍词连写，整词取义。每一拍有核心概念，词条另给出一字提示。部件组合不自动赋予一个新词资格。</p>
 <div class="wide"><table>
 <tr><th>通道</th><th>主动 pi</th><th>结果 gu</th><th>器官 de</th></tr>
 <tr><td>po 光</td><td>popi 看向</td><td>pogu 看见</td><td>pode 眼睛</td></tr>
@@ -39,6 +40,9 @@
 </table></div>
 <p>具象联想只帮助回忆。例如 poya 眼镜、lopoya 显微镜、lupoya 浏览器共享视觉和器具这两拍。词义与论元顺序查整词。看见不要求有意注视。</p>
 <h2 id="s3">有规则的词内派生</h2>
+<p>本土复合词用 -n- 连接两个或更多已登记的普通单段实词，不能使用数词、标签或专用算子作词段。n 作前段韵尾，不另占拍。第一段首拍主重读，其余各段首拍次重读。整词只有一个类型和一套论元，不自动解释成各段性质的交集。一般术语可先限定后类别，物种名称可按属名、种加词排列。只有登记后的整词才可直接使用。</p>
+<a class="example" href="read.html?text=wopade-n-dipugi&amp;fragment=1"><code>wopade-n-dipugi</code><small>肾脏疾病。wopade 和 dipugi 分别提示肾脏和疾病类别。</small></a>
+<p>wopade-n-dipugi 读 ˈwo.pa.den.ˌdi.pu.gi。引入式 wopade-n-dipuginkiho 读 ˈwo.pa.den.ˌdi.pu.gin.ki.ho。词内分段符带横线，标签后缀直接连写在整个词干末尾。</p>
 <p>普通登记词 X 可接 n 和一个标签。n 贴着前词读，后缀不另起重音。派生结果可以超过四拍。结构词、专用算子、借词与派生结果不再接后缀。词典详情列出每个词可用的派生。</p>
 <div class="wide"><table>
 <tr><th>序位</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr>
@@ -55,6 +59,8 @@
 <tr><td>e</td><td>指向字面文本</td><td>eMira</td><td>nue「Mira」 或 「Mira」</td></tr>
 </table></div>
 <p>a、o、e 各占一拍，和 i、u 一样永不重读。重音落在紧随其后的音译词体第一拍。词体至少有一个音节核，不设拍数上限。仅首音节可无声母。非首音节仍可以单元音作韵核，但核前必须有辅音。oAmi 读 oˈa.mi，轻读的 o 与重读的 a 各自成拍，不合并为双元音。oMira 读 oˈmi.ra，aLumi 读 aˈlu.mi，eMira 读 eˈmi.ra。允许辅音连缀，y、w 只紧邻核。核为单元音或 ai、au、ei、eu、iu、oi、ou、ui。双元音算一拍。尾辅音可补 e。t-s、s-h 用短横分读。n 在音译中属于词体。</p>
+<p>多段音译只在开头写一次 a、o 或 e。用 -u- 连接各段，读轻拍 ʔu，喉塞起音不能省。各段独立满足音译规则，可以元音起首。首段首拍主重读，其余各段首拍次重读。整个词占一个位置。每个 -u- 表示名称中的一个空格，需保留其他分隔符时用 nu。</p>
+<a class="example" href="read.html?text=eMira-u-Li%20meti%20%E3%80%8CMira%20Li%E3%80%8D"><code>eMira-u-Li meti 「Mira Li」</code><small>多段文本和原样文本相同。</small></a>
 <a class="example" href="read.html?text=oMalika%20gado%20tule"><code>oMalika gado tule</code><small>马莉卡带着一封信。</small></a>
 <a class="example" href="read.html?text=wi%20aLumi%20yu"><code>wi aLumi yu</code><small>在句中借用一个二元关系。</small></a>
 <p>空格有意义。wi aLumiyu 会借入另一项一元性质。需要保留拼写、空白和标点时用 nu 系列。普通词不分大小写，专用串保留大小写。引号按层配对，反斜线转义引号和反斜线本身。只有文本可空。</p>
@@ -70,7 +76,10 @@
 <tr><td>AuB</td><td>A 收 e 或 i 时紧缩</td></tr>
 <tr><td>no R B 或 A R no</td><td>给二元关系留出主项或宾语，整组得到性质</td></tr>
 </table></div>
-<p>分组从左至右。na 开一层，ni 先闭最近一层。无层可闭时收拢句首至此的全部顶层项，至少两项，且后面必须有新项。到句末自动闭合尚开的组。显式组容许一项，空组非法。组的结果可以再作另一组的中心。紧缩元音与两词连写，单独轻读一拍。两端各保留原重音，如 wiumigu，读 ˈwi.u.ˈmi.gu。只接两个本土实词（含数词和合规派生词），不能连用或连接引文、音译词、整组。解析器也接受旧的分写。</p>
+<p>分组从左至右。na 开一层，ni 先闭最近一层。无层可闭时收拢句首至此的全部顶层项，至少两项，且后面必须有新项。到句末自动闭合尚开的组。显式组容许一项，空组非法。组的结果可以再作另一组的中心。本土紧缩元音与两词连写，单独轻读一拍。两端各保留原重音，如 wiumigu，读 ˈwi.u.ˈmi.gu。只接两个本土实词（含数词和合规派生词），不能连用或连接引文、音译词、整组。解析器也接受本土紧缩的旧分写。</p>
+<p>左项若是音译词，紧缩只用分写的 i，读轻拍 ʔi，与前词保持喉塞分隔。右项可为一个本土实词或音译词。若只有右项是音译词，或任何一项是字母串、原样串、引文或组，使用 na … ni。紧缩不能连锁。</p>
+<a class="example" href="read.html?text=oMira-u-Li%20i%20pogu%20mifepi"><code>oMira-u-Li i pogu mifepi</code><small>-u- 在名字内部，i 把名字和 pogu 收成一组。</small></a>
+<a class="example" href="read.html?text=aLumi%20i%20dagi%20geyo"><code>aLumi i dagi geyo</code><small>音译词以 i 结尾仍用独立 i。</small></a>
 <a class="example" href="read.html?text=na%20geka%20dagi%20ni%20mifepi"><code>na geka dagi ni mifepi</code><small>显式分组。</small></a>
 <a class="example" href="read.html?text=gekaidagi%20mifepi"><code>gekaidagi mifepi</code><small>紧缩得到同一组。</small></a>
 <a class="example" href="read.html?text=wi%20gado%20tule%20ni%20kese"><code>wi gado tule ni kese</code><small>先合成命题，再标将来。</small></a>
@@ -123,12 +132,60 @@
 <div class="wide"><table>
 <tr><th>单位</th><th>允许的构成</th></tr>
 <tr><td>本土词</td><td>登记词，或一次合格的 n 派生</td></tr>
-<tr><td>原子</td><td>本土词、音译词、原样串、实体空位 no、紧缩或显式组</td></tr>
+<tr><td>原子</td><td>本土词、音译词、字母串、原样串、实体空位 no、紧缩或显式组</td></tr>
 <tr><td>组</td><td>一个或多个原子，依回括规则补全</td></tr>
 <tr><td>句</td><td>组加可选句界，结果为 p 或 a</td></tr>
 <tr><td>段落</td><td>nane 加非空内容，再接 neni，内部允许嵌套</td></tr>
 <tr><td>篇</td><td>一个或多个句子或段落</td></tr>
 </table></div>
-<p>解释时先确定词界与分组，再查签名和作用域。语调、联想、世界知识都不能改写分组。</p><br><a class="go" href="logic.html">读懂形式语义 →</a></article></div>
+<p>解释时先确定词界与分组，再查签名和作用域。语调、联想、世界知识都不能改写分组。</p>
+<h2 id="s10">字母、简称与编号</h2>
+<p>方括号内的大小写、前导零和符号都是内容。[A] 表示字母 A，读 aha。句中直接写 aha 会按 a 加 ha 音译。单个字母也要写方括号。两个字母串之间留空格。</p>
+<div class="wide"><table>
+<tr><th>形式</th><th>所指</th><th>完整拼读</th></tr>
+<tr><td>[DNA] 或 e[DNA]</td><td>文本「DNA」</td><td>nau dei nei aha noi</td></tr>
+<tr><td>o[WHO]</td><td>以 WHO 为名的对象</td><td>nuo nau wei hei oho noi</td></tr>
+<tr><td>a[PCR]</td><td>借作实词，由所在位置定类型</td><td>nua nau pei tsei rei noi</td></tr>
+</table></div>
+<p>完整拼读以 nau [nau̯] 开始，noi [noi̯] 结束。两者各轻读一拍。N 读 nei [nei̯]。名称和借词在 nau 前加 nuo 或 nua，原有的八个口引界标不变。解析器接受方括号或按拍分写的完整拼读。用拼读页可把无空格的读音转写还原成方括号。</p>
+<a class="example" href="read.html?text=nau%20li%20pei%20hei%20noi%20meti%20%5BpH%5D"><code>nau li pei hei noi meti [pH]</code><small>拼读还原同一个文本。</small></a>
+<p>只有独立的纯大写文本串可在口语中短读。如 [DNA] 可直接说 dei nei aha。相邻字母名连成一串，不依停顿区分两个简称。连续说 [DNA] [RNA] 时，用 nau dei nei aha noi nau rei nei aha noi。边界可能混淆时一律完整拼读。</p>
+<div class="wide"><table>
+<tr><th>字母</th><th>读法</th><th>字母</th><th>读法</th><th>字母</th><th>读法</th></tr>
+<tr><td>A</td><td>aha</td><td>J</td><td>jei</td><td>S</td><td>sei</td></tr>
+<tr><td>B</td><td>bei</td><td>K</td><td>kei</td><td>T</td><td>tei</td></tr>
+<tr><td>C</td><td>tsei</td><td>L</td><td>lei</td><td>U</td><td>uhu</td></tr>
+<tr><td>D</td><td>dei</td><td>M</td><td>mei</td><td>V</td><td>vei</td></tr>
+<tr><td>E</td><td>ehe</td><td>N</td><td>nei</td><td>W</td><td>wei</td></tr>
+<tr><td>F</td><td>fei</td><td>O</td><td>oho</td><td>X</td><td>ksei</td></tr>
+<tr><td>G</td><td>gei</td><td>P</td><td>pei</td><td>Y</td><td>yei</td></tr>
+<tr><td>H</td><td>hei</td><td>Q</td><td>kwei</td><td>Z</td><td>zei</td></tr>
+<tr><td>I</td><td>ihi</td><td>R</td><td>rei</td><td></td><td></td></tr>
+</table></div>
+<p>字母名保留首拍重音。元音名读两拍，如 ˈa.ha。辅音名的 ei 合读一拍。C、Q、X 分别起于 /ts/、/kw/、/ks/，J 起于 /dʒ/，Y 起于 /j/。这些读音只用于拼读，不加入 63 个部件。</p>
+<div class="wide"><table>
+<tr><th>标记</th><th>作用</th><th>例子（略去 nau 与 noi）</th></tr>
+<tr><td>li</td><td>下一字母小写</td><td>pH → li pei hei</td></tr>
+<tr><td>lo</td><td>开始连续小写</td><td>ph → lo pei hei</td></tr>
+<tr><td>ta</td><td>恢复大写</td><td>abC → lo aha bei ta tsei</td></tr>
+</table></div>
+<p>进入一串时默认大写，离开时重置。三个标记都要紧接字母名。大写时不能再切到大写，连续小写中不能加 li 或 lo。数字、符号和上下标保持当前状态。规范拼读只看字母顺序，单个小写用 li，连续两个以上用 lo，下个大写前用 ta。</p>
+<div class="wide"><table>
+<tr><th>字符</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+<tr><td>读法</td><td>ge</td><td>ti</td><td>pa</td><td>mu</td><td>fo</td><td>do</td><td>he</td><td>ku</td><td>sa</td><td>bi</td></tr>
+</table></div>
+<p>在界标内逐位读，不加 du 或 dun，不用十、百、千的缩读。点在括号内表示字符。a01bC 读 lo aha ge ti bei ta tsei，不计两端界标。</p>
+<div class="wide"><table>
+<tr><th>符号</th><th>读法</th><th>符号</th><th>读法</th></tr>
+<tr><td>-</td><td>so</td><td>+</td><td>ha</td></tr>
+<tr><td>.</td><td>tu</td><td>/</td><td>me</td></tr>
+<tr><td>#</td><td>fi</td><td>_</td><td>lu</td></tr>
+<tr><td>:</td><td>ko</td><td>上下标</td><td>si 下、pu 上</td></tr>
+</table></div>
+<p>si、pu 只管下一位数字或正负号。连续多位要逐位标。整套拼读支持 52 个拉丁字母、10 个数字、7 个标点和 24 个上下标字符。不合并不同的横线或全角字符。空白、汉字和其他表外字符用 nu 原样引用。方括号不可为空或嵌套。</p>
+<a class="example" href="read.html?text=%5B01%5D%20pume%20%5B1%5D"><code>[01] pume [1]</code><small>两个编号文本不同。</small></a>
+<a class="example" href="read.html?text=%5BH%E2%82%82O%5D%20pume%20%5BH2O%5D"><code>[H₂O] pume [H2O]</code><small>下标 ₂ 读 si pa，普通 2 读 pa。</small></a>
+<a class="example" href="read.html?text=%5BCa%C2%B2%E2%81%BA%5D%20meti%20%E3%80%8CCa%C2%B2%E2%81%BA%E3%80%8D"><code>[Ca²⁺] meti 「Ca²⁺」</code><small>完整读法为 nau tsei li aha pu pa pu ha noi。</small></a>
+<a class="example" href="read.html?text=%5B3.05%5D%20tudu%20ni%20meti%204"><code>[3.05] tudu ni meti 4</code><small>三个数字和一个点，共四个字符。</small></a><br><a class="go" href="logic.html">读懂形式语义 →</a></article></div>
 </main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
 </body></html>

@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语义脚本指南 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=7"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语义脚本指南 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=8"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
-<nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a><a href="spell.html">拼读</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
 <main class="wrap">
 <div class="bookhead row spread"><div class="tag">语义脚本指南</div><a href="lex.html?new=pugeyo">试填示例 →</a></div>
 <div class="bookgrid"><aside id="toc" aria-label="目录"><a href="#s1">先决定要填几个位置</a>
@@ -13,7 +13,7 @@
 <a href="#s6">保存与迁移</a></aside>
 <article id="pages"><h1>给新词写语义脚本</h1>
 <h2 id="s1">先决定要填几个位置</h2>
-<p>在词典里点「添加词条」。词形用 2 至 4 个部件连写，联想字每拍一个，留空就沿用部件的核心字。释义给人读，类型告诉解析器这个词接几项。位置说明按顺序写，例如“听者 → 声源”。</p>
+<p>在词典里点「添加词条」。普通单段词用 2 至 4 个部件连写，联想字每拍一个，留空就沿用部件的核心字。释义给人读，类型告诉解析器这个词接几项。位置说明按顺序写，例如“听者 → 声源”。</p>
 <div class="wide"><table>
 <tr><th>所选类型</th><th>填写顺序</th><th>结果</th></tr>
 <tr><td>N</td><td>$1 实体</td><td>命题，例如“正在睡觉”</td></tr>
@@ -23,6 +23,7 @@
 <tr><td>e&gt;e 或 e&gt;e&gt;e</td><td>一个或两个实体</td><td>实体</td></tr>
 </table></div>
 <p>不写脚本也能用。新词按独立词义解析，命题会有自己的实例变量 r。所有个人词都能派生标签，N 还可用 nkiho 引入对象。</p>
+<p>复合词用 -n- 连接已登记的普通实词，如 tuhe-n-yo。先填写整词的类型和释义。联想字只数各段的部件，-n- 不占位。个人词也可作词段，但要先保存它。导入一份备份时段与整词不分先后。删除仍被用作词段的个人词前，先处理依赖它的复合词。</p>
 <h2 id="s2">动手写第一个定义</h2>
 <p>给 pugeyo 填上“没在睡觉”，选 N。在脚本栏直接写下面这一行，不用写等号、词形定义或分号。</p>
 <div class="wide"><table>

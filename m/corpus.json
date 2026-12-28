@@ -353,5 +353,20 @@
 [352,"空位与紧缩","子组 · 我看见一只帮你的猫","wi pogu na dogeka gime na no safu yu"],
 [353,"空位与紧缩","外层标签与内层空位 · 人人都有书读","yeudagi na hoti holugi na tuhe doti na hoti tupo no"],
 [354,"空位与紧缩","共用动词 · 我看见猫和狗。猫在睡，狗在跑","wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi."],
-[355,"空位与紧缩","话题接续 · 我看到一只猫。它在睡觉","wi pogu dogeka. suho geyo."]
+[355,"空位与紧缩","话题接续 · 我看到一只猫。它在睡觉","wi pogu dogeka. suho geyo."],
+[356,"字母与拼读","大小写 · pH 与 PH 是不同拼写","[pH] pume [PH]"],
+[357,"字母与拼读","前导零 · A01 有三个字符","[A01] tudu ni meti 3"],
+[358,"字母与拼读","字母 A","[A] tuti"],
+[359,"字母与拼读","普通数字与下标 · 两个不同的文本","[H2O] pume [H₂O]"],
+[360,"字母与拼读","符号 · 保留连字符和数字","[IL-6] meti 「IL-6」"],
+[361,"字母与拼读","术语键 · 用 DNA 建立性质","wi pogu na [DNA] kogi"],
+[362,"字母与拼读","名称 · WHO 作为专名和文本","o[WHO] dotu [WHO]"],
+[363,"字母与拼读","借词 · 由位置决定 PCR 的签名","wi a[PCR] togi"],
+[364,"字母与拼读","完整拼读 · 还原 mRNA","nau li mei rei nei aha noi meti [mRNA]"],
+[365,"字母与拼读","编号中的点不分句","[3.05] tudu ni meti 4"],
+[366,"长词与音译","复合词回指 · 先引入再使用完整标签","wi pogu wopade-n-dipuginkiho. wopade-n-dipuginhoti dipugi."],
+[367,"长词与音译","多段名称 · 我看见米拉·李","wi pogu oMira-u-Li"],
+[368,"长词与音译","词内 u 与词间 i · 米拉·李看到的某个对象在唱歌","oMira-u-Li i pogu mifepi"],
+[369,"长词与音译","外来词紧缩 · 前词以 i 结尾仍使用 i","aSuli i dagi geyo"],
+[370,"长词与音译","文本中的多段名称对应一个空格","eMira-u-Li meti 「Mira Li」"]
 ]

@@ -4,16 +4,21 @@ function readerUI({id,html,esc,args,ready}){
  const structural={na:'开组',ni:'闭组或回括',no:'轻读，实体空位，同组同指',ne:'分句',nane:'开始语篇段落',neni:'结束语篇段落',i:'轻读，紧缩前后两词',u:'轻读，紧缩前后两词'};
  const gloss=t=>{
   const x=Reader.entry(t.w),word=esc(t.w);
+  if(t.foreign)return '<div><code>i</code><span>音译词后轻读 ʔi，紧缩两项</span></div>';
   if(t.joined)return '<div><code>'+word+'</code><span>轻读连接元音 · <a href="lex.html?word='+encodeURIComponent(t.joined)+'">'+esc(t.joined)+'</a></span></div>';
   if(t.w==='no')return '<div><a href="lex.html?word=no">no</a><span>'+structural.no+'</span></div>';
   if(t.kind){
    const role={o:'由名取指',a:'借作实词',e:'字面文本'}[t.kind];
+   if(t.spelling){
+    const v=t.spelling;
+    return '<div><a href="spell.html?text='+encodeURIComponent(v.source)+'">'+esc(v.source)+'</a><span>'+role+'<br>'+esc(v.long.join(' '))+(v.short?'<br><small>短读　'+esc(v.short.join(' '))+'</small>':'')+'</span></div>'
+   }
    return '<div><code>'+word+'</code><span>'+role+(t.stress?' · '+esc(t.stress):' · 原样串')+'</span></div>'
   }
   const num=t.numeral||Numerals.lookup(t.w);
   if(num)return '<div><a href="lex.html?word='+word+'">'+esc(t.raw||t.w)+'</a><span>'+esc(num.kind+' · '+num.display)+'<br><code>'+word+'</code><br><small>'+esc(num.stress)+'</small></span></div>';
   if(!x)return '<div><code>'+word+'</code><span>'+esc(structural[t.w])+'</span></div>';
-  return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(Logic.foldLabel(x.primitive||t.w)||x.type)+'</small></span></div>'
+  return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(Logic.foldLabel(x.primitive||t.w)||x.type)+'</small>'+(t.w.includes('-n-')?'<br>'+esc(Reader.stress(t.w)):'')+'</span></div>'
  };
  function render(){
   const s=input.value,stream=[],compact=id('compact').checked;
@@ -22,8 +27,8 @@ function readerUI({id,html,esc,args,ready}){
   html('gloss','');
   try{
    const rows=Reader.scan(s,stream);
-   html('gloss',stream.map(gloss).join(''));
    raw=Reader.groupText(rows);
+   html('gloss',stream.map(gloss).join(''));
    const seen=new Map();
    for(const t of stream)if(t.numeral)seen.set(t.raw,t.numeral);
    if(seen.size)out+='<div class="fold"><b>数字读法</b><small>首拍重读 · <a href="learn.html#s10">第十课</a></small><div>'+

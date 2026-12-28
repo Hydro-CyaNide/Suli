@@ -33,7 +33,7 @@ function parts(){
  }).join('')).join('\n')
  // 默认显示 mi。其他部件通过原生锚点和 :target 切换，关闭脚本也能查词族。
  const units=Object.entries(Parts).sort(([a],[b])=>Number(a==='mi')-Number(b==='mi')).map(([f,[core,label,note]])=>{
-  const family=entries.filter(x=>x.word.match(/../g).includes(f))
+  const family=entries.filter(x=>Reader.units(x.word).includes(f))
   const links=family.map(x=>`<a href="lex.html?word=${x.word}#w-${x.word}" title="${esc(x.meaning)}">${x.word}</a>`).join(' ')
   return `<section id="p-${f}"><div class="row spread"><h2>${f} · ${core}</h2><a href="#keys">返回部件表 ↑</a></div>
 <h3>${esc(label)}</h3><p>${esc(note)}</p><a class="link" href="lex.html?cv=${f}">在词典中筛选 →</a>
@@ -45,13 +45,14 @@ function parts(){
 // 将交互工具与同一次构建的词表打包，避免读取到缓存中的旧版解析脚本。
 function bundle(name,values){
  const data=Object.entries(values).map(([k,v])=>'const '+k+'='+JSON.stringify(v)+';').join('\n')
- const code=['words','numbers','parse','meaning','patterns','personal',...(name==='read'?['math','reader-ui']:[]),'site'].map(f=>read(f+'.js')).join('\n;\n')
+ const modules=name==='spell'?['numbers','spell','spell-ui']:['words','numbers','spell','parse','meaning','patterns','personal',...(name==='read'?['math','reader-ui']:[]),'site']
+ const code=modules.map(f=>read(f+'.js')).join('\n;\n')
  const js=`(function(module){'use strict';\nconst tool="${name}";\n${data}\n${code}\n})();`
  return '<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>\n'
 }
 function reader(){
  const samples=[
-  ...[346,347,349,351,332,333,335,339,322,327,329,323,319,320].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
+  ...[356,357,364,367,346,347,349,351,332,333,335,339,322,327,329,323,319,320].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
   ['简单关系','yu migu wi'],['全称量词','gekaidagi mifepi'],['精确计数','na geka dupa ni mifepi'],
   ['从没唱过','yu mifepi ni suse ni pufe'],['有时没唱','yu mifepi ni pufe ni suse'],
   ['引入与回指','wi migu gekankiho. gekanhoti mifepi.'],['转述','oMira lale yu na howi gado tule'],
@@ -62,7 +63,7 @@ function reader(){
   const expanded=full===r.formula?'':'<details><summary>展开局部实例 r</summary><div class="formula">'+esc(full)+'</div></details>'
   return `<details><summary>${label} · ${esc(s)}</summary><code>${esc(r.steps.map(x=>x.tree).join(' / '))}</code><div class="formula">${esc(r.formula)}</div>${expanded}</details>`
  }).join('\n')
- return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>词间留空格，紧缩式连写，如 yeudagi。句号、换行或 ne 分句。按 Ctrl + Enter 解析。数字可直接写 12、3.05、3/4、2e8 或第3。<a href="learn.html#s10">读法 →</a></p><p id="notice" role="status"></p></div>
+ return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>词间留空格，紧缩式连写，如 yeudagi。用 [pH] 保留大小写。<a href="spell.html">字母拼读 →</a>　句号、换行或 ne 分句。按 Ctrl + Enter 解析。数字可直接写 12、3.05、3/4、2e8 或第3。<a href="learn.html#s10">读法 →</a></p><p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
 <div class="toolbar panel">
 <label>例句分类<select id="group" aria-label="例句分类"><option value="">全部 · ${corpus.length}</option></select></label>
@@ -82,6 +83,35 @@ function reader(){
 <details><summary>快捷例句</summary><div id="samples"></div></details></aside></div></div>
 <div id="fallback" class="panel"><p>实时解析需要 JavaScript。当前可展开以下例句查看分组和逻辑式。</p>${fallback}</div>`,bundle('read',{samples,corpus}))
 }
+
+function spellPage(){
+ const spell=require('./m/spell')
+ const keys=[...spell.letters+'0123456789'].map(c=>`<a class="${/[0-9]/.test(c)?'digit':/[AEIOU]/.test(c)?'vowel':''}" href="spell.html?text=%5B${c}%5D" data-char="${c}"><b>${c}</b>${spell.table[c]}</a>`).join('')
+ const buttons=['DNA','pH','mRNA','NaCl','A01','O0I1','IL-6','H₂O','Ca²⁺','3.05','C++','[DNA] [RNA]','o[WHO]','a[PCR]'].map(x=>`<button>${x}</button>`).join('')
+ const symbols=Object.entries(spell.marks).map(([c,p])=>`<span><b>${c}</b>　${p}</span>`).join('')
+ return page('spell','字母与拼读',`<div class="title"><div class="tag">简称　/　编号　/　符号</div>
+ <h1>字母与拼读</h1><p>按原样输入大小写、数字与上下标。一个简称可省略方括号，多个请写成 [DNA] [RNA]。<a href="spec.html#s10">读完整规则 →</a></p></div>
+ <div class="workspace spelling" id="interactive" hidden>
+ <section class="panel"><h2>从拼写到读音</h2>
+ <form id="forward" class="row"><input id="source" value="[pH]" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="字母串"><button class="go">拼读</button></form>
+ <div id="spellSamples" class="row">${buttons}</div><p class="err" id="problem" role="status"></p>
+ <div id="decoded"><div class="formula"><div class="row spread"><small>完整拼读</small><small id="count"></small></div><div id="voice"></div><small id="value"></small></div>
+ <div id="chips" class="row"></div><p id="short"></p>
+ <div class="row"><button id="copy">复制拼读</button><a id="inspect">试解析 →</a></div></div></section>
+ <section class="panel"><h2>从读音到拼写</h2><p>输入字母串的拼读转写。可按拍分开，也可以全部连写。</p>
+ <form class="row" id="back"><input id="reverse" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="拼读转写"><button class="go">还原</button></form>
+ <div id="returned" aria-live="polite"></div>
+ <div class="row"><button id="reuse">送回拼读框</button><button id="shortDemo">试试短读</button></div>
+ <p class="muted">短读只用于单独一串大写字母。两个简称连着说时，各用一对 nau 和 noi。</p>
+ <p>li 只把下一字母变小写。lo 开始连续小写，ta 切回大写。经过数字或标点时保持当前状态。</p></section></div>
+ <section class="spelling panel"><div class="row spread"><h2>字母与数字</h2><small>浅黄为元音，浅蓝为数字。点字符查看拼读。</small></div>
+ <div id="alphabet">${keys}</div>
+ <p>辅音名的 ei 是一拍。元音名读两拍，首拍重读。字母 A 写 [A]，读 ˈa.ha。界标内数字逐位读，保留前导零。</p>
+ <h3>符号与上下标</h3><div class="row signs">${symbols}</div>
+ <p>si 标下一位下标，pu 标下一位上标，只接数字或正负号。例如 [H₂O] 读 nau hei si pa oho noi。</p>
+ <p>o[WHO] 指名称对应的对象，完整读法在 nau 前加 nuo。a[PCR] 借作实词，读法在 nau 前加 nua。<a href="read.html?example=356">在句子里看例子 →</a></p></section>`,bundle('spell',{}))
+}
+
 function dictionary(){
  const examples={}
  for(const line of learn.split('\n').filter(s=>s[0]==='>')){
@@ -99,17 +129,18 @@ function dictionary(){
  const labels=['性质','二元关系','三元关系','实体','命题','一元函数','二元函数']
  const options=personal.signatures.map((t,i)=>`<option value="${esc(t)}">${esc(t)} · ${labels[i]||'特殊范式'}</option>`).join('')
  return page('lex','词典',`<div class="title"><div class="tag">${Words.size.toLocaleString('en-US')} 个内置词　/　58 个主题</div>
-<div class="row spread"><h1>词典</h1><div class="row"><a href="parts.html">63 个部件 ↗</a><button class="go" id="add" hidden>＋ 添加词条</button><a class="link" href="guide.html">语义脚本指南 →</a></div></div>
+<div class="row spread"><h1>词典</h1><div class="row"><a href="spell.html">字母与拼读 ↗</a><a href="parts.html">63 个部件 ↗</a><button class="go" id="add" hidden>＋ 添加词条</button><a class="link" href="guide.html">语义脚本指南 →</a></div></div>
 <p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
 <form id="editor" class="panel" hidden>
 <div class="row spread"><h2 id="editTitle">添加词条</h2><button type="button" id="demo">填入示例</button></div>
 <div class="presets row"><label>词义范式 <select id="pattern"><option value="">普通词或组合脚本</option></select></label><a id="patternDoc" href="special.html" target="_blank" rel="noopener">特殊实词详解 ↗</a></div>
+<p>普通词用 2 至 4 拍。复合词用 -n- 连接已登记的普通实词，联想字不用给 n 留位。<a href="spec.html#s3">分段规则 →</a></p>
 <div class="fields">
-<label>词形<input id="word" maxlength="8" required placeholder="pugeyo" spellcheck="false"></label>
+<label>词形<input id="word" required placeholder="pugeyo" spellcheck="false"></label>
 <label>类型<select id="type">${options}</select></label>
 <label>释义<input id="meaning" maxlength="160" required placeholder="没在睡觉"></label>
-<label>联想字（可留空）<input id="hint" maxlength="16" placeholder="每拍一个字"></label>
+<label>联想字（可留空）<input id="hint" placeholder="每拍一个字"></label>
 <label>位置说明（可选）<input id="roles" maxlength="120" placeholder="按填入顺序描述"></label>
 </div>
 <label>语义脚本（可选）<textarea id="script" rows="2" maxlength="512" spellcheck="false" placeholder="pufe(geyo($1))"></textarea></label>
@@ -119,7 +150,7 @@ function dictionary(){
 <div class="row"><button class="go" type="submit">保存词条</button><button type="button" id="check">检查脚本</button><button type="button" id="cancel">取消</button></div>
 </form>
 <p class="row"><a href="lex.html?word=dun"><b>数词表</b></a>　输入数字或拼读，查看分拍与用法。<a href="lex.html?word=2026">2026</a><a href="lex.html?word=3.05">3.05</a><a href="lex.html?word=dunfitipa">第十二</a><a href="lex.html?word=gifi">名次</a></p>
-<div class="workspace dict"><div class="panel"><div class="row"><input id="q" type="search" placeholder="查词、数字、释义、部件" aria-label="查词"><select id="category" aria-label="主题"><option value="">全部主题</option></select></div><div class="row spread stats"><span id="hits"></span><button id="reset">重置</button><button id="save">导出 TSV</button></div><div id="matches"></div></div><div class="panel" id="entry"></div></div>
+<div class="workspace dict"><div class="panel"><div class="row"><input id="q" type="search" placeholder="查词、数字或 [DNA]" autocapitalize="off" spellcheck="false" aria-label="查词"><select id="category" aria-label="主题"><option value="">全部主题</option></select></div><div class="row spread stats"><span id="hits"></span><button id="reset">重置</button><button id="save">导出 TSV</button></div><div id="matches"></div></div><div class="panel" id="entry"></div></div>
 <div class="row backups"><button id="mine">个人词条</button><button id="export">导出个人词典</button><button id="import">导入</button><input type="file" hidden id="file" accept=".json,application/json"><small>用 JSON 备份和迁移个人词条。</small></div></div>
 <div id="fallback" class="panel"><p>可用浏览器的页内查找检索全表。动态搜索、添加词条与导入导出需要 JavaScript。</p>
 ${fallback}</div>`,bundle('lex',{examples}))
@@ -155,7 +186,7 @@ ${body.join('\n')}</article></div>`)
 }
 
 function pages(){
- return {special:specialPage(),learn:book('learn','简明教材　/　十课入门'),spec:book('spec','语言设定'),logic:book('logic','形式语义'),
+ return {spell:spellPage(),special:specialPage(),learn:book('learn','简明教材　/　十课入门'),spec:book('spec','语言设定'),logic:book('logic','形式语义'),
   guide:book('guide','语义脚本指南'),parts:parts(),read:reader(),lex:dictionary()}
 }
 function build(){

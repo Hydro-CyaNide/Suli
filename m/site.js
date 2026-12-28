@@ -26,7 +26,7 @@ if(tool==='read'){
  if(mine.length&&!renamed.length)message('已载入 '+mine.length+' 个个人词条');
  readerUI({id,html,esc,args,ready});return
 }
-const forms=w=>w.match(/../g);
+const forms=Reader.units;
 function numberCard(n){
  const parts=n.parts.map(b=>'<span><b>'+b+'</b> '+esc(n.word.startsWith('dun')?Numerals.component[b]:n.word.startsWith('du')?(b==='du'?'数':Numerals.component[b]):Parts[b][0])+'</span>').join('');
  const rule=n.countable?'可直接放在两个性质之间表示恰好 '+n.display+' 个。':'这是一个实体项，不直接充当计数量词。';
@@ -54,11 +54,13 @@ function select(w,focus=false){
  }
  if(x.stem){html('entry','<small>规则派生</small><h2>'+x.stem+'<span style="color:#a34724">n</span>'+x.end+'</h2><p>'+esc(x.meaning)+'</p><p>词干 '+entryLink(x.stem)+'　后缀 '+entryLink(x.end)+'</p><p>'+(x.type==='Q'?'引入后用 '+entryLink(x.stem+'nhoti')+' 接续。':'整个词形作一个独立标签，使用前需要绑定。')+'</p>');if(focus&&innerWidth<941)id('entry').scrollIntoView();return}
  const op=x.primitive||w,modes=Logic.foldSignature(op),sign=Logic.symbols[op]||Logic.constants[op]||'';
- const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(Array.from(x.hint)[i])+'」</small></a>').join('');
+ const hints=Array.from(x.hint);
+ const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(hints[i])+'」</small></a>').join('');
  const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
  const related={gime:'pime',pime:'pilu',pilu:'pime',pigi:'pime',ya:'pime',wa:'pime',giluhe:'gime',giluli:'gime'}[op];
  const ex=examples[w],num=Numerals.lookup(w);
  html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(Logic.foldLabel(op)||x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
+ (w.includes('-n-')?'<p>分段　'+w.split('-n-').map(entryLink).join(' · ')+'<br>读音　'+esc(Reader.stress(w))+'</p>':'')+
  '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(modes||Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
  (num?numberCard(num):'')+
  (modes?'<p>'+esc(Logic.foldHelp(op))+' <a href="learn.html#s9">第九课 →</a></p>':'')+
@@ -72,6 +74,16 @@ function select(w,focus=false){
 function search(word=''){
  const input=q.value.trim().toLowerCase();
  let num;
+ if(!cv&&!cats.value&&(/^[aeo]?\[/.test(input)||/^(?:nu[ao]\s+)?nau\s/.test(input))){
+  list=['tuti','lotula','kogi','kolu','tudu'].map(w=>Words.get(w));limit=60;matches();
+  try{
+   const value=q.value.trim(),s=Spelling.parse(value.includes('[')?value:Spelling.decode(value));
+   const link=encodeURIComponent(s.source);
+   html('entry','<small>字母串 · '+({e:'文本',a:'借词',o:'专名'})[s.kind]+'</small><h2>'+esc(s.source)+'</h2><div class="number-card"><b>完整拼读</b><code>'+esc(s.long.join(' '))+'</code>'+
+    (s.short?'<p>短读　'+esc(s.short.join(' '))+'</p>':'')+'</div><p><a href="spell.html?text='+link+'">逐字查看 →</a>　<a href="read.html?fragment=1&amp;text='+link+'">试解析 →</a></p>')
+  }catch(e){html('entry','<h2>字母串</h2><p>'+esc(e.message)+'</p><a href="spell.html">查看拼读表 →</a>')}
+  return
+ }
  if(!cv&&!cats.value&&(input==='no'||input==='空位')){
   list=['holugi','bagi','bayu','hema','wiko'].map(w=>Words.get(w));limit=60;matches();
   html('entry','<small>结构标记 · 轻读</small><h2>no</h2><p>留出一个实体位置。同一组的 no 同指，子组独立。不能与 i、u 紧缩。</p>'+
@@ -251,7 +263,7 @@ id('file').onchange=()=>{
  reader.onerror=()=>message('无法读取文件');
  reader.onload=()=>{
   try{
-   const extra=Personal.decode(reader.result).filter(x=>{
+   const extra=Personal.decode(reader.result,undefined,true).filter(x=>{
     const old=Words.get(x.word);
     if(old&&Personal.encode([old])!==Personal.encode([x]))throw Error(x.word+' 与现有词条冲突');
     return !old

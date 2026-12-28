@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>字母与拼读 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=8"></head>
+<body id="top">
+<header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
+<nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a><a aria-current="page" href="spell.html">拼读</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
+<main class="wrap">
+<div class="title"><div class="tag">简称　/　编号　/　符号</div>
+ <h1>字母与拼读</h1><p>按原样输入大小写、数字与上下标。一个简称可省略方括号，多个请写成 [DNA] [RNA]。<a href="spec.html#s10">读完整规则 →</a></p></div>
+ <div class="workspace spelling" id="interactive" hidden>
+ <section class="panel"><h2>从拼写到读音</h2>
+ <form id="forward" class="row"><input id="source" value="[pH]" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="字母串"><button class="go">拼读</button></form>
+ <div id="spellSamples" class="row"><button>DNA</button><button>pH</button><button>mRNA</button><button>NaCl</button><button>A01</button><button>O0I1</button><button>IL-6</button><button>H₂O</button><button>Ca²⁺</button><button>3.05</button><button>C++</button><button>[DNA] [RNA]</button><button>o[WHO]</button><button>a[PCR]</button></div><p class="err" id="problem" role="status"></p>
+ <div id="decoded"><div class="formula"><div class="row spread"><small>完整拼读</small><small id="count"></small></div><div id="voice"></div><small id="value"></small></div>
+ <div id="chips" class="row"></div><p id="short"></p>
+ <div class="row"><button id="copy">复制拼读</button><a id="inspect">试解析 →</a></div></div></section>
+ <section class="panel"><h2>从读音到拼写</h2><p>输入字母串的拼读转写。可按拍分开，也可以全部连写。</p>
+ <form class="row" id="back"><input id="reverse" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="拼读转写"><button class="go">还原</button></form>
+ <div id="returned" aria-live="polite"></div>
+ <div class="row"><button id="reuse">送回拼读框</button><button id="shortDemo">试试短读</button></div>
+ <p class="muted">短读只用于单独一串大写字母。两个简称连着说时，各用一对 nau 和 noi。</p>
+ <p>li 只把下一字母变小写。lo 开始连续小写，ta 切回大写。经过数字或标点时保持当前状态。</p></section></div>
+ <section class="spelling panel"><div class="row spread"><h2>字母与数字</h2><small>浅黄为元音，浅蓝为数字。点字符查看拼读。</small></div>
+ <div id="alphabet"><a class="vowel" href="spell.html?text=%5BA%5D" data-char="A"><b>A</b>aha</a><a class="" href="spell.html?text=%5BB%5D" data-char="B"><b>B</b>bei</a><a class="" href="spell.html?text=%5BC%5D" data-char="C"><b>C</b>tsei</a><a class="" href="spell.html?text=%5BD%5D" data-char="D"><b>D</b>dei</a><a class="vowel" href="spell.html?text=%5BE%5D" data-char="E"><b>E</b>ehe</a><a class="" href="spell.html?text=%5BF%5D" data-char="F"><b>F</b>fei</a><a class="" href="spell.html?text=%5BG%5D" data-char="G"><b>G</b>gei</a><a class="" href="spell.html?text=%5BH%5D" data-char="H"><b>H</b>hei</a><a class="vowel" href="spell.html?text=%5BI%5D" data-char="I"><b>I</b>ihi</a><a class="" href="spell.html?text=%5BJ%5D" data-char="J"><b>J</b>jei</a><a class="" href="spell.html?text=%5BK%5D" data-char="K"><b>K</b>kei</a><a class="" href="spell.html?text=%5BL%5D" data-char="L"><b>L</b>lei</a><a class="" href="spell.html?text=%5BM%5D" data-char="M"><b>M</b>mei</a><a class="" href="spell.html?text=%5BN%5D" data-char="N"><b>N</b>nei</a><a class="vowel" href="spell.html?text=%5BO%5D" data-char="O"><b>O</b>oho</a><a class="" href="spell.html?text=%5BP%5D" data-char="P"><b>P</b>pei</a><a class="" href="spell.html?text=%5BQ%5D" data-char="Q"><b>Q</b>kwei</a><a class="" href="spell.html?text=%5BR%5D" data-char="R"><b>R</b>rei</a><a class="" href="spell.html?text=%5BS%5D" data-char="S"><b>S</b>sei</a><a class="" href="spell.html?text=%5BT%5D" data-char="T"><b>T</b>tei</a><a class="vowel" href="spell.html?text=%5BU%5D" data-char="U"><b>U</b>uhu</a><a class="" href="spell.html?text=%5BV%5D" data-char="V"><b>V</b>vei</a><a class="" href="spell.html?text=%5BW%5D" data-char="W"><b>W</b>wei</a><a class="" href="spell.html?text=%5BX%5D" data-char="X"><b>X</b>ksei</a><a class="" href="spell.html?text=%5BY%5D" data-char="Y"><b>Y</b>yei</a><a class="" href="spell.html?text=%5BZ%5D" data-char="Z"><b>Z</b>zei</a><a class="digit" href="spell.html?text=%5B0%5D" data-char="0"><b>0</b>ge</a><a class="digit" href="spell.html?text=%5B1%5D" data-char="1"><b>1</b>ti</a><a class="digit" href="spell.html?text=%5B2%5D" data-char="2"><b>2</b>pa</a><a class="digit" href="spell.html?text=%5B3%5D" data-char="3"><b>3</b>mu</a><a class="digit" href="spell.html?text=%5B4%5D" data-char="4"><b>4</b>fo</a><a class="digit" href="spell.html?text=%5B5%5D" data-char="5"><b>5</b>do</a><a class="digit" href="spell.html?text=%5B6%5D" data-char="6"><b>6</b>he</a><a class="digit" href="spell.html?text=%5B7%5D" data-char="7"><b>7</b>ku</a><a class="digit" href="spell.html?text=%5B8%5D" data-char="8"><b>8</b>sa</a><a class="digit" href="spell.html?text=%5B9%5D" data-char="9"><b>9</b>bi</a></div>
+ <p>辅音名的 ei 是一拍。元音名读两拍，首拍重读。字母 A 写 [A]，读 ˈa.ha。界标内数字逐位读，保留前导零。</p>
+ <h3>符号与上下标</h3><div class="row signs"><span><b>-</b>　so</span><span><b>.</b>　tu</span><span><b>/</b>　me</span><span><b>#</b>　fi</span><span><b>+</b>　ha</span><span><b>_</b>　lu</span><span><b>:</b>　ko</span></div>
+ <p>si 标下一位下标，pu 标下一位上标，只接数字或正负号。例如 [H₂O] 读 nau hei si pa oho noi。</p>
+ <p>o[WHO] 指名称对应的对象，完整读法在 nau 前加 nuo。a[PCR] 借作实词，读法在 nau 前加 nua。<a href="read.html?example=356">在句子里看例子 →</a></p></section>
+</main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
+<script>(function(module){'use strict';
+const tool="spell";
+
+'use strict';
+// 先按数字串分解，保留小数位的零和任意长度的整数。仅数学插件可选地求近似值。
+const Numerals=(()=>{
+ const beats='ge ti pa mu fo do he ku sa bi'.split(' ');
+ const fixed=new Map([['10','taki'],['100','tapaku'],['1000','tamuku'],['1000000','taheku']]);
+ beats.forEach((b,i)=>fixed.set(String(i),'du'+b));
+ const names=new Map([...fixed].map(([n,w])=>[w,n]));
+ const markers={fi:'#',so:'-',tu:'.',me:'/',ta:'e'};
+ const component={dun:'数词头',fi:'第',so:'负',tu:'小数点',me:'分数线',ta:'乘十的幂'};
+ beats.forEach((b,i)=>component[b]=String(i));
+ const spell=n=>Array.from(n,c=>beats[+c]).join('');
+ const starts=w=>/^(?:dun|[0-9第#−+-])/.test(w);
+ function read(input){
+  if(!input)return;
+  const source=input.toLowerCase();
+  if(!starts(source)&&!names.has(source))return;
+  const fail=msg=>{throw Error(msg)};
+  const spoken=source.startsWith('dun');
+  let s=names.get(source)||source.replace(/−/g,'-').replace(/^第/,'#').replace('e+','e');
+  if(source==='dun')fail('dun 只作复合数词头，如 12 读 duntipa');
+  if(spoken){
+   if(!/^dun(?:[a-z]{2})+$/.test(source))fail('dun 后请逐拍写出数字，如 duntipa 表示 12');
+   s=source.slice(3).match(/../g).map(b=>{
+    const i=beats.indexOf(b);
+    if(i>=0)return i;
+    if(markers[b])return markers[b];
+    fail('数词中不能使用 '+b+' 这一拍')
+   }).join('')
+  }
+  if(/^#0+$/.test(s))fail('序数从 1 开始');
+  if(/\/0+$/.test(s))fail('分母不能为零');
+  if(/^-?0\d/.test(s))fail('整数部分不写前导零。编号可用「…」保留原文');
+  if(s.endsWith('%'))fail('百分数请在数值之后另写 padu，如 25 padu');
+  const ordinal=/^#([1-9]\d*)$/.exec(s);
+  const m=/^(-?)(0|[1-9]\d*)(?:\/([1-9]\d*)|(?:\.(\d+))?(?:e(-?)(0|[1-9]\d*))?)$/.exec(s);
+  if(!ordinal&&!m)fail('数词格式有误。可写 12、第12、−3.05、3/4 或 2e8');
+  let word,display,kind,formula,math,rank;
+  if(ordinal){
+   rank=ordinal[1];word='dunfi'+spell(rank);display='第'+rank;
+   formula='fidu('+rank+')';math=display;kind='序数'
+  }else{
+   const [,sign,a,b,f,neg,k]=m;
+   const body=a+(f?'.'+f:'');
+   word='dun'+(sign?'so':'')+spell(a)+(b?'me'+spell(b):f?'tu'+spell(f):'')+
+    (k?'ta'+(neg?'so':'')+spell(k):'');
+   if(!spoken&&fixed.has(s))word=fixed.get(s);
+   if(spoken&&s.length===1)fail('单个数字请写 '+fixed.get(s));
+   kind=k?'科学记数':b?'分数':f?'小数':sign?'负整数':'非负整数';
+   formula=b?'('+a+' ÷ '+b+')':k?'('+body+' × (10 ^ '+(neg?'sodu('+k+')':k)+'))':body;
+   if(sign)formula='sodu('+formula+')';
+   display=s.replace(/-/g,'−');
+   math=k?'('+(sign?'−':'')+body+' × 10^'+(neg?'(−'+k+')':k)+')':b?'('+(sign?'−':'')+a+' ÷ '+b+')':display
+  }
+  const countable=kind==='非负整数';
+  const parts=word.startsWith('dun')?word.slice(3).match(/../g):word.match(/../g);
+  if(word.startsWith('dun'))parts.unshift('dun');
+  return {word,parts,stress:'ˈ'+parts.join('·'),source:s,display,kind,formula,math,rank,countable}
+ }
+ function lookup(w){
+  try{return read(w)}catch(err){return undefined}
+ }
+ function entry(num){
+  return {word:num.word,type:'e',topic:'数字与数制',meaning:num.kind+' '+num.display,
+   hint:num.parts.map(x=>component[x]).join(' · '),special:true,numeral:num,
+   roles:num.countable?'可作精确计数中心':'只作数值或次序项'}
+ }
+ return {beats,fixed,names,component,starts,read,lookup,entry}
+})();
+if(typeof module!=='undefined')module.exports=Numerals;
+
+;
+'use strict'
+const Spelling=(()=>{
+ const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ',names='aha bei tsei dei ehe fei gei hei ihi jei kei lei mei nei oho pei kwei rei sei tei uhu vei wei ksei yei zei'.split(' ')
+ const digit=(typeof module==='undefined'?Numerals:require('./numbers')).beats
+ const marks={'-':'so','.':'tu','/':'me','#':'fi','+':'ha','_':'lu',':':'ko'}
+ const scripts={si:'₀₁₂₃₄₅₆₇₈₉₊₋',pu:'⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻'}
+ const table={},prefix={a:'nua',o:'nuo',e:''}
+ for(let i=0;i<26;i++)table[letters[i]]=names[i]
+ for(let i=0;i<10;i++)table[i]=digit[i]
+ Object.assign(table,marks)
+ const reverse=Object.create(null)
+ for(const [key,value] of Object.entries(table))reverse[value]=key
+ const code=[...Object.values(table),'nau','noi','lo','ta','li','si','pu','nua','nuo']
+ function fail(msg){throw Error(msg)}
+ function format(text,kind='e'){return (kind==='e'?'':kind)+'['+text+']'}
+ function parse(src){
+  const m=/^([eao]?)\[([^\[\]]+)\]$/u.exec(src)
+  if(!m)fail('使用 [DNA]、o[WHO] 或 a[PCR]。方括号不能为空，不能嵌套。')
+  const text=m[2],kind=m[1]||'e',body=[],tokens=[]
+  const alpha=text.replace(/[^A-Za-z]/g,'')
+  let lower=false,k=0
+  for(const ch of text){
+   const group=[]
+   if(/^[a-zA-Z]$/.test(ch)){
+    const want=ch!==ch.toUpperCase()
+    k++
+    if(want&&!lower&&!/[a-z]/.test(alpha[k]||''))group.push('li')
+    else if(want!==lower){group.push(want?'lo':'ta');lower=want}
+    group.push(table[ch.toUpperCase()])
+   }else if(table[ch])group.push(table[ch])
+   else{
+    const part=Object.keys(scripts).find(key=>scripts[key].includes(ch))
+    if(!part)fail('字符「'+ch+'」不在字母串表内。请保留原文，用 '+({e:'nue',o:'nuo',a:'nua'})[kind]+'「…」。')
+    group.push(part,table['0123456789+-'[scripts[part].indexOf(ch)]])
+   }
+   tokens.push([ch,group]);body.push(...group)
+  }
+  const long=[prefix[kind],'nau',...body,'noi'].filter(Boolean)
+  const short=kind==='e'&&/^[A-Z]+$/.test(text)?body:null
+  return {text,kind,source:format(text,kind),tokens,long,short}
+ }
+ function encode(src,quick=false){
+  const s=src.trim(),out=[]
+  let at=0,part
+  const re=/[aeo]?\[[^\[\]]+\]/uy
+  while(at<s.length){
+   re.lastIndex=at;part=re.exec(s)
+   if(!part)fail('请按 [DNA] 或 [DNA] [RNA] 的格式书写。')
+   out.push(parse(part[0]));at=re.lastIndex
+   if(at<s.length&&!/\s/.test(s[at]))fail('相邻两个字母串要分词。')
+   while(at<s.length&&/\s/.test(s[at]))at++
+  }
+  if(!out.length)fail('请输入要拼读的内容。')
+  if(quick&&(out.length!==1||!out[0].short))fail('短读仅用于单个纯大写文本串。')
+  return {out,spoken:out.map(v=>(quick?v.short:v.long).join(' ')).join(' ')}
+ }
+ function decode(src){
+  if(!src.trim())fail('请输入分拍读音。')
+  const parts=src.trim().toLowerCase().split(/\s+/)
+  if(parts.every(w=>names.includes(w)))return format(parts.map(w=>reverse[w]).join(''))
+  let i=0,out=[]
+  while(i<parts.length){
+   let kind='e'
+   if(parts[i]==='nua'||parts[i]==='nuo')kind=parts[i++][2]
+   if(parts[i++]!=='nau')fail('完整拼读以 nau 开始，连续两个简称都要写明界标。')
+   let text='',lower=false
+   while(i<parts.length&&parts[i]!=='noi'){
+    const word=parts[i++]
+    if(word==='li'){
+     if(lower||!names.includes(parts[i]))fail('li 只能在大写状态下紧跟一个字母名。')
+     text+=reverse[parts[i++]].toLowerCase()
+     continue
+    }
+    if(word==='lo'||word==='ta'){
+     if(lower===(word==='lo')||!names.includes(parts[i]))fail('lo 或 ta 应在需要改换大小写的字母前使用一次。')
+     lower=!lower;continue
+    }
+    if(word==='si'||word==='pu'){
+     const num=reverse[parts[i++]]
+     const pos=typeof num==='string'?'0123456789+-'.indexOf(num):-1
+     if(pos<0)fail('si 和 pu 只管紧随的一位数字或正负号。')
+     text+=scripts[word][pos];continue
+    }
+    const x=reverse[word]
+    if(!x||typeof x!=='string')fail('无法识别「'+word+'」，请检查界标和拼读表。')
+    text+=lower?x.toLowerCase():x
+   }
+   if(parts[i++]!=='noi')fail('缺少收尾音 noi。')
+   if(!text)fail('不能拼读空串。')
+   out.push(format(text,kind))
+  }
+  return out.join(' ')
+ }
+ // 仅检查标准拼音串的可分性，不对真实语音作假设。
+ function split(raw){
+  const s=raw.toLowerCase().replace(/\s+/g,'')
+  if(!s||s.length>24000)fail('连续拼音长度须在 1 到 24000 之间。')
+  const next=new Array(s.length+1).fill('');next[s.length]='$'
+  for(let i=s.length-1;i>=0;i--){
+   for(const w of code)if(s.startsWith(w,i)&&next[i+w.length]){
+    if(next[i]||next[i+w.length]==='?'){next[i]='?';break}
+    next[i]=w
+   }
+  }
+  if(!next[0]||next[0]==='?')fail('连续拼音无法唯一切分。')
+  const tokens=[]
+  for(let i=0;i<s.length;i+=next[i].length)tokens.push(next[i])
+  return tokens.join(' ')
+ }
+ const beats=line=>line.split(' ').reduce((a,x)=>a+(/^(?:[aeiou]h[aeiou]|nua|nuo)$/.test(x)?2:1),0)
+ return {names,letters,table,marks,digit,code,scripts,parse,format,encode,decode,split,beats}
+})()
+if(typeof module!=='undefined')module.exports=Spelling
+
+;
+
+'use strict'
+const $=x=>document.getElementById(x)
+const s=Spelling
+function reverse(){
+ try{
+  const exact=$('reverse').value.trim().toLowerCase(),line=/\s/.test(exact)?exact:s.split(exact)
+  const restored=s.decode(line)
+  $('returned').textContent=restored
+  $('reuse').disabled=false;$('reuse').value=restored
+  $('returned').className='code'
+ }catch(e){$('reuse').disabled=true;$('returned').className='error';$('returned').textContent=e.message}
+}
+function chip(a,b,bound){
+ const el=document.createElement('div'),g=document.createElement('strong'),v=document.createElement('small')
+ el.className=bound?'chip bound':'chip';g.textContent=a;v.textContent=b;el.appendChild(g);el.appendChild(v);$('chips').appendChild(el)
+}
+function forward(){
+ const src=$('source').value.trim()
+ $('reuse').disabled=true
+ $('problem').textContent='';$('decoded').hidden=true
+ $('reverse').value='';$('returned').textContent='';$('returned').className='code'
+ try{
+  const result=s.encode(src.includes('[')?src:'['+src+']'),first=result.out[0],a=result.out.length
+  $('value').textContent=result.out.map(v=>v.source+'　'+({e:'文本',a:'借词',o:'名称'})[v.kind]+' · '+v.tokens.length+' 个字符').join('　／　')
+  $('voice').textContent=result.spoken
+  $('inspect').hidden=a!==1
+  $('inspect').href='read.html?fragment=1&text='+encodeURIComponent(first.source)
+  $('count').textContent=s.beats(result.spoken)+' 拍'
+  $('chips').textContent=''
+  for(const v of result.out){
+   if(v.kind!=='e')chip(v.kind,v.long[0],true)
+   chip('[','nau',true)
+   for(const [c,arr] of v.tokens)chip(c,arr.join(' '),false)
+   chip(']','noi',true)
+  }
+  $('short').textContent=a===1&&first.short?'短读　'+first.short.join(' ')+'　·　'+s.beats(first.short.join(' '))+' 拍':'这里保留完整界标。'
+  $('reverse').value=result.spoken;reverse();$('decoded').hidden=false
+ }catch(e){$('problem').textContent=e.message}
+}
+function preset(x){$('source').value=x;forward()}
+$('spellSamples').onclick=e=>{if(e.target.tagName==='BUTTON')preset(e.target.textContent)}
+$('alphabet').onclick=e=>{
+ const el=e.target.closest('a[data-char]')
+ if(!el)return
+ e.preventDefault();preset(el.dataset.char);$('forward').scrollIntoView({block:'center'})
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('voice').textContent);$('copy').textContent='已复制';setTimeout(()=>$('copy').textContent='复制拼读',1600)}catch(e){window.prompt('请复制下列拼读',$('voice').textContent)}}
+$('forward').onsubmit=e=>{e.preventDefault();forward()}
+$('back').onsubmit=e=>{e.preventDefault();reverse()}
+$('source').oninput=forward;$('reverse').oninput=reverse
+$('reuse').onclick=()=>preset($('reuse').value)
+$('shortDemo').onclick=()=>{$('reverse').value='dei nei aha';reverse()}
+$('source').value=new URLSearchParams(location.search).get('text')||'[pH]'
+$('interactive').hidden=false
+forward()
+
+})();</script>
+</body></html>

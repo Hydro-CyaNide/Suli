@@ -43,7 +43,7 @@ const Personal=(()=>{
   function expression(expected,depth){
    if(depth>12)fail('脚本嵌套最多 12 层');
    skip();
-   const match=/^(\$[1-9]|[a-z]+)/.exec(script.slice(i));
+   const match=/^(\$[1-9]|[a-z]+(?:-n-[a-z]+)*)/.exec(script.slice(i));
    if(!match)need('词形或参数');
    const word=match[1];i+=word.length;
    if(word[0]==='$'){
@@ -74,20 +74,26 @@ const Personal=(()=>{
   signature.forEach((t,j)=>{if(!used.has(j))fail('缺少参数 $'+(j+1))});
   return tree
  }
- function check(data){
+ function check(data,catalog=dict.Words){
   if(!data||typeof data!=='object')fail('词条格式不正确');
   function field(k,n){
    const s=data[k]===undefined?'':data[k];
    if(typeof s!=='string'||s.length>n||/[\x00-\x1f]/.test(s)&&k!=='script')fail(k+' 格式有误或超过 '+n+' 字');
    return s.trim()
   }
-  const word=field('word',8).toLowerCase(),type=field('type',16),meaning=field('meaning',160);
-  const units=word.match(/../g);
-  if(!/^(?:[a-z]{2}){2,4}$/.test(word)||!units.every(f=>dict.Parts[f]))fail('请用部件表中的 2 至 4 个音节拼写，不加空格或 -n-');
+  const word=field('word',Infinity).toLowerCase(),type=field('type',16),meaning=field('meaning',160);
+  const units=reader.units(word),parts=word.split('-n-');
+  if(parts.length>1){
+   for(const part of parts){
+    const base=catalog.get(part);
+    if(!base||base.special||reader.numbers.names.has(part)||part==='kiho'||reader.labels.includes(part))
+     fail(word+' 的每段须为已登记的普通实词，请检查「'+part+'」')
+   }
+  }else if(!/^(?:[a-z]{2}){2,4}$/.test(word)||!units.every(f=>dict.Parts[f]))fail('普通词用 2 至 4 拍，复合词用 -n- 连接已登记的普通实词');
   if(core.has(word))fail(word+' 已收录在内置词典中');
   if(!meaning)fail('请填写释义');
   if(!signatures.includes(type))fail('请选择指南中列出的类型');
-  const hint=field('hint',16)||units.map(f=>dict.Parts[f][0]).join('');
+  const hint=field('hint',units.length*2)||units.map(f=>dict.Parts[f][0]).join('');
   if(Array.from(hint).length!==units.length)fail('联想字须每拍一个字，留空可自动生成');
   const roles=field('roles',120),script=field('script',512);
   if(script.startsWith('@')){
@@ -101,7 +107,7 @@ const Personal=(()=>{
   const tree=script?definition(script,type):null;
   return {word,type,meaning,hint,roles,script,definition:tree,topic:'个人词条',special:false,personal:true}
  }
- function decode(json,onRename){
+ function decode(json,onRename,includeCurrent=false){
   let rows;
   try{rows=JSON.parse(json)}catch(e){fail('请使用个人词典导出的 JSON 文件')}
   if(!Array.isArray(rows)||rows.length>2000)fail('请使用最多 2000 条的个人词条数组');
@@ -109,7 +115,7 @@ const Personal=(()=>{
   const spelling=row=>row&&typeof row.word==='string'?row.word.trim().toLowerCase():'';
   const legacy=new Map([['@modify','pigi'],['@relate','pime'],['@allProperties','gime']]);
   const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Set();
-  return rows.map(row=>{
+  const prepared=rows.map(row=>{
    const word=spelling(row);
    if(row&&typeof row.script==='string'){
     const op=legacy.get(row.script.trim());
@@ -125,7 +131,15 @@ const Personal=(()=>{
     row={...row,word:word+suffix,hint:hint?hint+suffix.match(/../g).map(u=>dict.Parts[u][0]).join(''):hint};
     renamed.add(word);onRename(word,row.word)
    }
-   const item=check(row);
+   return row
+  });
+  // 允许备份中复合词在其词段之前。全量检查时不读取即将被删掉的旧词。
+  const catalog=new Map(includeCurrent?dict.Words:core);
+  for(const row of prepared)if(!spelling(row).includes('-n-')){
+   const part=check(row);catalog.set(part.word,part)
+  }
+  return prepared.map(row=>{
+   const item=check(row,catalog);
    if(seen.has(item.word))fail('词条重复 · '+item.word);
    seen.add(item.word);return item
   })

@@ -1298,6 +1298,7 @@ dibayo|N|健问室|诊室
 difoye|N|健护人|护理人员
 diko|N|神法|宗教
 dipugi|N|生病类|疾病类别
+wopade-n-dipugi|N|水分身生病类|肾脏疾病
 fokoye|N|守法人|警察
 gaheti|N|路交点|路口
 gahipo|N|路信光|交通信号灯

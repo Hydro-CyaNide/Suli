@@ -64,3 +64,9 @@ textarea{width:100%;resize:vertical;padding:16px;font-size:18px;color:var(--ink)
  #plugins{grid-row:1;grid-column:2}
  #plugins summary{padding:9px}.op h3{font-size:15px}.op .row{gap:7px}
 }
+
+.spelling{margin-bottom:24px}.spelling .row{gap:8px}.spelling form,.spelling #chips,.spelling p,.spelling .signs{margin:14px 0}.spelling input{flex:1;min-width:0;font:18px var(--mono);padding:12px}.spelling #spellSamples{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.spelling #spellSamples button{font:14px var(--mono);padding:6px 9px}.spelling #voice{font:clamp(20px,3vw,27px)/1.5 var(--mono);margin:8px 0;overflow-wrap:anywhere}.spelling #returned:not(:empty){background:var(--mint);border-radius:10px;padding:14px;margin:14px 0;overflow-wrap:anywhere}.spelling #returned.code{font:20px var(--mono)}.spelling .chip,.spelling #alphabet a,.spelling .signs span{padding:6px 12px;background:var(--mint);border-radius:9px;text-align:center}.spelling strong,.spelling #alphabet b{display:block;font:600 20px/1.4 var(--mono)}.spelling #alphabet{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin:16px 0}.spelling #alphabet a{font:15px var(--mono);padding:8px 2px}.spelling .chip.bound,.spelling #alphabet .vowel{background:#fff1ce;color:#72531b}.spelling #alphabet .digit{background:#e5f0f8;color:#294d64}.spelling #alphabet a:hover{box-shadow:inset 0 0 0 2px var(--sea);text-decoration:none}#gloss>div>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:900px){.spelling #alphabet{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:480px){.spelling #alphabet{grid-template-columns:repeat(4,minmax(0,1fr))}.spelling input{font-size:16px}}
+
+.spelling .err:empty{display:none}.spelling .formula small{margin:0}.spelling form input,.spelling form button{min-height:46px}.spelling #short{font-size:15px}.spelling #short:empty{display:none}

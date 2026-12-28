@@ -4,11 +4,11 @@ const {Words,Parts}=require('./m/words'),R=require('./m/parse'),M=require('./m/m
 const parse=s=>M.analyze(s),formula=s=>parse(s).formula
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8')
 assert.equal(Parts&&Object.keys(Parts).length,63)
-assert.equal(Words.size,1563)
+assert.equal(Words.size,1564)
 assert.equal(new Set([...Words.values()].map(x=>x.topic)).size,58)
 let derived=0,examples=0
 for(const [w,e] of Words){
- const units=w.match(/../g)
+ const units=R.units(w)
  assert.ok(units.every(f=>Parts[f])&&units.length===e.hint.length&&e.meaning&&e.type,w)
  assert.equal(R.parse(w)[0].w,w)
  // 本土词在紧缩式两侧都要能唯一还原。固定单拍词 wi 检查右侧。
@@ -28,7 +28,7 @@ for(const [w,e] of Words){
   assert.equal(R.parse(form)[0].w,form);derived++
  }
 }
-assert.equal(derived,8228)
+assert.equal(derived,8235)
 for(const lines of Object.values(books))for(const l of lines.split('\n')){
  if(!/^[>?]/.test(l))continue
  const fields=l.slice(1).split('|'),s=fields[Number(l[0]==='?')].trim()
@@ -57,7 +57,7 @@ assert.equal(parse('yu gado tule ni bafe. fefe.').steps[1].reply,1)
 assert.equal(formula('duti dulo dupa lome dufo'),'(1 < 2 ∧ 2 ≤ 4)')
 assert.equal(formula('duti heta dupa ni meti dumu'),'(1 + 2) = 3')
 assert.equal(formula('a!'),formula('soha'))
-for(const s of ['na ni','yu ni migu wi','geka u dagi mifepi','oMa i dagi','oMira i geyo','aLumi n hoti','migu n kiho','gekanhotinhopa','wi migu','wi wi yu','wi migu gekankiho. hoti mifepi.','wi migu gekankiho ni pufe. gekanhoti mifepi.','na wi migu gekankiho ni sofe na gekanhoti mifepi','nane. gekankiho mifepi. neni. gekanhoti gafuta.','na geka kiho wi ni mifepi','oMalik mifepi','nuo「」 mifepi','wi lasatu 「未闭合','oYi geyo','oWu geyo','geka i dagi u mifepi','na geka kiho hoti ni mifepi. na geka kiho hoti ni gafuta.']){
+for(const s of ['na ni','yu ni migu wi','geka u dagi mifepi','oMa i dagi','oMira u geyo','aLumi n hoti','migu n kiho','gekanhotinhopa','wi migu','wi wi yu','wi migu gekankiho. hoti mifepi.','wi migu gekankiho ni pufe. gekanhoti mifepi.','na wi migu gekankiho ni sofe na gekanhoti mifepi','nane. gekankiho mifepi. neni. gekanhoti gafuta.','na geka kiho wi ni mifepi','oMalik mifepi','nuo「」 mifepi','wi lasatu 「未闭合','oYi geyo','oWu geyo','geka i dagi u mifepi','na geka kiho hoti ni mifepi. na geka kiho hoti ni gafuta.']){
  assert.throws(()=>parse(s),Error,s)
 }
 // 所有内容页都必须有独立地址，解析器和词典在脚本不可用时也有正文。
@@ -66,7 +66,8 @@ const staticHTML=page=>page.replace(/<script>[\s\S]*?<\/script>/gi,'')
 const home=read('m/index.html')
 for(const [route,source] of Object.entries(outputs)){
  assert.equal(read('m/'+route+'.html').replace(/\r\n/g,'\n'),source,'请用 node build-m.cjs 更新 '+route)
- if(['read','lex'].includes(route)){
+ if(route==='spell')new (require('node:vm').Script)(source.split('<script>')[1].split('</script>')[0])
+ else if(['read','lex'].includes(route)){
   assert.ok(staticHTML(source).includes('id="fallback"'))
   new (require('node:vm').Script)(source.split('<script>')[1].split('</script>')[0])
  }else assert.doesNotMatch(source,/<script\b/i)
@@ -81,7 +82,8 @@ for(const source of [home,...Object.values(outputs)]){
   if(link.startsWith('#'))assert.ok(source.includes('id="'+link.slice(1)+'"'),link)
   assert.doesNotMatch(link,/#(?:logic|spec|lex|read|learn|parts)(?:\/|$)/)
   const url=new URL(link.replace(/&amp;/g,'&'),'https://example.org/m/')
-  if(url.searchParams.has('text'))assert.ok(M.analyze(url.searchParams.get('text'),{fragment:url.searchParams.has('fragment')}).formula)
+  if(url.pathname.endsWith('/spell.html')&&url.searchParams.has('text'))assert.ok(R.spelling.encode(url.searchParams.get('text')))
+  else if(url.searchParams.has('text'))assert.ok(M.analyze(url.searchParams.get('text'),{fragment:url.searchParams.has('fragment')}).formula)
   if(url.searchParams.has('word'))assert.ok(url.searchParams.get('word')==='dun'||R.entry(url.searchParams.get('word')))
   if(url.searchParams.has('cv'))assert.ok(Parts[url.searchParams.get('cv')])
  }
@@ -103,7 +105,7 @@ P.install([P.check({...base,script:''})])
 assert.equal(formula('yu pugeyo'),'∃r1.pugeyo(r1, yu)')
 P.install([])
 assert.throws(()=>formula('yu pugeyo'))
-assert.equal(Words.size,1563)
+assert.equal(Words.size,1564)
 for(const [left,link,right] of [['geka','i','dagi'],['wo','i','doti'],['yu','i','migu'],['tuhe','u','doti'],['wi','u','migu']]){
  const pair=R.tree(R.parse(left+' '+link+' '+right)[0])
  assert.equal(R.tree(R.parse(left+link+right)[0]),pair)
@@ -173,9 +175,9 @@ assert.equal(math.analyze(R.parse('1/2 heta 1/3'))[0],'((1 ÷ 2) + (1 ÷ 3)) = 5
 assert.match(math.analyze(R.parse('0.1 heta 0.2'))[0],/ = 3\/10$/)
 assert.match(math.analyze(R.parse('90071992547409931234 heta 1'))[0],/ = 90071992547409931235$/)
 assert.deepEqual(math.analyze(R.parse('1e9999999999')),['(1 × 10^9999999999)'])
-assert.equal(corpus.length,355)
+assert.equal(corpus.length,370)
 assert.ok(home.includes('试读 '+corpus.length+' 条'))
-assert.equal(new Set(corpus.map(x=>x[1])).size,26)
+assert.equal(new Set(corpus.map(x=>x[1])).size,28)
 for(const [i,[number,group,label,s,alternate]] of corpus.entries()){
  assert.equal(number,i+1)
  assert.ok(label&&group)
@@ -217,6 +219,75 @@ for(const [short,long] of [
  ['no tupo tuheudagi ni hema','hohe holugi na hohe tupo na tuhe dagi ni ni ni hema'],
  ['no bapo dogeka ni hema','hohe holugi na hohe bapo dogeka ni ni hema']
 ])sameMeaning(short,long)
+// 字符、音译、长词与普通句法共用同一个解析器。
+{
+ const S=R.spelling
+ assert.equal(S.encode('[pH]').spoken,'nau li pei hei noi')
+ assert.equal(S.encode('[a01bC]').spoken,'nau lo aha ge ti bei ta tsei noi')
+ assert.equal(S.encode('[H₂O]').spoken,'nau hei si pa oho noi')
+ assert.equal(S.encode('[Ca²⁺]').spoken,'nau tsei li aha pu pa pu ha noi')
+ assert.equal(S.encode('[DNA]',true).spoken,'dei nei aha')
+ assert.equal(S.decode(S.split('naugeihinoi')),'[0I]')
+ assert.equal(S.decode('nau lo pei ta hei noi'),'[pH]')
+ assert.equal(S.beats('nau li pei hei noi'),5)
+ assert.equal(S.code.length,new Set(S.code).size)
+ // 从前缀重合处依次消去共同部分，空余串不应是完整拼读单元。
+ let rest=new Set(S.code),seen=new Set()
+ while(rest.size){
+  const next=new Set()
+  for(const a of rest)for(const b of S.code){
+   if(a===b)continue
+   if(a.startsWith(b))next.add(a.slice(b.length))
+   if(b.startsWith(a))next.add(b.slice(a.length))
+  }
+  for(const tail of next)assert.ok(!S.code.includes(tail),tail)
+  const key=[...next].sort().join(',')
+  if(seen.has(key))break
+  seen.add(key);rest=next
+ }
+ const roundTrip=(src,short=false)=>{
+  const {spoken}=S.encode(src,short)
+  assert.equal(S.decode(spoken),src)
+  assert.equal(S.decode(S.split(spoken.replaceAll(' ',''))),src)
+ }
+ const alphabet=[...S.letters+S.letters.toLowerCase()+'0123456789'+Object.keys(S.marks).join('')+Object.values(S.scripts).join('')]
+ assert.equal(alphabet.length,93)
+ for(const a of alphabet)for(const b of alphabet)roundTrip('['+a+b+']')
+ for(const a of S.letters)for(const b of S.letters)for(const c of S.letters)roundTrip('['+a+b+c+']',true)
+ let seed=56186
+ const rand=n=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Math.floor((seed/4294967296)*n)}
+ const randomString=()=>['','a','o'][rand(3)]+'['+Array.from({length:1+rand(32)},()=>alphabet[rand(alphabet.length)]).join('')+']'
+ for(let i=0;i<5000;i++)roundTrip(randomString()+' '+randomString())
+ for(const src of ['[H₂O]','[A01]','[a01bC]','[X#2]','[API:ABC]','[3.05]','[1e-5]','[C++]','[mRNA]','[Ca²⁺]','o[WHO]','a[PCR]']){
+  const prefix=src[0]==='a'?'wi ':'',tail=prefix?' yu':' meti '+src
+  sameMeaning(prefix+S.encode(src).spoken+tail,prefix+src+tail)
+ }
+ for(const src of ['nau noi','nau nei','nau nau nei noi','nau lo so nei noi','nau pu nei noi','nau ta nei noi','nau lo lo hei noi','nau si noi','nei nau nei noi','nau rei noi nei','nua nei noi','nau ha xyz noi','nau ge ge ta noi','nau li noi','nau lo pei li hei noi','nau li ge noi'])assert.throws(()=>S.decode(src),Error,src)
+ for(const src of ['[A][B]','a[]','[H2 O]','[C]i','[C] i pogu','oMira u pogu','oMira-u-','o-u-Li','oMira-u--u-Li','geka i aLumi','geka-n-hoti','geka-n-dipugi','oMira i [A]','oMira i na wi pogu','[A–1]','[β]','[[a]]','noisafu','nau pei noiwi','nau hei','nau pe i noi','nau hei\nnoi'])assert.throws(()=>R.parse(src),Error,src)
+ for(const [a,b] of [
+  ['[DNA] tudu ni meti 3','「DNA」 tudu ni meti 3'],['[A] tuti','「A」 tuti'],
+  ['wi pogu na [DNA] kogi','wi pogu na 「DNA」 kogi'],['wi na [PCR] kolu ni togi','wi na 「PCR」 kolu ni togi'],
+  ['wi a[PCR] togi','wi nua「PCR」 togi'],['wi pogu o[WHO]','wi pogu nuo「WHO」'],
+  ['wi lasatu 「[DNA]」','wi lasatu nue「[DNA]」'],['oMira-u-Li i pogu mifepi','na nuo「Mira Li」 pogu ni mifepi'],
+  ['aLumi i dagi geyo','na aLumi dagi ni geyo'],['oMira i aLumi','na oMira aLumi ni'],['oMira i geyo','oMira geyo'],
+  ['eMira-u-Li meti 「Mira Li」','nue「Mira Li」 meti 「Mira Li」'],
+  ['wi pogu wopade-n-dipuginkiho. wopade-n-dipuginhoti dipugi.','wi pogu na wopade-n-dipugi kiho hoti. hoti dipugi.']
+ ])sameMeaning(a,b)
+ assert.equal(R.stress('wopade-n-dipuginkiho'),'ˈwo.pa.den.ˌdi.pu.gin.ki.ho')
+ assert.equal(R.scan('oMira-u-Li')[0][0].stress,'oˈMira.ʔu.ˌLi')
+ const compound={word:'tuhe-n-yo',type:'N',meaning:'书房'}
+ const long={...compound,word:'tuhe-n-yo-n-pugeyo'}
+ const saved=P.decode(JSON.stringify([long,compound,base]))
+ assert.throws(()=>P.decode(JSON.stringify([long,compound])))
+ for(const word of ['tuhe-n-hoti','tuhe-n-kiho','tuhe-n-dupa','tuhe-n-','tuhe-n-nane','dogeka-n-gekanhoti'])assert.throws(()=>P.check({...compound,word}))
+ try{
+  P.install(saved)
+  assert.deepEqual(P.decode(P.encode(saved)),saved)
+  assert.equal(P.check(long).hint.length,6)
+  assert.throws(()=>P.decode(P.encode([saved[0]])))
+  assert.ok(parse('wi pogu tuhe-n-yo-n-pugeyonkiho. tuhe-n-yo-n-pugeyonhoti yo.').formula)
+ }finally{P.install([])}
+}
 assert.equal(brief('no safu wi ni bagi'),'bagi(λx1.safu°(x1, wi))')
 assert.equal(brief('wi safu no ni bagi'),'bagi(λx1.safu°(wi, x1))')
 assert.equal(brief('wi lasatu 「no yeudagi」'),'lasatu°(wi, "no yeudagi")')
@@ -378,7 +449,7 @@ console.log('Mneme corpus and patterns OK',corpus.length,'examples',Object.keys(
 
 const vm=require('node:vm'),context=vm.createContext({})
 vm.runInContext('Object.hasOwn=Object.fromEntries=String.prototype.replaceAll=Array.prototype.flat=Array.prototype.flatMap=Array.prototype.at=Array.prototype.with=Array.prototype.findLast=undefined',context)
-for(const f of ['words','numbers','parse','meaning','material','patterns','personal','math']){
+for(const f of ['words','numbers','spell','parse','meaning','material','patterns','personal','math']){
  vm.runInContext(read('m/'+f+'.js'),context,{filename:f+'.js'})
 }
 assert.equal(vm.runInContext("renderBook('learn').body",context),books.renderBook('learn').body)
