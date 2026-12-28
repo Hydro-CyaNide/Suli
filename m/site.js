@@ -72,6 +72,27 @@ function select(w,focus=false){
 function search(word=''){
  const input=q.value.trim().toLowerCase();
  let num;
+ if(!cv&&!cats.value&&(input==='no'||input==='空位')){
+  list=['holugi','bagi','bayu','hema','wiko'].map(w=>Words.get(w));limit=60;matches();
+  html('entry','<small>结构标记 · 轻读</small><h2>no</h2><p>留出一个实体位置。同一组的 no 同指，子组独立。不能与 i、u 紧缩。</p>'+
+   '<p><a href="read.html?text=no%20safu%20wi%20ni%20bagi">no safu wi ni bagi</a>　谁帮我？<br>'+
+   '<a href="read.html?text=wi%20safu%20no%20ni%20bagi">wi safu no ni bagi</a>　我帮谁？</p><a href="learn.html#s5">第五课 →</a>');
+  return
+ }
+ if(!cv&&!cats.value&&/[aeiou0-9][iu]/.test(input)){
+  let pair;
+  try{
+   const rows=Reader.scan(input);
+   if(rows.length===1&&rows[0].length===3&&rows[0][1].joined===input)pair=Reader.group(rows[0])
+  }catch(e){/* 未成词的输入继续走普通检索。 */}
+  if(pair){
+   const left=pair.args[0].w,right=pair.head.w;
+   list=[Reader.entry(left),Reader.entry(right)];limit=60;matches();
+   html('entry','<small>两词紧缩 · 后词作中心</small><h2>'+esc(input)+'</h2><p>展开为 na '+entryLink(left)+' '+entryLink(right)+' ni。两词各保留首拍重音，连接元音单独轻读一拍。</p>'+
+    '<a href="read.html?fragment=1&amp;text='+encodeURIComponent(input)+'">查看分组 →</a>　<a href="learn.html#s3">第三课 →</a>');
+   return
+  }
+ }
  if(input==='dun'||input==='数词'||input==='数字读法'){
   list=all.filter(x=>x.topic==='数字与数制');limit=60;matches();
   html('entry','<small>数字与数制　/　构词规则</small><h2>dun</h2><p>复合数词的重读首拍。后面逐位拼读，整词只占一个位置。单个数字用 du 加数字拍。</p>'+
@@ -244,7 +265,7 @@ id('file').onchange=()=>{
 };
 const requested=args.get('word')||'';
 if(owns(Parts,args.get('cv')))cv=args.get('cv');
-else if(Reader.entry(requested)||Numerals.starts(requested))q.value=requested;
+else q.value=requested;
 search(q.value||cv?'':'wi');updateCount();ready();id('add').hidden=false;
 if(owns(Patterns,args.get('pattern'))){
  edit();pattern.value=args.get('pattern');pattern.onchange()

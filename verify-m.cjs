@@ -11,6 +11,10 @@ for(const [w,e] of Words){
  const units=w.match(/../g)
  assert.ok(units.every(f=>Parts[f])&&units.length===e.hint.length&&e.meaning&&e.type,w)
  assert.equal(R.parse(w)[0].w,w)
+ // 本土词在紧缩式两侧都要能唯一还原。固定单拍词 wi 检查右侧。
+ const link='aou'.includes(w.slice(-1))?'i':'u'
+ assert.equal(R.tree(R.parse(w+link+'dagi')[0]),R.tree(R.parse('na '+w+' dagi ni')[0]))
+ assert.equal(R.tree(R.parse('wiu'+w)[0]),R.tree(R.parse('na wi '+w+' ni')[0]))
  try{
   const v=M.analyze(w,{fragment:true})
   assert.doesNotMatch(v.formula,/undefined|NaN|null/,w)
@@ -102,11 +106,24 @@ assert.throws(()=>formula('yu pugeyo'))
 assert.equal(Words.size,1563)
 for(const [left,link,right] of [['geka','i','dagi'],['wo','i','doti'],['yu','i','migu'],['tuhe','u','doti'],['wi','u','migu']]){
  const pair=R.tree(R.parse(left+' '+link+' '+right)[0])
+ assert.equal(R.tree(R.parse(left+link+right)[0]),pair)
+ assert.throws(()=>R.parse(left+(link==='i'?'u':'i')+right),/紧缩元音/)
  assert.equal(pair,R.tree(R.parse('na '+left+' '+right+' ni')[0]))
  assert.throws(()=>R.parse(left+(link==='i'?' u ':' i ')+right))
 }
 assert.equal(formula('wi u migu mifepi'),formula('na wi migu ni mifepi'))
 assert.equal(formula('wi gado tuhe u doti'),formula('wi gado na tuhe doti ni'))
+for(const [joined,explicit] of [
+ ['Yeudagi tupo tuheudoti','na ye dagi ni tupo na tuhe doti ni'],
+ ['wi migu gekankiho. wi gekanhotiumigu','wi migu gekankiho. wi na gekanhoti migu ni'],
+ ['12isodu dulo 0','12 i sodu dulo 0'],['16usodu dulo 0','16 u sodu dulo 0'],
+ ['duntipaisodu dulo 0','12 i sodu dulo 0'],['3.05isodu dulo 0','3.05 i sodu dulo 0'],
+ ['gekai2 mifepi','na geka 2 ni mifepi']
+])assert.equal(formula(joined),formula(explicit))
+for(const s of ['yeudagiutupo','gekaidoti i dagi','wiu oMira','niudagi','16isodu'])assert.throws(()=>R.parse(s))
+assert.deepEqual(R.scan('wi pogu oKai. wi lasatu 「yeudagi」.')[0].map(x=>x.w),['wi','pogu','oKai'])
+assert.equal(R.scan('wi lasatu 「yeudagi」.')[0][2].v,'yeudagi')
+assert.deepEqual(R.scan('yeudagi')[0].map(x=>x.at),[0,2,3])
 
 const corpus=require('./m/corpus.json'),math=require('./m/math'),patterns=require('./m/patterns')
 // 数字拼读、旧构造和阿拉伯写法共用同一语义，不对长整数作浮点转换。
@@ -156,8 +173,9 @@ assert.equal(math.analyze(R.parse('1/2 heta 1/3'))[0],'((1 ÷ 2) + (1 ÷ 3)) = 5
 assert.match(math.analyze(R.parse('0.1 heta 0.2'))[0],/ = 3\/10$/)
 assert.match(math.analyze(R.parse('90071992547409931234 heta 1'))[0],/ = 90071992547409931235$/)
 assert.deepEqual(math.analyze(R.parse('1e9999999999')),['(1 × 10^9999999999)'])
-assert.equal(corpus.length,345)
-assert.equal(new Set(corpus.map(x=>x[1])).size,25)
+assert.equal(corpus.length,355)
+assert.ok(home.includes('试读 '+corpus.length+' 条'))
+assert.equal(new Set(corpus.map(x=>x[1])).size,26)
 for(const [i,[number,group,label,s,alternate]] of corpus.entries()){
  assert.equal(number,i+1)
  assert.ok(label&&group)
@@ -176,6 +194,38 @@ for(const [i,[number,group,label,s,alternate]] of corpus.entries()){
 }
 // ° 只省略独占实例的谓述。不能按字符串改写引文、同号文本或共享的 r。
 const brief=s=>M.analyze(s,{compact:true}).formula
+// no 在最小谓述组中绑定。实例修饰与动作一起进入抽象体。
+function sameMeaning(a,b){
+ for(const render of [formula,brief])assert.equal(render(a),render(b),a)
+}
+for(const [word,x] of Words){
+ if(x.type!=='R'||x.special)continue
+ for(const body of ['no '+word+' wi','wi '+word+' no','no '+word+' no']){
+  sameMeaning(body+' ni bagi','hohe holugi na '+body.replaceAll('no','hohe')+' ni ni bagi')
+ }
+ for(const mod of ['pime ya paya','pigi mapi']){
+  sameMeaning('no '+word+' togi ni '+mod+' ni bayu','hohe holugi na na hohe '+word+' togi ni '+mod+' ni ni bayu')
+ }
+}
+for(const [short,long] of [
+ ['yeudagi na no safu no','ye dagi na hoti holugi na hoti safu hoti'],
+ ['yeudagi na hoti holugi na tuhe doti na hoti tupo no','ye dagi na hoti holugi na tuhe doti na hopa holugi na hoti tupo hopa'],
+ ['wi pogu na ye kiho hohe. no safu hohe ni bayu','wi pogu na ye kiho hohe. hoti holugi na hoti safu hohe ni ni bayu'],
+ ['no papi togi ni pigi mapi ni pime ya paya ni hema','hohe holugi na na na hohe papi togi ni pigi mapi ni pime ya paya ni ni hema'],
+ ['no poguiheho togi pegi ni bagi','hohe holugi na hohe heho pogu togi pogu pegi ni ni bagi'],
+ ['no dogaki togi towa ni koyu','hohe holugi na hohe dogaki togi towa ni ni koyu'],
+ ['no tupo tuheudagi ni hema','hohe holugi na hohe tupo na tuhe dagi ni ni ni hema'],
+ ['no bapo dogeka ni hema','hohe holugi na hohe bapo dogeka ni ni hema']
+])sameMeaning(short,long)
+assert.equal(brief('no safu wi ni bagi'),'bagi(λx1.safu°(x1, wi))')
+assert.equal(brief('wi safu no ni bagi'),'bagi(λx1.safu°(wi, x1))')
+assert.equal(brief('wi lasatu 「no yeudagi」'),'lasatu°(wi, "no yeudagi")')
+assert.deepEqual(parse('no safu wi ni bayu. kife.').labels,{})
+assert.match(R.tree(R.parse('na no safu wi ni gime na wi safu no ni ni bagi')[0]),/no1.*no2/)
+for(const bad of ['no','na no ni bagi','wi no yu','no i safu','noisafu','yeu no','no safu wi','wi pogu no ni bafe','no safu wi niu bagi',
+ 'no poguiheho togi pegi ni pime ya paya ni hema','no holugi na wi pogu yu ni ni bagi','wi pogu na ye kiho no ni ni bagi']){
+ assert.throws(()=>parse(bad),Error,bad)
+}
 assert.ok(outputs.read.includes('id="compact" checked'))
 assert.equal(brief('wi migu yu'),'migu°(wi, yu)')
 assert.equal(formula('wi migu yu'),'∃r1.migu(r1, wi, yu)')
@@ -305,7 +355,8 @@ for(const [word,[code,sample,alternate]] of Object.entries(patterns)){
  const restored=P.decode(P.encode([entry]))
  assert.deepEqual(restored,[entry])
  const base=M.analyze(sample,{fragment:true,alternate})
- const next=sample.replace(new RegExp('\\b'+word+'\\b','gi'),word2)
+ const next=P.trial(entry).text
+ if(word==='pilu')assert.ok(next.includes('yai'+word2))
  assert.notEqual(next,sample,word)
  try{
   P.install(restored)

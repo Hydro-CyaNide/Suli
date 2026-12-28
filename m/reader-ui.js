@@ -1,9 +1,11 @@
 'use strict';
 function readerUI({id,html,esc,args,ready}){
  const group=id('group'),example=id('example'),input=id('input'),plugins=[];
- const structural={na:'开组',ni:'闭组或回括',ne:'分句',nane:'开始语篇段落',neni:'结束语篇段落',i:'轻读，紧缩前后两词',u:'轻读，紧缩前后两词'};
+ const structural={na:'开组',ni:'闭组或回括',no:'轻读，实体空位，同组同指',ne:'分句',nane:'开始语篇段落',neni:'结束语篇段落',i:'轻读，紧缩前后两词',u:'轻读，紧缩前后两词'};
  const gloss=t=>{
   const x=Reader.entry(t.w),word=esc(t.w);
+  if(t.joined)return '<div><code>'+word+'</code><span>轻读连接元音 · <a href="lex.html?word='+encodeURIComponent(t.joined)+'">'+esc(t.joined)+'</a></span></div>';
+  if(t.w==='no')return '<div><a href="lex.html?word=no">no</a><span>'+structural.no+'</span></div>';
   if(t.kind){
    const role={o:'由名取指',a:'借作实词',e:'字面文本'}[t.kind];
    return '<div><code>'+word+'</code><span>'+role+(t.stress?' · '+esc(t.stress):' · 原样串')+'</span></div>'

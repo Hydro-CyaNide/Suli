@@ -6,6 +6,7 @@ function error(m,i){throw Error((i===undefined?'':'第 '+(i+1)+' 位　')+m)}
 const stop=c=>!c||/[\s.!。！]/u.test(c);
 const labels='hoti hopa homu hofo hodo hohe'.split(' ');
 const targets=new Set('bapo bado maba tebegi hite besuhi baluhi'.split(' '));
+const modifiers=new Set(['pime','pigi','dasefo','libose']);
 function entry(word){
  if(lex.has(word))return lex.get(word);
  if(word&&numbers.starts(word)){
@@ -42,6 +43,17 @@ function adapted(s){
 }
 function scan(s,stream){
  const out=[];let items=[],i=0;
+ // 本土词内部没有相邻元音。先隔离引文、音译，再识别唯一可能的连接处。
+ function native(raw,at){
+  const w=raw.toLowerCase();
+  if(numbers.starts(w)){
+   let num;
+   try{num=numbers.read(w)}catch(err){error(err.message,at)}
+   return {w:num.word,raw,at,numeral:num}
+  }
+  if(!entry(w))error('未登记的词形「'+raw+'」，请检查词界或 -n- 后缀',at);
+  return {w,at}
+ }
  const flush=row=>{
   if(!row.length)return;
   out.push(row);
@@ -83,23 +95,21 @@ function scan(s,stream){
    items.push({kind,v,w:s.slice(at,i),at});continue;
   }
   // 小数点两侧须紧邻数字。引文和音译的扫描路径不受影响。
-  const numeric=/[0-9第#−+-]/.test(ch);
-  while(!stop(s[i])||numeric&&s[i]==='.'&&/[0-9]/.test(s[i-1])&&/[0-9]/.test(s[i+1]))i++;
+  while(!stop(s[i])||s[i]==='.'&&/[0-9]/.test(s[i-1])&&/[0-9]/.test(s[i+1]))i++;
   const raw=s.slice(at,i),w=raw.toLowerCase();
-  if(numbers.starts(w)){
-   let num;
-   try{num=numbers.read(w)}catch(err){error(err.message,at)}
-   items.push({w:num.word,raw,at,numeral:num});continue
-  }
   if(w==='ne'){finish();if(stream)stream.push({w,at});continue}
   if(w==='nane'||w==='neni'){finish();flush([{w,at}]);continue}
-  if(['na','ni','i','u'].includes(w)){items.push({w,at});continue}
+  if(['na','ni','no','i','u'].includes(w)){items.push({w,at});continue}
   if(/^[aoe]/.test(w)){
    if(!adapted(w.slice(1)))error('音译词体不合音系，保留原文可用 nu'+w[0]+'「…」',at);
    items.push({kind:w[0],v:raw.slice(1),w:raw,at,stress:raw[0]+'ˈ'+raw.slice(1)});continue;
   }
-  if(!entry(w))error('未登记的词形「'+raw+'」，请检查词界或 -n- 后缀',at);
-  items.push({w,at});
+  const cut=w.search(/[aeiou0-9][iu]/)+1;
+  if(cut){
+   const tail=raw.slice(cut+1);
+   if(!tail||/[aeiou0-9][iu]/i.test(tail))error('紧缩式只能连接两个实词，请用 na … ni 分组',at+cut);
+   items.push(native(raw.slice(0,cut),at),{w:w[cut],at:at+cut,joined:raw},native(tail,at+cut+1));
+  }else items.push(native(raw,at));
  }
  finish();
  if(!out.length)error('请写一句话');
@@ -109,13 +119,29 @@ function group(ts){
  if(ts.length===1&&['nane','neni'].includes(ts[0].w))return {edge:ts[0].w};
  if(ts.length===1&&['na','ni'].includes(ts[0].w))error('na、ni 只作句内分组，段界请用 nane、neni',ts[0].at);
  const stack=[[]];
+ let holes=0;
  function node(row){
   if(!row.length)error('空组没有中心');
-  if(row.length===1)return row[0];
+  if(row.length===1){
+   if(row[0].w==='no')error('no 要放在谓述的实体位置，不能单独成组',row[0].at);
+   return row[0]
+  }
   const [left,head,...right]=row;
-  const depth=1+Math.max(...row.map(x=>x.depth||0));
-  if(depth>128)error('分组超过 128 层');
-  return {head,args:[left,...right],depth,at:left.at};
+  if(head.w==='no')error('no 不能作中心，请放在实体位置',head.at);
+  let args=[left,...right],gap;
+  const first=args.find(x=>x.w==='no');
+  if(first){
+   // 编号只用于内部变量，不能与词典、个人词或跨句标签重名。
+   gap={w:'no'+(++holes),hole:true,at:first.at};
+   args=args.map(x=>x.w==='no'?{...gap,at:x.at,reference:true}:x);
+  }else if(left.gap&&head.w&&!head.kind&&modifiers.has(entry(head.w).primitive||head.w)){
+   // 先修饰那次动作，再抽象。已有的子组和另开空位的组各自绑定。
+   gap=left.gap;args[0]=left.args[1]
+  }
+  const depth=1+Math.max(head.depth||0,...args.map(x=>x.depth||0));
+  if(depth+(gap?1:0)>128)error('分组超过 128 层');
+  const body={head,args,depth,at:left.at};
+  return gap?{head:{w:'holugi',at:gap.at},args:[gap,body],gap,depth:depth+1,at:left.at}:body;
  }
  for(let k=0;k<ts.length;k++){
   const x=ts[k],row=stack[stack.length-1];
@@ -127,7 +153,7 @@ function group(ts){
   }
   if(x.w==='i'||x.w==='u'){
    const a=row.pop(),b=ts[++k];
-   if(!a||!a.w||a.kind||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
+   if(!a||!a.w||a.kind||a.w==='no'||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
    const link='aou'.includes(a.w.slice(-1))?'i':'u';
    if(link!==x.w)error('这里需要紧缩元音 '+link,x.at);
    row.push(node([a,b]));continue
@@ -149,6 +175,6 @@ function groupText(rows){
  if(starts.length)error('尚有段落未用 neni 闭合',rows[starts.pop()][0].at);
  return groups
 }
-return {entry,numbers,labels,targets,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
+return {entry,numbers,labels,targets,modifiers,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
 })();
 if(typeof module!=='undefined')module.exports=Reader;

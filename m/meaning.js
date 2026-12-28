@@ -24,7 +24,7 @@ function atom(w){
  return node(w,e.type,[],{numeral,definition:e.definition,tag,target:R.targets.has(w)?1:-1,plain:!e.special})
 }
 // 两种修饰共用严格的分组规则。关系的值留在本对中，不能在外层统一提升。
-const modifierWords=set('pime pigi dasefo libose');
+const modifierWords=R.modifiers;
 const folding=w=>w==='gime'||w==='pime'||w==='pigi';
 function foldSignature(w){
  if(w==='pime')return 'p + (K V) … → p';
@@ -86,6 +86,8 @@ function compileFold(w,head,raw,log){
  return node(w,baseType,args,{fold:{name,pairs,items,lifted},at:raw.head.at||raw.at})
 }
 function compile(raw,log,want='p'){
+ if(raw.hole)return node(raw.w,'e',[],{tag:true,noRef:raw.reference});
+ if(raw.gap)log.push('no 在本组共用局部变量 '+raw.gap.w+'，按 holugi 抽象为性质');
  if(raw.w){
   if(raw.kind==='a')return node('借['+JSON.stringify(raw.v)+']',want,[],{loan:true,plain:true});
   if(raw.kind)return node(raw.kind==='e'?'文本':'tutiho','e',[],{literal:JSON.stringify(raw.v),name:raw.kind==='o'});
@@ -113,7 +115,7 @@ function compile(raw,log,want='p'){
   if(n<3)fail('重复关系需要至少两个宾语',raw.at);
   return compile({head:{w:'heho'},args:[A[0],...[].concat(...A.slice(1).map(x=>[{ready:h.a[0]},x]))]},log,want)
  }else if(bare&&cmp.has(w)&&n>=2){
-  const ops=[w],op=x=>x.w&&!x.kind?(R.entry(x.w).primitive||x.w):x.w;
+  const ops=[w],op=x=>x.w&&!x.kind&&!x.hole?(R.entry(x.w).primitive||x.w):x.w;
   if(A.some((x,i)=>i>=2&&cmp.has(op(x)))){
    if(n%2||w==='pume')fail('混合比较须逐段写比较词',raw.at);
    inputs=A.slice(0,2);
@@ -157,7 +159,10 @@ function compile(raw,log,want='p'){
   else if(x.numeral&&(!x.numeral.countable||x.numeral.source==='0'))fail('gifi 的名次须为从 1 开始的正整数',inputs[j].at);
   if(x.t!=='e')fail('gifi 的名次需要数值',inputs[j].at)
  }
- if(['kiho','holugi','hohu'].includes(w)&&!([...h.a,...args][w==='kiho'?1:0]||{}).tag&&n+h.a.length>(w==='kiho'?1:0))fail(w+' 的绑定位需要标签',raw.at);
+ if(['kiho','holugi','hohu'].includes(w)){
+  const binding=[...h.a,...args][w==='kiho'?1:0];
+  if(binding&&(!binding.tag||binding.noRef))fail(w+' 的绑定位需要标签',raw.at)
+ }
  const z=extra.number?node('medu',result,[args[0],extra.number,...args.slice(1)]):{...h,...extra,t:result,a:h.a.concat(args)};
  log.push(w+'　'+args.map(x=>x.t).join(' · ')+' → '+result);
  return z

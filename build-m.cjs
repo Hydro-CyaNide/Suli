@@ -1,6 +1,7 @@
 'use strict'
 const fs=require('node:fs'),path=require('node:path')
 const {Words,Parts}=require('./m/words')
+const Reader=require('./m/parse')
 const Logic=require('./m/meaning'),personal=require('./m/personal')
 const {learn,renderBook,escapeBook:esc,example}=require('./m/material')
 const file=name=>path.join(__dirname,'m',name)
@@ -50,8 +51,8 @@ function bundle(name,values){
 }
 function reader(){
  const samples=[
-  ...[332,333,335,339,322,327,329,323,319,320].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
-  ['简单关系','yu migu wi'],['全称量词','geka i dagi mifepi'],['精确计数','na geka dupa ni mifepi'],
+  ...[346,347,349,351,332,333,335,339,322,327,329,323,319,320].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
+  ['简单关系','yu migu wi'],['全称量词','gekaidagi mifepi'],['精确计数','na geka dupa ni mifepi'],
   ['从没唱过','yu mifepi ni suse ni pufe'],['有时没唱','yu mifepi ni pufe ni suse'],
   ['引入与回指','wi migu gekankiho. gekanhoti mifepi.'],['转述','oMira lale yu na howi gado tule'],
   ['目标描述','wi bapo na geka dupa'],['算式','dupa heta dumu ni meti dudo'],['话轮','yu gado tule ni bafe. fefe.']
@@ -61,7 +62,7 @@ function reader(){
   const expanded=full===r.formula?'':'<details><summary>展开局部实例 r</summary><div class="formula">'+esc(full)+'</div></details>'
   return `<details><summary>${label} · ${esc(s)}</summary><code>${esc(r.steps.map(x=>x.tree).join(' / '))}</code><div class="formula">${esc(r.formula)}</div>${expanded}</details>`
  }).join('\n')
- return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>空格分词。句号、换行或 ne 分句。按 Ctrl + Enter 解析。数字可直接写 12、3.05、3/4、2e8 或第3。<a href="learn.html#s10">读法 →</a></p><p id="notice" role="status"></p></div>
+ return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>词间留空格，紧缩式连写，如 yeudagi。句号、换行或 ne 分句。按 Ctrl + Enter 解析。数字可直接写 12、3.05、3/4、2e8 或第3。<a href="learn.html#s10">读法 →</a></p><p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
 <div class="toolbar panel">
 <label>例句分类<select id="group" aria-label="例句分类"><option value="">全部 · ${corpus.length}</option></select></label>
@@ -85,7 +86,7 @@ function dictionary(){
  const examples={}
  for(const line of learn.split('\n').filter(s=>s[0]==='>')){
   const [s,label,mode]=line.slice(1).split('|').map(x=>x.trim())
-  for(const w of s.split(/[ .]+/))if(Words.has(w)&&!examples[w])examples[w]=example(s,label,mode==='片段')
+  for(const row of Reader.scan(s))for(const {w} of row)if(Words.has(w)&&!examples[w])examples[w]=example(s,label,mode==='片段')
  }
  for(const [w,nums] of [['gime',[319,320]],['pime',[322,327,329]],['pigi',[321,323]],['pilu',[326,330]]]){
   examples[w]=nums.map(n=>{

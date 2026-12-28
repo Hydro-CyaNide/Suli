@@ -1,7 +1,7 @@
 'use strict';
 const Material={
 learn:`#从一句话开始
-词间留空格，本土实词的第一拍重读，结构标记轻读。先读绿色例句，再对照下方的规则。点例句可以查看推导，点练习可以展开答案。
+除两词紧缩式外，词间留空格。本土实词的第一拍重读，结构标记轻读。先读绿色例句，再对照下方的规则。点例句可以查看推导，点练习可以展开答案。
 ##一　谁对谁做什么
 >yu migu wi | 你听见我。
 wi 是我，yu 是你。两项以上的组以第二项为中心。先读中心 migu（听见），再把左边的 yu 放进“谁听见”，把右边的 wi 放进“听见谁”。
@@ -23,14 +23,14 @@ hido（知道）接知情者和命题。到句末，未闭合的组自动收尾�
 geka（是鸟）和 mifepi（唱歌）都属于性质 N，即 e → p。这里唱歌者的位置要求一个对象，填完又正好得到命题，便给 geka 补上表示存在的 doti。读作 ∃x(鸟(x) ∧ 唱歌(x))。∃ 表示至少有一个，∧ 表示两项都成立。
 >na geka dagi ni mifepi | 每只鸟都唱歌。
 dagi 表示每个。geka dagi 得到量词 Q，接一个性质便成为命题。这里读作 ∀x(鸟(x) → 唱歌(x))，即任取一个对象，只要它是鸟，它就唱歌。
->geka i dagi mifepi | 每只鸟都唱歌。与上句完全同义。
-两词组 na A B ni 可缩写为 A i B 或 A u B。B 仍是中心。只看前词 A 最后一个元音，后词的读音和意思都不影响选择。
+>gekaidagi mifepi | 每只鸟都唱歌。与上句完全同义。
+两词组 na A B ni 可缩写为 AiB 或 AuB。B 仍是中心。只看前词 A 最后一个元音，后词的读音和意思都不影响选择。
 |A 的词尾|连接元音|紧缩写法|展开写法
-|a、o、u|i|geka i dagi|na geka dagi ni
-|e、i|u|tuhe u doti|na tuhe doti ni
->wi gado tuhe u doti | 我带着一本书。tuhe 以 e 结尾，选 u。
-连接元音轻读、单独写，两侧都留空格。A、B 必须各是一个本土实词，可以是合规的派生词。不能直接接名字、借词、引文或整组，不能把同一个词夹在两个连接元音之间。要收三项就用 na … ni。
-?教师是 lehiye。用紧缩写“每位教师都唱歌”。|lehiye u dagi mifepi|lehiye 以 e 结尾，选 u。展开就是 na lehiye dagi ni mifepi。换成 puti 则表示没有一位教师唱歌。
+|a、o、u|i|gekaidagi|na geka dagi ni
+|e、i|u|tuheudoti|na tuhe doti ni
+>wi gado tuheudoti | 我带着一本书。tuhe 以 e 结尾，选 u。
+连接元音和两词连写，独占一拍，永不重读。前后两个词各自保留首拍重音。gekaidagi 读 ˈge.ka.i.ˈda.gi，yeudagi 读 ˈye.u.ˈda.gi。相邻元音分读，不合成双元音。A、B 必须各是一个本土实词，可以是合规的派生词。不能直接接名字、借词、引文或整组，不能把同一个词夹在两个连接元音之间。要收三项就用 na … ni。
+?教师是 lehiye。用紧缩写“每位教师都唱歌”。|lehiyeudagi mifepi|lehiye 以 e 结尾，选 u。展开就是 na lehiye dagi ni mifepi。换成 puti 则表示没有一位教师唱歌。
 ##四　哪一个量词管哪一段
 >na lehiye dagi ni gado na tuhe doti | 每位教师都带着至少一本书。
 gado（携带）先接携带者，再接物品。第一个量词管得最宽。先选教师，再给这位教师找书，换人时可以换书。用 x 指教师、y 指书，量词顺序为 ∀x ∃y。
@@ -42,7 +42,14 @@ doti 允许多于一个。puti 表示零个，titi 表示恰好一个。把“�
 >wi migu | 我听见的……（片段）|片段
 migu 需要两个对象。填入 wi 后只剩宾语位置，得到性质 λx.听见(我,x)。λx 表示留下一个位置，稍后把传入的对象放到每个 x 处。
 >na wi migu ni mifepi | 我听见的某个对象在唱歌。
->wi u migu mifepi | 和上一句相同。wi 以 i 结尾，选 u。
+>wiumigu mifepi | 和上一句相同。wi 以 i 结尾，选 u。
+也可以用轻读的 no 标出空位。把 no 放到想问的位置，ni 收起整组，bagi 问哪个对象能填进去。
+>no safu wi ni bagi | 谁帮我？
+>wi safu no ni bagi | 我帮谁？
+>no safu wi ni bayu | 请帮我。
+换掉末尾的算子，就能把问句改成请求。bayu 请听者做，hema 邀双方一起做，wiko 表示说话人答应做。no 本身不指定人称。
+>no tube tule ni wiko | 我答应写信。
+>yeudagi na no safu no | 人人都帮助自己。同一组的两个 no 指同一个人。
 >na geka gime na wi migu ni ni mifepi | 有只被我听见的鸟在唱歌。
 gime 让两个或更多性质共用同一个对象。这里要求同一个 x 是鸟、被我听见、正在唱歌。两个 ni 分别关闭 wi migu 和外面的性质组。
 ?怎样说“有只黑鸟在唱歌”？黑是 pupote。|na geka gime pupote ni mifepi|黑和鸟共同描述唱歌者。这里组内有三项，不能用一个连接元音包住整组。
@@ -56,9 +63,11 @@ fupi 表示可能，koti 表示必然。和时间一样，最后套上的算子�
 ##七　跨句还说同一个
 >wi migu geka. suho mifepi. | 我听见一只鸟。它在唱歌。
 suho 只接续紧邻上句。这里跳过人称词 wi，留下鸟。若有多个候选，给想继续谈的对象加 lataho，或用明确标签。段界会清空接续。
->geka kegato dogeka i lataho. suho gafuta. | 鸟追猫。猫跳了起来。
+>geka kegato dogekailataho. suho gafuta. | 鸟追猫。猫跳了起来。
 >wi migu gekankiho. gekanhoti mifepi. | 我听见一只鸟。那只鸟在唱歌。
 普通性质 X 接 nkiho 会引入一个对象。Xnkiho 等于 na X kiho Xnhoti ni。词干、n 和后缀连写，整个 Xnhoti 是标签。单说 hoti 指另一个标签。
+>wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi. | 我看见一只猫和一只狗。那只猫在睡觉，那只狗在跑。
+poguiheho 展开为 na pogu heho ni。heho 在这里让两个宾语共用“我看见”。猫和狗都能接着讲，用带词干的标签就能分清它们。
 六个内置标签依次为 hoti、hopa、homu、hofo、hodo、hohe。只有第一个有上述引入简写。不同标签可以碰巧指向同一对象。用 nane 开段、neni 收段。na 和 ni 只在句内分组。段内新标签在段尾失效。
 >nane. wi migu gekankiho. gekanhoti mifepi. neni. | 我听见一只鸟。它在唱歌。段落结束后，不能再用这个标签接着指它。
 ?为鸟明确使用第二个标签，再说它唱歌。|wi migu na geka kiho gekanhopa. gekanhopa mifepi.|引入时写 kiho 和完整标签。第二句照写标签，不能简写成 hopa。
@@ -79,6 +88,8 @@ lahu 接说者和命题。howi 回到最近一层被转述的说者，hoyu 指�
 lomeya 是“椅子”，sigisi 是“石头”。两个词都是性质。放在 pime 后面，前一个说充当什么，后一个说由什么来充当。石头只在这次坐的时候充当椅子，平时仍可以是块石头。
 >wi papi togi ni pime ya paya wa towa | 我在这里用一把刀切这个。
 ni 收起 wi papi togi。pime 后面每两项读成一对。ya 是工具，paya 是刀，合起来说“一把刀充当工具”。wa 是地方，towa 是这里，合起来说“这里是地点”。两对都属于同一次切割。
+>no tupo tuhe ni pime wa towa ni hema | 咱们在这里读书吧！
+先把地点加到读书的动作上，再让 hema 提议大家一起做。只说“一起走吧”时，hegapi 已经是性质，直接说 hegapi hema 即可。
 >wi papi togi ni pime paya ya | 我拿一件工具当刀切这个。顺序调换后，只断言它是工具，在这次切割中当刀用。
 >wi papi togi ni pigi mapi tosupo | 我昨天有意切了这个。
 如果只想说这次切割是有意的、发生在昨天，改用 pigi。它后面的每个性质都直接描述这次动作。用 ni 收好一组，再接 pime，就能给同一次动作补角色。
@@ -109,7 +120,8 @@ ni 收起 wi papi togi。pime 后面每两项读成一对。ya 是工具，paya 
 |读到|先做什么
 |两项以上的组|找第二项，再从左到右填位置
 |na 和 ni|先闭最近一层，无层可闭时才回括
-|两词紧缩|前词尾 a、o、u 用 i，尾 e、i 用 u。元音单写
+|两词紧缩|前词尾 a、o、u 用 i，尾 e、i 用 u。连写分读，连接元音轻读
+|no|轻读，留出实体位。同组同指，跨组共指用显式标签
 |缺一个对象的关系|当作性质
 |实体位置上的性质|整组得到命题时补存在量化，目标位保留描述
 |两个量词|同组中先出现的管得更宽
@@ -167,12 +179,17 @@ a、o、e 各占一拍，和 i、u 一样永不重读。重音落在紧随其后
 |A B C D|以 B 为中心，依次接受 A、C、D
 |na A B ni|显式组，算一个位置
 |A B ni F|回括为 na A B ni F
-|A i B|A 收 a、o 或 u 时紧缩
-|A u B|A 收 e 或 i 时紧缩
-分组从左至右。na 开一层，ni 先闭最近一层。无层可闭时收拢句首至此的全部顶层项，至少两项，且后面必须有新项。到句末自动闭合尚开的组。显式组容许一项，空组非法。组的结果可以再作另一组的中心。紧缩元音单独写，只接两个本土实词，不能连用或连接引文。
+|AiB|A 收 a、o 或 u 时紧缩
+|AuB|A 收 e 或 i 时紧缩
+|no R B 或 A R no|给二元关系留出主项或宾语，整组得到性质
+分组从左至右。na 开一层，ni 先闭最近一层。无层可闭时收拢句首至此的全部顶层项，至少两项，且后面必须有新项。到句末自动闭合尚开的组。显式组容许一项，空组非法。组的结果可以再作另一组的中心。紧缩元音与两词连写，单独轻读一拍。两端各保留原重音，如 wiumigu，读 ˈwi.u.ˈmi.gu。只接两个本土实词（含数词和合规派生词），不能连用或连接引文、音译词、整组。解析器也接受旧的分写。
 >na geka dagi ni mifepi | 显式分组。
->geka i dagi mifepi | 紧缩得到同一组。
+>gekaidagi mifepi | 紧缩得到同一组。
 >wi gado tule ni kese | 先合成命题，再标将来。
+no 单写、轻读，只能填实体位。它不能单独成组、作中心、作绑定标签或参加两词紧缩。每组只看直接属于本组的 no。同组多个 no 共用一个空位，子组的 no 独立绑定。填入同一个局部变量后，这一组须构成命题。抽象后的性质要继续使用才能成句。
+>no doliki kiyaitiho ni bayu | 请关上那扇门。
+>no dogaki togi towa ni koyu | 把这个带到这里来！
+>wi pogu na dogeka gime na no safu yu | 我看到一只帮你的猫。空位所在的子组修饰猫。
 ##同一项的连续修饰
 gime 从一个性质出发，结果仍是性质。pigi 和 pime 从可取实例的谓述出发，结果仍是谓述。一个括起的组只占一个位置。
 |结构|读法
@@ -185,7 +202,7 @@ gime 由第一项定模式，组内不混排。pigi 至少接一个性质。pime
 K 是性质 N 时，pime 自动把它转成角色关系。K 已是二元关系 R 时直接使用，不再转换。每对各自判断，两类可以连用。V 可为实体 e、性质 N 或量词 Q。裸 a 借词在 pime 的角色位按 N 读，在值位按 e 读。gime 的第一项仍须能明确区分 N 和 R。
 >wi bebe ni pime na meya gime lote ni pegi | 我工作时把那个当小桌子。“小桌子”这一整个性质占一个角色位。
 >wi papi togi ni pime ya paya sebodu na dumu setabo | 用一把刀切这个，历时三小时。ya 是性质，sebodu 已是时长关系。
-pilu 把 N 转成 R。在 pime 内，ya 和 ya i pilu 等效。若已用 hoti 指明实例，可写 hoti ya i pilu pegi，意思是那个东西在那次充当工具。
+pilu 把 N 转成 R。在 pime 内，ya 和 yaipilu 等效。若已用 hoti 指明实例，可写 hoti yaipilu pegi，意思是那个东西在那次充当工具。
 角色关系的第一位由被修饰项填入。若已有的关系方向相反，可先用 luhu。角色可以重复，每对都增加条件，后项不覆盖前项。若必须是两个不同对象，另行表达不等关系。
 giluhe 固定合并两个性质，还可在同一组接对象。gime 连续接收性质时，第三个性质仍是修饰项。要把所得性质用于对象，可写 togi na dogeka gime pupote。giluli 固定接性质、关系和量词，可以先填前两项，留下量词位。
 ##句界、段界与感叹
@@ -206,12 +223,12 @@ ha! 笑，a! 惊讶，ya! 恍然，wa! 赞叹。只有紧跟句号或叹号且�
 |ta 后接十的整数指数|1.2e-5|duntitupatasodo
 除普通单个数字外，表中各结构共用一个 dun 头。序数独立成词。其余可先标负号，后接整数、有限小数或分数。科学记数只允许整数或小数作系数，指数为负时在 ta 后再加 so。e 也可大写。正指数可省略加号。百分数在数值后另写 padu。
 整数部分至少一位，多位整数不写前导零。小数点两侧须紧邻数字，小数部分保留所有零。句末的点仍分句。两句连写时，如 3.05 meti 3.05. 2 dulo 3. 仍按两句读。斜线两边不留空格，分母不能是零。序数从 1 开始。编号、版本号等原样串可用「007」或「1.2.3」。
->12 i sodu dulo 0 | 按 duntipa 的尾音选 i。
->16 u sodu dulo 0 | 按 duntihe 的尾音选 u。dutihe 是指定数量的群体。
+>12isodu dulo 0 | 按 duntipa 的尾音选 i。
+>16usodu dulo 0 | 按 duntihe 的尾音选 u。dutihe 是指定数量的群体。
 ##形式速查
 |单位|允许的构成
 |本土词|登记词，或一次合格的 n 派生
-|原子|本土词、音译词、原样串、紧缩或显式组
+|原子|本土词、音译词、原样串、实体空位 no、紧缩或显式组
 |组|一个或多个原子，依回括规则补全
 |句|组加可选句界，结果为 p 或 a
 |段落|nane 加非空内容，再接 neni，内部允许嵌套
@@ -226,7 +243,7 @@ logic:`#从分组到逻辑式
 |a|一次交际行为|hale
 |N|e → p，性质|geka
 |R|e → e → p，二元关系|migu
-|Q|N → p，广义量词|geka i doti
+|Q|N → p，广义量词|gekaidoti
 |U|e → e，单参函数|tudu
 箭头向右结合。中心先接左侧项，再按书写顺序接右侧各项。每接一次，删去签名最左边的参数位。缺参时保留后面的函数，参数过多或类型不合时报错。实体的细分类别由词义约束，类型检查不会替你判定一条鱼能否读书。
 >wi migu | 片段，R 接受 wi 后剩 N。|片段
@@ -265,7 +282,13 @@ bapo、bado、maba、tebegi、hite、besuhi、baluhi 的目标位把量词封装
 |daluko|∀y((B(y) ∧ R(x,y)) → S(x,y))
 heho 令一个主项统管多组关系和宾语。只有主项共享，普通动作的实例各自独立。holugi 以一个局部标签标出要留空的位置。同名的外层标签在局部暂时不可见。
 >na ye titi ni heho gado tule migu geka | 恰有一个人既带着信又听见鸟。
->ye u dagi na hoti holugi na hoti safu hoti | 人人都帮助自己。
+>yeudagi na hoti holugi na hoti safu hoti | 人人都帮助自己。
+>yeudagi na no safu no | 与上句等义。两个空位都取本组的同一个变量。
+组内直接出现 no 时，取一个新变量 x 替换本层所有 no，将所得命题 P 抽象成 λx.P，类型为 N。解析树以 no1、no2 等标出局部变量的作用域，编号不写入句子。已有的标签不受影响。若要从另一组引用同一个变量，应在外层用 holugi 显式绑定。
+>yeudagi na hoti holugi na tuhe doti na hoti tupo no | 每人都读某本书。hoti 从外层指读者，内层 no 留给书。
+实例修饰 pime、pigi、dasefo、libose 直接接在空位组后，且修饰层本身没有新的直接空位时，先将修饰加到命题内部，再抽象。可以连续添加。其他算子按通常的组界处理。heho 中多次动作仍各有实例，不能把整组当成一次动作加工具。
+>no papi togi ni pime ya paya ni bayu | 请用一把刀切这个。工具限定切割实例。
+>hoti holugi na na hoti papi togi ni pime ya paya ni ni bayu | 显式抽象与上句同义。
 ##谓述与实例
 解析器默认勾选「用 ° 简写 r」。wi migu yu 显示为 migu°(wi, yu)，取消勾选就能看到 ∃r1.migu(r1, wi, yu)。° 表示这里有一个只供当前谓述使用的实例。简写不改变变量编号或量词范围。
 >wi papi togi ni pigi mapi | 切和有意说的是同一次动作。简写为 ∃r1.(papi(r1, wi, togi) ∧ mapi°(r1))。这里省略的是 mapi 自己的实例。
@@ -280,19 +303,19 @@ gime 保留同一个 x。以性质 X 开始，读到性质 N 时把 N(x) 合取�
 角色(r, ⟨N⟩, v) 断言 v 在 r 中充当 N。⟨N⟩ 取性质所表达的概念，保留它内部的参数和绑定。两个性质碰巧适用于同一批对象，角色也未必相同。这里把“充当”作为基本语义关系，不从 N(v) 和 v 参与 r 两条事实推出。反过来也不要求 v 平时属于 N 类。取工具概念时，角色指这次实际使用的工具。取地方概念时，角色指该实例发生的地点。角色条件直接附在 r 上，不另造一次“充当”的实例。
 >wi delofi ni pime lomeya sigisi | ∃r(坐(r,我) ∧ ∃b(石头(b) ∧ 角色(r,⟨椅子⟩,b)))。石头在这次充当椅子。
 >wi papi togi ni pime ya paya wa towa | ∃r(切(r,我,这个) ∧ ∃b(刀(b) ∧ 角色(r,⟨工具⟩,b)) ∧ 角色(r,⟨地方⟩,这里))。
->wi papi togi ni pime ya i pilu paya wa i pilu towa | 写出两处隐含的 pilu，逻辑式相同。
+>wi papi togi ni pime yaipilu paya waipilu towa | 写出两处隐含的 pilu，逻辑式相同。
 下表中 R 代表转换后的 L(K)，z 是实例 r。gime 的关系模式直接使用 R，z 是对象 x。
 |值 V 的类型|对共享项 z 增加的条件
 |实体 b|R(z,b)
 |性质 B|∃b(B(b) ∧ R(z,b))
 |显式量词 Q|Q(λb.R(z,b))
 既有目标位的描述规则继续适用。普通角色值的量词只管本对。主谓述中已提升的量词在实例量词之外，实例量词在各角色值的量词之外。
->ye u dagi tupo tuhe ni pime wa towa | 每人都在这里读某本书。∀人 ∃书 ∃阅读实例，各自可以不同。
+>yeudagi tupo tuhe ni pime wa towa | 每人都在这里读某本书。∀人 ∃书 ∃阅读实例，各自可以不同。
 >wi papi togi ni pime ya na paya dagi | 有一次切割用到了每把刀。内层全称本身不保证刀存在。
 >paya dagi na hoti holugi na na wi papi togi ni pime ya hoti | 每把刀我都用来切过这个。不同的刀可对应不同次切割。
 piho 把修饰后的谓述转成以 r 为参数的性质，供计数、引入或定指。已有实例标签时，可直接以标签作主项，用 heho 接多对关系。否定、一般合取等本身没有可单独提取的实例，应先修饰内部谓述。helidu 分别统计关系两端，ludupi 额外要求共享 r，故后者还可以接 pime。
 >dogeka ludupi dumu buki woka dupa ni pime wa towa | 在这里发生的同一次进食中，吃鱼的是三只猫，被吃的是两条鱼。
->wi papi togi ni pigi mapi ni piho ni kiho hoti tosupo. hoti heho ya i pilu pegi wa i pilu towa. | 昨天曾有意切这个。那次使用那个东西，地点在这里。
+>wi papi togi ni pigi mapi ni piho ni kiho hoti tosupo. hoti heho yaipilu pegi waipilu towa. | 昨天曾有意切这个。那次使用那个东西，地点在这里。
 ##绑定、条件与段落
 nane 与 neni 成对建立局部语篇。段内新标签在 neni 处闭合，外层标签仍可使用。段界本身不计入话轮。
 kiho 把满足限制的对象绑定到标签。公式可写成 ∃x(A(x) ∧ B(x) ∧ …)，后续可及范围内该标签均读为 x。不得覆盖仍然有效的标签。普通 doti 不分配公开标签。suho 只尝试接续上句直接谓述的单一候选，人称项不参与竞争。可用 lataho 选定话题，段界清空候选。

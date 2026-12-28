@@ -23,7 +23,7 @@
 <tr><td>a</td><td>一次交际行为</td><td>hale</td></tr>
 <tr><td>N</td><td>e → p，性质</td><td>geka</td></tr>
 <tr><td>R</td><td>e → e → p，二元关系</td><td>migu</td></tr>
-<tr><td>Q</td><td>N → p，广义量词</td><td>geka i doti</td></tr>
+<tr><td>Q</td><td>N → p，广义量词</td><td>gekaidoti</td></tr>
 <tr><td>U</td><td>e → e，单参函数</td><td>tudu</td></tr>
 </table></div>
 <p>箭头向右结合。中心先接左侧项，再按书写顺序接右侧各项。每接一次，删去签名最左边的参数位。缺参时保留后面的函数，参数过多或类型不合时报错。实体的细分类别由词义约束，类型检查不会替你判定一条鱼能否读书。</p>
@@ -67,7 +67,13 @@
 </table></div>
 <p>heho 令一个主项统管多组关系和宾语。只有主项共享，普通动作的实例各自独立。holugi 以一个局部标签标出要留空的位置。同名的外层标签在局部暂时不可见。</p>
 <a class="example" href="read.html?text=na%20ye%20titi%20ni%20heho%20gado%20tule%20migu%20geka"><code>na ye titi ni heho gado tule migu geka</code><small>恰有一个人既带着信又听见鸟。</small></a>
-<a class="example" href="read.html?text=ye%20u%20dagi%20na%20hoti%20holugi%20na%20hoti%20safu%20hoti"><code>ye u dagi na hoti holugi na hoti safu hoti</code><small>人人都帮助自己。</small></a>
+<a class="example" href="read.html?text=yeudagi%20na%20hoti%20holugi%20na%20hoti%20safu%20hoti"><code>yeudagi na hoti holugi na hoti safu hoti</code><small>人人都帮助自己。</small></a>
+<a class="example" href="read.html?text=yeudagi%20na%20no%20safu%20no"><code>yeudagi na no safu no</code><small>与上句等义。两个空位都取本组的同一个变量。</small></a>
+<p>组内直接出现 no 时，取一个新变量 x 替换本层所有 no，将所得命题 P 抽象成 λx.P，类型为 N。解析树以 no1、no2 等标出局部变量的作用域，编号不写入句子。已有的标签不受影响。若要从另一组引用同一个变量，应在外层用 holugi 显式绑定。</p>
+<a class="example" href="read.html?text=yeudagi%20na%20hoti%20holugi%20na%20tuhe%20doti%20na%20hoti%20tupo%20no"><code>yeudagi na hoti holugi na tuhe doti na hoti tupo no</code><small>每人都读某本书。hoti 从外层指读者，内层 no 留给书。</small></a>
+<p>实例修饰 pime、pigi、dasefo、libose 直接接在空位组后，且修饰层本身没有新的直接空位时，先将修饰加到命题内部，再抽象。可以连续添加。其他算子按通常的组界处理。heho 中多次动作仍各有实例，不能把整组当成一次动作加工具。</p>
+<a class="example" href="read.html?text=no%20papi%20togi%20ni%20pime%20ya%20paya%20ni%20bayu"><code>no papi togi ni pime ya paya ni bayu</code><small>请用一把刀切这个。工具限定切割实例。</small></a>
+<a class="example" href="read.html?text=hoti%20holugi%20na%20na%20hoti%20papi%20togi%20ni%20pime%20ya%20paya%20ni%20ni%20bayu"><code>hoti holugi na na hoti papi togi ni pime ya paya ni ni bayu</code><small>显式抽象与上句同义。</small></a>
 <h2 id="s4">谓述与实例</h2>
 <p>解析器默认勾选「用 ° 简写 r」。wi migu yu 显示为 migu°(wi, yu)，取消勾选就能看到 ∃r1.migu(r1, wi, yu)。° 表示这里有一个只供当前谓述使用的实例。简写不改变变量编号或量词范围。</p>
 <a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi"><code>wi papi togi ni pigi mapi</code><small>切和有意说的是同一次动作。简写为 ∃r1.(papi(r1, wi, togi) ∧ mapi°(r1))。这里省略的是 mapi 自己的实例。</small></a>
@@ -84,7 +90,7 @@
 <p>角色(r, ⟨N⟩, v) 断言 v 在 r 中充当 N。⟨N⟩ 取性质所表达的概念，保留它内部的参数和绑定。两个性质碰巧适用于同一批对象，角色也未必相同。这里把“充当”作为基本语义关系，不从 N(v) 和 v 参与 r 两条事实推出。反过来也不要求 v 平时属于 N 类。取工具概念时，角色指这次实际使用的工具。取地方概念时，角色指该实例发生的地点。角色条件直接附在 r 上，不另造一次“充当”的实例。</p>
 <a class="example" href="read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi"><code>wi delofi ni pime lomeya sigisi</code><small>∃r(坐(r,我) ∧ ∃b(石头(b) ∧ 角色(r,⟨椅子⟩,b)))。石头在这次充当椅子。</small></a>
 <a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa"><code>wi papi togi ni pime ya paya wa towa</code><small>∃r(切(r,我,这个) ∧ ∃b(刀(b) ∧ 角色(r,⟨工具⟩,b)) ∧ 角色(r,⟨地方⟩,这里))。</small></a>
-<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20i%20pilu%20paya%20wa%20i%20pilu%20towa"><code>wi papi togi ni pime ya i pilu paya wa i pilu towa</code><small>写出两处隐含的 pilu，逻辑式相同。</small></a>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20yaipilu%20paya%20waipilu%20towa"><code>wi papi togi ni pime yaipilu paya waipilu towa</code><small>写出两处隐含的 pilu，逻辑式相同。</small></a>
 <p>下表中 R 代表转换后的 L(K)，z 是实例 r。gime 的关系模式直接使用 R，z 是对象 x。</p>
 <div class="wide"><table>
 <tr><th>值 V 的类型</th><th>对共享项 z 增加的条件</th></tr>
@@ -93,12 +99,12 @@
 <tr><td>显式量词 Q</td><td>Q(λb.R(z,b))</td></tr>
 </table></div>
 <p>既有目标位的描述规则继续适用。普通角色值的量词只管本对。主谓述中已提升的量词在实例量词之外，实例量词在各角色值的量词之外。</p>
-<a class="example" href="read.html?text=ye%20u%20dagi%20tupo%20tuhe%20ni%20pime%20wa%20towa"><code>ye u dagi tupo tuhe ni pime wa towa</code><small>每人都在这里读某本书。∀人 ∃书 ∃阅读实例，各自可以不同。</small></a>
+<a class="example" href="read.html?text=yeudagi%20tupo%20tuhe%20ni%20pime%20wa%20towa"><code>yeudagi tupo tuhe ni pime wa towa</code><small>每人都在这里读某本书。∀人 ∃书 ∃阅读实例，各自可以不同。</small></a>
 <a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20na%20paya%20dagi"><code>wi papi togi ni pime ya na paya dagi</code><small>有一次切割用到了每把刀。内层全称本身不保证刀存在。</small></a>
 <a class="example" href="read.html?text=paya%20dagi%20na%20hoti%20holugi%20na%20na%20wi%20papi%20togi%20ni%20pime%20ya%20hoti"><code>paya dagi na hoti holugi na na wi papi togi ni pime ya hoti</code><small>每把刀我都用来切过这个。不同的刀可对应不同次切割。</small></a>
 <p>piho 把修饰后的谓述转成以 r 为参数的性质，供计数、引入或定指。已有实例标签时，可直接以标签作主项，用 heho 接多对关系。否定、一般合取等本身没有可单独提取的实例，应先修饰内部谓述。helidu 分别统计关系两端，ludupi 额外要求共享 r，故后者还可以接 pime。</p>
 <a class="example" href="read.html?text=dogeka%20ludupi%20dumu%20buki%20woka%20dupa%20ni%20pime%20wa%20towa"><code>dogeka ludupi dumu buki woka dupa ni pime wa towa</code><small>在这里发生的同一次进食中，吃鱼的是三只猫，被吃的是两条鱼。</small></a>
-<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20piho%20ni%20kiho%20hoti%20tosupo.%20hoti%20heho%20ya%20i%20pilu%20pegi%20wa%20i%20pilu%20towa."><code>wi papi togi ni pigi mapi ni piho ni kiho hoti tosupo. hoti heho ya i pilu pegi wa i pilu towa.</code><small>昨天曾有意切这个。那次使用那个东西，地点在这里。</small></a>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20piho%20ni%20kiho%20hoti%20tosupo.%20hoti%20heho%20yaipilu%20pegi%20waipilu%20towa."><code>wi papi togi ni pigi mapi ni piho ni kiho hoti tosupo. hoti heho yaipilu pegi waipilu towa.</code><small>昨天曾有意切这个。那次使用那个东西，地点在这里。</small></a>
 <h2 id="s5">绑定、条件与段落</h2>
 <p>nane 与 neni 成对建立局部语篇。段内新标签在 neni 处闭合，外层标签仍可使用。段界本身不计入话轮。</p>
 <p>kiho 把满足限制的对象绑定到标签。公式可写成 ∃x(A(x) ∧ B(x) ∧ …)，后续可及范围内该标签均读为 x。不得覆盖仍然有效的标签。普通 doti 不分配公开标签。suho 只尝试接续上句直接谓述的单一候选，人称项不参与竞争。可用 lataho 选定话题，段界清空候选。</p>

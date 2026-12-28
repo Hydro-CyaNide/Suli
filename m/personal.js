@@ -3,6 +3,7 @@
 const Personal=(()=>{
  const dict=typeof module==='undefined'?{Words,Parts}:require('./words');
  const logic=typeof module==='undefined'?Logic:require('./meaning');
+ const reader=typeof module==='undefined'?Reader:require('./parse');
  const core=new Map(dict.Words);
  const key='suli.mneme.user.v1';
  const patterns=typeof module==='undefined'?Patterns:require('./patterns');
@@ -16,7 +17,20 @@ const Personal=(()=>{
   const base=item.primitive;
   if(!base)return null;
   const [,text,alternate]=patterns[base];
-  return {text:text.replace(new RegExp('\\b'+base+'\\b','gi'),item.word),alternate:!!alternate}
+  // 连写时空格不再标出每个实词。按原词位替换，不动同形的引文。
+  const tokens=[];
+  reader.scan(text,tokens);
+  let result=text;
+  for(let i=tokens.length-1;i>=0;i--){
+   const token=tokens[i],next=tokens[i+1];
+   if(token.kind||token.w!==base)continue;
+   if(next&&['i','u'].includes(next.w)){
+    const link='aou'.includes(item.word.slice(-1))?'i':'u';
+    result=result.slice(0,next.at)+link+result.slice(next.at+1)
+   }
+   result=result.slice(0,token.at)+item.word+result.slice(token.at+(token.raw||token.short||token.w).length)
+  }
+  return {text:result,alternate:!!alternate}
  }
  const operators=['pufe','dafe','sofe','mefe','meti','pume','wi','yu','dafese','dasepu','pilu'];
  const fail=s=>{throw Error(s)};
