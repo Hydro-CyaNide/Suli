@@ -86,12 +86,23 @@ const Personal=(()=>{
   const tree=script?definition(script,type):null;
   return {word,type,meaning,hint,roles,script,definition:tree,topic:'个人词条',special:false,personal:true}
  }
- function decode(json){
+ function decode(json,onRename){
   let rows;
   try{rows=JSON.parse(json)}catch(e){fail('请使用个人词典导出的 JSON 文件')}
   if(!Array.isArray(rows)||rows.length>2000)fail('请使用最多 2000 条的个人词条数组');
-  const seen=new Set();
+  // 新增内置词时，旧个人词典里可能已经有同形词。仅在读取旧存档时分配空闲词形。
+  const spelling=row=>row&&typeof row.word==='string'?row.word.trim().toLowerCase():'';
+  const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Set();
   return rows.map(row=>{
+   const word=spelling(row);
+   if(onRename&&(word==='gime'||word==='pime')){
+    if(renamed.has(word))fail('词条重复 · '+word);
+    const units=Object.keys(dict.Parts);
+    const suffix=units.concat(...units.map(a=>units.map(b=>a+b))).find(s=>!core.has(word+s)&&!taken.has(word+s));
+    const hint=typeof row.hint==='string'?row.hint.trim():row.hint;
+    row={...row,word:word+suffix,hint:hint?hint+suffix.match(/../g).map(u=>dict.Parts[u][0]).join(''):hint};
+    renamed.add(word);onRename(word,row.word)
+   }
    const item=check(row);
    if(seen.has(item.word))fail('词条重复 · '+item.word);
    seen.add(item.word);return item

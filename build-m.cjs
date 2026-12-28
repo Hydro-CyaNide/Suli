@@ -6,7 +6,7 @@ const {learn,renderBook,escapeBook:esc,example}=require('./m/material')
 const file=name=>path.join(__dirname,'m',name)
 const read=name=>fs.readFileSync(file(name),'utf8').replace(/\r\n/g,'\n').replace(/^\uFEFF/,'')
 const home=read('index.html')
-const entries=[...Words.values()]
+const entries=[...Words.values()],corpus=require('./m/corpus.json')
 function page(name,title,body,script=''){
  const head=home.slice(0,home.indexOf('<main'))
   .replace('<title>','<title>'+title+' · ')
@@ -20,7 +20,7 @@ ${script}</body></html>
 }
 function book(name,title){
  const view=renderBook(name)
- const action=name==='learn'?'<a href="#s9">查看速记 ↓</a>':name==='guide'?'<a href="lex.html?new=pugeyo">试填示例 →</a>':'<a href="#s1">开始阅读 ↓</a>'
+ const action=name==='learn'?'<a href="#s10">查看速记 ↓</a>':name==='guide'?'<a href="lex.html?new=pugeyo">试填示例 →</a>':'<a href="#s1">开始阅读 ↓</a>'
  return page(name,title,`<div class="bookhead row spread"><div class="tag">${title}</div>${action}</div>
 <div class="bookgrid"><aside id="toc" aria-label="目录">${view.toc}</aside>
 <article id="pages">${view.body}</article></div>`)
@@ -50,6 +50,7 @@ function bundle(name,values){
 }
 function reader(){
  const samples=[
+  ...[319,320,322,323].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
   ['简单关系','yu migu wi'],['全称量词','geka i dagi mifepi'],['精确计数','na geka dupa ni mifepi'],
   ['从没唱过','yu mifepi ni suse ni pufe'],['有时没唱','yu mifepi ni pufe ni suse'],
   ['引入与回指','wi migu gekankiho. gekanhoti mifepi.'],['转述','oMira lale yu na howi gado tule'],
@@ -62,7 +63,7 @@ function reader(){
  return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>空格分词。句号、换行或 ne 分句。按 Ctrl + Enter 解析。</p><p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
 <div class="toolbar panel">
-<label>例句分类<select id="group" aria-label="例句分类"><option value="">全部 · 318</option></select></label>
+<label>例句分类<select id="group" aria-label="例句分类"><option value="">全部 · ${corpus.length}</option></select></label>
 <label>例句与语篇<select id="example" aria-label="选择例句"></select></label>
 <details id="plugins"><summary>解析插件</summary><div class="menu">
 <label><input type="checkbox" id="logicPlugin" checked>逻辑解析</label>
@@ -77,7 +78,7 @@ function reader(){
 <div id="out" aria-live="polite"></div></div>
 <aside class="panel"><div class="row spread"><h2>逐词释义</h2><a href="lex.html">查词 →</a></div><div id="gloss"></div>
 <details><summary>快捷例句</summary><div id="samples"></div></details></aside></div></div>
-<div id="fallback" class="panel"><p>实时解析需要 JavaScript。当前可展开以下例句查看分组和逻辑式。</p>${fallback}</div>`,bundle('read',{samples,corpus:require('./m/corpus.json')}))
+<div id="fallback" class="panel"><p>实时解析需要 JavaScript。当前可展开以下例句查看分组和逻辑式。</p>${fallback}</div>`,bundle('read',{samples,corpus}))
 }
 function dictionary(){
  const examples={}
@@ -85,11 +86,17 @@ function dictionary(){
   const [s,label,mode]=line.slice(1).split('|').map(x=>x.trim())
   for(const w of s.split(/[ .]+/))if(Words.has(w)&&!examples[w])examples[w]=example(s,label,mode==='片段')
  }
+ for(const [w,nums] of [['gime',[319,320]],['pime',[321,322]]]){
+  examples[w]=nums.map(n=>{
+   const [,,label,s]=corpus[n-1]
+   return example(s,label.split(' · ')[1])
+  }).join('')
+ }
  const fallback=entries.map((x,i)=>(!i||entries[i-1].topic!==x.topic?'<h2>'+esc(x.topic)+'</h2>':'')+
-  `<p id="w-${x.word}"><b>${x.word}</b>　${esc(x.type)}　${x.hint}　${esc(x.meaning)}${x.roles?' · '+esc(x.roles):''}</p>`).join('\n')
+  `<p id="w-${x.word}"><b>${x.word}</b>　${esc(Logic.foldSignature(x.word)||x.type)}　${x.hint}　${esc(x.meaning)}${x.roles?' · '+esc(x.roles):''}</p>`).join('\n')
  const labels=['性质','二元关系','三元关系','实体','命题','一元函数','二元函数']
  const options=personal.signatures.map((t,i)=>`<option value="${esc(t)}">${esc(t)} · ${labels[i]||'特殊范式'}</option>`).join('')
- return page('lex','词典',`<div class="title"><div class="tag">1,562 个内置词　/　58 个主题</div>
+ return page('lex','词典',`<div class="title"><div class="tag">${Words.size.toLocaleString('en-US')} 个内置词　/　58 个主题</div>
 <div class="row spread"><h1>词典</h1><div class="row"><a href="parts.html">63 个部件 ↗</a><button class="go" id="add" hidden>＋ 添加词条</button><a class="link" href="guide.html">语义脚本指南 →</a></div></div>
 <p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
@@ -120,14 +127,14 @@ function specialPage(){
  for(const [word,[code,sample,alternate]] of Object.entries(personal.patterns)){
   const x=Words.get(word)
   if(!groups.has(x.topic))groups.set(x.topic,[])
-  const sig=Logic.slots(x.type),result=sig.pop()
+  const sig=Logic.slots(x.type),result=sig.pop(),modes=Logic.foldSignature(word)
   const filled=sig.map((t,i)=>'$'+(i+1)+' '+esc(t)).join('　')
   const opts=(alternate?'&amp;alternate=1':'')+'&amp;fragment=1'
   groups.get(x.topic).push(`<section id="op-${word}" class="op">
-<div class="row spread"><h3><a href="lex.html?word=${word}#w-${word}">${word}</a>　${esc(x.meaning)}</h3><code>${esc(x.type)}</code></div>
+<div class="row spread"><h3><a href="lex.html?word=${word}#w-${word}">${word}</a>　${esc(x.meaning)}</h3><code>${modes?'双模式':esc(x.type)}</code></div>
 <p>${esc(notes[word])}</p>
-<small>${filled||'无显式参数'} → ${esc(result)}${x.roles?'　'+esc(x.roles):''}</small>
-<a class="example" href="read.html?text=${encodeURIComponent(sample)}${opts}"><code>${esc(sample)}</code><small>查看逐词义与推导 →</small></a>
+<small>${modes?esc(modes):(filled||'无显式参数')+' → '+esc(result)}${x.roles?'　'+esc(x.roles):''}</small>
+${modes?example(word==='gime'?'dogeka gime pupote fepo ni geyo':'wi papi togi ni pime mapi tosupo','性质模式'):''}<a class="example" href="read.html?text=${encodeURIComponent(sample)}${opts}"><code>${esc(sample)}</code><small>查看逐词义与推导 →</small></a>
 <div class="row spread"><code>@${code}</code><a href="lex.html?pattern=${word}">套用范式 →</a></div></section>`)
  }
  const toc=[],body=[]
@@ -136,7 +143,7 @@ function specialPage(){
   toc.push(`<a href="#${anchor}">${label} · ${items.length}</a>`)
   body.push(`<h2 id="${anchor}">${label}</h2>`+items.join('\n'))
  }
- return page('special','特殊实词详解',`<div class="bookhead row spread"><div class="tag">335 个特殊实词　/　${groups.size} 类</div><a href="guide.html">语义脚本指南 →</a></div>
+ return page('special','特殊实词详解',`<div class="bookhead row spread"><div class="tag">${Object.keys(personal.patterns).length} 个特殊实词　/　${groups.size} 类</div><a href="guide.html">语义脚本指南 →</a></div>
 <div class="bookgrid"><aside id="toc" aria-label="分类">${toc.join('\n')}</aside>
 <article id="pages"><h1>特殊实词详解</h1>
 <p>每条先读词义，再按 $1、$2 的顺序填位置。e 是实体，p 是命题，a 是交际行为。N 是性质，R 是二元关系，Q 是量词，U 是一元实体函数。箭头右侧的函数可继续填参，也可作为整体传给别的词。</p>
@@ -145,7 +152,7 @@ ${body.join('\n')}</article></div>`)
 }
 
 function pages(){
- return {special:specialPage(),learn:book('learn','简明教材　/　八课入门'),spec:book('spec','语言设定'),logic:book('logic','形式语义'),
+ return {special:specialPage(),learn:book('learn','简明教材　/　九课入门'),spec:book('spec','语言设定'),logic:book('logic','形式语义'),
   guide:book('guide','语义脚本指南'),parts:parts(),read:reader(),lex:dictionary()}
 }
 function build(){

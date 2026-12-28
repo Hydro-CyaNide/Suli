@@ -12,16 +12,18 @@ const entryLink=w=>'<a href="lex.html?word='+w+'#w-'+w+'">'+w+'</a>';
 const args=new URLSearchParams(location.search);
 const message=s=>id('notice').textContent=s;
 let mine=[],source=null,locked=false;
+const renamed=[];
 try{
  source=localStorage.getItem(Personal.key);
- if(source)mine=Personal.decode(source);
- Personal.install(mine)
+ if(source)mine=Personal.decode(source,(old,next)=>renamed.push(old+' → '+next));
+ Personal.install(mine);
+ if(renamed.length)message('与新增内置词重名，已临时改用 '+renamed.join('、')+'。原存档未改写，下次保存个人词典时生效。')
 }catch(e){locked=true;message('无法读取个人词典，内置功能仍可用。'+e.message)}
 function ready(){
  id('fallback').hidden=true;id('interactive').hidden=false
 }
 if(tool==='read'){
- if(mine.length)message('已载入 '+mine.length+' 个个人词条');
+ if(mine.length&&!renamed.length)message('已载入 '+mine.length+' 个个人词条');
  readerUI({id,html,esc,args,ready});return
 }
 const forms=w=>w.match(/../g);
@@ -29,7 +31,7 @@ let all=[...Words.values()];
 const cats=id('category'),q=id('q');
 for(const t of new Set(all.map(x=>x.topic)))cats.add(new Option(t,t));
 cats.add(new Option('个人词条','个人词条'));
-const hit=x=>'<button class="hit" data-word="'+x.word+'"><b>'+x.word+'</b><span>'+esc(x.meaning)+'</span><small>'+esc(x.type)+'</small></button>';
+const hit=x=>'<button class="hit" data-word="'+x.word+'"><b>'+x.word+'</b><span>'+esc(x.meaning)+'</span><small>'+esc(Logic.foldSignature(x.primitive||x.word)?'双模式':x.type)+'</small></button>';
 let list=[],limit=60,cv='';
 function matches(){
  html('matches',list.slice(0,limit).map(hit).join('')+(list.length>limit?'<button id="more">再显示 60 条</button>':''));
@@ -41,14 +43,17 @@ function select(w,focus=false){
  if(!x){html('entry','<h2>未找到</h2><p>试试输入一拍，或清空主题筛选。</p>');return}
  document.querySelectorAll('#matches .hit').forEach(b=>b.classList.toggle('active',b.dataset.word===w));
  if(x.stem){html('entry','<small>规则派生</small><h2>'+x.stem+'<span style="color:#a34724">n</span>'+x.end+'</h2><p>'+esc(x.meaning)+'</p><p>词干 '+entryLink(x.stem)+'　后缀 '+entryLink(x.end)+'</p><p>'+(x.type==='Q'?'引入后用 '+entryLink(x.stem+'nhoti')+' 接续。':'整个词形作一个独立标签，使用前需要绑定。')+'</p>');if(focus&&innerWidth<941)id('entry').scrollIntoView();return}
- const op=x.primitive||w,sign=Logic.symbols[op]||Logic.constants[op]||'';
+ const op=x.primitive||w,modes=Logic.foldSignature(op),sign=Logic.symbols[op]||Logic.constants[op]||'';
  const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(Array.from(x.hint)[i])+'」</small></a>').join('');
  const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
+ const related={gime:'pime',pime:'gime',gidahe:'gime',giluhe:'gime',giluli:'gime',gipili:'pime',pisalu:'pime'}[op];
  const ex=examples[w];
- html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
- '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
+ html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(modes?'双模式':x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
+ '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(modes||Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
+ (modes?'<p>V 可填实体、性质或量词。第一项决定整组的读法，切换时另起一组。<a href="learn.html#s9">第九课 →</a></p>':'')+
  (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
  (x.special?'<p><a href="special.html#op-'+op+'">特殊实词详解 · @'+Patterns[op][0]+'</a></p>':'')+
+ (related?'<p>参看 '+entryLink(related)+'　'+esc(Words.get(related).meaning)+'</p>':'')+
  (ex||'')+(aff.length?'<details><summary>可用派生</summary><div class="row">'+aff.join('')+'</div></details>':'')+
  '<p><a href="logic.html#s1">读懂类型 →</a></p>'+(x.personal?actions(x):''));
  if(focus&&matchMedia('(max-width:940px)').matches)id('entry').scrollIntoView()
@@ -64,7 +69,7 @@ function search(word=''){
 q.oninput=()=>{cv='';search()};cats.onchange=()=>search();
 id('reset').onclick=()=>{cv=cats.value=q.value='';search('wi')};
 id('save').onclick=()=>{
- const rows=[['词','释义','类型','主题','部件','联想','参数或说明'],...list.map(x=>[x.word,x.meaning,x.type,x.topic,x.stem||forms(x.word).map(f=>Parts[f][0]).join(''),x.hint,x.roles])];
+ const rows=[['词','释义','类型','主题','部件','联想','参数或说明'],...list.map(x=>[x.word,x.meaning,Logic.foldSignature(x.primitive||x.word)||x.type,x.topic,x.stem||forms(x.word).map(f=>Parts[f][0]).join(''),x.hint,x.roles])];
 const cell=x=>String(x||'').replace(/^\s*[=+@-]/,"'$&");
  download('Mneme.tsv','\ufeff'+rows.map(row=>row.map(cell).join('\t')).join('\n'),'text/tab-separated-values')
 };
@@ -124,6 +129,8 @@ pattern.onchange=()=>{
 };
 id('script').oninput=()=>preset(Personal.commands.get(id('script').value.trim()));
 function signature(){
+ const modes=Logic.foldSignature(pattern.value);
+ if(modes){id('signature').textContent=modes+'　V 为 e、N 或 Q';return}
  const sig=Logic.slots(id('type').value),out=sig.pop();
  id('signature').textContent=(sig.map((t,i)=>'$'+(i+1)+' '+t).join('，')||'无参数')+'　→　'+({p:'命题',e:'实体',a:'交际行为'}[out]||out)
 }

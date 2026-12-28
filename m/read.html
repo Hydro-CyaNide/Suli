@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>句子解析器 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=4"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>句子解析器 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=5"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a aria-current="page" href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
@@ -7,7 +7,7 @@
 <div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>空格分词。句号、换行或 ne 分句。按 Ctrl + Enter 解析。</p><p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
 <div class="toolbar panel">
-<label>例句分类<select id="group" aria-label="例句分类"><option value="">全部 · 318</option></select></label>
+<label>例句分类<select id="group" aria-label="例句分类"><option value="">全部 · 326</option></select></label>
 <label>例句与语篇<select id="example" aria-label="选择例句"></select></label>
 <details id="plugins"><summary>解析插件</summary><div class="menu">
 <label><input type="checkbox" id="logicPlugin" checked>逻辑解析</label>
@@ -22,7 +22,11 @@
 <div id="out" aria-live="polite"></div></div>
 <aside class="panel"><div class="row spread"><h2>逐词释义</h2><a href="lex.html">查词 →</a></div><div id="gloss"></div>
 <details><summary>快捷例句</summary><div id="samples"></div></details></aside></div></div>
-<div id="fallback" class="panel"><p>实时解析需要 JavaScript。当前可展开以下例句查看分组和逻辑式。</p><details><summary>简单关系 · yu migu wi</summary><code>(migu yu wi)</code><div class="formula">∃r1.migu(r1, yu, wi)</div></details>
+<div id="fallback" class="panel"><p>实时解析需要 JavaScript。当前可展开以下例句查看分组和逻辑式。</p><details><summary>gime · 漂亮的黑猫在睡觉 · dogeka gime pupote fepo ni geyo</summary><code>(geyo (gime dogeka pupote fepo))</code><div class="formula">∃x1.((∃r2.dogeka(r2, x1) ∧ ∃r3.pupote(r3, x1) ∧ ∃r4.fepo(r4, x1)) ∧ ∃r5.geyo(r5, x1))</div></details>
+<details><summary>gime · 我读一本关于你、放在这里的书 · wi tupo na tuhe gime lataga yu dowafi towa</summary><code>(tupo wi (gime tuhe lataga yu dowafi towa))</code><div class="formula">∃x1.((∃r2.tuhe(r2, x1) ∧ ∃r3.lataga(r3, x1, yu) ∧ ∃r4.dowafi(r4, x1, towa)) ∧ ∃r5.tupo(r5, wi, x1))</div></details>
+<details><summary>pime · 同一次切割使用一把刀，地点在这里 · wi papi togi ni pime pidoya paya dowafi towa</summary><code>(pime (papi wi togi) pidoya paya dowafi towa)</code><div class="formula">∃r1.(papi(r1, wi, togi) ∧ ∃x2.(∃r3.paya(r3, x2) ∧ ∃r4.pidoya(r4, r1, x2)) ∧ ∃r5.dowafi(r5, r1, towa))</div></details>
+<details><summary>切换模式 · 我在这里有意用一把刀切这个 · wi papi togi ni pime mapi ni pime pidoya paya dowafi towa</summary><code>(pime (pime (papi wi togi) mapi) pidoya paya dowafi towa)</code><div class="formula">∃r1.(papi(r1, wi, togi) ∧ ∃r2.mapi(r2, r1) ∧ ∃x3.(∃r4.paya(r4, x3) ∧ ∃r5.pidoya(r5, r1, x3)) ∧ ∃r6.dowafi(r6, r1, towa))</div></details>
+<details><summary>简单关系 · yu migu wi</summary><code>(migu yu wi)</code><div class="formula">∃r1.migu(r1, yu, wi)</div></details>
 <details><summary>全称量词 · geka i dagi mifepi</summary><code>(mifepi (dagi geka))</code><div class="formula">∀x1.(∃r2.geka(r2, x1) → ∃r3.mifepi(r3, x1))</div></details>
 <details><summary>精确计数 · na geka dupa ni mifepi</summary><code>(mifepi (dupa geka))</code><div class="formula">|{x1 | (∃r2.geka(r2, x1) ∧ ∃r3.mifepi(r3, x1))}| = 2</div></details>
 <details><summary>从没唱过 · yu mifepi ni suse ni pufe</summary><code>(pufe (suse (mifepi yu)))</code><div class="formula">¬(∃t1&lt;T.@[t1](∃r2.mifepi(r2, yu)))</div></details>
@@ -35,8 +39,8 @@
 </main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
 <script>(function(module){'use strict';
 const tool="read";
-const samples=[["简单关系","yu migu wi"],["全称量词","geka i dagi mifepi"],["精确计数","na geka dupa ni mifepi"],["从没唱过","yu mifepi ni suse ni pufe"],["有时没唱","yu mifepi ni pufe ni suse"],["引入与回指","wi migu gekankiho. gekanhoti mifepi."],["转述","oMira lale yu na howi gado tule"],["目标描述","wi bapo na geka dupa"],["算式","dupa heta dumu ni meti dudo"],["话轮","yu gado tule ni bafe. fefe."]];
-const corpus=[[1,"基础","每个人都读至少一本书，书可以不同","na ye dagi ni tupo na tuhe doti"],[2,"基础","有一本书，人人都读它","na tuhe doti ni na tupo luhu ni na ye dagi"],[3,"基础","有一本书人人都读，显式绑定","tuhe doti na hoti holugi na na ye dagi ni tupo hoti"],[4,"基础","我看见你","wi pogu yu"],[5,"基础","我把这个给你","wi leki togi yu"],[6,"基础","露玛是老师","oLuma lehiye"],[7,"基础","有一只猫在睡觉","dogeka doti geyo"],[8,"基础","每个开心的孩子都在笑","na lodiye giluhe mafe ni dagi femi"],[9,"基础","我看见至少一只猫","dogeka doti na wi pogu"],[10,"基础","我读那本唯一的书","wi tupo na tuhe tiho"],[11,"基础","每个人都爱自己","ye dagi na hoti holugi na hoti mamelu hoti"],[12,"基础","每个孩子都喜欢某个爱他的人","lodiye dagi na hoti holugi na ye doti na hopa holugi na na hoti feha hopa ni dafe na hopa mamelu hoti"],[13,"基础","我曾见过你","wi pogu yu ni suse"],[14,"基础","我从没见过你","wi pogu yu ni suse ni pufe"],[15,"基础","过去有一刻我没看见你","wi pogu yu ni pufe ni suse"],[16,"基础","昨天指定的时刻，露玛在睡觉","supoti tiseso na na 「Luma」 tutiho ni geyo"],[17,"基础","我相信你正在睡觉","wi mafehi na yu geyo"],[18,"基础","如果下雨，我就在那座唯一的房子里","wolo suke na wi fowa na yeyowa tiho"],[19,"基础","没有学生在哭","hifoye puti pumami"],[20,"基础","恰有一位老师在工作","lehiye titi bebe"],[21,"基础","明天指定的时刻，我去那所唯一的学校","kepoti tiseso na wi gawa na hiwa tiho"],[22,"基础","我学习素理语，名称前缀与词体连写","wi hiki oSuli"],[23,"基础","我问你是否需要我","wi bafela na yu bado wi"],[24,"基础","我请求你帮助我","wi bapila na yu safu wi"],[25,"基础","我谢谢你","wi hama yu"],[26,"基础","这是苹果，苹果也有关系实例","togi bigu"],[27,"基础","有一个红苹果，量化的是物体","bigu doti gopote"],[28,"基础","这个东西是苹果，这一关系在昨天成立","na togi bigu ni gipili tosupo"],[29,"基础","我用那个东西切这个，地点在这里","wi papi togi ni pisalu pidoya pegi ni pisalu dowafi towa"],[30,"基础","我在这里用一把刀切一个苹果","na na na wi papi na bigu doti ni ni pisalu pidoya na paya doti ni ni pisalu dowafi towa"],[31,"基础","我昨天没有切这个","na na wi papi togi ni gipili tosupo ni pufe"],[32,"基础","我切过这个，有一次不在昨天","na wi papi togi ni gipili na tosupo gipu"],[33,"基础","昨天我切这个恰好一次","na na wi papi togi ni piho ni titi tosupo"],[34,"基础","我可能吃这个","wi buki togi ni fupi"],[35,"基础","我可能没吃这个","wi buki togi ni pufe ni fupi"],[36,"基础","我不可能吃这个","wi buki togi ni fupi ni pufe"],[37,"基础","我必然吃这个","na wi buki togi ni koti"],[38,"基础","我相信你可能在睡觉","wi mafehi na na yu geyo ni fupi"],[39,"基础","每个人都在这里读某本书","na na ye dagi ni tupo na tuhe doti ni ni pisalu dowafi towa"],[40,"基础","给定时刻发生的切割，时间作为关系","wi papi togi ni pisalu piwa supoti"],[41,"基础","一次切割导致一次哭泣","na na na wi papi togi ni piho ni doti ni sagu na na na yu pumami ni piho ni doti"],[42,"回指","驴句 · 每个农夫喂他拥有的每一头驴","na mubeye giluli dogi na lofuka kiho hopa ni ni dagi na hopa na lepebu luhu"],[43,"回指","驴句 · 每个有驴的农夫至少喂其中一头","na mubeye giluli dogi na lofuka kiho hopa ni ni dahedo na hopa na lepebu luhu"],[44,"回指","条件句 · 如果农夫有驴，他就喂它","na na mubeye kiho hoti ni dogi na lofuka kiho hopa ni ni suke na hoti lepebu hopa"],[45,"回指","引入一只猫，后续陈述它在睡觉","na wi pogu na dogeka kiho hoti ni ni dafe na hoti geyo"],[46,"回指","先行词可以在否定内使用","na wi pogu na dogeka kiho hoti ni ni dafe na na hoti geyo ni pufe"],[47,"回指","从切割中提取一次实例，并回指它的地点","na na na wi papi togi ni piho ni kiho hoti tosupo ni dafe na hoti dowafi towa"],[48,"逻辑","有些学生并没有睡觉","hifoye doti na geyo gipu"],[49,"逻辑","并非所有学生都在睡觉","na hifoye dagi geyo ni pufe"],[50,"逻辑","至少三名学生各读一本书","hifoye loli dumu na hoti holugi na hoti tupo na tuhe doti"],[51,"逻辑","至多两个孩子在哭","lodiye tali dupa pumami"],[52,"逻辑","严格过半的人喜欢自己","ye tapa na feha luwi"],[53,"逻辑","凡是人且不是教师的，都是人","na ye gipuke lehiye ni dagi ye"],[54,"逻辑","有一个人认识某个爱你的人","ye doti na yu na na gupo lufolu mamelu ni luhu"],[55,"逻辑","露玛和托玛恰有一人在睡觉","na na 「Luma」 tutiho ni geyo ni tiso na na 「Toma」 tutiho ni geyo"],[56,"逻辑","除非下雨，否则我去这里","na wi gawa towa ni pukeko wolo"],[57,"逻辑","要是下雨，我就会在这里","wolo soko na wi dowafi towa"],[58,"逻辑","每个人都有一本可能会读的书","ye dagi na hoti holugi na tuhe doti na hopa holugi na na hoti tupo hopa ni fupi"],[59,"逻辑","可能存在一本人人都读的书","na na tuhe doti ni na tupo luhu ni na ye dagi ni ni fupi"],[60,"时体情态","我当时正在读这个","na na wi tupo togi ni pifo ni suse"],[61,"时体情态","到那时我将已经读过这个","na na wi tupo togi ni guse ni kese"],[62,"时体情态","到昨天指定时刻我已读过这个","supoti tiseso na na wi tupo togi ni guse"],[63,"时体情态","过去的习惯 · 我以前常常游泳","na na wi wopi ni mase ni suse"],[64,"时体情态","我正准备出发去那儿","na wi gawa pewa ni kepi"],[65,"时体情态","我停止了阅读，不保证读完","na wi tupo togi ni lipi"],[66,"时体情态","我把这个读完了","na wi tupo togi ni pigu"],[67,"时体情态","我一直等待你，直到你到这里","na wi bose yu ni boli na yu dowafi towa"],[68,"时体情态","我有义务帮助你","na wi safu yu ni kobapi"],[69,"时体情态","我没有义务离开这里","na na wi gale towa ni kobapi ni pufe"],[70,"时体情态","我被禁止离开这里","na wi gale towa ni kopu"],[71,"时体情态","听说你可能正在工作","na na na yu bebe ni pifo ni hifofu ni kohula"],[72,"时体情态","我有能力游泳","wi fudo na wi wopi"],[73,"时体情态","我打算明天那个时刻工作","wi masu na kepoti tiseso na wi bebe"],[74,"事件","这次工作持续了三小时","na wi bebe ni pisalu sebodu na dumu setabo"],[75,"事件","我每周游泳两次，频率条件","na wi wopi ni pisalu fipa na dupa bipa na duti kupobo"],[76,"事件","昨天我恰好切了三次这个","na na wi papi togi ni piho ni medu dumu tosupo"],[77,"事件","我在这里至少两次见到你","na na wi pogu yu ni piho ni loli dupa na towa na dowafi luhu"],[78,"事件","我从这里出发，途经尼纳，走到那里","na na na wi hegapi ni pisalu gasa towa ni pisalu gafoti na 「Nina」 tutiho ni ni pisalu gali pewa"],[79,"事件","我有意把这个给你，受益人是露玛","na na wi leki togi yu ni gipili mapi ni pisalu pimelu na 「Luma」 tutiho ni"],[80,"事件","我用这个制作那个，材料是那棵唯一的树","na na wi dobe pegi ni pisalu pidoya togi ni pisalu pisasi na bomu tiho"],[81,"事件","我的一次工作与一次降雨在时间上重叠","na na na wi bebe ni piho ni doti ni mesehe na na wolo piho ni doti"],[82,"数字","三百零五等于三百加五","na dumu dulufi na duge dulufi dudo ni ni meti na na dumu hegu tapaku ni heta dudo"],[83,"数字","三点零五等于三百零五除以一百","na dumu tutidu na duge dulufi dudo ni ni meti na na dumu dulufi na duge dulufi dudo ni ni mepa tapaku"],[84,"数字","负三小于零","na dumu sodu ni dulo duge"],[85,"数字","四分之一等于百分之二十五","na duti mepa dufo ni meti na na dupa dulufi dudo ni padu"],[86,"数字","先加再乘 · (2 + 3) × 4 = 20","na na dupa heta dumu ni hegu dufo ni meti na dupa dulufi duge"],[87,"数字","先乘再加 · 2 + (3 × 4) = 14","na dupa heta na dumu hegu dufo ni ni meti na duti dulufi dufo"],[88,"数字","二的三次方等于八","na dupa duguku dumu ni meti dusa"],[89,"数字","一小时等于六十分钟","na duti setabo ni meti na na duhe dulufi duge ni pasebo"],[90,"数字","负二的绝对值为二","na na dupa sodu ni dufe ni meti dupa"],[91,"数学","每个实数的平方非负","na kuduhe hegi ni dagi na hoti holugi na na hoti duguku dupa ni tame duge"],[92,"数学","每个自然数都有一个更大的自然数","na gesaduhe hegi ni dagi na hoti holugi na na gesaduhe hegi ni doti na hopa holugi na hopa duta hoti"],[93,"数学","自然数集是整数集的真子集","gesaduhe fosohe daduhe"],[94,"数学","二属于偶数集合","dupa kihe na dahe gikihe"],[95,"数学","二是偶素数","dupa na dahe giluhe tipadu"],[96,"数学","平方函数作用于三等于九","na na hoti hohu na hoti duguku dupa ni ni hudomo dumu ni meti dubi"],[97,"数学","复合函数 · 正弦作用于零的平方根","na na feku keluhu pafisa ni hudomo duge ni meti duge"],[98,"数学","从一到三的平方和为十四","na duti data dumu na hoti hohu na hoti duguku dupa ni ni ni meti na duti dulufi dufo"],[99,"数学","一到五的连乘等于五的阶乘","na duti dagu dudo na hoti hohu hoti ni ni meti na dudo figu"],[100,"数学","平方函数在三处的导数为六","na na hoti hohu na hoti duguku dupa ni ni tipa dumu ni meti duhe"],[101,"数学","从零到一对 x 积分得到二分之一","na duge sedadu duti na hoti hohu hoti ni ni meti na duti mepa dupa"],[102,"数学","x 趋于零时 sin(x)/x 的极限为一","na na hoti hohu na na hoti feku ni mepa hoti ni ni tato duge ni meti duti"],[103,"数学","降雨的概率大于二分之一","na wolo fupa ni duta na duti mepa dupa"],[104,"数学","有序对的第一项是二","na na dupa filu dumu ni lusu ni meti dupa"],[105,"原文与名称","直接引语 · 露玛说“我在睡觉”","oLuma lasatu 「wi geyo」"],[106,"原文与名称","口语长引文 · 与上例相同","oLuma lasatu nue wa wi geyo wa"],[107,"原文与名称","嵌套原话 · 保留内层引号与句号","oLuma lasatu 「oToma lasatu 「wi geyo.」」"],[108,"原文与名称","多行原文 · 引文内不切句","na 「Luma」 tutiho ni lasatu 「第一行。第二句！\nHello, world.」"],[109,"原文与名称","转义 · 两个不配对的引号","「右\\」与左\\「」 tugi"],[110,"原文与名称","原文计数 · geyo 有四个码点","na 「geyo」 tudu ni meti dufo"],[111,"原文与名称","口语单词引用 · 未登录词也可以作文本","ekupo tugi"],[112,"原文与名称","名称 · 叫 Pome 的那位在睡觉","na 「Pome」 tutiho ni geyo"],[113,"原文与名称","外来地名 · 我去北京","wi gawa na 「北京」 tutiho"],[114,"原文与名称","命名关系 · 这个对象名叫 Luma","togi dotu 「Luma」"],[115,"原文与名称","有一位名叫 Pome 的人在睡觉","na ye giluhe na 「Pome」 na dotu luhu ni ni ni doti geyo"],[116,"原文与名称","概念 · 我理解“苹果”这一性质","wi guhima na bigu gihi"],[117,"原文与名称","内容对象 · 我理解你在睡觉这个命题","wi guhima na na yu geyo ni lafohi"],[118,"间接引语","露玛说自己在睡觉","oLuma lahu na howi geyo"],[119,"间接引语","露玛说我在睡觉，我是叙述者","na 「Luma」 tutiho ni lahu na wi geyo"],[120,"间接引语","露玛告诉托玛，自己看见了对方","oLuma lale oToma na howi pogu hoyu"],[121,"间接引语","原听者未知 · 保留听者项","na 「Luma」 tutiho ni lahu na howi pogu hoyu"],[122,"间接引语","露玛说自己在发话次日去原发话地","na 「Luma」 tutiho ni lahu na na howi gawa hositi ni hokepo"],[123,"间接引语","以原发话时刻为参照，判断之前的事","na 「Luma」 tutiho ni lahu na hose tiseso na na howi pogu wi ni suse"],[124,"间接引语","嵌套转述 · 托玛说自己看见了露玛","na 「Luma」 tutiho ni lale na 「Toma」 tutiho ni na hoyu lahu na howi pogu na howi hotabo"],[125,"间接引语","间接引语内的直接引语保持原文","na 「Luma」 tutiho ni lahu na na 「Toma」 tutiho ni lasatu 「wi gidahe yu.」"],[126,"间接引语","原话中的代词保持字面形式","na 「Luma」 tutiho ni lasatu 「hoti geyo. ekupo」"],[127,"间接引语","每个人都说自己喜欢苹果","na ye dagi ni lahu na howi feha na bigu doti"],[128,"TAM · 时间与辖域","各自曾经生病 · 时间在个体量词内","ye dagi na hoti holugi na na hoti pudi ni suse"],[129,"TAM · 时间与辖域","曾有一刻所有人都生病 · 时间在最外层","ye dagi pudi ni suse"],[130,"TAM · 时间与辖域","昨天有一刻没有人在睡觉","na ye puti geyo ni supose"],[131,"TAM · 时间与辖域","昨天从没有人睡觉","na na ye doti geyo ni supose ni pufe"],[132,"TAM · 时间与辖域","三天前我在游泳","na dumu podabo ni suduse na na wi wopi ni pifo"],[133,"TAM · 时间与辖域","从那时再过两小时，我在工作","supoti tiseso na na dupa setabo ni keduse na wi bebe"],[134,"TAM · 时间与辖域","从昨天指定时刻到现在，每一刻都在工作","na supoti sesali lase ni sefoda na wi bebe"],[135,"TAM · 时间与辖域","到那时，这次工作已经持续三小时","supoti tiseso na na wi bebe ni libose na dumu setabo"],[136,"TAM · 时间与辖域","这次游泳的整个时间范围落在今天","na wi wopi ni dasefo na lase sepo"],[137,"TAM · 时间与辖域","从原发话时刻回溯两天","na 「Luma」 tutiho ni lahu na na dupa podabo ni suduse na howi wopi"],[138,"TAM · 阶段与频率","先前不在睡，现在已经在睡","wi geyo ni lisu"],[139,"TAM · 阶段与频率","先前在睡，现在仍在睡","na wi geyo ni bomesu"],[140,"TAM · 阶段与频率","先前在睡，现在不再睡","na wi geyo ni pubo"],[141,"TAM · 阶段与频率","先前没睡，现在尚未睡","na wi geyo ni puguto"],[142,"TAM · 阶段与频率","又一次见到托玛","na wi pogu na 「Toma」 tutiho ni ni bisadi"],[143,"TAM · 阶段与频率","差点读完这个","na na wi tupo togi ni pigu ni togu"],[144,"TAM · 阶段与频率","在相关场合我很少游泳","na wi wopi ni lofise"],[145,"TAM · 情态依据","根据露玛所知，托玛可能在睡觉","na na 「Luma」 tutiho ni hipiko ni kosafu na na 「Toma」 tutiho ni geyo"],[146,"TAM · 情态依据","按给定规范必须离开","togi kosako na wi gale towa"],[147,"TAM · 情态依据","为了离开此地，必须先工作过","na na wi gale towa ni mapiko ni kosako na na wi bebe ni suse"],[148,"TAM · 情态依据","做与不做都许可","na wi gale towa ni hefe"],[149,"TAM · 情态依据","据露玛提供的证据，托玛可能在工作","na 「Luma」 tutiho ni kiko na na na 「Toma」 tutiho ni bebe ni hifofu"],[150,"TAM · 情态依据","当时有可能睡觉","na na wi geyo ni fupi ni suse"],[151,"TAM · 情态依据","现在判断，过去可能睡过","na na wi geyo ni suse ni fupi"],[152,"量化","主语和宾语的作用域","dogeka i dumu buki woka i dupa"],[153,"量化","给定数量的成员分别满足性质","dogeka dutihe dumu na geyo heda ni"],[154,"量化","同一关系的参与者总数","dogeka helidu dumu buki woka dupa"],[155,"量化","同一实例内的参与者","dogeka ludupi dumu buki woka dupa"],[156,"词汇与组合","露玛吃寿司，借用性质 Sushi","oLuma buki na aSushi doti ni"],[157,"词汇与组合","复名 · 名叫 Luma Toma 的人是老师","nuo「Luma Toma」 lehiye"],[158,"词汇与组合","两项紧缩和普通谓述","dogeka i doti geyo"],[159,"基础","有猫吃鱼","dogeka buki woka"],[160,"量化","猫以鱼为食，类指容许例外","dogeka i gida buki woka"],[161,"量化","每只猫都吃鱼，鱼可以不同","dogeka i dagi buki woka"],[162,"量化","我看见两只蝴蝶","wi pogu mutateka i dupa"],[163,"量化","我画了两只蝴蝶，画面计数","wi tebegi mutateka i dupa"],[164,"量化","我以两只实际的蝴蝶为原型","mutateka dupa na wi tebegi"],[165,"量化","我画两条龙，显式给出画面描述","wi tebe ni pisalu pifogi na faboka i dupa dula"],[166,"量化","我在寻找独角兽，按描述寻找","wi bapo titakuka"],[167,"量化","有只蝴蝶是我寻找的对象","mutateka doti na wi bapo"],[168,"量化","我需要两件工具","wi bado ya i dupa"],[169,"量化","我设计一座桥","wi besuhi luga i duti"],[170,"基础","我打算买车","wi masu na wi moki fubiya"],[171,"基础","我正在造电脑","wi dobe duwe ni pifo"],[172,"语篇","跨句 · 一名农夫有一头驴。他喂它。","na mubeye kiho hoti ni dogi na lofuka kiho hopa. hoti lepebu hopa."],[173,"语篇","跨句 · 我看见一只猫。它没睡。它很开心。","wi pogu na dogeka kiho hoti ne hoti geyo ni pufe. hoti mafe."],[174,"语篇","跨句 · 提取一次切割，补充工具和地点","na na wi papi togi ni piho ni kiho hoti tosupo. hoti pidoya pegi. hoti dowafi towa."],[175,"语篇","跨句 · 原文不读写外层标记","wi pogu na dogeka kiho hoti. na 「Luma」 tutiho ni lasatu 「hoti geyo. na ye kiho hopa ni geyo.」. hoti mafe."],[176,"语篇","跨句 · 转述读取外层的猫，内层的狗留在内容中","wi pogu na dogeka kiho hoti. na 「Luma」 tutiho ni lahu na na hoti pogu na folika kiho hopa ni ni dafe na hopa geyo. hoti mafe."],[177,"语篇","跨句 · 回指一段话的发话实例和说者","na na oLuma lasatu 「你好。」 ni piho ni kiho hoti tosupo. na hoti lapiwi ni meti oLuma."],[178,"语篇","跨时回指 · 昨天见到一只猫，今天它在睡觉","na wi pogu na dogeka kiho hoti ni ni supose. na hoti geyo ni topose."],[179,"交际","收到与接受 · 先确认听到，重提后才接受","geyo bayu. kimi. geyo bayu. kife.",true],[180,"交际","否定问 · 肯定整个否定命题","na na yu geyo ni pufe ni bafe. fefe.",true],[181,"交际","特指问 · 谁在睡觉","na ye giluhe geyo ni bagi. na 「Luma」 tutiho ni hofe.",true],[182,"交际","保留听者身份 · 你看见了谁","na na yu pogu ni giluhe ye ni bagi. na 「Toma」 tutiho ni hofe.",true],[183,"交际","双项问 · 谁爱谁","mamelu bahelu. na 「Luma」 tutiho ni feso na 「Toma」 tutiho ni.",true],[184,"交际","选择问 · 睡觉还是工作","na yu geyo ni baso na yu bebe. soke.",true],[185,"交际","是非问 · 是否睡觉或工作","na na yu geyo ni sofe na yu bebe ni ni bafe. fepu.",true],[186,"交际","发出指令 · 托玛，睡觉！","na 「Toma」 tutiho ni tiyu na geyo koyu",true],[187,"交际","报告指令 · 露玛叫托玛睡觉","na 「Luma」 tutiho ni lapi na na 「Toma」 tutiho ni tiyu na geyo koyu",true],[188,"交际","引用原话 · 只保留文字","na 「Luma」 tutiho ni lasatu 「geyo koyu」",true],[189,"交际","报告疑问 · 露玛问谁在睡觉","na 「Luma」 tutiho ni lapi na na ye giluhe geyo ni bagi",true],[190,"交际","制止 · 请不要睡觉","na na geyo gipu ni bayu ni hala",true],[191,"交际","承诺 · 我保证工作","bebe wiko",true],[192,"交际","共同提议 · 一起走吧","hegapi hema. kife.",true],[193,"交际","祝愿 · 愿你开心","na yu mafe ni mayufe",true],[194,"交际","交际 · 问候、感谢和回应","hayu. hayu. hale. habi. bipo. bipo.",true],[195,"交际","感叹 · 惊讶与恍然","soha. hakehi.",true],[196,"交际","显式回指 · 回答第一个问题","posase bafe. kimi. wolo bafe. na duti filaho ni bila fefe.",true],[197,"交际","跨句 · 猫来自断言，问句读取它","wi pogu na dogeka kiho hoti. na hoti geyo ni bafe. fepu.",true],[198,"交际","话题、焦点与旁注","na togi bebe ni kula na na na togi lataho ni pogu na pegi siti ni ni fela",true],[199,"交际","回复与修复 · 重复问题再作答","posase bafe. babila. posase bafe. puhi.",true],[200,"交际","命题回指 · 对方相信刚才的断言","posase. wi mafehi na sufela lafo.",true],[201,"交际","排除式与第二人称复数 · 轮换后重新取指","wihe pogu heyu. wihe pogu heyu.",true],[202,"交际","包含式与排除式 · 同一说者、同一听者","na wiyu bebe ni dafe na wihe geyo",true],[203,"交际","指定受话者 · 你们以这位受话者为中心","na 「Toma」 tutiho ni tiyu na na heyu bebe ni bafe",true],[204,"交际","重名 · 引入一位名叫 Luma 的人，再回指","na na ye giluhe na 「Luma」 na dotu luhu ni ni ni kiho hoti ni lehiye. hoti geyo.",true],[205,"交际","指定语言 · 这个对象在素理语里叫 Luma","togi lafotu 「Luma」 na 「Suli」 tutiho",true],[206,"日常与网络","我研究人工智能","wi bahi wehi"],[207,"日常与网络","我使用一个人工智能系统","wi dedo wehilu"],[208,"日常与网络","一个人工智能系统生成了两幅图像","wehilu wedibe tetu i dupa"],[209,"日常与网络","我用一份数据集训练一个语言模型","wi gihibe lagi duhihe"],[210,"日常与网络","我用一条提示词运行一个语言模型","wi gido lagi giba"],[211,"日常与网络","一个聊天机器人给我发了一条私信","wela lelehi fola wi"],[212,"日常与网络","我想要一台手机","wi maba dolowe"],[213,"日常与网络","有台手机处于离线状态","dolowe lelupi"],[214,"日常与网络","我登录了一个账号","wi tuki depatu"],[215,"日常与网络","我在网上搜索两份文件，不保证存在","wi baluhi tutide u dupa"],[216,"日常与网络","我下载了一个应用","wi lokihi dotuya"],[217,"日常与网络","我把一张照片分享给你","wi helegi potute yu"],[218,"日常与网络","我给一条帖子点了赞","wi femaho ludatu"],[219,"日常与网络","我附上一份文件","wi lutule tutide"],[220,"日常与网络","我给你发了一封邮件","wi lelehi fuhitu yu"],[221,"日常与网络","我收到了一个包裹","wi kigu lefo"],[222,"日常与网络","我租了一辆自行车","wi modose gafuga"],[223,"日常与网络","我很累","fulo taduta wi"],[224,"日常与网络","你允许我离开这里","yu fefu na wi gale towa"],[225,"日常与网络","这个长十米","togi kubomo na taki bodu"],[226,"日常与网络","这个比那个好","togi feta pegi"],[227,"日常短句","我吃米饭","wi buki tibu"],[228,"日常短句","我吃鱼","wi buki woka"],[229,"日常短句","我看见餐叉","wi pogu bukuya"],[230,"日常短句","我看见食物","wi pogu budogi"],[231,"日常短句","有婴儿在睡觉","sadiye geyo"],[232,"日常短句","有鸟在飞","geka tagepi"],[233,"日常短句","我看见火","wi pogu gopo"],[234,"日常短句","我怕火","wi pumaha gopo"],[235,"日常短句","我生病了","wi pudi"],[236,"日常短句","我模仿你","wi mepi yu"],[237,"日常短句","我看见图像","wi pogu tetu"],[238,"日常短句","我读法律","wi tupo kotu"],[239,"日常短句","我读书","wi tupo tuhe"],[240,"日常短句","我读词典","wi tupo lagutu"],[241,"日常短句","我吃苹果","wi buki bigu"],[242,"日常短句","我拥抱你","wi dohe yu"],[243,"日常短句","我看见墙","wi pogu yoli"],[244,"日常短句","有书很重","tuhe fusita"],[245,"日常短句","我听见风声","wi migu fahu"],[246,"日常短句","我看见叶子","wi pogu mupa"],[247,"多项性质","漂亮的黑猫吃黄色的小鱼","dogeka gidahe pupote fepo ni buki na woka gidahe pofote lote"],[248,"多项性质","有只黑猫在睡觉，二项用 gidahe","dogeka gidahe pupote ni geyo"],[249,"多项性质","有只黑猫在睡觉，二项用 giluhe","dogeka giluhe pupote ni geyo"],[250,"多项性质","我看见的漂亮黑猫中有一只在睡觉","dogeka gidahe pupote fepo na wi pogu ni ni geyo"],[251,"多项性质","每只漂亮的黑猫都在睡觉","dogeka gidahe pupote fepo ni dagi geyo"],[252,"多项组合","主体相同，宾语各异","wi heho buki bigu woki wo tupo tuhe"],[253,"多项组合","恰好一人既读书又喝水","ye u titi heho tupo tuhe woki wo"],[254,"多项组合","两人之间的三个关系","wi na pogu ludahe dohe mepi ni yu"],[255,"多项组合","我看见或拥抱了你","wi na pogu ludaso dohe ni yu"],[256,"多项组合","这是猫、鱼或鸟","togi na dogeka gidaso woka geka"],[257,"多项组合","三个命题同时成立","wi geyo ni dafe na yu femi ni na togi bebe"],[258,"多项组合","至少一个命题为真","wi geyo ni sofe na yu femi ni na togi bebe"],[259,"多项组合","连续加法","duti heta dupa dumu ni meti na dupa hegu dumu"],[260,"多项组合","连续乘法","dupa hegu dumu dufo ni meti na dupa dulufi dufo"],[261,"多项组合","三个数从小到大","duti dulo dupa dumu"],[262,"多项组合","相邻比较，先小于等于再小于","duti lome dupa dulo dumu"],[263,"多项组合","三项两两不同","duti pume dupa dumu"],[264,"多项组合","列举集合并数元素","duti figihe dupa dumu ni hetidu ni meti dumu"],[265,"多项组合","三项相等","dupa meti na duti heta duti ni na dufo palo dupa"],[266,"实例与计数","同一次开箱的工具和地点","wi dosa togi ni pisalu pidoya pegi ni pisalu dowafi towa"],[267,"实例与计数","有意开箱","wi dosa togi ni gipili mapi"],[268,"实例与计数","开箱恰好两次","wi dosa togi ni piho ni dupa damaye"],[269,"修饰与比较","我看见一位前总统","wi pogu wasaye u pubo"],[270,"修饰与比较","有位前总统在睡觉","wasaye pubo ni geyo"],[271,"修饰与比较","现在没有总统在睡觉了","wasaye geyo ni pubo"],[272,"修饰与比较","我看见一位曾任总统的人","wi pogu na wasaye suse"],[273,"修饰与比较","我看见你认为是总统的人","wi pogu na wasaye na yu mafehi"],[274,"修饰与比较","我曾看见的一个对象正在睡觉","wi pogu ni suse ni geyo"],[275,"修饰与比较","有一只猫按猫的标准算小，正在睡觉","dogeka gimo lote ni geyo"],[276,"修饰与比较","这人按医生的标准表现得好","togi na yedibe gimodu fegi"],[277,"修饰与比较","这是一位优秀的医生","togi na yedibe gimo na fegi taduta"],[278,"修饰与比较","这个比那个小","togi na lote tafidu ni pegi"],[279,"修饰与比较","最大者只有一只","dogeka gisa dudedu ni titi damaye"],[280,"修饰与比较","最大者中恰有一只在睡觉","dogeka gisa dudedu ni titi ni geyo"],[281,"修饰与比较","有只最小的猫在睡觉","dogeka gisa na lote tafidu ni ni geyo"],[282,"修饰与比较","人们称这人为医生","togi na yedibe yutula"],[283,"修饰与比较","这人有医生的正式头衔","togi na yedibe tute"],[284,"修饰与比较","这人冒充医生","togi na yedibe pudotu"],[285,"修饰与比较","这人是疑似凶手","togi na lidiye sofeto"],[286,"修饰与比较","我看见一把不是真枪的仿制枪","wi pogu na na goleya mebe ni gipuke goleya"],[287,"修饰与比较","这个故事里有猫睡觉","togi lafofe na dogeka geyo"],[288,"修饰与比较","在这个故事里我是医生","wi na yedibe na togi lafofe"],[289,"抽象关系","有封信与你有关","tule domelu yu"],[290,"抽象关系","有封信谈到你这个人","tule lataga yu"],[291,"抽象关系","有一本关于猫的书","tuhe lataga na dogeka gihi"],[292,"抽象关系","我读一本关于某只猫的书","wi tupo na tuhe giluli lataga na dogeka doti"],[293,"抽象关系","我读一本与你有关的书","wi tupo na tuhe gidahe na yu domelu"],[294,"抽象关系","这项对应那项","togi lume pegi"],[295,"抽象关系","有把钥匙对应一把锁","saliya lume likiya"],[296,"抽象关系","有盏灯依赖电池","posaya balufu fufo"],[297,"抽象关系","天气影响我","gehu bedohu wi"],[298,"抽象关系","我是某个团体的成员","wi hefoye yemehe"],[299,"抽象关系","我代表你","wi hoye yu"],[300,"抽象关系","词形 dogeka 表示猫这个概念","edogeka tuma na dogeka gihi"],[301,"抽象关系","这个属于我","togi na dogi luhu ni wi"],[302,"抽象关系","这个属于猫这一类","togi dogeka"],[303,"抽象关系","猫的集合是动物集合的子集","dogeka gikihe ni hefo na kadi gikihe"],[304,"抽象关系","集合 {1, 2} 含有元素 2","duti figihe dupa ni na kihe luhu ni dupa"],[305,"抽象关系","这个集合包含那个集合，允许相等","togi na hefo luhu ni pegi"],[306,"抽象关系","这里面有一本书","togi na fowa luhu ni tuhe"],[307,"抽象关系","这个整体包含那个部件","togi na pahelu luhu ni pegi"],[308,"抽象关系","这个主要由木材制成","togi na mubesi tabesi"],[309,"抽象关系","这个团体恰由我和你组成","togi na hefoye luhu ni ni gikihe ni meti na wi figihe yu"],[310,"抽象关系","按当前划分，这个装置恰由那盏灯和那块电池组成","togi na pahelu luhu ni ni gikihe ni meti na na posaya tiho ni figihe na fufo tiho"],[311,"抽象关系","我读一本关于你的书","wi tupo na tuhe gidahe na yu na lataga luhu"],[312,"抽象关系","这谈的是我睡觉这件事，不断言其真假","togi lataga na na wi geyo ni lafohi"],[313,"语篇","段落 · 两段中的甲分别指猫和狗","nane. wi pogu na dogeka kiho hoti. hoti geyo. neni. nane. wi pogu na folika kiho hoti. hoti tagapi. neni."],[314,"语篇","接续上句 · 我看见一只猫。它在睡觉。它很开心。","wi pogu dogeka. suho geyo. suho mafe."],[315,"交际","选定话题 · 猫追狗。猫在跑。","dogeka i lataho kegato folika. suho tagapi.",true],[316,"交际","选定话题 · 猫追狗。狗在跑。","dogeka kegato folika i lataho. suho tagapi.",true],[317,"语篇","派生回指 · 看见猫，随后看见狗，再提那只猫","wi pogu dogekankiho. wi pogu folikankiho. dogekanhoti geyo."],[318,"语篇","同类标签 · 两只不同的猫互相看见","dogekankiho pogu na dogeka kiho dogekanhopa. dogekanhoti meti dogekanhopa ni pufe. dogekanhopa pogu dogekanhoti."]];
+const samples=[["gime · 漂亮的黑猫在睡觉","dogeka gime pupote fepo ni geyo"],["gime · 我读一本关于你、放在这里的书","wi tupo na tuhe gime lataga yu dowafi towa"],["pime · 同一次切割使用一把刀，地点在这里","wi papi togi ni pime pidoya paya dowafi towa"],["切换模式 · 我在这里有意用一把刀切这个","wi papi togi ni pime mapi ni pime pidoya paya dowafi towa"],["简单关系","yu migu wi"],["全称量词","geka i dagi mifepi"],["精确计数","na geka dupa ni mifepi"],["从没唱过","yu mifepi ni suse ni pufe"],["有时没唱","yu mifepi ni pufe ni suse"],["引入与回指","wi migu gekankiho. gekanhoti mifepi."],["转述","oMira lale yu na howi gado tule"],["目标描述","wi bapo na geka dupa"],["算式","dupa heta dumu ni meti dudo"],["话轮","yu gado tule ni bafe. fefe."]];
+const corpus=[[1,"基础","每个人都读至少一本书，书可以不同","na ye dagi ni tupo na tuhe doti"],[2,"基础","有一本书，人人都读它","na tuhe doti ni na tupo luhu ni na ye dagi"],[3,"基础","有一本书人人都读，显式绑定","tuhe doti na hoti holugi na na ye dagi ni tupo hoti"],[4,"基础","我看见你","wi pogu yu"],[5,"基础","我把这个给你","wi leki togi yu"],[6,"基础","露玛是老师","oLuma lehiye"],[7,"基础","有一只猫在睡觉","dogeka doti geyo"],[8,"基础","每个开心的孩子都在笑","na lodiye gime mafe ni dagi femi"],[9,"基础","我看见至少一只猫","dogeka doti na wi pogu"],[10,"基础","我读那本唯一的书","wi tupo na tuhe tiho"],[11,"基础","每个人都爱自己","ye dagi na hoti holugi na hoti mamelu hoti"],[12,"基础","每个孩子都喜欢某个爱他的人","lodiye dagi na hoti holugi na ye doti na hopa holugi na na hoti feha hopa ni dafe na hopa mamelu hoti"],[13,"基础","我曾见过你","wi pogu yu ni suse"],[14,"基础","我从没见过你","wi pogu yu ni suse ni pufe"],[15,"基础","过去有一刻我没看见你","wi pogu yu ni pufe ni suse"],[16,"基础","昨天指定的时刻，露玛在睡觉","supoti tiseso na na 「Luma」 tutiho ni geyo"],[17,"基础","我相信你正在睡觉","wi mafehi na yu geyo"],[18,"基础","如果下雨，我就在那座唯一的房子里","wolo suke na wi fowa na yeyowa tiho"],[19,"基础","没有学生在哭","hifoye puti pumami"],[20,"基础","恰有一位老师在工作","lehiye titi bebe"],[21,"基础","明天指定的时刻，我去那所唯一的学校","kepoti tiseso na wi gawa na hiwa tiho"],[22,"基础","我学习素理语，名称前缀与词体连写","wi hiki oSuli"],[23,"基础","我问你是否需要我","wi bafela na yu bado wi"],[24,"基础","我请求你帮助我","wi bapila na yu safu wi"],[25,"基础","我谢谢你","wi hama yu"],[26,"基础","这是苹果，苹果也有关系实例","togi bigu"],[27,"基础","有一个红苹果，量化的是物体","bigu doti gopote"],[28,"基础","这个东西是苹果，这一关系在昨天成立","na togi bigu ni pime tosupo"],[29,"基础","我用那个东西切这个，地点在这里","wi papi togi ni pime pidoya pegi dowafi towa"],[30,"基础","我在这里用一把刀切一个苹果","wi papi bigu ni pime pidoya paya dowafi towa"],[31,"基础","我昨天没有切这个","na na wi papi togi ni pime tosupo ni pufe"],[32,"基础","我切过这个，有一次不在昨天","na wi papi togi ni pime na tosupo gipu"],[33,"基础","昨天我切这个恰好一次","na na wi papi togi ni piho ni titi tosupo"],[34,"基础","我可能吃这个","wi buki togi ni fupi"],[35,"基础","我可能没吃这个","wi buki togi ni pufe ni fupi"],[36,"基础","我不可能吃这个","wi buki togi ni fupi ni pufe"],[37,"基础","我必然吃这个","na wi buki togi ni koti"],[38,"基础","我相信你可能在睡觉","wi mafehi na na yu geyo ni fupi"],[39,"基础","每个人都在这里读某本书","ye u dagi tupo tuhe ni pime dowafi towa"],[40,"基础","给定时刻发生的切割，时间作为关系","wi papi togi ni pime piwa supoti"],[41,"基础","一次切割导致一次哭泣","na na na wi papi togi ni piho ni doti ni sagu na na na yu pumami ni piho ni doti"],[42,"回指","驴句 · 每个农夫喂他拥有的每一头驴","na mubeye gime dogi na lofuka kiho hopa ni ni dagi na hopa na lepebu luhu"],[43,"回指","驴句 · 每个有驴的农夫至少喂其中一头","na mubeye gime dogi na lofuka kiho hopa ni ni dahedo na hopa na lepebu luhu"],[44,"回指","条件句 · 如果农夫有驴，他就喂它","na na mubeye kiho hoti ni dogi na lofuka kiho hopa ni ni suke na hoti lepebu hopa"],[45,"回指","引入一只猫，后续陈述它在睡觉","na wi pogu na dogeka kiho hoti ni ni dafe na hoti geyo"],[46,"回指","先行词可以在否定内使用","na wi pogu na dogeka kiho hoti ni ni dafe na na hoti geyo ni pufe"],[47,"回指","从切割中提取一次实例，并回指它的地点","na na na wi papi togi ni piho ni kiho hoti tosupo ni dafe na hoti dowafi towa"],[48,"逻辑","有些学生并没有睡觉","hifoye doti na geyo gipu"],[49,"逻辑","并非所有学生都在睡觉","na hifoye dagi geyo ni pufe"],[50,"逻辑","至少三名学生各读一本书","hifoye loli dumu na hoti holugi na hoti tupo na tuhe doti"],[51,"逻辑","至多两个孩子在哭","lodiye tali dupa pumami"],[52,"逻辑","严格过半的人喜欢自己","ye tapa na feha luwi"],[53,"逻辑","凡是人且不是教师的，都是人","na ye gipuke lehiye ni dagi ye"],[54,"逻辑","有一个人认识某个爱你的人","ye doti na yu na na gupo lufolu mamelu ni luhu"],[55,"逻辑","露玛和托玛恰有一人在睡觉","na na 「Luma」 tutiho ni geyo ni tiso na na 「Toma」 tutiho ni geyo"],[56,"逻辑","除非下雨，否则我去这里","na wi gawa towa ni pukeko wolo"],[57,"逻辑","要是下雨，我就会在这里","wolo soko na wi dowafi towa"],[58,"逻辑","每个人都有一本可能会读的书","ye dagi na hoti holugi na tuhe doti na hopa holugi na na hoti tupo hopa ni fupi"],[59,"逻辑","可能存在一本人人都读的书","na na tuhe doti ni na tupo luhu ni na ye dagi ni ni fupi"],[60,"时体情态","我当时正在读这个","na na wi tupo togi ni pifo ni suse"],[61,"时体情态","到那时我将已经读过这个","na na wi tupo togi ni guse ni kese"],[62,"时体情态","到昨天指定时刻我已读过这个","supoti tiseso na na wi tupo togi ni guse"],[63,"时体情态","过去的习惯 · 我以前常常游泳","na na wi wopi ni mase ni suse"],[64,"时体情态","我正准备出发去那儿","na wi gawa pewa ni kepi"],[65,"时体情态","我停止了阅读，不保证读完","na wi tupo togi ni lipi"],[66,"时体情态","我把这个读完了","na wi tupo togi ni pigu"],[67,"时体情态","我一直等待你，直到你到这里","na wi bose yu ni boli na yu dowafi towa"],[68,"时体情态","我有义务帮助你","na wi safu yu ni kobapi"],[69,"时体情态","我没有义务离开这里","na na wi gale towa ni kobapi ni pufe"],[70,"时体情态","我被禁止离开这里","na wi gale towa ni kopu"],[71,"时体情态","听说你可能正在工作","na na na yu bebe ni pifo ni hifofu ni kohula"],[72,"时体情态","我有能力游泳","wi fudo na wi wopi"],[73,"时体情态","我打算明天那个时刻工作","wi masu na kepoti tiseso na wi bebe"],[74,"事件","这次工作持续了三小时","na wi bebe ni pime sebodu na dumu setabo"],[75,"事件","我每周游泳两次，频率条件","na wi wopi ni pime fipa na dupa bipa na duti kupobo"],[76,"事件","昨天我恰好切了三次这个","na na wi papi togi ni piho ni medu dumu tosupo"],[77,"事件","我在这里至少两次见到你","na na wi pogu yu ni piho ni loli dupa na towa na dowafi luhu"],[78,"事件","我从这里出发，途经尼纳，走到那里","wi hegapi ni pime gasa towa gafoti oNina gali pewa"],[79,"事件","我有意把这个给你，受益人是露玛","wi leki togi yu ni pime mapi ni pime pidofe oLuma"],[80,"事件","我用这个制作那个，材料是那棵唯一的树","wi dobe pegi ni pime pidoya togi pisasi na bomu tiho"],[81,"事件","我的一次工作与一次降雨在时间上重叠","na na na wi bebe ni piho ni doti ni mesehe na na wolo piho ni doti"],[82,"数字","三百零五等于三百加五","na dumu dulufi na duge dulufi dudo ni ni meti na na dumu hegu tapaku ni heta dudo"],[83,"数字","三点零五等于三百零五除以一百","na dumu tutidu na duge dulufi dudo ni ni meti na na dumu dulufi na duge dulufi dudo ni ni mepa tapaku"],[84,"数字","负三小于零","na dumu sodu ni dulo duge"],[85,"数字","四分之一等于百分之二十五","na duti mepa dufo ni meti na na dupa dulufi dudo ni padu"],[86,"数字","先加再乘 · (2 + 3) × 4 = 20","na na dupa heta dumu ni hegu dufo ni meti na dupa dulufi duge"],[87,"数字","先乘再加 · 2 + (3 × 4) = 14","na dupa heta na dumu hegu dufo ni ni meti na duti dulufi dufo"],[88,"数字","二的三次方等于八","na dupa duguku dumu ni meti dusa"],[89,"数字","一小时等于六十分钟","na duti setabo ni meti na na duhe dulufi duge ni pasebo"],[90,"数字","负二的绝对值为二","na na dupa sodu ni dufe ni meti dupa"],[91,"数学","每个实数的平方非负","na kuduhe hegi ni dagi na hoti holugi na na hoti duguku dupa ni tame duge"],[92,"数学","每个自然数都有一个更大的自然数","na gesaduhe hegi ni dagi na hoti holugi na na gesaduhe hegi ni doti na hopa holugi na hopa duta hoti"],[93,"数学","自然数集是整数集的真子集","gesaduhe fosohe daduhe"],[94,"数学","二属于偶数集合","dupa kihe na dahe gikihe"],[95,"数学","二是偶素数","dupa na dahe gime tipadu"],[96,"数学","平方函数作用于三等于九","na na hoti hohu na hoti duguku dupa ni ni hudomo dumu ni meti dubi"],[97,"数学","复合函数 · 正弦作用于零的平方根","na na feku keluhu pafisa ni hudomo duge ni meti duge"],[98,"数学","从一到三的平方和为十四","na duti data dumu na hoti hohu na hoti duguku dupa ni ni ni meti na duti dulufi dufo"],[99,"数学","一到五的连乘等于五的阶乘","na duti dagu dudo na hoti hohu hoti ni ni meti na dudo figu"],[100,"数学","平方函数在三处的导数为六","na na hoti hohu na hoti duguku dupa ni ni tipa dumu ni meti duhe"],[101,"数学","从零到一对 x 积分得到二分之一","na duge sedadu duti na hoti hohu hoti ni ni meti na duti mepa dupa"],[102,"数学","x 趋于零时 sin(x)/x 的极限为一","na na hoti hohu na na hoti feku ni mepa hoti ni ni tato duge ni meti duti"],[103,"数学","降雨的概率大于二分之一","na wolo fupa ni duta na duti mepa dupa"],[104,"数学","有序对的第一项是二","na na dupa filu dumu ni lusu ni meti dupa"],[105,"原文与名称","直接引语 · 露玛说“我在睡觉”","oLuma lasatu 「wi geyo」"],[106,"原文与名称","口语长引文 · 与上例相同","oLuma lasatu nue wa wi geyo wa"],[107,"原文与名称","嵌套原话 · 保留内层引号与句号","oLuma lasatu 「oToma lasatu 「wi geyo.」」"],[108,"原文与名称","多行原文 · 引文内不切句","na 「Luma」 tutiho ni lasatu 「第一行。第二句！\nHello, world.」"],[109,"原文与名称","转义 · 两个不配对的引号","「右\\」与左\\「」 tugi"],[110,"原文与名称","原文计数 · geyo 有四个码点","na 「geyo」 tudu ni meti dufo"],[111,"原文与名称","口语单词引用 · 未登录词也可以作文本","ekupo tugi"],[112,"原文与名称","名称 · 叫 Pome 的那位在睡觉","na 「Pome」 tutiho ni geyo"],[113,"原文与名称","外来地名 · 我去北京","wi gawa na 「北京」 tutiho"],[114,"原文与名称","命名关系 · 这个对象名叫 Luma","togi dotu 「Luma」"],[115,"原文与名称","有一位名叫 Pome 的人在睡觉","na ye gime dotu 「Pome」 ni doti geyo"],[116,"原文与名称","概念 · 我理解“苹果”这一性质","wi guhima na bigu gihi"],[117,"原文与名称","内容对象 · 我理解你在睡觉这个命题","wi guhima na na yu geyo ni lafohi"],[118,"间接引语","露玛说自己在睡觉","oLuma lahu na howi geyo"],[119,"间接引语","露玛说我在睡觉，我是叙述者","na 「Luma」 tutiho ni lahu na wi geyo"],[120,"间接引语","露玛告诉托玛，自己看见了对方","oLuma lale oToma na howi pogu hoyu"],[121,"间接引语","原听者未知 · 保留听者项","na 「Luma」 tutiho ni lahu na howi pogu hoyu"],[122,"间接引语","露玛说自己在发话次日去原发话地","na 「Luma」 tutiho ni lahu na na howi gawa hositi ni hokepo"],[123,"间接引语","以原发话时刻为参照，判断之前的事","na 「Luma」 tutiho ni lahu na hose tiseso na na howi pogu wi ni suse"],[124,"间接引语","嵌套转述 · 托玛说自己看见了露玛","na 「Luma」 tutiho ni lale na 「Toma」 tutiho ni na hoyu lahu na howi pogu na howi hotabo"],[125,"间接引语","间接引语内的直接引语保持原文","na 「Luma」 tutiho ni lahu na na 「Toma」 tutiho ni lasatu 「wi gidahe yu.」"],[126,"间接引语","原话中的代词保持字面形式","na 「Luma」 tutiho ni lasatu 「hoti geyo. ekupo」"],[127,"间接引语","每个人都说自己喜欢苹果","na ye dagi ni lahu na howi feha na bigu doti"],[128,"TAM · 时间与辖域","各自曾经生病 · 时间在个体量词内","ye dagi na hoti holugi na na hoti pudi ni suse"],[129,"TAM · 时间与辖域","曾有一刻所有人都生病 · 时间在最外层","ye dagi pudi ni suse"],[130,"TAM · 时间与辖域","昨天有一刻没有人在睡觉","na ye puti geyo ni supose"],[131,"TAM · 时间与辖域","昨天从没有人睡觉","na na ye doti geyo ni supose ni pufe"],[132,"TAM · 时间与辖域","三天前我在游泳","na dumu podabo ni suduse na na wi wopi ni pifo"],[133,"TAM · 时间与辖域","从那时再过两小时，我在工作","supoti tiseso na na dupa setabo ni keduse na wi bebe"],[134,"TAM · 时间与辖域","从昨天指定时刻到现在，每一刻都在工作","na supoti sesali lase ni sefoda na wi bebe"],[135,"TAM · 时间与辖域","到那时，这次工作已经持续三小时","supoti tiseso na na wi bebe ni libose na dumu setabo"],[136,"TAM · 时间与辖域","这次游泳的整个时间范围落在今天","na wi wopi ni dasefo na lase sepo"],[137,"TAM · 时间与辖域","从原发话时刻回溯两天","na 「Luma」 tutiho ni lahu na na dupa podabo ni suduse na howi wopi"],[138,"TAM · 阶段与频率","先前不在睡，现在已经在睡","wi geyo ni lisu"],[139,"TAM · 阶段与频率","先前在睡，现在仍在睡","na wi geyo ni bomesu"],[140,"TAM · 阶段与频率","先前在睡，现在不再睡","na wi geyo ni pubo"],[141,"TAM · 阶段与频率","先前没睡，现在尚未睡","na wi geyo ni puguto"],[142,"TAM · 阶段与频率","又一次见到托玛","na wi pogu na 「Toma」 tutiho ni ni bisadi"],[143,"TAM · 阶段与频率","差点读完这个","na na wi tupo togi ni pigu ni togu"],[144,"TAM · 阶段与频率","在相关场合我很少游泳","na wi wopi ni lofise"],[145,"TAM · 情态依据","根据露玛所知，托玛可能在睡觉","na na 「Luma」 tutiho ni hipiko ni kosafu na na 「Toma」 tutiho ni geyo"],[146,"TAM · 情态依据","按给定规范必须离开","togi kosako na wi gale towa"],[147,"TAM · 情态依据","为了离开此地，必须先工作过","na na wi gale towa ni mapiko ni kosako na na wi bebe ni suse"],[148,"TAM · 情态依据","做与不做都许可","na wi gale towa ni hefe"],[149,"TAM · 情态依据","据露玛提供的证据，托玛可能在工作","na 「Luma」 tutiho ni kiko na na na 「Toma」 tutiho ni bebe ni hifofu"],[150,"TAM · 情态依据","当时有可能睡觉","na na wi geyo ni fupi ni suse"],[151,"TAM · 情态依据","现在判断，过去可能睡过","na na wi geyo ni suse ni fupi"],[152,"量化","主语和宾语的作用域","dogeka i dumu buki woka i dupa"],[153,"量化","给定数量的成员分别满足性质","dogeka dutihe dumu na geyo heda ni"],[154,"量化","同一关系的参与者总数","dogeka helidu dumu buki woka dupa"],[155,"量化","同一实例内的参与者","dogeka ludupi dumu buki woka dupa"],[156,"词汇与组合","露玛吃寿司，借用性质 Sushi","oLuma buki na aSushi doti ni"],[157,"词汇与组合","复名 · 名叫 Luma Toma 的人是老师","nuo「Luma Toma」 lehiye"],[158,"词汇与组合","两项紧缩和普通谓述","dogeka i doti geyo"],[159,"基础","有猫吃鱼","dogeka buki woka"],[160,"量化","猫以鱼为食，类指容许例外","dogeka i gida buki woka"],[161,"量化","每只猫都吃鱼，鱼可以不同","dogeka i dagi buki woka"],[162,"量化","我看见两只蝴蝶","wi pogu mutateka i dupa"],[163,"量化","我画了两只蝴蝶，画面计数","wi tebegi mutateka i dupa"],[164,"量化","我以两只实际的蝴蝶为原型","mutateka dupa na wi tebegi"],[165,"量化","我画两条龙，显式给出画面描述","wi tebe ni pime pifogi na faboka i dupa dula"],[166,"量化","我在寻找独角兽，按描述寻找","wi bapo titakuka"],[167,"量化","有只蝴蝶是我寻找的对象","mutateka doti na wi bapo"],[168,"量化","我需要两件工具","wi bado ya i dupa"],[169,"量化","我设计一座桥","wi besuhi luga i duti"],[170,"基础","我打算买车","wi masu na wi moki fubiya"],[171,"基础","我正在造电脑","wi dobe duwe ni pifo"],[172,"语篇","跨句 · 一名农夫有一头驴。他喂它。","na mubeye kiho hoti ni dogi na lofuka kiho hopa. hoti lepebu hopa."],[173,"语篇","跨句 · 我看见一只猫。它没睡。它很开心。","wi pogu na dogeka kiho hoti ne hoti geyo ni pufe. hoti mafe."],[174,"语篇","跨句 · 提取一次切割，补充工具和地点","na na wi papi togi ni piho ni kiho hoti tosupo. hoti pidoya pegi. hoti dowafi towa."],[175,"语篇","跨句 · 原文不读写外层标记","wi pogu na dogeka kiho hoti. na 「Luma」 tutiho ni lasatu 「hoti geyo. na ye kiho hopa ni geyo.」. hoti mafe."],[176,"语篇","跨句 · 转述读取外层的猫，内层的狗留在内容中","wi pogu na dogeka kiho hoti. na 「Luma」 tutiho ni lahu na na hoti pogu na folika kiho hopa ni ni dafe na hopa geyo. hoti mafe."],[177,"语篇","跨句 · 回指一段话的发话实例和说者","na na oLuma lasatu 「你好。」 ni piho ni kiho hoti tosupo. na hoti lapiwi ni meti oLuma."],[178,"语篇","跨时回指 · 昨天见到一只猫，今天它在睡觉","na wi pogu na dogeka kiho hoti ni ni supose. na hoti geyo ni topose."],[179,"交际","收到与接受 · 先确认听到，重提后才接受","geyo bayu. kimi. geyo bayu. kife.",true],[180,"交际","否定问 · 肯定整个否定命题","na na yu geyo ni pufe ni bafe. fefe.",true],[181,"交际","特指问 · 谁在睡觉","na ye gime geyo ni bagi. na 「Luma」 tutiho ni hofe.",true],[182,"交际","保留听者身份 · 你看见了谁","na na yu pogu ni gime ye ni bagi. na 「Toma」 tutiho ni hofe.",true],[183,"交际","双项问 · 谁爱谁","mamelu bahelu. na 「Luma」 tutiho ni feso na 「Toma」 tutiho ni.",true],[184,"交际","选择问 · 睡觉还是工作","na yu geyo ni baso na yu bebe. soke.",true],[185,"交际","是非问 · 是否睡觉或工作","na na yu geyo ni sofe na yu bebe ni ni bafe. fepu.",true],[186,"交际","发出指令 · 托玛，睡觉！","na 「Toma」 tutiho ni tiyu na geyo koyu",true],[187,"交际","报告指令 · 露玛叫托玛睡觉","na 「Luma」 tutiho ni lapi na na 「Toma」 tutiho ni tiyu na geyo koyu",true],[188,"交际","引用原话 · 只保留文字","na 「Luma」 tutiho ni lasatu 「geyo koyu」",true],[189,"交际","报告疑问 · 露玛问谁在睡觉","na 「Luma」 tutiho ni lapi na na ye gime geyo ni bagi",true],[190,"交际","制止 · 请不要睡觉","na na geyo gipu ni bayu ni hala",true],[191,"交际","承诺 · 我保证工作","bebe wiko",true],[192,"交际","共同提议 · 一起走吧","hegapi hema. kife.",true],[193,"交际","祝愿 · 愿你开心","na yu mafe ni mayufe",true],[194,"交际","交际 · 问候、感谢和回应","hayu. hayu. hale. habi. bipo. bipo.",true],[195,"交际","感叹 · 惊讶与恍然","soha. hakehi.",true],[196,"交际","显式回指 · 回答第一个问题","posase bafe. kimi. wolo bafe. na duti filaho ni bila fefe.",true],[197,"交际","跨句 · 猫来自断言，问句读取它","wi pogu na dogeka kiho hoti. na hoti geyo ni bafe. fepu.",true],[198,"交际","话题、焦点与旁注","na togi bebe ni kula na na na togi lataho ni pogu na pegi siti ni ni fela",true],[199,"交际","回复与修复 · 重复问题再作答","posase bafe. babila. posase bafe. puhi.",true],[200,"交际","命题回指 · 对方相信刚才的断言","posase. wi mafehi na sufela lafo.",true],[201,"交际","排除式与第二人称复数 · 轮换后重新取指","wihe pogu heyu. wihe pogu heyu.",true],[202,"交际","包含式与排除式 · 同一说者、同一听者","na wiyu bebe ni dafe na wihe geyo",true],[203,"交际","指定受话者 · 你们以这位受话者为中心","na 「Toma」 tutiho ni tiyu na na heyu bebe ni bafe",true],[204,"交际","重名 · 引入一位名叫 Luma 的人，再回指","na na ye gime dotu 「Luma」 ni kiho hoti ni lehiye. hoti geyo.",true],[205,"交际","指定语言 · 这个对象在素理语里叫 Luma","togi lafotu 「Luma」 na 「Suli」 tutiho",true],[206,"日常与网络","我研究人工智能","wi bahi wehi"],[207,"日常与网络","我使用一个人工智能系统","wi dedo wehilu"],[208,"日常与网络","一个人工智能系统生成了两幅图像","wehilu wedibe tetu i dupa"],[209,"日常与网络","我用一份数据集训练一个语言模型","wi gihibe lagi duhihe"],[210,"日常与网络","我用一条提示词运行一个语言模型","wi gido lagi giba"],[211,"日常与网络","一个聊天机器人给我发了一条私信","wela lelehi fola wi"],[212,"日常与网络","我想要一台手机","wi maba dolowe"],[213,"日常与网络","有台手机处于离线状态","dolowe lelupi"],[214,"日常与网络","我登录了一个账号","wi tuki depatu"],[215,"日常与网络","我在网上搜索两份文件，不保证存在","wi baluhi tutide u dupa"],[216,"日常与网络","我下载了一个应用","wi lokihi dotuya"],[217,"日常与网络","我把一张照片分享给你","wi helegi potute yu"],[218,"日常与网络","我给一条帖子点了赞","wi femaho ludatu"],[219,"日常与网络","我附上一份文件","wi lutule tutide"],[220,"日常与网络","我给你发了一封邮件","wi lelehi fuhitu yu"],[221,"日常与网络","我收到了一个包裹","wi kigu lefo"],[222,"日常与网络","我租了一辆自行车","wi modose gafuga"],[223,"日常与网络","我很累","fulo taduta wi"],[224,"日常与网络","你允许我离开这里","yu fefu na wi gale towa"],[225,"日常与网络","这个长十米","togi kubomo na taki bodu"],[226,"日常与网络","这个比那个好","togi feta pegi"],[227,"日常短句","我吃米饭","wi buki tibu"],[228,"日常短句","我吃鱼","wi buki woka"],[229,"日常短句","我看见餐叉","wi pogu bukuya"],[230,"日常短句","我看见食物","wi pogu budogi"],[231,"日常短句","有婴儿在睡觉","sadiye geyo"],[232,"日常短句","有鸟在飞","geka tagepi"],[233,"日常短句","我看见火","wi pogu gopo"],[234,"日常短句","我怕火","wi pumaha gopo"],[235,"日常短句","我生病了","wi pudi"],[236,"日常短句","我模仿你","wi mepi yu"],[237,"日常短句","我看见图像","wi pogu tetu"],[238,"日常短句","我读法律","wi tupo kotu"],[239,"日常短句","我读书","wi tupo tuhe"],[240,"日常短句","我读词典","wi tupo lagutu"],[241,"日常短句","我吃苹果","wi buki bigu"],[242,"日常短句","我拥抱你","wi dohe yu"],[243,"日常短句","我看见墙","wi pogu yoli"],[244,"日常短句","有书很重","tuhe fusita"],[245,"日常短句","我听见风声","wi migu fahu"],[246,"日常短句","我看见叶子","wi pogu mupa"],[247,"多项性质","漂亮的黑猫吃黄色的小鱼","dogeka gime pupote fepo ni buki na woka gime pofote lote"],[248,"多项性质","有只黑猫在睡觉，用 gime 合并性质","dogeka gime pupote ni geyo"],[249,"多项性质","有只黑猫在睡觉，二项用 giluhe","dogeka giluhe pupote ni geyo"],[250,"多项性质","我看见的漂亮黑猫中有一只在睡觉","dogeka gime pupote fepo na wi pogu ni ni geyo"],[251,"多项性质","每只漂亮的黑猫都在睡觉","dogeka gime pupote fepo ni dagi geyo"],[252,"多项组合","主体相同，宾语各异","wi heho buki bigu woki wo tupo tuhe"],[253,"多项组合","恰好一人既读书又喝水","ye u titi heho tupo tuhe woki wo"],[254,"多项组合","两人之间的三个关系","wi na pogu ludahe dohe mepi ni yu"],[255,"多项组合","我看见或拥抱了你","wi na pogu ludaso dohe ni yu"],[256,"多项组合","这是猫、鱼或鸟","togi na dogeka gidaso woka geka"],[257,"多项组合","三个命题同时成立","wi geyo ni dafe na yu femi ni na togi bebe"],[258,"多项组合","至少一个命题为真","wi geyo ni sofe na yu femi ni na togi bebe"],[259,"多项组合","连续加法","duti heta dupa dumu ni meti na dupa hegu dumu"],[260,"多项组合","连续乘法","dupa hegu dumu dufo ni meti na dupa dulufi dufo"],[261,"多项组合","三个数从小到大","duti dulo dupa dumu"],[262,"多项组合","相邻比较，先小于等于再小于","duti lome dupa dulo dumu"],[263,"多项组合","三项两两不同","duti pume dupa dumu"],[264,"多项组合","列举集合并数元素","duti figihe dupa dumu ni hetidu ni meti dumu"],[265,"多项组合","三项相等","dupa meti na duti heta duti ni na dufo palo dupa"],[266,"实例与计数","同一次开箱的工具和地点","wi dosa togi ni pime pidoya pegi dowafi towa"],[267,"实例与计数","有意开箱","wi dosa togi ni pime mapi"],[268,"实例与计数","开箱恰好两次","wi dosa togi ni piho ni dupa damaye"],[269,"修饰与比较","我看见一位前总统","wi pogu wasaye u pubo"],[270,"修饰与比较","有位前总统在睡觉","wasaye pubo ni geyo"],[271,"修饰与比较","现在没有总统在睡觉了","wasaye geyo ni pubo"],[272,"修饰与比较","我看见一位曾任总统的人","wi pogu na wasaye suse"],[273,"修饰与比较","我看见你认为是总统的人","wi pogu na wasaye na yu mafehi"],[274,"修饰与比较","我曾看见的一个对象正在睡觉","wi pogu ni suse ni geyo"],[275,"修饰与比较","有一只猫按猫的标准算小，正在睡觉","dogeka gimo lote ni geyo"],[276,"修饰与比较","这人按医生的标准表现得好","togi na yedibe gimodu fegi"],[277,"修饰与比较","这是一位优秀的医生","togi na yedibe gimo na fegi taduta"],[278,"修饰与比较","这个比那个小","togi na lote tafidu ni pegi"],[279,"修饰与比较","最大者只有一只","dogeka gisa dudedu ni titi damaye"],[280,"修饰与比较","最大者中恰有一只在睡觉","dogeka gisa dudedu ni titi ni geyo"],[281,"修饰与比较","有只最小的猫在睡觉","dogeka gisa na lote tafidu ni ni geyo"],[282,"修饰与比较","人们称这人为医生","togi na yedibe yutula"],[283,"修饰与比较","这人有医生的正式头衔","togi na yedibe tute"],[284,"修饰与比较","这人冒充医生","togi na yedibe pudotu"],[285,"修饰与比较","这人是疑似凶手","togi na lidiye sofeto"],[286,"修饰与比较","我看见一把不是真枪的仿制枪","wi pogu na na goleya mebe ni gipuke goleya"],[287,"修饰与比较","这个故事里有猫睡觉","togi lafofe na dogeka geyo"],[288,"修饰与比较","在这个故事里我是医生","wi na yedibe na togi lafofe"],[289,"抽象关系","有封信与你有关","tule domelu yu"],[290,"抽象关系","有封信谈到你这个人","tule lataga yu"],[291,"抽象关系","有一本关于猫的书","tuhe lataga na dogeka gihi"],[292,"抽象关系","我读一本关于某只猫的书","wi tupo na tuhe gime lataga dogeka"],[293,"抽象关系","我读一本与你有关的书","wi tupo na tuhe gime na yu domelu"],[294,"抽象关系","这项对应那项","togi lume pegi"],[295,"抽象关系","有把钥匙对应一把锁","saliya lume likiya"],[296,"抽象关系","有盏灯依赖电池","posaya balufu fufo"],[297,"抽象关系","天气影响我","gehu bedohu wi"],[298,"抽象关系","我是某个团体的成员","wi hefoye yemehe"],[299,"抽象关系","我代表你","wi hoye yu"],[300,"抽象关系","词形 dogeka 表示猫这个概念","edogeka tuma na dogeka gihi"],[301,"抽象关系","这个属于我","togi na dogi luhu ni wi"],[302,"抽象关系","这个属于猫这一类","togi dogeka"],[303,"抽象关系","猫的集合是动物集合的子集","dogeka gikihe ni hefo na kadi gikihe"],[304,"抽象关系","集合 {1, 2} 含有元素 2","duti figihe dupa ni na kihe luhu ni dupa"],[305,"抽象关系","这个集合包含那个集合，允许相等","togi na hefo luhu ni pegi"],[306,"抽象关系","这里面有一本书","togi na fowa luhu ni tuhe"],[307,"抽象关系","这个整体包含那个部件","togi na pahelu luhu ni pegi"],[308,"抽象关系","这个主要由木材制成","togi na mubesi tabesi"],[309,"抽象关系","这个团体恰由我和你组成","togi na hefoye luhu ni ni gikihe ni meti na wi figihe yu"],[310,"抽象关系","按当前划分，这个装置恰由那盏灯和那块电池组成","togi na pahelu luhu ni ni gikihe ni meti na na posaya tiho ni figihe na fufo tiho"],[311,"抽象关系","我读一本关于你的书","wi tupo na tuhe gime lataga yu"],[312,"抽象关系","这谈的是我睡觉这件事，不断言其真假","togi lataga na na wi geyo ni lafohi"],[313,"语篇","段落 · 两段中的甲分别指猫和狗","nane. wi pogu na dogeka kiho hoti. hoti geyo. neni. nane. wi pogu na folika kiho hoti. hoti tagapi. neni."],[314,"语篇","接续上句 · 我看见一只猫。它在睡觉。它很开心。","wi pogu dogeka. suho geyo. suho mafe."],[315,"交际","选定话题 · 猫追狗。猫在跑。","dogeka i lataho kegato folika. suho tagapi.",true],[316,"交际","选定话题 · 猫追狗。狗在跑。","dogeka kegato folika i lataho. suho tagapi.",true],[317,"语篇","派生回指 · 看见猫，随后看见狗，再提那只猫","wi pogu dogekankiho. wi pogu folikankiho. dogekanhoti geyo."],[318,"语篇","同类标签 · 两只不同的猫互相看见","dogekankiho pogu na dogeka kiho dogekanhopa. dogekanhoti meti dogekanhopa ni pufe. dogekanhopa pogu dogekanhoti."],[319,"对象与实例修饰","gime · 漂亮的黑猫在睡觉","dogeka gime pupote fepo ni geyo"],[320,"对象与实例修饰","gime · 我读一本关于你、放在这里的书","wi tupo na tuhe gime lataga yu dowafi towa"],[321,"对象与实例修饰","pime · 昨天有意切这个","wi papi togi ni pime mapi tosupo"],[322,"对象与实例修饰","pime · 同一次切割使用一把刀，地点在这里","wi papi togi ni pime pidoya paya dowafi towa"],[323,"对象与实例修饰","切换模式 · 我在这里有意用一把刀切这个","wi papi togi ni pime mapi ni pime pidoya paya dowafi towa"],[324,"对象与实例修饰","主项全称 · 每个人用一把刀切这个，刀可以不同","ye u dagi papi togi ni pime pidoya paya"],[325,"对象与实例修饰","角色全称 · 一次切割用到了每一把刀","wi papi togi ni pime pidoya na paya dagi"],[326,"对象与实例修饰","实例回指 · 昨天有意切这个，那次用的工具是那个","wi papi togi ni pime mapi ni piho ni kiho hoti tosupo. hoti pidoya pegi."]];
 const Parts={"pa":["分","分割、部分、间隔、分率","把整块切开。可想到份额、间隔和比率。数字二用“分成两份”。"],"pe":["远","远指、彼处、距离","手够不到的地方。远指、距离与远道而来的客人共享这一拍。"],"pi":["行","做、动作、事件实例","看见一件事正在做。用在感官系列提示主动行为，用在事件角色前提示所依附的那件事。"],"po":["光","光线、视觉、显现","光照到眼睛。日、看、白、显现相连。亲属表中的阳只作配对记号。"],"pu":["否","否定、缺失、不利","在原图上画一道叉。用于否定、缺失、伤损。碰到疾病词时只提示受损。"],"ba":["问","缺口、要求、寻求、提问","留一个待填的空。问题、求助、查找以及还缺什么。"],"be":["造","制造、加工、修整","把材料变成成品。动手做、加工、修补，也可联想到职业。"],"bi":["圆","圆形、回环、反复","从圆圈想到车轮，再想到回返、重复和月相。数字九看上面的圈。阴与阳配对。"],"bo":["长","持续、长度、延展","顺着一条长带继续走。既可指空间延伸，也可在时间中持续。"],"bu":["口","口、食物、味觉","从嘴到味道和餐食。与 pi、gu 相接时分别记主动品尝和尝出味道。"],"ta":["上","上升、增多、大、强","沿梯子向上。多、大、高、强，或在高处的头部。十是向上进一位的记法。"],"te":["色","表面、外观、色彩","看物体外层。颜色、外观、皮、衣物和图像都能从表面切入。"],"ti":["点","单个、局部焦点、精确","指尖点出一个。单个、定点、瞬间，数字一也用这一点。"],"to":["近","近指、当前、邻近","从自己站的位置出发。这里、此时、附近和当前。"],"tu":["文","记录、符号、文本、编码","在纸上留下痕迹。文字、名字、标记、记录、代码都可从可读的痕迹联想。"],"da":["全","全称、范围、普遍、总和","一笔圈起全部。全称、整段、整体或把所有项加在一起。"],"de":["身","整体形体、器官、身体","身体可分成许多部分。感官词尾提示器官，也可提示物件的实体部分。"],"di":["生","生命、健康、生理","从活着想到健康和生命活动。在神话词中只借有生命的形象。"],"do":["手","持有、操作、使用","伸手可以抓、拿、控制。爪子、柄、操作、掌握和拥有都借这只手。数字五看五指。"],"du":["数","数字、计算、测度","报数、测量、计算。数字 0 至 9 共用这个开头，比较词也会借它。"],"ka":["兽","动物及其行动","想象一只有动作的动物。鸟、虫、家畜都在这个宽泛的联想范围内。"],"ke":["后","之后、未来、背面","时间轴向后。可以是身后、后继者、将来或新近出现的东西。"],"ki":["入","进入、接受、获取","进入门内或收到东西。加上 ho 可记成把新标签引进语篇。"],"ko":["法","规则、规范、约束、必然","先想到一条约束。法则、规范、必然，也可指作判断时给定的依据。"],"ku":["线","线、边、细长形状、轴","画一根细线。衣线、长轴、侧边、角和尖刺。数字七看折线。幂借上扬的指数线。"],"ga":["路","路径、位移、方向","沿路前进。移动、来去、方向，脚、腿和交通工具也能借路联想。"],"ge":["空","空间、虚空、天空、空位","抬头看天空，或看未填的空位。洞、夜空和虚构都取其中一面。数字零是空位。"],"gi":["物","个体物件、性质与类别","对象和它所属的类。性质、样品、物件、种类可以共用这个提示。"],"go":["火","火、热量、加热","火焰发热。红、暖、加热、熔化，也可用急如火来记紧迫。"],"gu":["得","达成、结果、得到、完成","拿到结果。从完成动作到结出的果实。算术中的乘积同样是所得。"],"ma":["心","情感、态度、愿望","心里有个念头。情绪、意向、愿望、关系亲疏和玩心。"],"me":["同","相等、平衡、相同","把两边放平。相同、相等、平衡和平均。"],"mi":["声","听觉、声响、音乐","声波传到耳朵。既提示声音与音乐，也提示听觉。"],"mo":["值","价值、交换、经济","想象交换时标出的价格。价值、金钱、支付、租借和交易都从这里联想。"],"mu":["木","植物、木质、种植","由树木想到枝叶、庄稼、田地和植物。数字三借一根主干分出三枝的画面。"],"sa":["开","开始、源头、产生、生长","开门、起步、发源。开始、原点、祖辈和新出现的事物。"],"se":["时","时间、时刻、期间","沿时间线找一刻或一段。日期、周期、时间定位与体貌都可能借用。"],"si":["土","大地、石质、硬实材料","脚下的土与石。地形、砖、金属、矿物、重量和硬材料。"],"so":["异","区别、选择、其他、对比","两件不一样的东西摆在面前。差别、另选、反向、判断。酸味借与甜味不同来记。"],"su":["前","之前、早、正面","顺着时间回到之前。早、原先、在前。左右采用从左到右的阅读次序。"],"fa":["气","气体、呼吸、嗅觉","从空气想到鼻子、嗅闻、呼吸、风和烟云。"],"fe":["正","肯定、许可、有益、真","画勾表示肯定或许可。好、利、赞许、愉快，以及用甜味提示好感。"],"fi":["序","顺序、位置、等级","把对象排成一列。次序、名次、相对位置和层级。"],"fo":["内","内部、盛放、包含","容器里有东西。内部、深处、存放、保护、隐私。数字四看四边围起来的空间。"],"fu":["力","能力、动力、可能、能量","用力推动物体。能力、可能性、能源、打击和机器的动力。"],"ha":["叹","感受、感叹、礼节","开口发出一声感叹。问候、礼节和感觉。重叠的 haha 沿用笑声。"],"he":["合","集合、共同、聚集","把多个对象放在一起。共同、集合、合并、阵列。数字六借六面合成一个盒子。"],"hi":["知","认知、信息、推理","信息进入头脑。知道、理解、想法、消息和学习。"],"ho":["指","回指、标签、绑定、引用","给一张卡片贴标签。绑定、回指、引语中的视角或标记。只有六个指定的 ho 词是变量。"],"hu":["变","流动、改变、转化","液体改变形状。变化、转动、滑动，或函数从输入到输出的变换。"],"la":["言","语言、话语、表述","一次言说延伸到语言、交谈、主题、叙述和报告。"],"le":["出","离开、输出、给予","从里面向外。出去、给出、传送、释放和离开。"],"li":["止","终止、界限、截至","到边界停下。终点、限制、门、闭合和阻断。"],"lo":["下","下降、减少、小、弱","向下缩小。低、小、弱、短、薄、慢，或温度低。"],"lu":["连","联结、关系、网络、配对","两点连起一条线。关系、配对、依赖、伴随、传递和网络。"],"wa":["场","场所、地域、地点","站在一个场所。地理位置、范围、使用环境。可独立指地方。"],"we":["机","机器、自动化、设备","想到替人运作的设备。机器和自动化。可独立指机器。"],"wi":["我","说话者、第一人称","指向自己。单用是根话轮的说者，联想中也借作自身。"],"wo":["水","水、液态、湿润","从一滴水想到液体、潮湿、海、泪和清洗。可独立指水。"],"ya":["具","器具、工具、手段","手边的一件工具。常在末尾提示器具，独立时也指工具。"],"ye":["人","人物、社会身份、人群","一个有身份的人。常在末尾提示人物或职业。独立时指人。"],"yo":["室","房间、建筑、居住","室内是居住、休息的空间。也提示建筑、屋面。独立时指房间。"],"yu":["你","受话者、第二人称","指向听者。说话的另一端可以提示接受者。独立时指根话轮听者。"]}
 const Entries = String.raw`
 #交际人称
@@ -91,6 +95,7 @@ suke|p>p>p|前后|蕴涵，前件为真则后件为真||*
 tiso|p>p>p|独或|互斥析取，恰有一边真||*
 #性质与关系操作
 daluko|R>N>R>N|每关则|对所有符合关系和类别的对象检验另一关系|筛选关系 → 候选性质 → 检验关系|*
+gime|N>N>N|性同|同一对象，逐项加性质或成对加关系和值|起始性质 → N … 或 (R V) …，V 为实体、性质或量词|*
 gidahe|N>N>N|性全合|把多种性质都加到同一对象||*
 gidaso|N>N>N|性全选|多种性质至少具备一种||*
 giluhe|N>N>N|性对合|两种性质的交||*
@@ -108,6 +113,7 @@ lufolu|R>R>R|关中连|经由中间对象串联两关系||*
 luhu|R>R|对转|互换关系的前后位置||*
 luwi|R>N|关己|将关系的两个位置填上同一对象||*
 #实例操作
+pime|p>N>p|事同|同一实例，逐项加性质或成对加角色和值|可取实例的谓述 → N … 或 (R V) …，关系在前|*
 gipili|p>N>p|性事限|给实例加性质|谓述 → 实例性质|*
 piho|p>N|事指|抽出满足谓述的实例性质||*
 pisalu|p>R>e>p|事首关|给实例添一个角色及其值|谓述 → 角色关系 → 参与对象|*
@@ -1835,6 +1841,48 @@ function atom(w){
  if(e.end==='kiho')return node('kiho','Q',[atom(e.stem),atom(e.stem+'nhoti')]);
  return node(w,e.type,[],{definition:e.definition,tag,target:R.targets.has(w)?1:-1,plain:!e.special})
 }
+// 两种修饰共用严格的分组规则。关系的值留在本对中，不能在外层统一提升。
+const modifierWords=set('pime gipili pisalu dasefo libose');
+const folding=w=>w==='gime'||w==='pime';
+function foldSignature(w){
+ if(!folding(w))return '';
+ const t=w==='gime'?'N':'p';
+ return t+' + N … → '+t+'　或　'+t+' + (R V) … → '+t
+}
+function compileFold(w,head,raw,log){
+ const baseType=w==='gime'?'N':'p',first=head.a.length?0:1;
+ const arg=(v,t)=>v.ready||compile(v,log,t);
+ const base=head.a[0]||arg(raw.args[0],baseType);
+ if(base.t!==baseType)fail(w+' 左项需要 '+baseType+'，实际为 '+base.t,raw.at);
+ const rest=raw.args.slice(first),name=raw.head.w||w;
+ if(rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
+ const initial=arg(rest[0],'N'),pairs=initial.t==='R';
+ if(!pairs&&initial.t!=='N')fail(name+' 先写性质 N 或关系 R，关系在值之前',rest[0].at);
+ const args=[base],items=[];
+ for(let i=0;i<rest.length;i+=pairs?2:1){
+  const part=rest[i],x=i?arg(part,pairs?'R':'N'):initial;
+  if(x.t!==initial.t)fail(name+' 不能混排性质和关系，换模式请另起一组 ni '+name,part.at);
+  args.push(x);
+  const item=[R.tree(part)];
+  if(pairs){
+   const next=rest[i+1];
+   if(!next)fail(name+' 第 '+(i/2+1)+' 对缺少值，请在关系后补 e、N 或 Q',part.at);
+   let v=arg(next,'e');
+   if(!['e','N','Q'].includes(v.t))fail(name+' 第 '+(i/2+1)+' 对需要值 e、N 或 Q，实际为 '+v.t,next.at);
+   if(v.t==='N'){
+    v=node('doti','Q',[v.w==='话题'?v.a[0]:v]);
+    log.push(name+' 第 '+(i/2+1)+' 对的性质值在本对内补 doti')
+   }
+   if(v.t==='Q'&&x.target===1){
+    v=node('dula','e',[v]);log.push(name+' 的目标量词留在描述内')
+   }
+   args.push(v);item.push(R.tree(next))
+  }
+  items.push(item)
+ }
+ log.push(name+'　'+(w==='gime'?'共用对象 x':'共用实例 r')+'　'+items.map(item=>item.join(' → ')).join('　·　')+'　结果 '+baseType);
+ return node(w,baseType,args,{fold:{name,pairs,items},at:raw.head.at||raw.at})
+}
 function compile(raw,log,want='p'){
  if(raw.w){
   if(raw.kind==='a')return node('借['+JSON.stringify(raw.v)+']',want,[],{loan:true,plain:true});
@@ -1845,6 +1893,7 @@ function compile(raw,log,want='p'){
  const h=compile(H,log,Array(A.length).fill('e').concat(want).join('>')),w=h.w;
  let sig=slots(h.t),inputs=A.slice(),result,extra={},n=inputs.length;
  const bare=h.a.length===0;
+ if(folding(w)&&!h.fold&&h.a.length<2&&n+h.a.length>=2)return compileFold(w,h,raw,log);
  if(bare&&digits.includes(w)){
   if(n>2)fail('数词作中心时接性质和可选的主述性质',raw.at);
   sig=['N','N','p'];extra.number=h;
@@ -1890,7 +1939,7 @@ function compile(raw,log,want='p'){
    const focus=x.w==='话题',z=focus?x.a[0]:x;
    let q=z.t==='N'?node('doti','Q',[z]):z;
    if(focus)q.focus=true;
-   if(h.target===i||w==='heho'&&i>0&&args[i-1].target===1){
+   if(h.target===i||(w==='pisalu'&&i===2&&args[1].target===1)||w==='heho'&&i>0&&args[i-1].target===1){
     q=node('dula','e',[q]);log.push(w+' 的目标保留为描述，不引入实际对象')
    }else log.push(w+' 第 '+(i+1)+' 项'+(z.t==='N'?'补 doti 后':'')+'提升量词');
    args[i]=q;
@@ -1924,7 +1973,10 @@ function analyze(text,{fragment=false,alternate=false}={}){
   return 'λ'+vars.map(x=>x.value).join(',')+'.'+isolated(c,d=>apply(z,d,...vars))
  }
  function quantify(q,c,body){
-  const w=q.w,[p,b]=q.a,x=lit(fresh()),v=x.value;
+  const w=q.w,[p,b]=q.a;
+  // 只填左项的实例修饰词是 Q。把后文性质直接施于该实例，保留主句量词的作用域。
+  if(w==='pime'||w==='gipili')return apply(q,c,node('','N',[],{continuation:body}));
+  const x=lit(fresh()),v=x.value;
   if(q.value)return call(q.value,['λ'+v+'.'+isolated(c,d=>body(x,d))]);
   if(w==='doti'&&!q.keep&&q.pass){
    const restrict=isolated(c,d=>apply(p,d,x));c.vars.push(v);return join([restrict,body(x,c)])
@@ -1953,21 +2005,50 @@ function analyze(text,{fragment=false,alternate=false}={}){
   if(w==='tapa')return card+' > |{'+v+' | '+close(d,join([left,'¬('+right+')']))+'}|';
   return 'gida('+v+' | '+close(d,left)+' ; '+right+')'
  }
-function render(z,c,r){
+ // 在核心谓述的量词之内只创建一次 r。由内到外施加修饰，piho 则传入确定的 r。
+ function conditions(z,c,subject){
+  const result=[],pairs=z.fold?z.fold.pairs:z.w==='pisalu';
+  const end=z.w==='gime'?z.a.length-1:z.a.length;
+  for(let i=1;i<end;i+=pairs?2:1){
+   const prop=z.a[i];
+   if(z.w==='dasefo'||z.w==='libose'){
+    result.push(call(z.w,[subject.value,isolated(c,d=>render(prop,d))]))
+   }else result.push(pairs?apply(prop,c,subject,z.a[i+1]):apply(prop,c,subject))
+  }
+  return result
+ }
+ function render(z,c,r,mods=[]){
   if(--budget<0)fail('展开过长，请把推导分成几个小组');
   const {w,a,t}=z,[A,B,C,D,E]=a;
-  if(z.value!==undefined)return call(z.value,a.map(x=>render(x,c)));
+  function instance(body){
+   const event=r||fresh('r'),parts=[body(event)];
+   for(const mod of mods)for(const condition of conditions(mod,c,lit(event)))parts.push(condition);
+   return (r?'':'∃'+event+'.')+(parts.length===1?parts[0]:join(parts))
+  }
+  if(z.continuation)return z.continuation(A,c);
+  if(z.value!==undefined){
+   if(t==='p'&&(r||mods.length))return instance(e=>call(z.value,[e,...a.map(x=>render(x,c))]));
+   return call(z.value,a.map(x=>render(x,c)))
+  }
   if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
   if(z.tag)return label(c,w);
   if(w==='suho'){if(!c.prev)fail('上句缺少唯一可接续对象，请用明确标签');return c.prev.key?label(c,c.prev.key):c.prev.v}
+  if(t==='Q'&&(w==='pime'||w==='gipili'))return lambda(z,c);
   if(t==='Q')return 'λP.'+isolated(c,d=>quantify(z,d,x=>'P('+x.value+')'));
   if(!['p','a','e'].includes(t))return lambda(z,c);
   if(w==='kiho'&&!(B&&B.w))return call('kiho',a.map(x=>render(x,c)));
   const sub=x=>isolated(c,d=>render(x,d)),val=()=>a.map(sub);
+  if(t==='p'&&modifierWords.has(w))return render(A,c,r,[z,...mods]);
+  if(t==='p'&&(r||mods.length)&&!z.plain&&!report.has(w)&&!['luhu','holugi','tebegi','ludupi'].includes(w))
+   fail(w+' 没有可提取的单一实例。先修饰具体谓述，再加否定或连接词',mods.length?mods[0].at:undefined);
   // 只提升实体槽。先定外层辖域，再展开调序、抽象或关系操作。
   if(t==='p'&&w!=='heho'&&!quant.has(w)){
-   const i=a.findIndex((x,k)=>x.t==='Q'&&!(w==='giluli'&&k===2));
-   if(i>=0)return quantify(a[i],c,(x,d)=>render({...z,a:a.map((v,k)=>k===i?x:v)},d,r))
+   const i=a.findIndex((x,k)=>x.t==='Q'&&!(w==='giluli'&&k===2)&&!(w==='gime'&&k<a.length-1));
+   if(i>=0)return quantify(a[i],c,(x,d)=>render({...z,a:a.map((v,k)=>k===i?x:v)},d,r,mods))
+  }
+  if(w==='gime'){
+   const subject=a[a.length-1];
+   return join([apply(A,c,subject),...conditions(z,c,subject)])
   }
   // 先提升外层量词，再把已绑定的项代入经类型检查的个人词义。
   if(z.definition){
@@ -1976,15 +2057,15 @@ function render(z,c,r){
     const base=atom(x.word),args=x.children.map(fill);
     return {...base,a:args,t:slots(base.t).pop(),ops:cmp.has(x.word)?[x.word]:undefined}
    };
-   return render(fill(z.definition),c,r)
+   return render(fill(z.definition),c,r,mods)
   }
   if(w==='holugi'||w==='hohu'){
    const d=local(c),x=C||lit(fresh());
-   d.env.set(A.w,render(x,c));return close(d,render(B,d,r))
+   d.env.set(A.w,render(x,c));return close(d,render(B,d,r,mods))
   }
   if(w==='逐个')return apply(A,c,{...B,t:'p',a:[...B.a,C]});
   if(w==='话题')return apply(A,c,B);
-  if(w==='luhu')return render({...A,t:'p',a:[...A.a,C,B]},c,r);
+  if(w==='luhu')return render({...A,t:'p',a:[...A.a,C,B]},c,r,mods);
   if(w==='共用'){
    return join(a.slice(2).map(y=>apply(A,c,B,y)))
   }
@@ -2020,26 +2101,21 @@ function render(z,c,r){
   if(w==='luwi')return apply(A,c,B,B);
   if(w==='lufolu'){const x=lit(fresh());return '∃'+x.value+'.'+isolated(c,d=>join([apply(A,d,C,x),apply(B,d,x,D)]))}
   if(w==='helidu'||w==='ludupi'){
-   const same=w==='ludupi'?fresh('r'):null;
-   function side(p,q,n,flip){
+   function side(same,p,q,n,flip){
     const x=lit(fresh()),y=lit(fresh());
     const rel=render({...C,t:'p',a:C.a.concat(flip?[y,x]:[x,y])},c,same);
     return '|{'+x.value+' | '+join([apply(p,c,x),'∃'+y.value+'.'+join([apply(q,c,y),rel])])+'}| = '+sub(n)
    }
-   return (same?'∃'+same+'.':'')+join([side(A,D,B,false),side(D,A,E,true)])
+   const countBoth=same=>join([side(same,A,D,B,false),side(same,D,A,E,true)]);
+   return w==='ludupi'?instance(countBoth):countBoth(null)
   }
   if(w==='piho')return render(A,c,sub(B));
-  if(['gipili','pisalu','dasefo','libose'].includes(w)){
-   const event=r||fresh('r'),u=lit(event),p=render(A,c,event);
-   const role=w==='gipili'?apply(B,c,u):w==='pisalu'?apply(B,c,u,C):call(w,[event,sub(B)]);
-   return (r?'':'∃'+event+'.')+join([p,role])
-  }
-  if(w==='tebegi')return render(node('pisalu','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r);
-  if(report.has(w)){
-   const e=r||fresh('r'),participants=a.slice(0,-1).map(sub);
+  if(w==='tebegi')return render(node('pisalu','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r,mods);
+  if(report.has(w))return instance(e=>{
+   const participants=a.slice(0,-1).map(sub);
    const ctx={...local(c),talk:[...c.talk,{who:participants[0],to:participants[1]||'lapiyu('+e+')',e}],time:'lapise('+e+')'};
-   return (r?'':'∃'+e+'.')+call(w,[e,...participants,close(ctx,render(a[a.length-1],ctx))])
-  }
+   return call(w,[e,...participants,close(ctx,render(a[a.length-1],ctx))])
+  });
   const speech=c.talk[c.talk.length-1];
   if(['howi','hoyu','hose','hositi','hosapi','hotabo','hosupo','hotopo','hokepo'].includes(w)&&!speech)fail(w+' 要在转述内容中使用');
   if(w==='hotabo')return render(A,{...c,talk:c.talk.slice(0,-1)});
@@ -2080,15 +2156,12 @@ function render(z,c,r){
    const turn=latest(turns,x=>w==='sutila'||x.mode===({subala:'问',sufela:'述',subapi:'请'})[w]);
    if(!turn)fail(w+' 没有可取的话轮');return '话轮'+turn.i
   }
-  if(t==='p'&&z.plain){
-   const e=r||fresh('r');
-   return (r?'':'∃'+e+'.')+call(w,[e,...val()])
-  }
+  if(t==='p'&&z.plain)return instance(e=>call(w,[e,...val()]));
   if(r&&t==='p')fail(w+' 没有可提取的单一实例');
   return call(w,val())
  }
 function select(z,c){
-  while(z.t==='p'&&z.a.length===1&&z.a[0].t==='p')z=z.a[0];
+  while(z.t==='p'&&(modifierWords.has(z.w)||z.a.length===1&&z.a[0].t==='p'))z=z.a[0];
   if(!z.plain||z.t!=='p')return;
   const a=z.a.filter(x=>!people.has(x.w)),b=a.filter(x=>x.focus||x.w==='lataho');
   if(b.length!==1&&a.length!==1)return;
@@ -2128,14 +2201,20 @@ function select(z,c){
    if(to&&(to.w===answer||to.mode===answer||answer==='bafe'&&to.mode==='述'))turn.reply=to.i;
    else alerts.push('第 '+turn.i+' 轮缺少匹配的前文，回应暂不落实')
   }
-  turns.push(turn);steps.push({tree:R.tree(item),type:z.t,formula:f,head:z.w,reply:turn.reply})
+  const folds=[];
+  function collect(term){
+   for(const child of term.a)collect(child);
+   if(term.fold)folds.push({...term.fold,word:term.w})
+  }
+  collect(z);
+  turns.push(turn);steps.push({tree:R.tree(item),type:z.t,formula:f,head:z.w,reply:turn.reply,folds})
  }
  const dialogue=steps.some(x=>x.type==='a');
  const labels={};
  for(const [key,value] of root.env)if(!key.startsWith('·'))labels[key]=value;
  return {steps,turns,log,alerts,formula:close(root,root.lines.length===1?root.lines[0]:join(root.lines,dialogue?'；':'∧')),labels}
 }
-return {analyze,slots,compile,symbols,constants};
+return {analyze,slots,compile,symbols,constants,foldSignature};
 })();
 if(typeof module!=='undefined')module.exports=Logic;
 
@@ -2189,6 +2268,7 @@ const Patterns={
  pukeko:["unless","posase pukeko wolo"],
  soko:["counter","posase soko wolo"],
  giluhe:["intersect","wi na ye giluhe lehiye"],
+ gime:["sameObject","wi tupo na tuhe gime lataga yu"],
  gidahe:["allProperties","dogeka gidahe pupote fepo ni geyo"],
  gidaso:["anyProperty","togi na dogeka gidaso woka ye"],
  ludahe:["allRelations","wi na pogu ludahe dohe mepi ni yu"],
@@ -2205,6 +2285,7 @@ const Patterns={
  heluhe:["relAnd","wi na gupo heluhe mamelu ni yu"],
  lufolu:["relThen","wi na gupo lufolu mamelu ni yu"],
  luwi:["self","wi na mamelu luwi"],
+ pime:["sameEvent","wi papi togi ni pime pidoya paya dowafi towa"],
  gipili:["modify","na wi hegapi ni gipili logase"],
  pisalu:["relate","na wi bebe ni pisalu dowafi towa"],
  piho:["expose","na wolo piho ni doti tosupo"],
@@ -2570,12 +2651,23 @@ const Personal=(()=>{
   const tree=script?definition(script,type):null;
   return {word,type,meaning,hint,roles,script,definition:tree,topic:'个人词条',special:false,personal:true}
  }
- function decode(json){
+ function decode(json,onRename){
   let rows;
   try{rows=JSON.parse(json)}catch(e){fail('请使用个人词典导出的 JSON 文件')}
   if(!Array.isArray(rows)||rows.length>2000)fail('请使用最多 2000 条的个人词条数组');
-  const seen=new Set();
+  // 新增内置词时，旧个人词典里可能已经有同形词。仅在读取旧存档时分配空闲词形。
+  const spelling=row=>row&&typeof row.word==='string'?row.word.trim().toLowerCase():'';
+  const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Set();
   return rows.map(row=>{
+   const word=spelling(row);
+   if(onRename&&(word==='gime'||word==='pime')){
+    if(renamed.has(word))fail('词条重复 · '+word);
+    const units=Object.keys(dict.Parts);
+    const suffix=units.concat(...units.map(a=>units.map(b=>a+b))).find(s=>!core.has(word+s)&&!taken.has(word+s));
+    const hint=typeof row.hint==='string'?row.hint.trim():row.hint;
+    row={...row,word:word+suffix,hint:hint?hint+suffix.match(/../g).map(u=>dict.Parts[u][0]).join(''):hint};
+    renamed.add(word);onRename(word,row.word)
+   }
    const item=check(row);
    if(seen.has(item.word))fail('词条重复 · '+item.word);
    seen.add(item.word);return item
@@ -2645,6 +2737,7 @@ const MathView=(()=>{
     else if(w==='pafisa')text='√('+x+')';
     else if(w==='lusu'||w==='luke')text=(w==='lusu'?'π₁':'π₂')+x;
     else if(w==='dahe'||w==='pagu')text=x+' mod 2 = '+(w==='dahe'?'0':'1');
+    else if(w==='gime'&&z.fold&&!z.fold.pairs&&z.t==='p')text=str.slice(0,-1).map(p=>p+'('+str[str.length-1]+')').join(' ∧ ');
     else if(w==='giluhe'&&b)text=x+'('+b+') ∧ '+y+'('+b+')';
     else if(w==='luhu'&&b&&L.symbols[a[0].w])text=b+' '+L.symbols[a[0].w]+' '+y;
     else if(w==='gikihe')text='{x | '+x+'(x)}';
@@ -2690,7 +2783,7 @@ function readerUI({id,html,esc,args,ready}){
    return '<div><code>'+word+'</code><span>'+role+(t.stress?' · '+esc(t.stress):' · 原样串')+'</span></div>'
   }
   if(!x)return '<div><code>'+word+'</code><span>'+esc(structural[t.w])+'</span></div>';
-  return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(x.type)+'</small></span></div>'
+  return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(Logic.foldSignature(x.primitive||t.w)?'双模式':x.type)+'</small></span></div>'
  };
  function render(){
   const s=input.value,stream=[];
@@ -2706,6 +2799,13 @@ function readerUI({id,html,esc,args,ready}){
   if(id('logicPlugin').checked){
    try{
     r=Logic.analyze(s,{fragment,alternate});
+    r.steps.forEach((step,i)=>{
+     for(const f of step.folds){
+      const subject=f.word==='gime'?'同一对象 x':'同一实例 r';
+      const caption=(r.steps.length>1?'第 '+(i+1)+' 句　':'')+subject+(f.pairs?' · 关系 → 值':' · 性质');
+      out+='<div class="fold"><b>'+esc(f.name)+'</b><small>'+caption+'</small><div>'+f.items.map(item=>'<code>'+item.map(esc).join(' → ')+'</code>').join('')+'</div></div>'
+     }
+    });
     out+='<div class="formula"><small>逻辑式</small>'+esc(r.formula)+'</div>';
     for(const alert of r.alerts)out+='<p class="err">'+esc(alert)+'</p>'
    }catch(err){out+='<div class="err">逻辑解析 · '+esc(err.message)+'</div>'}
@@ -2816,16 +2916,18 @@ const entryLink=w=>'<a href="lex.html?word='+w+'#w-'+w+'">'+w+'</a>';
 const args=new URLSearchParams(location.search);
 const message=s=>id('notice').textContent=s;
 let mine=[],source=null,locked=false;
+const renamed=[];
 try{
  source=localStorage.getItem(Personal.key);
- if(source)mine=Personal.decode(source);
- Personal.install(mine)
+ if(source)mine=Personal.decode(source,(old,next)=>renamed.push(old+' → '+next));
+ Personal.install(mine);
+ if(renamed.length)message('与新增内置词重名，已临时改用 '+renamed.join('、')+'。原存档未改写，下次保存个人词典时生效。')
 }catch(e){locked=true;message('无法读取个人词典，内置功能仍可用。'+e.message)}
 function ready(){
  id('fallback').hidden=true;id('interactive').hidden=false
 }
 if(tool==='read'){
- if(mine.length)message('已载入 '+mine.length+' 个个人词条');
+ if(mine.length&&!renamed.length)message('已载入 '+mine.length+' 个个人词条');
  readerUI({id,html,esc,args,ready});return
 }
 const forms=w=>w.match(/../g);
@@ -2833,7 +2935,7 @@ let all=[...Words.values()];
 const cats=id('category'),q=id('q');
 for(const t of new Set(all.map(x=>x.topic)))cats.add(new Option(t,t));
 cats.add(new Option('个人词条','个人词条'));
-const hit=x=>'<button class="hit" data-word="'+x.word+'"><b>'+x.word+'</b><span>'+esc(x.meaning)+'</span><small>'+esc(x.type)+'</small></button>';
+const hit=x=>'<button class="hit" data-word="'+x.word+'"><b>'+x.word+'</b><span>'+esc(x.meaning)+'</span><small>'+esc(Logic.foldSignature(x.primitive||x.word)?'双模式':x.type)+'</small></button>';
 let list=[],limit=60,cv='';
 function matches(){
  html('matches',list.slice(0,limit).map(hit).join('')+(list.length>limit?'<button id="more">再显示 60 条</button>':''));
@@ -2845,14 +2947,17 @@ function select(w,focus=false){
  if(!x){html('entry','<h2>未找到</h2><p>试试输入一拍，或清空主题筛选。</p>');return}
  document.querySelectorAll('#matches .hit').forEach(b=>b.classList.toggle('active',b.dataset.word===w));
  if(x.stem){html('entry','<small>规则派生</small><h2>'+x.stem+'<span style="color:#a34724">n</span>'+x.end+'</h2><p>'+esc(x.meaning)+'</p><p>词干 '+entryLink(x.stem)+'　后缀 '+entryLink(x.end)+'</p><p>'+(x.type==='Q'?'引入后用 '+entryLink(x.stem+'nhoti')+' 接续。':'整个词形作一个独立标签，使用前需要绑定。')+'</p>');if(focus&&innerWidth<941)id('entry').scrollIntoView();return}
- const op=x.primitive||w,sign=Logic.symbols[op]||Logic.constants[op]||'';
+ const op=x.primitive||w,modes=Logic.foldSignature(op),sign=Logic.symbols[op]||Logic.constants[op]||'';
  const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(Array.from(x.hint)[i])+'」</small></a>').join('');
  const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
+ const related={gime:'pime',pime:'gime',gidahe:'gime',giluhe:'gime',giluli:'gime',gipili:'pime',pisalu:'pime'}[op];
  const ex=examples[w];
- html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
- '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
+ html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(modes?'双模式':x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
+ '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(modes||Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
+ (modes?'<p>V 可填实体、性质或量词。第一项决定整组的读法，切换时另起一组。<a href="learn.html#s9">第九课 →</a></p>':'')+
  (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
  (x.special?'<p><a href="special.html#op-'+op+'">特殊实词详解 · @'+Patterns[op][0]+'</a></p>':'')+
+ (related?'<p>参看 '+entryLink(related)+'　'+esc(Words.get(related).meaning)+'</p>':'')+
  (ex||'')+(aff.length?'<details><summary>可用派生</summary><div class="row">'+aff.join('')+'</div></details>':'')+
  '<p><a href="logic.html#s1">读懂类型 →</a></p>'+(x.personal?actions(x):''));
  if(focus&&matchMedia('(max-width:940px)').matches)id('entry').scrollIntoView()
@@ -2868,7 +2973,7 @@ function search(word=''){
 q.oninput=()=>{cv='';search()};cats.onchange=()=>search();
 id('reset').onclick=()=>{cv=cats.value=q.value='';search('wi')};
 id('save').onclick=()=>{
- const rows=[['词','释义','类型','主题','部件','联想','参数或说明'],...list.map(x=>[x.word,x.meaning,x.type,x.topic,x.stem||forms(x.word).map(f=>Parts[f][0]).join(''),x.hint,x.roles])];
+ const rows=[['词','释义','类型','主题','部件','联想','参数或说明'],...list.map(x=>[x.word,x.meaning,Logic.foldSignature(x.primitive||x.word)||x.type,x.topic,x.stem||forms(x.word).map(f=>Parts[f][0]).join(''),x.hint,x.roles])];
 const cell=x=>String(x||'').replace(/^\s*[=+@-]/,"'$&");
  download('Mneme.tsv','\ufeff'+rows.map(row=>row.map(cell).join('\t')).join('\n'),'text/tab-separated-values')
 };
@@ -2928,6 +3033,8 @@ pattern.onchange=()=>{
 };
 id('script').oninput=()=>preset(Personal.commands.get(id('script').value.trim()));
 function signature(){
+ const modes=Logic.foldSignature(pattern.value);
+ if(modes){id('signature').textContent=modes+'　V 为 e、N 或 Q';return}
  const sig=Logic.slots(id('type').value),out=sig.pop();
  id('signature').textContent=(sig.map((t,i)=>'$'+(i+1)+' '+t).join('，')||'无参数')+'　→　'+({p:'命题',e:'实体',a:'交际行为'}[out]||out)
 }

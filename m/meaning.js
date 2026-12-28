@@ -22,6 +22,48 @@ function atom(w){
  if(e.end==='kiho')return node('kiho','Q',[atom(e.stem),atom(e.stem+'nhoti')]);
  return node(w,e.type,[],{definition:e.definition,tag,target:R.targets.has(w)?1:-1,plain:!e.special})
 }
+// 两种修饰共用严格的分组规则。关系的值留在本对中，不能在外层统一提升。
+const modifierWords=set('pime gipili pisalu dasefo libose');
+const folding=w=>w==='gime'||w==='pime';
+function foldSignature(w){
+ if(!folding(w))return '';
+ const t=w==='gime'?'N':'p';
+ return t+' + N … → '+t+'　或　'+t+' + (R V) … → '+t
+}
+function compileFold(w,head,raw,log){
+ const baseType=w==='gime'?'N':'p',first=head.a.length?0:1;
+ const arg=(v,t)=>v.ready||compile(v,log,t);
+ const base=head.a[0]||arg(raw.args[0],baseType);
+ if(base.t!==baseType)fail(w+' 左项需要 '+baseType+'，实际为 '+base.t,raw.at);
+ const rest=raw.args.slice(first),name=raw.head.w||w;
+ if(rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
+ const initial=arg(rest[0],'N'),pairs=initial.t==='R';
+ if(!pairs&&initial.t!=='N')fail(name+' 先写性质 N 或关系 R，关系在值之前',rest[0].at);
+ const args=[base],items=[];
+ for(let i=0;i<rest.length;i+=pairs?2:1){
+  const part=rest[i],x=i?arg(part,pairs?'R':'N'):initial;
+  if(x.t!==initial.t)fail(name+' 不能混排性质和关系，换模式请另起一组 ni '+name,part.at);
+  args.push(x);
+  const item=[R.tree(part)];
+  if(pairs){
+   const next=rest[i+1];
+   if(!next)fail(name+' 第 '+(i/2+1)+' 对缺少值，请在关系后补 e、N 或 Q',part.at);
+   let v=arg(next,'e');
+   if(!['e','N','Q'].includes(v.t))fail(name+' 第 '+(i/2+1)+' 对需要值 e、N 或 Q，实际为 '+v.t,next.at);
+   if(v.t==='N'){
+    v=node('doti','Q',[v.w==='话题'?v.a[0]:v]);
+    log.push(name+' 第 '+(i/2+1)+' 对的性质值在本对内补 doti')
+   }
+   if(v.t==='Q'&&x.target===1){
+    v=node('dula','e',[v]);log.push(name+' 的目标量词留在描述内')
+   }
+   args.push(v);item.push(R.tree(next))
+  }
+  items.push(item)
+ }
+ log.push(name+'　'+(w==='gime'?'共用对象 x':'共用实例 r')+'　'+items.map(item=>item.join(' → ')).join('　·　')+'　结果 '+baseType);
+ return node(w,baseType,args,{fold:{name,pairs,items},at:raw.head.at||raw.at})
+}
 function compile(raw,log,want='p'){
  if(raw.w){
   if(raw.kind==='a')return node('借['+JSON.stringify(raw.v)+']',want,[],{loan:true,plain:true});
@@ -32,6 +74,7 @@ function compile(raw,log,want='p'){
  const h=compile(H,log,Array(A.length).fill('e').concat(want).join('>')),w=h.w;
  let sig=slots(h.t),inputs=A.slice(),result,extra={},n=inputs.length;
  const bare=h.a.length===0;
+ if(folding(w)&&!h.fold&&h.a.length<2&&n+h.a.length>=2)return compileFold(w,h,raw,log);
  if(bare&&digits.includes(w)){
   if(n>2)fail('数词作中心时接性质和可选的主述性质',raw.at);
   sig=['N','N','p'];extra.number=h;
@@ -77,7 +120,7 @@ function compile(raw,log,want='p'){
    const focus=x.w==='话题',z=focus?x.a[0]:x;
    let q=z.t==='N'?node('doti','Q',[z]):z;
    if(focus)q.focus=true;
-   if(h.target===i||w==='heho'&&i>0&&args[i-1].target===1){
+   if(h.target===i||(w==='pisalu'&&i===2&&args[1].target===1)||w==='heho'&&i>0&&args[i-1].target===1){
     q=node('dula','e',[q]);log.push(w+' 的目标保留为描述，不引入实际对象')
    }else log.push(w+' 第 '+(i+1)+' 项'+(z.t==='N'?'补 doti 后':'')+'提升量词');
    args[i]=q;
@@ -111,7 +154,10 @@ function analyze(text,{fragment=false,alternate=false}={}){
   return 'λ'+vars.map(x=>x.value).join(',')+'.'+isolated(c,d=>apply(z,d,...vars))
  }
  function quantify(q,c,body){
-  const w=q.w,[p,b]=q.a,x=lit(fresh()),v=x.value;
+  const w=q.w,[p,b]=q.a;
+  // 只填左项的实例修饰词是 Q。把后文性质直接施于该实例，保留主句量词的作用域。
+  if(w==='pime'||w==='gipili')return apply(q,c,node('','N',[],{continuation:body}));
+  const x=lit(fresh()),v=x.value;
   if(q.value)return call(q.value,['λ'+v+'.'+isolated(c,d=>body(x,d))]);
   if(w==='doti'&&!q.keep&&q.pass){
    const restrict=isolated(c,d=>apply(p,d,x));c.vars.push(v);return join([restrict,body(x,c)])
@@ -140,21 +186,50 @@ function analyze(text,{fragment=false,alternate=false}={}){
   if(w==='tapa')return card+' > |{'+v+' | '+close(d,join([left,'¬('+right+')']))+'}|';
   return 'gida('+v+' | '+close(d,left)+' ; '+right+')'
  }
-function render(z,c,r){
+ // 在核心谓述的量词之内只创建一次 r。由内到外施加修饰，piho 则传入确定的 r。
+ function conditions(z,c,subject){
+  const result=[],pairs=z.fold?z.fold.pairs:z.w==='pisalu';
+  const end=z.w==='gime'?z.a.length-1:z.a.length;
+  for(let i=1;i<end;i+=pairs?2:1){
+   const prop=z.a[i];
+   if(z.w==='dasefo'||z.w==='libose'){
+    result.push(call(z.w,[subject.value,isolated(c,d=>render(prop,d))]))
+   }else result.push(pairs?apply(prop,c,subject,z.a[i+1]):apply(prop,c,subject))
+  }
+  return result
+ }
+ function render(z,c,r,mods=[]){
   if(--budget<0)fail('展开过长，请把推导分成几个小组');
   const {w,a,t}=z,[A,B,C,D,E]=a;
-  if(z.value!==undefined)return call(z.value,a.map(x=>render(x,c)));
+  function instance(body){
+   const event=r||fresh('r'),parts=[body(event)];
+   for(const mod of mods)for(const condition of conditions(mod,c,lit(event)))parts.push(condition);
+   return (r?'':'∃'+event+'.')+(parts.length===1?parts[0]:join(parts))
+  }
+  if(z.continuation)return z.continuation(A,c);
+  if(z.value!==undefined){
+   if(t==='p'&&(r||mods.length))return instance(e=>call(z.value,[e,...a.map(x=>render(x,c))]));
+   return call(z.value,a.map(x=>render(x,c)))
+  }
   if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
   if(z.tag)return label(c,w);
   if(w==='suho'){if(!c.prev)fail('上句缺少唯一可接续对象，请用明确标签');return c.prev.key?label(c,c.prev.key):c.prev.v}
+  if(t==='Q'&&(w==='pime'||w==='gipili'))return lambda(z,c);
   if(t==='Q')return 'λP.'+isolated(c,d=>quantify(z,d,x=>'P('+x.value+')'));
   if(!['p','a','e'].includes(t))return lambda(z,c);
   if(w==='kiho'&&!(B&&B.w))return call('kiho',a.map(x=>render(x,c)));
   const sub=x=>isolated(c,d=>render(x,d)),val=()=>a.map(sub);
+  if(t==='p'&&modifierWords.has(w))return render(A,c,r,[z,...mods]);
+  if(t==='p'&&(r||mods.length)&&!z.plain&&!report.has(w)&&!['luhu','holugi','tebegi','ludupi'].includes(w))
+   fail(w+' 没有可提取的单一实例。先修饰具体谓述，再加否定或连接词',mods.length?mods[0].at:undefined);
   // 只提升实体槽。先定外层辖域，再展开调序、抽象或关系操作。
   if(t==='p'&&w!=='heho'&&!quant.has(w)){
-   const i=a.findIndex((x,k)=>x.t==='Q'&&!(w==='giluli'&&k===2));
-   if(i>=0)return quantify(a[i],c,(x,d)=>render({...z,a:a.map((v,k)=>k===i?x:v)},d,r))
+   const i=a.findIndex((x,k)=>x.t==='Q'&&!(w==='giluli'&&k===2)&&!(w==='gime'&&k<a.length-1));
+   if(i>=0)return quantify(a[i],c,(x,d)=>render({...z,a:a.map((v,k)=>k===i?x:v)},d,r,mods))
+  }
+  if(w==='gime'){
+   const subject=a[a.length-1];
+   return join([apply(A,c,subject),...conditions(z,c,subject)])
   }
   // 先提升外层量词，再把已绑定的项代入经类型检查的个人词义。
   if(z.definition){
@@ -163,15 +238,15 @@ function render(z,c,r){
     const base=atom(x.word),args=x.children.map(fill);
     return {...base,a:args,t:slots(base.t).pop(),ops:cmp.has(x.word)?[x.word]:undefined}
    };
-   return render(fill(z.definition),c,r)
+   return render(fill(z.definition),c,r,mods)
   }
   if(w==='holugi'||w==='hohu'){
    const d=local(c),x=C||lit(fresh());
-   d.env.set(A.w,render(x,c));return close(d,render(B,d,r))
+   d.env.set(A.w,render(x,c));return close(d,render(B,d,r,mods))
   }
   if(w==='逐个')return apply(A,c,{...B,t:'p',a:[...B.a,C]});
   if(w==='话题')return apply(A,c,B);
-  if(w==='luhu')return render({...A,t:'p',a:[...A.a,C,B]},c,r);
+  if(w==='luhu')return render({...A,t:'p',a:[...A.a,C,B]},c,r,mods);
   if(w==='共用'){
    return join(a.slice(2).map(y=>apply(A,c,B,y)))
   }
@@ -207,26 +282,21 @@ function render(z,c,r){
   if(w==='luwi')return apply(A,c,B,B);
   if(w==='lufolu'){const x=lit(fresh());return '∃'+x.value+'.'+isolated(c,d=>join([apply(A,d,C,x),apply(B,d,x,D)]))}
   if(w==='helidu'||w==='ludupi'){
-   const same=w==='ludupi'?fresh('r'):null;
-   function side(p,q,n,flip){
+   function side(same,p,q,n,flip){
     const x=lit(fresh()),y=lit(fresh());
     const rel=render({...C,t:'p',a:C.a.concat(flip?[y,x]:[x,y])},c,same);
     return '|{'+x.value+' | '+join([apply(p,c,x),'∃'+y.value+'.'+join([apply(q,c,y),rel])])+'}| = '+sub(n)
    }
-   return (same?'∃'+same+'.':'')+join([side(A,D,B,false),side(D,A,E,true)])
+   const countBoth=same=>join([side(same,A,D,B,false),side(same,D,A,E,true)]);
+   return w==='ludupi'?instance(countBoth):countBoth(null)
   }
   if(w==='piho')return render(A,c,sub(B));
-  if(['gipili','pisalu','dasefo','libose'].includes(w)){
-   const event=r||fresh('r'),u=lit(event),p=render(A,c,event);
-   const role=w==='gipili'?apply(B,c,u):w==='pisalu'?apply(B,c,u,C):call(w,[event,sub(B)]);
-   return (r?'':'∃'+event+'.')+join([p,role])
-  }
-  if(w==='tebegi')return render(node('pisalu','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r);
-  if(report.has(w)){
-   const e=r||fresh('r'),participants=a.slice(0,-1).map(sub);
+  if(w==='tebegi')return render(node('pisalu','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r,mods);
+  if(report.has(w))return instance(e=>{
+   const participants=a.slice(0,-1).map(sub);
    const ctx={...local(c),talk:[...c.talk,{who:participants[0],to:participants[1]||'lapiyu('+e+')',e}],time:'lapise('+e+')'};
-   return (r?'':'∃'+e+'.')+call(w,[e,...participants,close(ctx,render(a[a.length-1],ctx))])
-  }
+   return call(w,[e,...participants,close(ctx,render(a[a.length-1],ctx))])
+  });
   const speech=c.talk[c.talk.length-1];
   if(['howi','hoyu','hose','hositi','hosapi','hotabo','hosupo','hotopo','hokepo'].includes(w)&&!speech)fail(w+' 要在转述内容中使用');
   if(w==='hotabo')return render(A,{...c,talk:c.talk.slice(0,-1)});
@@ -267,15 +337,12 @@ function render(z,c,r){
    const turn=latest(turns,x=>w==='sutila'||x.mode===({subala:'问',sufela:'述',subapi:'请'})[w]);
    if(!turn)fail(w+' 没有可取的话轮');return '话轮'+turn.i
   }
-  if(t==='p'&&z.plain){
-   const e=r||fresh('r');
-   return (r?'':'∃'+e+'.')+call(w,[e,...val()])
-  }
+  if(t==='p'&&z.plain)return instance(e=>call(w,[e,...val()]));
   if(r&&t==='p')fail(w+' 没有可提取的单一实例');
   return call(w,val())
  }
 function select(z,c){
-  while(z.t==='p'&&z.a.length===1&&z.a[0].t==='p')z=z.a[0];
+  while(z.t==='p'&&(modifierWords.has(z.w)||z.a.length===1&&z.a[0].t==='p'))z=z.a[0];
   if(!z.plain||z.t!=='p')return;
   const a=z.a.filter(x=>!people.has(x.w)),b=a.filter(x=>x.focus||x.w==='lataho');
   if(b.length!==1&&a.length!==1)return;
@@ -315,13 +382,19 @@ function select(z,c){
    if(to&&(to.w===answer||to.mode===answer||answer==='bafe'&&to.mode==='述'))turn.reply=to.i;
    else alerts.push('第 '+turn.i+' 轮缺少匹配的前文，回应暂不落实')
   }
-  turns.push(turn);steps.push({tree:R.tree(item),type:z.t,formula:f,head:z.w,reply:turn.reply})
+  const folds=[];
+  function collect(term){
+   for(const child of term.a)collect(child);
+   if(term.fold)folds.push({...term.fold,word:term.w})
+  }
+  collect(z);
+  turns.push(turn);steps.push({tree:R.tree(item),type:z.t,formula:f,head:z.w,reply:turn.reply,folds})
  }
  const dialogue=steps.some(x=>x.type==='a');
  const labels={};
  for(const [key,value] of root.env)if(!key.startsWith('·'))labels[key]=value;
  return {steps,turns,log,alerts,formula:close(root,root.lines.length===1?root.lines[0]:join(root.lines,dialogue?'；':'∧')),labels}
 }
-return {analyze,slots,compile,symbols,constants};
+return {analyze,slots,compile,symbols,constants,foldSignature};
 })();
 if(typeof module!=='undefined')module.exports=Logic;

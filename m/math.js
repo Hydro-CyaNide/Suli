@@ -50,6 +50,7 @@ const MathView=(()=>{
     else if(w==='pafisa')text='√('+x+')';
     else if(w==='lusu'||w==='luke')text=(w==='lusu'?'π₁':'π₂')+x;
     else if(w==='dahe'||w==='pagu')text=x+' mod 2 = '+(w==='dahe'?'0':'1');
+    else if(w==='gime'&&z.fold&&!z.fold.pairs&&z.t==='p')text=str.slice(0,-1).map(p=>p+'('+str[str.length-1]+')').join(' ∧ ');
     else if(w==='giluhe'&&b)text=x+'('+b+') ∧ '+y+'('+b+')';
     else if(w==='luhu'&&b&&L.symbols[a[0].w])text=b+' '+L.symbols[a[0].w]+' '+y;
     else if(w==='gikihe')text='{x | '+x+'(x)}';

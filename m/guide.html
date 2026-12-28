@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语义脚本指南 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=4"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语义脚本指南 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=5"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
@@ -57,15 +57,18 @@
 <p>在「词义范式」下拉栏按类别选词，或在《特殊实词详解》里点「套用范式」。系统填好释义、类型和以 @ 开头的指令。换成一个未登记的词形，按需修改联想字、释义和位置说明，再点「检查脚本」。系统将新词放进相应例句，连同必要的上下文一起解析。</p>
 <div class="wide"><table>
 <tr><th>范式</th><th>类型与用法</th></tr>
+<tr><td>@sameObject</td><td>N&gt;N&gt;N。沿用 gime 的两种修饰模式，结果为性质</td></tr>
+<tr><td>@sameEvent</td><td>p&gt;N&gt;p。沿用 pime 的两种修饰模式，结果为命题</td></tr>
 <tr><td>@all</td><td>N&gt;Q。沿用 dagi 的全称量化规则</td></tr>
 <tr><td>@var</td><td>e。以新词形创建独立的可绑定标签</td></tr>
 <tr><td>@not</td><td>p&gt;p。整体否定，也能逐个否定性质</td></tr>
 <tr><td>@add</td><td>e&gt;e&gt;e。两个或多个数相加</td></tr>
 <tr><td>@askWhether</td><td>p&gt;a。提出是非问，允许后续应答</td></tr>
 </table></div>
-<p>每条 @ 指令单独占满脚本栏，大小写有别。它继承完整的填参、作用域与话轮规则，改中文释义不会改运算。六个内置标签共用 @var，各以自己的词形绑定。范式词不能再接 -n-。要改用普通表达式，先选「普通词或组合脚本」。</p>
+<p>@sameObject 和 @sameEvent 的类型栏列出只加一个性质时的基本签名。套用后同样支持连续性质和成对关系。每条 @ 指令单独占满脚本栏，大小写有别。它继承完整的填参、作用域与话轮规则，改中文释义不会改运算。六个内置标签共用 @var，各以自己的词形绑定。范式词不能再接 -n-。要改用普通表达式，先选「普通词或组合脚本」。</p>
 <h2 id="s6">保存与迁移</h2>
 <p>词条保存在当前浏览器的本站数据中，词典和解析器共用。已打开的页面重新载入后可读到更新。清除网站数据或结束隐私浏览可能丢失词条，本地文件的存储也可能相互隔离。</p>
+<p>若旧存档中已有 gime 或 pime，页面会提示临时加了哪几拍来避开重名。下次保存时才写入新词形。此前写好的句子里，原来的词形将按内置词解释，引用个人词的地方需换用新词形。</p>
 <p>用「导出个人词典」保存 JSON 备份，在另一台设备上点「导入」选取文件。导入会逐条检查，同名且内容相同的会跳过，冲突或错误会取消整批导入。TSV 用于阅读和制表。</p><br><a class="go" href="lex.html">回到词典 →</a></article></div>
 </main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
 </body></html>
