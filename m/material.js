@@ -75,13 +75,16 @@ lahu 接说者和命题。howi 回到最近一层被转述的说者，hoyu 指�
 把 gi 想成对象，pi 想成一次动作，me 表示“同一个”。gime 在说哪一个对象。这里先说猫，再加黑、漂亮，三个性质共用一个对象。
 >wi tupo na tuhe gime lataga yu dowafi towa | 我读一本关于你、放在这里的书。
 也可以两两一组。lataga yu 是“关于你”，dowafi towa 是“位于这里”。先说关系，再说它连接的对象。两组都在说这本书。
->wi papi togi ni pime mapi tosupo | 我昨天有意切了这个。
->wi papi togi ni pime pidoya paya dowafi towa | 我用一把刀在这里切这个。
-pime 在说哪一次动作。ni 先把 wi papi togi 收成一个谓述。第一句逐项加上“有意、在昨天”。第二句里 pidoya 表示使用的工具，paya 表示刀。刀和地点都属于同一次切割。
-看第一个修饰项。若是性质，就逐个读性质。若是关系，就始终按“关系、值”读。值本身是性质时，在这个位置读成“某个这样的对象”。切换模式前用 ni 收起前一组，再接相同的修饰词。
->wi papi togi ni pime mapi ni pime pidoya paya dowafi towa | 我有意用一把刀在这里切这个。两次 pime 说的仍是同一次切割。
->wi papi togi ni pime mapi ni pufe | 我没有故意切这个。先说明什么叫故意切，再否定整件事。
-?怎样说“我在这里用那个东西打开这个”？打开是 dosa，那个东西是 pegi。|wi dosa togi ni pime pidoya pegi dowafi towa|把“工具、那个东西”和“地点、这里”各读成一对。只有一个打开实例。
+>wi delofi ni pime lomeya sigisi | 我拿一块石头当椅子坐。
+lomeya 是“椅子”，sigisi 是“石头”。两个词都是性质。放在 pime 后面，前一个说充当什么，后一个说由什么来充当。石头只在这次坐的时候充当椅子，平时仍可以是块石头。
+>wi papi togi ni pime ya paya wa towa | 我在这里用一把刀切这个。
+ni 收起 wi papi togi。pime 后面每两项读成一对。ya 是工具，paya 是刀，合起来说“一把刀充当工具”。wa 是地方，towa 是这里，合起来说“这里是地点”。两对都属于同一次切割。
+>wi papi togi ni pime paya ya | 我拿一件工具当刀切这个。顺序调换后，只断言它是工具，在这次切割中当刀用。
+>wi papi togi ni pigi mapi tosupo | 我昨天有意切了这个。
+如果只想说这次切割是有意的、发生在昨天，改用 pigi。它后面的每个性质都直接描述这次动作。用 ni 收好一组，再接 pime，就能给同一次动作补角色。
+>wi papi togi ni pigi mapi ni pime ya paya wa towa | 我有意用一把刀在这里切这个。
+>wi papi togi ni pigi mapi ni pufe | 我没有故意切这个。先说明什么叫故意切，再否定整件事。
+?怎样说“我在这里用那个东西打开这个”？打开是 dosa，那个东西是 pegi。|wi dosa togi ni pime ya pegi wa towa|ya pegi 说明工具是那个东西，wa towa 说明地点是这里。只有一个打开实例。
 ##速记
 |读到|先做什么
 |两项以上的组|找第二项，再从左到右填位置
@@ -93,7 +96,10 @@ pime 在说哪一次动作。ni 先把 wi papi togi 收成一个谓述。第一�
 |句尾接 ni 和算子|把算子作用到前面的整组
 |nane 和 neni|开始和结束一段，收回本段新标签
 |a、o、e 加音译词体|前缀轻读，词体第一拍重读
-|gime / pime|同一对象 / 同一实例。首项为性质则逐项读，为关系则按关系和值配对
+|gime|给同一对象连续加性质，或成对加关系和值
+|pigi|给同一次动作逐项加性质
+|pime|给同一次动作逐对加角色和值。任意性质都可充当角色
+|pilu|显式把角色性质变成关系，供已知实例使用
 |需要接续对象|上句唯一候选用 suho，跨多句用标签
 |转述中的人称|wi、yu 看当前话轮，howi、hoyu 看最近一次转述`,
 spec:`#语音、词形与句法
@@ -146,14 +152,18 @@ a、o、e 各占一拍，和 i、u 一样永不重读。重音落在紧随其后
 >geka i dagi mifepi | 紧缩得到同一组。
 >wi gado tule ni kese | 先合成命题，再标将来。
 ##同一项的连续修饰
-gime 以性质 N 为起点，返回一个性质。pime 以可指出单一实例的谓述为起点，返回带附加条件的谓述。两者都按普通组定位，中心在第二项。下面的 W 代表其中任一个。
+gime 从一个性质出发，结果仍是性质。pigi 和 pime 从可取实例的谓述出发，结果仍是谓述。一个括起的组只占一个位置。
 |结构|读法
-|A W N₁ N₂ …|至少一个性质，逐项检查
-|A W R₁ V₁ R₂ V₂ …|至少一对，每个二元关系 R 后必须有一个值 V
-|A W N₁ ni W R₁ V₁|切换模式，仍指同一个对象或实例
-V 可为实体 e、性质 N 或量词 Q。括起的一组是一个位置。已经确定模式后，不跨过关系寻找缺失的值。不能直接混排两种模式。未定元数的 a 借词不能单独决定第一项模式，需要先用有明确类型的词确定其位置。
->wi papi togi ni pime pidoya paya sebodu na dumu setabo | 用刀切这个，历时三小时。整个“三小时”只占一个值位。
-只填左项时，仍可按基本签名把余下部分当函数用。A pime 等待一个性质，整个片段的类型为 Q。在整句里，关系缺值时不能这样省略。
+|X gime N₁ N₂ …|同一个对象逐一满足所有性质
+|X gime R₁ V₁ R₂ V₂ …|把同一对象填进各关系的第一位
+|A pigi N₁ N₂ …|各性质直接描述 A 的实例
+|A pime K₁ V₁ K₂ V₂ …|每两项一对。K 表示角色或关系，V 表示值
+|A pigi N ni pime K V|先加性质，再给同一个实例加角色
+gime 由第一项定模式，组内不混排。pigi 至少接一个性质。pime 至少接一整对，永远按位置配对。两个相邻的性质在 pigi 后各自修饰实例，在 pime 后是角色和值。早期写成 pime mapi tosupo 的“昨天有意”现写 pigi mapi tosupo。
+K 是性质 N 时，pime 自动把它转成角色关系。K 已是二元关系 R 时直接使用，不再转换。每对各自判断，两类可以连用。V 可为实体 e、性质 N 或量词 Q。裸 a 借词在 pime 的角色位按 N 读，在值位按 e 读。gime 的第一项仍须能明确区分 N 和 R。
+>wi bebe ni pime na meya gime lote ni pegi | 我工作时把那个当小桌子。“小桌子”这一整个性质占一个角色位。
+>wi papi togi ni pime ya paya sebodu na dumu setabo | 用一把刀切这个，历时三小时。ya 是性质，sebodu 已是时长关系。
+pilu 把 N 转成 R。在 pime 内，ya 和 ya i pilu 等效。若已用 hoti 指明实例，可写 hoti ya i pilu pegi，意思是那个东西在那次充当工具。
 角色关系的第一位由被修饰项填入。若已有的关系方向相反，可先用 luhu。角色可以重复，每对都增加条件，后项不覆盖前项。若必须是两个不同对象，另行表达不等关系。
 gidahe 仍可作多项性质合取。giluhe 固定合并两个性质，还可在同一组接对象。gime 连续接收性质时，第三个性质仍是修饰项。要把所得性质用于对象，可写 togi na dogeka gime pupote。giluli 仍接性质、关系和量词。gipili 与 pisalu 分别保留单个实例性质和一对角色与值的写法。
 ##句界、段界与感叹
@@ -215,26 +225,33 @@ bapo、bado、maba、tebegi、hite、besuhi、baluhi 的目标位把量词封装
 |lufolu|∃z(R(x,z) ∧ S(z,y))
 |giluli|A(x) ∧ Q(λy.R(x,y))
 |daluko|∀y((B(y) ∧ R(x,y)) → S(x,y))
-heho 令一个主项统管多组关系和宾语。只有主项共享，动作的实例各自独立。holugi 以一个局部标签标出要留空的位置。同名的外层标签在局部暂时不可见。
+heho 令一个主项统管多组关系和宾语。只有主项共享，普通动作的实例各自独立。holugi 以一个局部标签标出要留空的位置。同名的外层标签在局部暂时不可见。
 >na ye titi ni heho gado tule migu geka | 恰有一个人既带着信又听见鸟。
 >ye u dagi na hoti holugi na hoti safu hoti | 人人都帮助自己。
 ##谓述与实例
 普通谓述包含一次由 r 标记的成立实例。wi dosa kiya 可读作 ∃x(门(x) ∧ ∃r 打开(r,我,x))。两个谓述共享参与者并不保证共享 r。
 gime 保留同一个 x。以性质 X 开始，读到性质 N 时把 N(x) 合取进去，读到 R 与 V 时把 R(x,V) 合取进去。返回 λx.所有条件的合取。
 >wi tupo na tuhe gime lataga yu | 书的限制为 λx.(书(x) ∧ 关于(x,你))。
-pime 保留同一个 r。设可取实例的谓述给出条件 F(r)。每加一项都把 F(r) 更新为 F(r) ∧ N(r) 或 F(r) ∧ R(r,V)。连续修饰后只闭合一次 ∃r。每条关系自身的成立实例与它所描述的 r 可以不同。
->wi papi togi ni pime pidoya paya dowafi towa | 省略附属实例后为 ∃r(切(r,我,这个) ∧ ∃b(刀(b) ∧ 工具(r,b)) ∧ 位于(r,这里))。
+设 F(r) 是核心谓述在实例 r 上的条件。pigi 每读到一个性质 B，就追加 B(r)。pime 每读一对 K V，就追加 L(K)(r,V)。两词连用时共享 r，只在主谓述量词内闭合一次 ∃r。
+|K 的类型|L(K)
+|性质 N|pilu(N) = λr.λv.角色(r, ⟨N⟩, v)
+|二元关系 R|R
+角色(r, ⟨N⟩, v) 断言 v 在 r 中充当 N。⟨N⟩ 取性质所表达的概念，保留它内部的参数和绑定。两个性质碰巧适用于同一批对象，角色也未必相同。这里把“充当”作为基本语义关系，不从 N(v) 和 v 参与 r 两条事实推出。反过来也不要求 v 平时属于 N 类。取工具概念时，角色指这次实际使用的工具。取地方概念时，角色指该实例发生的地点。角色条件直接附在 r 上，不另造一次“充当”的实例。
+>wi delofi ni pime lomeya sigisi | ∃r(坐(r,我) ∧ ∃b(石头(b) ∧ 角色(r,⟨椅子⟩,b)))。石头在这次充当椅子。
+>wi papi togi ni pime ya paya wa towa | ∃r(切(r,我,这个) ∧ ∃b(刀(b) ∧ 角色(r,⟨工具⟩,b)) ∧ 角色(r,⟨地方⟩,这里))。
+>wi papi togi ni pime ya i pilu paya wa i pilu towa | 写出两处隐含的 pilu，逻辑式相同。
+下表中 R 代表转换后的 L(K)，z 是实例 r。gime 的关系模式直接使用 R，z 是对象 x。
 |值 V 的类型|对共享项 z 增加的条件
 |实体 b|R(z,b)
 |性质 B|∃b(B(b) ∧ R(z,b))
 |显式量词 Q|Q(λb.R(z,b))
 既有目标位的描述规则继续适用。普通角色值的量词只管本对。主谓述中已提升的量词在实例量词之外，实例量词在各角色值的量词之外。
->ye u dagi tupo tuhe ni pime dowafi towa | 每人都在这里读某本书。∀人 ∃书 ∃阅读实例，各自可以不同。
->wi papi togi ni pime pidoya na paya dagi | 有一次切割用到了每把刀。内层全称本身不保证刀存在。
->paya dagi na hoti holugi na na wi papi togi ni pime pidoya hoti | 每把刀我都用来切过这个。不同的刀可对应不同次切割。
+>ye u dagi tupo tuhe ni pime wa towa | 每人都在这里读某本书。∀人 ∃书 ∃阅读实例，各自可以不同。
+>wi papi togi ni pime ya na paya dagi | 有一次切割用到了每把刀。内层全称本身不保证刀存在。
+>paya dagi na hoti holugi na na wi papi togi ni pime ya hoti | 每把刀我都用来切过这个。不同的刀可对应不同次切割。
 piho 把修饰后的谓述转成以 r 为参数的性质，供计数、引入或定指。已有实例标签时，可直接以标签作主项，用 heho 接多对关系。否定、一般合取等本身没有可单独提取的实例，应先修饰内部谓述。helidu 分别统计关系两端，ludupi 额外要求共享 r，故后者还可以接 pime。
->dogeka ludupi dumu buki woka dupa ni pime dowafi towa | 在这里发生的同一次进食中，吃鱼的是三只猫，被吃的是两条鱼。
->wi papi togi ni pime mapi ni piho ni kiho hoti tosupo. hoti heho pidoya pegi dowafi towa. | 昨天曾有意切这个。那次使用那个东西，地点在这里。
+>dogeka ludupi dumu buki woka dupa ni pime wa towa | 在这里发生的同一次进食中，吃鱼的是三只猫，被吃的是两条鱼。
+>wi papi togi ni pigi mapi ni piho ni kiho hoti tosupo. hoti heho ya i pilu pegi wa i pilu towa. | 昨天曾有意切这个。那次使用那个东西，地点在这里。
 ##绑定、条件与段落
 nane 与 neni 成对建立局部语篇。段内新标签在 neni 处闭合，外层标签仍可使用。段界本身不计入话轮。
 kiho 把满足限制的对象绑定到标签。公式可写成 ∃x(A(x) ∧ B(x) ∧ …)，后续可及范围内该标签均读为 x。不得覆盖仍然有效的标签。普通 doti 不分配公开标签。suho 只尝试接续上句直接谓述的单一候选，人称项不参与竞争。可用 lataho 选定话题，段界清空候选。
@@ -295,16 +312,18 @@ P、Q、x、y 只表示上表中的位置，实际要填词、参数或完整表
 在「词义范式」下拉栏按类别选词，或在《特殊实词详解》里点「套用范式」。系统填好释义、类型和以 @ 开头的指令。换成一个未登记的词形，按需修改联想字、释义和位置说明，再点「检查脚本」。系统将新词放进相应例句，连同必要的上下文一起解析。
 |范式|类型与用法
 |@sameObject|N>N>N。沿用 gime 的两种修饰模式，结果为性质
-|@sameEvent|p>N>p。沿用 pime 的两种修饰模式，结果为命题
+|@sameEvent|p>N>e>p。沿用 pime 的角色配对，N 自动转成角色，已有 R 直接用
+|@eventProperties|p>N>p。沿用 pigi，给同一实例连续加性质
+|@asRole|N>R。沿用 pilu，把性质显式转成角色关系
 |@all|N>Q。沿用 dagi 的全称量化规则
 |@var|e。以新词形创建独立的可绑定标签
 |@not|p>p。整体否定，也能逐个否定性质
 |@add|e>e>e。两个或多个数相加
 |@askWhether|p>a。提出是非问，允许后续应答
-@sameObject 和 @sameEvent 的类型栏列出只加一个性质时的基本签名。套用后同样支持连续性质和成对关系。每条 @ 指令单独占满脚本栏，大小写有别。它继承完整的填参、作用域与话轮规则，改中文释义不会改运算。六个内置标签共用 @var，各以自己的词形绑定。范式词不能再接 -n-。要改用普通表达式，先选「普通词或组合脚本」。
+普通个人词只要类型是 N，就能直接放进 pime 的角色位，无需为它编写第二个关系词。要新建一个行为与 pime 相同的词才选 @sameEvent。类型栏列出一对参数的基本签名，套用后仍能连续配对。旧存档中 @sameEvent 的签名会自动更新，原来用它加性质的句子请改用 pigi。每条 @ 指令单独占满脚本栏，大小写有别。它继承完整的填参、作用域与话轮规则，改中文释义不会改运算。六个内置标签共用 @var，各以自己的词形绑定。范式词不能再接 -n-。要改用普通表达式，先选「普通词或组合脚本」。
 ##保存与迁移
 词条保存在当前浏览器的本站数据中，词典和解析器共用。已打开的页面重新载入后可读到更新。清除网站数据或结束隐私浏览可能丢失词条，本地文件的存储也可能相互隔离。
-若旧存档中已有 gime 或 pime，页面会提示临时加了哪几拍来避开重名。下次保存时才写入新词形。此前写好的句子里，原来的词形将按内置词解释，引用个人词的地方需换用新词形。
+若旧存档中已有 gime、pime、pigi 或 pilu，页面会提示临时加了哪几拍来避开重名。下次保存时才写入新词形。此前写好的句子里，原来的词形将按内置词解释，引用个人词的地方需换用新词形。
 用「导出个人词典」保存 JSON 备份，在另一台设备上点「导入」选取文件。导入会逐条检查，同名且内容相同的会跳过，冲突或错误会取消整批导入。TSV 用于阅读和制表。`
 };
 const escapeBook=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

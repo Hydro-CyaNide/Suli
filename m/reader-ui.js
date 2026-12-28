@@ -9,7 +9,7 @@ function readerUI({id,html,esc,args,ready}){
    return '<div><code>'+word+'</code><span>'+role+(t.stress?' · '+esc(t.stress):' · 原样串')+'</span></div>'
   }
   if(!x)return '<div><code>'+word+'</code><span>'+esc(structural[t.w])+'</span></div>';
-  return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(Logic.foldSignature(x.primitive||t.w)?'双模式':x.type)+'</small></span></div>'
+  return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(Logic.foldLabel(x.primitive||t.w)||x.type)+'</small></span></div>'
  };
  function render(){
   const s=input.value,stream=[];
@@ -28,8 +28,8 @@ function readerUI({id,html,esc,args,ready}){
     r.steps.forEach((step,i)=>{
      for(const f of step.folds){
       const subject=f.word==='gime'?'同一对象 x':'同一实例 r';
-      const caption=(r.steps.length>1?'第 '+(i+1)+' 句　':'')+subject+(f.pairs?' · 关系 → 值':' · 性质');
-      out+='<div class="fold"><b>'+esc(f.name)+'</b><small>'+caption+'</small><div>'+f.items.map(item=>'<code>'+item.map(esc).join(' → ')+'</code>').join('')+'</div></div>'
+      const caption=(r.steps.length>1?'第 '+(i+1)+' 句　':'')+subject+(f.word==='pime'?' · 角色或关系 → 值':f.pairs?' · 关系 → 值':' · 性质');
+      out+='<div class="fold"><b>'+esc(f.name)+'</b><small>'+caption+'</small><div>'+f.items.map((item,k)=>'<code>'+(f.lifted[k]?'<small>角色</small> ':'')+item.map(esc).join(' → ')+'</code>').join('')+'</div></div>'
      }
     });
     out+='<div class="formula"><small>逻辑式</small>'+esc(r.formula)+'</div>';

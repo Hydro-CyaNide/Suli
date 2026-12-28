@@ -50,7 +50,7 @@ function bundle(name,values){
 }
 function reader(){
  const samples=[
-  ...[319,320,322,323].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
+  ...[322,327,329,323,319,320].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
   ['简单关系','yu migu wi'],['全称量词','geka i dagi mifepi'],['精确计数','na geka dupa ni mifepi'],
   ['从没唱过','yu mifepi ni suse ni pufe'],['有时没唱','yu mifepi ni pufe ni suse'],
   ['引入与回指','wi migu gekankiho. gekanhoti mifepi.'],['转述','oMira lale yu na howi gado tule'],
@@ -86,7 +86,7 @@ function dictionary(){
   const [s,label,mode]=line.slice(1).split('|').map(x=>x.trim())
   for(const w of s.split(/[ .]+/))if(Words.has(w)&&!examples[w])examples[w]=example(s,label,mode==='片段')
  }
- for(const [w,nums] of [['gime',[319,320]],['pime',[321,322]]]){
+ for(const [w,nums] of [['gime',[319,320]],['pime',[322,327,329]],['pigi',[321,323]],['pilu',[326,330]]]){
   examples[w]=nums.map(n=>{
    const [,,label,s]=corpus[n-1]
    return example(s,label.split(' · ')[1])
@@ -131,10 +131,10 @@ function specialPage(){
   const filled=sig.map((t,i)=>'$'+(i+1)+' '+esc(t)).join('　')
   const opts=(alternate?'&amp;alternate=1':'')+'&amp;fragment=1'
   groups.get(x.topic).push(`<section id="op-${word}" class="op">
-<div class="row spread"><h3><a href="lex.html?word=${word}#w-${word}">${word}</a>　${esc(x.meaning)}</h3><code>${modes?'双模式':esc(x.type)}</code></div>
+<div class="row spread"><h3><a href="lex.html?word=${word}#w-${word}">${word}</a>　${esc(x.meaning)}</h3><code>${esc(Logic.foldLabel(word)||x.type)}</code></div>
 <p>${esc(notes[word])}</p>
 <small>${modes?esc(modes):(filled||'无显式参数')+' → '+esc(result)}${x.roles?'　'+esc(x.roles):''}</small>
-${modes?example(word==='gime'?'dogeka gime pupote fepo ni geyo':'wi papi togi ni pime mapi tosupo','性质模式'):''}<a class="example" href="read.html?text=${encodeURIComponent(sample)}${opts}"><code>${esc(sample)}</code><small>查看逐词义与推导 →</small></a>
+${word==='gime'?example('dogeka gime pupote fepo ni geyo','性质模式'):word==='pime'?example(corpus[326][3],'把石头当椅子') :''}<a class="example" href="read.html?text=${encodeURIComponent(sample)}${opts}"><code>${esc(sample)}</code><small>查看逐词义与推导 →</small></a>
 <div class="row spread"><code>@${code}</code><a href="lex.html?pattern=${word}">套用范式 →</a></div></section>`)
  }
  const toc=[],body=[]

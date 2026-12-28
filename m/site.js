@@ -31,7 +31,7 @@ let all=[...Words.values()];
 const cats=id('category'),q=id('q');
 for(const t of new Set(all.map(x=>x.topic)))cats.add(new Option(t,t));
 cats.add(new Option('个人词条','个人词条'));
-const hit=x=>'<button class="hit" data-word="'+x.word+'"><b>'+x.word+'</b><span>'+esc(x.meaning)+'</span><small>'+esc(Logic.foldSignature(x.primitive||x.word)?'双模式':x.type)+'</small></button>';
+const hit=x=>'<button class="hit" data-word="'+x.word+'"><b>'+x.word+'</b><span>'+esc(x.meaning)+'</span><small>'+esc(Logic.foldLabel(x.primitive||x.word)||x.type)+'</small></button>';
 let list=[],limit=60,cv='';
 function matches(){
  html('matches',list.slice(0,limit).map(hit).join('')+(list.length>limit?'<button id="more">再显示 60 条</button>':''));
@@ -46,11 +46,11 @@ function select(w,focus=false){
  const op=x.primitive||w,modes=Logic.foldSignature(op),sign=Logic.symbols[op]||Logic.constants[op]||'';
  const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(Array.from(x.hint)[i])+'」</small></a>').join('');
  const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
- const related={gime:'pime',pime:'gime',gidahe:'gime',giluhe:'gime',giluli:'gime',gipili:'pime',pisalu:'pime'}[op];
+ const related={gime:'pime',pime:'pilu',pilu:'pime',pigi:'pime',ya:'pime',wa:'pime',pidoya:'pime',gidahe:'gime',giluhe:'gime',giluli:'gime',gipili:'pigi',pisalu:'pime'}[op];
  const ex=examples[w];
- html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(modes?'双模式':x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
+ html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(Logic.foldLabel(op)||x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
  '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(modes||Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
- (modes?'<p>V 可填实体、性质或量词。第一项决定整组的读法，切换时另起一组。<a href="learn.html#s9">第九课 →</a></p>':'')+
+ (modes?'<p>'+esc(Logic.foldHelp(op))+' <a href="learn.html#s9">第九课 →</a></p>':'')+
  (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
  (x.special?'<p><a href="special.html#op-'+op+'">特殊实词详解 · @'+Patterns[op][0]+'</a></p>':'')+
  (related?'<p>参看 '+entryLink(related)+'　'+esc(Words.get(related).meaning)+'</p>':'')+
@@ -130,7 +130,7 @@ pattern.onchange=()=>{
 id('script').oninput=()=>preset(Personal.commands.get(id('script').value.trim()));
 function signature(){
  const modes=Logic.foldSignature(pattern.value);
- if(modes){id('signature').textContent=modes+'　V 为 e、N 或 Q';return}
+ if(modes){id('signature').textContent=modes+'　'+Logic.foldHelp(pattern.value);return}
  const sig=Logic.slots(id('type').value),out=sig.pop();
  id('signature').textContent=(sig.map((t,i)=>'$'+(i+1)+' '+t).join('，')||'无参数')+'　→　'+({p:'命题',e:'实体',a:'交际行为'}[out]||out)
 }

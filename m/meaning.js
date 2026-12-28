@@ -23,12 +23,24 @@ function atom(w){
  return node(w,e.type,[],{definition:e.definition,tag,target:R.targets.has(w)?1:-1,plain:!e.special})
 }
 // 两种修饰共用严格的分组规则。关系的值留在本对中，不能在外层统一提升。
-const modifierWords=set('pime gipili pisalu dasefo libose');
-const folding=w=>w==='gime'||w==='pime';
+const modifierWords=set('pime pigi gipili pisalu dasefo libose');
+const folding=w=>w==='gime'||w==='pime'||w==='pigi';
 function foldSignature(w){
- if(!folding(w))return '';
- const t=w==='gime'?'N':'p';
- return t+' + N … → '+t+'　或　'+t+' + (R V) … → '+t
+ if(w==='pime')return 'p + (K V) … → p';
+ if(w==='pigi')return 'p + N … → p';
+ return w==='gime'?'N + N … → N　或　N + (R V) … → N':''
+}
+function foldHelp(w){
+ if(w==='pime')return 'K 可填任意性质 N，自动用 pilu 转成角色。也可直接填关系 R。V 可填实体、性质或量词。';
+ if(w==='pigi')return '各项都直接描述同一次动作。要说谁充当什么，请另接 ni pime。';
+ return 'V 可填实体、性质或量词。第一项决定整组的读法，切换时另起一组。'
+}
+function foldLabel(w){
+ return w==='pime'?'角色配对':w==='pigi'?'实例性质':w==='gime'?'双模式':''
+}
+// 角色位只看类型。将 N 提升成 R，保留性质表达式本身，不查询一张角色词表。
+function asRole(x){
+ return x.t==='N'?node('pilu','R',[x]):x
 }
 function compileFold(w,head,raw,log){
  const baseType=w==='gime'?'N':'p',first=head.a.length?0:1;
@@ -36,18 +48,26 @@ function compileFold(w,head,raw,log){
  const base=head.a[0]||arg(raw.args[0],baseType);
  if(base.t!==baseType)fail(w+' 左项需要 '+baseType+'，实际为 '+base.t,raw.at);
  const rest=raw.args.slice(first),name=raw.head.w||w;
- if(rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
- const initial=arg(rest[0],'N'),pairs=initial.t==='R';
- if(!pairs&&initial.t!=='N')fail(name+' 先写性质 N 或关系 R，关系在值之前',rest[0].at);
- const args=[base],items=[];
+ if(w==='gime'&&rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
+ const initial=arg(rest[0],'N'),pairs=w==='pime'||w==='gime'&&initial.t==='R';
+ const args=[base],items=[],lifted=[];
  for(let i=0;i<rest.length;i+=pairs?2:1){
-  const part=rest[i],x=i?arg(part,pairs?'R':'N'):initial;
-  if(x.t!==initial.t)fail(name+' 不能混排性质和关系，换模式请另起一组 ni '+name,part.at);
-  args.push(x);
+  const part=rest[i],x=i?arg(part,w==='gime'&&pairs?'R':'N'):initial;
+  if(w==='pime'){
+   if(x.t!=='R'&&x.t!=='N')fail(name+' 第 '+(i/2+1)+' 对先写角色性质 N 或关系 R，再写值',part.at);
+   lifted.push(x.t==='N');
+   if(x.t==='N')log.push(name+' 将 '+R.tree(part)+' 按 pilu 提升为角色关系 N → R');
+   args.push(asRole(x))
+  }else{
+   if(w==='pigi'&&x.t!=='N')fail(name+' 只接实例性质 N，添加角色和值请用 pime',part.at);
+   if(!i&&!pairs&&x.t!=='N')fail(name+' 先写性质 N 或关系 R，关系在值之前',part.at);
+   if(x.t!==initial.t)fail(name+' 不能混排性质和关系，换模式请另起一组 ni '+name,part.at);
+   args.push(x)
+  }
   const item=[R.tree(part)];
   if(pairs){
    const next=rest[i+1];
-   if(!next)fail(name+' 第 '+(i/2+1)+' 对缺少值，请在关系后补 e、N 或 Q',part.at);
+   if(!next)fail(name+' 第 '+(i/2+1)+' 对缺少值，请补 e、N 或 Q'+(w==='pime'?'。只修饰实例本身请用 pigi':''),part.at);
    let v=arg(next,'e');
    if(!['e','N','Q'].includes(v.t))fail(name+' 第 '+(i/2+1)+' 对需要值 e、N 或 Q，实际为 '+v.t,next.at);
    if(v.t==='N'){
@@ -62,7 +82,7 @@ function compileFold(w,head,raw,log){
   items.push(item)
  }
  log.push(name+'　'+(w==='gime'?'共用对象 x':'共用实例 r')+'　'+items.map(item=>item.join(' → ')).join('　·　')+'　结果 '+baseType);
- return node(w,baseType,args,{fold:{name,pairs,items},at:raw.head.at||raw.at})
+ return node(w,baseType,args,{fold:{name,pairs,items,lifted},at:raw.head.at||raw.at})
 }
 function compile(raw,log,want='p'){
  if(raw.w){
@@ -156,7 +176,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
  function quantify(q,c,body){
   const w=q.w,[p,b]=q.a;
   // 只填左项的实例修饰词是 Q。把后文性质直接施于该实例，保留主句量词的作用域。
-  if(w==='pime'||w==='gipili')return apply(q,c,node('','N',[],{continuation:body}));
+  if(w==='pigi'||w==='gipili')return apply(q,c,node('','N',[],{continuation:body}));
   const x=lit(fresh()),v=x.value;
   if(q.value)return call(q.value,['λ'+v+'.'+isolated(c,d=>body(x,d))]);
   if(w==='doti'&&!q.keep&&q.pass){
@@ -188,10 +208,10 @@ function analyze(text,{fragment=false,alternate=false}={}){
  }
  // 在核心谓述的量词之内只创建一次 r。由内到外施加修饰，piho 则传入确定的 r。
  function conditions(z,c,subject){
-  const result=[],pairs=z.fold?z.fold.pairs:z.w==='pisalu';
+  const result=[],pairs=z.fold?z.fold.pairs:z.w==='pisalu'||z.w==='pime';
   const end=z.w==='gime'?z.a.length-1:z.a.length;
   for(let i=1;i<end;i+=pairs?2:1){
-   const prop=z.a[i];
+   const prop=z.w==='pime'?asRole(z.a[i]):z.a[i];
    if(z.w==='dasefo'||z.w==='libose'){
     result.push(call(z.w,[subject.value,isolated(c,d=>render(prop,d))]))
    }else result.push(pairs?apply(prop,c,subject,z.a[i+1]):apply(prop,c,subject))
@@ -214,7 +234,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
   if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
   if(z.tag)return label(c,w);
   if(w==='suho'){if(!c.prev)fail('上句缺少唯一可接续对象，请用明确标签');return c.prev.key?label(c,c.prev.key):c.prev.v}
-  if(t==='Q'&&(w==='pime'||w==='gipili'))return lambda(z,c);
+  if(t==='Q'&&(w==='pigi'||w==='gipili'))return lambda(z,c);
   if(t==='Q')return 'λP.'+isolated(c,d=>quantify(z,d,x=>'P('+x.value+')'));
   if(!['p','a','e'].includes(t))return lambda(z,c);
   if(w==='kiho'&&!(B&&B.w))return call('kiho',a.map(x=>render(x,c)));
@@ -226,6 +246,11 @@ function analyze(text,{fragment=false,alternate=false}={}){
   if(t==='p'&&w!=='heho'&&!quant.has(w)){
    const i=a.findIndex((x,k)=>x.t==='Q'&&!(w==='giluli'&&k===2)&&!(w==='gime'&&k<a.length-1));
    if(i>=0)return quantify(a[i],c,(x,d)=>render({...z,a:a.map((v,k)=>k===i?x:v)},d,r,mods))
+  }
+  if(w==='pilu'){
+   // 简单的原始性质用名称简写。组合性质在独立作用域内展开，保留绑定环境。
+   const concept=A.plain&&!A.definition&&!A.a.length?A.w:sub(A);
+   return call('角色',[sub(B),'⟨'+concept+'⟩',sub(C)])
   }
   if(w==='gime'){
    const subject=a[a.length-1];
@@ -395,6 +420,6 @@ function select(z,c){
  for(const [key,value] of root.env)if(!key.startsWith('·'))labels[key]=value;
  return {steps,turns,log,alerts,formula:close(root,root.lines.length===1?root.lines[0]:join(root.lines,dialogue?'；':'∧')),labels}
 }
-return {analyze,slots,compile,symbols,constants,foldSignature};
+return {analyze,slots,compile,symbols,constants,foldSignature,foldLabel,foldHelp};
 })();
 if(typeof module!=='undefined')module.exports=Logic;

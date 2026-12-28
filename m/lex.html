@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>词典 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=5"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>词典 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=6"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a aria-current="page" href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
 <main class="wrap">
-<div class="title"><div class="tag">1,564 个内置词　/　58 个主题</div>
+<div class="title"><div class="tag">1,566 个内置词　/　58 个主题</div>
 <div class="row spread"><h1>词典</h1><div class="row"><a href="parts.html">63 个部件 ↗</a><button class="go" id="add" hidden>＋ 添加词条</button><a class="link" href="guide.html">语义脚本指南 →</a></div></div>
 <p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
@@ -13,7 +13,7 @@
 <div class="presets row"><label>词义范式 <select id="pattern"><option value="">普通词或组合脚本</option></select></label><a id="patternDoc" href="special.html" target="_blank" rel="noopener">特殊实词详解 ↗</a></div>
 <div class="fields">
 <label>词形<input id="word" maxlength="8" required placeholder="pugeyo" spellcheck="false"></label>
-<label>类型<select id="type"><option value="N">N · 性质</option><option value="R">R · 二元关系</option><option value="e&gt;e&gt;e&gt;p">e&gt;e&gt;e&gt;p · 三元关系</option><option value="e">e · 实体</option><option value="p">p · 命题</option><option value="e&gt;e">e&gt;e · 一元函数</option><option value="e&gt;e&gt;e">e&gt;e&gt;e · 二元函数</option><option value="e&gt;p&gt;N">e&gt;p&gt;N · 特殊范式</option><option value="N&gt;e&gt;Q">N&gt;e&gt;Q · 特殊范式</option><option value="N&gt;Q">N&gt;Q · 特殊范式</option><option value="N&gt;e">N&gt;e · 特殊范式</option><option value="Q">Q · 特殊范式</option><option value="N&gt;e&gt;R&gt;N&gt;e&gt;p">N&gt;e&gt;R&gt;N&gt;e&gt;p · 特殊范式</option><option value="e&gt;e&gt;p">e&gt;e&gt;p · 特殊范式</option><option value="p&gt;p">p&gt;p · 特殊范式</option><option value="p&gt;p&gt;p">p&gt;p&gt;p · 特殊范式</option><option value="N&gt;N&gt;N">N&gt;N&gt;N · 特殊范式</option><option value="R&gt;R&gt;R">R&gt;R&gt;R · 特殊范式</option><option value="e&gt;R&gt;e&gt;p">e&gt;R&gt;e&gt;p · 特殊范式</option><option value="R&gt;R">R&gt;R · 特殊范式</option><option value="N&gt;N">N&gt;N · 特殊范式</option><option value="N&gt;R&gt;Q&gt;N">N&gt;R&gt;Q&gt;N · 特殊范式</option><option value="R&gt;N&gt;R&gt;N">R&gt;N&gt;R&gt;N · 特殊范式</option><option value="N&gt;R&gt;N">N&gt;R&gt;N · 特殊范式</option><option value="R&gt;N">R&gt;N · 特殊范式</option><option value="p&gt;N&gt;p">p&gt;N&gt;p · 特殊范式</option><option value="p&gt;R&gt;e&gt;p">p&gt;R&gt;e&gt;p · 特殊范式</option><option value="p&gt;N">p&gt;N · 特殊范式</option><option value="e&gt;p&gt;p">e&gt;p&gt;p · 特殊范式</option><option value="e&gt;e&gt;p&gt;p">e&gt;e&gt;p&gt;p · 特殊范式</option><option value="p&gt;e&gt;p">p&gt;e&gt;p · 特殊范式</option><option value="p&gt;e">p&gt;e · 特殊范式</option><option value="e&gt;N">e&gt;N · 特殊范式</option><option value="e&gt;e&gt;U">e&gt;e&gt;U · 特殊范式</option><option value="U&gt;e&gt;e">U&gt;e&gt;e · 特殊范式</option><option value="U&gt;U&gt;U">U&gt;U&gt;U · 特殊范式</option><option value="p&gt;e&gt;e&gt;e">p&gt;e&gt;e&gt;e · 特殊范式</option><option value="e&gt;e&gt;U&gt;e">e&gt;e&gt;U&gt;e · 特殊范式</option><option value="U&gt;U">U&gt;U · 特殊范式</option><option value="p&gt;p&gt;e">p&gt;p&gt;e · 特殊范式</option><option value="p&gt;a">p&gt;a · 特殊范式</option><option value="N&gt;a">N&gt;a · 特殊范式</option><option value="R&gt;a">R&gt;a · 特殊范式</option><option value="p&gt;p&gt;a">p&gt;p&gt;a · 特殊范式</option><option value="e&gt;a&gt;a">e&gt;a&gt;a · 特殊范式</option><option value="e&gt;a&gt;p">e&gt;a&gt;p · 特殊范式</option><option value="a">a · 特殊范式</option><option value="e&gt;a">e&gt;a · 特殊范式</option><option value="e&gt;e&gt;a">e&gt;e&gt;a · 特殊范式</option><option value="e&gt;p">e&gt;p · 特殊范式</option><option value="a&gt;a">a&gt;a · 特殊范式</option><option value="p&gt;a&gt;a">p&gt;a&gt;a · 特殊范式</option></select></label>
+<label>类型<select id="type"><option value="N">N · 性质</option><option value="R">R · 二元关系</option><option value="e&gt;e&gt;e&gt;p">e&gt;e&gt;e&gt;p · 三元关系</option><option value="e">e · 实体</option><option value="p">p · 命题</option><option value="e&gt;e">e&gt;e · 一元函数</option><option value="e&gt;e&gt;e">e&gt;e&gt;e · 二元函数</option><option value="e&gt;p&gt;N">e&gt;p&gt;N · 特殊范式</option><option value="N&gt;e&gt;Q">N&gt;e&gt;Q · 特殊范式</option><option value="N&gt;Q">N&gt;Q · 特殊范式</option><option value="N&gt;e">N&gt;e · 特殊范式</option><option value="Q">Q · 特殊范式</option><option value="N&gt;e&gt;R&gt;N&gt;e&gt;p">N&gt;e&gt;R&gt;N&gt;e&gt;p · 特殊范式</option><option value="e&gt;e&gt;p">e&gt;e&gt;p · 特殊范式</option><option value="p&gt;p">p&gt;p · 特殊范式</option><option value="p&gt;p&gt;p">p&gt;p&gt;p · 特殊范式</option><option value="N&gt;N&gt;N">N&gt;N&gt;N · 特殊范式</option><option value="R&gt;R&gt;R">R&gt;R&gt;R · 特殊范式</option><option value="e&gt;R&gt;e&gt;p">e&gt;R&gt;e&gt;p · 特殊范式</option><option value="R&gt;R">R&gt;R · 特殊范式</option><option value="N&gt;N">N&gt;N · 特殊范式</option><option value="N&gt;R&gt;Q&gt;N">N&gt;R&gt;Q&gt;N · 特殊范式</option><option value="R&gt;N&gt;R&gt;N">R&gt;N&gt;R&gt;N · 特殊范式</option><option value="N&gt;R&gt;N">N&gt;R&gt;N · 特殊范式</option><option value="R&gt;N">R&gt;N · 特殊范式</option><option value="p&gt;N&gt;e&gt;p">p&gt;N&gt;e&gt;p · 特殊范式</option><option value="p&gt;N&gt;p">p&gt;N&gt;p · 特殊范式</option><option value="N&gt;R">N&gt;R · 特殊范式</option><option value="p&gt;R&gt;e&gt;p">p&gt;R&gt;e&gt;p · 特殊范式</option><option value="p&gt;N">p&gt;N · 特殊范式</option><option value="e&gt;p&gt;p">e&gt;p&gt;p · 特殊范式</option><option value="e&gt;e&gt;p&gt;p">e&gt;e&gt;p&gt;p · 特殊范式</option><option value="p&gt;e&gt;p">p&gt;e&gt;p · 特殊范式</option><option value="p&gt;e">p&gt;e · 特殊范式</option><option value="e&gt;N">e&gt;N · 特殊范式</option><option value="e&gt;e&gt;U">e&gt;e&gt;U · 特殊范式</option><option value="U&gt;e&gt;e">U&gt;e&gt;e · 特殊范式</option><option value="U&gt;U&gt;U">U&gt;U&gt;U · 特殊范式</option><option value="p&gt;e&gt;e&gt;e">p&gt;e&gt;e&gt;e · 特殊范式</option><option value="e&gt;e&gt;U&gt;e">e&gt;e&gt;U&gt;e · 特殊范式</option><option value="U&gt;U">U&gt;U · 特殊范式</option><option value="p&gt;p&gt;e">p&gt;p&gt;e · 特殊范式</option><option value="p&gt;a">p&gt;a · 特殊范式</option><option value="N&gt;a">N&gt;a · 特殊范式</option><option value="R&gt;a">R&gt;a · 特殊范式</option><option value="p&gt;p&gt;a">p&gt;p&gt;a · 特殊范式</option><option value="e&gt;a&gt;a">e&gt;a&gt;a · 特殊范式</option><option value="e&gt;a&gt;p">e&gt;a&gt;p · 特殊范式</option><option value="a">a · 特殊范式</option><option value="e&gt;a">e&gt;a · 特殊范式</option><option value="e&gt;e&gt;a">e&gt;e&gt;a · 特殊范式</option><option value="e&gt;p">e&gt;p · 特殊范式</option><option value="a&gt;a">a&gt;a · 特殊范式</option><option value="p&gt;a&gt;a">p&gt;a&gt;a · 特殊范式</option></select></label>
 <label>释义<input id="meaning" maxlength="160" required placeholder="没在睡觉"></label>
 <label>联想字（可留空）<input id="hint" maxlength="16" placeholder="每拍一个字"></label>
 <label>位置说明（可选）<input id="roles" maxlength="120" placeholder="按填入顺序描述"></label>
@@ -91,7 +91,9 @@
 <p id="w-lufolu"><b>lufolu</b>　R&gt;R&gt;R　关中连　经由中间对象串联两关系</p>
 <p id="w-luhu"><b>luhu</b>　R&gt;R　对转　互换关系的前后位置</p>
 <p id="w-luwi"><b>luwi</b>　R&gt;N　关己　将关系的两个位置填上同一对象</p>
-<h2>实例操作</h2><p id="w-pime"><b>pime</b>　p + N … → p　或　p + (R V) … → p　事同　同一实例，逐项加性质或成对加角色和值 · 可取实例的谓述 → N … 或 (R V) …，关系在前</p>
+<h2>实例操作</h2><p id="w-pime"><b>pime</b>　p + (K V) … → p　事同　给同一实例逐对添加角色和值 · 谓述 → (角色性质或现成关系，值) …</p>
+<p id="w-pigi"><b>pigi</b>　p + N … → p　事性　给同一实例逐项加性质 · 谓述 → 一个或多个性质</p>
+<p id="w-pilu"><b>pilu</b>　N&gt;R　事连　把任意性质转成实例角色关系 · 角色性质 → 实例 → 充当者</p>
 <p id="w-gipili"><b>gipili</b>　p&gt;N&gt;p　性事限　给实例加性质 · 谓述 → 实例性质</p>
 <p id="w-piho"><b>piho</b>　p&gt;N　事指　抽出满足谓述的实例性质</p>
 <p id="w-pisalu"><b>pisalu</b>　p&gt;R&gt;e&gt;p　事首关　给实例添一个角色及其值 · 谓述 → 角色关系 → 参与对象</p>
@@ -433,7 +435,7 @@
 <p id="w-tuleya"><b>tuleya</b>　N　文出具　笔</p>
 <p id="w-we"><b>we</b>　N　机　机器</p>
 <p id="w-wofo"><b>wofo</b>　N　水容　瓶子</p>
-<p id="w-ya"><b>ya</b>　N　具　工具</p>
+<p id="w-ya"><b>ya</b>　N　具　工具 · pime ya 后接这一次用作工具的对象</p>
 <p id="w-yeyowa"><b>yeyowa</b>　N　人住处　房屋</p>
 <p id="w-yo"><b>yo</b>　N　室　房间</p>
 <p id="w-yoli"><b>yoli</b>　N　室界　墙</p>
@@ -465,7 +467,7 @@
 <h2>事件角色</h2><p id="w-pidepa"><b>pidepa</b>　R　事部分　事件部分 · 局部实例 → 整体实例</p>
 <p id="w-pidofe"><b>pidofe</b>　R　事有利　受益 · 实例 → 受益者</p>
 <p id="w-pidopu"><b>pidopu</b>　R　事有损　受损 · 实例 → 受损者</p>
-<p id="w-pidoya"><b>pidoya</b>　R　事用具　本次使用的工具 · 实例 → 实用工具</p>
+<p id="w-pidoya"><b>pidoya</b>　R　事用具　本次使用的工具（旧写法） · 实例 → 工具。新句用 pime ya 或 ya i pilu</p>
 <p id="w-pifogi"><b>pifogi</b>　R　事中物　主题角色 · 实例 → 主题物</p>
 <p id="w-pifusa"><b>pifusa</b>　R　事可开　使能 · 条件 → 目标实例</p>
 <p id="w-pigako"><b>pigako</b>　R　事达法　手段 · 实例 → 方式</p>
@@ -694,7 +696,7 @@
 <p id="w-siwowa"><b>siwowa</b>　N　沙海场　海滩</p>
 <p id="w-tasi"><b>tasi</b>　N　高土　山</p>
 <p id="w-tayewa"><b>tayewa</b>　N　大人场　城市</p>
-<p id="w-wa"><b>wa</b>　N　场　地方</p>
+<p id="w-wa"><b>wa</b>　N　场　地方 · pime wa 后接这一次的地点</p>
 <p id="w-wapa"><b>wapa</b>　N　场分　地区</p>
 <p id="w-wobisi"><b>wobisi</b>　N　水围土　岛屿</p>
 <p id="w-woda"><b>woda</b>　N　海广　海</p>
@@ -1594,7 +1596,7 @@
 </main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
 <script>(function(module){'use strict';
 const tool="lex";
-const examples={"yu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","migu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","wi":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","leki":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","tule":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","mifepi":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","bafe":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","hido":"<a class=\"example\" href=\"read.html?text=wi%20hido%20na%20yu%20mifepi\"><code>wi hido na yu mifepi</code><small>我知道你唱歌。</small></a>","geka":"<a class=\"example\" href=\"read.html?text=geka%20mifepi\"><code>geka mifepi</code><small>有鸟在唱歌。</small></a>","dagi":"<a class=\"example\" href=\"read.html?text=na%20geka%20dagi%20ni%20mifepi\"><code>na geka dagi ni mifepi</code><small>每只鸟都唱歌。</small></a>","gado":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuhe%20u%20doti\"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","tuhe":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuhe%20u%20doti\"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","doti":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuhe%20u%20doti\"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","lehiye":"<a class=\"example\" href=\"read.html?text=na%20lehiye%20dagi%20ni%20gado%20na%20tuhe%20doti\"><code>na lehiye dagi ni gado na tuhe doti</code><small>每位教师都带着至少一本书。</small></a>","luhu":"<a class=\"example\" href=\"read.html?text=na%20tuhe%20doti%20ni%20na%20gado%20luhu%20ni%20na%20lehiye%20dagi\"><code>na tuhe doti ni na gado luhu ni na lehiye dagi</code><small>有一本书，每位教师都带着它。</small></a>","gime":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>漂亮的黑猫在睡觉</small></a><a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书</small></a>","suse":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","pufe":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","fupi":"<a class=\"example\" href=\"read.html?text=wi%20migu%20yu%20ni%20pufe%20ni%20fupi\"><code>wi migu yu ni pufe ni fupi</code><small>我有可能没听见你。</small></a>","suho":"<a class=\"example\" href=\"read.html?text=wi%20migu%20geka.%20suho%20mifepi.\"><code>wi migu geka. suho mifepi.</code><small>我听见一只鸟。它在唱歌。</small></a>","kegato":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","dogeka":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","lataho":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","gafuta":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","lasatu":"<a class=\"example\" href=\"read.html?text=oMira%20lasatu%20%E3%80%8Cyu%20mifepi%E3%80%8D\"><code>oMira lasatu 「yu mifepi」</code><small>米拉说出了“yu mifepi”这句话。</small></a>","lahu":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>","howi":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>","pupote":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>有一只漂亮的黑猫在睡觉。</small></a>","fepo":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>有一只漂亮的黑猫在睡觉。</small></a>","geyo":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>有一只漂亮的黑猫在睡觉。</small></a>","tupo":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","lataga":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","dowafi":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","towa":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","papi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20mapi%20tosupo\"><code>wi papi togi ni pime mapi tosupo</code><small>我昨天有意切了这个。</small></a>","togi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20mapi%20tosupo\"><code>wi papi togi ni pime mapi tosupo</code><small>我昨天有意切了这个。</small></a>","pime":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20mapi%20tosupo\"><code>wi papi togi ni pime mapi tosupo</code><small>昨天有意切这个</small></a><a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20pidoya%20paya%20dowafi%20towa\"><code>wi papi togi ni pime pidoya paya dowafi towa</code><small>同一次切割使用一把刀，地点在这里</small></a>","mapi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20mapi%20tosupo\"><code>wi papi togi ni pime mapi tosupo</code><small>我昨天有意切了这个。</small></a>","tosupo":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20mapi%20tosupo\"><code>wi papi togi ni pime mapi tosupo</code><small>我昨天有意切了这个。</small></a>","pidoya":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20pidoya%20paya%20dowafi%20towa\"><code>wi papi togi ni pime pidoya paya dowafi towa</code><small>我用一把刀在这里切这个。</small></a>","paya":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20pidoya%20paya%20dowafi%20towa\"><code>wi papi togi ni pime pidoya paya dowafi towa</code><small>我用一把刀在这里切这个。</small></a>"};
+const examples={"yu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","migu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","wi":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","leki":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","tule":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","mifepi":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","bafe":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","hido":"<a class=\"example\" href=\"read.html?text=wi%20hido%20na%20yu%20mifepi\"><code>wi hido na yu mifepi</code><small>我知道你唱歌。</small></a>","geka":"<a class=\"example\" href=\"read.html?text=geka%20mifepi\"><code>geka mifepi</code><small>有鸟在唱歌。</small></a>","dagi":"<a class=\"example\" href=\"read.html?text=na%20geka%20dagi%20ni%20mifepi\"><code>na geka dagi ni mifepi</code><small>每只鸟都唱歌。</small></a>","gado":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuhe%20u%20doti\"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","tuhe":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuhe%20u%20doti\"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","doti":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuhe%20u%20doti\"><code>wi gado tuhe u doti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","lehiye":"<a class=\"example\" href=\"read.html?text=na%20lehiye%20dagi%20ni%20gado%20na%20tuhe%20doti\"><code>na lehiye dagi ni gado na tuhe doti</code><small>每位教师都带着至少一本书。</small></a>","luhu":"<a class=\"example\" href=\"read.html?text=na%20tuhe%20doti%20ni%20na%20gado%20luhu%20ni%20na%20lehiye%20dagi\"><code>na tuhe doti ni na gado luhu ni na lehiye dagi</code><small>有一本书，每位教师都带着它。</small></a>","gime":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>漂亮的黑猫在睡觉</small></a><a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书</small></a>","suse":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","pufe":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","fupi":"<a class=\"example\" href=\"read.html?text=wi%20migu%20yu%20ni%20pufe%20ni%20fupi\"><code>wi migu yu ni pufe ni fupi</code><small>我有可能没听见你。</small></a>","suho":"<a class=\"example\" href=\"read.html?text=wi%20migu%20geka.%20suho%20mifepi.\"><code>wi migu geka. suho mifepi.</code><small>我听见一只鸟。它在唱歌。</small></a>","kegato":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","dogeka":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","lataho":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","gafuta":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogeka%20i%20lataho.%20suho%20gafuta.\"><code>geka kegato dogeka i lataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","lasatu":"<a class=\"example\" href=\"read.html?text=oMira%20lasatu%20%E3%80%8Cyu%20mifepi%E3%80%8D\"><code>oMira lasatu 「yu mifepi」</code><small>米拉说出了“yu mifepi”这句话。</small></a>","lahu":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>","howi":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>","pupote":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>有一只漂亮的黑猫在睡觉。</small></a>","fepo":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>有一只漂亮的黑猫在睡觉。</small></a>","geyo":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>有一只漂亮的黑猫在睡觉。</small></a>","tupo":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","lataga":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","dowafi":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","towa":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","delofi":"<a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>","pime":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>同一次切割使用一把刀，地点在这里</small></a><a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐</small></a><a class=\"example\" href=\"read.html?text=wi%20bebe%20ni%20pime%20na%20meya%20gime%20lote%20ni%20pegi\"><code>wi bebe ni pime na meya gime lote ni pegi</code><small>工作时我把那个当小桌子</small></a>","lomeya":"<a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>","sigisi":"<a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>","papi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","togi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","ya":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","paya":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","wa":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","pigi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo\"><code>wi papi togi ni pigi mapi tosupo</code><small>昨天有意切这个</small></a><a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pigi mapi ni pime ya paya wa towa</code><small>我在这里有意用一把刀切这个</small></a>","mapi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo\"><code>wi papi togi ni pigi mapi tosupo</code><small>我昨天有意切了这个。</small></a>","tosupo":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo\"><code>wi papi togi ni pigi mapi tosupo</code><small>我昨天有意切了这个。</small></a>","pilu":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20piho%20ni%20kiho%20hoti%20tosupo.%20hoti%20ya%20i%20pilu%20pegi.\"><code>wi papi togi ni pigi mapi ni piho ni kiho hoti tosupo. hoti ya i pilu pegi.</code><small>昨天有意切这个，那次用的工具是那个</small></a><a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20i%20pilu%20paya%20wa%20i%20pilu%20towa\"><code>wi papi togi ni pime ya i pilu paya wa i pilu towa</code><small>这次用一把刀，地点在这里</small></a>"};
 const Parts={"pa":["分","分割、部分、间隔、分率","把整块切开。可想到份额、间隔和比率。数字二用“分成两份”。"],"pe":["远","远指、彼处、距离","手够不到的地方。远指、距离与远道而来的客人共享这一拍。"],"pi":["行","做、动作、事件实例","看见一件事正在做。用在感官系列提示主动行为，用在事件角色前提示所依附的那件事。"],"po":["光","光线、视觉、显现","光照到眼睛。日、看、白、显现相连。亲属表中的阳只作配对记号。"],"pu":["否","否定、缺失、不利","在原图上画一道叉。用于否定、缺失、伤损。碰到疾病词时只提示受损。"],"ba":["问","缺口、要求、寻求、提问","留一个待填的空。问题、求助、查找以及还缺什么。"],"be":["造","制造、加工、修整","把材料变成成品。动手做、加工、修补，也可联想到职业。"],"bi":["圆","圆形、回环、反复","从圆圈想到车轮，再想到回返、重复和月相。数字九看上面的圈。阴与阳配对。"],"bo":["长","持续、长度、延展","顺着一条长带继续走。既可指空间延伸，也可在时间中持续。"],"bu":["口","口、食物、味觉","从嘴到味道和餐食。与 pi、gu 相接时分别记主动品尝和尝出味道。"],"ta":["上","上升、增多、大、强","沿梯子向上。多、大、高、强，或在高处的头部。十是向上进一位的记法。"],"te":["色","表面、外观、色彩","看物体外层。颜色、外观、皮、衣物和图像都能从表面切入。"],"ti":["点","单个、局部焦点、精确","指尖点出一个。单个、定点、瞬间，数字一也用这一点。"],"to":["近","近指、当前、邻近","从自己站的位置出发。这里、此时、附近和当前。"],"tu":["文","记录、符号、文本、编码","在纸上留下痕迹。文字、名字、标记、记录、代码都可从可读的痕迹联想。"],"da":["全","全称、范围、普遍、总和","一笔圈起全部。全称、整段、整体或把所有项加在一起。"],"de":["身","整体形体、器官、身体","身体可分成许多部分。感官词尾提示器官，也可提示物件的实体部分。"],"di":["生","生命、健康、生理","从活着想到健康和生命活动。在神话词中只借有生命的形象。"],"do":["手","持有、操作、使用","伸手可以抓、拿、控制。爪子、柄、操作、掌握和拥有都借这只手。数字五看五指。"],"du":["数","数字、计算、测度","报数、测量、计算。数字 0 至 9 共用这个开头，比较词也会借它。"],"ka":["兽","动物及其行动","想象一只有动作的动物。鸟、虫、家畜都在这个宽泛的联想范围内。"],"ke":["后","之后、未来、背面","时间轴向后。可以是身后、后继者、将来或新近出现的东西。"],"ki":["入","进入、接受、获取","进入门内或收到东西。加上 ho 可记成把新标签引进语篇。"],"ko":["法","规则、规范、约束、必然","先想到一条约束。法则、规范、必然，也可指作判断时给定的依据。"],"ku":["线","线、边、细长形状、轴","画一根细线。衣线、长轴、侧边、角和尖刺。数字七看折线。幂借上扬的指数线。"],"ga":["路","路径、位移、方向","沿路前进。移动、来去、方向，脚、腿和交通工具也能借路联想。"],"ge":["空","空间、虚空、天空、空位","抬头看天空，或看未填的空位。洞、夜空和虚构都取其中一面。数字零是空位。"],"gi":["物","个体物件、性质与类别","对象和它所属的类。性质、样品、物件、种类可以共用这个提示。"],"go":["火","火、热量、加热","火焰发热。红、暖、加热、熔化，也可用急如火来记紧迫。"],"gu":["得","达成、结果、得到、完成","拿到结果。从完成动作到结出的果实。算术中的乘积同样是所得。"],"ma":["心","情感、态度、愿望","心里有个念头。情绪、意向、愿望、关系亲疏和玩心。"],"me":["同","相等、平衡、相同","把两边放平。相同、相等、平衡和平均。"],"mi":["声","听觉、声响、音乐","声波传到耳朵。既提示声音与音乐，也提示听觉。"],"mo":["值","价值、交换、经济","想象交换时标出的价格。价值、金钱、支付、租借和交易都从这里联想。"],"mu":["木","植物、木质、种植","由树木想到枝叶、庄稼、田地和植物。数字三借一根主干分出三枝的画面。"],"sa":["开","开始、源头、产生、生长","开门、起步、发源。开始、原点、祖辈和新出现的事物。"],"se":["时","时间、时刻、期间","沿时间线找一刻或一段。日期、周期、时间定位与体貌都可能借用。"],"si":["土","大地、石质、硬实材料","脚下的土与石。地形、砖、金属、矿物、重量和硬材料。"],"so":["异","区别、选择、其他、对比","两件不一样的东西摆在面前。差别、另选、反向、判断。酸味借与甜味不同来记。"],"su":["前","之前、早、正面","顺着时间回到之前。早、原先、在前。左右采用从左到右的阅读次序。"],"fa":["气","气体、呼吸、嗅觉","从空气想到鼻子、嗅闻、呼吸、风和烟云。"],"fe":["正","肯定、许可、有益、真","画勾表示肯定或许可。好、利、赞许、愉快，以及用甜味提示好感。"],"fi":["序","顺序、位置、等级","把对象排成一列。次序、名次、相对位置和层级。"],"fo":["内","内部、盛放、包含","容器里有东西。内部、深处、存放、保护、隐私。数字四看四边围起来的空间。"],"fu":["力","能力、动力、可能、能量","用力推动物体。能力、可能性、能源、打击和机器的动力。"],"ha":["叹","感受、感叹、礼节","开口发出一声感叹。问候、礼节和感觉。重叠的 haha 沿用笑声。"],"he":["合","集合、共同、聚集","把多个对象放在一起。共同、集合、合并、阵列。数字六借六面合成一个盒子。"],"hi":["知","认知、信息、推理","信息进入头脑。知道、理解、想法、消息和学习。"],"ho":["指","回指、标签、绑定、引用","给一张卡片贴标签。绑定、回指、引语中的视角或标记。只有六个指定的 ho 词是变量。"],"hu":["变","流动、改变、转化","液体改变形状。变化、转动、滑动，或函数从输入到输出的变换。"],"la":["言","语言、话语、表述","一次言说延伸到语言、交谈、主题、叙述和报告。"],"le":["出","离开、输出、给予","从里面向外。出去、给出、传送、释放和离开。"],"li":["止","终止、界限、截至","到边界停下。终点、限制、门、闭合和阻断。"],"lo":["下","下降、减少、小、弱","向下缩小。低、小、弱、短、薄、慢，或温度低。"],"lu":["连","联结、关系、网络、配对","两点连起一条线。关系、配对、依赖、伴随、传递和网络。"],"wa":["场","场所、地域、地点","站在一个场所。地理位置、范围、使用环境。可独立指地方。"],"we":["机","机器、自动化、设备","想到替人运作的设备。机器和自动化。可独立指机器。"],"wi":["我","说话者、第一人称","指向自己。单用是根话轮的说者，联想中也借作自身。"],"wo":["水","水、液态、湿润","从一滴水想到液体、潮湿、海、泪和清洗。可独立指水。"],"ya":["具","器具、工具、手段","手边的一件工具。常在末尾提示器具，独立时也指工具。"],"ye":["人","人物、社会身份、人群","一个有身份的人。常在末尾提示人物或职业。独立时指人。"],"yo":["室","房间、建筑、居住","室内是居住、休息的空间。也提示建筑、屋面。独立时指房间。"],"yu":["你","受话者、第二人称","指向听者。说话的另一端可以提示接受者。独立时指根话轮听者。"]}
 const Entries = String.raw`
 #交际人称
@@ -1667,7 +1669,9 @@ lufolu|R>R>R|关中连|经由中间对象串联两关系||*
 luhu|R>R|对转|互换关系的前后位置||*
 luwi|R>N|关己|将关系的两个位置填上同一对象||*
 #实例操作
-pime|p>N>p|事同|同一实例，逐项加性质或成对加角色和值|可取实例的谓述 → N … 或 (R V) …，关系在前|*
+pime|p>N>e>p|事同|给同一实例逐对添加角色和值|谓述 → (角色性质或现成关系，值) …|*
+pigi|p>N>p|事性|给同一实例逐项加性质|谓述 → 一个或多个性质|*
+pilu|N>R|事连|把任意性质转成实例角色关系|角色性质 → 实例 → 充当者|*
 gipili|p>N>p|性事限|给实例加性质|谓述 → 实例性质|*
 piho|p>N|事指|抽出满足谓述的实例性质||*
 pisalu|p>R>e>p|事首关|给实例添一个角色及其值|谓述 → 角色关系 → 参与对象|*
@@ -2028,7 +2032,7 @@ tuhe|N|文合|书，按部或按册计
 tuleya|N|文出具|笔
 we|N|机|机器
 wofo|N|水容|瓶子
-ya|N|具|工具
+ya|N|具|工具|pime ya 后接这一次用作工具的对象
 yeyowa|N|人住处|房屋
 yo|N|室|房间
 yoli|N|室界|墙
@@ -2062,7 +2066,7 @@ sagi|N|开物|开着|可开闭的对象
 pidepa|R|事部分|事件部分|局部实例 → 整体实例
 pidofe|R|事有利|受益|实例 → 受益者
 pidopu|R|事有损|受损|实例 → 受损者
-pidoya|R|事用具|本次使用的工具|实例 → 实用工具
+pidoya|R|事用具|本次使用的工具（旧写法）|实例 → 工具。新句用 pime ya 或 ya i pilu
 pifogi|R|事中物|主题角色|实例 → 主题物
 pifusa|R|事可开|使能|条件 → 目标实例
 pigako|R|事达法|手段|实例 → 方式
@@ -2296,7 +2300,7 @@ siwa|N|土场|陆地
 siwowa|N|沙海场|海滩
 tasi|N|高土|山
 tayewa|N|大人场|城市
-wa|N|场|地方
+wa|N|场|地方|pime wa 后接这一次的地点
 wapa|N|场分|地区
 wobisi|N|水围土|岛屿
 woda|N|海广|海
@@ -3396,12 +3400,24 @@ function atom(w){
  return node(w,e.type,[],{definition:e.definition,tag,target:R.targets.has(w)?1:-1,plain:!e.special})
 }
 // 两种修饰共用严格的分组规则。关系的值留在本对中，不能在外层统一提升。
-const modifierWords=set('pime gipili pisalu dasefo libose');
-const folding=w=>w==='gime'||w==='pime';
+const modifierWords=set('pime pigi gipili pisalu dasefo libose');
+const folding=w=>w==='gime'||w==='pime'||w==='pigi';
 function foldSignature(w){
- if(!folding(w))return '';
- const t=w==='gime'?'N':'p';
- return t+' + N … → '+t+'　或　'+t+' + (R V) … → '+t
+ if(w==='pime')return 'p + (K V) … → p';
+ if(w==='pigi')return 'p + N … → p';
+ return w==='gime'?'N + N … → N　或　N + (R V) … → N':''
+}
+function foldHelp(w){
+ if(w==='pime')return 'K 可填任意性质 N，自动用 pilu 转成角色。也可直接填关系 R。V 可填实体、性质或量词。';
+ if(w==='pigi')return '各项都直接描述同一次动作。要说谁充当什么，请另接 ni pime。';
+ return 'V 可填实体、性质或量词。第一项决定整组的读法，切换时另起一组。'
+}
+function foldLabel(w){
+ return w==='pime'?'角色配对':w==='pigi'?'实例性质':w==='gime'?'双模式':''
+}
+// 角色位只看类型。将 N 提升成 R，保留性质表达式本身，不查询一张角色词表。
+function asRole(x){
+ return x.t==='N'?node('pilu','R',[x]):x
 }
 function compileFold(w,head,raw,log){
  const baseType=w==='gime'?'N':'p',first=head.a.length?0:1;
@@ -3409,18 +3425,26 @@ function compileFold(w,head,raw,log){
  const base=head.a[0]||arg(raw.args[0],baseType);
  if(base.t!==baseType)fail(w+' 左项需要 '+baseType+'，实际为 '+base.t,raw.at);
  const rest=raw.args.slice(first),name=raw.head.w||w;
- if(rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
- const initial=arg(rest[0],'N'),pairs=initial.t==='R';
- if(!pairs&&initial.t!=='N')fail(name+' 先写性质 N 或关系 R，关系在值之前',rest[0].at);
- const args=[base],items=[];
+ if(w==='gime'&&rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
+ const initial=arg(rest[0],'N'),pairs=w==='pime'||w==='gime'&&initial.t==='R';
+ const args=[base],items=[],lifted=[];
  for(let i=0;i<rest.length;i+=pairs?2:1){
-  const part=rest[i],x=i?arg(part,pairs?'R':'N'):initial;
-  if(x.t!==initial.t)fail(name+' 不能混排性质和关系，换模式请另起一组 ni '+name,part.at);
-  args.push(x);
+  const part=rest[i],x=i?arg(part,w==='gime'&&pairs?'R':'N'):initial;
+  if(w==='pime'){
+   if(x.t!=='R'&&x.t!=='N')fail(name+' 第 '+(i/2+1)+' 对先写角色性质 N 或关系 R，再写值',part.at);
+   lifted.push(x.t==='N');
+   if(x.t==='N')log.push(name+' 将 '+R.tree(part)+' 按 pilu 提升为角色关系 N → R');
+   args.push(asRole(x))
+  }else{
+   if(w==='pigi'&&x.t!=='N')fail(name+' 只接实例性质 N，添加角色和值请用 pime',part.at);
+   if(!i&&!pairs&&x.t!=='N')fail(name+' 先写性质 N 或关系 R，关系在值之前',part.at);
+   if(x.t!==initial.t)fail(name+' 不能混排性质和关系，换模式请另起一组 ni '+name,part.at);
+   args.push(x)
+  }
   const item=[R.tree(part)];
   if(pairs){
    const next=rest[i+1];
-   if(!next)fail(name+' 第 '+(i/2+1)+' 对缺少值，请在关系后补 e、N 或 Q',part.at);
+   if(!next)fail(name+' 第 '+(i/2+1)+' 对缺少值，请补 e、N 或 Q'+(w==='pime'?'。只修饰实例本身请用 pigi':''),part.at);
    let v=arg(next,'e');
    if(!['e','N','Q'].includes(v.t))fail(name+' 第 '+(i/2+1)+' 对需要值 e、N 或 Q，实际为 '+v.t,next.at);
    if(v.t==='N'){
@@ -3435,7 +3459,7 @@ function compileFold(w,head,raw,log){
   items.push(item)
  }
  log.push(name+'　'+(w==='gime'?'共用对象 x':'共用实例 r')+'　'+items.map(item=>item.join(' → ')).join('　·　')+'　结果 '+baseType);
- return node(w,baseType,args,{fold:{name,pairs,items},at:raw.head.at||raw.at})
+ return node(w,baseType,args,{fold:{name,pairs,items,lifted},at:raw.head.at||raw.at})
 }
 function compile(raw,log,want='p'){
  if(raw.w){
@@ -3529,7 +3553,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
  function quantify(q,c,body){
   const w=q.w,[p,b]=q.a;
   // 只填左项的实例修饰词是 Q。把后文性质直接施于该实例，保留主句量词的作用域。
-  if(w==='pime'||w==='gipili')return apply(q,c,node('','N',[],{continuation:body}));
+  if(w==='pigi'||w==='gipili')return apply(q,c,node('','N',[],{continuation:body}));
   const x=lit(fresh()),v=x.value;
   if(q.value)return call(q.value,['λ'+v+'.'+isolated(c,d=>body(x,d))]);
   if(w==='doti'&&!q.keep&&q.pass){
@@ -3561,10 +3585,10 @@ function analyze(text,{fragment=false,alternate=false}={}){
  }
  // 在核心谓述的量词之内只创建一次 r。由内到外施加修饰，piho 则传入确定的 r。
  function conditions(z,c,subject){
-  const result=[],pairs=z.fold?z.fold.pairs:z.w==='pisalu';
+  const result=[],pairs=z.fold?z.fold.pairs:z.w==='pisalu'||z.w==='pime';
   const end=z.w==='gime'?z.a.length-1:z.a.length;
   for(let i=1;i<end;i+=pairs?2:1){
-   const prop=z.a[i];
+   const prop=z.w==='pime'?asRole(z.a[i]):z.a[i];
    if(z.w==='dasefo'||z.w==='libose'){
     result.push(call(z.w,[subject.value,isolated(c,d=>render(prop,d))]))
    }else result.push(pairs?apply(prop,c,subject,z.a[i+1]):apply(prop,c,subject))
@@ -3587,7 +3611,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
   if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
   if(z.tag)return label(c,w);
   if(w==='suho'){if(!c.prev)fail('上句缺少唯一可接续对象，请用明确标签');return c.prev.key?label(c,c.prev.key):c.prev.v}
-  if(t==='Q'&&(w==='pime'||w==='gipili'))return lambda(z,c);
+  if(t==='Q'&&(w==='pigi'||w==='gipili'))return lambda(z,c);
   if(t==='Q')return 'λP.'+isolated(c,d=>quantify(z,d,x=>'P('+x.value+')'));
   if(!['p','a','e'].includes(t))return lambda(z,c);
   if(w==='kiho'&&!(B&&B.w))return call('kiho',a.map(x=>render(x,c)));
@@ -3599,6 +3623,11 @@ function analyze(text,{fragment=false,alternate=false}={}){
   if(t==='p'&&w!=='heho'&&!quant.has(w)){
    const i=a.findIndex((x,k)=>x.t==='Q'&&!(w==='giluli'&&k===2)&&!(w==='gime'&&k<a.length-1));
    if(i>=0)return quantify(a[i],c,(x,d)=>render({...z,a:a.map((v,k)=>k===i?x:v)},d,r,mods))
+  }
+  if(w==='pilu'){
+   // 简单的原始性质用名称简写。组合性质在独立作用域内展开，保留绑定环境。
+   const concept=A.plain&&!A.definition&&!A.a.length?A.w:sub(A);
+   return call('角色',[sub(B),'⟨'+concept+'⟩',sub(C)])
   }
   if(w==='gime'){
    const subject=a[a.length-1];
@@ -3768,7 +3797,7 @@ function select(z,c){
  for(const [key,value] of root.env)if(!key.startsWith('·'))labels[key]=value;
  return {steps,turns,log,alerts,formula:close(root,root.lines.length===1?root.lines[0]:join(root.lines,dialogue?'；':'∧')),labels}
 }
-return {analyze,slots,compile,symbols,constants,foldSignature};
+return {analyze,slots,compile,symbols,constants,foldSignature,foldLabel,foldHelp};
 })();
 if(typeof module!=='undefined')module.exports=Logic;
 
@@ -3839,7 +3868,9 @@ const Patterns={
  heluhe:["relAnd","wi na gupo heluhe mamelu ni yu"],
  lufolu:["relThen","wi na gupo lufolu mamelu ni yu"],
  luwi:["self","wi na mamelu luwi"],
- pime:["sameEvent","wi papi togi ni pime pidoya paya dowafi towa"],
+ pime:["sameEvent","wi papi togi ni pime ya paya wa towa"],
+ pigi:["eventProperties","wi papi togi ni pigi mapi tosupo"],
+ pilu:["asRole","wi papi togi ni piho ni kiho hoti tosupo. hoti ya i pilu pegi."],
  gipili:["modify","na wi hegapi ni gipili logase"],
  pisalu:["relate","na wi bebe ni pisalu dowafi towa"],
  piho:["expose","na wolo piho ni doti tosupo"],
@@ -4214,7 +4245,8 @@ const Personal=(()=>{
   const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Set();
   return rows.map(row=>{
    const word=spelling(row);
-   if(onRename&&(word==='gime'||word==='pime')){
+   if(row&&row.script==='@sameEvent'&&row.type==='p>N>p')row={...row,type:core.get('pime').type};
+   if(onRename&&['gime','pime','pigi','pilu'].includes(word)){
     if(renamed.has(word))fail('词条重复 · '+word);
     const units=Object.keys(dict.Parts);
     const suffix=units.concat(...units.map(a=>units.map(b=>a+b))).find(s=>!core.has(word+s)&&!taken.has(word+s));
@@ -4272,7 +4304,7 @@ let all=[...Words.values()];
 const cats=id('category'),q=id('q');
 for(const t of new Set(all.map(x=>x.topic)))cats.add(new Option(t,t));
 cats.add(new Option('个人词条','个人词条'));
-const hit=x=>'<button class="hit" data-word="'+x.word+'"><b>'+x.word+'</b><span>'+esc(x.meaning)+'</span><small>'+esc(Logic.foldSignature(x.primitive||x.word)?'双模式':x.type)+'</small></button>';
+const hit=x=>'<button class="hit" data-word="'+x.word+'"><b>'+x.word+'</b><span>'+esc(x.meaning)+'</span><small>'+esc(Logic.foldLabel(x.primitive||x.word)||x.type)+'</small></button>';
 let list=[],limit=60,cv='';
 function matches(){
  html('matches',list.slice(0,limit).map(hit).join('')+(list.length>limit?'<button id="more">再显示 60 条</button>':''));
@@ -4287,11 +4319,11 @@ function select(w,focus=false){
  const op=x.primitive||w,modes=Logic.foldSignature(op),sign=Logic.symbols[op]||Logic.constants[op]||'';
  const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(Array.from(x.hint)[i])+'」</small></a>').join('');
  const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
- const related={gime:'pime',pime:'gime',gidahe:'gime',giluhe:'gime',giluli:'gime',gipili:'pime',pisalu:'pime'}[op];
+ const related={gime:'pime',pime:'pilu',pilu:'pime',pigi:'pime',ya:'pime',wa:'pime',pidoya:'pime',gidahe:'gime',giluhe:'gime',giluli:'gime',gipili:'pigi',pisalu:'pime'}[op];
  const ex=examples[w];
- html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(modes?'双模式':x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
+ html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(Logic.foldLabel(op)||x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
  '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(modes||Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
- (modes?'<p>V 可填实体、性质或量词。第一项决定整组的读法，切换时另起一组。<a href="learn.html#s9">第九课 →</a></p>':'')+
+ (modes?'<p>'+esc(Logic.foldHelp(op))+' <a href="learn.html#s9">第九课 →</a></p>':'')+
  (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
  (x.special?'<p><a href="special.html#op-'+op+'">特殊实词详解 · @'+Patterns[op][0]+'</a></p>':'')+
  (related?'<p>参看 '+entryLink(related)+'　'+esc(Words.get(related).meaning)+'</p>':'')+
@@ -4371,7 +4403,7 @@ pattern.onchange=()=>{
 id('script').oninput=()=>preset(Personal.commands.get(id('script').value.trim()));
 function signature(){
  const modes=Logic.foldSignature(pattern.value);
- if(modes){id('signature').textContent=modes+'　V 为 e、N 或 Q';return}
+ if(modes){id('signature').textContent=modes+'　'+Logic.foldHelp(pattern.value);return}
  const sig=Logic.slots(id('type').value),out=sig.pop();
  id('signature').textContent=(sig.map((t,i)=>'$'+(i+1)+' '+t).join('，')||'无参数')+'　→　'+({p:'命题',e:'实体',a:'交际行为'}[out]||out)
 }

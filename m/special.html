@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>特殊实词详解 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=5"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>特殊实词详解 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=6"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
 <main class="wrap">
-<div class="bookhead row spread"><div class="tag">337 个特殊实词　/　24 类</div><a href="guide.html">语义脚本指南 →</a></div>
+<div class="bookhead row spread"><div class="tag">339 个特殊实词　/　24 类</div><a href="guide.html">语义脚本指南 →</a></div>
 <div class="bookgrid"><aside id="toc" aria-label="分类"><a href="#s1">交际人称 · 5</a>
 <a href="#s2">变量、绑定与回指 · 9</a>
 <a href="#s3">量化与定指 · 18</a>
 <a href="#s4">真值与同一性 · 13</a>
 <a href="#s5">性质与关系操作 · 18</a>
-<a href="#s6">实例操作 · 4</a>
+<a href="#s6">实例操作 · 6</a>
 <a href="#s7">命题报告 · 6</a>
 <a href="#s8">转述与指称 · 13</a>
 <a href="#s9">时间对象与实例 · 7</a>
@@ -411,14 +411,26 @@
 <a class="example" href="read.html?text=wi%20na%20mamelu%20luwi&amp;fragment=1"><code>wi na mamelu luwi</code><small>查看逐词义与推导 →</small></a>
 <div class="row spread"><code>@self</code><a href="lex.html?pattern=luwi">套用范式 →</a></div></section>
 <h2 id="s6">实例操作</h2><section id="op-pime" class="op">
-<div class="row spread"><h3><a href="lex.html?word=pime#w-pime">pime</a>　同一实例，逐项加性质或成对加角色和值</h3><code>双模式</code></div>
-<p>给一个能取出实例的谓述。后接一串性质，或一串「角色关系 值」，每项说的都是这一次 r。值可用实体、性质或量词。主句量词包住 r，角色量词默认只管本对。用 ni pime 切换模式，仍共用 r。要否定整件事，把 pufe 放在修饰之后。</p>
-<small>p + N … → p　或　p + (R V) … → p　可取实例的谓述 → N … 或 (R V) …，关系在前</small>
-<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20mapi%20tosupo"><code>wi papi togi ni pime mapi tosupo</code><small>性质模式</small></a><a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20pidoya%20paya%20dowafi%20towa&amp;fragment=1"><code>wi papi togi ni pime pidoya paya dowafi towa</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><h3><a href="lex.html?word=pime#w-pime">pime</a>　给同一实例逐对添加角色和值</h3><code>角色配对</code></div>
+<p>在可取实例的谓述后连续写「角色 值」。任意性质都可直接作角色，包括复合性质和自定义词。角色位自动补 pilu，值位的性质则补存在量词。已有关系可以直接作第一项。每对都指向同一次实例，缺值时报错。只描述实例的性质请用 pigi。</p>
+<small>p + (K V) … → p　谓述 → (角色性质或现成关系，值) …</small>
+<a class="example" href="read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi"><code>wi delofi ni pime lomeya sigisi</code><small>把石头当椅子</small></a><a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa&amp;fragment=1"><code>wi papi togi ni pime ya paya wa towa</code><small>查看逐词义与推导 →</small></a>
 <div class="row spread"><code>@sameEvent</code><a href="lex.html?pattern=pime">套用范式 →</a></div></section>
+<section id="op-pigi" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pigi#w-pigi">pigi</a>　给同一实例逐项加性质</h3><code>实例性质</code></div>
+<p>每个性质都直接描述同一个实例。mapi tosupo 表示有意且在昨天。若要追加工具、地点等角色，用 ni 收起本组再接 pime。</p>
+<small>p + N … → p　谓述 → 一个或多个性质</small>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo&amp;fragment=1"><code>wi papi togi ni pigi mapi tosupo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@eventProperties</code><a href="lex.html?pattern=pigi">套用范式 →</a></div></section>
+<section id="op-pilu" class="op">
+<div class="row spread"><h3><a href="lex.html?word=pilu#w-pilu">pilu</a>　把任意性质转成实例角色关系</h3><code>N&gt;R</code></div>
+<p>把任意性质转为二元关系。第一位是实例，第二位是充当者。ya i pilu 表示在那一次充当工具。pime 已在角色位内置此步，只有单独谈论已知实例时才需要显式写出。</p>
+<small>$1 N　$2 e　$3 e → p　角色性质 → 实例 → 充当者</small>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20piho%20ni%20kiho%20hoti%20tosupo.%20hoti%20ya%20i%20pilu%20pegi.&amp;fragment=1"><code>wi papi togi ni piho ni kiho hoti tosupo. hoti ya i pilu pegi.</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@asRole</code><a href="lex.html?pattern=pilu">套用范式 →</a></div></section>
 <section id="op-gipili" class="op">
 <div class="row spread"><h3><a href="lex.html?word=gipili#w-gipili">gipili</a>　给实例加性质</h3><code>p&gt;N&gt;p</code></div>
-<p>单项写法，也可用 pime。先给能提取实例的命题，再以性质修饰这个实例。连用时沿用同一实例。</p>
+<p>单项写法，也可用 pigi。先给能提取实例的命题，再以性质修饰这个实例。连用时沿用同一实例。</p>
 <small>$1 p　$2 N → p　谓述 → 实例性质</small>
 <a class="example" href="read.html?text=na%20wi%20hegapi%20ni%20gipili%20logase&amp;fragment=1"><code>na wi hegapi ni gipili logase</code><small>查看逐词义与推导 →</small></a>
 <div class="row spread"><code>@modify</code><a href="lex.html?pattern=gipili">套用范式 →</a></div></section>

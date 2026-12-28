@@ -4,7 +4,7 @@ const {Words,Parts}=require('./m/words'),R=require('./m/parse'),M=require('./m/m
 const parse=s=>M.analyze(s),formula=s=>parse(s).formula
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8')
 assert.equal(Parts&&Object.keys(Parts).length,63)
-assert.equal(Words.size,1564)
+assert.equal(Words.size,1566)
 assert.equal(new Set([...Words.values()].map(x=>x.topic)).size,58)
 let derived=0,examples=0
 for(const [w,e] of Words){
@@ -99,7 +99,7 @@ P.install([P.check({...base,script:''})])
 assert.equal(formula('yu pugeyo'),'∃r1.pugeyo(r1, yu)')
 P.install([])
 assert.throws(()=>formula('yu pugeyo'))
-assert.equal(Words.size,1564)
+assert.equal(Words.size,1566)
 for(const [left,link,right] of [['geka','i','dagi'],['wo','i','doti'],['yu','i','migu'],['tuhe','u','doti'],['wi','u','migu']]){
  const pair=R.tree(R.parse(left+' '+link+' '+right)[0])
  assert.equal(pair,R.tree(R.parse('na '+left+' '+right+' ni')[0]))
@@ -109,7 +109,7 @@ assert.equal(formula('wi u migu mifepi'),formula('na wi migu ni mifepi'))
 assert.equal(formula('wi gado tuhe u doti'),formula('wi gado na tuhe doti ni'))
 
 const corpus=require('./m/corpus.json'),math=require('./m/math'),patterns=require('./m/patterns')
-assert.equal(corpus.length,326)
+assert.equal(corpus.length,331)
 assert.equal(new Set(corpus.map(x=>x[1])).size,24)
 for(const [i,[number,group,label,s,alternate]] of corpus.entries()){
  assert.equal(number,i+1)
@@ -143,44 +143,71 @@ assert.equal(formula('wi tupo na tuhe gime lataga na ye dagi'),formula('wi tupo 
 assert.equal(formula('togi na dogeka gime pupote'),formula('dogeka giluhe pupote togi'))
 assert.match(formula(sample(320)),/tuhe\(r\d+, x1\).*lataga\(r\d+, x1, yu\).*dowafi\(r\d+, x1, towa\).*tupo\(r\d+, wi, x1\)/)
 assert.match(formula('na tuhe gime lataga yu ni gime fepo ni geyo'),/lataga\(r\d+, x1, yu\).*fepo\(r\d+, x1\).*geyo\(r\d+, x1\)/)
-assert.deepEqual(parse(sample(323)).steps[0].folds.map(x=>x.items),[[['mapi']],[['pidoya','paya'],['dowafi','towa']]])
-assert.equal(formula(sample(322)),formula(modify+'pidoya paya ni pime dowafi towa'))
-assert.equal(formula(sample(323)),formula(cut+'gipili mapi ni pisalu pidoya paya ni pisalu dowafi towa'))
-assert.match(formula(sample(323)),/^∃r1\.\(papi\(r1, .*mapi\(r\d+, r1\).*pidoya\(r\d+, r1, x\d+\).*dowafi\(r\d+, r1, towa\)/)
-assert.match(formula(sample(39)),/^∀x1.*∃x3.*∃r5\.\(tupo\(r5, x1, x3\).*dowafi\(r\d+, r5, towa\)/)
-assert.match(formula(sample(324)),/^∀x1.*∃r3\.\(papi\(r3, x1, togi\).*∃x4.*pidoya\(r\d+, r3, x4\)/)
-assert.match(formula(sample(325)),/^∃r1.*∀x2.*pidoya\(r\d+, r1, x2\)/)
-assert.match(formula(sample(326)),/^∃x1.*papi\(x1, .*mapi\(r\d+, x1\).*pidoya\(r\d+, x1, pegi\)/)
+assert.deepEqual(parse(sample(323)).steps[0].folds.map(x=>x.items),[[['mapi']],[['ya','paya'],['wa','towa']]])
+assert.deepEqual(parse(sample(331)).steps[0].folds[0].lifted,[true,false])
+assert.equal(formula(sample(322)),formula(modify+'ya paya ni pime wa towa'))
+assert.equal(formula(sample(322)),formula(sample(330)))
+assert.match(formula(modify+'paya ya'),/ya\(r3, x2\) ∧ 角色\(r1, ⟨paya⟩, x2\)/)
+assert.ok(!corpus.some(x=>x[3].includes('pidoya')))
+assert.equal(formula(sample(323)),formula(cut+'gipili mapi ni pisalu ya i pilu paya ni pisalu wa i pilu towa'))
+assert.match(formula(sample(323)),/^∃r1\.\(papi\(r1, .*mapi\(r\d+, r1\).*角色\(r1, ⟨ya⟩, x\d+\).*角色\(r1, ⟨wa⟩, towa\)/)
+assert.match(formula(sample(39)),/^∀x1.*∃x3.*∃r5\.\(tupo\(r5, x1, x3\).*角色\(r5, ⟨wa⟩, towa\)/)
+assert.match(formula(sample(324)),/^∀x1.*∃r3\.\(papi\(r3, x1, togi\).*∃x4.*角色\(r3, ⟨ya⟩, x4\)/)
+assert.match(formula(sample(325)),/^∃r1.*∀x2.*角色\(r1, ⟨ya⟩, x2\)/)
+assert.match(formula(sample(326)),/^∃x1.*papi\(x1, .*mapi\(r\d+, x1\).*角色\(x1, ⟨ya⟩, pegi\)/)
+assert.match(formula(sample(327)),/sigisi\(r\d+, x2\) ∧ 角色\(r1, ⟨lomeya⟩, x2\)/)
+assert.doesNotMatch(formula(sample(327)),/lomeya\(/)
+assert.match(formula(sample(329)),/角色\(r1, ⟨λx2.*meya\(r\d+, x2\).*lote\(r\d+, x2\).*⟩, pegi\)/)
+assert.match(formula(modify+'aMira yu'),/角色\(r1, ⟨借\["Mira"\]⟩, yu\)/)
+// 每个内置 N 在角色位都应与显式 pilu 等价。完整括组可避免各词的紧缩元音差异。
+let roles=0
+for(const [k,x] of Words)if(x.type==='N'){
+ const auto=formula(modify+k+' yu')
+ assert.match(auto,/角色\(r1, ⟨/,k)
+ assert.equal(auto,formula(modify+'na '+k+' pilu ni yu'),k)
+ roles++
+}
+console.log('Implicit roles verified',roles)
+try{
+ P.install([P.check({...base,script:''})])
+ assert.match(formula(modify+base.word+' yu'),/角色\(r1, ⟨pugeyo⟩, yu\)/)
+ P.install(custom)
+ assert.match(formula(modify+base.word+' yu'),/角色\(r1, ⟨λx2.¬\(.*geyo\(r\d+, x2\).*⟩, yu\)/)
+}finally{P.install([])}
 assert.match(formula(sample(155)+' ni pime dowafi towa'),/^∃r1.*buki\(r1, .*buki\(r1, .*dowafi\(r\d+, r1, towa\)/)
 assert.throws(()=>parse(sample(155).replace('ludupi','helidu')+' ni pime dowafi towa'),/单一实例/)
 assert.match(formula(sample(79)),/pidofe\(r\d+, r1,/)
 assert.equal(math.analyze(R.parse(sample(95)))[0],'dahe(2) ∧ tipadu(2)')
-assert.equal(formula('na wi papi togi ni pime ni tosupo'),formula(modify+'tosupo'))
-assert.match(formula(modify+'pidoya paya pidoya pegi'),/pidoya\(r\d+, r1, x\d+\).*pidoya\(r\d+, r1, pegi\)/)
+assert.equal(formula('na wi papi togi ni pigi ni tosupo'),formula(cut+'pigi tosupo'))
+assert.match(formula(modify+'ya paya ya pegi'),/角色\(r1, ⟨ya⟩, x\d+\).*角色\(r1, ⟨ya⟩, pegi\)/)
+assert.match(formula(modify+'mapi tosupo'),/角色\(r1, ⟨mapi⟩, x2\)/)
+assert.doesNotMatch(formula(sample(321)),/角色/)
 assert.match(formula(modify+'na dowafi luhu ni towa'),/dowafi\(r\d+, towa, r1\)/)
 assert.match(formula(modify+'bapo paya'),/bapo\(r\d+, r1, dula\(/)
-assert.match(formula(modify+'pidoya na paya kiho hoti. hoti fepo.'),/pidoya\(r\d+, r1, x2\).*fepo\(r\d+, x2\)/)
-assert.match(formula('wi tupo tuhe ni pime dowafi towa. suho fepo.'),/tuhe\(r\d+, x2\).*fepo\(r\d+, x2\)/)
-assert.match(formula('wi lale yu na howi gado tule ni ni pime mapi'),/lale\(r1, .*mapi\(r\d+, r1\)/)
-assert.match(formula(modify+'mapi ni pufe'),/^¬\(∃r1/)
-assert.throws(()=>parse(cut+'pufe ni pime mapi'),/没有可提取的单一实例/)
-for(const prefix of [modify,'wi tupo na tuhe gime ']){
- for(const [tail,error] of [['pidoya paya dowafi',/第 2 对缺少值/],['pidoya dowafi towa',/第 1 对需要值/],['mapi pidoya paya',/不能混排/],['pidoya paya mapi',/不能混排/],['towa dowafi',/关系在值之前/],['aMira',/明确的 N 或 R/]])
-  assert.throws(()=>parse(prefix+tail),error)
-}
+assert.match(formula(modify+'ya na paya kiho hoti. hoti fepo.'),/角色\(r1, ⟨ya⟩, x2\).*fepo\(r\d+, x2\)/)
+assert.match(formula('wi tupo tuhe ni pime wa towa. suho fepo.'),/tuhe\(r\d+, x2\).*fepo\(r\d+, x2\)/)
+assert.match(formula('wi lale yu na howi gado tule ni ni pigi mapi'),/lale\(r1, .*mapi\(r\d+, r1\)/)
+assert.match(formula(cut+'pigi mapi ni pufe'),/^¬\(∃r1/)
+assert.throws(()=>parse(cut+'pufe ni pime ya pegi'),/没有可提取的单一实例/)
+assert.throws(()=>parse(cut+'pigi mapi dowafi towa'),/只接实例性质/)
+for(const [tail,error] of [['ya',/第 1 对缺少值/],['ya paya wa',/第 2 对缺少值/],['ya dowafi towa',/第 1 对需要值/],['towa wa',/先写角色/]])
+ assert.throws(()=>parse(modify+tail),error)
+for(const [tail,error] of [['lataga yu dowafi',/第 2 对缺少值/],['mapi lataga paya',/不能混排/],['lataga yu mapi',/不能混排/],['towa dowafi',/关系在值之前/],['aMira',/明确的 N 或 R/]])
+ assert.throws(()=>parse('wi tupo na tuhe gime '+tail),error)
+assert.equal(P.decode(P.encode([{...base,script:'@sameEvent',type:'p>N>p'}]))[0].type,Words.get('pime').type)
 const conflicts=[{...base,word:'gime',hint:'性同'},{...base,word:'pime'},base],changes=[]
 const recovered=P.decode(P.encode(conflicts),(old,next)=>changes.push([old,next]))
 assert.equal(changes.length,2)
 assert.deepEqual(P.decode(P.encode(recovered)),recovered)
 assert.throws(()=>P.decode(P.encode(conflicts)),/已收录/)
-for(const [word,n] of [['gime',319],['pime',321]]){
+for(const [word,ids] of [['gime',[319,320]],['pime',[322,323,329]],['pigi',[321,323]],['pilu',[326,330]]]){
  const alias=P.check({...base,type:Words.get(word).type,script:'@'+patterns[word][0]})
  try{
   P.install([alias])
-  for(const i of [n,n+1])assert.equal(formula(sample(i).replace(word,alias.word)),formula(sample(i)))
+  for(const i of ids)assert.equal(formula(sample(i).replaceAll(word,alias.word)),formula(sample(i)))
  }finally{P.install([])}
 }
-assert.equal(Object.keys(patterns).length,337)
+assert.equal(Object.keys(patterns).length,339)
 for(const [word,[code,sample,alternate]] of Object.entries(patterns)){
  const {type,meaning}=Words.get(word),word2='bubububu'
  assert.ok(outputs.special.includes('id="op-'+word+'"')&&detail[word].length>=12,word)

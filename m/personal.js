@@ -95,7 +95,8 @@ const Personal=(()=>{
   const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Set();
   return rows.map(row=>{
    const word=spelling(row);
-   if(onRename&&(word==='gime'||word==='pime')){
+   if(row&&row.script==='@sameEvent'&&row.type==='p>N>p')row={...row,type:core.get('pime').type};
+   if(onRename&&['gime','pime','pigi','pilu'].includes(word)){
     if(renamed.has(word))fail('词条重复 · '+word);
     const units=Object.keys(dict.Parts);
     const suffix=units.concat(...units.map(a=>units.map(b=>a+b))).find(s=>!core.has(word+s)&&!taken.has(word+s));

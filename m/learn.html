@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>简明教材　/　九课入门 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=5"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>简明教材　/　九课入门 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=6"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a aria-current="page" href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
@@ -92,13 +92,16 @@
 <p>把 gi 想成对象，pi 想成一次动作，me 表示“同一个”。gime 在说哪一个对象。这里先说猫，再加黑、漂亮，三个性质共用一个对象。</p>
 <a class="example" href="read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>
 <p>也可以两两一组。lataga yu 是“关于你”，dowafi towa 是“位于这里”。先说关系，再说它连接的对象。两组都在说这本书。</p>
-<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20mapi%20tosupo"><code>wi papi togi ni pime mapi tosupo</code><small>我昨天有意切了这个。</small></a>
-<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20pidoya%20paya%20dowafi%20towa"><code>wi papi togi ni pime pidoya paya dowafi towa</code><small>我用一把刀在这里切这个。</small></a>
-<p>pime 在说哪一次动作。ni 先把 wi papi togi 收成一个谓述。第一句逐项加上“有意、在昨天”。第二句里 pidoya 表示使用的工具，paya 表示刀。刀和地点都属于同一次切割。</p>
-<p>看第一个修饰项。若是性质，就逐个读性质。若是关系，就始终按“关系、值”读。值本身是性质时，在这个位置读成“某个这样的对象”。切换模式前用 ni 收起前一组，再接相同的修饰词。</p>
-<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20mapi%20ni%20pime%20pidoya%20paya%20dowafi%20towa"><code>wi papi togi ni pime mapi ni pime pidoya paya dowafi towa</code><small>我有意用一把刀在这里切这个。两次 pime 说的仍是同一次切割。</small></a>
-<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20mapi%20ni%20pufe"><code>wi papi togi ni pime mapi ni pufe</code><small>我没有故意切这个。先说明什么叫故意切，再否定整件事。</small></a>
-<details class="exercise"><summary>练习　怎样说“我在这里用那个东西打开这个”？打开是 dosa，那个东西是 pegi。</summary><a class="example" href="read.html?text=wi%20dosa%20togi%20ni%20pime%20pidoya%20pegi%20dowafi%20towa"><code>wi dosa togi ni pime pidoya pegi dowafi towa</code><small>把“工具、那个东西”和“地点、这里”各读成一对。只有一个打开实例。</small></a></details>
+<a class="example" href="read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>
+<p>lomeya 是“椅子”，sigisi 是“石头”。两个词都是性质。放在 pime 后面，前一个说充当什么，后一个说由什么来充当。石头只在这次坐的时候充当椅子，平时仍可以是块石头。</p>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>
+<p>ni 收起 wi papi togi。pime 后面每两项读成一对。ya 是工具，paya 是刀，合起来说“一把刀充当工具”。wa 是地方，towa 是这里，合起来说“这里是地点”。两对都属于同一次切割。</p>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20paya%20ya"><code>wi papi togi ni pime paya ya</code><small>我拿一件工具当刀切这个。顺序调换后，只断言它是工具，在这次切割中当刀用。</small></a>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo"><code>wi papi togi ni pigi mapi tosupo</code><small>我昨天有意切了这个。</small></a>
+<p>如果只想说这次切割是有意的、发生在昨天，改用 pigi。它后面的每个性质都直接描述这次动作。用 ni 收好一组，再接 pime，就能给同一次动作补角色。</p>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20pime%20ya%20paya%20wa%20towa"><code>wi papi togi ni pigi mapi ni pime ya paya wa towa</code><small>我有意用一把刀在这里切这个。</small></a>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20pufe"><code>wi papi togi ni pigi mapi ni pufe</code><small>我没有故意切这个。先说明什么叫故意切，再否定整件事。</small></a>
+<details class="exercise"><summary>练习　怎样说“我在这里用那个东西打开这个”？打开是 dosa，那个东西是 pegi。</summary><a class="example" href="read.html?text=wi%20dosa%20togi%20ni%20pime%20ya%20pegi%20wa%20towa"><code>wi dosa togi ni pime ya pegi wa towa</code><small>ya pegi 说明工具是那个东西，wa towa 说明地点是这里。只有一个打开实例。</small></a></details>
 <h2 id="s10">速记</h2>
 <div class="wide"><table>
 <tr><th>读到</th><th>先做什么</th></tr>
@@ -111,7 +114,10 @@
 <tr><td>句尾接 ni 和算子</td><td>把算子作用到前面的整组</td></tr>
 <tr><td>nane 和 neni</td><td>开始和结束一段，收回本段新标签</td></tr>
 <tr><td>a、o、e 加音译词体</td><td>前缀轻读，词体第一拍重读</td></tr>
-<tr><td>gime / pime</td><td>同一对象 / 同一实例。首项为性质则逐项读，为关系则按关系和值配对</td></tr>
+<tr><td>gime</td><td>给同一对象连续加性质，或成对加关系和值</td></tr>
+<tr><td>pigi</td><td>给同一次动作逐项加性质</td></tr>
+<tr><td>pime</td><td>给同一次动作逐对加角色和值。任意性质都可充当角色</td></tr>
+<tr><td>pilu</td><td>显式把角色性质变成关系，供已知实例使用</td></tr>
 <tr><td>需要接续对象</td><td>上句唯一候选用 suho，跨多句用标签</td></tr>
 <tr><td>转述中的人称</td><td>wi、yu 看当前话轮，howi、hoyu 看最近一次转述</td></tr>
 </table></div><br><a class="go" href="spec.html">查阅语言设定 →</a></article></div>

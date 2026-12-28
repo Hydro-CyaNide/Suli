@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语言设定 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=5"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语言设定 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=6"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a aria-current="page" href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
@@ -73,16 +73,20 @@
 <a class="example" href="read.html?text=geka%20i%20dagi%20mifepi"><code>geka i dagi mifepi</code><small>紧缩得到同一组。</small></a>
 <a class="example" href="read.html?text=wi%20gado%20tule%20ni%20kese"><code>wi gado tule ni kese</code><small>先合成命题，再标将来。</small></a>
 <h2 id="s6">同一项的连续修饰</h2>
-<p>gime 以性质 N 为起点，返回一个性质。pime 以可指出单一实例的谓述为起点，返回带附加条件的谓述。两者都按普通组定位，中心在第二项。下面的 W 代表其中任一个。</p>
+<p>gime 从一个性质出发，结果仍是性质。pigi 和 pime 从可取实例的谓述出发，结果仍是谓述。一个括起的组只占一个位置。</p>
 <div class="wide"><table>
 <tr><th>结构</th><th>读法</th></tr>
-<tr><td>A W N₁ N₂ …</td><td>至少一个性质，逐项检查</td></tr>
-<tr><td>A W R₁ V₁ R₂ V₂ …</td><td>至少一对，每个二元关系 R 后必须有一个值 V</td></tr>
-<tr><td>A W N₁ ni W R₁ V₁</td><td>切换模式，仍指同一个对象或实例</td></tr>
+<tr><td>X gime N₁ N₂ …</td><td>同一个对象逐一满足所有性质</td></tr>
+<tr><td>X gime R₁ V₁ R₂ V₂ …</td><td>把同一对象填进各关系的第一位</td></tr>
+<tr><td>A pigi N₁ N₂ …</td><td>各性质直接描述 A 的实例</td></tr>
+<tr><td>A pime K₁ V₁ K₂ V₂ …</td><td>每两项一对。K 表示角色或关系，V 表示值</td></tr>
+<tr><td>A pigi N ni pime K V</td><td>先加性质，再给同一个实例加角色</td></tr>
 </table></div>
-<p>V 可为实体 e、性质 N 或量词 Q。括起的一组是一个位置。已经确定模式后，不跨过关系寻找缺失的值。不能直接混排两种模式。未定元数的 a 借词不能单独决定第一项模式，需要先用有明确类型的词确定其位置。</p>
-<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20pidoya%20paya%20sebodu%20na%20dumu%20setabo"><code>wi papi togi ni pime pidoya paya sebodu na dumu setabo</code><small>用刀切这个，历时三小时。整个“三小时”只占一个值位。</small></a>
-<p>只填左项时，仍可按基本签名把余下部分当函数用。A pime 等待一个性质，整个片段的类型为 Q。在整句里，关系缺值时不能这样省略。</p>
+<p>gime 由第一项定模式，组内不混排。pigi 至少接一个性质。pime 至少接一整对，永远按位置配对。两个相邻的性质在 pigi 后各自修饰实例，在 pime 后是角色和值。早期写成 pime mapi tosupo 的“昨天有意”现写 pigi mapi tosupo。</p>
+<p>K 是性质 N 时，pime 自动把它转成角色关系。K 已是二元关系 R 时直接使用，不再转换。每对各自判断，两类可以连用。V 可为实体 e、性质 N 或量词 Q。裸 a 借词在 pime 的角色位按 N 读，在值位按 e 读。gime 的第一项仍须能明确区分 N 和 R。</p>
+<a class="example" href="read.html?text=wi%20bebe%20ni%20pime%20na%20meya%20gime%20lote%20ni%20pegi"><code>wi bebe ni pime na meya gime lote ni pegi</code><small>我工作时把那个当小桌子。“小桌子”这一整个性质占一个角色位。</small></a>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20sebodu%20na%20dumu%20setabo"><code>wi papi togi ni pime ya paya sebodu na dumu setabo</code><small>用一把刀切这个，历时三小时。ya 是性质，sebodu 已是时长关系。</small></a>
+<p>pilu 把 N 转成 R。在 pime 内，ya 和 ya i pilu 等效。若已用 hoti 指明实例，可写 hoti ya i pilu pegi，意思是那个东西在那次充当工具。</p>
 <p>角色关系的第一位由被修饰项填入。若已有的关系方向相反，可先用 luhu。角色可以重复，每对都增加条件，后项不覆盖前项。若必须是两个不同对象，另行表达不等关系。</p>
 <p>gidahe 仍可作多项性质合取。giluhe 固定合并两个性质，还可在同一组接对象。gime 连续接收性质时，第三个性质仍是修饰项。要把所得性质用于对象，可写 togi na dogeka gime pupote。giluli 仍接性质、关系和量词。gipili 与 pisalu 分别保留单个实例性质和一对角色与值的写法。</p>
 <h2 id="s7">句界、段界与感叹</h2>
