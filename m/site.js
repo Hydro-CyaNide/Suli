@@ -27,6 +27,12 @@ if(tool==='read'){
  readerUI({id,html,esc,args,ready});return
 }
 const forms=w=>w.match(/../g);
+function numberCard(n){
+ const parts=n.parts.map(b=>'<span><b>'+b+'</b> '+esc(n.word.startsWith('dun')?Numerals.component[b]:n.word.startsWith('du')?(b==='du'?'数':Numerals.component[b]):Parts[b][0])+'</span>').join('');
+ const rule=n.countable?'可直接放在两个性质之间表示恰好 '+n.display+' 个。':'这是一个实体项，不直接充当计数量词。';
+ return '<div class="number-card"><b>'+esc(n.kind+'　'+n.display)+'</b><code>'+esc(n.stress)+'</code><div>'+parts+'</div><p>'+rule+'</p>'+
+  '<a href="read.html?text='+n.word+'&amp;fragment=1">查看解析 →</a>　<a href="learn.html#s10">数字读法 →</a></div>'
+}
 let all=[...Words.values()];
 const cats=id('category'),q=id('q');
 for(const t of new Set(all.map(x=>x.topic)))cats.add(new Option(t,t));
@@ -42,14 +48,19 @@ function select(w,focus=false){
  if(!x&&cats.value==='个人词条'&&!mine.length){html('entry','<h2>还没有个人词条</h2><p>点「添加词条」新建，或从 JSON 备份导入。</p>');return}
  if(!x){html('entry','<h2>未找到</h2><p>试试输入一拍，或清空主题筛选。</p>');return}
  document.querySelectorAll('#matches .hit').forEach(b=>b.classList.toggle('active',b.dataset.word===w));
+ if(x.numeral){
+  html('entry','<small>数字与数制　/　规则数词 · e</small><h2>'+esc(x.word)+'</h2>'+numberCard(x.numeral));
+  if(focus&&innerWidth<941)id('entry').scrollIntoView();return
+ }
  if(x.stem){html('entry','<small>规则派生</small><h2>'+x.stem+'<span style="color:#a34724">n</span>'+x.end+'</h2><p>'+esc(x.meaning)+'</p><p>词干 '+entryLink(x.stem)+'　后缀 '+entryLink(x.end)+'</p><p>'+(x.type==='Q'?'引入后用 '+entryLink(x.stem+'nhoti')+' 接续。':'整个词形作一个独立标签，使用前需要绑定。')+'</p>');if(focus&&innerWidth<941)id('entry').scrollIntoView();return}
  const op=x.primitive||w,modes=Logic.foldSignature(op),sign=Logic.symbols[op]||Logic.constants[op]||'';
  const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(Array.from(x.hint)[i])+'」</small></a>').join('');
  const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
- const related={gime:'pime',pime:'pilu',pilu:'pime',pigi:'pime',ya:'pime',wa:'pime',pidoya:'pime',gidahe:'gime',giluhe:'gime',giluli:'gime',gipili:'pigi',pisalu:'pime'}[op];
- const ex=examples[w];
+ const related={gime:'pime',pime:'pilu',pilu:'pime',pigi:'pime',ya:'pime',wa:'pime',giluhe:'gime',giluli:'gime'}[op];
+ const ex=examples[w],num=Numerals.lookup(w);
  html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(Logic.foldLabel(op)||x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
  '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(modes||Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
+ (num?numberCard(num):'')+
  (modes?'<p>'+esc(Logic.foldHelp(op))+' <a href="learn.html#s9">第九课 →</a></p>':'')+
  (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
  (x.special?'<p><a href="special.html#op-'+op+'">特殊实词详解 · @'+Patterns[op][0]+'</a></p>':'')+
@@ -59,17 +70,33 @@ function select(w,focus=false){
  if(focus&&matchMedia('(max-width:940px)').matches)id('entry').scrollIntoView()
 }
 function search(word=''){
- const term=q.value.trim().toLowerCase(),d=Reader.entry(term);
+ const input=q.value.trim().toLowerCase();
+ let num;
+ if(input==='dun'||input==='数词'||input==='数字读法'){
+  list=all.filter(x=>x.topic==='数字与数制');limit=60;matches();
+  html('entry','<small>数字与数制　/　构词规则</small><h2>dun</h2><p>复合数词的重读首拍。后面逐位拼读，整词只占一个位置。单个数字用 du 加数字拍。</p>'+
+   '<div class="number-card"><b>词内读法</b><div>'+Object.keys(Numerals.component).filter(k=>k!=='dun').map(k=>'<span><b>'+k+'</b> '+Numerals.component[k]+'</span>').join('')+'</div></div>'+
+   '<p>输入 12、−3.05、3/4、2e8 或第12 可查完整读法。</p>'+numberCard(Numerals.read('2026'))+'<p><a href="spec.html#s8">数词设定 →</a></p>');
+  return
+ }
+ if(Numerals.starts(input)){
+  try{num=Numerals.read(input)}
+  catch(err){
+   list=[];matches();
+   html('entry','<h2>数字读法</h2><p>'+esc(err.message)+'</p><a href="learn.html#s10">第十课 →</a>');return
+  }
+ }
+ const term=num?num.word:input,d=Reader.entry(term);
  list=all.filter(x=>(!cv||forms(x.word).includes(cv))&&(!cats.value||x.topic===cats.value)&&
  (!term||[x.word,x.meaning,x.hint,x.roles||'',forms(x.word).map(v=>Parts[v][0]).join('')].some(s=>s.includes(term))));
  if(term)list.sort((a,b)=>Number(b.word===term)-Number(a.word===term)||Number(b.word.startsWith(term))-Number(a.word.startsWith(term)));
- if(d&&d.stem&&!cv&&!cats.value)list.unshift(d);
+ if(d&&!cv&&(d.stem&&!cats.value||d.numeral&&(!cats.value||cats.value===d.topic)))list.unshift(d);
  limit=60;matches();id('matches').scrollTop=0;select(word||(list[0]||{}).word||'')
 }
 q.oninput=()=>{cv='';search()};cats.onchange=()=>search();
 id('reset').onclick=()=>{cv=cats.value=q.value='';search('wi')};
 id('save').onclick=()=>{
- const rows=[['词','释义','类型','主题','部件','联想','参数或说明'],...list.map(x=>[x.word,x.meaning,Logic.foldSignature(x.primitive||x.word)||x.type,x.topic,x.stem||forms(x.word).map(f=>Parts[f][0]).join(''),x.hint,x.roles])];
+ const rows=[['词','释义','类型','主题','部件','联想','参数或说明'],...list.map(x=>[x.word,x.meaning,Logic.foldSignature(x.primitive||x.word)||x.type,x.topic,x.numeral?x.numeral.parts.join('·'):x.stem||forms(x.word).map(f=>Parts[f][0]).join(''),x.hint,x.roles])];
 const cell=x=>String(x||'').replace(/^\s*[=+@-]/,"'$&");
  download('Mneme.tsv','\ufeff'+rows.map(row=>row.map(cell).join('\t')).join('\n'),'text/tab-separated-values')
 };
@@ -217,7 +244,7 @@ id('file').onchange=()=>{
 };
 const requested=args.get('word')||'';
 if(owns(Parts,args.get('cv')))cv=args.get('cv');
-else if(Reader.entry(requested))q.value=requested;
+else if(Reader.entry(requested)||Numerals.starts(requested))q.value=requested;
 search(q.value||cv?'':'wi');updateCount();ready();id('add').hidden=false;
 if(owns(Patterns,args.get('pattern'))){
  edit();pattern.value=args.get('pattern');pattern.onchange()

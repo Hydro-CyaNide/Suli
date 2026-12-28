@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语言设定 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=6"></head>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#133f3e"><title>语言设定 · 素理语 · 记形差分</title><link rel="stylesheet" href="page.css?v=7"></head>
 <body id="top">
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a aria-current="page" href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
@@ -12,7 +12,8 @@
 <a href="#s5">组合程序</a>
 <a href="#s6">同一项的连续修饰</a>
 <a href="#s7">句界、段界与感叹</a>
-<a href="#s8">形式速查</a></aside>
+<a href="#s8">数字与序数的词形</a>
+<a href="#s9">形式速查</a></aside>
 <article id="pages"><h1>语音、词形与句法</h1>
 <p>素理语·记形差分以重音标记口语实词的词体起点，以空白标记书面词界。词汇取义、规则派生、句法分组分别处理。以下规定以小写拼写示例。</p>
 <h2 id="s1">音段和读法</h2>
@@ -28,7 +29,7 @@
 <p>本土音节为辅音加元音。wu 和 yi 不用。n 起首的五拍留给结构层，余下 63 拍见部件表。辅音前的 n 可随发音部位读成 [n]、[ŋ] 或 [ɲ]。紧邻的元音分别读出，必要时以轻微喉塞分开。</p>
 <p>本土实词首拍重读，其余各拍完整轻读。结构标记和 a、o、e 前缀永不重读。相邻词如容易听混，可在词间短停。ˈwi.yu 表示包括听者的我们，ˈwi ˈyu 是两个位置。教学用的点与重音号不输入解析器。</p>
 <h2 id="s2">词与部件</h2>
-<p>词典里的词长一至四拍。只有 wa 地方、we 机器、wi 我、wo 水、ya 工具、ye 人、yo 房间、yu 你可以单拍出现。多拍词连写，整词取义。每一拍有核心概念，词条另给出一字提示。部件组合不自动赋予一个新词资格。</p>
+<p>普通登记词长一至四拍。只有 wa 地方、we 机器、wi 我、wo 水、ya 工具、ye 人、yo 房间、yu 你可以单拍出现。多拍词连写，整词取义。每一拍有核心概念，词条另给出一字提示。部件组合不自动赋予一个新词资格。</p>
 <div class="wide"><table>
 <tr><th>通道</th><th>主动 pi</th><th>结果 gu</th><th>器官 de</th></tr>
 <tr><td>po 光</td><td>popi 看向</td><td>pogu 看见</td><td>pode 眼睛</td></tr>
@@ -88,12 +89,32 @@
 <a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20sebodu%20na%20dumu%20setabo"><code>wi papi togi ni pime ya paya sebodu na dumu setabo</code><small>用一把刀切这个，历时三小时。ya 是性质，sebodu 已是时长关系。</small></a>
 <p>pilu 把 N 转成 R。在 pime 内，ya 和 ya i pilu 等效。若已用 hoti 指明实例，可写 hoti ya i pilu pegi，意思是那个东西在那次充当工具。</p>
 <p>角色关系的第一位由被修饰项填入。若已有的关系方向相反，可先用 luhu。角色可以重复，每对都增加条件，后项不覆盖前项。若必须是两个不同对象，另行表达不等关系。</p>
-<p>gidahe 仍可作多项性质合取。giluhe 固定合并两个性质，还可在同一组接对象。gime 连续接收性质时，第三个性质仍是修饰项。要把所得性质用于对象，可写 togi na dogeka gime pupote。giluli 仍接性质、关系和量词。gipili 与 pisalu 分别保留单个实例性质和一对角色与值的写法。</p>
+<p>giluhe 固定合并两个性质，还可在同一组接对象。gime 连续接收性质时，第三个性质仍是修饰项。要把所得性质用于对象，可写 togi na dogeka gime pupote。giluli 固定接性质、关系和量词，可以先填前两项，留下量词位。</p>
 <h2 id="s7">句界、段界与感叹</h2>
 <p>句号、叹号、换行和独立的 ne 切句。问句用疑问算子，输入时不用问号。nane 开段，neni 收段。两者各自划出边界，可带句号，也可用空格与前后句分开。段落可嵌套，必须配对且内容非空。na 和 ni 只用于句内分组。段内可以读取外层仍可见的标签，离段即收回本段标签。段界自身不增加话轮。</p>
 <p>ha! 笑，a! 惊讶，ya! 恍然，wa! 赞叹。只有紧跟句号或叹号且独立成句才取短式义。句中 ya 与 wa 仍是工具与地点。</p>
 <a class="example" href="read.html?text=nane.%20gekankiho%20gafuta.%20gekanhoti%20mifepi.%20neni."><code>nane. gekankiho gafuta. gekanhoti mifepi. neni.</code><small>离开这一段后可复用标签。</small></a>
-<h2 id="s8">形式速查</h2>
+<h2 id="s8">数字与序数的词形</h2>
+<p>数字既可写作数词，也可用阿拉伯数字输入。解析时先还原读法，再按普通词分组。因此 12 和 duntipa 的紧缩元音同为 i，16 和 duntihe 的紧缩元音同为 u。</p>
+<div class="wide"><table>
+<tr><th>数字</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th></tr>
+<tr><td>拍</td><td>ge</td><td>ti</td><td>pa</td><td>mu</td><td>fo</td><td>do</td><td>he</td><td>ku</td><td>sa</td><td>bi</td></tr>
+</table></div>
+<p>单个数字读 du 加数字拍。10、100、1000、1000000 优先读 taki、tapaku、tamuku、taheku，也可用 dun 逐位拼写。其他多位整数在 dun 后逐位读。dun 是带韵尾的重读首拍，不是可单用的词。生成的数词不受四拍限制，不能再接 -n- 派生。</p>
+<div class="wide"><table>
+<tr><th>词内结构</th><th>书写</th><th>读音示例</th></tr>
+<tr><td>dun 加多位整数</td><td>305</td><td>dunmugedo</td></tr>
+<tr><td>fi 加正整数</td><td>第12 或 #12</td><td>dunfitipa</td></tr>
+<tr><td>so 加数值</td><td>−3 或 -3</td><td>dunsomu</td></tr>
+<tr><td>tu 隔开整数和小数部分</td><td>3.05</td><td>dunmutugedo</td></tr>
+<tr><td>me 隔开整数分子和正整数分母</td><td>3/4</td><td>dunmumefo</td></tr>
+<tr><td>ta 后接十的整数指数</td><td>1.2e-5</td><td>duntitupatasodo</td></tr>
+</table></div>
+<p>除普通单个数字外，表中各结构共用一个 dun 头。序数独立成词。其余可先标负号，后接整数、有限小数或分数。科学记数只允许整数或小数作系数，指数为负时在 ta 后再加 so。e 也可大写。正指数可省略加号。百分数在数值后另写 padu。</p>
+<p>整数部分至少一位，多位整数不写前导零。小数点两侧须紧邻数字，小数部分保留所有零。句末的点仍分句。两句连写时，如 3.05 meti 3.05. 2 dulo 3. 仍按两句读。斜线两边不留空格，分母不能是零。序数从 1 开始。编号、版本号等原样串可用「007」或「1.2.3」。</p>
+<a class="example" href="read.html?text=12%20i%20sodu%20dulo%200"><code>12 i sodu dulo 0</code><small>按 duntipa 的尾音选 i。</small></a>
+<a class="example" href="read.html?text=16%20u%20sodu%20dulo%200"><code>16 u sodu dulo 0</code><small>按 duntihe 的尾音选 u。dutihe 是指定数量的群体。</small></a>
+<h2 id="s9">形式速查</h2>
 <div class="wide"><table>
 <tr><th>单位</th><th>允许的构成</th></tr>
 <tr><td>本土词</td><td>登记词，或一次合格的 n 派生</td></tr>

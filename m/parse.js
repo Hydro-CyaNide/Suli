@@ -1,5 +1,6 @@
 'use strict';
 const Reader=(()=>{
+const numbers=typeof module==='undefined'?Numerals:require('./numbers');
 const lex=typeof module==='undefined'?Words:require('./words').Words;
 function error(m,i){throw Error((i===undefined?'':'第 '+(i+1)+' 位　')+m)}
 const stop=c=>!c||/[\s.!。！]/u.test(c);
@@ -7,6 +8,11 @@ const labels='hoti hopa homu hofo hodo hohe'.split(' ');
 const targets=new Set('bapo bado maba tebegi hite besuhi baluhi'.split(' '));
 function entry(word){
  if(lex.has(word))return lex.get(word);
+ if(word&&numbers.starts(word)){
+  const num=numbers.lookup(word);
+  if(num)return lex.get(num.word)||numbers.entry(num);
+  return
+ }
  const [stem,end,...rest]=word.split('n'),base=lex.get(stem);
  if(!base||base.special||rest.length)return;
  if(labels.includes(end))return {word,stem,end,type:'e',meaning:'派生标签 · '+base.meaning};
@@ -44,6 +50,7 @@ function scan(s,stream){
  const finish=()=>{flush(items);items=[]};
  while(i<s.length){
   const at=i,ch=s[i];
+  if(ch==='.'&&/[0-9]/.test(s[i+1])&&(!i||/\s/.test(s[i-1])))error('小数点前要写整数部分，如 0.5',at);
   if(/[.!。！\r\n]/.test(ch)){finish();i++;continue}
   if(/\s/u.test(ch)){i++;continue}
   const short=!items.length&&/^(ha|a|ya|wa)[!！。.]/i.exec(s.slice(i,i+3));
@@ -75,8 +82,15 @@ function scan(s,stream){
    if(!v&&kind!=='e')error('名称或借词不能为空',at);
    items.push({kind,v,w:s.slice(at,i),at});continue;
   }
-  while(!stop(s[i]))i++;
+  // 小数点两侧须紧邻数字。引文和音译的扫描路径不受影响。
+  const numeric=/[0-9第#−+-]/.test(ch);
+  while(!stop(s[i])||numeric&&s[i]==='.'&&/[0-9]/.test(s[i-1])&&/[0-9]/.test(s[i+1]))i++;
   const raw=s.slice(at,i),w=raw.toLowerCase();
+  if(numbers.starts(w)){
+   let num;
+   try{num=numbers.read(w)}catch(err){error(err.message,at)}
+   items.push({w:num.word,raw,at,numeral:num});continue
+  }
   if(w==='ne'){finish();if(stream)stream.push({w,at});continue}
   if(w==='nane'||w==='neni'){finish();flush([{w,at}]);continue}
   if(['na','ni','i','u'].includes(w)){items.push({w,at});continue}
@@ -135,6 +149,6 @@ function groupText(rows){
  if(starts.length)error('尚有段落未用 neni 闭合',rows[starts.pop()][0].at);
  return groups
 }
-return {entry,labels,targets,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
+return {entry,numbers,labels,targets,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
 })();
 if(typeof module!=='undefined')module.exports=Reader;

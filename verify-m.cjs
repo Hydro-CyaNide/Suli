@@ -4,7 +4,7 @@ const {Words,Parts}=require('./m/words'),R=require('./m/parse'),M=require('./m/m
 const parse=s=>M.analyze(s),formula=s=>parse(s).formula
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8')
 assert.equal(Parts&&Object.keys(Parts).length,63)
-assert.equal(Words.size,1566)
+assert.equal(Words.size,1563)
 assert.equal(new Set([...Words.values()].map(x=>x.topic)).size,58)
 let derived=0,examples=0
 for(const [w,e] of Words){
@@ -24,7 +24,7 @@ for(const [w,e] of Words){
   assert.equal(R.parse(form)[0].w,form);derived++
  }
 }
-assert.equal(derived,8234)
+assert.equal(derived,8228)
 for(const lines of Object.values(books))for(const l of lines.split('\n')){
  if(!/^[>?]/.test(l))continue
  const fields=l.slice(1).split('|'),s=fields[Number(l[0]==='?')].trim()
@@ -69,7 +69,7 @@ for(const [route,source] of Object.entries(outputs)){
  if(route!=='guide')assert.ok(home.includes('href="'+route+'.html"'))
 }
 for(const route of ['logic','read','lex','learn','special','parts'])assert.ok(home.split('class="cards">')[1].includes('href="'+route+'.html"'))
-assert.equal(lesson.match(/class="exercise"/g).length,9)
+assert.equal(lesson.match(/class="exercise"/g).length,10)
 assert.equal(staticHTML(outputs.lex).match(/id="w-/g).length,Words.size)
 assert.equal(outputs.parts.match(/id="p-/g).length,Object.keys(Parts).length)
 for(const source of [home,...Object.values(outputs)]){
@@ -78,7 +78,7 @@ for(const source of [home,...Object.values(outputs)]){
   assert.doesNotMatch(link,/#(?:logic|spec|lex|read|learn|parts)(?:\/|$)/)
   const url=new URL(link.replace(/&amp;/g,'&'),'https://example.org/m/')
   if(url.searchParams.has('text'))assert.ok(M.analyze(url.searchParams.get('text'),{fragment:url.searchParams.has('fragment')}).formula)
-  if(url.searchParams.has('word'))assert.ok(Words.has(url.searchParams.get('word')))
+  if(url.searchParams.has('word'))assert.ok(url.searchParams.get('word')==='dun'||R.entry(url.searchParams.get('word')))
   if(url.searchParams.has('cv'))assert.ok(Parts[url.searchParams.get('cv')])
  }
 }
@@ -99,7 +99,7 @@ P.install([P.check({...base,script:''})])
 assert.equal(formula('yu pugeyo'),'∃r1.pugeyo(r1, yu)')
 P.install([])
 assert.throws(()=>formula('yu pugeyo'))
-assert.equal(Words.size,1566)
+assert.equal(Words.size,1563)
 for(const [left,link,right] of [['geka','i','dagi'],['wo','i','doti'],['yu','i','migu'],['tuhe','u','doti'],['wi','u','migu']]){
  const pair=R.tree(R.parse(left+' '+link+' '+right)[0])
  assert.equal(pair,R.tree(R.parse('na '+left+' '+right+' ni')[0]))
@@ -109,8 +109,55 @@ assert.equal(formula('wi u migu mifepi'),formula('na wi migu ni mifepi'))
 assert.equal(formula('wi gado tuhe u doti'),formula('wi gado na tuhe doti ni'))
 
 const corpus=require('./m/corpus.json'),math=require('./m/math'),patterns=require('./m/patterns')
-assert.equal(corpus.length,331)
-assert.equal(new Set(corpus.map(x=>x[1])).size,24)
+// 数字拼读、旧构造和阿拉伯写法共用同一语义，不对长整数作浮点转换。
+const nums=R.numbers,expr=s=>M.analyze(s,{fragment:true}).formula
+for(const [s,w] of Object.entries({
+ '0':'duge','3':'dumu','10':'taki','100':'tapaku','1000':'tamuku','1000000':'taheku',
+ '12':'duntipa','16':'duntihe','26':'dunpahe','2026':'dunpagepahe','305':'dunmugedo',
+ '第12':'dunfitipa','#12':'dunfitipa','−3.05':'dunsomutugedo','3/4':'dunmumefo',
+ '2E+8':'dunpatasa','1.2e-5':'duntitupatasodo','-2/3':'dunsopamemu'
+})){
+ assert.equal(R.scan(s)[0][0].w,w,s)
+ assert.equal(expr(s),expr(w),w)
+ assert.equal(R.entry(s).word,w)
+ assert.deepEqual(math.analyze(R.parse(w)),math.analyze(R.parse(s)))
+}
+for(let i=0;i<=9999;i++){
+ const num=nums.read(String(i))
+ assert.equal(nums.read(num.word).source,String(i))
+ if(num.word.startsWith('dun'))assert.ok(!Words.has(num.word))
+}
+for(const k of ['0','3','10','16','26','100','1000','1000000','duntige','2026','90071992547409931234']){
+ assert.equal(formula('geka '+k+' mifepi'),formula('geka medu '+k+' mifepi'))
+ assert.equal(formula('na geka '+k+' ni mifepi'),formula('geka '+k+' mifepi'))
+}
+for(const k of ['-2','0.5','3.0','2e8','1/2','第3','dunfimu'])assert.throws(()=>parse('geka '+k+' mifepi'),/计数中心/)
+for(const s of ['dun','dunmu','dunxi','duntita','dunmege','duntime','dunfige','duntimege','第0','#0','1/0','3.05.6','00','01.0','.5','1e-','2/-3','25%'])assert.throws(()=>R.scan(s))
+assert.equal(expr('3.05'),expr('dumu tutidu na duge dulufi dudo'))
+assert.equal(expr('3/4'),expr('dumu mepa dufo'))
+assert.equal(expr('第12'),expr('12 fidu'))
+assert.equal(expr('2e8'),expr('2 hegu na 10 duguku 8'))
+assert.equal(expr('1.2e-5'),expr('1.2 hegu na 10 duguku na 5 sodu'))
+assert.equal(expr('0.050'),'0.050')
+assert.equal(expr('90071992547409931234'),'90071992547409931234')
+assert.equal(parse('3.05 meti 3.05. 2 dulo 3.').steps.length,2)
+assert.match(formula('wi lasatu 「3.05. 1/0.」'),/"3.05. 1\/0."/)
+assert.equal(formula('16 u sodu dulo 0'),formula('duntihe u sodu dulo duge'))
+assert.throws(()=>parse('16 i sodu dulo 0'),/紧缩元音 u/)
+assert.equal(formula('12 i sodu dulo 0'),formula('duntipa i sodu dulo duge'))
+assert.equal(R.entry('dutihe').type,'N>e>Q')
+assert.equal(expr('dupahe'),'ℚ')
+assert.equal(expr('dugehe'),'ℂ')
+assert.match(expr('geka gifi 3 na lote tafidu'),/λx1.*geka\(r2, x1\).*y3.*geka\(r4, y3\).*tafidu\(.*y3, x1\).* = \(3 − 1\)/)
+for(const n of ['第3','dumu','dunfimu','na dumu fidu ni'])assert.equal(expr('geka gifi '+n+' na lote tafidu'),expr('geka gifi 3 na lote tafidu'))
+for(const n of ['0','-1','1.5','2/3','na 0 fidu ni'])assert.throws(()=>expr('geka gifi '+n+' na lote tafidu'),/正整数/)
+assert.match(formula('geka gifi 3 na lote tafidu ni ni 2 damaye'),/= \(3 − 1\).* = 2$/)
+assert.equal(math.analyze(R.parse('1/2 heta 1/3'))[0],'((1 ÷ 2) + (1 ÷ 3)) = 5/6')
+assert.match(math.analyze(R.parse('0.1 heta 0.2'))[0],/ = 3\/10$/)
+assert.match(math.analyze(R.parse('90071992547409931234 heta 1'))[0],/ = 90071992547409931235$/)
+assert.deepEqual(math.analyze(R.parse('1e9999999999')),['(1 × 10^9999999999)'])
+assert.equal(corpus.length,345)
+assert.equal(new Set(corpus.map(x=>x[1])).size,25)
 for(const [i,[number,group,label,s,alternate]] of corpus.entries()){
  assert.equal(number,i+1)
  assert.ok(label&&group)
@@ -138,7 +185,7 @@ assert.deepEqual(Object.keys(patterns).sort(),[...Words.values()].filter(x=>x.sp
 assert.deepEqual(Object.keys(patterns).sort(),Object.keys(detail).sort())
 // 同一对象与同一实例。比较绑定位置，避免把每对的值提升到整个谓述之外。
 const sample=n=>corpus[n-1][3],cut='wi papi togi ni ',modify=cut+'pime '
-assert.equal(formula(sample(319)),formula(sample(319).replace('gime','gidahe')))
+assert.match(formula(sample(319)),/dogeka\(r\d+, x1\).*pupote\(r\d+, x1\).*fepo\(r\d+, x1\)/)
 assert.equal(formula('wi tupo na tuhe gime lataga na ye dagi'),formula('wi tupo na tuhe giluli lataga na ye dagi'))
 assert.equal(formula('togi na dogeka gime pupote'),formula('dogeka giluhe pupote togi'))
 assert.match(formula(sample(320)),/tuhe\(r\d+, x1\).*lataga\(r\d+, x1, yu\).*dowafi\(r\d+, x1, towa\).*tupo\(r\d+, wi, x1\)/)
@@ -148,8 +195,26 @@ assert.deepEqual(parse(sample(331)).steps[0].folds[0].lifted,[true,false])
 assert.equal(formula(sample(322)),formula(modify+'ya paya ni pime wa towa'))
 assert.equal(formula(sample(322)),formula(sample(330)))
 assert.match(formula(modify+'paya ya'),/ya\(r3, x2\) ∧ 角色\(r1, ⟨paya⟩, x2\)/)
-assert.ok(!corpus.some(x=>x[3].includes('pidoya')))
-assert.equal(formula(sample(323)),formula(cut+'gipili mapi ni pisalu ya i pilu paya ni pisalu wa i pilu towa'))
+for(const retired of ['pidoya','gipili','pisalu','gidahe']){
+ assert.ok(!R.entry(retired)&&!patterns[retired]&&!detail[retired])
+ assert.ok(!corpus.some(x=>x[3].includes(retired)))
+ assert.throws(()=>R.scan(retired),/未登记/)
+}
+const migrated=P.decode(P.encode([
+ {...base,type:'R',script:'pidoya($1,$2)'},
+ {...base,word:'bubugi',type:'N>N>N',script:'@allProperties'},
+ {...base,word:'bubupi',type:'p>N>p',script:'@modify'},
+ {...base,word:'bubulu',type:'p>R>e>p',script:'@relate'}
+]))
+assert.deepEqual(migrated.map(x=>x.script),['pilu(ya,$1,$2)','@sameObject','@eventProperties','@sameEvent'])
+assert.deepEqual(P.decode(P.encode(migrated)),migrated)
+try{
+ P.install(migrated)
+ assert.equal(formula(modify+'pugeyo paya'),formula(modify+'ya paya'))
+ assert.equal(formula(sample(319).replace('gime','bubugi')),formula(sample(319)))
+ assert.equal(formula(sample(323).replace('pigi','bubupi').replace('pime','bubulu')),formula(sample(323)))
+}finally{P.install([])}
+assert.equal(formula(sample(323)),formula(cut+'pigi mapi ni pime ya i pilu paya ni pime wa i pilu towa'))
 assert.match(formula(sample(323)),/^∃r1\.\(papi\(r1, .*mapi\(r\d+, r1\).*角色\(r1, ⟨ya⟩, x\d+\).*角色\(r1, ⟨wa⟩, towa\)/)
 assert.match(formula(sample(39)),/^∀x1.*∃x3.*∃r5\.\(tupo\(r5, x1, x3\).*角色\(r5, ⟨wa⟩, towa\)/)
 assert.match(formula(sample(324)),/^∀x1.*∃r3\.\(papi\(r3, x1, togi\).*∃x4.*角色\(r3, ⟨ya⟩, x4\)/)
@@ -207,7 +272,7 @@ for(const [word,ids] of [['gime',[319,320]],['pime',[322,323,329]],['pigi',[321,
   for(const i of ids)assert.equal(formula(sample(i).replaceAll(word,alias.word)),formula(sample(i)))
  }finally{P.install([])}
 }
-assert.equal(Object.keys(patterns).length,339)
+assert.equal(Object.keys(patterns).length,337)
 for(const [word,[code,sample,alternate]] of Object.entries(patterns)){
  const {type,meaning}=Words.get(word),word2='bubububu'
  assert.ok(outputs.special.includes('id="op-'+word+'"')&&detail[word].length>=12,word)
@@ -238,7 +303,7 @@ console.log('Mneme corpus and patterns OK',corpus.length,'examples',Object.keys(
 
 const vm=require('node:vm'),context=vm.createContext({})
 vm.runInContext('Object.hasOwn=Object.fromEntries=String.prototype.replaceAll=Array.prototype.flat=Array.prototype.flatMap=Array.prototype.at=Array.prototype.with=Array.prototype.findLast=undefined',context)
-for(const f of ['words','parse','meaning','material','patterns','personal','math']){
+for(const f of ['words','numbers','parse','meaning','material','patterns','personal','math']){
  vm.runInContext(read('m/'+f+'.js'),context,{filename:f+'.js'})
 }
 assert.equal(vm.runInContext("renderBook('learn').body",context),books.renderBook('learn').body)

@@ -8,6 +8,8 @@ function readerUI({id,html,esc,args,ready}){
    const role={o:'由名取指',a:'借作实词',e:'字面文本'}[t.kind];
    return '<div><code>'+word+'</code><span>'+role+(t.stress?' · '+esc(t.stress):' · 原样串')+'</span></div>'
   }
+  const num=t.numeral||Numerals.lookup(t.w);
+  if(num)return '<div><a href="lex.html?word='+word+'">'+esc(t.raw||t.w)+'</a><span>'+esc(num.kind+' · '+num.display)+'<br><code>'+word+'</code><br><small>'+esc(num.stress)+'</small></span></div>';
   if(!x)return '<div><code>'+word+'</code><span>'+esc(structural[t.w])+'</span></div>';
   return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(Logic.foldLabel(x.primitive||t.w)||x.type)+'</small></span></div>'
  };
@@ -18,9 +20,16 @@ function readerUI({id,html,esc,args,ready}){
   try{
    const rows=Reader.scan(s,stream);
    html('gloss',stream.map(gloss).join(''));
-   raw=Reader.groupText(rows)
+   raw=Reader.groupText(rows);
+   const seen=new Map();
+   for(const t of stream)if(t.numeral)seen.set(t.raw,t.numeral);
+   if(seen.size)out+='<div class="fold"><b>数字读法</b><small>首拍重读 · <a href="learn.html#s10">第十课</a></small><div>'+
+    [...seen].map(([label,v])=>'<code><a href="lex.html?word='+v.word+'">'+esc(label===v.word?v.display:label)+'</a>　'+esc(v.stress)+'</code>').join('')+'</div></div>'
   }catch(err){html('out','<div class="err">'+esc(err.message)+'</div>');return}
-  const fragment=id('fragment').checked,alternate=id('alternate').checked;
+  const single=raw.length===1&&raw[0],head=single&&(single.head||single);
+  const operator=head&&head.w&&!head.kind&&Reader.entry(head.w);
+  const numeric=operator&&['数字与数制','算术与比较','量与单位'].includes(operator.topic)&&stream.some(t=>t.numeral||Numerals.names.has(t.w));
+  const fragment=id('fragment').checked||!!numeric,alternate=id('alternate').checked;
   let r;
   if(id('logicPlugin').checked){
    try{
@@ -32,7 +41,8 @@ function readerUI({id,html,esc,args,ready}){
       out+='<div class="fold"><b>'+esc(f.name)+'</b><small>'+caption+'</small><div>'+f.items.map((item,k)=>'<code>'+(f.lifted[k]?'<small>角色</small> ':'')+item.map(esc).join(' → ')+'</code>').join('')+'</div></div>'
      }
     });
-    out+='<div class="formula"><small>逻辑式</small>'+esc(r.formula)+'</div>';
+    const caption=numeric&&r.steps[0].type==='e'?'数值表达式 · e':'逻辑式';
+    out+='<div class="formula"><small>'+caption+'</small>'+esc(r.formula)+'</div>';
     for(const alert of r.alerts)out+='<p class="err">'+esc(alert)+'</p>'
    }catch(err){out+='<div class="err">逻辑解析 · '+esc(err.message)+'</div>'}
   }

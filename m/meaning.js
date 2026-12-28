@@ -2,11 +2,11 @@
 // 每个节点保留自己的剩余签名。短式 N、R、Q、U 只在填槽时展开。
 const Logic=(()=>{
 const R=typeof module==='undefined'?Reader:require('./parse'),fail=R.error;
-const set=s=>new Set(s.split(' ')),digits='duge duti dupa dumu dufo dudo duhe duku dusa dubi'.split(' ');
-const fold=set('gidahe gidaso ludahe ludaso dafe sofe heta hegu hesoki heme figihe'),cmp=set('meti dulo duta tame lome pume');
+const set=s=>new Set(s.split(' '));
+const fold=set('gidaso ludahe ludaso dafe sofe heta hegu hesoki heme figihe'),cmp=set('meti dulo duta tame lome pume');
 const compare={meti:'=',dulo:'<',duta:'>',tame:'≥',lome:'≤',pume:'≠'};
-const constants={dafese:'⊤',dasepu:'⊥',taki:'10',tapaku:'100',tamuku:'1000',taheku:'1000000',gehe:'∅',gesaduhe:'ℕ',daduhe:'ℤ',dupahe:'ℚ',kuduhe:'ℝ',dugehe:'ℂ',bidu:'π',hufo:'ℯ',geduti:'ⅈ',pulita:'∞'};
-digits.forEach((w,i)=>constants[w]=String(i));
+const constants={dafese:'⊤',dasepu:'⊥',gehe:'∅',gesaduhe:'ℕ',daduhe:'ℤ',dupahe:'ℚ',kuduhe:'ℝ',dugehe:'ℂ',bidu:'π',hufo:'ℯ',geduti:'ⅈ',pulita:'∞'};
+R.numbers.names.forEach((n,w)=>constants[w]=n);
 const symbols={...compare,heta:'+',palo:'−',hegu:'×',mepa:'÷',duguku:'^',dugu:'mod',duludu:':',pugupa:'∣',tomedu:'≈',kihe:'∈',hefo:'⊆',fosohe:'⊊',hesoki:'∪',heme:'∩',sohepa:'∖',hefilu:'×',keluhu:'∘',kume:'∥',kufehe:'⊥',mefe:'↔',soko:'□→',tiso:'⊻',hepu:'↑',sopu:'↓',sofe:'∨'};
 function latest(items,predicate){
  for(let i=items.length-1;i>=0;i--)if(predicate(items[i]))return items[i]
@@ -20,10 +20,11 @@ function atom(w){
  const tag=R.labels.includes(e.primitive||w)||!!e.end;
  if(e.primitive&&!tag)w=e.primitive;
  if(e.end==='kiho')return node('kiho','Q',[atom(e.stem),atom(e.stem+'nhoti')]);
- return node(w,e.type,[],{definition:e.definition,tag,target:R.targets.has(w)?1:-1,plain:!e.special})
+ const numeral=e.numeral||R.numbers.lookup(w);
+ return node(w,e.type,[],{numeral,definition:e.definition,tag,target:R.targets.has(w)?1:-1,plain:!e.special})
 }
 // 两种修饰共用严格的分组规则。关系的值留在本对中，不能在外层统一提升。
-const modifierWords=set('pime pigi gipili pisalu dasefo libose');
+const modifierWords=set('pime pigi dasefo libose');
 const folding=w=>w==='gime'||w==='pime'||w==='pigi';
 function foldSignature(w){
  if(w==='pime')return 'p + (K V) … → p';
@@ -95,7 +96,9 @@ function compile(raw,log,want='p'){
  let sig=slots(h.t),inputs=A.slice(),result,extra={},n=inputs.length;
  const bare=h.a.length===0;
  if(folding(w)&&!h.fold&&h.a.length<2&&n+h.a.length>=2)return compileFold(w,h,raw,log);
- if(bare&&digits.includes(w)){
+ if(bare&&h.numeral){
+  if(!h.numeral.countable)fail('只有非负整数字面量能直接作计数中心，请改用 0、12 或 taki 等',H.at);
+  log.push(h.numeral.display+' 作计数中心，补 medu');
   if(n>2)fail('数词作中心时接性质和可选的主述性质',raw.at);
   sig=['N','N','p'];extra.number=h;
  }else if(bare&&w==='heho'){
@@ -140,11 +143,19 @@ function compile(raw,log,want='p'){
    const focus=x.w==='话题',z=focus?x.a[0]:x;
    let q=z.t==='N'?node('doti','Q',[z]):z;
    if(focus)q.focus=true;
-   if(h.target===i||(w==='pisalu'&&i===2&&args[1].target===1)||w==='heho'&&i>0&&args[i-1].target===1){
+   if(h.target===i||w==='heho'&&i>0&&args[i-1].target===1){
     q=node('dula','e',[q]);log.push(w+' 的目标保留为描述，不引入实际对象')
    }else log.push(w+' 第 '+(i+1)+' 项'+(z.t==='N'?'补 doti 后':'')+'提升量词');
    args[i]=q;
   }else if(short(t)!==x.t)fail(w+' 第 '+(i+1)+' 项需要 '+t+'，实际为 '+x.t,inputs[i].at);
+ }
+ if(w==='gifi'&&h.a.length<=1&&h.a.length+n>=2){
+  const j=1-h.a.length;
+  if(args[j].w==='fidu'&&args[j].a.length===1)args[j]=args[j].a[0];
+  const x=args[j];
+  if(x.numeral&&x.numeral.rank)args[j]=atom(R.numbers.read(x.numeral.rank).word);
+  else if(x.numeral&&(!x.numeral.countable||x.numeral.source==='0'))fail('gifi 的名次须为从 1 开始的正整数',inputs[j].at);
+  if(x.t!=='e')fail('gifi 的名次需要数值',inputs[j].at)
  }
  if(['kiho','holugi','hohu'].includes(w)&&!([...h.a,...args][w==='kiho'?1:0]||{}).tag&&n+h.a.length>(w==='kiho'?1:0))fail(w+' 的绑定位需要标签',raw.at);
  const z=extra.number?node('medu',result,[args[0],extra.number,...args.slice(1)]):{...h,...extra,t:result,a:h.a.concat(args)};
@@ -176,7 +187,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
  function quantify(q,c,body){
   const w=q.w,[p,b]=q.a;
   // 只填左项的实例修饰词是 Q。把后文性质直接施于该实例，保留主句量词的作用域。
-  if(w==='pigi'||w==='gipili')return apply(q,c,node('','N',[],{continuation:body}));
+  if(w==='pigi')return apply(q,c,node('','N',[],{continuation:body}));
   const x=lit(fresh()),v=x.value;
   if(q.value)return call(q.value,['λ'+v+'.'+isolated(c,d=>body(x,d))]);
   if(w==='doti'&&!q.keep&&q.pass){
@@ -208,7 +219,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
  }
  // 在核心谓述的量词之内只创建一次 r。由内到外施加修饰，piho 则传入确定的 r。
  function conditions(z,c,subject){
-  const result=[],pairs=z.fold?z.fold.pairs:z.w==='pisalu'||z.w==='pime';
+  const result=[],pairs=z.fold?z.fold.pairs:z.w==='pime';
   const end=z.w==='gime'?z.a.length-1:z.a.length;
   for(let i=1;i<end;i+=pairs?2:1){
    const prop=z.w==='pime'?asRole(z.a[i]):z.a[i];
@@ -234,7 +245,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
   if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
   if(z.tag)return label(c,w);
   if(w==='suho'){if(!c.prev)fail('上句缺少唯一可接续对象，请用明确标签');return c.prev.key?label(c,c.prev.key):c.prev.v}
-  if(t==='Q'&&(w==='pigi'||w==='gipili'))return lambda(z,c);
+  if(t==='Q'&&w==='pigi')return lambda(z,c);
   if(t==='Q')return 'λP.'+isolated(c,d=>quantify(z,d,x=>'P('+x.value+')'));
   if(!['p','a','e'].includes(t))return lambda(z,c);
   if(w==='kiho'&&!(B&&B.w))return call('kiho',a.map(x=>render(x,c)));
@@ -260,6 +271,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
   if(z.definition){
    const fill=x=>{
     if(x.slot!==undefined)return a[x.slot];
+    if(x.bare)return atom(x.word);
     const base=atom(x.word),args=x.children.map(fill);
     return {...base,a:args,t:slots(base.t).pop(),ops:cmp.has(x.word)?[x.word]:undefined}
    };
@@ -284,6 +296,11 @@ function analyze(text,{fragment=false,alternate=false}={}){
    return A.t==='Q'?quantify(A,c,per):per(A,c)
   }
   if(w==='giluli')return join([apply(A,c,D),quantify(C,c,(x,d)=>apply(B,d,D,x))]);
+  if(w==='gifi'){
+   const member=apply(A,c,D),rank=sub(B),y=lit(fresh('y'));
+   const before=isolated(c,d=>join([apply(A,d,y),apply(C,d,y,D)]));
+   return join([member,'|{'+y.value+' | '+before+'}| = ('+rank+' − 1)'])
+  }
   if(w==='gisa')return join([apply(A,c,C),'¬'+quantify(node('doti','Q',[A]),local(c),(x,d)=>apply(B,d,x,C))]);
   if(w==='daluko')return quantify(node('dagi','Q',[node('giluhe','N',[B,{...A,a:A.a.concat(D),t:'N'}])]),c,(x,d)=>apply(C,d,D,x));
   if(w==='gimo')return join([apply(A,c,C),call('gimodu',val())]);
@@ -299,7 +316,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
   }
   if(w==='pufe')return '¬('+sub(A)+')';
   if(w==='pukeko')return join(['¬('+sub(B)+')',sub(A)],'→');
-  if(['gidahe','gidaso','giluhe','giluso','gipuke','ludahe','ludaso','heluhe'].includes(w)){
+  if(['gidaso','giluhe','giluso','gipuke','ludahe','ludaso','heluhe'].includes(w)){
    const n=['ludahe','ludaso','heluhe'].includes(w)?2:1,or=['gidaso','giluso','ludaso'].includes(w);
    return join(a.slice(0,-n).map((p,i)=>or||w==='gipuke'&&i?' '+(or?'':'¬')+isolated(c,d=>apply(p,d,...a.slice(-n))):apply(p,c,...a.slice(-n))),or?'∨':'∧')
   }
@@ -316,7 +333,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
    return w==='ludupi'?instance(countBoth):countBoth(null)
   }
   if(w==='piho')return render(A,c,sub(B));
-  if(w==='tebegi')return render(node('pisalu','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r,mods);
+  if(w==='tebegi')return render(node('pime','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r,mods);
   if(report.has(w))return instance(e=>{
    const participants=a.slice(0,-1).map(sub);
    const ctx={...local(c),talk:[...c.talk,{who:participants[0],to:participants[1]||'lapiyu('+e+')',e}],time:'lapise('+e+')'};
@@ -349,6 +366,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
    }
    return tests.length===1?tests[0]:join(tests)
   }
+  if(z.numeral)return z.numeral.formula;
   if(constants[w])return constants[w];
   if(symbols[w])return join(val(),symbols[w]);
   if(w==='figihe')return '{'+val().join(', ')+'}';

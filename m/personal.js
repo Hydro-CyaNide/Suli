@@ -18,7 +18,7 @@ const Personal=(()=>{
   const [,text,alternate]=patterns[base];
   return {text:text.replace(new RegExp('\\b'+base+'\\b','gi'),item.word),alternate:!!alternate}
  }
- const operators=['pufe','dafe','sofe','mefe','meti','pume','wi','yu','dafese','dasepu'];
+ const operators=['pufe','dafe','sofe','mefe','meti','pume','wi','yu','dafese','dasepu','pilu'];
  const fail=s=>{throw Error(s)};
  function definition(script,type){
   const signature=logic.slots(type),result=signature.pop(),used=new Set();
@@ -41,6 +41,7 @@ const Personal=(()=>{
    const entry=core.get(word);
    if(!entry||!(operators.includes(word)||(!entry.special&&types.includes(entry.type))))
     fail('脚本不能调用 '+word+'，请使用指南中允许的内置词');
+   if(expected==='N'&&entry.type==='N'&&!entry.special)return {word,bare:true};
    const args=logic.slots(entry.type),output=args.pop();
    if(output!==expected)fail(word+' 返回 '+output+'，此处需要 '+expected);
    const children=[];
@@ -92,11 +93,17 @@ const Personal=(()=>{
   if(!Array.isArray(rows)||rows.length>2000)fail('请使用最多 2000 条的个人词条数组');
   // 新增内置词时，旧个人词典里可能已经有同形词。仅在读取旧存档时分配空闲词形。
   const spelling=row=>row&&typeof row.word==='string'?row.word.trim().toLowerCase():'';
+  const legacy=new Map([['@modify','pigi'],['@relate','pime'],['@allProperties','gime']]);
   const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Set();
   return rows.map(row=>{
    const word=spelling(row);
+   if(row&&typeof row.script==='string'){
+    const op=legacy.get(row.script.trim());
+    if(op)row={...row,script:'@'+patterns[op][0],type:core.get(op).type};
+    else if(/\bpidoya\s*\(/.test(row.script))row={...row,script:row.script.replace(/\bpidoya\s*\(/g,'pilu(ya,')}
+   }
    if(row&&row.script==='@sameEvent'&&row.type==='p>N>p')row={...row,type:core.get('pime').type};
-   if(onRename&&['gime','pime','pigi','pilu'].includes(word)){
+   if(onRename&&['gime','pime','pigi','pilu','gifi'].includes(word)){
     if(renamed.has(word))fail('词条重复 · '+word);
     const units=Object.keys(dict.Parts);
     const suffix=units.concat(...units.map(a=>units.map(b=>a+b))).find(s=>!core.has(word+s)&&!taken.has(word+s));

@@ -20,7 +20,7 @@ ${script}</body></html>
 }
 function book(name,title){
  const view=renderBook(name)
- const action=name==='learn'?'<a href="#s10">查看速记 ↓</a>':name==='guide'?'<a href="lex.html?new=pugeyo">试填示例 →</a>':'<a href="#s1">开始阅读 ↓</a>'
+ const action=name==='learn'?'<a href="#s11">查看速记 ↓</a>':name==='guide'?'<a href="lex.html?new=pugeyo">试填示例 →</a>':'<a href="#s1">开始阅读 ↓</a>'
  return page(name,title,`<div class="bookhead row spread"><div class="tag">${title}</div>${action}</div>
 <div class="bookgrid"><aside id="toc" aria-label="目录">${view.toc}</aside>
 <article id="pages">${view.body}</article></div>`)
@@ -44,13 +44,13 @@ function parts(){
 // 将交互工具与同一次构建的词表打包，避免读取到缓存中的旧版解析脚本。
 function bundle(name,values){
  const data=Object.entries(values).map(([k,v])=>'const '+k+'='+JSON.stringify(v)+';').join('\n')
- const code=['words','parse','meaning','patterns','personal',...(name==='read'?['math','reader-ui']:[]),'site'].map(f=>read(f+'.js')).join('\n;\n')
+ const code=['words','numbers','parse','meaning','patterns','personal',...(name==='read'?['math','reader-ui']:[]),'site'].map(f=>read(f+'.js')).join('\n;\n')
  const js=`(function(module){'use strict';\nconst tool="${name}";\n${data}\n${code}\n})();`
  return '<script>'+js.replace(/<\/script/gi,'<\\/script')+'</script>\n'
 }
 function reader(){
  const samples=[
-  ...[322,327,329,323,319,320].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
+  ...[332,333,335,339,322,327,329,323,319,320].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
   ['简单关系','yu migu wi'],['全称量词','geka i dagi mifepi'],['精确计数','na geka dupa ni mifepi'],
   ['从没唱过','yu mifepi ni suse ni pufe'],['有时没唱','yu mifepi ni pufe ni suse'],
   ['引入与回指','wi migu gekankiho. gekanhoti mifepi.'],['转述','oMira lale yu na howi gado tule'],
@@ -60,7 +60,7 @@ function reader(){
   const r=Logic.analyze(s)
   return `<details><summary>${label} · ${esc(s)}</summary><code>${esc(r.steps.map(x=>x.tree).join(' / '))}</code><div class="formula">${esc(r.formula)}</div></details>`
  }).join('\n')
- return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>空格分词。句号、换行或 ne 分句。按 Ctrl + Enter 解析。</p><p id="notice" role="status"></p></div>
+ return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>空格分词。句号、换行或 ne 分句。按 Ctrl + Enter 解析。数字可直接写 12、3.05、3/4、2e8 或第3。<a href="learn.html#s10">读法 →</a></p><p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
 <div class="toolbar panel">
 <label>例句分类<select id="group" aria-label="例句分类"><option value="">全部 · ${corpus.length}</option></select></label>
@@ -116,7 +116,8 @@ function dictionary(){
 <p id="feedback" role="status"></p>
 <div class="row"><button class="go" type="submit">保存词条</button><button type="button" id="check">检查脚本</button><button type="button" id="cancel">取消</button></div>
 </form>
-<div class="workspace dict"><div class="panel"><div class="row"><input id="q" type="search" placeholder="查词、释义、部件" aria-label="查词"><select id="category" aria-label="主题"><option value="">全部主题</option></select></div><div class="row spread stats"><span id="hits"></span><button id="reset">重置</button><button id="save">导出 TSV</button></div><div id="matches"></div></div><div class="panel" id="entry"></div></div>
+<p class="row"><a href="lex.html?word=dun"><b>数词表</b></a>　输入数字或拼读，查看分拍与用法。<a href="lex.html?word=2026">2026</a><a href="lex.html?word=3.05">3.05</a><a href="lex.html?word=dunfitipa">第十二</a><a href="lex.html?word=gifi">名次</a></p>
+<div class="workspace dict"><div class="panel"><div class="row"><input id="q" type="search" placeholder="查词、数字、释义、部件" aria-label="查词"><select id="category" aria-label="主题"><option value="">全部主题</option></select></div><div class="row spread stats"><span id="hits"></span><button id="reset">重置</button><button id="save">导出 TSV</button></div><div id="matches"></div></div><div class="panel" id="entry"></div></div>
 <div class="row backups"><button id="mine">个人词条</button><button id="export">导出个人词典</button><button id="import">导入</button><input type="file" hidden id="file" accept=".json,application/json"><small>用 JSON 备份和迁移个人词条。</small></div></div>
 <div id="fallback" class="panel"><p>可用浏览器的页内查找检索全表。动态搜索、添加词条与导入导出需要 JavaScript。</p>
 ${fallback}</div>`,bundle('lex',{examples}))
@@ -152,7 +153,7 @@ ${body.join('\n')}</article></div>`)
 }
 
 function pages(){
- return {special:specialPage(),learn:book('learn','简明教材　/　九课入门'),spec:book('spec','语言设定'),logic:book('logic','形式语义'),
+ return {special:specialPage(),learn:book('learn','简明教材　/　十课入门'),spec:book('spec','语言设定'),logic:book('logic','形式语义'),
   guide:book('guide','语义脚本指南'),parts:parts(),read:reader(),lex:dictionary()}
 }
 function build(){

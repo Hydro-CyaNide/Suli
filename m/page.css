@@ -47,6 +47,7 @@ textarea{width:100%;resize:vertical;padding:16px;font-size:18px;color:var(--ink)
 .menu label{display:block;padding:6px 0;font-size:16px;color:var(--ink)}
 .menu input{margin-right:9px}.menu button{margin:10px 0;display:block;width:100%}
 .menu small{display:block}.menu a{text-decoration:underline}
+.number-card{padding:14px 16px;background:var(--mint);border-radius:12px;margin:12px 0;overflow-wrap:anywhere}.number-card code{display:block;font:18px/1.8 var(--mono)}.number-card>div{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.number-card span{background:var(--paper);padding:4px 9px;border-radius:6px;font-size:14px}.number-card b{color:var(--sea)}.number-card p{margin:8px 0}.number-card a{font-size:14px}#gloss>div,#entry h2,.hit b{overflow-wrap:anywhere}
 #gloss{max-height:65vh;overflow:auto;margin-top:11px}
 #gloss>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);border-top:1px solid var(--line);padding:9px 0;gap:9px;font-size:15px}
 #gloss a,#gloss code{font:600 16px/1.6 var(--mono)}#gloss code{color:var(--muted)}

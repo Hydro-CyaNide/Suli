@@ -10,6 +10,39 @@ const MathView=(()=>{
  const infix=new Set(['heta','palo','hegu','mepa','duguku','dugu','duludu','pugupa','tomedu','kihe','hefo','fosohe','hesoki','heme','sohepa','hefilu','keluhu','kume','kufehe']);
  const unary={sodu:x=>-x,sopa:x=>1/x,pafisa:Math.sqrt,dufe:Math.abs,loda:Math.floor,tada:Math.ceil,padu:x=>x/100,feku:Math.sin,guku:Math.cos,lukudu:Math.tan,husoku:Math.log,kutahu:Math.exp};
  const binary={heta:(x,y)=>x+y,palo:(x,y)=>x-y,hegu:(x,y)=>x*y,mepa:(x,y)=>x/y,duguku:Math.pow,dugu:(x,y)=>(x%Math.abs(y)+Math.abs(y))%Math.abs(y),solo:Math.min,kitamo:Math.max};
+ // 四则运算先用分子、分母计算。超长输入仍能显示原式，避免指数导致无界展开。
+ function ratio(n,d){
+  if(!d)return;
+  if(d<0){n=-n;d=-d}
+  let a=n<0?-n:n,b=d;
+  while(b){const r=a%b;a=b;b=r}
+  n/=a;d/=a;
+  if(String(n).length<=512&&String(d).length<=512)return [n,d]
+ }
+ function exact(s){
+  if(typeof BigInt==='undefined'||s.length>512||s[0]==='#')return;
+  if(s.includes('/'))return ratio(...s.split('/').map(x=>BigInt(x)));
+  const [base,k]=s.split('e'),digits=(base.split('.')[1]||'').length;
+  const power=Number(k||0)-digits;
+  if(Math.abs(power)>512)return;
+  const n=BigInt(base.replace('.','')),ten=BigInt('1'+'0'.repeat(Math.abs(power)));
+  return power<0?ratio(n,ten):ratio(n*ten,BigInt(1))
+ }
+ function calculate(w,args){
+  if(!args.length||!args.every(x=>x.fraction))return;
+  let [n,d]=args[0].fraction;
+  if(w==='sodu')return [-n,d];
+  if(w==='sopa')return ratio(d,n);
+  if(w==='padu')return ratio(n,d*BigInt(100));
+  if(!['heta','palo','hegu','mepa'].includes(w))return;
+  for(let i=1;i<args.length;i++){
+   const [p,q]=args[i].fraction;
+   const v=w==='hegu'?ratio(n*p,d*q):w==='mepa'?ratio(n*q,d*p):ratio(n*q+(w==='heta'?p:-p)*d,d*q);
+   if(!v)return;
+   [n,d]=v
+  }
+  return [n,d]
+ }
  function analyze(raw){
   const lines=[];
   for(const row of raw){
@@ -19,6 +52,17 @@ const MathView=(()=>{
     const {w,a}=z,entry=R.entry(w),code=(library[w]||[])[0];
     if(entry&&topics.has(entry.topic)&&(z===root||!/^d[0-9]$/.test(code)))math=true;
     const args=a.map(format),str=args.map(x=>x.text),[x,y,b]=str,nums=args.map(x=>x.value);
+    if(z.numeral){
+     const n=z.numeral,fraction=exact(n.source);
+     let x;
+     if(fraction)x=Number(fraction[0])/Number(fraction[1]);
+     else if(typeof BigInt==='undefined'&&!n.rank){
+      const [top,bottom]=n.source.split('/');
+      x=Number(top)/Number(bottom||1)
+     }
+     const value=Number.isFinite(x)&&Math.abs(x)<=Number.MAX_SAFE_INTEGER?x:undefined;
+     return {text:n.math,fraction,value}
+    }
     if(!a.length){
      const text=L.constants[w]||(z.name?'tutiho('+z.literal+')':z.literal)||names[code]||w;
      return {text,value:/^\d+$/.test(text)?Number(text):undefined}
@@ -68,12 +112,16 @@ const MathView=(()=>{
      if(a.length>1&&binary[w])value=nums.reduce((l,r)=>binary[w](l,r))
     }
     if(value!==undefined&&(!Number.isFinite(value)||Math.abs(value)>Number.MAX_SAFE_INTEGER))value=undefined;
-    return {text,value}
+    const fraction=(w==='tutidu'||w==='dulufi')&&/^[0-9]+(?:\.[0-9]+)?$/.test(text)?exact(text):calculate(w,args);
+    return {text,value,fraction}
    }
    const root=L.compile(row,[]),out=format(root);
    if(math){
     let result=out.text;
-    if(out.value!==undefined&&root.a.length&&Number(out.text)!==out.value)
+    if(out.fraction&&root.a.length&&!['dulufi','tutidu'].includes(root.w)){
+     const [n,d]=out.fraction;
+     result+=' = '+n+(String(d)==='1'?'':'/'+d)
+    }else if(out.value!==undefined&&root.a.length&&Number(out.text)!==out.value)
      result+=(Number.isSafeInteger(out.value)?' = ':' ≈ ')+out.value.toString();
     lines.push(result)
    }
