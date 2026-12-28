@@ -57,8 +57,9 @@ function reader(){
   ['目标描述','wi bapo na geka dupa'],['算式','dupa heta dumu ni meti dudo'],['话轮','yu gado tule ni bafe. fefe.']
  ]
  const fallback=samples.map(([label,s])=>{
-  const r=Logic.analyze(s)
-  return `<details><summary>${label} · ${esc(s)}</summary><code>${esc(r.steps.map(x=>x.tree).join(' / '))}</code><div class="formula">${esc(r.formula)}</div></details>`
+  const r=Logic.analyze(s,{compact:true}),full=Logic.analyze(s).formula
+  const expanded=full===r.formula?'':'<details><summary>展开局部实例 r</summary><div class="formula">'+esc(full)+'</div></details>'
+  return `<details><summary>${label} · ${esc(s)}</summary><code>${esc(r.steps.map(x=>x.tree).join(' / '))}</code><div class="formula">${esc(r.formula)}</div>${expanded}</details>`
  }).join('\n')
  return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>空格分词。句号、换行或 ne 分句。按 Ctrl + Enter 解析。数字可直接写 12、3.05、3/4、2e8 或第3。<a href="learn.html#s10">读法 →</a></p><p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
@@ -74,7 +75,7 @@ function reader(){
 <p id="pluginStatus" role="status"></p></div></details></div>
 <div class="workspace reader"><div class="panel">
 <p id="caption"></p><textarea id="input" rows="4" spellcheck="false" aria-label="输入句子">yu migu wi</textarea>
-<div class="row spread opts"><div class="row"><label><input type="checkbox" id="fragment">允许片段</label><label><input type="checkbox" id="alternate">双人轮换</label></div><button class="go" id="analyze">解析 →</button></div>
+<div class="row spread opts"><div class="row"><label><input type="checkbox" id="fragment">允许片段</label><label><input type="checkbox" id="alternate">双人轮换</label><label title="只简写没有被其他项使用的局部实例"><input type="checkbox" id="compact" checked>用 ° 简写 r</label></div><button class="go" id="analyze">解析 →</button></div>
 <div id="out" aria-live="polite"></div></div>
 <aside class="panel"><div class="row spread"><h2>逐词释义</h2><a href="lex.html">查词 →</a></div><div id="gloss"></div>
 <details><summary>快捷例句</summary><div id="samples"></div></details></aside></div></div>

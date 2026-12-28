@@ -18,30 +18,30 @@
 <p id="pluginStatus" role="status"></p></div></details></div>
 <div class="workspace reader"><div class="panel">
 <p id="caption"></p><textarea id="input" rows="4" spellcheck="false" aria-label="输入句子">yu migu wi</textarea>
-<div class="row spread opts"><div class="row"><label><input type="checkbox" id="fragment">允许片段</label><label><input type="checkbox" id="alternate">双人轮换</label></div><button class="go" id="analyze">解析 →</button></div>
+<div class="row spread opts"><div class="row"><label><input type="checkbox" id="fragment">允许片段</label><label><input type="checkbox" id="alternate">双人轮换</label><label title="只简写没有被其他项使用的局部实例"><input type="checkbox" id="compact" checked>用 ° 简写 r</label></div><button class="go" id="analyze">解析 →</button></div>
 <div id="out" aria-live="polite"></div></div>
 <aside class="panel"><div class="row spread"><h2>逐词释义</h2><a href="lex.html">查词 →</a></div><div id="gloss"></div>
 <details><summary>快捷例句</summary><div id="samples"></div></details></aside></div></div>
-<div id="fallback" class="panel"><p>实时解析需要 JavaScript。当前可展开以下例句查看分组和逻辑式。</p><details><summary>整数计数 · 恰有十二只鸟唱歌 · geka 12 mifepi</summary><code>(duntipa geka mifepi)</code><div class="formula">|{x1 | (∃r2.geka(r2, x1) ∧ ∃r3.mifepi(r3, x1))}| = 12</div></details>
+<div id="fallback" class="panel"><p>实时解析需要 JavaScript。当前可展开以下例句查看分组和逻辑式。</p><details><summary>整数计数 · 恰有十二只鸟唱歌 · geka 12 mifepi</summary><code>(duntipa geka mifepi)</code><div class="formula">|{x1 | (geka°(x1) ∧ mifepi°(x1))}| = 12</div><details><summary>展开局部实例 r</summary><div class="formula">|{x1 | (∃r2.geka(r2, x1) ∧ ∃r3.mifepi(r3, x1))}| = 12</div></details></details>
 <details><summary>小数点 · 三点零五等于三百零五除以一百 · 3.05 meti na 305 mepa 100</summary><code>(meti dunmutugedo (mepa dunmugedo tapaku))</code><div class="formula">3.05 = (305 ÷ 100)</div></details>
-<details><summary>临时排序 · 我看见一只按从小到大排第三的鸟 · wi pogu na geka gifi 3 na lote tafidu</summary><code>(pogu wi (gifi geka dumu (tafidu lote)))</code><div class="formula">∃x1.((∃r2.geka(r2, x1) ∧ |{y3 | (∃r4.geka(r4, y3) ∧ ∃r5.tafidu(r5, λx6.∃r7.lote(r7, x6), y3, x1))}| = (3 − 1)) ∧ ∃r8.pogu(r8, wi, x1))</div></details>
+<details><summary>临时排序 · 我看见一只按从小到大排第三的鸟 · wi pogu na geka gifi 3 na lote tafidu</summary><code>(pogu wi (gifi geka dumu (tafidu lote)))</code><div class="formula">∃x1.((geka°(x1) ∧ |{y3 | (geka°(y3) ∧ tafidu°(λx6.lote°(x6), y3, x1))}| = (3 − 1)) ∧ pogu°(wi, x1))</div><details><summary>展开局部实例 r</summary><div class="formula">∃x1.((∃r2.geka(r2, x1) ∧ |{y3 | (∃r4.geka(r4, y3) ∧ ∃r5.tafidu(r5, λx6.∃r7.lote(r7, x6), y3, x1))}| = (3 − 1)) ∧ ∃r8.pogu(r8, wi, x1))</div></details></details>
 <details><summary>分数 · 四分之三等于百分之七十五 · 3/4 meti na 75 padu</summary><code>(meti dunmumefo (padu dunkudo))</code><div class="formula">(3 ÷ 4) = padu(75)</div></details>
-<details><summary>pime · 同一次切割使用一把刀，地点在这里 · wi papi togi ni pime ya paya wa towa</summary><code>(pime (papi wi togi) ya paya wa towa)</code><div class="formula">∃r1.(papi(r1, wi, togi) ∧ ∃x2.(∃r3.paya(r3, x2) ∧ 角色(r1, ⟨ya⟩, x2)) ∧ 角色(r1, ⟨wa⟩, towa))</div></details>
-<details><summary>临时角色 · 我拿一块石头当椅子坐 · wi delofi ni pime lomeya sigisi</summary><code>(pime (delofi wi) lomeya sigisi)</code><div class="formula">∃r1.(delofi(r1, wi) ∧ ∃x2.(∃r3.sigisi(r3, x2) ∧ 角色(r1, ⟨lomeya⟩, x2)))</div></details>
-<details><summary>组合性质 · 工作时我把那个当小桌子 · wi bebe ni pime na meya gime lote ni pegi</summary><code>(pime (bebe wi) (gime meya lote) pegi)</code><div class="formula">∃r1.(bebe(r1, wi) ∧ 角色(r1, ⟨λx2.(∃r3.meya(r3, x2) ∧ ∃r4.lote(r4, x2))⟩, pegi))</div></details>
-<details><summary>性质与角色 · 我在这里有意用一把刀切这个 · wi papi togi ni pigi mapi ni pime ya paya wa towa</summary><code>(pime (pigi (papi wi togi) mapi) ya paya wa towa)</code><div class="formula">∃r1.(papi(r1, wi, togi) ∧ ∃r2.mapi(r2, r1) ∧ ∃x3.(∃r4.paya(r4, x3) ∧ 角色(r1, ⟨ya⟩, x3)) ∧ 角色(r1, ⟨wa⟩, towa))</div></details>
-<details><summary>gime · 漂亮的黑猫在睡觉 · dogeka gime pupote fepo ni geyo</summary><code>(geyo (gime dogeka pupote fepo))</code><div class="formula">∃x1.((∃r2.dogeka(r2, x1) ∧ ∃r3.pupote(r3, x1) ∧ ∃r4.fepo(r4, x1)) ∧ ∃r5.geyo(r5, x1))</div></details>
-<details><summary>gime · 我读一本关于你、放在这里的书 · wi tupo na tuhe gime lataga yu dowafi towa</summary><code>(tupo wi (gime tuhe lataga yu dowafi towa))</code><div class="formula">∃x1.((∃r2.tuhe(r2, x1) ∧ ∃r3.lataga(r3, x1, yu) ∧ ∃r4.dowafi(r4, x1, towa)) ∧ ∃r5.tupo(r5, wi, x1))</div></details>
-<details><summary>简单关系 · yu migu wi</summary><code>(migu yu wi)</code><div class="formula">∃r1.migu(r1, yu, wi)</div></details>
-<details><summary>全称量词 · geka i dagi mifepi</summary><code>(mifepi (dagi geka))</code><div class="formula">∀x1.(∃r2.geka(r2, x1) → ∃r3.mifepi(r3, x1))</div></details>
-<details><summary>精确计数 · na geka dupa ni mifepi</summary><code>(mifepi (dupa geka))</code><div class="formula">|{x1 | (∃r2.geka(r2, x1) ∧ ∃r3.mifepi(r3, x1))}| = 2</div></details>
-<details><summary>从没唱过 · yu mifepi ni suse ni pufe</summary><code>(pufe (suse (mifepi yu)))</code><div class="formula">¬(∃t1&lt;T.@[t1](∃r2.mifepi(r2, yu)))</div></details>
-<details><summary>有时没唱 · yu mifepi ni pufe ni suse</summary><code>(suse (pufe (mifepi yu)))</code><div class="formula">∃t1&lt;T.@[t1](¬(∃r2.mifepi(r2, yu)))</div></details>
-<details><summary>引入与回指 · wi migu gekankiho. gekanhoti mifepi.</summary><code>(migu wi gekankiho) / (mifepi gekanhoti)</code><div class="formula">∃x1.(((∃r2.geka(r2, x1) ∧ ∃r3.migu(r3, wi, x1)) ∧ ∃r4.mifepi(r4, x1)))</div></details>
-<details><summary>转述 · oMira lale yu na howi gado tule</summary><code>(lale oMira yu (gado howi tule))</code><div class="formula">∃r1.lale(r1, tutiho(&quot;Mira&quot;), yu, ∃x2.(∃r3.tule(r3, x2) ∧ ∃r4.gado(r4, tutiho(&quot;Mira&quot;), x2)))</div></details>
-<details><summary>目标描述 · wi bapo na geka dupa</summary><code>(bapo wi (dupa geka))</code><div class="formula">∃r1.bapo(r1, wi, dula(λP.|{x2 | (∃r3.geka(r3, x2) ∧ P(x2))}| = 2))</div></details>
+<details><summary>pime · 同一次切割使用一把刀，地点在这里 · wi papi togi ni pime ya paya wa towa</summary><code>(pime (papi wi togi) ya paya wa towa)</code><div class="formula">∃r1.(papi(r1, wi, togi) ∧ ∃x2.(paya°(x2) ∧ 角色(r1, ⟨ya⟩, x2)) ∧ 角色(r1, ⟨wa⟩, towa))</div><details><summary>展开局部实例 r</summary><div class="formula">∃r1.(papi(r1, wi, togi) ∧ ∃x2.(∃r3.paya(r3, x2) ∧ 角色(r1, ⟨ya⟩, x2)) ∧ 角色(r1, ⟨wa⟩, towa))</div></details></details>
+<details><summary>临时角色 · 我拿一块石头当椅子坐 · wi delofi ni pime lomeya sigisi</summary><code>(pime (delofi wi) lomeya sigisi)</code><div class="formula">∃r1.(delofi(r1, wi) ∧ ∃x2.(sigisi°(x2) ∧ 角色(r1, ⟨lomeya⟩, x2)))</div><details><summary>展开局部实例 r</summary><div class="formula">∃r1.(delofi(r1, wi) ∧ ∃x2.(∃r3.sigisi(r3, x2) ∧ 角色(r1, ⟨lomeya⟩, x2)))</div></details></details>
+<details><summary>组合性质 · 工作时我把那个当小桌子 · wi bebe ni pime na meya gime lote ni pegi</summary><code>(pime (bebe wi) (gime meya lote) pegi)</code><div class="formula">∃r1.(bebe(r1, wi) ∧ 角色(r1, ⟨λx2.(meya°(x2) ∧ lote°(x2))⟩, pegi))</div><details><summary>展开局部实例 r</summary><div class="formula">∃r1.(bebe(r1, wi) ∧ 角色(r1, ⟨λx2.(∃r3.meya(r3, x2) ∧ ∃r4.lote(r4, x2))⟩, pegi))</div></details></details>
+<details><summary>性质与角色 · 我在这里有意用一把刀切这个 · wi papi togi ni pigi mapi ni pime ya paya wa towa</summary><code>(pime (pigi (papi wi togi) mapi) ya paya wa towa)</code><div class="formula">∃r1.(papi(r1, wi, togi) ∧ mapi°(r1) ∧ ∃x3.(paya°(x3) ∧ 角色(r1, ⟨ya⟩, x3)) ∧ 角色(r1, ⟨wa⟩, towa))</div><details><summary>展开局部实例 r</summary><div class="formula">∃r1.(papi(r1, wi, togi) ∧ ∃r2.mapi(r2, r1) ∧ ∃x3.(∃r4.paya(r4, x3) ∧ 角色(r1, ⟨ya⟩, x3)) ∧ 角色(r1, ⟨wa⟩, towa))</div></details></details>
+<details><summary>gime · 漂亮的黑猫在睡觉 · dogeka gime pupote fepo ni geyo</summary><code>(geyo (gime dogeka pupote fepo))</code><div class="formula">∃x1.((dogeka°(x1) ∧ pupote°(x1) ∧ fepo°(x1)) ∧ geyo°(x1))</div><details><summary>展开局部实例 r</summary><div class="formula">∃x1.((∃r2.dogeka(r2, x1) ∧ ∃r3.pupote(r3, x1) ∧ ∃r4.fepo(r4, x1)) ∧ ∃r5.geyo(r5, x1))</div></details></details>
+<details><summary>gime · 我读一本关于你、放在这里的书 · wi tupo na tuhe gime lataga yu dowafi towa</summary><code>(tupo wi (gime tuhe lataga yu dowafi towa))</code><div class="formula">∃x1.((tuhe°(x1) ∧ lataga°(x1, yu) ∧ dowafi°(x1, towa)) ∧ tupo°(wi, x1))</div><details><summary>展开局部实例 r</summary><div class="formula">∃x1.((∃r2.tuhe(r2, x1) ∧ ∃r3.lataga(r3, x1, yu) ∧ ∃r4.dowafi(r4, x1, towa)) ∧ ∃r5.tupo(r5, wi, x1))</div></details></details>
+<details><summary>简单关系 · yu migu wi</summary><code>(migu yu wi)</code><div class="formula">migu°(yu, wi)</div><details><summary>展开局部实例 r</summary><div class="formula">∃r1.migu(r1, yu, wi)</div></details></details>
+<details><summary>全称量词 · geka i dagi mifepi</summary><code>(mifepi (dagi geka))</code><div class="formula">∀x1.(geka°(x1) → mifepi°(x1))</div><details><summary>展开局部实例 r</summary><div class="formula">∀x1.(∃r2.geka(r2, x1) → ∃r3.mifepi(r3, x1))</div></details></details>
+<details><summary>精确计数 · na geka dupa ni mifepi</summary><code>(mifepi (dupa geka))</code><div class="formula">|{x1 | (geka°(x1) ∧ mifepi°(x1))}| = 2</div><details><summary>展开局部实例 r</summary><div class="formula">|{x1 | (∃r2.geka(r2, x1) ∧ ∃r3.mifepi(r3, x1))}| = 2</div></details></details>
+<details><summary>从没唱过 · yu mifepi ni suse ni pufe</summary><code>(pufe (suse (mifepi yu)))</code><div class="formula">¬(∃t1&lt;T.@[t1](mifepi°(yu)))</div><details><summary>展开局部实例 r</summary><div class="formula">¬(∃t1&lt;T.@[t1](∃r2.mifepi(r2, yu)))</div></details></details>
+<details><summary>有时没唱 · yu mifepi ni pufe ni suse</summary><code>(suse (pufe (mifepi yu)))</code><div class="formula">∃t1&lt;T.@[t1](¬(mifepi°(yu)))</div><details><summary>展开局部实例 r</summary><div class="formula">∃t1&lt;T.@[t1](¬(∃r2.mifepi(r2, yu)))</div></details></details>
+<details><summary>引入与回指 · wi migu gekankiho. gekanhoti mifepi.</summary><code>(migu wi gekankiho) / (mifepi gekanhoti)</code><div class="formula">∃x1.(((geka°(x1) ∧ migu°(wi, x1)) ∧ mifepi°(x1)))</div><details><summary>展开局部实例 r</summary><div class="formula">∃x1.(((∃r2.geka(r2, x1) ∧ ∃r3.migu(r3, wi, x1)) ∧ ∃r4.mifepi(r4, x1)))</div></details></details>
+<details><summary>转述 · oMira lale yu na howi gado tule</summary><code>(lale oMira yu (gado howi tule))</code><div class="formula">lale°(tutiho(&quot;Mira&quot;), yu, ∃x2.(tule°(x2) ∧ gado°(tutiho(&quot;Mira&quot;), x2)))</div><details><summary>展开局部实例 r</summary><div class="formula">∃r1.lale(r1, tutiho(&quot;Mira&quot;), yu, ∃x2.(∃r3.tule(r3, x2) ∧ ∃r4.gado(r4, tutiho(&quot;Mira&quot;), x2)))</div></details></details>
+<details><summary>目标描述 · wi bapo na geka dupa</summary><code>(bapo wi (dupa geka))</code><div class="formula">bapo°(wi, dula(λP.|{x2 | (geka°(x2) ∧ P(x2))}| = 2))</div><details><summary>展开局部实例 r</summary><div class="formula">∃r1.bapo(r1, wi, dula(λP.|{x2 | (∃r3.geka(r3, x2) ∧ P(x2))}| = 2))</div></details></details>
 <details><summary>算式 · dupa heta dumu ni meti dudo</summary><code>(meti (heta dupa dumu) dudo)</code><div class="formula">(2 + 3) = 5</div></details>
-<details><summary>话轮 · yu gado tule ni bafe. fefe.</summary><code>(bafe (gado yu tule)) / fefe</code><div class="formula">(bafe(∃x1.(∃r2.tule(r2, x1) ∧ ∃r3.gado(r3, yu, x1))) ； fefe)</div></details></div>
+<details><summary>话轮 · yu gado tule ni bafe. fefe.</summary><code>(bafe (gado yu tule)) / fefe</code><div class="formula">(bafe(∃x1.(tule°(x1) ∧ gado°(yu, x1))) ； fefe)</div><details><summary>展开局部实例 r</summary><div class="formula">(bafe(∃x1.(∃r2.tule(r2, x1) ∧ ∃r3.gado(r3, yu, x1))) ； fefe)</div></details></details></div>
 </main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
 <script>(function(module){'use strict';
 const tool="read";
@@ -2076,7 +2076,7 @@ const temporal={suse:'∃<',kese:'∃>',dasuse:'∀<',dakese:'∀>',tosuse:'∃�
 const quant=set('dagi gida tapa doti puti titi dahedo medu loli tali tadu lodu kiho lohe tahe dutihe taheso tidegi');
 const count={medu:'=',loli:'≥',tali:'≤',tadu:'>',lodu:'<'};
 const report=set('lahu lale bafela bapila kowila koyula lapi');
-function analyze(text,{fragment=false,alternate=false}={}){
+function analyze(text,{fragment=false,alternate=false,compact=false}={}){
  const raw=R.parse(text),log=[],alerts=[],steps=[],turns=[];
  let serial=0,budget=24000;
  const fresh=(s='x')=>s+(++serial);
@@ -2086,6 +2086,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
  const isolated=(c,f)=>{const d=local(c);return close(d,f(d))};
  const join=(a,op='∧')=>'('+a.join(' '+op+' ')+')';
  const call=(w,a)=>a.length?w+'('+a.join(', ')+')':w;
+ const timeOf=c=>typeof c.time==='function'?c.time():c.time;
  function label(c,k){if(!c.env.has(k))fail('标签 '+k+' 未绑定或已离开作用域');return c.env.get(k)}
  function mark(c,k,x){if(c.env.has(k))fail('标签 '+k+' 已经可及，请换一个标签');c.vars.push(x);c.env.set(k,x)}
  function apply(z,c,...tail){return render({...z,a:z.a.concat(tail),t:slots(z.t).slice(tail.length).join('>')},c)}
@@ -2141,14 +2142,20 @@ function analyze(text,{fragment=false,alternate=false}={}){
  function render(z,c,r,mods=[]){
   if(--budget<0)fail('展开过长，请把推导分成几个小组');
   const {w,a,t}=z,[A,B,C,D,E]=a;
-  function instance(body){
-   const event=r||fresh('r'),parts=[body(event)];
+  // 仍分配原来的编号。只有单个原子独占的局部实例才能折入 °。
+  function instance(body,symbol){
+   const event=r||fresh('r');
+   let shared=!!r||mods.length>0;
+   const use=()=>{shared=true;return event};
+   const result=body(use);
+   if(compact&&symbol&&!shared)return symbol+'°('+result.join(', ')+')';
+   const parts=[symbol?call(symbol,[event,...result]):result];
    for(const mod of mods)for(const condition of conditions(mod,c,lit(event)))parts.push(condition);
    return (r?'':'∃'+event+'.')+(parts.length===1?parts[0]:join(parts))
   }
   if(z.continuation)return z.continuation(A,c);
   if(z.value!==undefined){
-   if(t==='p'&&(r||mods.length))return instance(e=>call(z.value,[e,...a.map(x=>render(x,c))]));
+   if(t==='p'&&(r||mods.length))return instance(()=>a.map(x=>render(x,c)),z.value);
    return call(z.value,a.map(x=>render(x,c)))
   }
   if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
@@ -2239,15 +2246,17 @@ function analyze(text,{fragment=false,alternate=false}={}){
     return '|{'+x.value+' | '+join([apply(p,c,x),'∃'+y.value+'.'+join([apply(q,c,y),rel])])+'}| = '+sub(n)
    }
    const countBoth=same=>join([side(same,A,D,B,false),side(same,D,A,E,true)]);
-   return w==='ludupi'?instance(countBoth):countBoth(null)
+   return w==='ludupi'?instance(use=>countBoth(use())):countBoth(null)
   }
   if(w==='piho')return render(A,c,sub(B));
   if(w==='tebegi')return render(node('pime','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r,mods);
-  if(report.has(w))return instance(e=>{
+  if(report.has(w))return instance(use=>{
    const participants=a.slice(0,-1).map(sub);
-   const ctx={...local(c),talk:[...c.talk,{who:participants[0],to:participants[1]||'lapiyu('+e+')',e}],time:'lapise('+e+')'};
-   return call(w,[e,...participants,close(ctx,render(a[a.length-1],ctx))])
-  });
+   // 只在转述内容真正取用发话实例、默认听者或参照时间时保留 r。
+   const talk={who:participants[0],get to(){return participants[1]||'lapiyu('+use()+')'},get e(){return use()}};
+   const ctx={...local(c),talk:[...c.talk,talk],time:()=>'lapise('+use()+')'};
+   return [...participants,close(ctx,render(a[a.length-1],ctx))]
+  },w);
   const speech=c.talk[c.talk.length-1];
   if(['howi','hoyu','hose','hositi','hosapi','hotabo','hosupo','hotopo','hokepo'].includes(w)&&!speech)fail(w+' 要在转述内容中使用');
   if(w==='hotabo')return render(A,{...c,talk:c.talk.slice(0,-1)});
@@ -2255,13 +2264,13 @@ function analyze(text,{fragment=false,alternate=false}={}){
    if(w==='howi')return speech.who;if(w==='hoyu')return speech.to;
    if(w==='hose')return 'lapise('+speech.e+')';if(w==='hositi')return 'lawasa('+speech.e+')';if(w==='hosapi')return speech.e
   }
-  if(w==='lase')return 'S';if(w==='tose')return c.time;
+  if(w==='lase')return 'S';if(w==='tose')return timeOf(c);
   if(['tiseso','latoso','suduse','keduse'].includes(w)){
-   const time=w==='latoso'?'S':w==='tiseso'?sub(A):c.time+(w==='suduse'?'−':'+')+sub(A);
+   const time=w==='latoso'?'S':w==='tiseso'?sub(A):timeOf(c)+(w==='suduse'?'−':'+')+sub(A);
    return '@['+time+']('+render(a[a.length-1],{...c,time})+')'
   }
   if(temporal[w]){
-   const op=temporal[w],x=fresh('t'),source=op.endsWith('∈')?sub(A):w.startsWith('ho')?'lapise('+speech.e+')':c.time;
+   const op=temporal[w],x=fresh('t'),source=op.endsWith('∈')?sub(A):w.startsWith('ho')?'lapise('+speech.e+')':timeOf(c);
    const d={...(op[0]==='∀'?local(c):c),time:x};
    const inside=render(a[a.length-1],d);
    return op[0]+x+op.slice(1)+source+'.@['+x+']('+(op[0]==='∀'?close(d,inside):inside)+')'
@@ -2289,7 +2298,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
    const turn=latest(turns,x=>w==='sutila'||x.mode===({subala:'问',sufela:'述',subapi:'请'})[w]);
    if(!turn)fail(w+' 没有可取的话轮');return '话轮'+turn.i
   }
-  if(t==='p'&&z.plain)return instance(e=>call(w,[e,...val()]));
+  if(t==='p'&&z.plain)return instance(val,w);
   if(r&&t==='p')fail(w+' 没有可提取的单一实例');
   return call(w,val())
  }
@@ -2977,7 +2986,8 @@ function readerUI({id,html,esc,args,ready}){
   return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(Logic.foldLabel(x.primitive||t.w)||x.type)+'</small></span></div>'
  };
  function render(){
-  const s=input.value,stream=[];
+  const s=input.value,stream=[],compact=id('compact').checked;
+  id('compact').disabled=!id('logicPlugin').checked;
   let raw,out='';
   html('gloss','');
   try{
@@ -2996,7 +3006,7 @@ function readerUI({id,html,esc,args,ready}){
   let r;
   if(id('logicPlugin').checked){
    try{
-    r=Logic.analyze(s,{fragment,alternate});
+    r=Logic.analyze(s,{fragment,alternate,compact});
     r.steps.forEach((step,i)=>{
      for(const f of step.folds){
       const subject=f.word==='gime'?'同一对象 x':'同一实例 r';
@@ -3004,7 +3014,8 @@ function readerUI({id,html,esc,args,ready}){
       out+='<div class="fold"><b>'+esc(f.name)+'</b><small>'+caption+'</small><div>'+f.items.map((item,k)=>'<code>'+(f.lifted[k]?'<small>角色</small> ':'')+item.map(esc).join(' → ')+'</code>').join('')+'</div></div>'
      }
     });
-    const caption=numeric&&r.steps[0].type==='e'?'数值表达式 · e':'逻辑式';
+    const caption=numeric&&r.steps[0].type==='e'?'数值表达式 · e':
+     compact&&r.formula.includes('°')?'逻辑式　·　° 省略局部实例，共用的 r 仍显示':'逻辑式';
     out+='<div class="formula"><small>'+caption+'</small>'+esc(r.formula)+'</div>';
     for(const alert of r.alerts)out+='<p class="err">'+esc(alert)+'</p>'
    }catch(err){out+='<div class="err">逻辑解析 · '+esc(err.message)+'</div>'}
@@ -3088,7 +3099,7 @@ function readerUI({id,html,esc,args,ready}){
   };
   reader.readAsText(file)
  };
- for(const k of ['logicPlugin','mathPlugin','fragment','alternate'])id(k).onchange=render;
+ for(const k of ['logicPlugin','mathPlugin','fragment','alternate','compact'])id(k).onchange=render;
  document.addEventListener('click',e=>{if(!id('plugins').contains(e.target))id('plugins').open=false});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')id('plugins').open=false});
  id('analyze').onclick=render;

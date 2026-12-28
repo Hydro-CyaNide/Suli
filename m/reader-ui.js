@@ -14,7 +14,8 @@ function readerUI({id,html,esc,args,ready}){
   return '<div><a href="lex.html?word='+word+'#w-'+word+'">'+esc(t.short||t.w)+'</a><span>'+esc(x.meaning)+' <small>'+esc(Logic.foldLabel(x.primitive||t.w)||x.type)+'</small></span></div>'
  };
  function render(){
-  const s=input.value,stream=[];
+  const s=input.value,stream=[],compact=id('compact').checked;
+  id('compact').disabled=!id('logicPlugin').checked;
   let raw,out='';
   html('gloss','');
   try{
@@ -33,7 +34,7 @@ function readerUI({id,html,esc,args,ready}){
   let r;
   if(id('logicPlugin').checked){
    try{
-    r=Logic.analyze(s,{fragment,alternate});
+    r=Logic.analyze(s,{fragment,alternate,compact});
     r.steps.forEach((step,i)=>{
      for(const f of step.folds){
       const subject=f.word==='gime'?'同一对象 x':'同一实例 r';
@@ -41,7 +42,8 @@ function readerUI({id,html,esc,args,ready}){
       out+='<div class="fold"><b>'+esc(f.name)+'</b><small>'+caption+'</small><div>'+f.items.map((item,k)=>'<code>'+(f.lifted[k]?'<small>角色</small> ':'')+item.map(esc).join(' → ')+'</code>').join('')+'</div></div>'
      }
     });
-    const caption=numeric&&r.steps[0].type==='e'?'数值表达式 · e':'逻辑式';
+    const caption=numeric&&r.steps[0].type==='e'?'数值表达式 · e':
+     compact&&r.formula.includes('°')?'逻辑式　·　° 省略局部实例，共用的 r 仍显示':'逻辑式';
     out+='<div class="formula"><small>'+caption+'</small>'+esc(r.formula)+'</div>';
     for(const alert of r.alerts)out+='<p class="err">'+esc(alert)+'</p>'
    }catch(err){out+='<div class="err">逻辑解析 · '+esc(err.message)+'</div>'}
@@ -125,7 +127,7 @@ function readerUI({id,html,esc,args,ready}){
   };
   reader.readAsText(file)
  };
- for(const k of ['logicPlugin','mathPlugin','fragment','alternate'])id(k).onchange=render;
+ for(const k of ['logicPlugin','mathPlugin','fragment','alternate','compact'])id(k).onchange=render;
  document.addEventListener('click',e=>{if(!id('plugins').contains(e.target))id('plugins').open=false});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')id('plugins').open=false});
  id('analyze').onclick=render;

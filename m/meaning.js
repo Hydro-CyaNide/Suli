@@ -167,7 +167,7 @@ const temporal={suse:'∃<',kese:'∃>',dasuse:'∀<',dakese:'∀>',tosuse:'∃�
 const quant=set('dagi gida tapa doti puti titi dahedo medu loli tali tadu lodu kiho lohe tahe dutihe taheso tidegi');
 const count={medu:'=',loli:'≥',tali:'≤',tadu:'>',lodu:'<'};
 const report=set('lahu lale bafela bapila kowila koyula lapi');
-function analyze(text,{fragment=false,alternate=false}={}){
+function analyze(text,{fragment=false,alternate=false,compact=false}={}){
  const raw=R.parse(text),log=[],alerts=[],steps=[],turns=[];
  let serial=0,budget=24000;
  const fresh=(s='x')=>s+(++serial);
@@ -177,6 +177,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
  const isolated=(c,f)=>{const d=local(c);return close(d,f(d))};
  const join=(a,op='∧')=>'('+a.join(' '+op+' ')+')';
  const call=(w,a)=>a.length?w+'('+a.join(', ')+')':w;
+ const timeOf=c=>typeof c.time==='function'?c.time():c.time;
  function label(c,k){if(!c.env.has(k))fail('标签 '+k+' 未绑定或已离开作用域');return c.env.get(k)}
  function mark(c,k,x){if(c.env.has(k))fail('标签 '+k+' 已经可及，请换一个标签');c.vars.push(x);c.env.set(k,x)}
  function apply(z,c,...tail){return render({...z,a:z.a.concat(tail),t:slots(z.t).slice(tail.length).join('>')},c)}
@@ -232,14 +233,20 @@ function analyze(text,{fragment=false,alternate=false}={}){
  function render(z,c,r,mods=[]){
   if(--budget<0)fail('展开过长，请把推导分成几个小组');
   const {w,a,t}=z,[A,B,C,D,E]=a;
-  function instance(body){
-   const event=r||fresh('r'),parts=[body(event)];
+  // 仍分配原来的编号。只有单个原子独占的局部实例才能折入 °。
+  function instance(body,symbol){
+   const event=r||fresh('r');
+   let shared=!!r||mods.length>0;
+   const use=()=>{shared=true;return event};
+   const result=body(use);
+   if(compact&&symbol&&!shared)return symbol+'°('+result.join(', ')+')';
+   const parts=[symbol?call(symbol,[event,...result]):result];
    for(const mod of mods)for(const condition of conditions(mod,c,lit(event)))parts.push(condition);
    return (r?'':'∃'+event+'.')+(parts.length===1?parts[0]:join(parts))
   }
   if(z.continuation)return z.continuation(A,c);
   if(z.value!==undefined){
-   if(t==='p'&&(r||mods.length))return instance(e=>call(z.value,[e,...a.map(x=>render(x,c))]));
+   if(t==='p'&&(r||mods.length))return instance(()=>a.map(x=>render(x,c)),z.value);
    return call(z.value,a.map(x=>render(x,c)))
   }
   if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
@@ -330,15 +337,17 @@ function analyze(text,{fragment=false,alternate=false}={}){
     return '|{'+x.value+' | '+join([apply(p,c,x),'∃'+y.value+'.'+join([apply(q,c,y),rel])])+'}| = '+sub(n)
    }
    const countBoth=same=>join([side(same,A,D,B,false),side(same,D,A,E,true)]);
-   return w==='ludupi'?instance(countBoth):countBoth(null)
+   return w==='ludupi'?instance(use=>countBoth(use())):countBoth(null)
   }
   if(w==='piho')return render(A,c,sub(B));
   if(w==='tebegi')return render(node('pime','p',[node('tebe','p',[A],{plain:true}),atom('pifogi'),B]),c,r,mods);
-  if(report.has(w))return instance(e=>{
+  if(report.has(w))return instance(use=>{
    const participants=a.slice(0,-1).map(sub);
-   const ctx={...local(c),talk:[...c.talk,{who:participants[0],to:participants[1]||'lapiyu('+e+')',e}],time:'lapise('+e+')'};
-   return call(w,[e,...participants,close(ctx,render(a[a.length-1],ctx))])
-  });
+   // 只在转述内容真正取用发话实例、默认听者或参照时间时保留 r。
+   const talk={who:participants[0],get to(){return participants[1]||'lapiyu('+use()+')'},get e(){return use()}};
+   const ctx={...local(c),talk:[...c.talk,talk],time:()=>'lapise('+use()+')'};
+   return [...participants,close(ctx,render(a[a.length-1],ctx))]
+  },w);
   const speech=c.talk[c.talk.length-1];
   if(['howi','hoyu','hose','hositi','hosapi','hotabo','hosupo','hotopo','hokepo'].includes(w)&&!speech)fail(w+' 要在转述内容中使用');
   if(w==='hotabo')return render(A,{...c,talk:c.talk.slice(0,-1)});
@@ -346,13 +355,13 @@ function analyze(text,{fragment=false,alternate=false}={}){
    if(w==='howi')return speech.who;if(w==='hoyu')return speech.to;
    if(w==='hose')return 'lapise('+speech.e+')';if(w==='hositi')return 'lawasa('+speech.e+')';if(w==='hosapi')return speech.e
   }
-  if(w==='lase')return 'S';if(w==='tose')return c.time;
+  if(w==='lase')return 'S';if(w==='tose')return timeOf(c);
   if(['tiseso','latoso','suduse','keduse'].includes(w)){
-   const time=w==='latoso'?'S':w==='tiseso'?sub(A):c.time+(w==='suduse'?'−':'+')+sub(A);
+   const time=w==='latoso'?'S':w==='tiseso'?sub(A):timeOf(c)+(w==='suduse'?'−':'+')+sub(A);
    return '@['+time+']('+render(a[a.length-1],{...c,time})+')'
   }
   if(temporal[w]){
-   const op=temporal[w],x=fresh('t'),source=op.endsWith('∈')?sub(A):w.startsWith('ho')?'lapise('+speech.e+')':c.time;
+   const op=temporal[w],x=fresh('t'),source=op.endsWith('∈')?sub(A):w.startsWith('ho')?'lapise('+speech.e+')':timeOf(c);
    const d={...(op[0]==='∀'?local(c):c),time:x};
    const inside=render(a[a.length-1],d);
    return op[0]+x+op.slice(1)+source+'.@['+x+']('+(op[0]==='∀'?close(d,inside):inside)+')'
@@ -380,7 +389,7 @@ function analyze(text,{fragment=false,alternate=false}={}){
    const turn=latest(turns,x=>w==='sutila'||x.mode===({subala:'问',sufela:'述',subapi:'请'})[w]);
    if(!turn)fail(w+' 没有可取的话轮');return '话轮'+turn.i
   }
-  if(t==='p'&&z.plain)return instance(e=>call(w,[e,...val()]));
+  if(t==='p'&&z.plain)return instance(val,w);
   if(r&&t==='p')fail(w+' 没有可提取的单一实例');
   return call(w,val())
  }

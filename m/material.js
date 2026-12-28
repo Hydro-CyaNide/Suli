@@ -267,6 +267,9 @@ heho 令一个主项统管多组关系和宾语。只有主项共享，普通动
 >na ye titi ni heho gado tule migu geka | 恰有一个人既带着信又听见鸟。
 >ye u dagi na hoti holugi na hoti safu hoti | 人人都帮助自己。
 ##谓述与实例
+解析器默认勾选「用 ° 简写 r」。wi migu yu 显示为 migu°(wi, yu)，取消勾选就能看到 ∃r1.migu(r1, wi, yu)。° 表示这里有一个只供当前谓述使用的实例。简写不改变变量编号或量词范围。
+>wi papi togi ni pigi mapi | 切和有意说的是同一次动作。简写为 ∃r1.(papi(r1, wi, togi) ∧ mapi°(r1))。这里省略的是 mapi 自己的实例。
+提取、修饰或回指实例时，公式仍保留相应的参数。转述内容若用到原发话的时间或地点，也要保留发话实例。
 普通谓述包含一次由 r 标记的成立实例。wi dosa kiya 可读作 ∃x(门(x) ∧ ∃r 打开(r,我,x))。两个谓述共享参与者并不保证共享 r。
 gime 保留同一个 x。以性质 X 开始，读到性质 N 时把 N(x) 合取进去，读到 R 与 V 时把 R(x,V) 合取进去。返回 λx.所有条件的合取。
 >wi tupo na tuhe gime lataga yu | 书的限制为 λx.(书(x) ∧ 关于(x,你))。
