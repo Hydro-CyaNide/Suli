@@ -3,6 +3,8 @@ const Entries = String.raw`
 #交际人称
 heyu|e|群你|你们，听者一方||*
 wi|e|我|我，本轮发话人||*
+wido|N|我持|我的，我拥有的|我拥有的对象
+yudo|N|你持|你的，你拥有的|你拥有的对象
 wihe|e|我群|我们，不含听者||*
 wiyu|e|我你|我们，包括听者||*
 yu|e|你|你，本轮受话人||*
@@ -622,6 +624,7 @@ bugogu|N|食热成|熟食
 bugowo|N|食热水|汤
 buha|N|味感|味道
 buki|R|食入|吃|进食者 → 食物
+bubu|N|食食|吃饭，进餐|进餐者
 bumowa|N|餐卖场|餐馆
 bupube|N|食未造|生食
 buse|N|餐时|餐
@@ -1629,4 +1632,9 @@ const Words=new Map();
  const [word,type,hint,meaning,roles,special]=row.split("|");
  Words.set(word,{word,type,hint,meaning,roles,topic,special:!!special})
 }}
+// 这三个常用词复用组合脚本的定义树。独立加载逻辑模块时也能展开。
+for(const [word,who] of [['wido','wi'],['yudo','yu']]){
+ Object.assign(Words.get(word),{script:'dogi('+who+',$1)',definition:{word:'dogi',children:[{word:who,children:[]},{slot:0}]}})
+}
+Object.assign(Words.get('bubu'),{script:'buki($1,doti(buse))',definition:{word:'buki',children:[{slot:0},{some:'buse'}]}});
 if(typeof module!=="undefined")module.exports={Parts,Words};

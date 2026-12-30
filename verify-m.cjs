@@ -4,7 +4,7 @@ const {Words,Parts}=require('./m/words'),R=require('./m/parse'),M=require('./m/m
 const parse=s=>M.analyze(s),formula=s=>parse(s).formula
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8')
 assert.equal(Parts&&Object.keys(Parts).length,63)
-assert.equal(Words.size,1564)
+assert.equal(Words.size,1567)
 assert.equal(new Set([...Words.values()].map(x=>x.topic)).size,58)
 let derived=0,examples=0
 for(const [w,e] of Words){
@@ -28,7 +28,7 @@ for(const [w,e] of Words){
   assert.equal(R.parse(form)[0].w,form);derived++
  }
 }
-assert.equal(derived,8235)
+assert.equal(derived,8256)
 for(const lines of Object.values(books))for(const l of lines.split('\n')){
  if(!/^[>?]/.test(l))continue
  const fields=l.slice(1).split('|'),s=fields[Number(l[0]==='?')].trim()
@@ -74,7 +74,7 @@ for(const [route,source] of Object.entries(outputs)){
  if(route!=='guide')assert.ok(home.includes('href="'+route+'.html"'))
 }
 for(const route of ['logic','read','lex','learn','special','parts'])assert.ok(home.split('class="cards">')[1].includes('href="'+route+'.html"'))
-assert.equal(lesson.match(/class="exercise"/g).length,10)
+assert.equal(lesson.match(/class="exercise"/g).length,11)
 assert.equal(staticHTML(outputs.lex).match(/id="w-/g).length,Words.size)
 assert.equal(outputs.parts.match(/id="p-/g).length,Object.keys(Parts).length)
 for(const source of [home,...Object.values(outputs)]){
@@ -84,7 +84,7 @@ for(const source of [home,...Object.values(outputs)]){
   const url=new URL(link.replace(/&amp;/g,'&'),'https://example.org/m/')
   if(url.pathname.endsWith('/spell.html')&&url.searchParams.has('text'))assert.ok(R.spelling.encode(url.searchParams.get('text')))
   else if(url.searchParams.has('text'))assert.ok(M.analyze(url.searchParams.get('text'),{fragment:url.searchParams.has('fragment')}).formula)
-  if(url.searchParams.has('word'))assert.ok(url.searchParams.get('word')==='dun'||R.entry(url.searchParams.get('word')))
+  if(url.searchParams.has('word'))assert.ok(['dun','no','nai','neu'].includes(url.searchParams.get('word'))||R.entry(url.searchParams.get('word')))
   if(url.searchParams.has('cv'))assert.ok(Parts[url.searchParams.get('cv')])
  }
 }
@@ -105,7 +105,7 @@ P.install([P.check({...base,script:''})])
 assert.equal(formula('yu pugeyo'),'∃r1.pugeyo(r1, yu)')
 P.install([])
 assert.throws(()=>formula('yu pugeyo'))
-assert.equal(Words.size,1564)
+assert.equal(Words.size,1567)
 for(const [left,link,right] of [['geka','i','dagi'],['wo','i','doti'],['yu','i','migu'],['tuhe','u','doti'],['wi','u','migu']]){
  const pair=R.tree(R.parse(left+' '+link+' '+right)[0])
  assert.equal(R.tree(R.parse(left+link+right)[0]),pair)
@@ -175,9 +175,9 @@ assert.equal(math.analyze(R.parse('1/2 heta 1/3'))[0],'((1 ÷ 2) + (1 ÷ 3)) = 5
 assert.match(math.analyze(R.parse('0.1 heta 0.2'))[0],/ = 3\/10$/)
 assert.match(math.analyze(R.parse('90071992547409931234 heta 1'))[0],/ = 90071992547409931235$/)
 assert.deepEqual(math.analyze(R.parse('1e9999999999')),['(1 × 10^9999999999)'])
-assert.equal(corpus.length,370)
+assert.equal(corpus.length,389)
 assert.ok(home.includes('试读 '+corpus.length+' 条'))
-assert.equal(new Set(corpus.map(x=>x[1])).size,28)
+assert.equal(new Set(corpus.map(x=>x[1])).size,29)
 for(const [i,[number,group,label,s,alternate]] of corpus.entries()){
  assert.equal(number,i+1)
  assert.ok(label&&group)
@@ -199,6 +199,47 @@ const brief=s=>M.analyze(s,{compact:true}).formula
 // no 在最小谓述组中绑定。实例修饰与动作一起进入抽象体。
 function sameMeaning(a,b){
  for(const render of [formula,brief])assert.equal(render(a),render(b),a)
+}
+// 位置在收好紧缩式和子组后判定，动作修饰保持原来的量词、空位和实例。
+for(const [id,expanded] of [
+ [371,'wi buki buse ni pigi tagaseutaduta'],
+ [372,388],[373,389],
+ [374,'dogeka gime wiudogi ni gafu na folika gime yuidogi ni ni pigi mapi ni suse'],
+ [375,319],[376,'dogeka gime wiudogi na fepo taduta ni ni geyo'],
+ [377,'wi wopi ni pigi na logase taduta'],
+ [378,'dogeka gime pupote ni buki woka ni pigi tagase'],
+ [379,321],[380,'wi buki buse ni pigi tagaseutaduta ni pime wa towa'],
+ [381,'wi buki buse ni pigi tagaseutaduta ni pufe'],
+ [382,'no buki buse ni pigi tagaseutaduta ni bagi'],
+ [383,'wi pogu na dogeka gime na wi dogi'],[384,352],
+ [385,'dogekaidagi buki woka ni pigi tagase'],
+ [386,'wi buki buse ni pigi tagaseutaduta ni piho ni kiho hoti tosupo.'],
+ [387,'wi leki togi yu ni pigi mapi']
+])sameMeaning(corpus[id-1][3],typeof expanded==='number'?corpus[expanded-1][3]:expanded)
+sameMeaning('wi bubu nai tagase ni mase ni suse','wi buki buse ni pigi tagase ni mase ni suse')
+sameMeaning('wi buki buse nai tagase','wi buki na buse gime tagase')
+sameMeaning('dogeka nai pupote ni dagi ni geyo','dogeka gime pupote ni dagi ni geyo')
+sameMeaning('wi pogu dogeka nai wido. suho geyo.','wi pogu na dogeka gime wiudogi. suho geyo.')
+sameMeaning('wi bubu neu tagase ni piho ni kiho hoti tosupo. hoti waipilu towa.','wi buki buse ni pigi tagaseutaduta ni piho ni kiho hoti tosupo. hoti waipilu towa.')
+assert.notEqual(formula('wi buki buse nai tagase'),formula('wi buki nai tagase buse'))
+assert.match(brief('wi bubu neu tagase'),/buki\(r3, wi, x1\).*taduta°\(.*r3\)/)
+assert.match(formula('wi lasatu 「nai neu」'),/nai neu/)
+const marks=[]
+R.groupText(R.scan(corpus[373][3],marks))
+assert.deepEqual(marks.filter(t=>R.localMarks.has(t.w)).map(x=>x.target),['gime','pigi','gime'])
+for(const s of ['nai','neu','wi bubu nai','wi bubu nai neu tagase','nai wido geyo','wi nai wido geyo','no nai wido geyo','wi bubu nai no','wi bubu nai wi','wi bubu neu wi','wi bubu nai dogi','dogeka nai dogi wi geyo','wi geyo ni pufe nai mapi','wi bubu nai i tagase','wi bubu nai na ni','wi bubu nai tagase buse'])assert.throws(()=>parse(s),Error,s)
+for(const [w,alias,s] of [['bubu','bubugi','wi bubu neu tagase'],['wido','bubupi','dogeka nai wido geyo'],['yudo','bubulu','wi pogu folika nai yudo']]){
+ const item=P.check({...base,word:alias,script:Words.get(w).script})
+ assert.deepEqual(item.definition,Words.get(w).definition)
+ try{P.install([item]);sameMeaning(s,s.replace(w,alias))}finally{P.install([])}
+}
+for(const script of ['doti(buse)','buki($1,doti(yu))','buki($1,doti(buki))','meti($1,doti(buse))'])assert.throws(()=>P.check({...base,script}))
+{
+ const old=['bubu','wido','yudo','bubu-n-wido'].map(word=>({...base,word,hint:word.includes('-')?'食食我持':''}))
+ const changes=[],moved=P.decode(P.encode(old),(a,b)=>changes.push([a,b]))
+ assert.equal(changes.length,3)
+ assert.equal(moved[3].word,moved[0].word+'-n-'+moved[1].word)
+ assert.deepEqual(P.decode(P.encode(moved)),moved)
 }
 for(const [word,x] of Words){
  if(x.type!=='R'||x.special)continue

@@ -52,7 +52,7 @@ function bundle(name,values){
 }
 function reader(){
  const samples=[
-  ...[356,357,364,367,346,347,349,351,332,333,335,339,322,327,329,323,319,320].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
+  ...[371,373,374,382,356,357,364,367,346,347,349,351,332,333,335,339,322,327,329,323,319,320].map(n=>[corpus[n-1][2],corpus[n-1][3]]),
   ['简单关系','yu migu wi'],['全称量词','gekaidagi mifepi'],['精确计数','na geka dupa ni mifepi'],
   ['从没唱过','yu mifepi ni suse ni pufe'],['有时没唱','yu mifepi ni pufe ni suse'],
   ['引入与回指','wi migu gekankiho. gekanhoti mifepi.'],['转述','oMira lale yu na howi gado tule'],
@@ -64,6 +64,7 @@ function reader(){
   return `<details><summary>${label} · ${esc(s)}</summary><code>${esc(r.steps.map(x=>x.tree).join(' / '))}</code><div class="formula">${esc(r.formula)}</div>${expanded}</details>`
  }).join('\n')
  return page('read','句子解析器',`<div class="title"><div class="tag">句法　/　语义</div><h1>句子解析器</h1><p>词间留空格，紧缩式连写，如 yeudagi。用 [pH] 保留大小写。<a href="spell.html">字母拼读 →</a>　句号、换行或 ne 分句。按 Ctrl + Enter 解析。数字可直接写 12、3.05、3/4、2e8 或第3。<a href="learn.html#s10">读法 →</a></p><p id="notice" role="status"></p></div>
+<p>用 <a href="lex.html?word=nai">nai</a> 就地修饰，<a href="lex.html?word=neu">neu</a> 表示程度高。试读 <a href="read.html?example=371">我吃饭很快</a> 或 <a href="read.html?example=373">我的猫踢了你的狗</a>。</p>
 <div id="interactive" hidden>
 <div class="toolbar panel">
 <label>例句分类<select id="group" aria-label="例句分类"><option value="">全部 · ${corpus.length}</option></select></label>
@@ -118,7 +119,7 @@ function dictionary(){
   const [s,label,mode]=line.slice(1).split('|').map(x=>x.trim())
   for(const row of Reader.scan(s))for(const {w} of row)if(Words.has(w)&&!examples[w])examples[w]=example(s,label,mode==='片段')
  }
- for(const [w,nums] of [['gime',[319,320]],['pime',[322,327,329]],['pigi',[321,323]],['pilu',[326,330]]]){
+ for(const [w,nums] of [['gime',[319,320]],['pime',[322,327,329]],['pigi',[321,323]],['pilu',[326,330]],['wido',[373,383]],['yudo',[373,374]],['bubu',[371,372,380]],['nai',[373,378,384]],['neu',[371,376,377]]]){
   examples[w]=nums.map(n=>{
    const [,,label,s]=corpus[n-1]
    return example(s,label.split(' · ')[1])
@@ -132,6 +133,7 @@ function dictionary(){
 <div class="row spread"><h1>词典</h1><div class="row"><a href="spell.html">字母与拼读 ↗</a><a href="parts.html">63 个部件 ↗</a><button class="go" id="add" hidden>＋ 添加词条</button><a class="link" href="guide.html">语义脚本指南 →</a></div></div>
 <p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
+<p>结构标记　<a href="lex.html?word=nai">nai · 就地修饰</a>　<a href="lex.html?word=neu">neu · 高程度</a>　<a href="lex.html?word=no">no · 空位</a></p>
 <form id="editor" class="panel" hidden>
 <div class="row spread"><h2 id="editTitle">添加词条</h2><button type="button" id="demo">填入示例</button></div>
 <div class="presets row"><label>词义范式 <select id="pattern"><option value="">普通词或组合脚本</option></select></label><a id="patternDoc" href="special.html" target="_blank" rel="noopener">特殊实词详解 ↗</a></div>
@@ -153,6 +155,8 @@ function dictionary(){
 <div class="workspace dict"><div class="panel"><div class="row"><input id="q" type="search" placeholder="查词、数字或 [DNA]" autocapitalize="off" spellcheck="false" aria-label="查词"><select id="category" aria-label="主题"><option value="">全部主题</option></select></div><div class="row spread stats"><span id="hits"></span><button id="reset">重置</button><button id="save">导出 TSV</button></div><div id="matches"></div></div><div class="panel" id="entry"></div></div>
 <div class="row backups"><button id="mine">个人词条</button><button id="export">导出个人词典</button><button id="import">导入</button><input type="file" hidden id="file" accept=".json,application/json"><small>用 JSON 备份和迁移个人词条。</small></div></div>
 <div id="fallback" class="panel"><p>可用浏览器的页内查找检索全表。动态搜索、添加词条与导入导出需要 JavaScript。</p>
+<h2>就地修饰</h2><p>nai [nai̯] 添加性质，neu [neu̯] 表示程度高。各轻读一拍。放在中心之后修饰动作，其他位置修饰对象。<a href="learn.html#s9">第九课 →</a></p>
+${examples.nai}${examples.neu}
 ${fallback}</div>`,bundle('lex',{examples}))
 }
 

@@ -40,7 +40,7 @@ const Personal=(()=>{
   function skip(){while(/\s/.test(script[i]||''))i++}
   function take(ch){skip();if(script[i]===ch){i++;return true}return false}
   function need(s){fail('脚本第 '+(i+1)+' 位需要'+s)}
-  function expression(expected,depth){
+  function expression(expected,depth,allowSome=false){
    if(depth>12)fail('脚本嵌套最多 12 层');
    skip();
    const match=/^(\$[1-9]|[a-z]+(?:-n-[a-z]+)*)/.exec(script.slice(i));
@@ -51,6 +51,13 @@ const Personal=(()=>{
     if(!signature[slot])fail('该签名没有参数 '+word);
     if(signature[slot]!==expected)fail(word+' 是 '+signature[slot]+'，此处需要 '+expected);
     used.add(slot);return {slot}
+   }
+   if(word==='doti'&&allowSome&&expected==='e'){
+    if(!take('('))need('左括号 (');
+    const n=expression('N',depth+1);
+    if(!n.bare)fail('doti 内需要一个内置普通性质');
+    if(!take(')'))need('右括号 )');
+    return {some:n.word}
    }
    const entry=core.get(word);
    if(!entry||!(operators.includes(word)||(!entry.special&&types.includes(entry.type))))
@@ -63,7 +70,7 @@ const Personal=(()=>{
     if(!take('('))need('左括号 (');
     args.forEach((t,j)=>{
      if(j&&!take(','))need('逗号和第 '+(j+1)+' 项');
-     children.push(expression(t,depth+1))
+     children.push(expression(t,depth+1,!entry.special&&output==='p'))
     });
     if(!take(')'))need('右括号 )')
    }
@@ -114,7 +121,7 @@ const Personal=(()=>{
   // 新增内置词时，旧个人词典里可能已经有同形词。仅在读取旧存档时分配空闲词形。
   const spelling=row=>row&&typeof row.word==='string'?row.word.trim().toLowerCase():'';
   const legacy=new Map([['@modify','pigi'],['@relate','pime'],['@allProperties','gime']]);
-  const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Set();
+  const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Map();
   const prepared=rows.map(row=>{
    const word=spelling(row);
    if(row&&typeof row.script==='string'){
@@ -123,16 +130,29 @@ const Personal=(()=>{
     else if(/\bpidoya\s*\(/.test(row.script))row={...row,script:row.script.replace(/\bpidoya\s*\(/g,'pilu(ya,')}
    }
    if(row&&row.script==='@sameEvent'&&row.type==='p>N>p')row={...row,type:core.get('pime').type};
-   if(onRename&&['gime','pime','pigi','pilu','gifi'].includes(word)){
+   if(onRename&&['gime','pime','pigi','pilu','gifi','wido','yudo','bubu'].includes(word)){
     if(renamed.has(word))fail('词条重复 · '+word);
     const units=Object.keys(dict.Parts);
     const suffix=units.concat(...units.map(a=>units.map(b=>a+b))).find(s=>!core.has(word+s)&&!taken.has(word+s));
     const hint=typeof row.hint==='string'?row.hint.trim():row.hint;
     row={...row,word:word+suffix,hint:hint?hint+suffix.match(/../g).map(u=>dict.Parts[u][0]).join(''):hint};
-    renamed.add(word);onRename(word,row.word)
+    renamed.set(word,row.word);taken.add(row.word);onRename(word,row.word)
    }
    return row
   });
+  for(const row of prepared)if(renamed.size&&spelling(row).includes('-n-')){
+   const parts=spelling(row).split('-n-');
+   if(!parts.some(part=>renamed.has(part)))continue;
+   const hint=Array.from(typeof row.hint==='string'?row.hint.trim():'');
+   let i=0;
+   const nextHint=parts.map(part=>{
+    const text=hint.slice(i,i+part.length/2).join('');
+    i+=part.length/2;
+    return text+(renamed.has(part)?reader.units(renamed.get(part).slice(part.length)).map(u=>dict.Parts[u][0]).join(''):'')
+   }).join('');
+   row.word=parts.map(p=>renamed.get(p)||p).join('-n-');
+   if(hint.length)row.hint=nextHint
+  }
   // 允许备份中复合词在其词段之前。全量检查时不读取即将被删掉的旧词。
   const catalog=new Map(includeCurrent?dict.Words:core);
   for(const row of prepared)if(!spelling(row).includes('-n-')){

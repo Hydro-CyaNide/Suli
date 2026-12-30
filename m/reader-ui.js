@@ -7,6 +7,10 @@ function readerUI({id,html,esc,args,ready}){
   if(t.foreign)return '<div><code>i</code><span>音译词后轻读 ʔi，紧缩两项</span></div>';
   if(t.joined)return '<div><code>'+word+'</code><span>轻读连接元音 · <a href="lex.html?word='+encodeURIComponent(t.joined)+'">'+esc(t.joined)+'</a></span></div>';
   if(t.w==='no')return '<div><a href="lex.html?word=no">no</a><span>'+structural.no+'</span></div>';
+  if(Reader.localMarks.has(t.w)){
+   const target=t.target==='pigi'?'动作实例 r':'对象 x';
+   return '<div><a href="lex.html?word='+word+'">'+word+'</a><span>'+(t.w==='neu'?'很 · taduta':'就地修饰')+'<br><small>'+target+' · '+esc(t.target)+'</small></span></div>'
+  }
   if(t.kind){
    const role={o:'由名取指',a:'借作实词',e:'字面文本'}[t.kind];
    if(t.spelling){

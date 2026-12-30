@@ -49,11 +49,12 @@ function compileFold(w,head,raw,log){
  const base=head.a[0]||arg(raw.args[0],baseType);
  if(base.t!==baseType)fail(w+' 左项需要 '+baseType+'，实际为 '+base.t,raw.at);
  const rest=raw.args.slice(first),name=raw.head.w||w;
- if(w==='gime'&&rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
+ if(!raw.head.local&&w==='gime'&&rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
  const initial=arg(rest[0],'N'),pairs=w==='pime'||w==='gime'&&initial.t==='R';
  const args=[base],items=[],lifted=[];
  for(let i=0;i<rest.length;i+=pairs?2:1){
   const part=rest[i],x=i?arg(part,w==='gime'&&pairs?'R':'N'):initial;
+  if(raw.head.local&&x.t!=='N')fail('就地修饰需要性质 N，实际为 '+x.t+'。关系和值请用 gime 或 pime',part.at);
   if(w==='pime'){
    if(x.t!=='R'&&x.t!=='N')fail(name+' 第 '+(i/2+1)+' 对先写角色性质 N 或关系 R，再写值',part.at);
    lifted.push(x.t==='N');
@@ -91,7 +92,9 @@ function compile(raw,log,want='p'){
  if(raw.w){
   if(raw.kind==='a')return node('借['+JSON.stringify(raw.v)+']',want,[],{loan:true,plain:true});
   if(raw.kind)return node(raw.kind==='e'?'文本':'tutiho','e',[],{literal:JSON.stringify(raw.v),name:raw.kind==='o'});
-  return atom(raw.w)
+  const value=atom(raw.w);
+  if(value.definition)log.push(raw.w+' 展开为 '+R.entry(raw.w).script);
+  return value
  }
  const H=raw.head,A=raw.args;
  const h=compile(H,log,Array(A.length).fill('e').concat(want).join('>')),w=h.w;
@@ -283,6 +286,7 @@ function analyze(text,{fragment=false,alternate=false,compact=false}={}){
   if(z.definition){
    const fill=x=>{
     if(x.slot!==undefined)return a[x.slot];
+    if(x.some)return node('doti','Q',[atom(x.some)]);
     if(x.bare)return atom(x.word);
     const base=atom(x.word),args=x.children.map(fill);
     return {...base,a:args,t:slots(base.t).pop(),ops:cmp.has(x.word)?[x.word]:undefined}

@@ -4,10 +4,11 @@
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a aria-current="page" href="lex.html">词典</a><a href="parts.html">部件</a><a href="spell.html">拼读</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
 <main class="wrap">
-<div class="title"><div class="tag">1,564 个内置词　/　58 个主题</div>
+<div class="title"><div class="tag">1,567 个内置词　/　58 个主题</div>
 <div class="row spread"><h1>词典</h1><div class="row"><a href="spell.html">字母与拼读 ↗</a><a href="parts.html">63 个部件 ↗</a><button class="go" id="add" hidden>＋ 添加词条</button><a class="link" href="guide.html">语义脚本指南 →</a></div></div>
 <p id="notice" role="status"></p></div>
 <div id="interactive" hidden>
+<p>结构标记　<a href="lex.html?word=nai">nai · 就地修饰</a>　<a href="lex.html?word=neu">neu · 高程度</a>　<a href="lex.html?word=no">no · 空位</a></p>
 <form id="editor" class="panel" hidden>
 <div class="row spread"><h2 id="editTitle">添加词条</h2><button type="button" id="demo">填入示例</button></div>
 <div class="presets row"><label>词义范式 <select id="pattern"><option value="">普通词或组合脚本</option></select></label><a id="patternDoc" href="special.html" target="_blank" rel="noopener">特殊实词详解 ↗</a></div>
@@ -29,8 +30,12 @@
 <div class="workspace dict"><div class="panel"><div class="row"><input id="q" type="search" placeholder="查词、数字或 [DNA]" autocapitalize="off" spellcheck="false" aria-label="查词"><select id="category" aria-label="主题"><option value="">全部主题</option></select></div><div class="row spread stats"><span id="hits"></span><button id="reset">重置</button><button id="save">导出 TSV</button></div><div id="matches"></div></div><div class="panel" id="entry"></div></div>
 <div class="row backups"><button id="mine">个人词条</button><button id="export">导出个人词典</button><button id="import">导入</button><input type="file" hidden id="file" accept=".json,application/json"><small>用 JSON 备份和迁移个人词条。</small></div></div>
 <div id="fallback" class="panel"><p>可用浏览器的页内查找检索全表。动态搜索、添加词条与导入导出需要 JavaScript。</p>
+<h2>就地修饰</h2><p>nai [nai̯] 添加性质，neu [neu̯] 表示程度高。各轻读一拍。放在中心之后修饰动作，其他位置修饰对象。<a href="learn.html#s9">第九课 →</a></p>
+<a class="example" href="read.html?text=dogeka%20nai%20wido%20gafu%20folika%20nai%20yudo%20ni%20suse"><code>dogeka nai wido gafu folika nai yudo ni suse</code><small>我的猫踢了你的狗</small></a><a class="example" href="read.html?text=dogeka%20nai%20pupote%20buki%20nai%20tagase%20woka"><code>dogeka nai pupote buki nai tagase woka</code><small>黑猫快速地吃鱼</small></a><a class="example" href="read.html?text=wi%20pogu%20dogeka%20nai%20na%20no%20safu%20yu%20ni"><code>wi pogu dogeka nai na no safu yu ni</code><small>我看见一只帮你的猫</small></a><a class="example" href="read.html?text=wi%20bubu%20neu%20tagase"><code>wi bubu neu tagase</code><small>我吃饭很快</small></a><a class="example" href="read.html?text=dogeka%20nai%20wido%20neu%20fepo%20geyo"><code>dogeka nai wido neu fepo geyo</code><small>我有一只很漂亮的猫在睡觉</small></a><a class="example" href="read.html?text=wi%20wopi%20neu%20logase"><code>wi wopi neu logase</code><small>我游得很慢</small></a>
 <h2>交际人称</h2><p id="w-heyu"><b>heyu</b>　e　群你　你们，听者一方</p>
 <p id="w-wi"><b>wi</b>　e　我　我，本轮发话人</p>
+<p id="w-wido"><b>wido</b>　N　我持　我的，我拥有的 · 我拥有的对象</p>
+<p id="w-yudo"><b>yudo</b>　N　你持　你的，你拥有的 · 你拥有的对象</p>
 <p id="w-wihe"><b>wihe</b>　e　我群　我们，不含听者</p>
 <p id="w-wiyu"><b>wiyu</b>　e　我你　我们，包括听者</p>
 <p id="w-yu"><b>yu</b>　e　你　你，本轮受话人</p>
@@ -620,6 +625,7 @@
 <p id="w-bugowo"><b>bugowo</b>　N　食热水　汤</p>
 <p id="w-buha"><b>buha</b>　N　味感　味道</p>
 <p id="w-buki"><b>buki</b>　R　食入　吃 · 进食者 → 食物</p>
+<p id="w-bubu"><b>bubu</b>　N　食食　吃饭，进餐 · 进餐者</p>
 <p id="w-bumowa"><b>bumowa</b>　N　餐卖场　餐馆</p>
 <p id="w-bupube"><b>bupube</b>　N　食未造　生食</p>
 <p id="w-buse"><b>buse</b>　N　餐时　餐</p>
@@ -1596,12 +1602,14 @@
 </main><footer class="wrap row spread"><span>素理语 · 记形差分</span><a href="index.html">首页</a><a href="#top">回到顶部 ↑</a></footer>
 <script>(function(module){'use strict';
 const tool="lex";
-const examples={"yu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","migu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","wi":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","leki":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","tule":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","mifepi":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","bafe":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","hido":"<a class=\"example\" href=\"read.html?text=wi%20hido%20na%20yu%20mifepi\"><code>wi hido na yu mifepi</code><small>我知道你唱歌。</small></a>","geka":"<a class=\"example\" href=\"read.html?text=geka%20mifepi\"><code>geka mifepi</code><small>有鸟在唱歌。</small></a>","dagi":"<a class=\"example\" href=\"read.html?text=na%20geka%20dagi%20ni%20mifepi\"><code>na geka dagi ni mifepi</code><small>每只鸟都唱歌。</small></a>","gado":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuheudoti\"><code>wi gado tuheudoti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","tuhe":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuheudoti\"><code>wi gado tuheudoti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","doti":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuheudoti\"><code>wi gado tuheudoti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","lehiye":"<a class=\"example\" href=\"read.html?text=na%20lehiye%20dagi%20ni%20gado%20na%20tuhe%20doti\"><code>na lehiye dagi ni gado na tuhe doti</code><small>每位教师都带着至少一本书。</small></a>","luhu":"<a class=\"example\" href=\"read.html?text=na%20tuhe%20doti%20ni%20na%20gado%20luhu%20ni%20na%20lehiye%20dagi\"><code>na tuhe doti ni na gado luhu ni na lehiye dagi</code><small>有一本书，每位教师都带着它。</small></a>","safu":"<a class=\"example\" href=\"read.html?text=no%20safu%20wi%20ni%20bagi\"><code>no safu wi ni bagi</code><small>谁帮我？</small></a>","bagi":"<a class=\"example\" href=\"read.html?text=no%20safu%20wi%20ni%20bagi\"><code>no safu wi ni bagi</code><small>谁帮我？</small></a>","bayu":"<a class=\"example\" href=\"read.html?text=no%20safu%20wi%20ni%20bayu\"><code>no safu wi ni bayu</code><small>请帮我。</small></a>","tube":"<a class=\"example\" href=\"read.html?text=no%20tube%20tule%20ni%20wiko\"><code>no tube tule ni wiko</code><small>我答应写信。</small></a>","wiko":"<a class=\"example\" href=\"read.html?text=no%20tube%20tule%20ni%20wiko\"><code>no tube tule ni wiko</code><small>我答应写信。</small></a>","ye":"<a class=\"example\" href=\"read.html?text=yeudagi%20na%20no%20safu%20no\"><code>yeudagi na no safu no</code><small>人人都帮助自己。同一组的两个 no 指同一个人。</small></a>","gime":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>漂亮的黑猫在睡觉</small></a><a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书</small></a>","suse":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","pufe":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","fupi":"<a class=\"example\" href=\"read.html?text=wi%20migu%20yu%20ni%20pufe%20ni%20fupi\"><code>wi migu yu ni pufe ni fupi</code><small>我有可能没听见你。</small></a>","suho":"<a class=\"example\" href=\"read.html?text=wi%20migu%20geka.%20suho%20mifepi.\"><code>wi migu geka. suho mifepi.</code><small>我听见一只鸟。它在唱歌。</small></a>","kegato":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogekailataho.%20suho%20gafuta.\"><code>geka kegato dogekailataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","dogeka":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogekailataho.%20suho%20gafuta.\"><code>geka kegato dogekailataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","lataho":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogekailataho.%20suho%20gafuta.\"><code>geka kegato dogekailataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","gafuta":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogekailataho.%20suho%20gafuta.\"><code>geka kegato dogekailataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","pogu":"<a class=\"example\" href=\"read.html?text=wi%20poguiheho%20dogekankiho%20folikankiho.%20dogekanhoti%20geyo.%20folikanhoti%20tagapi.\"><code>wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi.</code><small>我看见一只猫和一只狗。那只猫在睡觉，那只狗在跑。</small></a>","heho":"<a class=\"example\" href=\"read.html?text=wi%20poguiheho%20dogekankiho%20folikankiho.%20dogekanhoti%20geyo.%20folikanhoti%20tagapi.\"><code>wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi.</code><small>我看见一只猫和一只狗。那只猫在睡觉，那只狗在跑。</small></a>","geyo":"<a class=\"example\" href=\"read.html?text=wi%20poguiheho%20dogekankiho%20folikankiho.%20dogekanhoti%20geyo.%20folikanhoti%20tagapi.\"><code>wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi.</code><small>我看见一只猫和一只狗。那只猫在睡觉，那只狗在跑。</small></a>","tagapi":"<a class=\"example\" href=\"read.html?text=wi%20poguiheho%20dogekankiho%20folikankiho.%20dogekanhoti%20geyo.%20folikanhoti%20tagapi.\"><code>wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi.</code><small>我看见一只猫和一只狗。那只猫在睡觉，那只狗在跑。</small></a>","dipugi":"<a class=\"example\" href=\"read.html?text=wi%20pogu%20wopade-n-dipuginkiho.%20wopade-n-dipuginhoti%20dipugi.\"><code>wi pogu wopade-n-dipuginkiho. wopade-n-dipuginhoti dipugi.</code><small>引入复合词所指的对象，再用完整标签回指。</small></a>","tuti":"<a class=\"example\" href=\"read.html?text=%5BA%5D%20tuti\"><code>[A] tuti</code><small>A 是字母。</small></a>","pume":"<a class=\"example\" href=\"read.html?text=%5BpH%5D%20pume%20%5BPH%5D\"><code>[pH] pume [PH]</code><small>pH 读 nau li pei hei noi，li 只让下一个字母小写。</small></a>","tudu":"<a class=\"example\" href=\"read.html?text=%5BA01%5D%20tudu%20ni%20meti%203\"><code>[A01] tudu ni meti 3</code><small>A01 有三个字符。0 不省略，读 nau aha ge ti noi。</small></a>","meti":"<a class=\"example\" href=\"read.html?text=%5BA01%5D%20tudu%20ni%20meti%203\"><code>[A01] tudu ni meti 3</code><small>A01 有三个字符。0 不省略，读 nau aha ge ti noi。</small></a>","dumu":"<a class=\"example\" href=\"read.html?text=%5BA01%5D%20tudu%20ni%20meti%203\"><code>[A01] tudu ni meti 3</code><small>A01 有三个字符。0 不省略，读 nau aha ge ti noi。</small></a>","lasatu":"<a class=\"example\" href=\"read.html?text=oMira%20lasatu%20%E3%80%8Cyu%20mifepi%E3%80%8D\"><code>oMira lasatu 「yu mifepi」</code><small>米拉说出了“yu mifepi”这句话。</small></a>","lahu":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>","howi":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>","pupote":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>有一只漂亮的黑猫在睡觉。</small></a>","fepo":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>有一只漂亮的黑猫在睡觉。</small></a>","tupo":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","lataga":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","dowafi":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","towa":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","delofi":"<a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>","pime":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>同一次切割使用一把刀，地点在这里</small></a><a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐</small></a><a class=\"example\" href=\"read.html?text=wi%20bebe%20ni%20pime%20na%20meya%20gime%20lote%20ni%20pegi\"><code>wi bebe ni pime na meya gime lote ni pegi</code><small>工作时我把那个当小桌子</small></a>","lomeya":"<a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>","sigisi":"<a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>","papi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","togi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","ya":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","paya":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","wa":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","hema":"<a class=\"example\" href=\"read.html?text=no%20tupo%20tuhe%20ni%20pime%20wa%20towa%20ni%20hema\"><code>no tupo tuhe ni pime wa towa ni hema</code><small>咱们在这里读书吧！</small></a>","pigi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo\"><code>wi papi togi ni pigi mapi tosupo</code><small>昨天有意切这个</small></a><a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pigi mapi ni pime ya paya wa towa</code><small>我在这里有意用一把刀切这个</small></a>","mapi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo\"><code>wi papi togi ni pigi mapi tosupo</code><small>我昨天有意切了这个。</small></a>","tosupo":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo\"><code>wi papi togi ni pigi mapi tosupo</code><small>我昨天有意切了这个。</small></a>","taki":"<a class=\"example\" href=\"read.html?text=geka%20taki%20mifepi\"><code>geka taki mifepi</code><small>恰好十只鸟唱歌。</small></a>","loli":"<a class=\"example\" href=\"read.html?text=geka%20loli%2012%20mifepi\"><code>geka loli 12 mifepi</code><small>至少十二只鸟唱歌。</small></a>","mepa":"<a class=\"example\" href=\"read.html?text=3.05%20meti%20na%20305%20mepa%20100\"><code>3.05 meti na 305 mepa 100</code><small>三点零五等于三百零五除以一百。3.05 读 dun·mu·tu·ge·do。</small></a>","tapaku":"<a class=\"example\" href=\"read.html?text=3.05%20meti%20na%20305%20mepa%20100\"><code>3.05 meti na 305 mepa 100</code><small>三点零五等于三百零五除以一百。3.05 读 dun·mu·tu·ge·do。</small></a>","padu":"<a class=\"example\" href=\"read.html?text=3%2F4%20meti%20na%2075%20padu\"><code>3/4 meti na 75 padu</code><small>四分之三等于百分之七十五。3/4 按分子、me、分母读。</small></a>","dulo":"<a class=\"example\" href=\"read.html?text=-3.05%20dulo%200\"><code>-3.05 dulo 0</code><small>负三点零五小于零。so 放在 dun 后面。</small></a>","duge":"<a class=\"example\" href=\"read.html?text=-3.05%20dulo%200\"><code>-3.05 dulo 0</code><small>负三点零五小于零。so 放在 dun 后面。</small></a>","dupa":"<a class=\"example\" href=\"read.html?text=2e8%20meti%20na%202%20hegu%20na%2010%20duguku%208\"><code>2e8 meti na 2 hegu na 10 duguku 8</code><small>二亿读 dun·pa·ta·sa。ta 后面是十的指数。</small></a>","hegu":"<a class=\"example\" href=\"read.html?text=2e8%20meti%20na%202%20hegu%20na%2010%20duguku%208\"><code>2e8 meti na 2 hegu na 10 duguku 8</code><small>二亿读 dun·pa·ta·sa。ta 后面是十的指数。</small></a>","duguku":"<a class=\"example\" href=\"read.html?text=2e8%20meti%20na%202%20hegu%20na%2010%20duguku%208\"><code>2e8 meti na 2 hegu na 10 duguku 8</code><small>二亿读 dun·pa·ta·sa。ta 后面是十的指数。</small></a>","dusa":"<a class=\"example\" href=\"read.html?text=2e8%20meti%20na%202%20hegu%20na%2010%20duguku%208\"><code>2e8 meti na 2 hegu na 10 duguku 8</code><small>二亿读 dun·pa·ta·sa。ta 后面是十的指数。</small></a>","fiki":"<a class=\"example\" href=\"read.html?text=togi%20fiki%203&amp;fragment=1\"><code>togi fiki 3</code><small>这个序列的第三项，下标从一开始。</small></a>","gifi":"<a class=\"example\" href=\"read.html?text=wi%20pogu%20na%20geka%20gifi%203%20na%20lote%20tafidu\"><code>wi pogu na geka gifi 3 na lote tafidu</code><small>我看见一只按从小到大排第三的鸟。恰有两只鸟比它小。</small></a>","lote":"<a class=\"example\" href=\"read.html?text=wi%20pogu%20na%20geka%20gifi%203%20na%20lote%20tafidu\"><code>wi pogu na geka gifi 3 na lote tafidu</code><small>我看见一只按从小到大排第三的鸟。恰有两只鸟比它小。</small></a>","tafidu":"<a class=\"example\" href=\"read.html?text=wi%20pogu%20na%20geka%20gifi%203%20na%20lote%20tafidu\"><code>wi pogu na geka gifi 3 na lote tafidu</code><small>我看见一只按从小到大排第三的鸟。恰有两只鸟比它小。</small></a>","pilu":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20piho%20ni%20kiho%20hoti%20tosupo.%20hoti%20yaipilu%20pegi.\"><code>wi papi togi ni pigi mapi ni piho ni kiho hoti tosupo. hoti yaipilu pegi.</code><small>昨天有意切这个，那次用的工具是那个</small></a><a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20yaipilu%20paya%20waipilu%20towa\"><code>wi papi togi ni pime yaipilu paya waipilu towa</code><small>这次用一把刀，地点在这里</small></a>"};
+const examples={"yu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","migu":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","wi":"<a class=\"example\" href=\"read.html?text=yu%20migu%20wi\"><code>yu migu wi</code><small>你听见我。</small></a>","leki":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","tule":"<a class=\"example\" href=\"read.html?text=wi%20leki%20tule%20yu\"><code>wi leki tule yu</code><small>我把一封信给你。</small></a>","mifepi":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","bafe":"<a class=\"example\" href=\"read.html?text=na%20yu%20mifepi%20ni%20bafe\"><code>na yu mifepi ni bafe</code><small>你唱歌吗？</small></a>","hido":"<a class=\"example\" href=\"read.html?text=wi%20hido%20na%20yu%20mifepi\"><code>wi hido na yu mifepi</code><small>我知道你唱歌。</small></a>","geka":"<a class=\"example\" href=\"read.html?text=geka%20mifepi\"><code>geka mifepi</code><small>有鸟在唱歌。</small></a>","dagi":"<a class=\"example\" href=\"read.html?text=na%20geka%20dagi%20ni%20mifepi\"><code>na geka dagi ni mifepi</code><small>每只鸟都唱歌。</small></a>","gado":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuheudoti\"><code>wi gado tuheudoti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","tuhe":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuheudoti\"><code>wi gado tuheudoti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","doti":"<a class=\"example\" href=\"read.html?text=wi%20gado%20tuheudoti\"><code>wi gado tuheudoti</code><small>我带着一本书。tuhe 以 e 结尾，选 u。</small></a>","lehiye":"<a class=\"example\" href=\"read.html?text=na%20lehiye%20dagi%20ni%20gado%20na%20tuhe%20doti\"><code>na lehiye dagi ni gado na tuhe doti</code><small>每位教师都带着至少一本书。</small></a>","luhu":"<a class=\"example\" href=\"read.html?text=na%20tuhe%20doti%20ni%20na%20gado%20luhu%20ni%20na%20lehiye%20dagi\"><code>na tuhe doti ni na gado luhu ni na lehiye dagi</code><small>有一本书，每位教师都带着它。</small></a>","safu":"<a class=\"example\" href=\"read.html?text=no%20safu%20wi%20ni%20bagi\"><code>no safu wi ni bagi</code><small>谁帮我？</small></a>","bagi":"<a class=\"example\" href=\"read.html?text=no%20safu%20wi%20ni%20bagi\"><code>no safu wi ni bagi</code><small>谁帮我？</small></a>","bayu":"<a class=\"example\" href=\"read.html?text=no%20safu%20wi%20ni%20bayu\"><code>no safu wi ni bayu</code><small>请帮我。</small></a>","tube":"<a class=\"example\" href=\"read.html?text=no%20tube%20tule%20ni%20wiko\"><code>no tube tule ni wiko</code><small>我答应写信。</small></a>","wiko":"<a class=\"example\" href=\"read.html?text=no%20tube%20tule%20ni%20wiko\"><code>no tube tule ni wiko</code><small>我答应写信。</small></a>","ye":"<a class=\"example\" href=\"read.html?text=yeudagi%20na%20no%20safu%20no\"><code>yeudagi na no safu no</code><small>人人都帮助自己。同一组的两个 no 指同一个人。</small></a>","gime":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>漂亮的黑猫在睡觉</small></a><a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书</small></a>","suse":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","pufe":"<a class=\"example\" href=\"read.html?text=yu%20mifepi%20ni%20suse%20ni%20pufe\"><code>yu mifepi ni suse ni pufe</code><small>过去没有一刻你在唱歌。</small></a>","fupi":"<a class=\"example\" href=\"read.html?text=wi%20migu%20yu%20ni%20pufe%20ni%20fupi\"><code>wi migu yu ni pufe ni fupi</code><small>我有可能没听见你。</small></a>","suho":"<a class=\"example\" href=\"read.html?text=wi%20migu%20geka.%20suho%20mifepi.\"><code>wi migu geka. suho mifepi.</code><small>我听见一只鸟。它在唱歌。</small></a>","kegato":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogekailataho.%20suho%20gafuta.\"><code>geka kegato dogekailataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","dogeka":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogekailataho.%20suho%20gafuta.\"><code>geka kegato dogekailataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","lataho":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogekailataho.%20suho%20gafuta.\"><code>geka kegato dogekailataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","gafuta":"<a class=\"example\" href=\"read.html?text=geka%20kegato%20dogekailataho.%20suho%20gafuta.\"><code>geka kegato dogekailataho. suho gafuta.</code><small>鸟追猫。猫跳了起来。</small></a>","pogu":"<a class=\"example\" href=\"read.html?text=wi%20poguiheho%20dogekankiho%20folikankiho.%20dogekanhoti%20geyo.%20folikanhoti%20tagapi.\"><code>wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi.</code><small>我看见一只猫和一只狗。那只猫在睡觉，那只狗在跑。</small></a>","heho":"<a class=\"example\" href=\"read.html?text=wi%20poguiheho%20dogekankiho%20folikankiho.%20dogekanhoti%20geyo.%20folikanhoti%20tagapi.\"><code>wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi.</code><small>我看见一只猫和一只狗。那只猫在睡觉，那只狗在跑。</small></a>","geyo":"<a class=\"example\" href=\"read.html?text=wi%20poguiheho%20dogekankiho%20folikankiho.%20dogekanhoti%20geyo.%20folikanhoti%20tagapi.\"><code>wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi.</code><small>我看见一只猫和一只狗。那只猫在睡觉，那只狗在跑。</small></a>","tagapi":"<a class=\"example\" href=\"read.html?text=wi%20poguiheho%20dogekankiho%20folikankiho.%20dogekanhoti%20geyo.%20folikanhoti%20tagapi.\"><code>wi poguiheho dogekankiho folikankiho. dogekanhoti geyo. folikanhoti tagapi.</code><small>我看见一只猫和一只狗。那只猫在睡觉，那只狗在跑。</small></a>","dipugi":"<a class=\"example\" href=\"read.html?text=wi%20pogu%20wopade-n-dipuginkiho.%20wopade-n-dipuginhoti%20dipugi.\"><code>wi pogu wopade-n-dipuginkiho. wopade-n-dipuginhoti dipugi.</code><small>引入复合词所指的对象，再用完整标签回指。</small></a>","tuti":"<a class=\"example\" href=\"read.html?text=%5BA%5D%20tuti\"><code>[A] tuti</code><small>A 是字母。</small></a>","pume":"<a class=\"example\" href=\"read.html?text=%5BpH%5D%20pume%20%5BPH%5D\"><code>[pH] pume [PH]</code><small>pH 读 nau li pei hei noi，li 只让下一个字母小写。</small></a>","tudu":"<a class=\"example\" href=\"read.html?text=%5BA01%5D%20tudu%20ni%20meti%203\"><code>[A01] tudu ni meti 3</code><small>A01 有三个字符。0 不省略，读 nau aha ge ti noi。</small></a>","meti":"<a class=\"example\" href=\"read.html?text=%5BA01%5D%20tudu%20ni%20meti%203\"><code>[A01] tudu ni meti 3</code><small>A01 有三个字符。0 不省略，读 nau aha ge ti noi。</small></a>","dumu":"<a class=\"example\" href=\"read.html?text=%5BA01%5D%20tudu%20ni%20meti%203\"><code>[A01] tudu ni meti 3</code><small>A01 有三个字符。0 不省略，读 nau aha ge ti noi。</small></a>","lasatu":"<a class=\"example\" href=\"read.html?text=oMira%20lasatu%20%E3%80%8Cyu%20mifepi%E3%80%8D\"><code>oMira lasatu 「yu mifepi」</code><small>米拉说出了“yu mifepi”这句话。</small></a>","lahu":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>","howi":"<a class=\"example\" href=\"read.html?text=oMira%20lahu%20na%20howi%20mifepi\"><code>oMira lahu na howi mifepi</code><small>米拉说自己唱歌。</small></a>","bubu":"<a class=\"example\" href=\"read.html?text=wi%20bubu%20neu%20tagase\"><code>wi bubu neu tagase</code><small>我吃饭很快</small></a><a class=\"example\" href=\"read.html?text=wi%20bubu%20neu%20tagase%20ni%20mase\"><code>wi bubu neu tagase ni mase</code><small>我平时吃饭很快</small></a><a class=\"example\" href=\"read.html?text=wi%20bubu%20neu%20tagase%20ni%20pime%20wa%20towa\"><code>wi bubu neu tagase ni pime wa towa</code><small>我在这里吃饭吃得很快</small></a>","tagase":"<a class=\"example\" href=\"read.html?text=wi%20bubu%20neu%20tagase\"><code>wi bubu neu tagase</code><small>我吃饭很快。</small></a>","mase":"<a class=\"example\" href=\"read.html?text=wi%20bubu%20neu%20tagase%20ni%20mase\"><code>wi bubu neu tagase ni mase</code><small>我平时吃饭很快。mase 补出习惯。</small></a>","wido":"<a class=\"example\" href=\"read.html?text=dogeka%20nai%20wido%20gafu%20folika%20nai%20yudo%20ni%20suse\"><code>dogeka nai wido gafu folika nai yudo ni suse</code><small>我的猫踢了你的狗</small></a><a class=\"example\" href=\"read.html?text=wi%20pogu%20dogeka%20nai%20wiudogi\"><code>wi pogu dogeka nai wiudogi</code><small>我看见我拥有的猫</small></a>","gafu":"<a class=\"example\" href=\"read.html?text=dogeka%20nai%20wido%20gafu%20folika%20nai%20yudo%20ni%20suse\"><code>dogeka nai wido gafu folika nai yudo ni suse</code><small>我的猫踢了你的狗。</small></a>","folika":"<a class=\"example\" href=\"read.html?text=dogeka%20nai%20wido%20gafu%20folika%20nai%20yudo%20ni%20suse\"><code>dogeka nai wido gafu folika nai yudo ni suse</code><small>我的猫踢了你的狗。</small></a>","yudo":"<a class=\"example\" href=\"read.html?text=dogeka%20nai%20wido%20gafu%20folika%20nai%20yudo%20ni%20suse\"><code>dogeka nai wido gafu folika nai yudo ni suse</code><small>我的猫踢了你的狗</small></a><a class=\"example\" href=\"read.html?text=dogeka%20nai%20wido%20gafu%20nai%20mapi%20folika%20nai%20yudo%20ni%20suse\"><code>dogeka nai wido gafu nai mapi folika nai yudo ni suse</code><small>我的猫故意踢了你的狗</small></a>","mapi":"<a class=\"example\" href=\"read.html?text=dogeka%20nai%20wido%20gafu%20nai%20mapi%20folika%20nai%20yudo%20ni%20suse\"><code>dogeka nai wido gafu nai mapi folika nai yudo ni suse</code><small>我的猫故意踢了你的狗。</small></a>","fepo":"<a class=\"example\" href=\"read.html?text=dogeka%20nai%20wido%20neu%20fepo%20geyo\"><code>dogeka nai wido neu fepo geyo</code><small>我的一只很漂亮的猫在睡觉。</small></a>","dogi":"<a class=\"example\" href=\"read.html?text=wi%20pogu%20dogeka%20nai%20wiudogi\"><code>wi pogu dogeka nai wiudogi</code><small>我看见我的猫。紧缩式 wiudogi 和 wido 同义。</small></a>","pupote":"<a class=\"example\" href=\"read.html?text=dogeka%20gime%20pupote%20fepo%20ni%20geyo\"><code>dogeka gime pupote fepo ni geyo</code><small>有一只漂亮的黑猫在睡觉。</small></a>","tupo":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","lataga":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","dowafi":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","towa":"<a class=\"example\" href=\"read.html?text=wi%20tupo%20na%20tuhe%20gime%20lataga%20yu%20dowafi%20towa\"><code>wi tupo na tuhe gime lataga yu dowafi towa</code><small>我读一本关于你、放在这里的书。</small></a>","delofi":"<a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>","pime":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>同一次切割使用一把刀，地点在这里</small></a><a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐</small></a><a class=\"example\" href=\"read.html?text=wi%20bebe%20ni%20pime%20na%20meya%20gime%20lote%20ni%20pegi\"><code>wi bebe ni pime na meya gime lote ni pegi</code><small>工作时我把那个当小桌子</small></a>","lomeya":"<a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>","sigisi":"<a class=\"example\" href=\"read.html?text=wi%20delofi%20ni%20pime%20lomeya%20sigisi\"><code>wi delofi ni pime lomeya sigisi</code><small>我拿一块石头当椅子坐。</small></a>","papi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","togi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","ya":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","paya":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","wa":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pime ya paya wa towa</code><small>我在这里用一把刀切这个。</small></a>","hema":"<a class=\"example\" href=\"read.html?text=no%20tupo%20tuhe%20ni%20pime%20wa%20towa%20ni%20hema\"><code>no tupo tuhe ni pime wa towa ni hema</code><small>咱们在这里读书吧！</small></a>","pigi":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo\"><code>wi papi togi ni pigi mapi tosupo</code><small>昨天有意切这个</small></a><a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20pime%20ya%20paya%20wa%20towa\"><code>wi papi togi ni pigi mapi ni pime ya paya wa towa</code><small>我在这里有意用一把刀切这个</small></a>","tosupo":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20tosupo\"><code>wi papi togi ni pigi mapi tosupo</code><small>我昨天有意切了这个。</small></a>","taki":"<a class=\"example\" href=\"read.html?text=geka%20taki%20mifepi\"><code>geka taki mifepi</code><small>恰好十只鸟唱歌。</small></a>","loli":"<a class=\"example\" href=\"read.html?text=geka%20loli%2012%20mifepi\"><code>geka loli 12 mifepi</code><small>至少十二只鸟唱歌。</small></a>","mepa":"<a class=\"example\" href=\"read.html?text=3.05%20meti%20na%20305%20mepa%20100\"><code>3.05 meti na 305 mepa 100</code><small>三点零五等于三百零五除以一百。3.05 读 dun·mu·tu·ge·do。</small></a>","tapaku":"<a class=\"example\" href=\"read.html?text=3.05%20meti%20na%20305%20mepa%20100\"><code>3.05 meti na 305 mepa 100</code><small>三点零五等于三百零五除以一百。3.05 读 dun·mu·tu·ge·do。</small></a>","padu":"<a class=\"example\" href=\"read.html?text=3%2F4%20meti%20na%2075%20padu\"><code>3/4 meti na 75 padu</code><small>四分之三等于百分之七十五。3/4 按分子、me、分母读。</small></a>","dulo":"<a class=\"example\" href=\"read.html?text=-3.05%20dulo%200\"><code>-3.05 dulo 0</code><small>负三点零五小于零。so 放在 dun 后面。</small></a>","duge":"<a class=\"example\" href=\"read.html?text=-3.05%20dulo%200\"><code>-3.05 dulo 0</code><small>负三点零五小于零。so 放在 dun 后面。</small></a>","dupa":"<a class=\"example\" href=\"read.html?text=2e8%20meti%20na%202%20hegu%20na%2010%20duguku%208\"><code>2e8 meti na 2 hegu na 10 duguku 8</code><small>二亿读 dun·pa·ta·sa。ta 后面是十的指数。</small></a>","hegu":"<a class=\"example\" href=\"read.html?text=2e8%20meti%20na%202%20hegu%20na%2010%20duguku%208\"><code>2e8 meti na 2 hegu na 10 duguku 8</code><small>二亿读 dun·pa·ta·sa。ta 后面是十的指数。</small></a>","duguku":"<a class=\"example\" href=\"read.html?text=2e8%20meti%20na%202%20hegu%20na%2010%20duguku%208\"><code>2e8 meti na 2 hegu na 10 duguku 8</code><small>二亿读 dun·pa·ta·sa。ta 后面是十的指数。</small></a>","dusa":"<a class=\"example\" href=\"read.html?text=2e8%20meti%20na%202%20hegu%20na%2010%20duguku%208\"><code>2e8 meti na 2 hegu na 10 duguku 8</code><small>二亿读 dun·pa·ta·sa。ta 后面是十的指数。</small></a>","fiki":"<a class=\"example\" href=\"read.html?text=togi%20fiki%203&amp;fragment=1\"><code>togi fiki 3</code><small>这个序列的第三项，下标从一开始。</small></a>","gifi":"<a class=\"example\" href=\"read.html?text=wi%20pogu%20na%20geka%20gifi%203%20na%20lote%20tafidu\"><code>wi pogu na geka gifi 3 na lote tafidu</code><small>我看见一只按从小到大排第三的鸟。恰有两只鸟比它小。</small></a>","lote":"<a class=\"example\" href=\"read.html?text=wi%20pogu%20na%20geka%20gifi%203%20na%20lote%20tafidu\"><code>wi pogu na geka gifi 3 na lote tafidu</code><small>我看见一只按从小到大排第三的鸟。恰有两只鸟比它小。</small></a>","tafidu":"<a class=\"example\" href=\"read.html?text=wi%20pogu%20na%20geka%20gifi%203%20na%20lote%20tafidu\"><code>wi pogu na geka gifi 3 na lote tafidu</code><small>我看见一只按从小到大排第三的鸟。恰有两只鸟比它小。</small></a>","pilu":"<a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi%20ni%20piho%20ni%20kiho%20hoti%20tosupo.%20hoti%20yaipilu%20pegi.\"><code>wi papi togi ni pigi mapi ni piho ni kiho hoti tosupo. hoti yaipilu pegi.</code><small>昨天有意切这个，那次用的工具是那个</small></a><a class=\"example\" href=\"read.html?text=wi%20papi%20togi%20ni%20pime%20yaipilu%20paya%20waipilu%20towa\"><code>wi papi togi ni pime yaipilu paya waipilu towa</code><small>这次用一把刀，地点在这里</small></a>","nai":"<a class=\"example\" href=\"read.html?text=dogeka%20nai%20wido%20gafu%20folika%20nai%20yudo%20ni%20suse\"><code>dogeka nai wido gafu folika nai yudo ni suse</code><small>我的猫踢了你的狗</small></a><a class=\"example\" href=\"read.html?text=dogeka%20nai%20pupote%20buki%20nai%20tagase%20woka\"><code>dogeka nai pupote buki nai tagase woka</code><small>黑猫快速地吃鱼</small></a><a class=\"example\" href=\"read.html?text=wi%20pogu%20dogeka%20nai%20na%20no%20safu%20yu%20ni\"><code>wi pogu dogeka nai na no safu yu ni</code><small>我看见一只帮你的猫</small></a>","neu":"<a class=\"example\" href=\"read.html?text=wi%20bubu%20neu%20tagase\"><code>wi bubu neu tagase</code><small>我吃饭很快</small></a><a class=\"example\" href=\"read.html?text=dogeka%20nai%20wido%20neu%20fepo%20geyo\"><code>dogeka nai wido neu fepo geyo</code><small>我有一只很漂亮的猫在睡觉</small></a><a class=\"example\" href=\"read.html?text=wi%20wopi%20neu%20logase\"><code>wi wopi neu logase</code><small>我游得很慢</small></a>"};
 const Parts={"pa":["分","分割、部分、间隔、分率","把整块切开。可想到份额、间隔和比率。数字二用“分成两份”。"],"pe":["远","远指、彼处、距离","手够不到的地方。远指、距离与远道而来的客人共享这一拍。"],"pi":["行","做、动作、事件实例","看见一件事正在做。用在感官系列提示主动行为，用在事件角色前提示所依附的那件事。"],"po":["光","光线、视觉、显现","光照到眼睛。日、看、白、显现相连。亲属表中的阳只作配对记号。"],"pu":["否","否定、缺失、不利","在原图上画一道叉。用于否定、缺失、伤损。碰到疾病词时只提示受损。"],"ba":["问","缺口、要求、寻求、提问","留一个待填的空。问题、求助、查找以及还缺什么。"],"be":["造","制造、加工、修整","把材料变成成品。动手做、加工、修补，也可联想到职业。"],"bi":["圆","圆形、回环、反复","从圆圈想到车轮，再想到回返、重复和月相。数字九看上面的圈。阴与阳配对。"],"bo":["长","持续、长度、延展","顺着一条长带继续走。既可指空间延伸，也可在时间中持续。"],"bu":["口","口、食物、味觉","从嘴到味道和餐食。与 pi、gu 相接时分别记主动品尝和尝出味道。"],"ta":["上","上升、增多、大、强","沿梯子向上。多、大、高、强，或在高处的头部。十是向上进一位的记法。"],"te":["色","表面、外观、色彩","看物体外层。颜色、外观、皮、衣物和图像都能从表面切入。"],"ti":["点","单个、局部焦点、精确","指尖点出一个。单个、定点、瞬间，数字一也用这一点。"],"to":["近","近指、当前、邻近","从自己站的位置出发。这里、此时、附近和当前。"],"tu":["文","记录、符号、文本、编码","在纸上留下痕迹。文字、名字、标记、记录、代码都可从可读的痕迹联想。"],"da":["全","全称、范围、普遍、总和","一笔圈起全部。全称、整段、整体或把所有项加在一起。"],"de":["身","整体形体、器官、身体","身体可分成许多部分。感官词尾提示器官，也可提示物件的实体部分。"],"di":["生","生命、健康、生理","从活着想到健康和生命活动。在神话词中只借有生命的形象。"],"do":["手","持有、操作、使用","伸手可以抓、拿、控制。爪子、柄、操作、掌握和拥有都借这只手。数字五看五指。"],"du":["数","数字、计算、测度","报数、测量、计算。数字 0 至 9 共用这个开头，比较词也会借它。"],"ka":["兽","动物及其行动","想象一只有动作的动物。鸟、虫、家畜都在这个宽泛的联想范围内。"],"ke":["后","之后、未来、背面","时间轴向后。可以是身后、后继者、将来或新近出现的东西。"],"ki":["入","进入、接受、获取","进入门内或收到东西。加上 ho 可记成把新标签引进语篇。"],"ko":["法","规则、规范、约束、必然","先想到一条约束。法则、规范、必然，也可指作判断时给定的依据。"],"ku":["线","线、边、细长形状、轴","画一根细线。衣线、长轴、侧边、角和尖刺。数字七看折线。幂借上扬的指数线。"],"ga":["路","路径、位移、方向","沿路前进。移动、来去、方向，脚、腿和交通工具也能借路联想。"],"ge":["空","空间、虚空、天空、空位","抬头看天空，或看未填的空位。洞、夜空和虚构都取其中一面。数字零是空位。"],"gi":["物","个体物件、性质与类别","对象和它所属的类。性质、样品、物件、种类可以共用这个提示。"],"go":["火","火、热量、加热","火焰发热。红、暖、加热、熔化，也可用急如火来记紧迫。"],"gu":["得","达成、结果、得到、完成","拿到结果。从完成动作到结出的果实。算术中的乘积同样是所得。"],"ma":["心","情感、态度、愿望","心里有个念头。情绪、意向、愿望、关系亲疏和玩心。"],"me":["同","相等、平衡、相同","把两边放平。相同、相等、平衡和平均。"],"mi":["声","听觉、声响、音乐","声波传到耳朵。既提示声音与音乐，也提示听觉。"],"mo":["值","价值、交换、经济","想象交换时标出的价格。价值、金钱、支付、租借和交易都从这里联想。"],"mu":["木","植物、木质、种植","由树木想到枝叶、庄稼、田地和植物。数字三借一根主干分出三枝的画面。"],"sa":["开","开始、源头、产生、生长","开门、起步、发源。开始、原点、祖辈和新出现的事物。"],"se":["时","时间、时刻、期间","沿时间线找一刻或一段。日期、周期、时间定位与体貌都可能借用。"],"si":["土","大地、石质、硬实材料","脚下的土与石。地形、砖、金属、矿物、重量和硬材料。"],"so":["异","区别、选择、其他、对比","两件不一样的东西摆在面前。差别、另选、反向、判断。酸味借与甜味不同来记。"],"su":["前","之前、早、正面","顺着时间回到之前。早、原先、在前。左右采用从左到右的阅读次序。"],"fa":["气","气体、呼吸、嗅觉","从空气想到鼻子、嗅闻、呼吸、风和烟云。"],"fe":["正","肯定、许可、有益、真","画勾表示肯定或许可。好、利、赞许、愉快，以及用甜味提示好感。"],"fi":["序","顺序、位置、等级","把对象排成一列。次序、名次、相对位置和层级。"],"fo":["内","内部、盛放、包含","容器里有东西。内部、深处、存放、保护、隐私。数字四看四边围起来的空间。"],"fu":["力","能力、动力、可能、能量","用力推动物体。能力、可能性、能源、打击和机器的动力。"],"ha":["叹","感受、感叹、礼节","开口发出一声感叹。问候、礼节和感觉。重叠的 haha 沿用笑声。"],"he":["合","集合、共同、聚集","把多个对象放在一起。共同、集合、合并、阵列。数字六借六面合成一个盒子。"],"hi":["知","认知、信息、推理","信息进入头脑。知道、理解、想法、消息和学习。"],"ho":["指","回指、标签、绑定、引用","给一张卡片贴标签。绑定、回指、引语中的视角或标记。只有六个指定的 ho 词是变量。"],"hu":["变","流动、改变、转化","液体改变形状。变化、转动、滑动，或函数从输入到输出的变换。"],"la":["言","语言、话语、表述","一次言说延伸到语言、交谈、主题、叙述和报告。"],"le":["出","离开、输出、给予","从里面向外。出去、给出、传送、释放和离开。"],"li":["止","终止、界限、截至","到边界停下。终点、限制、门、闭合和阻断。"],"lo":["下","下降、减少、小、弱","向下缩小。低、小、弱、短、薄、慢，或温度低。"],"lu":["连","联结、关系、网络、配对","两点连起一条线。关系、配对、依赖、伴随、传递和网络。"],"wa":["场","场所、地域、地点","站在一个场所。地理位置、范围、使用环境。可独立指地方。"],"we":["机","机器、自动化、设备","想到替人运作的设备。机器和自动化。可独立指机器。"],"wi":["我","说话者、第一人称","指向自己。单用是根话轮的说者，联想中也借作自身。"],"wo":["水","水、液态、湿润","从一滴水想到液体、潮湿、海、泪和清洗。可独立指水。"],"ya":["具","器具、工具、手段","手边的一件工具。常在末尾提示器具，独立时也指工具。"],"ye":["人","人物、社会身份、人群","一个有身份的人。常在末尾提示人物或职业。独立时指人。"],"yo":["室","房间、建筑、居住","室内是居住、休息的空间。也提示建筑、屋面。独立时指房间。"],"yu":["你","受话者、第二人称","指向听者。说话的另一端可以提示接受者。独立时指根话轮听者。"]}
 const Entries = String.raw`
 #交际人称
 heyu|e|群你|你们，听者一方||*
 wi|e|我|我，本轮发话人||*
+wido|N|我持|我的，我拥有的|我拥有的对象
+yudo|N|你持|你的，你拥有的|你拥有的对象
 wihe|e|我群|我们，不含听者||*
 wiyu|e|我你|我们，包括听者||*
 yu|e|你|你，本轮受话人||*
@@ -2221,6 +2229,7 @@ bugogu|N|食热成|熟食
 bugowo|N|食热水|汤
 buha|N|味感|味道
 buki|R|食入|吃|进食者 → 食物
+bubu|N|食食|吃饭，进餐|进餐者
 bumowa|N|餐卖场|餐馆
 bupube|N|食未造|生食
 buse|N|餐时|餐
@@ -3228,6 +3237,11 @@ const Words=new Map();
  const [word,type,hint,meaning,roles,special]=row.split("|");
  Words.set(word,{word,type,hint,meaning,roles,topic,special:!!special})
 }}
+// 这三个常用词复用组合脚本的定义树。独立加载逻辑模块时也能展开。
+for(const [word,who] of [['wido','wi'],['yudo','yu']]){
+ Object.assign(Words.get(word),{script:'dogi('+who+',$1)',definition:{word:'dogi',children:[{word:who,children:[]},{slot:0}]}})
+}
+Object.assign(Words.get('bubu'),{script:'buki($1,doti(buse))',definition:{word:'buki',children:[{slot:0},{some:'buse'}]}});
 if(typeof module!=="undefined")module.exports={Parts,Words};
 
 ;
@@ -3427,6 +3441,7 @@ const stop=c=>!c||/[\s.!。！]/u.test(c);
 const labels='hoti hopa homu hofo hodo hohe'.split(' ');
 const targets=new Set('bapo bado maba tebegi hite besuhi baluhi'.split(' '));
 const modifiers=new Set(['pime','pigi','dasefo','libose']);
+const localMarks=new Set(['nai','neu']);
 function entry(word){
  if(lex.has(word))return lex.get(word);
  if(word&&numbers.starts(word)){
@@ -3555,7 +3570,7 @@ function scan(s,stream){
   const raw=s.slice(at,i),w=raw.toLowerCase();
   if(w==='ne'){finish();if(stream)stream.push({w,at});continue}
   if(w==='nane'||w==='neni'){finish();flush([{w,at}]);continue}
-  if(['na','ni','no','i','u'].includes(w)){items.push({w,at});continue}
+  if(localMarks.has(w)||['na','ni','no','i','u'].includes(w)){items.push({w,at});continue}
   if(/^[aoe]/.test(w)){
    const pieces=raw.slice(1).split(/-u-/i);
    if(pieces.some(part=>!part||!adapted(part.toLowerCase())))error('音译词体不合音系，保留原文可用 nu'+w[0]+'「…」',at);
@@ -3578,6 +3593,25 @@ function group(ts){
  const stack=[[]];
  let holes=0;
  function node(row){
+  // 子组和紧缩式已各占一项。先剥离标记与性质，再按原有的第二项定中心。
+  if(!row.some(t=>localMarks.has(t.w)))return assemble(row);
+  const base=[],mods=new Map();
+  for(let i=0;i<row.length;i++){
+   const mark=row[i];
+   if(!localMarks.has(mark.w)){base.push(mark);continue}
+   const k=base.length-1,n=row[++i];
+   if(k<0||base[k].w==='no')error(mark.w+' 左边需要被修饰项，不能直接修饰空位',mark.at);
+   if(!n||localMarks.has(n.w)||n.w==='no')error(mark.w+' 右边需要一个完整性质',mark.at);
+   mark.target=k===1?'pigi':'gime';
+   if(!mods.has(k))mods.set(k,{w:mark.target,at:mark.at,props:[]});
+   mods.get(k).props.push(mark.w==='neu'?assemble([n,{w:'taduta',at:mark.at}]):n)
+  }
+  function attach(x,{w,at,props}){return assemble([x,{w,at,local:true},...props])}
+  for(const [k,mod] of mods)if(k!==1)base[k]=attach(base[k],mod);
+  const result=assemble(base);
+  return mods.has(1)?attach(result,mods.get(1)):result
+ }
+ function assemble(row){
   if(!row.length)error('空组没有中心');
   if(row.length===1){
    if(row[0].w==='no')error('no 要放在谓述的实体位置，不能单独成组',row[0].at);
@@ -3615,7 +3649,7 @@ function group(ts){
     x.foreign=true;
     row.push(node([a,b]));continue
    }
-   if(!a||!a.w||a.kind||a.w==='no'||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
+   if(!a||!a.w||a.kind||a.w==='no'||localMarks.has(a.w)||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
    const link='aou'.includes(a.w.slice(-1))?'i':'u';
    if(link!==x.w)error('这里需要紧缩元音 '+link,x.at);
    row.push(node([a,b]));continue
@@ -3637,7 +3671,7 @@ function groupText(rows){
  if(starts.length)error('尚有段落未用 neni 闭合',rows[starts.pop()][0].at);
  return groups
 }
-return {entry,numbers,spelling,units,stress,labels,targets,modifiers,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
+return {entry,numbers,spelling,units,stress,labels,targets,modifiers,localMarks,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
 })();
 if(typeof module!=='undefined')module.exports=Reader;
 
@@ -3693,11 +3727,12 @@ function compileFold(w,head,raw,log){
  const base=head.a[0]||arg(raw.args[0],baseType);
  if(base.t!==baseType)fail(w+' 左项需要 '+baseType+'，实际为 '+base.t,raw.at);
  const rest=raw.args.slice(first),name=raw.head.w||w;
- if(w==='gime'&&rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
+ if(!raw.head.local&&w==='gime'&&rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
  const initial=arg(rest[0],'N'),pairs=w==='pime'||w==='gime'&&initial.t==='R';
  const args=[base],items=[],lifted=[];
  for(let i=0;i<rest.length;i+=pairs?2:1){
   const part=rest[i],x=i?arg(part,w==='gime'&&pairs?'R':'N'):initial;
+  if(raw.head.local&&x.t!=='N')fail('就地修饰需要性质 N，实际为 '+x.t+'。关系和值请用 gime 或 pime',part.at);
   if(w==='pime'){
    if(x.t!=='R'&&x.t!=='N')fail(name+' 第 '+(i/2+1)+' 对先写角色性质 N 或关系 R，再写值',part.at);
    lifted.push(x.t==='N');
@@ -3735,7 +3770,9 @@ function compile(raw,log,want='p'){
  if(raw.w){
   if(raw.kind==='a')return node('借['+JSON.stringify(raw.v)+']',want,[],{loan:true,plain:true});
   if(raw.kind)return node(raw.kind==='e'?'文本':'tutiho','e',[],{literal:JSON.stringify(raw.v),name:raw.kind==='o'});
-  return atom(raw.w)
+  const value=atom(raw.w);
+  if(value.definition)log.push(raw.w+' 展开为 '+R.entry(raw.w).script);
+  return value
  }
  const H=raw.head,A=raw.args;
  const h=compile(H,log,Array(A.length).fill('e').concat(want).join('>')),w=h.w;
@@ -3927,6 +3964,7 @@ function analyze(text,{fragment=false,alternate=false,compact=false}={}){
   if(z.definition){
    const fill=x=>{
     if(x.slot!==undefined)return a[x.slot];
+    if(x.some)return node('doti','Q',[atom(x.some)]);
     if(x.bare)return atom(x.word);
     const base=atom(x.word),args=x.children.map(fill);
     return {...base,a:args,t:slots(base.t).pop(),ops:cmp.has(x.word)?[x.word]:undefined}
@@ -4487,7 +4525,7 @@ const Personal=(()=>{
   function skip(){while(/\s/.test(script[i]||''))i++}
   function take(ch){skip();if(script[i]===ch){i++;return true}return false}
   function need(s){fail('脚本第 '+(i+1)+' 位需要'+s)}
-  function expression(expected,depth){
+  function expression(expected,depth,allowSome=false){
    if(depth>12)fail('脚本嵌套最多 12 层');
    skip();
    const match=/^(\$[1-9]|[a-z]+(?:-n-[a-z]+)*)/.exec(script.slice(i));
@@ -4498,6 +4536,13 @@ const Personal=(()=>{
     if(!signature[slot])fail('该签名没有参数 '+word);
     if(signature[slot]!==expected)fail(word+' 是 '+signature[slot]+'，此处需要 '+expected);
     used.add(slot);return {slot}
+   }
+   if(word==='doti'&&allowSome&&expected==='e'){
+    if(!take('('))need('左括号 (');
+    const n=expression('N',depth+1);
+    if(!n.bare)fail('doti 内需要一个内置普通性质');
+    if(!take(')'))need('右括号 )');
+    return {some:n.word}
    }
    const entry=core.get(word);
    if(!entry||!(operators.includes(word)||(!entry.special&&types.includes(entry.type))))
@@ -4510,7 +4555,7 @@ const Personal=(()=>{
     if(!take('('))need('左括号 (');
     args.forEach((t,j)=>{
      if(j&&!take(','))need('逗号和第 '+(j+1)+' 项');
-     children.push(expression(t,depth+1))
+     children.push(expression(t,depth+1,!entry.special&&output==='p'))
     });
     if(!take(')'))need('右括号 )')
    }
@@ -4561,7 +4606,7 @@ const Personal=(()=>{
   // 新增内置词时，旧个人词典里可能已经有同形词。仅在读取旧存档时分配空闲词形。
   const spelling=row=>row&&typeof row.word==='string'?row.word.trim().toLowerCase():'';
   const legacy=new Map([['@modify','pigi'],['@relate','pime'],['@allProperties','gime']]);
-  const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Set();
+  const seen=new Set(),taken=new Set(rows.map(spelling)),renamed=new Map();
   const prepared=rows.map(row=>{
    const word=spelling(row);
    if(row&&typeof row.script==='string'){
@@ -4570,16 +4615,29 @@ const Personal=(()=>{
     else if(/\bpidoya\s*\(/.test(row.script))row={...row,script:row.script.replace(/\bpidoya\s*\(/g,'pilu(ya,')}
    }
    if(row&&row.script==='@sameEvent'&&row.type==='p>N>p')row={...row,type:core.get('pime').type};
-   if(onRename&&['gime','pime','pigi','pilu','gifi'].includes(word)){
+   if(onRename&&['gime','pime','pigi','pilu','gifi','wido','yudo','bubu'].includes(word)){
     if(renamed.has(word))fail('词条重复 · '+word);
     const units=Object.keys(dict.Parts);
     const suffix=units.concat(...units.map(a=>units.map(b=>a+b))).find(s=>!core.has(word+s)&&!taken.has(word+s));
     const hint=typeof row.hint==='string'?row.hint.trim():row.hint;
     row={...row,word:word+suffix,hint:hint?hint+suffix.match(/../g).map(u=>dict.Parts[u][0]).join(''):hint};
-    renamed.add(word);onRename(word,row.word)
+    renamed.set(word,row.word);taken.add(row.word);onRename(word,row.word)
    }
    return row
   });
+  for(const row of prepared)if(renamed.size&&spelling(row).includes('-n-')){
+   const parts=spelling(row).split('-n-');
+   if(!parts.some(part=>renamed.has(part)))continue;
+   const hint=Array.from(typeof row.hint==='string'?row.hint.trim():'');
+   let i=0;
+   const nextHint=parts.map(part=>{
+    const text=hint.slice(i,i+part.length/2).join('');
+    i+=part.length/2;
+    return text+(renamed.has(part)?reader.units(renamed.get(part).slice(part.length)).map(u=>dict.Parts[u][0]).join(''):'')
+   }).join('');
+   row.word=parts.map(p=>renamed.get(p)||p).join('-n-');
+   if(hint.length)row.hint=nextHint
+  }
   // 允许备份中复合词在其词段之前。全量检查时不读取即将被删掉的旧词。
   const catalog=new Map(includeCurrent?dict.Words:core);
   for(const row of prepared)if(!spelling(row).includes('-n-')){
@@ -4613,7 +4671,7 @@ if(typeof tool==='undefined'){
 const id=x=>document.getElementById(x),html=(k,s)=>id(k).innerHTML=s;
 const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const entryLink=w=>'<a href="lex.html?word='+w+'#w-'+w+'">'+w+'</a>';
+const entryLink=w=>'<a href="lex.html?word='+w+(Reader.localMarks.has(w)?'':'#w-'+w)+'">'+w+'</a>';
 const args=new URLSearchParams(location.search);
 const message=s=>id('notice').textContent=s;
 let mine=[],source=null,locked=false;
@@ -4668,6 +4726,8 @@ function select(w,focus=false){
  (w.includes('-n-')?'<p>分段　'+w.split('-n-').map(entryLink).join(' · ')+'<br>读音　'+esc(Reader.stress(w))+'</p>':'')+
  '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(modes||Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
  (num?numberCard(num):'')+
+ (x.definition&&!x.personal?'<p>语义脚本　<code>'+esc(x.script)+'</code><br>'+(w==='bubu'?'只填进餐者。动作修饰和回指都落在 buki 的进食实例上。':'把所有者放在 dogi 第一位，所拥有的对象填入第二位。')+' <a href="guide.html#s3">脚本示例 →</a></p>':'')+
+ (['bubu','wido','yudo','pigi','gime','taduta','tagase'].includes(w)?'<p>就地修饰　'+entryLink('nai')+'　'+entryLink('neu')+'　<a href="learn.html#s9">第九课 →</a></p>':'')+
  (modes?'<p>'+esc(Logic.foldHelp(op))+' <a href="learn.html#s9">第九课 →</a></p>':'')+
  (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
  (x.special?'<p><a href="special.html#op-'+op+'">特殊实词详解 · @'+Patterns[op][0]+'</a></p>':'')+
@@ -4687,6 +4747,15 @@ function search(word=''){
    html('entry','<small>字母串 · '+({e:'文本',a:'借词',o:'专名'})[s.kind]+'</small><h2>'+esc(s.source)+'</h2><div class="number-card"><b>完整拼读</b><code>'+esc(s.long.join(' '))+'</code>'+
     (s.short?'<p>短读　'+esc(s.short.join(' '))+'</p>':'')+'</div><p><a href="spell.html?text='+link+'">逐字查看 →</a>　<a href="read.html?fragment=1&amp;text='+link+'">试解析 →</a></p>')
   }catch(e){html('entry','<h2>字母串</h2><p>'+esc(e.message)+'</p><a href="spell.html">查看拼读表 →</a>')}
+  return
+ }
+ if(!cv&&!cats.value&&/^(nai|neu|就地修饰|定语|状语|程度修饰|高程度)$/.test(input)){
+  const strong=['neu','高程度','程度修饰'].includes(input),w=strong?'neu':'nai';
+  list=(strong?['taduta','tagase','logase','bubu','fepo']:['gime','pigi','wido','yudo','bubu']).map(key=>Words.get(key));limit=60;matches();
+  html('entry','<small>结构标记 · 分写，单拍轻读</small><h2>'+w+'</h2><h3>'+(strong?'[neu̯]　很，高程度':'[nai̯]　就地修饰')+'</h3>'+
+   '<p>紧跟被修饰项，右边只取一个性质。放在中心后，性质描述动作实例，其余位置描述对象。每多加一个性质就再写一个标记。</p>'+
+   (strong?'<p>neu A 先用 taduta 加强可分程度的性质 A，再按 nai 处理。习惯另用 ni mase。</p>':'<p>中心后展开为 pigi，其他位置展开为 gime。表达领属用 nai wido 或 nai yudo。</p>')+
+   examples[w]+'<p>参看 '+entryLink(strong?'nai':'neu')+'　<a href="learn.html#s9">第九课 →</a>　<a href="spec.html#s6">完整规则 →</a></p>');
   return
  }
  if(!cv&&!cats.value&&(input==='no'||input==='空位')){

@@ -75,6 +75,17 @@
 <a class="example" href="read.html?text=no%20papi%20togi%20ni%20pime%20ya%20paya%20ni%20bayu"><code>no papi togi ni pime ya paya ni bayu</code><small>请用一把刀切这个。工具限定切割实例。</small></a>
 <a class="example" href="read.html?text=hoti%20holugi%20na%20na%20hoti%20papi%20togi%20ni%20pime%20ya%20paya%20ni%20ni%20bayu"><code>hoti holugi na na hoti papi togi ni pime ya paya ni ni bayu</code><small>显式抽象与上句同义。</small></a>
 <h2 id="s4">谓述与实例</h2>
+<p>就地修饰在类型检查前展开。记 D(A) = λx.taduta°(A,x)。nai A 提供 A，neu A 提供 D(A)。对象位把这些性质交给 gime，得到 λx.(X(x) ∧ A₁(x) ∧ …)。中心位先填齐原谓述的参数，再交给 pigi，各性质都取同一个实例 r。新的写法不改变原谓述中量词的次序。</p>
+<div class="wide"><table>
+<tr><th>性质</th><th>定义，° 省略局部实例</th></tr>
+<tr><td>wido(x)</td><td>dogi°(wi,x)</td></tr>
+<tr><td>yudo(x)</td><td>dogi°(yu,x)</td></tr>
+<tr><td>bubu(r,x)</td><td>∃y.(buse°(y) ∧ buki(r,x,y))</td></tr>
+</table></div>
+<a class="example" href="read.html?text=wi%20bubu%20neu%20tagase%20ni%20mase"><code>wi bubu neu tagase ni mase</code><small>mase 管整个命题。进餐者是 wi，速度高的是 buki 的 r。每次可以吃不同的一餐。</small></a>
+<a class="example" href="read.html?text=wi%20buki%20buse%20ni%20pigi%20tagaseutaduta%20ni%20mase"><code>wi buki buse ni pigi tagaseutaduta ni mase</code><small>完整写法和上一句得到同一个逻辑式。</small></a>
+<a class="example" href="read.html?text=dogeka%20nai%20wido%20gafu%20folika%20nai%20yudo%20ni%20suse"><code>dogeka nai wido gafu folika nai yudo ni suse</code><small>过去某时存在 x 和 y，猫 x 属于我，狗 y 属于你，x 踢了 y。需要唯一对象时另用 tiho。</small></a>
+<a class="example" href="read.html?text=wi%20bubu%20neu%20tagase%20ni%20piho%20ni%20kiho%20hoti%20tosupo"><code>wi bubu neu tagase ni piho ni kiho hoti tosupo</code><small>用 hoti 取出吃得很快的那次进餐，说明它发生在昨天。</small></a>
 <p>解析器默认勾选「用 ° 简写 r」。wi migu yu 显示为 migu°(wi, yu)，取消勾选就能看到 ∃r1.migu(r1, wi, yu)。° 表示这里有一个只供当前谓述使用的实例。简写不改变变量编号或量词范围。</p>
 <a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi"><code>wi papi togi ni pigi mapi</code><small>切和有意说的是同一次动作。简写为 ∃r1.(papi(r1, wi, togi) ∧ mapi°(r1))。这里省略的是 mapi 自己的实例。</small></a>
 <p>提取、修饰或回指实例时，公式仍保留相应的参数。转述内容若用到原发话的时间或地点，也要保留发话实例。</p>
