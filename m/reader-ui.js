@@ -7,10 +7,6 @@ function readerUI({id,html,esc,args,ready}){
   if(t.foreign)return '<div><code>i</code><span>音译词后轻读 ʔi，紧缩两项</span></div>';
   if(t.joined)return '<div><code>'+word+'</code><span>轻读连接元音 · <a href="lex.html?word='+encodeURIComponent(t.joined)+'">'+esc(t.joined)+'</a></span></div>';
   if(t.w==='no')return '<div><a href="lex.html?word=no">no</a><span>'+structural.no+'</span></div>';
-  if(Reader.localMarks.has(t.w)){
-   const target=t.target==='pigi'?'动作实例 r':'对象 x';
-   return '<div><a href="lex.html?word='+word+'">'+word+'</a><span>'+(t.w==='neu'?'很 · taduta':'就地修饰')+'<br><small>'+target+' · '+esc(t.target)+'</small></span></div>'
-  }
   if(t.kind){
    const role={o:'由名取指',a:'借作实词',e:'字面文本'}[t.kind];
    if(t.spelling){
@@ -49,7 +45,7 @@ function readerUI({id,html,esc,args,ready}){
     r.steps.forEach((step,i)=>{
      for(const f of step.folds){
       const subject=f.word==='gime'?'同一对象 x':'同一实例 r';
-      const caption=(r.steps.length>1?'第 '+(i+1)+' 句　':'')+subject+(f.word==='pime'?' · 角色或关系 → 值':f.pairs?' · 关系 → 值':' · 性质');
+      const caption=(r.steps.length>1?'第 '+(i+1)+' 句　':'')+subject+(f.op==='do'?' · 所属关系 → 所有者':f.op==='ta'?' · 每项均加「很」':f.word==='pime'?' · 角色或关系 → 值':f.pairs?' · 关系 → 值':' · 性质');
       out+='<div class="fold"><b>'+esc(f.name)+'</b><small>'+caption+'</small><div>'+f.items.map((item,k)=>'<code>'+(f.lifted[k]?'<small>角色</small> ':'')+item.map(esc).join(' → ')+'</code>').join('')+'</div></div>'
      }
     });

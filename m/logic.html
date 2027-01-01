@@ -71,21 +71,25 @@
 <a class="example" href="read.html?text=yeudagi%20na%20no%20safu%20no"><code>yeudagi na no safu no</code><small>与上句等义。两个空位都取本组的同一个变量。</small></a>
 <p>组内直接出现 no 时，取一个新变量 x 替换本层所有 no，将所得命题 P 抽象成 λx.P，类型为 N。解析树以 no1、no2 等标出局部变量的作用域，编号不写入句子。已有的标签不受影响。若要从另一组引用同一个变量，应在外层用 holugi 显式绑定。</p>
 <a class="example" href="read.html?text=yeudagi%20na%20hoti%20holugi%20na%20tuhe%20doti%20na%20hoti%20tupo%20no"><code>yeudagi na hoti holugi na tuhe doti na hoti tupo no</code><small>每人都读某本书。hoti 从外层指读者，内层 no 留给书。</small></a>
-<p>实例修饰 pime、pigi、dasefo、libose 直接接在空位组后，且修饰层本身没有新的直接空位时，先将修饰加到命题内部，再抽象。可以连续添加。其他算子按通常的组界处理。heho 中多次动作仍各有实例，不能把整组当成一次动作加工具。</p>
+<p>实例修饰 me、ta、pime、pigi、dasefo、libose 直接接在空位组后，且修饰层本身没有新的直接空位时，先将修饰加到命题内部，再抽象。可以连续添加。其他算子按通常的组界处理。heho 中多次动作仍各有实例，不能把整组当成一次动作加工具。</p>
 <a class="example" href="read.html?text=no%20papi%20togi%20ni%20pime%20ya%20paya%20ni%20bayu"><code>no papi togi ni pime ya paya ni bayu</code><small>请用一把刀切这个。工具限定切割实例。</small></a>
 <a class="example" href="read.html?text=hoti%20holugi%20na%20na%20hoti%20papi%20togi%20ni%20pime%20ya%20paya%20ni%20ni%20bayu"><code>hoti holugi na na hoti papi togi ni pime ya paya ni ni bayu</code><small>显式抽象与上句同义。</small></a>
 <h2 id="s4">谓述与实例</h2>
-<p>就地修饰在类型检查前展开。记 D(A) = λx.taduta°(A,x)。nai A 提供 A，neu A 提供 D(A)。对象位把这些性质交给 gime，得到 λx.(X(x) ∧ A₁(x) ∧ …)。中心位先填齐原谓述的参数，再交给 pigi，各性质都取同一个实例 r。新的写法不改变原谓述中量词的次序。</p>
+<p>do 将所有者限制在被领属物的描述内部。等价展开为 X gime dogiuluhu Y，其中 dogiuluhu 调换 dogi 的两个位置。以下各式用 ° 省略局部实例。</p>
 <div class="wide"><table>
-<tr><th>性质</th><th>定义，° 省略局部实例</th></tr>
-<tr><td>wido(x)</td><td>dogi°(wi,x)</td></tr>
-<tr><td>yudo(x)</td><td>dogi°(yu,x)</td></tr>
-<tr><td>bubu(r,x)</td><td>∃y.(buse°(y) ∧ buki(r,x,y))</td></tr>
+<tr><th>所有者</th><th>X do Y 的解释</th></tr>
+<tr><td>实体 b</td><td>λx.(X(x) ∧ dogi°(b,x))</td></tr>
+<tr><td>性质 B</td><td>λx.(X(x) ∧ ∃y.(B(y) ∧ dogi°(y,x)))</td></tr>
+<tr><td>量词 Q</td><td>λx.(X(x) ∧ Q(λy.dogi°(y,x)))</td></tr>
 </table></div>
-<a class="example" href="read.html?text=wi%20bubu%20neu%20tagase%20ni%20mase"><code>wi bubu neu tagase ni mase</code><small>mase 管整个命题。进餐者是 wi，速度高的是 buki 的 r。每次可以吃不同的一餐。</small></a>
+<a class="example" href="read.html?text=tuhe%20do%20wiufeluye&amp;fragment=1"><code>tuhe do wiufeluye</code><small>我的某位朋友拥有的书。先在描述内给朋友补 doti。</small></a>
+<a class="example" href="read.html?text=tuhe%20do%20na%20wiufeluye%20dagi&amp;fragment=1"><code>tuhe do na wiufeluye dagi</code><small>每位朋友都拥有的书。外层仍然只得到书的性质。</small></a>
+<p>me 和 ta 有 N → N → N 与 p → N → p 两种基本签名，均可连续接收性质。先按组界填入左项，再按其类型选择读法。X me A B 得 λx.(X(x) ∧ A(x) ∧ B(x))。P me A B 等价于 P pigi A B，A(r) 和 B(r) 在 P 的参与者量词内部约束同一个 r。ta 把每项 A 先映为 λz.taduta°(A,z)。多层修饰保留各自作用域。</p>
+<p>bubu(r,x) ≡ ∃y.(buse°(y) ∧ buki(r,x,y))。它沿用进食的实例 r。</p>
+<a class="example" href="read.html?text=wiububu%20ta%20tagase%20ni%20mase"><code>wiububu ta tagase ni mase</code><small>mase 管整个命题。进餐者是 wi，速度高的是 buki 的 r。每次可以吃不同的一餐。</small></a>
 <a class="example" href="read.html?text=wi%20buki%20buse%20ni%20pigi%20tagaseutaduta%20ni%20mase"><code>wi buki buse ni pigi tagaseutaduta ni mase</code><small>完整写法和上一句得到同一个逻辑式。</small></a>
-<a class="example" href="read.html?text=dogeka%20nai%20wido%20gafu%20folika%20nai%20yudo%20ni%20suse"><code>dogeka nai wido gafu folika nai yudo ni suse</code><small>过去某时存在 x 和 y，猫 x 属于我，狗 y 属于你，x 踢了 y。需要唯一对象时另用 tiho。</small></a>
-<a class="example" href="read.html?text=wi%20bubu%20neu%20tagase%20ni%20piho%20ni%20kiho%20hoti%20tosupo"><code>wi bubu neu tagase ni piho ni kiho hoti tosupo</code><small>用 hoti 取出吃得很快的那次进餐，说明它发生在昨天。</small></a>
+<a class="example" href="read.html?text=dogeka%20do%20wi%20ni%20gafu%20na%20folika%20do%20yu%20ni%20ni%20suse"><code>dogeka do wi ni gafu na folika do yu ni ni suse</code><small>过去某时存在 x 和 y，猫 x 属于我，狗 y 属于你，x 踢了 y。</small></a>
+<a class="example" href="read.html?text=wiububu%20ta%20tagase%20ni%20piho%20ni%20kiho%20hoti%20tosupo"><code>wiububu ta tagase ni piho ni kiho hoti tosupo</code><small>用 hoti 取出吃得很快的那次进餐，说明它发生在昨天。</small></a>
 <p>解析器默认勾选「用 ° 简写 r」。wi migu yu 显示为 migu°(wi, yu)，取消勾选就能看到 ∃r1.migu(r1, wi, yu)。° 表示这里有一个只供当前谓述使用的实例。简写不改变变量编号或量词范围。</p>
 <a class="example" href="read.html?text=wi%20papi%20togi%20ni%20pigi%20mapi"><code>wi papi togi ni pigi mapi</code><small>切和有意说的是同一次动作。简写为 ∃r1.(papi(r1, wi, togi) ∧ mapi°(r1))。这里省略的是 mapi 自己的实例。</small></a>
 <p>提取、修饰或回指实例时，公式仍保留相应的参数。转述内容若用到原发话的时间或地点，也要保留发话实例。</p>

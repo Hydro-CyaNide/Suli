@@ -3,8 +3,6 @@ const Entries = String.raw`
 #交际人称
 heyu|e|群你|你们，听者一方||*
 wi|e|我|我，本轮发话人||*
-wido|N|我持|我的，我拥有的|我拥有的对象
-yudo|N|你持|你的，你拥有的|你拥有的对象
 wihe|e|我群|我们，不含听者||*
 wiyu|e|我你|我们，包括听者||*
 yu|e|你|你，本轮受话人||*
@@ -53,6 +51,9 @@ sopu|p>p>p|或非|两边都假||*
 suke|p>p>p|前后|蕴涵，前件为真则后件为真||*
 tiso|p>p>p|独或|互斥析取，恰有一边真||*
 #性质与关系操作
+do|N>e>N|持|领属，属于某个所有者的|被领属物的性质 → 所有者（实体、性质或量词）|*
+me|N>N>N|同|修饰，同一对象或动作的性质|性质或谓述 → 一个或多个性质|*
+ta|N>N>N|强|很，高程度修饰|性质或谓述 → 一个或多个可分程度的性质|*
 daluko|R>N>R>N|每关则|对所有符合关系和类别的对象检验另一关系|筛选关系 → 候选性质 → 检验关系|*
 gime|N>N>N|性同|同一对象，逐项加性质或成对加关系和值|起始性质 → N … 或 (R V) …，V 为实体、性质或量词|*
 gidaso|N>N>N|性全选|多种性质至少具备一种||*
@@ -1632,9 +1633,6 @@ const Words=new Map();
  const [word,type,hint,meaning,roles,special]=row.split("|");
  Words.set(word,{word,type,hint,meaning,roles,topic,special:!!special})
 }}
-// 这三个常用词复用组合脚本的定义树。独立加载逻辑模块时也能展开。
-for(const [word,who] of [['wido','wi'],['yudo','yu']]){
- Object.assign(Words.get(word),{script:'dogi('+who+',$1)',definition:{word:'dogi',children:[{word:who,children:[]},{slot:0}]}})
-}
+// 进餐以进食为核心，保留实例供修饰与回指。
 Object.assign(Words.get('bubu'),{script:'buki($1,doti(buse))',definition:{word:'buki',children:[{slot:0},{some:'buse'}]}});
 if(typeof module!=="undefined")module.exports={Parts,Words};

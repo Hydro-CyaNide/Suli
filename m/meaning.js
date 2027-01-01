@@ -26,17 +26,24 @@ function atom(w){
 // 两种修饰共用严格的分组规则。关系的值留在本对中，不能在外层统一提升。
 const modifierWords=R.modifiers;
 const folding=w=>w==='gime'||w==='pime'||w==='pigi';
+const quality=w=>w==='me'||w==='ta';
 function foldSignature(w){
+ if(w==='do')return 'N + (e / N / Q) → N';
+ if(quality(w))return 'N + N … → N　或　p + N … → p';
  if(w==='pime')return 'p + (K V) … → p';
  if(w==='pigi')return 'p + N … → p';
  return w==='gime'?'N + N … → N　或　N + (R V) … → N':''
 }
 function foldHelp(w){
+ if(w==='do')return '先写被领属物的性质，再写所有者。所有者为性质时，在这段描述内补存在量词。';
+ if(quality(w))return '左项为性质时限制同一对象，为谓述时修饰同一实例。'+(w==='ta'?'右边每项都加上「很」。':'右边可连续写多个性质。');
  if(w==='pime')return 'K 可填任意性质 N，自动用 pilu 转成角色。也可直接填关系 R。V 可填实体、性质或量词。';
  if(w==='pigi')return '各项都直接描述同一次动作。要说谁充当什么，请另接 ni pime。';
  return 'V 可填实体、性质或量词。第一项决定整组的读法，切换时另起一组。'
 }
 function foldLabel(w){
+ if(w==='do')return '领属';
+ if(quality(w))return w==='me'?'对象或实例':'高程度';
  return w==='pime'?'角色配对':w==='pigi'?'实例性质':w==='gime'?'双模式':''
 }
 // 角色位只看类型。将 N 提升成 R，保留性质表达式本身，不查询一张角色词表。
@@ -49,12 +56,11 @@ function compileFold(w,head,raw,log){
  const base=head.a[0]||arg(raw.args[0],baseType);
  if(base.t!==baseType)fail(w+' 左项需要 '+baseType+'，实际为 '+base.t,raw.at);
  const rest=raw.args.slice(first),name=raw.head.w||w;
- if(!raw.head.local&&w==='gime'&&rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
+ if(w==='gime'&&rest[0].kind==='a')fail('首个修饰项需要明确的 N 或 R，无法从借词推断',rest[0].at);
  const initial=arg(rest[0],'N'),pairs=w==='pime'||w==='gime'&&initial.t==='R';
  const args=[base],items=[],lifted=[];
  for(let i=0;i<rest.length;i+=pairs?2:1){
   const part=rest[i],x=i?arg(part,w==='gime'&&pairs?'R':'N'):initial;
-  if(raw.head.local&&x.t!=='N')fail('就地修饰需要性质 N，实际为 '+x.t+'。关系和值请用 gime 或 pime',part.at);
   if(w==='pime'){
    if(x.t!=='R'&&x.t!=='N')fail(name+' 第 '+(i/2+1)+' 对先写角色性质 N 或关系 R，再写值',part.at);
    lifted.push(x.t==='N');
@@ -86,6 +92,34 @@ function compileFold(w,head,raw,log){
  log.push(name+'　'+(w==='gime'?'共用对象 x':'共用实例 r')+'　'+items.map(item=>item.join(' → ')).join('　·　')+'　结果 '+baseType);
  return node(w,baseType,args,{fold:{name,pairs,items,lifted},at:raw.head.at||raw.at})
 }
+// 仅在中心和左项已确定后选签名。先填左项得到的函数也可继续作中心。
+const degree=x=>node('taduta','N',[x],{plain:true});
+function compileShort(h,raw,log){
+ const w=h.w,name=raw.head.w||w,at=raw.head.at;
+ const base=h.a[0]||compile(raw.args[0],log,'N');
+ const rest=raw.args.slice(h.a.length?0:1);
+ if(w==='do'){
+  if(base.t!=='N')fail(name+' 左项需要被领属物的性质 N',raw.at);
+  if(!rest.length)return node(w,'R',[base]);
+  if(rest.length!==1)fail(name+' 只接一个所有者，多词描述请先分组',rest[1].at);
+  const rel={head:{w:'luhu',at},args:[{w:'dogi',at}],at};
+  const z=compileFold('gime',node('gime','N>N',[base]),{...raw,head:{w:name,at},args:[rel,rest[0]]},log);
+  z.fold.op=w;
+  return z
+ }
+ if(base.t!=='N'&&base.t!=='p')fail(name+' 左项需要性质 N 或可取实例的谓述 p，实际为 '+base.t,raw.at);
+ if(!rest.length)return node(w,base.t==='p'?'Q':'N>N',[base]);
+ const args=[base],items=[];
+ for(const part of rest){
+  const x=compile(part,log,'N');
+  if(x.t!=='N')fail(name+' 右边只接性质 N，实际为 '+x.t+'。成对添加关系和值请用 gime 或 pime',part.at);
+  args.push(w==='ta'?degree(x):x);
+  items.push([R.tree(part)])
+ }
+ const target=base.t==='N'?'gime':'pigi';
+ log.push(name+'　'+(base.t==='N'?'共用对象 x':'共用实例 r')+'　'+(w==='ta'?'逐项用 taduta 加强　':'')+items.join(' · ')+'　结果 '+base.t);
+ return node(target,base.t,args,{at,fold:{name,op:w,pairs:false,items,lifted:[]}})
+}
 function compile(raw,log,want='p'){
  if(raw.hole)return node(raw.w,'e',[],{tag:true,noRef:raw.reference});
  if(raw.gap)log.push('no 在本组共用局部变量 '+raw.gap.w+'，按 holugi 抽象为性质');
@@ -100,6 +134,7 @@ function compile(raw,log,want='p'){
  const h=compile(H,log,Array(A.length).fill('e').concat(want).join('>')),w=h.w;
  let sig=slots(h.t),inputs=A.slice(),result,extra={},n=inputs.length;
  const bare=h.a.length===0;
+ if(w==='do'||quality(w))return compileShort(h,raw,log);
  if(folding(w)&&!h.fold&&h.a.length<2&&n+h.a.length>=2)return compileFold(w,h,raw,log);
  if(bare&&h.numeral){
   if(!h.numeral.countable)fail('只有非负整数字面量能直接作计数中心，请改用 0、12 或 taki 等',H.at);
@@ -196,7 +231,7 @@ function analyze(text,{fragment=false,alternate=false,compact=false}={}){
  function quantify(q,c,body){
   const w=q.w,[p,b]=q.a;
   // 只填左项的实例修饰词是 Q。把后文性质直接施于该实例，保留主句量词的作用域。
-  if(w==='pigi')return apply(q,c,node('','N',[],{continuation:body}));
+  if(w==='pigi'||quality(w))return apply(q,c,node('','N',[],{continuation:body}));
   const x=lit(fresh()),v=x.value;
   if(q.value)return call(q.value,['λ'+v+'.'+isolated(c,d=>body(x,d))]);
   if(w==='doti'&&!q.keep&&q.pass){
@@ -260,11 +295,14 @@ function analyze(text,{fragment=false,alternate=false,compact=false}={}){
   if(z.literal!==undefined)return z.name?'tutiho('+z.literal+')':z.literal;
   if(z.tag)return label(c,w);
   if(w==='suho'){if(!c.prev)fail('上句缺少唯一可接续对象，请用明确标签');return c.prev.key?label(c,c.prev.key):c.prev.v}
-  if(t==='Q'&&w==='pigi')return lambda(z,c);
+  if(t==='Q'&&(w==='pigi'||quality(w)))return lambda(z,c);
   if(t==='Q')return 'λP.'+isolated(c,d=>quantify(z,d,x=>'P('+x.value+')'));
   if(!['p','a','e'].includes(t))return lambda(z,c);
   if(w==='kiho'&&!(B&&B.w))return call('kiho',a.map(x=>render(x,c)));
   const sub=x=>isolated(c,d=>render(x,d)),val=()=>a.map(sub);
+  // 通过 lambda 或量词续接补齐的参数也沿用同一组定义。
+  if(w==='do')return render(node('gime',t,[A,node('luhu','R',[atom('dogi')]),B,C],{fold:{pairs:true}}),c,r,mods);
+  if(quality(w))return render(node(A.t==='N'?'gime':'pigi',t,[A,w==='ta'?degree(B):B,...a.slice(2)]),c,r,mods);
   if(t==='p'&&modifierWords.has(w))return render(A,c,r,[z,...mods]);
   if(t==='p'&&(r||mods.length)&&!z.plain&&!report.has(w)&&!['luhu','holugi','tebegi','ludupi'].includes(w))
    fail(w+' 没有可提取的单一实例。先修饰具体谓述，再加否定或连接词',mods.length?mods[0].at:undefined);

@@ -8,7 +8,7 @@ if(typeof tool==='undefined'){
 const id=x=>document.getElementById(x),html=(k,s)=>id(k).innerHTML=s;
 const owns=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const entryLink=w=>'<a href="lex.html?word='+w+(Reader.localMarks.has(w)?'':'#w-'+w)+'">'+w+'</a>';
+const entryLink=w=>'<a href="lex.html?word='+w+'#w-'+w+'">'+w+'</a>';
 const args=new URLSearchParams(location.search);
 const message=s=>id('notice').textContent=s;
 let mine=[],source=null,locked=false;
@@ -57,14 +57,14 @@ function select(w,focus=false){
  const hints=Array.from(x.hint);
  const units=forms(w).map((f,i)=>'<a href="parts.html#p-'+f+'"><strong>'+f+'</strong>'+Parts[f][0]+'<small>提示「'+esc(hints[i])+'」</small></a>').join('');
  const aff=x.special?[]:Reader.labels.concat(['N','e>p'].includes(x.type)?['kiho']:[]).map(k=>entryLink(w+'n'+k));
- const related={gime:'pime',pime:'pilu',pilu:'pime',pigi:'pime',ya:'pime',wa:'pime',giluhe:'gime',giluli:'gime'}[op];
+ const related={do:'dogi',me:'ta',ta:'me',dogi:'do',gime:'pime',pime:'pilu',pilu:'pime',pigi:'pime',ya:'pime',wa:'pime',giluhe:'gime',giluli:'gime'}[op];
  const ex=examples[w],num=Numerals.lookup(w);
  html('entry','<div class="row spread"><small>'+esc(x.topic)+'</small><span class="tag">'+esc(Logic.foldLabel(op)||x.type.replace(/>/g,' → '))+'　'+esc(sign)+'</span></div><h2>'+w+'</h2><h3>'+esc(x.meaning)+'</h3>'+
  (w.includes('-n-')?'<p>分段　'+w.split('-n-').map(entryLink).join(' · ')+'<br>读音　'+esc(Reader.stress(w))+'</p>':'')+
  '<div class="row units">'+units+'</div><small>逐拍联想　'+esc(x.hint)+'</small><p>'+('签名　'+esc(modes||Logic.slots(x.type).join(' → '))+(x.roles?'<br>'+(x.word==='suho'||x.word==='lataho'?'用法':'位置')+'　'+esc(x.roles):''))+'</p>'+
  (num?numberCard(num):'')+
- (x.definition&&!x.personal?'<p>语义脚本　<code>'+esc(x.script)+'</code><br>'+(w==='bubu'?'只填进餐者。动作修饰和回指都落在 buki 的进食实例上。':'把所有者放在 dogi 第一位，所拥有的对象填入第二位。')+' <a href="guide.html#s3">脚本示例 →</a></p>':'')+
- (['bubu','wido','yudo','pigi','gime','taduta','tagase'].includes(w)?'<p>就地修饰　'+entryLink('nai')+'　'+entryLink('neu')+'　<a href="learn.html#s9">第九课 →</a></p>':'')+
+ (x.definition&&!x.personal?'<p>语义脚本　<code>'+esc(x.script)+'</code><br>只填进餐者。动作修饰和回指都落在 buki 的进食实例上。 <a href="guide.html#s3">脚本示例 →</a></p>':'')+
+ (['bubu','dogi','feluye','pigi','gime','taduta','tagase'].includes(w)?'<p>领属与修饰　'+entryLink('do')+'　'+entryLink('me')+'　'+entryLink('ta')+'　<a href="learn.html#s9">第九课 →</a></p>':'')+
  (modes?'<p>'+esc(Logic.foldHelp(op))+' <a href="learn.html#s9">第九课 →</a></p>':'')+
  (Reader.targets.has(w)?'<p>目标位接受量化描述，不预设对象存在。</p>':'')+
  (x.special?'<p><a href="special.html#op-'+op+'">特殊实词详解 · @'+Patterns[op][0]+'</a></p>':'')+
@@ -84,15 +84,6 @@ function search(word=''){
    html('entry','<small>字母串 · '+({e:'文本',a:'借词',o:'专名'})[s.kind]+'</small><h2>'+esc(s.source)+'</h2><div class="number-card"><b>完整拼读</b><code>'+esc(s.long.join(' '))+'</code>'+
     (s.short?'<p>短读　'+esc(s.short.join(' '))+'</p>':'')+'</div><p><a href="spell.html?text='+link+'">逐字查看 →</a>　<a href="read.html?fragment=1&amp;text='+link+'">试解析 →</a></p>')
   }catch(e){html('entry','<h2>字母串</h2><p>'+esc(e.message)+'</p><a href="spell.html">查看拼读表 →</a>')}
-  return
- }
- if(!cv&&!cats.value&&/^(nai|neu|就地修饰|定语|状语|程度修饰|高程度)$/.test(input)){
-  const strong=['neu','高程度','程度修饰'].includes(input),w=strong?'neu':'nai';
-  list=(strong?['taduta','tagase','logase','bubu','fepo']:['gime','pigi','wido','yudo','bubu']).map(key=>Words.get(key));limit=60;matches();
-  html('entry','<small>结构标记 · 分写，单拍轻读</small><h2>'+w+'</h2><h3>'+(strong?'[neu̯]　很，高程度':'[nai̯]　就地修饰')+'</h3>'+
-   '<p>紧跟被修饰项，右边只取一个性质。放在中心后，性质描述动作实例，其余位置描述对象。每多加一个性质就再写一个标记。</p>'+
-   (strong?'<p>neu A 先用 taduta 加强可分程度的性质 A，再按 nai 处理。习惯另用 ni mase。</p>':'<p>中心后展开为 pigi，其他位置展开为 gime。表达领属用 nai wido 或 nai yudo。</p>')+
-   examples[w]+'<p>参看 '+entryLink(strong?'nai':'neu')+'　<a href="learn.html#s9">第九课 →</a>　<a href="spec.html#s6">完整规则 →</a></p>');
   return
  }
  if(!cv&&!cats.value&&(input==='no'||input==='空位')){

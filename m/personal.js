@@ -125,12 +125,12 @@ const Personal=(()=>{
   const prepared=rows.map(row=>{
    const word=spelling(row);
    if(row&&typeof row.script==='string'){
-    const op=legacy.get(row.script.trim());
+    const op=row.script.trim()==='@modify'&&row.type===core.get('me').type?null:legacy.get(row.script.trim());
     if(op)row={...row,script:'@'+patterns[op][0],type:core.get(op).type};
     else if(/\bpidoya\s*\(/.test(row.script))row={...row,script:row.script.replace(/\bpidoya\s*\(/g,'pilu(ya,')}
    }
    if(row&&row.script==='@sameEvent'&&row.type==='p>N>p')row={...row,type:core.get('pime').type};
-   if(onRename&&['gime','pime','pigi','pilu','gifi','wido','yudo','bubu'].includes(word)){
+   if(onRename&&['gime','pime','pigi','pilu','gifi','bubu'].includes(word)){
     if(renamed.has(word))fail('词条重复 · '+word);
     const units=Object.keys(dict.Parts);
     const suffix=units.concat(...units.map(a=>units.map(b=>a+b))).find(s=>!core.has(word+s)&&!taken.has(word+s));

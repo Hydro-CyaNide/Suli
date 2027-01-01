@@ -87,19 +87,24 @@ lasatu 直接接原话。引号里的词不作语法分析。需要保留空格�
 >oMira lahu na wi mifepi | 米拉说我唱歌。
 lahu 接说者和命题。howi 回到最近一层被转述的说者，hoyu 指该层听者。wi、yu 仍指当前话轮的双方。报告某人说过一句话，不保证话的内容为真。
 ?怎样问“米拉说她自己唱歌吗”？|oMira lahu na howi mifepi ni ni bafe|第一个 ni 结束被引内容，第二个 ni 回括整个报告，再用 bafe 提问。
-##九　同一个对象，同一次动作
->wi bubu neu tagase | 我吃饭很快。
-bubu 是吃饭，只填进餐者。tagase 是快。把 neu 放在 bubu 后面，表示吃饭这件事进行得很快。换成 nai，就只说吃得快。nai 读 [nai̯]，neu 读 [neu̯]，各自分写，轻读一拍。
->wi bubu neu tagase ni mase | 我平时吃饭很快。mase 补出习惯。
->dogeka nai wido gafu folika nai yudo ni suse | 我的猫踢了你的狗。
-wido 是“我拥有的”，yudo 是“你拥有的”。先把 nai wido 和 nai yudo 暂时遮住，剩下 dogeka gafu folika，猫踢狗。再把两处修饰分别还给猫和狗。最后 ni suse 把整件事放到过去。双方各有几只宠物，这句话没有限定。
->dogeka nai wido gafu nai mapi folika nai yudo ni suse | 我的猫故意踢了你的狗。
-同样是 nai，放在猫或狗后就描述对象，放在中心 gafu 后就描述踢的动作。修饰语不占主句的位置。右边只取一项，多加一个性质就再写一个标记。
->dogeka nai wido neu fepo geyo | 我的一只很漂亮的猫在睡觉。
->wi pogu dogeka nai wiudogi | 我看见我的猫。紧缩式 wiudogi 和 wido 同义。
->wi pogu dogeka nai na no safu yu ni | 我看见一只帮你的猫。整个子组作修饰语。
-?怎样说“黑猫快速地吃鱼”？黑是 pupote，吃是 buki，鱼是 woka。|dogeka nai pupote buki nai tagase woka|猫后加 nai pupote，吃后加 nai tagase。buki 还需要说明吃什么。
-就地修饰也能写成完整的分组。下面用 gime 描述对象，用 pigi 描述动作，用 pime 说明谁在动作中充当什么。
+##九　领属、性质与动作
+>wiububu ta tagase | 我吃饭很快。
+wiububu 是 wi bubu（我吃饭）的紧缩式。把这一整项交给第二项 ta，再填 tagase（快）。ta 把程度提高到“很”。不用紧缩时，先用 ni 收起吃饭这件事。
+>wi bubu ni ta tagase ni mase | 我平时吃饭很快。mase 表示习惯。
+>wi bubu ni me tosupo ni ta tagase | 我昨天吃饭很快。me 只给这次动作加上“在昨天”，ta 只加强“快”。
+do、me、ta 都是单独重读的实词。先按平常的规则分组，再看左边是什么。me 和 ta 左边是性质，就描述同一个对象。左边是一件事，就描述那次动作。连续写几个性质时，ta 会让每一项都带上“很”。
+>dogeka ta lote fepo ni geyo | 一只很小又很漂亮的猫在睡觉。
+>wi papi togi ni me mapi tosupo | 我昨天故意切了这个。两个性质都描述同一次切割。
+?怎样说“黑猫快速地吃鱼”？黑是 pupote，吃是 buki，鱼是 woka。|dogeka me pupote ni buki woka ni me tagase|第一个 me 限定猫，第二个 me 描述吃鱼这件事。后一个 ni 收起前面的整个谓述。
+>dogeka do wi ni gafu na folika do yu ni ni suse | 我的猫踢了你的狗。
+do 左边写被领属物，右边写所有者。dogeka do wi 是我的猫，folika do yu 是你的狗。末尾第一个 ni 关闭宾语组，第二个 ni 收起整个踢狗事件，suse 指明事情发生在过去。
+>wi pogu ye. dogeka do suho ni geyo. | 我看见一个人。他的猫在睡觉。suho 接续前一句的那个人。
+>wi pogu na folika do nuo「小明」 | 我看见小明的狗。用 nuo 引入原样书写的名字。
+>wi pogu na tuhe do wiufeluye | 我看见我朋友的书。
+wiufeluye 展开为 na wi feluye ni，表示和我是朋友的人。朋友关系用 feluye，书的归属用 do。这里的朋友可以是我的某一位朋友。
+>wi pogu na tuhe do na wiufeluye dagi | 我看见一本我的每位朋友都拥有的书。dagi 只管所有者。
+>dogeka do wi ni gafu na folika do yu ni ni me mapi ni suse | 我的猫故意踢了你的狗。mapi 修饰踢的动作。
+需要同时给对象加关系和值时用 gime。给动作加工具、地点等角色时用 pime。
 >dogeka gime pupote fepo ni geyo | 有一只漂亮的黑猫在睡觉。
 把 gi 想成对象，pi 想成一次动作，me 表示“同一个”。gime 在说哪一个对象。这里先说猫，再加黑、漂亮，三个性质共用一个对象。
 >wi tupo na tuhe gime lataga yu dowafi towa | 我读一本关于你、放在这里的书。
@@ -112,7 +117,7 @@ ni 收起 wi papi togi。pime 后面每两项读成一对。ya 是工具，paya 
 先把地点加到读书的动作上，再让 hema 提议大家一起做。只说“一起走吧”时，hegapi 已经是性质，直接说 hegapi hema 即可。
 >wi papi togi ni pime paya ya | 我拿一件工具当刀切这个。顺序调换后，只断言它是工具，在这次切割中当刀用。
 >wi papi togi ni pigi mapi tosupo | 我昨天有意切了这个。
-如果只想说这次切割是有意的、发生在昨天，改用 pigi。它后面的每个性质都直接描述这次动作。用 ni 收好一组，再接 pime，就能给同一次动作补角色。
+pigi 专门修饰实例。把上句的 pigi 换成 me，意思一样。用 ni 收好一组，再接 pime，就能给同一次动作补角色。
 >wi papi togi ni pigi mapi ni pime ya paya wa towa | 我有意用一把刀在这里切这个。
 >wi papi togi ni pigi mapi ni pufe | 我没有故意切这个。先说明什么叫故意切，再否定整件事。
 ?怎样说“我在这里用那个东西打开这个”？打开是 dosa，那个东西是 pegi。|wi dosa togi ni pime ya pegi wa towa|ya pegi 说明工具是那个东西，wa towa 说明地点是这里。只有一个打开实例。
@@ -152,8 +157,10 @@ ni 收起 wi papi togi。pime 后面每两项读成一对。ya 是工具，paya 
 |a、o、e 加音译词体|前缀轻读，词体第一拍重读
 |dun|多位数逐位读。fi 第，so 负，tu 小数点，me 分数线，ta 乘十的幂
 |gifi|类别、名次、先后关系，得到按此排位的性质
-|nai / neu|就地修饰 / 高程度修饰。紧跟左项，各取一个性质。中心后修饰动作，其他位置修饰对象
-|bubu / wido / yudo|进餐 / 我拥有的 / 你拥有的
+|X do Y|Y 拥有的 X，所有者可用实体、性质或量词
+|X me A B|左项为性质时修饰对象，为谓述时修饰实例
+|X ta A B|与 me 同样分组，每项都加“很”
+|bubu|进餐，只填进餐者
 |gime|给同一对象连续加性质，或成对加关系和值
 |pigi|给同一次动作逐项加性质
 |pime|给同一次动作逐对加角色和值。任意性质都可充当角色
@@ -171,10 +178,10 @@ spec:`#语音、词形与句法
 |外来 z r v j|/z r v dʒ/，r 可以闪音或近音实现
 |外来 ts sh ch|/ts ʃ tʃ/，优先读为一个音
 本土实词的基本音节为辅音加元音。wu 和 yi 不用。n 起首的五拍留给结构层，余下 63 拍见部件表。辅音前的 n 可随发音部位读成 [n]、[ŋ] 或 [ɲ]。本土紧缩时相邻的元音分别读出，必要时以轻微喉塞分开。
-就地修饰标记 nai [nai̯]、neu [neu̯] 各含一个双元音，整词轻读一拍，两边分写。不可拆成 na i 或 ne u。wi bubu neu tagase 读 ˈwi ˈbu.bu neu̯ ˈta.ga.se。
+do、me、ta 独立成词时各重读一拍。wiububu ta tagase 读 ˈwi.u.ˈbu.bu ˈta ˈta.ga.se。数词内部的 do、me、ta 仍分别表示数字五、分数线和指数标记。完整拼读界标内依拼读表解读。
 本土实词首拍重读，其余各拍完整轻读。结构标记和 a、o、e 前缀永不重读。相邻词如容易听混，可在词间短停。ˈwi.yu 表示包括听者的我们，ˈwi ˈyu 是两个位置。教学用的点与重音号不输入解析器。
 ##词与部件
-单段本土词长一至四拍。只有 wa 地方、we 机器、wi 我、wo 水、ya 工具、ye 人、yo 房间、yu 你可以单拍出现。多拍词连写，整词取义。每一拍有核心概念，词条另给出一字提示。部件组合不自动赋予一个新词资格。
+单段本土词长一至四拍。可单独成词的十一拍为 do 领属、me 修饰、ta 高程度、wa 地方、we 机器、wi 我、wo 水、ya 工具、ye 人、yo 房间、yu 你。多拍词连写，整词取义。每一拍有核心概念，词条另给出一字提示。部件组合不自动赋予一个新词资格。
 |通道|主动 pi|结果 gu|器官 de
 |po 光|popi 看向|pogu 看见|pode 眼睛
 |mi 声|mipi 聆听|migu 听见|mide 耳朵
@@ -202,7 +209,7 @@ a、o、e 各占一拍，和 i、u 一样永不重读。重音落在紧随其后
 >oMalika gado tule | 马莉卡带着一封信。
 >wi aLumi yu | 在句中借用一个二元关系。
 空格有意义。wi aLumiyu 会借入另一项一元性质。需要保留拼写、空白和标点时用 nu 系列。普通词不分大小写，专用串保留大小写。引号按层配对，反斜线转义引号和反斜线本身。只有文本可空。
-口引把八个单拍词之一独立读两次作界标，选择正文中未独立出现的词。每边只去掉一个分隔空白。界标匹配忽略大小写。正文中的句号、ne 和换行都不切句。
+口引把十一个单拍词之一独立读两次作界标，选择正文中未独立出现的词。每边只去掉一个分隔空白。界标匹配忽略大小写。正文中的句号、ne 和换行都不切句。
 >nuo wo Mina Lin wo mifepi | 用 wo 围出含空格的名字。
 ##组合程序
 |形式|作用
@@ -211,7 +218,6 @@ a、o、e 各占一拍，和 i、u 一样永不重读。重音落在紧随其后
 |A B ni F|回括为 na A B ni F
 |AiB|A 收 a、o 或 u 时紧缩
 |AuB|A 收 e 或 i 时紧缩
-|X nai A / X neu A|给 X 就地加性质 / 加高程度性质，修饰语不另占位置
 |no R B 或 A R no|给二元关系留出主项或宾语，整组得到性质
 分组从左至右。na 开一层，ni 先闭最近一层。无层可闭时收拢句首至此的全部顶层项，至少两项，且后面必须有新项。到句末自动闭合尚开的组。显式组容许一项，空组非法。组的结果可以再作另一组的中心。本土紧缩元音与两词连写，单独轻读一拍。两端各保留原重音，如 wiumigu，读 ˈwi.u.ˈmi.gu。只接两个本土实词（含数词和合规派生词），不能连用或连接引文、音译词、整组。解析器也接受本土紧缩的旧分写。
 左项若是音译词，紧缩只用分写的 i，读轻拍 ʔi，与前词保持喉塞分隔。右项可为一个本土实词或音译词。若只有右项是音译词，或任何一项是字母串、原样串、引文或组，使用 na … ni。紧缩不能连锁。
@@ -224,18 +230,21 @@ no 单写、轻读，只能填实体位。它不能单独成组、作中心、�
 >no doliki kiyaitiho ni bayu | 请关上那扇门。
 >no dogaki togi towa ni koyu | 把这个带到这里来！
 >wi pogu na dogeka gime na no safu yu | 我看到一只帮你的猫。空位所在的子组修饰猫。
-##同一项的连续修饰
-就地修饰先在本组内确定边界。每个 nai 或 neu 紧跟左侧被修饰项，向右取一个完整性质 N。单词、两词紧缩式、显式子组都算一项。连续修饰时每项前重写标记，全部落在同一左项上。不能直接修饰空位 no，也不能用裸 no 作修饰语。
-先收好紧缩式和内层分组，再暂时拿掉本层的标记及其右项。余下第二项是中心。中心后的修饰语作用于填完参数的谓述实例，其他位置的左项须为性质 N，修饰语限制该性质描述的对象。只有一个左项时按对象处理。neu A 先把 A 变为 na A taduta ni，适用于可分程度的性质。可分程度由用词者判断。
-|就地形式|完整形式
-|X nai A neu B|na X gime A na B taduta ni ni
-|S R nai A O|na S R O ni pigi A ni
-|S R neu A O|na S R O ni pigi na A taduta ni ni
->dogeka nai pupote buki nai tagase woka | 黑猫快速地吃鱼。主句的三项为 dogeka、buki、woka。
->wi bubu neu tagase ni pime wa towa | 我在这里吃饭很快。地点仍属于这次进餐。
->no bubu neu tagase ni bagi | 谁吃饭很快？先修饰进餐，再把进餐者留作提问的空位。
-对象接受性质限制后才参与量化。要说“每只黑猫”，把 dogeka nai pupote 整组交给 dagi。关系和值用 gime 或 pime 成对添加。否定、习惯和时态在外层处理。中心不能提供单一实例时，不可给它加就地修饰。
->dogeka nai pupote ni dagi ni geyo | 每只黑猫都在睡觉。
+##领属与连续修饰
+do、me、ta 和其他中心词一样占第二项。左项可以是一个词、紧缩式或完整子组。把左边的动作收成一项再加状语。三个词都能参与两词紧缩。
+|形式|左项与结果|含义
+|X do Y|N → N|所有者 Y 只占一项，可为实体 e、性质 N 或量词 Q
+|X me A B …|N → N|使同一对象同时满足所列性质
+|P me A B …|p → p|给 P 的同一实例增加性质
+|X ta A B … / P ta A B …|同 me|每项先用 taduta 加强，再按 me 合并
+>dogeka do wi ni dagi ni geyo | 我所有的猫都在睡觉。先限定猫，再加全称量词。
+>wi pogu na wi dogekaido | 我看见我的猫。dogekaido 先给 do 填入 dogeka，留下所有者位。
+>wi pogu na budogi do na folika do wiufeluye | 我看见我朋友的狗的食物。内层先确定狗，外层再说明食物归谁。
+do 表示拥有。朋友、亲属、部分与整体等关系用各自的谓词。do 本身不表示唯一，需要唯一性时在整个描述外加 tiho。
+>dogeka me pupote ni buki woka ni me tagase | 黑猫快速地吃鱼。两个 me 的左项类型依次是 N 和 p。
+>wiububu ta tagase ni pime wa towa | 我在这里吃饭很快。地点仍属于这次进餐。
+>no bubu ni ta tagase ni bagi | 谁吃饭很快？沿用实例修饰的空位规则，先修饰进餐，再抽象出进餐者。
+me 和 ta 的右项都是性质。每项可用单词、紧缩式或子组。ta 适用于可分程度的性质，具体是否合适由语义判断。要单独加强某项，可分组或用 taduta。否定、习惯和时态仍在外层处理。命题没有可提取的单一实例时不能直接用这两个词修饰。
 gime 从一个性质出发，结果仍是性质。pigi 和 pime 从可取实例的谓述出发，结果仍是谓述。一个括起的组只占一个位置。
 |结构|读法
 |X gime N₁ N₂ …|同一个对象逐一满足所有性质
@@ -274,7 +283,7 @@ ha! 笑，a! 惊讶，ya! 恍然，wa! 赞叹。只有紧跟句号或叹号且�
 |单位|允许的构成
 |本土词|登记词，或一次合格的 n 派生
 |原子|本土词、音译词、字母串、原样串、实体空位 no、紧缩或显式组
-|组|一个或多个原子，各自可带零个或多个 nai / neu 加性质的组合，依回括规则补全
+|组|一个或多个原子，依回括规则补全
 |句|组加可选句界，结果为 p 或 a
 |段落|nane 加非空内容，再接 neni，内部允许嵌套
 |篇|一个或多个句子或段落
@@ -285,7 +294,7 @@ ha! 笑，a! 惊讶，ya! 恍然，wa! 赞叹。只有紧跟句号或叹号且�
 |[DNA] 或 e[DNA]|文本「DNA」|nau dei nei aha noi
 |o[WHO]|以 WHO 为名的对象|nuo nau wei hei oho noi
 |a[PCR]|借作实词，由所在位置定类型|nua nau pei tsei rei noi
-完整拼读以 nau [nau̯] 开始，noi [noi̯] 结束。两者各轻读一拍。N 读 nei [nei̯]。名称和借词在 nau 前加 nuo 或 nua，原有的八个口引界标不变。解析器接受方括号或按拍分写的完整拼读。用拼读页可把无空格的读音转写还原成方括号。
+完整拼读以 nau [nau̯] 开始，noi [noi̯] 结束。两者各轻读一拍。N 读 nei [nei̯]。名称和借词在 nau 前加 nuo 或 nua，口引另按十一种单拍界标分隔。解析器接受方括号或按拍分写的完整拼读。用拼读页可把无空格的读音转写还原成方括号。
 >nau li pei hei noi meti [pH] | 拼读还原同一个文本。
 只有独立的纯大写文本串可在口语中短读。如 [DNA] 可直接说 dei nei aha。相邻字母名连成一串，不依停顿区分两个简称。连续说 [DNA] [RNA] 时，用 nau dei nei aha noi nau rei nei aha noi。边界可能混淆时一律完整拼读。
 |字母|读法|字母|读法|字母|读法
@@ -369,19 +378,23 @@ heho 令一个主项统管多组关系和宾语。只有主项共享，普通动
 >yeudagi na no safu no | 与上句等义。两个空位都取本组的同一个变量。
 组内直接出现 no 时，取一个新变量 x 替换本层所有 no，将所得命题 P 抽象成 λx.P，类型为 N。解析树以 no1、no2 等标出局部变量的作用域，编号不写入句子。已有的标签不受影响。若要从另一组引用同一个变量，应在外层用 holugi 显式绑定。
 >yeudagi na hoti holugi na tuhe doti na hoti tupo no | 每人都读某本书。hoti 从外层指读者，内层 no 留给书。
-实例修饰 pime、pigi、dasefo、libose 直接接在空位组后，且修饰层本身没有新的直接空位时，先将修饰加到命题内部，再抽象。可以连续添加。其他算子按通常的组界处理。heho 中多次动作仍各有实例，不能把整组当成一次动作加工具。
+实例修饰 me、ta、pime、pigi、dasefo、libose 直接接在空位组后，且修饰层本身没有新的直接空位时，先将修饰加到命题内部，再抽象。可以连续添加。其他算子按通常的组界处理。heho 中多次动作仍各有实例，不能把整组当成一次动作加工具。
 >no papi togi ni pime ya paya ni bayu | 请用一把刀切这个。工具限定切割实例。
 >hoti holugi na na hoti papi togi ni pime ya paya ni ni bayu | 显式抽象与上句同义。
 ##谓述与实例
-就地修饰在类型检查前展开。记 D(A) = λx.taduta°(A,x)。nai A 提供 A，neu A 提供 D(A)。对象位把这些性质交给 gime，得到 λx.(X(x) ∧ A₁(x) ∧ …)。中心位先填齐原谓述的参数，再交给 pigi，各性质都取同一个实例 r。新的写法不改变原谓述中量词的次序。
-|性质|定义，° 省略局部实例
-|wido(x)|dogi°(wi,x)
-|yudo(x)|dogi°(yu,x)
-|bubu(r,x)|∃y.(buse°(y) ∧ buki(r,x,y))
->wi bubu neu tagase ni mase | mase 管整个命题。进餐者是 wi，速度高的是 buki 的 r。每次可以吃不同的一餐。
+do 将所有者限制在被领属物的描述内部。等价展开为 X gime dogiuluhu Y，其中 dogiuluhu 调换 dogi 的两个位置。以下各式用 ° 省略局部实例。
+|所有者|X do Y 的解释
+|实体 b|λx.(X(x) ∧ dogi°(b,x))
+|性质 B|λx.(X(x) ∧ ∃y.(B(y) ∧ dogi°(y,x)))
+|量词 Q|λx.(X(x) ∧ Q(λy.dogi°(y,x)))
+>tuhe do wiufeluye | 我的某位朋友拥有的书。先在描述内给朋友补 doti。|片段
+>tuhe do na wiufeluye dagi | 每位朋友都拥有的书。外层仍然只得到书的性质。|片段
+me 和 ta 有 N → N → N 与 p → N → p 两种基本签名，均可连续接收性质。先按组界填入左项，再按其类型选择读法。X me A B 得 λx.(X(x) ∧ A(x) ∧ B(x))。P me A B 等价于 P pigi A B，A(r) 和 B(r) 在 P 的参与者量词内部约束同一个 r。ta 把每项 A 先映为 λz.taduta°(A,z)。多层修饰保留各自作用域。
+bubu(r,x) ≡ ∃y.(buse°(y) ∧ buki(r,x,y))。它沿用进食的实例 r。
+>wiububu ta tagase ni mase | mase 管整个命题。进餐者是 wi，速度高的是 buki 的 r。每次可以吃不同的一餐。
 >wi buki buse ni pigi tagaseutaduta ni mase | 完整写法和上一句得到同一个逻辑式。
->dogeka nai wido gafu folika nai yudo ni suse | 过去某时存在 x 和 y，猫 x 属于我，狗 y 属于你，x 踢了 y。需要唯一对象时另用 tiho。
->wi bubu neu tagase ni piho ni kiho hoti tosupo | 用 hoti 取出吃得很快的那次进餐，说明它发生在昨天。
+>dogeka do wi ni gafu na folika do yu ni ni suse | 过去某时存在 x 和 y，猫 x 属于我，狗 y 属于你，x 踢了 y。
+>wiububu ta tagase ni piho ni kiho hoti tosupo | 用 hoti 取出吃得很快的那次进餐，说明它发生在昨天。
 解析器默认勾选「用 ° 简写 r」。wi migu yu 显示为 migu°(wi, yu)，取消勾选就能看到 ∃r1.migu(r1, wi, yu)。° 表示这里有一个只供当前谓述使用的实例。简写不改变变量编号或量词范围。
 >wi papi togi ni pigi mapi | 切和有意说的是同一次动作。简写为 ∃r1.(papi(r1, wi, togi) ∧ mapi°(r1))。这里省略的是 mapi 自己的实例。
 提取、修饰或回指实例时，公式仍保留相应的参数。转述内容若用到原发话的时间或地点，也要保留发话实例。
@@ -469,7 +482,7 @@ guide:`#给新词写语义脚本
 |R|pufe(migu($1,$2))|第一项没听见第二项
 |R|migu($2,$1)|第二项听见第一项
 |N|dafe(geka($1),geyo($1))|同一对象是鸟且在睡觉
-|N|dogi(wi,$1)|wido，我拥有的。把 wi 换成 yu 就是 yudo
+|N|dogi(wi,$1)|我拥有的。把 wi 换成 yu 就是你拥有的。一般领属直接用 do
 |N|buki($1,doti(buse))|bubu，进餐者吃一餐，保留 buki 的实例
 |p|geyo(yu)|你在睡觉
 |e|wi|当前说话人
@@ -485,12 +498,15 @@ guide:`#给新词写语义脚本
 |pilu(N,r,x)|对象 x 在实例 r 中充当 N
 |doti(N)|在普通谓述的实体位引入满足 N 的某个对象。括号内只写一个内置普通性质词
 P、Q、x、y 只表示上表中的位置，实际要填词、参数或完整表达式。比如 pufe($1) 用在 N 里会报错，因为 $1 是实体，pufe 需要命题。改写成 pufe(geyo($1)) 即可。
-组合表达式只表达词义，不运行 JavaScript。每条最多 512 字、嵌套 12 层，不调用个人词、派生标签或绑定算子。doti(N) 引入的对象只在该谓述内取值。需要跨句回指或调整量词范围时，在句子里写。nai 和 neu 用在句子里，脚本中不写结构标记。新增的普通性质可以直接用作修饰语。
+组合表达式只表达词义，不运行 JavaScript。每条最多 512 字、嵌套 12 层，不调用个人词、派生标签或绑定算子。doti(N) 引入的对象只在该谓述内取值。需要跨句回指或调整量词范围时，在句子里写。脚本要复用整个领属或修饰规则时，请直接套用下表的范式。新增的普通性质可以直接用作修饰语。
 需要在普通脚本中表示“充当”时，写 pilu(ya,$1,$2)。ya 表示工具这一性质，$1 是实例，$2 是工具。第一个位置也能填其他内置普通性质。旧版个人词典中相应的工具关系脚本与已合并的修饰范式，会在读取时转换。
 ##特殊实词范式
 在「词义范式」下拉栏按类别选词，或在《特殊实词详解》里点「套用范式」。系统填好释义、类型和以 @ 开头的指令。换成一个未登记的词形，按需修改联想字、释义和位置说明，再点「检查脚本」。系统将新词放进相应例句，连同必要的上下文一起解析。
 |范式|类型与用法
 |@rank|N>e>R>N。沿用 gifi，按一个严格关系选出类内第 n 名
+|@possess|N>e>N。沿用 do，所有者位也可填性质或量词
+|@modify|N>N>N。沿用 me，左项是可取实例的命题时自动切换到 p>N>p
+|@intensify|N>N>N。沿用 ta，和 me 一样按左项选类型，每个右项都加上高程度
 |@sameObject|N>N>N。沿用 gime 的两种修饰模式，结果为性质
 |@sameEvent|p>N>e>p。沿用 pime 的角色配对，N 自动转成角色，已有 R 直接用
 |@eventProperties|p>N>p。沿用 pigi，给同一实例连续加性质
@@ -500,10 +516,10 @@ P、Q、x、y 只表示上表中的位置，实际要填词、参数或完整表
 |@not|p>p。整体否定，也能逐个否定性质
 |@add|e>e>e。两个或多个数相加
 |@askWhether|p>a。提出是非问，允许后续应答
-普通个人词只要类型是 N，就能直接放进 pime 的角色位，无需为它编写第二个关系词。要新建一个行为与 pime 相同的词才选 @sameEvent。类型栏列出一对参数的基本签名，套用后仍能连续配对。旧存档中 @sameEvent 的签名会自动更新，原来用它加性质的句子请改用 pigi。每条 @ 指令单独占满脚本栏，大小写有别。它继承完整的填参、作用域与话轮规则，改中文释义不会改运算。六个内置标签共用 @var，各以自己的词形绑定。范式词不能再接 -n-。要改用普通表达式，先选「普通词或组合脚本」。
+普通个人词只要类型是 N，就能直接放进 pime 的角色位，无需为它编写第二个关系词。要新建一个行为与 pime 相同的词才选 @sameEvent。类型栏列出一对参数的基本签名，套用后仍能连续配对。旧存档中 @sameEvent 的签名会自动更新，原来用它加性质的句子请改用 pigi。旧存档的 @modify 若标为 p>N>p，则按 @eventProperties 载入。每条 @ 指令单独占满脚本栏，大小写有别。它继承完整的填参、作用域与话轮规则，改中文释义不会改运算。六个内置标签共用 @var，各以自己的词形绑定。范式词不能再接 -n-。要改用普通表达式，先选「普通词或组合脚本」。
 ##保存与迁移
 词条保存在当前浏览器的本站数据中，词典和解析器共用。已打开的页面重新载入后可读到更新。清除网站数据或结束隐私浏览可能丢失词条，本地文件的存储也可能相互隔离。
-若旧存档中已有 gime、pime、pigi、pilu、gifi、bubu、wido 或 yudo，页面会提示临时加了哪几拍来避开重名。用到这些词段的个人复合词会一起调整。下次保存时才写入新词形。此前写好的句子里，原来的词形将按内置词解释，引用个人词的地方需换用新词形。
+若旧存档中已有 gime、pime、pigi、pilu、gifi 或 bubu，页面会提示临时加了哪几拍来避开重名。用到这些词段的个人复合词会一起调整。下次保存时才写入新词形。此前写好的句子里，原来的词形将按内置词解释，引用个人词的地方需换用新词形。
 用「导出个人词典」保存 JSON 备份，在另一台设备上点「导入」选取文件。导入会逐条检查，同名且内容相同的会跳过，冲突或错误会取消整批导入。TSV 用于阅读和制表。`
 };
 const escapeBook=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

@@ -4,12 +4,12 @@
 <header><div class="wrap bar"><a class="brand" href="index.html"><svg viewBox="0 0 38 38" aria-hidden="true" fill="none" stroke-width="2"><path d="M14 3C0 9 0 29 14 35M24 3C38 9 38 29 24 35" stroke="#92d3b8"/><path d="M12 25l7-13 7 13" stroke="#92d3b8"/><g fill="#ffdb8b" stroke="#133f3e"><circle cx="19" cy="12" r="4"/><circle cx="12" cy="25" r="4"/><circle cx="26" cy="25" r="4"/></g></svg><i>Suli</i>记形差分</a>
 <nav><a href="learn.html">教材</a><a href="spec.html">设定</a><a href="logic.html">语义</a><a href="read.html">解析器</a><a href="lex.html">词典</a><a href="parts.html">部件</a><a href="spell.html">拼读</a></nav><a id="back" href="../index.html">版本选择 ↗</a></div></header>
 <main class="wrap">
-<div class="bookhead row spread"><div class="tag">337 个特殊实词　/　24 类</div><a href="guide.html">语义脚本指南 →</a></div>
+<div class="bookhead row spread"><div class="tag">340 个特殊实词　/　24 类</div><a href="guide.html">语义脚本指南 →</a></div>
 <div class="bookgrid"><aside id="toc" aria-label="分类"><a href="#s1">交际人称 · 5</a>
 <a href="#s2">变量、绑定与回指 · 9</a>
 <a href="#s3">量化与定指 · 18</a>
 <a href="#s4">真值与同一性 · 13</a>
-<a href="#s5">性质与关系操作 · 18</a>
+<a href="#s5">性质与关系操作 · 21</a>
 <a href="#s6">实例操作 · 4</a>
 <a href="#s7">命题报告 · 6</a>
 <a href="#s8">转述与指称 · 13</a>
@@ -308,6 +308,24 @@
 <small>$1 N　$2 N　$3 e → p</small>
 <a class="example" href="read.html?text=wi%20na%20ye%20giluhe%20lehiye&amp;fragment=1"><code>wi na ye giluhe lehiye</code><small>查看逐词义与推导 →</small></a>
 <div class="row spread"><code>@intersect</code><a href="lex.html?pattern=giluhe">套用范式 →</a></div></section>
+<section id="op-do" class="op">
+<div class="row spread"><h3><a href="lex.html?word=do#w-do">do</a>　领属，属于某个所有者的</h3><code>领属</code></div>
+<p>X do Y 限定 X 的所有者。Y 可以是实体、性质或量词。性质只在领属关系内补 doti。tuhe do wiufeluye 指我的某位朋友拥有的书。朋友关系本身用 feluye，物主不要求唯一。</p>
+<small>N + (e / N / Q) → N　被领属物的性质 → 所有者（实体、性质或量词）</small>
+<a class="example" href="read.html?text=wi%20pogu%20na%20tuhe%20do%20wiufeluye&amp;fragment=1"><code>wi pogu na tuhe do wiufeluye</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@possess</code><a href="lex.html?pattern=do">套用范式 →</a></div></section>
+<section id="op-me" class="op">
+<div class="row spread"><h3><a href="lex.html?word=me#w-me">me</a>　修饰，同一对象或动作的性质</h3><code>对象或实例</code></div>
+<p>左项是性质 N 时，把右边的性质逐条加到同一个对象上。左项是能取出实例的命题 p 时，逐条加到同一次动作上。先按组界确定左项。关系和值成对出现时改用 gime 或 pime。</p>
+<small>N + N … → N　或　p + N … → p　性质或谓述 → 一个或多个性质</small>
+<a class="example" href="read.html?text=wi%20papi%20togi%20ni%20me%20mapi%20tosupo&amp;fragment=1"><code>wi papi togi ni me mapi tosupo</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@modify</code><a href="lex.html?pattern=me">套用范式 →</a></div></section>
+<section id="op-ta" class="op">
+<div class="row spread"><h3><a href="lex.html?word=ta#w-ta">ta</a>　很，高程度修饰</h3><code>高程度</code></div>
+<p>与 me 共用两种读法，但每个右项都先用 taduta 加强程度。dogeka ta lote fepo 是很小且很漂亮的猫。要保留某一项的普通程度，可分组改用 me。能否比较程度由语义决定。</p>
+<small>N + N … → N　或　p + N … → p　性质或谓述 → 一个或多个可分程度的性质</small>
+<a class="example" href="read.html?text=wiububu%20ta%20tagase&amp;fragment=1"><code>wiububu ta tagase</code><small>查看逐词义与推导 →</small></a>
+<div class="row spread"><code>@intensify</code><a href="lex.html?pattern=ta">套用范式 →</a></div></section>
 <section id="op-gime" class="op">
 <div class="row spread"><h3><a href="lex.html?word=gime#w-gime">gime</a>　同一对象，逐项加性质或成对加关系和值</h3><code>双模式</code></div>
 <p>从一个性质出发，第一项决定整组读法。连续写性质，就让同一个 x 逐一满足它们。先写关系，就连续写「关系 值」，每个关系的第一位都填 x。值可用实体、性质或量词，性质默认在本对内补存在量词。结果仍是性质，换模式用 ni gime。</p>

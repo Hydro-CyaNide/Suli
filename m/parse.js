@@ -7,8 +7,7 @@ function error(m,i){throw Error((i===undefined?'':'第 '+(i+1)+' 位　')+m)}
 const stop=c=>!c||/[\s.!。！]/u.test(c);
 const labels='hoti hopa homu hofo hodo hohe'.split(' ');
 const targets=new Set('bapo bado maba tebegi hite besuhi baluhi'.split(' '));
-const modifiers=new Set(['pime','pigi','dasefo','libose']);
-const localMarks=new Set(['nai','neu']);
+const modifiers=new Set(['pime','pigi','me','ta','dasefo','libose']);
 function entry(word){
  if(lex.has(word))return lex.get(word);
  if(word&&numbers.starts(word)){
@@ -137,7 +136,7 @@ function scan(s,stream){
   const raw=s.slice(at,i),w=raw.toLowerCase();
   if(w==='ne'){finish();if(stream)stream.push({w,at});continue}
   if(w==='nane'||w==='neni'){finish();flush([{w,at}]);continue}
-  if(localMarks.has(w)||['na','ni','no','i','u'].includes(w)){items.push({w,at});continue}
+  if(['na','ni','no','i','u'].includes(w)){items.push({w,at});continue}
   if(/^[aoe]/.test(w)){
    const pieces=raw.slice(1).split(/-u-/i);
    if(pieces.some(part=>!part||!adapted(part.toLowerCase())))error('音译词体不合音系，保留原文可用 nu'+w[0]+'「…」',at);
@@ -160,25 +159,6 @@ function group(ts){
  const stack=[[]];
  let holes=0;
  function node(row){
-  // 子组和紧缩式已各占一项。先剥离标记与性质，再按原有的第二项定中心。
-  if(!row.some(t=>localMarks.has(t.w)))return assemble(row);
-  const base=[],mods=new Map();
-  for(let i=0;i<row.length;i++){
-   const mark=row[i];
-   if(!localMarks.has(mark.w)){base.push(mark);continue}
-   const k=base.length-1,n=row[++i];
-   if(k<0||base[k].w==='no')error(mark.w+' 左边需要被修饰项，不能直接修饰空位',mark.at);
-   if(!n||localMarks.has(n.w)||n.w==='no')error(mark.w+' 右边需要一个完整性质',mark.at);
-   mark.target=k===1?'pigi':'gime';
-   if(!mods.has(k))mods.set(k,{w:mark.target,at:mark.at,props:[]});
-   mods.get(k).props.push(mark.w==='neu'?assemble([n,{w:'taduta',at:mark.at}]):n)
-  }
-  function attach(x,{w,at,props}){return assemble([x,{w,at,local:true},...props])}
-  for(const [k,mod] of mods)if(k!==1)base[k]=attach(base[k],mod);
-  const result=assemble(base);
-  return mods.has(1)?attach(result,mods.get(1)):result
- }
- function assemble(row){
   if(!row.length)error('空组没有中心');
   if(row.length===1){
    if(row[0].w==='no')error('no 要放在谓述的实体位置，不能单独成组',row[0].at);
@@ -216,7 +196,7 @@ function group(ts){
     x.foreign=true;
     row.push(node([a,b]));continue
    }
-   if(!a||!a.w||a.kind||a.w==='no'||localMarks.has(a.w)||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
+   if(!a||!a.w||a.kind||a.w==='no'||!b||b.kind||!entry(b.w))error('紧缩只连接两个独立实词',x.at);
    const link='aou'.includes(a.w.slice(-1))?'i':'u';
    if(link!==x.w)error('这里需要紧缩元音 '+link,x.at);
    row.push(node([a,b]));continue
@@ -238,6 +218,6 @@ function groupText(rows){
  if(starts.length)error('尚有段落未用 neni 闭合',rows[starts.pop()][0].at);
  return groups
 }
-return {entry,numbers,spelling,units,stress,labels,targets,modifiers,localMarks,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
+return {entry,numbers,spelling,units,stress,labels,targets,modifiers,error,scan,group,groupText,tree,parse:s=>groupText(scan(s))};
 })();
 if(typeof module!=='undefined')module.exports=Reader;
